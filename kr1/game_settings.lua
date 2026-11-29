@@ -182,7 +182,9 @@ GS.wraith = {
 	hero_mortemis = true,
 	hero_mortemis_zombie = true,
 	hero_mortemis_golem = true,
-	soldier_crossbows_ult = true
+	soldier_crossbows_ult = true,
+	hero_jack_o_lantern = true,
+	hero_jacko_ghoul = true
 }
 
 return GS
