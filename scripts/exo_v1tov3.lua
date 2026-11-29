@@ -1,6 +1,9 @@
 -- 用法（Windows 终端）：
 --   luajit tools\exo_convert_v1_to_v3.lua path\to\foo.lua
 --   或指定输出：luajit tools\exo_convert_v1_to_v3.lua path\to\foo.lua path\to\foo.v3.lua
+--   可选视觉缩放：luajit tools\exo_convert_v1_to_v3.lua in.lua out.lua 0.707 [xform_scale]
+--   parts.offsetX/offsetY 使用图集比例；xform.x/y 默认同比例。
+--   源 partScaleCompensation ~= 1 时，xform_scale 传 图集比例 / partScaleCompensation。
 local persistence = require("lib.klua.persistence")
 
 local function die(msg, ...)
@@ -28,7 +31,10 @@ local function is_v1(exo)
 	return exo and exo.animations and exo.animations[1] and exo.animations[1].frames and exo.animations[1].frames[1] and exo.animations[1].frames[1].parts ~= nil
 end
 
-local function convert_to_v3(exo, name_hint)
+local function convert_to_v3(exo, name_hint, visual_scale, xform_scale)
+	visual_scale = visual_scale or 1
+	xform_scale = xform_scale or visual_scale
+
 	if not is_v1(exo) then
 		die("输入不是v1格式（frames[].parts缺失）")
 	end
@@ -41,8 +47,8 @@ local function convert_to_v3(exo, name_hint)
 		for k, p in pairs(exo.parts or {}) do
 			if type(p) == "table" then
 				local name = p.name or p[1]
-				local ox = p.offsetX or p[2] or 0
-				local oy = p.offsetY or p[3] or 0
+				local ox = (p.offsetX or p[2] or 0) * visual_scale
+				local oy = (p.offsetY or p[3] or 0) * visual_scale
 
 				if name then
 					parts_arr[#parts_arr + 1] = {name, ox, oy}
@@ -102,7 +108,7 @@ local function convert_to_v3(exo, name_hint)
 
 				local xf = ap.xform or {}
 
-				tf[#tf + 1] = {1, idx, ap.alpha or 1, xf.x or 0, xf.y or 0, xf.sx or 1, xf.sy or 1, xf.r or 0, xf.kx or 0, xf.ky or 0}
+				tf[#tf + 1] = {1, idx, ap.alpha or 1, (xf.x or 0) * xform_scale, (xf.y or 0) * xform_scale, xf.sx or 1, xf.sy or 1, xf.r or 0, xf.kx or 0, xf.ky or 0}
 			end
 
 			-- attachPoints -> {8, attach_idx, alpha, x, y, sx, sy, r, kx, ky}
@@ -110,7 +116,7 @@ local function convert_to_v3(exo, name_hint)
 				local idx = ensure_attach(aa.name)
 				local xf = aa.xform or {}
 
-				tf[#tf + 1] = {8, idx, aa.alpha or 1, xf.x or 0, xf.y or 0, xf.sx or 1, xf.sy or 1, xf.r or 0, xf.kx or 0, xf.ky or 0}
+				tf[#tf + 1] = {8, idx, aa.alpha or 1, (xf.x or 0) * xform_scale, (xf.y or 0) * xform_scale, xf.sx or 1, xf.sy or 1, xf.r or 0, xf.kx or 0, xf.ky or 0}
 			end
 
 			ta.frames[#ta.frames + 1] = tf
@@ -134,9 +140,11 @@ end
 local function main()
 	local inpath = arg[1]
 	local outpath = arg[2]
+	local visual_scale = tonumber(arg[3]) or 1
+	local xform_scale = tonumber(arg[4]) or visual_scale
 
 	if not inpath or inpath == "" then
-		die("用法: luajit tools\\exo_convert_v1_to_v3.lua <input_v1.lua> [output_v3.lua]")
+		die("用法: luajit tools\\exo_convert_v1_to_v3.lua <input_v1.lua> [output_v3.lua] [visual_scale] [xform_scale]")
 	end
 
 	if not outpath or outpath == "" then
@@ -144,7 +152,7 @@ local function main()
 	end
 
 	local exo_v1 = load_v1(inpath)
-	local ev3 = convert_to_v3(exo_v1, inpath)
+	local ev3 = convert_to_v3(exo_v1, inpath, visual_scale, xform_scale)
 	-- 用 persistence 将 v3 写成紧凑 Lua 文件：return(obj1)
 	-- 为减少体积，这里只写一个对象：ev3
 	local content = persistence.serialize_to_string_compact(ev3)
