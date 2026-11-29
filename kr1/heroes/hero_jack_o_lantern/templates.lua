@@ -84,6 +84,8 @@ local function hero_jack_update(this, store)
 
 	U.animation_start(this, this.idle_flip.last_animation, nil, store.tick_ts, this.idle_flip.loop, nil, true)
 
+	local brk, sta
+
 	while true do
 		if this.health.dead then
 			SU.y_hero_death_and_respawn(store, this)
@@ -91,23 +93,21 @@ local function hero_jack_update(this, store)
 			U.animation_start(this, this.idle_flip.last_animation, nil, store.tick_ts, this.idle_flip.loop, nil, true)
 		end
 
-		while this.nav_rally.new do
-			SU.y_hero_new_rally(store, this)
+		if this.unit.is_stunned then
+			SU.soldier_idle(store, this)
+		else
+			while this.nav_rally.new do
+				if SU.y_hero_new_rally(store, this) then
+					goto continue
+				end
+			end
 		end
 
 		if SU.hero_level_up(store, this) then
 			U.y_animation_play(this, "levelUp", nil, store.tick_ts, 1)
 		end
 
-		local skip
-
-		if this.unit.is_stunned then
-			SU.soldier_idle(store, this)
-
-			skip = true
-		end
-
-		if not skip and ready_to_use_skill(this.ultimate, store, this.unit.cooldown_factor) then
+		if ready_to_use_skill(this.ultimate, store, this.unit.cooldown_factor) then
 			local u = this.hero.skills.ultimate
 			local targets = U.find_enemies_in_paths(store.enemies, this.pos, 0, u.range_nodes_max, nil, 0, bor(F_FLYING, F_FRIEND), true) or {}
 
@@ -124,7 +124,7 @@ local function hero_jack_update(this, store)
 			end
 		end
 
-		if not skip and ready_to_use_skill(explosive_head, store, this.unit.cooldown_factor) then
+		if ready_to_use_skill(explosive_head, store, this.unit.cooldown_factor) then
 			local _, targets, pred_pos = U.find_foremost_enemy_in_range_filter_off(this.pos, explosive_head.max_range, explosive_head.node_prediction, explosive_head.vis_flags, explosive_head.vis_bans)
 
 			if not targets then
@@ -137,41 +137,43 @@ local function hero_jack_update(this, store)
 				U.animation_start_default(this, an, af, store.tick_ts)
 
 				if SU.y_soldier_wait(store, this, explosive_head.cast_time) then
-					skip = true
-				else
-					local b = E:create_entity(explosive_head.bullet)
-					local offset = explosive_head.bullet_start_offset[1]
+					goto continue
+				end
 
-					b.bullet.target_id = target.id
-					b.bullet.source_id = this.id
-					b.pos:copy(this.pos)
-					b.pos.x = b.pos.x + (af and -1 or 1) * offset.x
-					b.pos.y = b.pos.y + offset.y
-					b.bullet.from:copy(b.pos)
-					b.bullet.damage_min = b.bullet.damage_min + this.unit.damage_buff
-					b.bullet.damage_max = b.bullet.damage_max + this.unit.damage_buff
-					b.bullet.damage_factor = this.unit.damage_factor
-					b.bullet.to:copy(pred_pos)
+				local b = E:create_entity(explosive_head.bullet)
+				local offset = explosive_head.bullet_start_offset[1]
 
-					if bit.band(target.vis.flags, F_FLYING) ~= 0 then
-						b.bullet.to.x = b.bullet.to.x + target.unit.hit_offset.x
-						b.bullet.to.y = b.bullet.to.y + target.unit.hit_offset.y
-						b.bullet.use_hit_offset = true
-						b.bullet.hit_decal = nil
-					end
+				b.bullet.target_id = target.id
+				b.bullet.source_id = this.id
+				b.pos:copy(this.pos)
+				b.pos.x = b.pos.x + (af and -1 or 1) * offset.x
+				b.pos.y = b.pos.y + offset.y
+				b.bullet.from:copy(b.pos)
+				b.bullet.damage_min = b.bullet.damage_min + this.unit.damage_buff
+				b.bullet.damage_max = b.bullet.damage_max + this.unit.damage_buff
+				b.bullet.damage_factor = this.unit.damage_factor
+				b.bullet.to:copy(pred_pos)
 
-					simulation:queue_insert_entity(b)
+				if bit.band(target.vis.flags, F_FLYING) ~= 0 then
+					b.bullet.to.x = b.bullet.to.x + target.unit.hit_offset.x
+					b.bullet.to.y = b.bullet.to.y + target.unit.hit_offset.y
+					b.bullet.use_hit_offset = true
+					b.bullet.hit_decal = nil
+				end
 
-					explosive_head.ts = start_ts
+				simulation:queue_insert_entity(b)
 
-					SU.hero_gain_xp_from_skill(this, this.hero.skills[explosive_head.xp_from_skill])
+				explosive_head.ts = start_ts
 
-					skip = SU.y_hero_animation_wait(this)
+				SU.hero_gain_xp_from_skill(this, this.hero.skills[explosive_head.xp_from_skill])
+
+				if SU.y_hero_animation_wait(this) then
+					goto continue
 				end
 			end
 		end
 
-		if not skip and ready_to_use_skill(thriller, store, this.unit.cooldown_factor) then
+		if ready_to_use_skill(thriller, store, this.unit.cooldown_factor) then
 			local targets = U.find_enemies_in_paths(store.enemies, this.pos, 0, thriller.range_nodes, nil, 0, thriller.vis_bans, true) or {}
 
 			if #targets < thriller.min_targets then
@@ -190,52 +192,53 @@ local function hero_jack_update(this, store)
 					U.animation_start_default(this, thriller.animation, flip, store.tick_ts)
 
 					if SU.y_soldier_wait(store, this, thriller.cast_time) then
-						skip = true
-					else
-						for i = 1, thriller.max_bullets do
-							local sign = i % 2 == 1 and 1 or -1
-							local node = km.clamp(1, end_node, math.random(thriller.min_nodes, thriller.max_nodes) * sign + tni)
-							local spi = math.random(1, math.min(3, #P.paths[tpi]))
-							local pos = P:node_pos(tpi, spi, node)
-							local b = E:create_entity(thriller.bullet)
-							local ghoul = E:create_entity("hero_jacko_ghoul")
+						goto continue
+					end
+					for i = 1, thriller.max_bullets do
+						local sign = i % 2 == 1 and 1 or -1
+						local node = km.clamp(1, end_node, math.random(thriller.min_nodes, thriller.max_nodes) * sign + tni)
+						local spi = math.random(1, math.min(3, #P.paths[tpi]))
+						local pos = P:node_pos(tpi, spi, node)
+						local b = E:create_entity(thriller.bullet)
+						local ghoul = E:create_entity("hero_jacko_ghoul")
 
-							ghoul.nav_path.pi, ghoul.nav_path.spi, ghoul.nav_path.ni = tpi, spi, node
+						ghoul.nav_path.pi, ghoul.nav_path.spi, ghoul.nav_path.ni = tpi, spi, node
 
-							local controller = E:create_entity("hero_jacko_ghoul_spawner")
+						local controller = E:create_entity("hero_jacko_ghoul_spawner")
 
-							controller.payload = ghoul
-							controller.pos:copy(pos)
+						controller.payload = ghoul
+						controller.pos:copy(pos)
 
-							b.bullet.source_id = this.id
-							b.bullet.hit_payload = controller
-							b.bullet.from:copy(this.pos)
-							b.bullet.from.x = b.bullet.from.x + (flip and -1 or 1) * thriller.bullet_start_offset[1].x
-							b.bullet.from.y = b.bullet.from.y + thriller.bullet_start_offset[1].y
-							b.pos:copy(b.bullet.from)
-							b.bullet.to:copy(pos)
+						b.bullet.source_id = this.id
+						b.bullet.hit_payload = controller
+						b.bullet.from:copy(this.pos)
+						b.bullet.from.x = b.bullet.from.x + (flip and -1 or 1) * thriller.bullet_start_offset[1].x
+						b.bullet.from.y = b.bullet.from.y + thriller.bullet_start_offset[1].y
+						b.pos:copy(b.bullet.from)
+						b.bullet.to:copy(pos)
 
-							simulation:queue_insert_entity(b)
-						end
+						simulation:queue_insert_entity(b)
+					end
 
-						thriller.ts = start_ts
+					thriller.ts = start_ts
 
-						SU.hero_gain_xp_from_skill(this, this.hero.skills[thriller.xp_from_skill])
+					SU.hero_gain_xp_from_skill(this, this.hero.skills[thriller.xp_from_skill])
 
-						skip = SU.y_hero_animation_wait(this)
+					if SU.y_hero_animation_wait(this) then
+						goto continue
 					end
 				end
 			end
 		end
 
-		if not skip then
-			local brk, sta = SU.y_soldier_melee_block_and_attacks(store, this)
+		brk, sta = SU.y_soldier_melee_block_and_attacks(store, this)
 
-			if not brk and sta == A_NO_TARGET and not SU.soldier_go_back_step(store, this) then
-				SU.soldier_idle(store, this)
-				SU.soldier_regen(store, this)
-			end
+		if not brk and sta == A_NO_TARGET and not SU.soldier_go_back_step(store, this) then
+			SU.soldier_idle(store, this)
+			SU.soldier_regen(store, this)
 		end
+
+		::continue::
 
 		coroutine.yield()
 	end
