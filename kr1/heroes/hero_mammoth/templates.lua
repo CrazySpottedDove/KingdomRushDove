@@ -31,7 +31,6 @@ local function hero_mammoth_level_up(this, store)
 		a.disabled = nil
 		a.damage = s.damage[s.level]
 		a.stun_duration = s.stun_duration[s.level]
-		a.tech_damage_factor = s.tech_damage_factor
 	end)
 	upgrade_skill(this, "frenzy", function(this, s)
 		local a = this.timed_attacks.list[2]
@@ -46,11 +45,12 @@ local function hero_mammoth_level_up(this, store)
 		a.disabled = nil
 		a.hit_count = s.hit_count[s.level]
 		a.damage_bonus = s.damage_bonus[s.level]
-		a.tech_damage_factor = s.tech_damage_factor
 	end)
 	upgrade_skill(this, "legacy", function(this, s)
-		this.mammoth_legacy.damage = s.damage[s.level]
-		this.mammoth_legacy.slow_factor = s.slow_factor[s.level]
+		local effect = E:get_template("aura_mammoth_legacy")
+
+		effect.damage = s.damage[s.level]
+		effect.slow_factor = s.slow_factor[s.level]
 	end)
 
 	upgrade_skill(this, "ultimate", function(this, s)
@@ -107,22 +107,6 @@ local function hero_mammoth_update(this, store)
 
 	while true do
 		if h.dead then
-			local legacy_skill = this.hero.skills.legacy
-
-			if legacy_skill.level > 0 then
-				local legacy = E:create_entity(this.mammoth_legacy.entity)
-
-				legacy.pos = V.vclone(this.pos)
-				legacy.source_id = this.id
-				legacy.activation_delay = this.mammoth_legacy.activation_delay
-				legacy.damage = this.mammoth_legacy.damage
-				legacy.damage_type = this.mammoth_legacy.damage_type
-				legacy.range = this.mammoth_legacy.range
-				legacy.slow_factor = this.mammoth_legacy.slow_factor
-				legacy.tick_time = this.mammoth_legacy.tick_time
-				simulation:queue_insert_entity(legacy)
-			end
-
 			SU.y_hero_death_and_respawn(store, this)
 			fissure.ts = store.tick_ts
 			frenzy.ts = store.tick_ts
@@ -223,7 +207,7 @@ local function hero_mammoth_update(this, store)
 						hit_fx.pos = V.vclone(target.pos)
 						simulation:queue_insert_entity(hit_fx)
 
-						queue_damage(store, E.assign_damage(fissure.damage_type, math.floor(fissure.damage * fissure.tech_damage_factor * this.unit.damage_factor), this.id, target.id))
+						queue_damage(store, E.assign_damage(fissure.damage_type, math.floor(fissure.damage * this.unit.damage_factor), this.id, target.id))
 
 						local stun = E:create_entity(fissure.stun_mod)
 
@@ -271,14 +255,15 @@ local function hero_mammoth_update(this, store)
 					U.animation_start(this, whirlwind.animation, nil, store.tick_ts, false)
 
 					if not SU.y_hero_wait(store, this, whirlwind.cast_time) then
-						SU.hero_gain_xp_from_skill(this, this.hero.skills.whirlwind)
-
-						local tech_bonus = whirlwind.damage_bonus * whirlwind.tech_damage_factor
-						local damage_min = (this.melee.attacks[1].damage_min + tech_bonus + this.unit.damage_buff) * this.unit.damage_factor
-						local damage_max = (this.melee.attacks[1].damage_max + tech_bonus + this.unit.damage_buff) * this.unit.damage_factor
+						local bonus = whirlwind.damage_bonus
+						local damage_min = (this.melee.attacks[1].damage_min + bonus + this.unit.damage_buff) * this.unit.damage_factor
+						local damage_max = (this.melee.attacks[1].damage_max + bonus + this.unit.damage_buff) * this.unit.damage_factor
 
 						for _, target in ipairs(targets) do
-							queue_damage(store, E.assign_damage(whirlwind.damage_type, math.random(damage_min, damage_max), this.id, target.id))
+							local d = E.assign_damage(whirlwind.damage_type, math.random(damage_min, damage_max), this.id, target.id)
+							d.xp_dest_id = this.id
+							d.xp_gain_factor = this.melee.attacks[1].xp_gain_factor
+							queue_damage(store, d)
 
 							local fx = E:create_entity(whirlwind.hit_fx)
 
@@ -431,26 +416,6 @@ local function fx_mammoth_fissure_update(this, store)
 end
 
 local function aura_mammoth_legacy_update(this, store)
-	local source = store.entities[this.source_id]
-
-	if not source then
-		simulation:queue_remove_entity(this)
-		return
-	end
-
-	local activation_ts = store.tick_ts + this.activation_delay
-
-	while store.tick_ts < activation_ts do
-		source = store.entities[this.source_id]
-
-		if not source or not source.health.dead then
-			simulation:queue_remove_entity(this)
-			return
-		end
-
-		coroutine.yield()
-	end
-
 	S:queue(this.sound)
 
 	for i = 1, #this.render.sprites do
@@ -463,9 +428,10 @@ local function aura_mammoth_legacy_update(this, store)
 		U.animation_start(this, "run", nil, store.tick_ts, true, i)
 	end
 
-	local next_tick = store.tick_ts + this.tick_time
+	local next_tick = store.tick_ts
+	local end_ts = store.tick_ts + this.duration
 
-	while source and source.health.dead do
+	while store.tick_ts < end_ts do
 		if store.tick_ts >= next_tick then
 			next_tick = next_tick + this.tick_time
 
@@ -486,7 +452,6 @@ local function aura_mammoth_legacy_update(this, store)
 		end
 
 		coroutine.yield()
-		source = store.entities[this.source_id]
 	end
 
 	for i = 1, #this.render.sprites do
@@ -495,6 +460,46 @@ local function aura_mammoth_legacy_update(this, store)
 
 	U.y_wait(store, 0.3)
 	simulation:queue_remove_entity(this)
+end
+
+local function aura_mammoth_burial_update(this, store)
+	local last_ts = store.tick_ts - this.aura.cycle_time
+
+	while true do
+		local source = store.entities[this.aura.source_id]
+
+		if not source then
+			simulation:queue_remove_entity(this)
+			return
+		end
+
+		if not source.health.dead and store.tick_ts - last_ts >= this.aura.cycle_time then
+			last_ts = store.tick_ts
+
+			local skill = source.hero.skills.legacy
+
+			if skill.level > 0 then
+				local dead_enemies = U.find_enemies_in_range_filter_override(source.pos, this.aura.radius, function(v)
+					return v.health.dead and not v.mammoth_burial_done and band(v.vis.bans, F_SKELETON) == 0 and band(v.health.last_damage_types, DAMAGE_EAT) == 0 and band(v.vis.flags, F_FLYING) == 0
+				end)
+
+				for _, dead in ipairs(dead_enemies) do
+					dead.mammoth_burial_done = true
+
+					if math.random() < this.chance then
+						local legacy = E:create_entity(this.legacy_entity)
+
+						legacy.pos = V.vclone(dead.pos)
+						legacy.source_id = source.id
+						simulation:queue_insert_entity(legacy)
+						SU.hero_gain_xp_from_skill(source, source.hero.skills.legacy)
+					end
+				end
+			end
+		end
+
+		coroutine.yield()
+	end
 end
 
 local function controller_hero_mammoth_ultimate_update(this, store)
@@ -509,7 +514,7 @@ local function controller_hero_mammoth_ultimate_update(this, store)
 	local spi = 1
 	local ni = P:get_end_node(pi)
 	local start_ni = P:get_start_node(pi)
-	local damage_value = this.damage[this.level] * this.unit.damage_factor
+	local damage_value = this.damage[this.level] * this.damage_factor
 	local last_hit_ts = {}
 
 	S:queue(this.sound)
@@ -564,7 +569,7 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].loop = true
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].prefix = "hero_mammoth_lone_wolf_decal"
-tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[1].z = Z_DECALS + 1
 
 tt = RT("controller_mammoth_frenzy", "decal_scripted")
 tt.main_script.update = controller_mammoth_frenzy_update
@@ -573,6 +578,7 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].loop = false
 tt.render.sprites[1].name = "start"
 tt.render.sprites[1].prefix = "hero_mammoth_frency_fire"
+tt.render.sprites[1].z = Z_DECALS + 1
 tt.immunity = DAMAGE_BASE_TYPES
 tt.sound_off = "hero_mammoth_combat_frenzy_off"
 
@@ -632,6 +638,12 @@ tt = RT("aura_mammoth_legacy", "decal_scripted")
 tt.main_script.update = aura_mammoth_legacy_update
 tt.slow_mod = "mod_mammoth_legacy_slow"
 tt.sound = "hero_mammoth_legacy"
+tt.damage = 15
+tt.damage_type = DAMAGE_PHYSICAL
+tt.range = 60
+tt.slow_factor = 0.7
+tt.tick_time = 0.5
+tt.duration = 2
 
 local mammoth_legacy_exos = {"hero_mammoth_legacy_floor", "hero_mammoth_legacy_back_1", "hero_mammoth_legacy_back_2", "hero_mammoth_legacy_middle", "hero_mammoth_legacy_front"}
 
@@ -644,6 +656,14 @@ for i, prefix in ipairs(mammoth_legacy_exos) do
 	tt.render.sprites[i].prefix = prefix
 end
 
+tt = RT("aura_mammoth_burial", "aura")
+tt.chance = 0.2
+tt.legacy_entity = "aura_mammoth_legacy"
+tt.aura.cycle_time = 0.1
+tt.aura.duration = -1
+tt.aura.radius = 150
+tt.main_script.update = aura_mammoth_burial_update
+
 tt = RT("mod_mammoth_legacy_slow", "mod_slow")
 tt.modifier.duration = 0.65
 
@@ -652,7 +672,7 @@ AC(tt, "pos", "main_script")
 tt.can_fire_fn = mammoth_ultimate_can_fire
 tt.main_script.update = controller_hero_mammoth_ultimate_update
 tt.cooldown = 50
-tt.damage = {40, 60, 80}
+tt.damage = {20, 40, 60, 80}
 tt.damage_bans = bor(F_FLYING, F_CLIFF)
 tt.damage_flags = bor(F_AREA, F_BLOCK)
 tt.damage_type = DAMAGE_PHYSICAL
@@ -688,7 +708,7 @@ tt.render.sprites[2].z = Z_OBJECTS
 tt.render.sprites[2].sort_y_offset = 1
 
 tt = RT("hero_mammoth", "hero")
-AC(tt, "melee", "timed_attacks")
+AC(tt, "melee", "timed_attacks", "auras")
 tt.melee.range = 65
 tt.health_bar.offset = v(0, 60)
 tt.health.dead_lifetime = 15
@@ -699,7 +719,7 @@ tt.main_script.update = hero_mammoth_update
 tt.hero.fn_level_up = hero_mammoth_level_up
 tt.info.portrait = "kr4_info_portraits_heroes_0016"
 tt.info.hero_portrait = "kr4_hero_portraits_0015"
-tt.motion.max_speed = 1.7 * FPS
+tt.motion.max_speed = 1.8 * FPS
 tt.soldier.melee_slot_offset = v(5, 0)
 tt.sound_events.change_rally_point = "group_hero_mammoth_taunt"
 tt.sound_events.death = "hero_mammoth_taunt_death"
@@ -720,10 +740,12 @@ tt.mammoth_lone_wolf = {
 	check_time = 0.15,
 	controller = "controller_mammoth_lone_wolf"
 }
+tt.auras.list[1] = CC("aura_attack")
+tt.auras.list[1].name = "aura_mammoth_burial"
+tt.auras.list[1].cooldown = 0
 tt.hero.skills.fissure = CC("hero_skill")
 tt.hero.skills.fissure.damage = {160, 240, 320}
 tt.hero.skills.fissure.stun_duration = {1, 1.5, 2}
-tt.hero.skills.fissure.tech_damage_factor = 1.15
 tt.hero.skills.fissure.xp_gain = {50, 100, 150}
 tt.hero.skills.fissure.xp_level_steps = {
 	[2] = 1,
@@ -741,7 +763,6 @@ tt.hero.skills.frenzy.xp_level_steps = {
 tt.hero.skills.whirlwind = CC("hero_skill")
 tt.hero.skills.whirlwind.hit_count = {5, 4, 3}
 tt.hero.skills.whirlwind.damage_bonus = {35, 55, 75}
-tt.hero.skills.whirlwind.tech_damage_factor = 1.15
 tt.hero.skills.whirlwind.xp_level_steps = {
 	[1] = 1,
 	[4] = 2,
@@ -750,20 +771,22 @@ tt.hero.skills.whirlwind.xp_level_steps = {
 tt.hero.skills.legacy = CC("hero_skill")
 tt.hero.skills.legacy.damage = {15, 20, 25}
 tt.hero.skills.legacy.slow_factor = {0.7, 0.65, 0.6}
+tt.hero.skills.legacy.xp_gain = {20, 40, 60}
 tt.hero.skills.legacy.xp_level_steps = {
-	[3] = 1,
-	[6] = 2,
-	[9] = 3
-}
-tt.hero.skills.ultimate = CC("hero_skill")
-tt.hero.skills.ultimate.controller_name = "controller_hero_mammoth_ultimate"
-tt.hero.skills.ultimate.cooldown = {40, 40, 40}
-tt.hero.skills.ultimate.damage = {40, 60, 80}
-tt.hero.skills.ultimate.xp_gain = {100, 200, 300}
-tt.hero.skills.ultimate.xp_level_steps = {
 	[1] = 1,
 	[4] = 2,
 	[7] = 3
+}
+tt.hero.skills.ultimate = CC("hero_skill")
+tt.hero.skills.ultimate.controller_name = "controller_hero_mammoth_ultimate"
+tt.hero.skills.ultimate.cooldown = {40, 40, 40, 40}
+tt.hero.skills.ultimate.damage = {20, 40, 60, 80}
+tt.hero.skills.ultimate.xp_gain = {100, 200, 300, 400}
+tt.hero.skills.ultimate.xp_level_steps = {
+	[1] = 1,
+	[4] = 2,
+	[7] = 3,
+	[10] = 4
 }
 tt.hero.level_stats.armor = {0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24}
 tt.hero.level_stats.hp_max = {312, 360, 408, 456, 504, 552, 600, 648, 696, 744}
@@ -786,7 +809,7 @@ tt.timed_attacks.list[1] = CC("custom_attack")
 tt.timed_attacks.list[1].animation = "ancestralForce"
 tt.timed_attacks.list[1].cast_time = 0.3
 tt.timed_attacks.list[1].cooldown = 25
-tt.timed_attacks.list[1].damage_type = DAMAGE_PHYSICAL
+tt.timed_attacks.list[1].damage_type = DAMAGE_RUDE
 tt.timed_attacks.list[1].disabled = true
 tt.timed_attacks.list[1].fx = "fx_mammoth_fissure"
 tt.timed_attacks.list[1].hit_fx = "fx_mammoth_fissure_hit"
@@ -820,16 +843,9 @@ tt.timed_attacks.list[3].sound = "hero_mammoth_whirlwind"
 tt.timed_attacks.list[3].sound_delay = 0.3666
 tt.timed_attacks.list[3].vis_bans = bor(F_FLYING, F_CLIFF)
 tt.timed_attacks.list[3].vis_flags = bor(F_AREA, F_BLOCK)
-tt.mammoth_legacy = {
-	activation_delay = 2,
-	damage_type = DAMAGE_PHYSICAL,
-	entity = "aura_mammoth_legacy",
-	range = 60,
-	tick_time = 0.5
-}
 tt.ultimate = {
 	ts = 0,
-	cooldown = 50,
+	cooldown = 40,
 	disabled = true
 }
 tt.vis.bans = bor(tt.vis.bans, F_EAT, F_NET)
