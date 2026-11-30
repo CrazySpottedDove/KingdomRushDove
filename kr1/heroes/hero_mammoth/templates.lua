@@ -133,7 +133,7 @@ local function hero_mammoth_update(this, store)
 				end
 			end
 
-			if ready_to_use_skill(frenzy, store, this.unit.cooldown_factor) and not this.mammoth_frenzy_active and (this.mammoth_frenzy_pending or h.hp / h.hp_max < frenzy.health_threshold) then
+			if ready_to_use_skill(frenzy, store, this.unit.cooldown_factor) and not this.mammoth_frenzy_active and (this.mammoth_frenzy_pending or this.soldier.target_id) then
 				frenzy.ts = store.tick_ts
 				this.mammoth_frenzy_pending = false
 				this.mammoth_frenzy_active = true
@@ -483,7 +483,10 @@ local function aura_mammoth_burial_update(this, store)
 				for _, dead in ipairs(dead_enemies) do
 					dead.mammoth_burial_done = true
 
-					if math.random() < this.chance then
+					local hits = dead.enemy.mammoth_ultimate_hits or 0
+					local chance = math.min(1, this.chance * (hits + 1))
+
+					if math.random() < chance then
 						local legacy = E:create_entity(this.legacy_entity)
 
 						legacy.pos = V.vclone(dead.pos)
@@ -512,7 +515,6 @@ local function controller_hero_mammoth_ultimate_update(this, store)
 	local ni = P:get_end_node(pi)
 	local start_ni = P:get_start_node(pi)
 	local damage_value = this.damage[this.level] * this.damage_factor
-	local last_hit_ts = {}
 
 	S:queue(this.sound)
 
@@ -532,11 +534,11 @@ local function controller_hero_mammoth_ultimate_update(this, store)
 
 		if targets then
 			for _, target in ipairs(targets) do
-				if not last_hit_ts[target.id] or store.tick_ts - last_hit_ts[target.id] >= this.hit_interval then
-					last_hit_ts[target.id] = store.tick_ts
+				target.enemy.mammoth_ultimate_hits = (target.enemy.mammoth_ultimate_hits or 0) + 1
 
-					queue_damage(store, E.assign_damage(this.damage_type, damage_value, this.id, target.id))
+				queue_damage(store, E.assign_damage(this.damage_type, damage_value, this.id, target.id))
 
+				if band(target.vis.bans, F_STUN) == 0 then
 					local stun = E:create_entity(this.stun_mod)
 
 					stun.modifier.source_id = this.id
@@ -669,16 +671,15 @@ AC(tt, "pos", "main_script")
 tt.can_fire_fn = mammoth_ultimate_can_fire
 tt.main_script.update = controller_hero_mammoth_ultimate_update
 tt.cooldown = 50
-tt.damage = {20, 40, 60, 80}
+tt.damage = {15, 25, 35, 45}
 tt.damage_bans = bor(F_FLYING, F_CLIFF)
 tt.damage_flags = bor(F_AREA, F_BLOCK)
 tt.damage_type = DAMAGE_PHYSICAL
-tt.hit_interval = 0.5
 tt.radius = 55
 tt.sound = "hero_mammoth_primal_terror"
-tt.step_delay = 0.2
-tt.step_distance = 8
-tt.stun_duration = 3
+tt.step_delay = 0.125
+tt.step_distance = 5
+tt.stun_duration = 4
 tt.stun_mod = "mod_mammoth_ultimate_stun"
 tt.wave_fx = "fx_mammoth_ultimate_wave"
 
@@ -777,7 +778,7 @@ tt.hero.skills.legacy.xp_level_steps = {
 tt.hero.skills.ultimate = CC("hero_skill")
 tt.hero.skills.ultimate.controller_name = "controller_hero_mammoth_ultimate"
 tt.hero.skills.ultimate.cooldown = {40, 40, 40, 40}
-tt.hero.skills.ultimate.damage = {20, 40, 60, 80}
+tt.hero.skills.ultimate.damage = {15, 25, 35, 45}
 tt.hero.skills.ultimate.xp_gain = {100, 200, 300, 400}
 tt.hero.skills.ultimate.xp_level_steps = {
 	[1] = 1,
@@ -824,7 +825,6 @@ tt.timed_attacks.list[2] = CC("custom_attack")
 tt.timed_attacks.list[2].animation = "combatFrenzy"
 tt.timed_attacks.list[2].cooldown = 40
 tt.timed_attacks.list[2].disabled = true
-tt.timed_attacks.list[2].health_threshold = 0.2
 tt.timed_attacks.list[2].controller = "controller_mammoth_frenzy"
 tt.timed_attacks.list[2].sound = "hero_mammoth_combat_frenzy_on"
 tt.timed_attacks.list[2].sound_delay = 0.2666
