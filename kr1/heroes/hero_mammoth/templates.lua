@@ -98,19 +98,16 @@ local function hero_mammoth_update(this, store)
 	this.mammoth_frenzy_active = false
 	this.mammoth_frenzy_pending = false
 	this.mammoth_base_attack_cooldown = this.melee.attacks[1].cooldown
+
+	this.health_bar.hidden = true
+	U.y_animation_play(this, "levelUp", nil, store.tick_ts, 1)
 	this.health_bar.hidden = false
-	this.melee.attacks[1].ts = store.tick_ts
-	fissure.ts = store.tick_ts
-	frenzy.ts = store.tick_ts
-	whirlwind.ts = store.tick_ts
+
 	U.animation_start(this, "idle", nil, store.tick_ts, true)
 
 	while true do
 		if h.dead then
 			SU.y_hero_death_and_respawn(store, this)
-			fissure.ts = store.tick_ts
-			frenzy.ts = store.tick_ts
-			whirlwind_hits = 0
 		end
 
 		if this.unit.is_stunned then
