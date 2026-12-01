@@ -408,7 +408,7 @@ local function hero_isfet_mummy_update(this, store)
 	this.health_bar.hidden = false
 
 	while true do
-		if this.health.dead then
+		if this.health.dead or (not U.has_valid_rally_node_nearby(this.pos)) then
 			U.unblock_target(store, this)
 			this.ui.can_click = false
 			this.health_bar.hidden = true
