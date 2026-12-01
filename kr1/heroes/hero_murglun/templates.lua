@@ -505,6 +505,7 @@ tt.bullet.max_speed = 390
 tt.bullet.min_speed = 390
 tt.bullet.hit_fx = "hero_murglun_attack_explotion_run"
 tt.bullet.hit_fx_air = "hero_murglun_attack_explotion_run"
+tt.bullet.particles_name = "hero_murglun_attack_particle"
 tt.bullet.vis_flags = F_RANGED
 tt.bullet.xp_gain_factor = 1.8
 tt.main_script.update = bolt_murglun_update
@@ -513,6 +514,17 @@ tt.render.sprites[1].animated = false
 tt.render.sprites[1].name = "hero_murglun_attack_proy"
 tt.render.sprites[1].z = Z_BULLETS
 tt.sound_events.hit = "HeroDragonAttackHit"
+
+tt = RT("hero_murglun_attack_particle")
+AC(tt, "pos", "particle_system")
+tt.particle_system.name = "hero_murglun_attack_particle_run"
+tt.particle_system.animated = true
+tt.particle_system.loop = false
+tt.particle_system.alphas = {255, 0}
+tt.particle_system.particle_lifetime = {fts(10), fts(10)}
+tt.particle_system.scales_x = {1, 1.25}
+tt.particle_system.scales_y = {1, 1.25}
+tt.particle_system.emission_rate = 30
 
 tt = RT("hero_murglun_attack_explotion_run", "fx")
 tt.render.sprites[1].anchor.y = 0.13
