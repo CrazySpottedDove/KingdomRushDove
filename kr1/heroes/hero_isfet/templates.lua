@@ -791,7 +791,7 @@ tt = RT("projectile_isfet_frog_curse")
 AC(tt, "pos", "main_script", "render")
 tt.main_script.update = projectile_isfet_frog_curse_update
 tt.hit_frame = 5
-tt.image_width = 150
+tt.image_width = 140
 tt.sound_hit = "hero_isfet_polymorph_spell_impact"
 tt.sound_frog = "hero_isfet_polymorph_spell_frog"
 tt.render.sprites[1].prefix = "hero_isfet_frog_ray"
@@ -985,7 +985,7 @@ tt.main_script.update = hero_isfet_update
 tt.hero.fn_level_up = hero_isfet_level_up
 tt.info.hero_portrait = "kr4_hero_portraits_0016"
 tt.info.portrait = "kr4_info_portraits_heroes_0017"
-tt.motion.max_speed = 1.33 * FPS
+tt.motion.max_speed = 1.4 * FPS
 tt.soldier.melee_slot_offset = v(5, 0)
 tt.sound_events.change_rally_point = "group_hero_isfet_taunt"
 tt.sound_events.death = "hero_isfet_taunt_death"
