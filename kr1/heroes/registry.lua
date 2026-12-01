@@ -95,6 +95,7 @@ HEROES.module_names = {
 	"heroes.hero_jack_o_lantern",
 	"heroes.hero_dianyun",
 	"heroes.hero_mammoth",
+	"heroes.hero_isfet",
 	"heroes.hero_gerald_kr6",
 	"heroes.hero_zefira",
 	"heroes.hero_bolin_kr6",

@@ -405,7 +405,8 @@ local other_bolts = {
 	"bullet_myriath_basic_ranged",
 	"bullet_myriath_clone_basic_ranged",
 	"bullet_drakkan",
-	"bullet_drakkan_clone"
+	"bullet_drakkan_clone",
+	"bolt_isfet"
 }
 
 upgrades.bolts = table.append(other_bolts, upgrades.mage_tower_bolts)
