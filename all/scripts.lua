@@ -3061,6 +3061,15 @@ function scripts.enemy_bomb.insert(this, store)
 		this.render.sprites[1].hidden = true
 	end
 
+	if b.use_hit_offset then
+		if b.target_id then
+			local target = store.entities[b.target_id]
+			if target then
+				b._hit_offset_record = target.unit.hit_offset
+			end
+		end
+	end
+
 	return true
 end
 
@@ -3094,16 +3103,11 @@ function scripts.enemy_bomb.update(this, store)
 		end
 	end
 
-	local targets
-	local target = b.target_id and store.entities[b.target_id]
+	local hit_pos = b._hit_offset_record and V.v(this.pos.x - b._hit_offset_record.x, this.pos.y - b._hit_offset_record.y) or this.pos
 
-	if target and target.vis and U.flag_has(target.vis.flags, F_FLYING) then
-		targets = {target}
-	else
-		targets = table.filter(store.soldiers, function(_, e)
-			return e and not e.health.dead and band(e.vis.flags, b.damage_bans) == 0 and band(e.vis.bans, b.damage_flags) == 0 and U.is_inside_ellipse(e.pos, b.to, b.damage_radius)
-		end)
-	end
+	local targets = table.filter(store.soldiers, function(_, e)
+		return e and not e.health.dead and band(e.vis.flags, b.damage_bans) == 0 and band(e.vis.bans, b.damage_flags) == 0 and U.is_inside_ellipse(e.pos, hit_pos, b.damage_radius)
+	end)
 
 	for _, target in ipairs(targets) do
 		if not SU.unit_dodges(store, target, true) then
@@ -3112,7 +3116,7 @@ function scripts.enemy_bomb.update(this, store)
 			if b.damage_decay_random then
 				d.value = U.frandom(b.damage_min, b.damage_max)
 			else
-				local dist_factor = U.dist_factor_inside_ellipse(target.pos, this.pos, b.damage_radius)
+				local dist_factor = U.dist_factor_inside_ellipse(target.pos, hit_pos, b.damage_radius)
 
 				d.value = b.damage_max - (b.damage_max - b.damage_min) * dist_factor
 			end
