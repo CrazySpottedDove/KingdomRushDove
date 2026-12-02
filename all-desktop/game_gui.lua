@@ -7867,26 +7867,6 @@ function CriketMenu:button_callback(button, item, no_overwrite)
 					new_tower.barrack.soldiers[i].id = -1
 				end
 			end
-
-		-- if table.contains(GS.archer_towers, new_tower.template_name) then
-		-- 	total_cost = total_cost + E:get_template("tower_archer_1").tower.price + E:get_template("tower_archer_2").tower.price + E:get_template("tower_archer_3").tower.price
-		-- elseif table.contains(GS.mage_towers, new_tower.template_name) then
-		-- 	total_cost = total_cost + E:get_template("tower_mage_1").tower.price + E:get_template("tower_mage_2").tower.price + E:get_template("tower_mage_3").tower.price
-		-- elseif table.contains(GS.engineer_towers, new_tower.template_name) then
-		-- 	total_cost = total_cost + E:get_template("tower_engineer_1").tower.price + E:get_template("tower_engineer_2").tower.price + E:get_template("tower_engineer_3").tower.price
-		-- elseif table.contains(GS.barrack_towers, new_tower.template_name) then
-		-- 	total_cost = total_cost + E:get_template("tower_barrack_1").tower.price + E:get_template("tower_barrack_2").tower.price + E:get_template("tower_barrack_3").tower.price
-		-- end
-
-		-- total_cost = total_cost + new_tower.tower.price
-
-		-- for _, p in pairs(new_tower.powers) do
-		-- 	total_cost = total_cost + p.price_base + p.price_inc * (p.max_level - 1)
-		-- end
-
-		-- if new_tower.mercenary then
-		-- 	total_cost = total_cost + E:get_template(new_tower.barrack.soldier_type).unit.price
-		-- end
 		end
 	end
 
@@ -8490,17 +8470,7 @@ function TowerMenu:update(dt)
 					c:enable()
 				end
 			elseif c.item_props.action == "tw_upgrade" then
-				local nt = E:get_template(c.item_props.action_arg)
-
-				if nt.build_name then
-					nt = E:get_template(nt.build_name)
-				end
-
-				local price = nt.tower.price
-				if e.tower.upgrade_price_multiplier then
-					price = math.ceil(price * e.tower.upgrade_price_multiplier)
-					price = math.floor(price / 10) * 10
-				end
+				local price = tonumber(c.price_tag.text)
 
 				if price > store.player_gold then
 					c:disable()
@@ -9464,10 +9434,15 @@ function TowerMenuButton:initialize(item, entity)
 
 		local price = nt.tower.price
 
+		if nt.tower.price_fn then
+			price = nt.tower.price_fn(nt, simulation.store)
+		end
+
 		if entity.tower.upgrade_price_multiplier then
 			price = math.ceil(price * entity.tower.upgrade_price_multiplier)
-			price = math.floor(price / 10) * 10
 		end
+
+		price = math.floor(price)
 
 		price_tag = tostring(price)
 	elseif item.action == "tw_unblock" then
