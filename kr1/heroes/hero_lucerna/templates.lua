@@ -540,29 +540,31 @@ local function hero_lucerna_update(this, store)
 
 				local targets = U.find_enemies_in_range_filter_on(fx.pos, fear_attack.max_range, fear_attack.vis_flags, fear_attack.vis_bans, SU.is_valid_scare_target)
 
-				for _, e in ipairs(targets) do
-					if SU.scare_enemy(e, {
-						duration = skill.duration[skill.level],
-						friend_mod = fear_attack.entity
-					}) then
-						local mod = E:create_entity(fear_attack.entity)
+				if targets then
+					for _, e in ipairs(targets) do
+						if SU.scare_enemy(e, {
+							duration = skill.duration[skill.level],
+							friend_mod = fear_attack.entity
+						}) then
+							local mod = E:create_entity(fear_attack.entity)
 
-						mod.modifier.target_id = e.id
-						mod.modifier.source_id = this.id
-						mod.modifier.level = skill.level
-						mod.modifier.damage_factor = this.unit.damage_factor
+							mod.modifier.target_id = e.id
+							mod.modifier.source_id = this.id
+							mod.modifier.level = skill.level
+							mod.modifier.damage_factor = this.unit.damage_factor
 
-						simulation:queue_insert_entity(mod)
+							simulation:queue_insert_entity(mod)
+						end
+
+						local mod2 = E:create_entity(fear_attack.damage_entity)
+
+						mod2.modifier.target_id = e.id
+						mod2.modifier.source_id = this.id
+						mod2.modifier.level = skill.level
+						mod2.modifier.damage_factor = this.unit.damage_factor
+
+						simulation:queue_insert_entity(mod2)
 					end
-
-					local mod2 = E:create_entity(fear_attack.damage_entity)
-
-					mod2.modifier.target_id = e.id
-					mod2.modifier.source_id = this.id
-					mod2.modifier.level = skill.level
-					mod2.modifier.damage_factor = this.unit.damage_factor
-
-					simulation:queue_insert_entity(mod2)
 				end
 
 				if SU.y_hero_animation_wait(this) then
@@ -714,7 +716,7 @@ local function hero_lucerna_update(this, store)
 
 		if not this.health.dead then
 			if ready_to_attack(ranged_attack, store, this.unit.cooldown_factor) then
-				local target = U.find_foremost_enemy(store, this.pos, ranged_attack.min_range, ranged_attack.max_range, nil, ranged_attack.vis_flags, ranged_attack.vis_bans)
+				local target = U.detect_foremost_enemy_in_range_filter_off(this.pos, ranged_attack.max_range, ranged_attack.vis_flags, ranged_attack.vis_bans)
 
 				if target then
 					local an, af = U.animation_name_facing_point(this, ranged_attack.animation, target.pos)
