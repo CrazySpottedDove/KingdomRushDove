@@ -4262,6 +4262,15 @@ tt = RT("tower_miners", "tower")
 AC(tt, "barrack", "attacks", "powers")
 tt.tower.type = "miners"
 tt.tower.price = 300
+tt.tower.price_fn = function(this, store)
+	local count = 0
+	for _, v in pairs(store.towers) do
+		if v.template_name == this.template_name then
+			count = count + 1
+		end
+	end
+	return this.tower.price * (math.sqrt(count + 1))
+end
 tt.tower.menu_offset = v(0, 27)
 tt.info.portrait = "kr6_info_portraits_towers_0034"
 tt.info.fn = scripts.tower_barrack.get_info
@@ -4311,7 +4320,7 @@ tt.gold_generation = {
 }
 tt.total_gold_generated = 0
 tt.gold_threshold = 1800
-tt.beyond_threshold_gold_factor = 0.4
+tt.beyond_threshold_gold_factor = 0.38
 tt.gold_effect_offset = v(0, 68)
 tt.cart_start_offset = v(0, 10)
 tt.render.sprites[1].animated = false

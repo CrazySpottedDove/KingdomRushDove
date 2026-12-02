@@ -405,6 +405,7 @@ tower.block_count = 0
 tower.blocked = nil
 tower.destroy = nil
 tower.holder_id = nil
+tower.price_fn = nil
 tower.spent = 0
 
 local tower_holder = E:register_c("tower_holder")
