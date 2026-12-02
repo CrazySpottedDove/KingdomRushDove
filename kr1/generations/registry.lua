@@ -1,7 +1,6 @@
 -- 世代注册表：generation 的地图、关卡、旗帜、升级与资源全部由各自模块声明。
 -- 插件在初始化时调用 GENS:register(module) 即可加入切换菜单。
 local Registry = require("registry")
-local LEGACY = require("generations.legacy")
 local common = require("kr1.generations.common")
 
 local GENS = Registry.new({
@@ -149,16 +148,12 @@ function GENS:battle_music(name, local_idx)
 	if fn then
 		return fn(local_idx)
 	end
-
-	local global_idx = LEGACY.to_global(name, local_idx)
-
-	return global_idx and string.format("MusicBattle_%02d", global_idx) or nil
 end
 
 --- 准备音乐 sound id。
 ---@param name string
 ---@param local_idx number
----@return string
+---@return string|nil
 function GENS:prep_music(name, local_idx)
 	local module = self:get(name)
 	local fn = module and module.map and module.map.prep_music
@@ -166,10 +161,6 @@ function GENS:prep_music(name, local_idx)
 	if fn then
 		return fn(local_idx)
 	end
-
-	local global_idx = LEGACY.to_global(name, local_idx)
-
-	return global_idx and string.format("MusicBattlePrep_%02d", global_idx) or nil
 end
 
 --- 判定 local 关卡是否在当前世代有效。

@@ -7,7 +7,6 @@ local signal = require("lib.hump.signal")
 require("lib.klua.string")
 
 local GENS = require("generations.registry")
-local LEGACY = require("generations.legacy")
 local version = require("version")
 
 local sio = require("all.storage_io_generic")
@@ -22,6 +21,31 @@ storage.SLOT_FILE_FMT = "slot_%d.lua"
 storage.SLOT_DIR_FMT = "slot_%d"
 storage.SLOT_META_FILE = "meta.lua"
 storage.SLOT_SCHEMA_VERSION = 3
+
+-- v1 单文件存档使用的旧全局关卡号范围，仅迁移时读取。
+local SLOT_V1_GENERATIONS = {
+	[1] = "kr1",
+	[2] = "kr2",
+	[3] = "kr3",
+	[5] = "kr5",
+	[6] = "kr6"
+}
+
+local SLOT_V1_LEVEL_RANGES = {{"kr1", 1, 26, 1}, {"kr1", 1000, 1000, 27}, {"kr2", 27, 48, 1}, {"kr3", 49, 70, 1}, {"kr5", 101, 140, 1}, {"kr6", 201, 221, 1}}
+
+--- v1 旧全局关卡号 -> (gen_id, local_idx)。
+---@param global_idx number
+---@return string|nil
+---@return number|nil
+local function slot_v1_ref(global_idx)
+	for _, range in ipairs(SLOT_V1_LEVEL_RANGES) do
+		if global_idx >= range[2] and global_idx <= range[3] then
+			return range[1], range[4] + global_idx - range[2]
+		end
+	end
+
+	return nil, nil
+end
 
 local SETTINGS_PARAMS = {
 	"fps",
@@ -338,7 +362,7 @@ function storage:ensure_slot_v2(input, idx)
 
 		for key, value in pairs(old_levels) do
 			local global_idx = tonumber(key)
-			local gen_id, local_idx = LEGACY.to_ref(global_idx)
+			local gen_id, local_idx = slot_v1_ref(global_idx)
 
 			if gen_id then
 				input.levels[gen_id] = input.levels[gen_id] or {}
@@ -346,7 +370,8 @@ function storage:ensure_slot_v2(input, idx)
 			end
 		end
 
-		local last_gen_id = LEGACY.to_gen_id(input.last_generation or 1)
+		local last_generation = input.last_generation or 1
+		local last_gen_id = SLOT_V1_GENERATIONS[last_generation] or last_generation
 
 		input.last_generation = last_gen_id
 		input.upgrades = {
@@ -358,7 +383,7 @@ function storage:ensure_slot_v2(input, idx)
 		input.upgrade_list_id = nil
 
 		if input.last_victory then
-			local gen_id, local_idx = LEGACY.to_ref(input.last_victory.level_idx)
+			local gen_id, local_idx = slot_v1_ref(input.last_victory.level_idx)
 
 			if gen_id then
 				input.last_victory.gen_id = gen_id

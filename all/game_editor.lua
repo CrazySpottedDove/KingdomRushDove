@@ -22,7 +22,6 @@ local SU = require("screen_utils")
 local GR = require("grid_db")
 local LU = require("level_utils")
 local GENS = require("generations.registry")
-local LEGACY = require("generations.legacy")
 local GEU = require("game_editor_utils")
 local sys = require("systems")
 local W = require("wave_db")
@@ -585,12 +584,6 @@ end
 ---@param mode number 游戏模式
 ---@param recover boolean? 是否强制恢复至本体内容
 function editor:load_level(gen_id, local_idx, mode, recover)
-	-- 兼容旧的全局关卡号调用：load_level(global_idx, mode, recover)
-	if type(gen_id) == "number" then
-		local legacy_gen, legacy_idx = LEGACY.to_ref(gen_id)
-		gen_id, local_idx, mode, recover = legacy_gen or gen_id, legacy_idx, local_idx, mode
-	end
-
 	if recover then
 		-- 如果是希望恢复至游戏本体内容，优先从游戏目录加载。
 		EDITOR_PATH = "kr1"
@@ -1052,10 +1045,7 @@ function editor:init(screen_w, screen_h, done_callback)
 	self.gui = game_editor_gui
 
 	local level_gen_id = self.args and self.args.gen_id
-	local level_idx = self.args and self.args.level_idx
-	if not level_gen_id and self.args and self.args.level then
-		level_gen_id, level_idx = LEGACY.to_ref(tonumber(self.args.level))
-	end
+	local level_idx = self.args and tonumber(self.args.level_idx or self.args.level)
 	local level_mode = (self.args and self.args.level_mode) or GAME_MODE_CAMPAIGN
 	self:load_level(level_gen_id or "kr1", level_idx or 1, level_mode)
 

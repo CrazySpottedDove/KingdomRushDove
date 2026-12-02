@@ -2,6 +2,10 @@ local common = require("kr1.generations.common")
 local V = require("lib.klua.vector")
 local v = V.v
 
+local function asset_id(local_idx)
+	return 100 + local_idx
+end
+
 return common.standard({
 	name = "kr5",
 	resource_root = "kr1/generations/kr5",
@@ -16,6 +20,15 @@ return common.standard({
 	encyclopedia_entries = require("kr1.generations.kr5.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr5.notifications"),
 	ranges = {{1, 16}, {17, 19}, {20, 22}, {23, 27}, {28, 30}, {31, 35}, {36, 40}},
+	thumb_key = function(local_idx)
+		return string.format("stage_thumbs_%04d", asset_id(local_idx))
+	end,
+	battle_music = function(local_idx)
+		return string.format("MusicBattle_%02d", asset_id(local_idx))
+	end,
+	prep_music = function(local_idx)
+		return string.format("MusicBattlePrep_%02d", asset_id(local_idx))
+	end,
 	map_animation_transform = {
 		offset = v(0, 0)
 	},
