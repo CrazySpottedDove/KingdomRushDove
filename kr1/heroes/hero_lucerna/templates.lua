@@ -856,7 +856,7 @@ tt.sound_events.hit_water = "RTWaterExplosion"
 tt = RT("hero_lucerna_fear_run", "fx")
 tt.render.sprites[1].anchor = v(0.5, 0.14)
 tt.render.sprites[1].name = "Lucerna_run"
-tt.render.sprites[1].z = Z_OBJECTS + 1
+tt.render.sprites[1].z = Z_EFFECTS
 
 tt = RT("fx_lucerna_levelup", "fx")
 tt.render.sprites[1].anchor = v(0.5, 0.04)
@@ -926,6 +926,7 @@ tt.render.sprites[1].hidden = true
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].offset = v(0, -38)
 tt.render.sprites[1].prefix = "Lucerna_totemDecal"
+tt.render.sprites[1].z = Z_DECALS
 tt.render.sprites[2] = CC("sprite")
 tt.render.sprites[2].anchor.y = 0.04
 tt.render.sprites[2].animated = true
