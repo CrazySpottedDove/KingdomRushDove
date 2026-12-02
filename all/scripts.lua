@@ -3315,7 +3315,7 @@ function scripts.missile.update(this, store)
 			local dradius = b.damage_radius
 			for i = 1, #enemies do
 				local enemy = enemies[i]
-				local d = SU.create_bullet_damage_without_pops(b, enemy.id, this.id)
+				local d = SU.create_bullet_damage_without_pops_and_value(b, enemy.id, this.id)
 
 				if UP:get_upgrade("engineer_efficiency") then
 					d.value = dmax

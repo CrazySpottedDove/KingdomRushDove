@@ -4,7 +4,6 @@
 			"type": "format",
 			"directory": ".",
 			"exclude": [
-				"_assets/kr1-desktop/images/fullhd",
 				"_assets/kr1-desktop/sounds",
 				"_assets/kr1-desktop/pixel_art",
 				"kr1/data/exoskeletons",
@@ -25,10 +24,6 @@
 				"kr1/generations/kr5/data",
 				"kr1/generations/kr6/data"
 			]
-		},
-		{
-			"type": "compress",
-			"directory": "_assets/kr1-desktop/images/fullhd"
 		},
 		{
 			"type": "compress",
