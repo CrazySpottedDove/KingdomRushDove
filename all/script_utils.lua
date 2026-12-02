@@ -670,7 +670,8 @@ end
 ---@param time number 延迟时间
 ---@return nil
 function SU.delay_attack(store, attack, time)
-	attack.ts = store.tick_ts - attack.cooldown + time - 1e-06
+	-- attack.ts = store.tick_ts - attack.cooldown + time - 1e-06
+	attack.ts = attack.ts + time
 end
 
 ---插入精灵
