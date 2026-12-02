@@ -4264,12 +4264,13 @@ tt.tower.type = "miners"
 tt.tower.price = 300
 tt.tower.price_fn = function(this, store)
 	local count = 0
+	local price = this.tower.price
 	for _, v in pairs(store.towers) do
 		if v.template_name == this.template_name then
 			count = count + 1
 		end
 	end
-	return this.tower.price * (math.sqrt(count + 1))
+	return price * (0.15 * count + 1)
 end
 tt.tower.menu_offset = v(0, 27)
 tt.info.portrait = "kr6_info_portraits_towers_0034"
@@ -4298,6 +4299,16 @@ tt.powers.skill_b.visuals = {"decal_miners_skill_b", "decal_miners_skill_b_floor
 tt.powers.skill_c = CC("power")
 tt.powers.skill_c.price_base = 250
 tt.powers.skill_c.price_inc = 100
+tt.powers.skill_c.price_fn = function(this, store)
+	local count = 0
+	local price = this.powers.skill_c.level == 0 and this.powers.skill_c.price_base or this.powers.skill_c.price_inc
+	for _, v in pairs(store.towers) do
+		if v.template_name == this.template_name and v ~= this then
+			count = count + v.powers.skill_c.level
+		end
+	end
+	return price * (0.06 * count + 1)
+end
 tt.powers.skill_c.max_level = 3
 tt.powers.skill_c.gold_factor = {1, 1.4, 1.8}
 tt.attacks.range = 500
