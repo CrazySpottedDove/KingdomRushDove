@@ -16,7 +16,6 @@ local UPGR = require("kr1.upgrades")
 local HEROES = require("heroes.registry")
 local SPELLS = require("spell_system")
 local GENS = require("generations.registry")
-local LEGACY = require("generations.legacy")
 local LU = require("level_utils")
 local WAVE_DB = require("wave_db")
 local V = require("lib.klua.vector")
@@ -3854,7 +3853,6 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 	self.gen_id = gen_id
 	self.gen = GENS:get(gen_id)
 
-	local legacy_level_num = LEGACY.to_global(gen_id, level_num)
 	self.level_data = self.gen.map.level_data and self.gen.map.level_data[level_num] or {}
 
 	self.back = KImageView:new("levelSelect_background")
@@ -3886,8 +3884,6 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 
 	if self.gen.map.thumb_key then
 		thumb_key = self.gen.map.thumb_key(level_num)
-	elseif legacy_level_num then
-		thumb_key = string.format("stage_thumbs_%04i", legacy_level_num)
 	else
 		thumb_key = GENS:level_thumb_key(gen_id, level_num)
 	end
@@ -3953,7 +3949,7 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 	local ctx = {
 		gen_id = gen_id,
 		local_idx = level_num,
-		level_num = legacy_level_num,
+		level_num = level_num,
 		level_data = self.level_data,
 		slot_data = slot_data or {},
 		stars = stars

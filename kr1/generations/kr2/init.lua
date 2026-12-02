@@ -1,5 +1,9 @@
 local common = require("kr1.generations.common")
 
+local function asset_id(local_idx)
+	return 26 + local_idx
+end
+
 return common.standard({
 	name = "kr2",
 	resource_root = "kr1/generations/kr2",
@@ -14,5 +18,14 @@ return common.standard({
 	encyclopedia_entries = require("kr1.generations.kr2.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr2.notifications"),
 	ranges = {{1, 15}, {16, 18}, {19, 21}, {22}},
+	thumb_key = function(local_idx)
+		return string.format("stage_thumbs_%04d", asset_id(local_idx))
+	end,
+	battle_music = function(local_idx)
+		return string.format("MusicBattle_%02d", asset_id(local_idx))
+	end,
+	prep_music = function(local_idx)
+		return string.format("MusicBattlePrep_%02d", asset_id(local_idx))
+	end,
 	required_textures = {"kr2_screen_map_animations"}
 })

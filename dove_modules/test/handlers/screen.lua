@@ -1,6 +1,5 @@
 -- 场景/地图界面命令。这里集中知道 screen_map 的字段名，
 -- 不把测试命名散回 screen_map 里。
-local LEGACY = require("generations.legacy")
 local storage = require("all.storage")
 local util = require("dove_modules.test.util")
 local screen = {}
@@ -90,18 +89,8 @@ function screen.open_level(harness, args)
 	local gen_id = args.gen_id
 	local level_idx = tonumber(args.level_idx or args.level)
 
-	if not gen_id then
-		local level = tonumber(args.level)
-
-		if not level then
-			error("open_level requires level or gen_id/level_idx")
-		end
-
-		gen_id, level_idx = LEGACY.to_ref(level)
-	end
-
 	if not gen_id or not level_idx then
-		error("cannot resolve level: " .. tostring(args.level))
+		error("open_level requires gen_id and level_idx")
 	end
 
 	ensure_slot()

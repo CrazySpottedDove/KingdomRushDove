@@ -22,7 +22,6 @@ local EXO = require("all.exoskeleton")
 local A = require("animation_db")
 local HEROES = require("heroes.registry")
 local GENS = require("generations.registry")
-local LEGACY = require("generations.legacy")
 local configer = require("dove_modules.configer")
 local network = require("dove_modules.network")
 
@@ -118,10 +117,9 @@ function director:init(params)
 			}
 		elseif params.level then
 			self.next_item_name = "game"
-			local level_gen_id, level_local_idx = LEGACY.to_ref(tonumber(params.level))
 			self.next_item_args = {
-				gen_id = level_gen_id,
-				level_idx = level_local_idx,
+				gen_id = params.gen_id or "kr1",
+				level_idx = tonumber(params.level),
 				level_mode = params.mode and tonumber(params.mode) or GAME_MODE_CAMPAIGN,
 				level_difficulty = params.diff and tonumber(params.diff) or DIFFICULTY_NORMAL
 			}

@@ -26,7 +26,7 @@ WSLg/D3D12 下 `canvas:newImageData()` 可能卡死；`scripts/test/autoplay.sh`
 请求，一行一个 JSON：
 
 ```json
-{"id":1,"cmd":"open_level","args":{"level":1,"mode":1,"difficulty":1}}
+{"id":1,"cmd":"open_level","args":{"gen_id":"kr1","level_idx":1,"mode":1,"difficulty":1}}
 ```
 
 响应：
@@ -80,7 +80,7 @@ WSLg/D3D12 下 `canvas:newImageData()` 可能卡死；`scripts/test/autoplay.sh`
 | 命令 | 参数 | 说明 |
 |---|---|---|
 | `open_map` | `gen_id` | 进入地图 |
-| `open_level` | `level` 或 `gen_id`+`level_idx`，`mode`，`difficulty` | 直接开局 |
+| `open_level` | `gen_id`+`level_idx`，`mode`，`difficulty` | 直接开局 |
 | `open_screen` | `name`，`custom` | 进入任意 director 场景 |
 | `back_to_map` | | 回地图 |
 | `select_generation` | `gen_id` | 切换世代 |
@@ -145,7 +145,7 @@ WSLg/D3D12 下 `canvas:newImageData()` 可能卡死；`scripts/test/autoplay.sh`
 
 ```json
 {"id":1,"cmd":"plugins_load_all"}
-{"id":2,"cmd":"open_level","args":{"level":1,"difficulty":1}}
+{"id":2,"cmd":"open_level","args":{"gen_id":"kr1","level_idx":1,"difficulty":1}}
 {"id":3,"cmd":"run_until","args":{"condition":"game_start","load_timeout_ms":60000}}
 {"id":4,"cmd":"autoplay_start","args":{"build_towers":true,"auto_click":true,"force_boss":true}}
 {"id":5,"cmd":"run_until","args":{"condition":"level_outcome","max_sim_seconds":1800}}

@@ -99,6 +99,10 @@ function mu.parse_args(arg, params)
 		params.level = argv("level")
 	end
 
+	if has_arg("gen") then
+		params.gen_id = argv("gen")
+	end
+
 	if has_arg("locale") then
 		params.locale = argv("locale")
 	end

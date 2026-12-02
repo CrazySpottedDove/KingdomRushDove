@@ -6,7 +6,7 @@
 #   例：scripts/test/autoplay.sh --gen kr6 --level 18
 #
 # 选项：
-#   --gen ID             generation id（如 kr6）
+#   --gen ID             generation id（如 kr6，默认 kr1）
 #   --level N            generation 内的关卡序号（local index）
 #   --mode N             1 campaign / 2 heroic / 3 iron
 #   --difficulty N       难度
@@ -66,6 +66,8 @@ if [[ -z "$LEVEL" ]]; then
 	exit 2
 fi
 
+GEN_ID="${GEN_ID:-kr1}"
+
 TMP_SCRIPT="$(mktemp "${TMPDIR:-/tmp}/krd-autoplay-XXXXXX.jsonl")"
 cleanup() {
 	rm -f "$TMP_SCRIPT"
@@ -88,11 +90,7 @@ if [[ -n "$SPELL_LEVEL" ]]; then
 	START_ARGS="$START_ARGS,\"spell_level\":$SPELL_LEVEL"
 fi
 
-if [[ -n "$GEN_ID" ]]; then
-	OPEN_LEVEL="\"gen_id\":\"$GEN_ID\",\"level_idx\":$LEVEL"
-else
-	OPEN_LEVEL="\"level\":$LEVEL"
-fi
+OPEN_LEVEL="\"gen_id\":\"$GEN_ID\",\"level_idx\":$LEVEL"
 
 {
 	echo "{\"id\":0,\"cmd\":\"plugins_load_all\"}"
