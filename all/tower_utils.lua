@@ -73,6 +73,38 @@ function tower_utils.destroy_tower(store, e)
 	restore_tower_holder(store, e)
 end
 
+--- 计算升级 / 解封到 upgrade_to 需要支付的金币，显示与实扣共用
+---@param store table game.store
+---@param entity table 当前塔实体
+---@param upgrade_to string 目标模板名
+---@return integer
+function tower_utils.get_upgrade_price(store, entity, upgrade_to)
+	local target = E:get_template(upgrade_to)
+
+	if target.tower.type == "build_animation" then
+		target = E:get_template(target.build_name)
+	end
+
+	local price = target.tower.price
+
+	if target.tower.price_fn then
+		price = target.tower.price_fn(target, store)
+	end
+
+	if entity.tower.type == "build_animation" then
+		price = 0
+	elseif entity.tower_holder and entity.tower_holder.unblock_price > 0 then
+		price = entity.tower_holder.unblock_price
+	end
+
+	if entity.tower.upgrade_price_multiplier then
+		price = math.ceil(price * entity.tower.upgrade_price_multiplier)
+		price = math.floor(price / 10) * 10
+	end
+
+	return math.floor(price)
+end
+
 --- 升级 / 解封防御塔为 upgrade_to 指定的模板
 ---@param store table game.store
 ---@param e table 塔实体
@@ -106,22 +138,7 @@ function tower_utils.upgrade_tower(store, e, upgrade_to)
 	simulation:queue_remove_entity(e)
 	signal.emit("tower-upgraded", ne, e)
 
-	local price = ne.tower.price
-
-	if ne.tower.type == "build_animation" then
-		local bt = E:get_template(ne.build_name)
-
-		price = bt.tower.price
-	elseif e.tower.type == "build_animation" then
-		price = 0
-	elseif e.tower_holder and e.tower_holder.unblock_price > 0 then
-		price = e.tower_holder.unblock_price
-	end
-
-	if e.tower.upgrade_price_multiplier then
-		price = math.ceil(price * e.tower.upgrade_price_multiplier)
-		price = math.floor(price / 10) * 10
-	end
+	local price = tower_utils.get_upgrade_price(store, e, upgrade_to)
 
 	store.player_gold = store.player_gold - price
 
@@ -221,6 +238,21 @@ function tower_utils.upgrade_tower(store, e, upgrade_to)
 			f(ne, store)
 		end
 	end
+end
+
+--- 计算技能升级到下一级需要支付的金币，显示与实扣共用
+---@param entity table 防御塔实体
+---@param power table 技能组件
+---@param store table game.store
+---@return integer
+function tower_utils.get_power_price(entity, power, store)
+	local price = power.level == 0 and power.price_base or power.price_inc
+
+	if power.price_fn then
+		price = power.price_fn(entity, store)
+	end
+
+	return math.floor(price)
 end
 
 ---设置技能等级：初始化完成后立即调用 on_power_upgrade，否则先记 changed 等脚本初始化时统一应用

@@ -8470,7 +8470,9 @@ function TowerMenu:update(dt)
 					c:enable()
 				end
 			elseif c.item_props.action == "tw_upgrade" then
-				local price = tonumber(c.price_tag.text)
+				local price = TU.get_upgrade_price(store, e, c.item_props.action_arg)
+
+				c.price_tag.text = tostring(price)
 
 				if price > store.player_gold then
 					c:disable()
@@ -8478,14 +8480,14 @@ function TowerMenu:update(dt)
 					c:enable()
 				end
 			elseif c.item_props.action == "tw_unblock" then
-				if e.tower_holder.unblock_price > store.player_gold then
+				if TU.get_upgrade_price(store, e, e.tower.terrain_style) > store.player_gold then
 					c:disable()
 				else
 					c:enable()
 				end
 			elseif c.item_props.action == "upgrade_power" then
 				local power = e.powers[c.item_props.action_arg]
-				local price = power.level == 0 and power.price_base or power.price_inc
+				local price = TU.get_power_price(e, power, store)
 
 				if price > store.player_gold and power.level < power.max_level then
 					c:disable()
@@ -8852,6 +8854,7 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 
 		if power.level < power.max_level then
 			local store = game_gui.game.store
+			local spent = TU.get_power_price(entity, power, store)
 
 			TU.set_power_level(store, entity, item.action_arg, power.level + 1)
 
@@ -8864,14 +8867,6 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 
 				button.ufx.hidden = false
 				button.ufx.ts = 0
-			end
-
-			local spent
-
-			if power.level == 1 then
-				spent = power.price_base
-			else
-				spent = power.price_inc
 			end
 
 			store.player_gold = store.player_gold - spent
@@ -9426,27 +9421,9 @@ function TowerMenuButton:initialize(item, entity)
 	local price_tag
 
 	if item.action == "tw_upgrade" then
-		local nt = E:get_template(item.action_arg)
-
-		if nt.build_name then
-			nt = E:get_template(nt.build_name)
-		end
-
-		local price = nt.tower.price
-
-		if nt.tower.price_fn then
-			price = nt.tower.price_fn(nt, simulation.store)
-		end
-
-		if entity.tower.upgrade_price_multiplier then
-			price = math.ceil(price * entity.tower.upgrade_price_multiplier)
-		end
-
-		price = math.floor(price)
-
-		price_tag = tostring(price)
+		price_tag = tostring(TU.get_upgrade_price(simulation.store, entity, item.action_arg))
 	elseif item.action == "tw_unblock" then
-		price_tag = tostring(entity.tower_holder.unblock_price)
+		price_tag = tostring(TU.get_upgrade_price(simulation.store, entity, entity.tower.terrain_style))
 	elseif item.action == "upgrade_power" then
 		local power = entity.powers[item.action_arg]
 
@@ -9455,9 +9432,7 @@ function TowerMenuButton:initialize(item, entity)
 			log.error("Power not found for action_arg %s, entity %s", item.action_arg, entity.template_name)
 		end
 
-		local price = power.level == 0 and power.price_base or power.price_inc
-
-		price_tag = tostring(price)
+		price_tag = tostring(TU.get_power_price(entity, power, simulation.store))
 	elseif item.action == "tw_buy_soldier" then
 		local nt = E:get_template(item.action_arg)
 

@@ -1,1 +1,1 @@
-return {{date="2026-12-02",author="CrazySpottedDove",message="fix: 修复卢塞尔纳的一处空判定问题"},{date="2026-12-02",author="CrazySpottedDove",message="balance: 略微下调矿工的长线收益,并使矿工的造价随矿工数量的增加而增加"}}
+return {{date="2026-12-02",author="CrazySpottedDove",message="fix: 修复卢塞尔纳的一处空判定问题"},{date="2026-12-02",author="CrazySpottedDove",message="balance: 略微下调矿工的长线收益,并使矿工的造价随矿工数量的增加而增加"},{date="2026-12-02",author="CrazySpottedDove",message="feat&balance: 统一防御塔价格/技能价格路径,开放自定义价格函数,并再次调整矿工技能的动态价格"}}
