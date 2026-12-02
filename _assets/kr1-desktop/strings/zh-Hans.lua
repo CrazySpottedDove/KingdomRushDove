@@ -207,7 +207,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -3394,7 +3394,7 @@ return {
 	HERO_ROOM_LUCERNA_DAMNED_CREW_NAME = "咒诅船员",
 	HERO_ROOM_LUCERNA_FIRE_AT_WILL_DESC = "%$ cooldown_str((T('hero_lucerna')).timed_attacks.list[2].cooldown) %$卢塞尔娜沿路径倾泻%$ ((T('hero_lucerna')).hero.skills.fire_at_will).count[(levels(((T('hero_lucerna')).hero.skills.fire_at_will)))] %$发炮弹，每发对范围内敌人造成%$ damage_str(((T('hero_lucerna')).hero.skills.fire_at_will).damage_config[(levels(((T('hero_lucerna')).hero.skills.fire_at_will)))],((T('hero_lucerna')).hero.skills.fire_at_will).damage_config[(levels(((T('hero_lucerna')).hero.skills.fire_at_will)))],(T('ability_lucerna')).bullet.damage_type) %$。",
 	HERO_ROOM_LUCERNA_FIRE_AT_WILL_NAME = "火力全开",
-	HERO_ROOM_LUCERNA_PASSIVE_DESC = "卢塞尔娜可以传送到附近的路径上。",
+	HERO_ROOM_LUCERNA_PASSIVE_DESC = "卢塞尔娜可传送到较远位置。",
 	HERO_ROOM_LUCERNA_PASSIVE_NAME = "幽灵幻影",
 	HERO_ROOM_LUCERNA_PIRATES_PILLAGE_DESC = "卢塞尔娜的普通攻击命中敌人时，有%$ ((T('hero_lucerna')).hero.skills.pirates_pillage).rate[(levels(((T('hero_lucerna')).hero.skills.pirates_pillage)))]%$%的几率获得3枚金币。",
 	HERO_ROOM_LUCERNA_PIRATES_PILLAGE_NAME = "海盗劫掠",

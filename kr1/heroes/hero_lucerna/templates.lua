@@ -1149,30 +1149,30 @@ tt.timed_attacks.list[3].sound = "hero_lucerna_scare"
 tt.timed_attacks.list[3].vis_bans = 0
 tt.timed_attacks.list[3].vis_flags = bor(F_RANGED, F_SCARE)
 
-tt.hero.level_stats.hp_max = {384, 414, 444, 474, 504, 534, 564, 594, 624, 654}
+tt.hero.level_stats.hp_max = {354, 384, 414, 444, 474, 504, 534, 564, 594, 624}
 tt.hero.level_stats.armor = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 tt.hero.level_stats.magic_armor = {0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13}
-tt.hero.level_stats.ranged_damage_max = {26, 29, 32, 36, 39, 42, 46, 49, 54, 57}
-tt.hero.level_stats.ranged_damage_min = {15, 17, 21, 23, 25, 27, 31, 33, 35, 37}
+tt.hero.level_stats.ranged_damage_max = {23, 26, 29, 32, 36, 39, 42, 46, 49, 54}
+tt.hero.level_stats.ranged_damage_min = {13, 15, 17, 21, 23, 25, 27, 31, 33, 35}
 
 tt.hero.skills.scurvy_vissage = CC("hero_skill")
 tt.hero.skills.scurvy_vissage.damage_duration = {3, 4, 5}
 tt.hero.skills.scurvy_vissage.duration = {1.5, 2, 2.5}
 tt.hero.skills.scurvy_vissage.xp_gain = {240, 480, 720}
 tt.hero.skills.scurvy_vissage.xp_level_steps = {
-	[4] = 1,
-	[7] = 2,
-	[10] = 3
-}
-
-tt.hero.skills.fire_at_will = CC("hero_skill")
-tt.hero.skills.fire_at_will.count = {6, 7, 8}
-tt.hero.skills.fire_at_will.damage_config = {40, 60, 80}
-tt.hero.skills.fire_at_will.xp_gain = {120, 240, 360}
-tt.hero.skills.fire_at_will.xp_level_steps = {
 	[3] = 1,
 	[6] = 2,
 	[9] = 3
+}
+
+tt.hero.skills.fire_at_will = CC("hero_skill")
+tt.hero.skills.fire_at_will.count = {6, 8, 10}
+tt.hero.skills.fire_at_will.damage_config = {40, 60, 80}
+tt.hero.skills.fire_at_will.xp_gain = {120, 240, 360}
+tt.hero.skills.fire_at_will.xp_level_steps = {
+	[2] = 1,
+	[5] = 2,
+	[8] = 3
 }
 
 tt.hero.skills.damned_crew = CC("hero_skill")
@@ -1185,11 +1185,12 @@ tt.hero.skills.damned_crew.xp_level_steps = {
 }
 
 tt.hero.skills.pirates_pillage = CC("hero_skill")
-tt.hero.skills.pirates_pillage.rate = {0.1, 0.25, 0.4}
+tt.hero.skills.pirates_pillage.rate = {0.1, 0.2, 0.3, 0.4}
 tt.hero.skills.pirates_pillage.xp_level_steps = {
-	[3] = 1,
-	[6] = 2,
-	[9] = 3
+	[1] = 1,
+	[4] = 2,
+	[7] = 3,
+	[10] = 4
 }
 
 tt.hero.skills.ultimate = CC("hero_skill")
