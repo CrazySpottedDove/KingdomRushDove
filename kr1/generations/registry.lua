@@ -4,7 +4,7 @@ local Registry = require("registry")
 local common = require("kr1.generations.common")
 
 local GENS = Registry.new({
-	module_names = {"kr1.generations.kr1.init", "kr1.generations.kr2.init", "kr1.generations.kr3.init", "kr1.generations.kr5.init", "kr1.generations.kr6.init", "kr1.generations.custom.init"},
+	module_names = {"kr1.generations.kr1.init", "kr1.generations.kr2.init", "kr1.generations.kr3.init", "kr1.generations.kr4.init", "kr1.generations.kr5.init", "kr1.generations.kr6.init", "kr1.generations.custom.init"},
 	sort_fn = function(a, b)
 		local ao = a.order or math.huge
 		local bo = b.order or math.huge
