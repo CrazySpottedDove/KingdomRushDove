@@ -3,9 +3,7 @@ local E = require("entity_db")
 local tt = E:register_t("decal_stage_150_light", "decal_scripted")
 tt.render.sprites[1].name = "stage_150_light_0001"
 tt.render.sprites[1].animated = false
-tt.render.sprites[1].z = Z_OBJECTS
--- TODO: 修正这些decal的坐标,然后改为显示
-tt.render.sprites[1].hidden = true
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
 tt.main_script.insert = function(this, store)
 	this.light_phase = math.random() * math.pi * 2
 	this.light_speed = math.pi * 2 / (1.5 + math.random() * 1.5)

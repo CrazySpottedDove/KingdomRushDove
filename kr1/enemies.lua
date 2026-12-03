@@ -16254,7 +16254,6 @@ tt.render.sprites[1].angles_custom = {
 }
 tt.render.sprites[1].offset.y = 15
 tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].is_shadow = true
 tt.render.sprites[2].animated = false
 tt.render.sprites[2].name = "human_woodcutter_shadow"
 tt.render.sprites[2].anchor = v(0.5, 0.2)
@@ -16288,7 +16287,6 @@ tt.render.sprites[1].angles_custom = {
 }
 tt.render.sprites[1].offset.y = 15
 tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].is_shadow = true
 tt.render.sprites[2].animated = false
 tt.render.sprites[2].name = "human_worker_shadow"
 tt.render.sprites[2].anchor = v(0.5, 0.2)
