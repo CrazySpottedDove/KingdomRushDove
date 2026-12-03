@@ -1665,6 +1665,11 @@ function screen_map:keypressed(key, isrepeat)
 			hide_others()
 			self:change_generation("kr3")
 		end
+	elseif key == "4" then
+		if self.gen_id ~= "kr4" then
+			hide_others()
+			self:change_generation("kr4")
+		end
 	elseif key == "5" then
 		if self.gen_id ~= "kr5" then
 			hide_others()

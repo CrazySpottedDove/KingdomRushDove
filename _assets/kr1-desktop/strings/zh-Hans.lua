@@ -207,7 +207,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -1981,6 +1981,12 @@ return {
 	ENEMY_HOG_INVADER_DESCRIPTION = "粗鄙且肮脏的乌合之众。是野兽军团的主力。",
 	ENEMY_HOG_INVADER_EXTRA = "－低血量",
 	ENEMY_HOG_INVADER_NAME = "猪头兵",
+	ENEMY_HUMAN_WOODCUTTER_DESCRIPTION = "没有他们砍不倒的树。可以说他们的伐木技术斧与伦比。",
+	ENEMY_HUMAN_WOODCUTTER_EXTRA = "- 低伤害\n- 速度慢",
+	ENEMY_HUMAN_WOODCUTTER_NAME = "人类伐木工",
+	ENEMY_HUMAN_WORKER_DESCRIPTION = "体格健壮的挥铲者，无论造东西还是敲敌人的头都十分麻利。",
+	ENEMY_HUMAN_WORKER_EXTRA = "- 低伤害\n- 速度慢",
+	ENEMY_HUMAN_WORKER_NAME = "人类工人",
 	ENEMY_HUNTER_DESCRIPTION = "野蛮人猎人是迅捷的勇士，能射出致命的有毒飞镖。",
 	ENEMY_HUNTER_EXTRA = "- 速度快\n- 远程毒素攻击",
 	ENEMY_HUNTER_NAME = "野蛮人猎人",
@@ -4493,6 +4499,8 @@ return {
 	LEVEL_KR3_022_IRON_UNLOCK = "无弓箭塔\n无德鲁伊塔",
 	LEVEL_KR3_022_MODES_UPGRADES = "等级5最高",
 	LEVEL_KR3_022_TITLE = "污染矿坑",
+	LEVEL_KR4_001_HISTORY = "终于自由了！等不及了，好想回我的防御塔…啥？！我的宝贝塔怎么了？！这是什么鬼东西？！迪纳斯！肯定是那个懒虫国王搞的鬼！但他得瑟不了多久了…",
+	LEVEL_KR4_001_TITLE = "维兹南的塔",
 	LEVEL_KR5_001_HISTORY = "数月以来，我们在南方森林中搜寻，却始终没能成功找到迪纳斯国王的踪迹。这期间，我们与自然之灵——树灵结为了朋友，并遇到了他们不太友善的邻居——野兽族，它们一见到我们就不断袭击。\n我们必须尽快结束这场战斗，好继续寻找国王。",
 	LEVEL_KR5_001_TITLE = "树之海洋",
 	LEVEL_KR5_002_HISTORY = "保持警惕，消息通过仙灵传到了我们这里！森林之心正遭受攻击！我们必须回去帮助树灵。一些黑暗大军的部队会与我们一起加入战场，要时刻保持警惕。目前我们可能同舟共济，但情况随时可能发生改变。",
@@ -4710,6 +4718,7 @@ return {
 	MAP_UI_GEN_1 = "一代",
 	MAP_UI_GEN_2 = "二代",
 	MAP_UI_GEN_3 = "三代",
+	MAP_UI_GEN_4 = "四代",
 	MAP_UI_GEN_5 = "五代",
 	MAP_UI_GEN_6 = "六代",
 	MAP_UI_GEN_PLUGIN = "插件地图",

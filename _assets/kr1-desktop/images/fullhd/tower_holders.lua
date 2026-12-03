@@ -950,5 +950,167 @@ return {
 		f_quad = {1112, 0, 136, 90},
 		size = {134, 99},
 		trim = {0, 3, 0, 0}
+	},
+	["build_terrain_0037"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {2, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0037_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {194, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0037_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0038"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {386, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0038_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {578, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0038_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0039"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {770, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0039_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {962, 2, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0039_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0040"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {2, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0040_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {194, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0040_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0041"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {386, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0041_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {578, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0041_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0042"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {770, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0042_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {962, 146, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0042_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0043"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {2, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0043_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {194, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0043_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0044"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {386, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0044_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {578, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0044_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0045"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {770, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0045_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 432},
+		f_quad = {962, 290, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0045_over"},
+		ref_scale = 768 / 1080
 	}
 }

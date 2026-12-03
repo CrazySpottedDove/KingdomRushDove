@@ -1,4 +1,69 @@
 return {
+	human_woodcutter_idle = {
+		prefix = "human_woodcutter",
+		from = 1,
+		to = 1
+	},
+	human_woodcutter_walkingRightLeft = {
+		prefix = "human_woodcutter",
+		from = 2,
+		to = 21
+	},
+	human_woodcutter_walkingDown = {
+		prefix = "human_woodcutter",
+		from = 22,
+		to = 41
+	},
+	human_woodcutter_walkingUp = {
+		prefix = "human_woodcutter",
+		from = 42,
+		to = 61
+	},
+	human_woodcutter_attack = {
+		prefix = "human_woodcutter",
+		from = 62,
+		to = 79
+	},
+	human_woodcutter_death = {
+		prefix = "human_woodcutter",
+		from = 80,
+		to = 99
+	},
+	human_worker_idle = {
+		prefix = "human_worker",
+		from = 1,
+		to = 1
+	},
+	human_worker_walkingRightLeft = {
+		prefix = "human_worker",
+		from = 2,
+		to = 21
+	},
+	human_worker_walkingDown = {
+		prefix = "human_worker",
+		from = 22,
+		to = 41
+	},
+	human_worker_walkingUp = {
+		prefix = "human_worker",
+		from = 42,
+		to = 61
+	},
+	human_worker_attack = {
+		prefix = "human_worker",
+		from = 62,
+		to = 81
+	},
+	human_worker_death = {
+		prefix = "human_worker",
+		from = 82,
+		to = 101
+	},
+	stage_150_light = {
+		prefix = "stage_150_light",
+		from = 1,
+		to = 4
+	},
 	aspectofsol_hit_fuerte_run = {
 		prefix = "aspectofsol_hit_fuerte",
 		to = 6,

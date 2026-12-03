@@ -2365,5 +2365,950 @@ return {
 		f_quad = {284, 906, 90, 91},
 		size = {112, 92},
 		trim = {11, 0, 11, 1}
+	},
+	["kr4_alert_creep_notxt_0001"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 2, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0001_stage_199"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 2, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0001_stage_200"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 2, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0002"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 2, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0002_stage_199"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 2, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0002_stage_200"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 2, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0003"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 2, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0004"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 2, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0005"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 2, 137, 128},
+		size = {180, 128},
+		trim = {25, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0006"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 2, 137, 128},
+		size = {180, 128},
+		trim = {25, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0007"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 2, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0007_stage_196"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 2, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0008"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 134, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0008_stage_196"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0009"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 134, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0009_stage_196"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0010"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 134, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0011"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 134, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0012"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 134, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0013"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 134, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0013_stage_197"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0014"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0015"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0016"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 134, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0017"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0018"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0019"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0020"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0021"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0022"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0023"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0024"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0025"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0026"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0027"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0028"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 266, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0029"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0030"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0031"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0032"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0033"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0034"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0035"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0036"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0037"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0038"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0039"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0040"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 398, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0041"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 530, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0042"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 530, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0043"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 530, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0044"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 530, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0045"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 530, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0046"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 530, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0047"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 530, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0048"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 530, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0049"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 530, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0050"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 530, 138, 128},
+		size = {180, 128},
+		trim = {25, 0, 17, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0051"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 530, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0051_stage_193"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 530, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0053"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0053_stage_194"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0055"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0055_stage_194"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0056"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0057"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0058"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 662, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0066"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 662, 132, 128},
+		size = {180, 128},
+		trim = {23, 0, 25, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0067"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 662, 132, 128},
+		size = {180, 128},
+		trim = {23, 0, 25, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0068"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 662, 132, 128},
+		size = {180, 128},
+		trim = {23, 0, 25, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0069"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 662, 132, 128},
+		size = {180, 128},
+		trim = {23, 0, 25, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0070"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 662, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0071"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 794, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0072"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 794, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0073"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0074"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0075"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 794, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0075_stage_183"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0076"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0077"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0078"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0079"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0080"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0081"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 794, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0082"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 926, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0083"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 926, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0084"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 926, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0085"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 926, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0086"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0087"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0088"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0089"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0090"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0091"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1298, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0092"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1442, 926, 136, 128},
+		size = {180, 128},
+		trim = {25, 0, 19, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0093"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1586, 926, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0094"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {2, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0095"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {146, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0096"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {290, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0097"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {434, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0098"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {578, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0099"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {722, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0100"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {866, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0101"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1010, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["kr4_alert_creep_notxt_0102"] = {
+		a_name = "gui_notifications-kr4.dds",
+		a_size = {1728, 1188},
+		f_quad = {1154, 1058, 138, 128},
+		size = {180, 128},
+		trim = {24, 0, 18, 0},
+		alias = {},
+		ref_scale = 768 / 1080
 	}
 }
