@@ -1,7 +1,7 @@
 local E = require("entity_db")
 
-local tt = E:register_t("decal_stage_150_light", "decal_scripted")
-tt.render.sprites[1].name = "stage_150_light_0001"
+local tt = E:register_t("decal_stage_kr4_001_light", "decal_scripted")
+tt.render.sprites[1].name = "stage_kr4_001_light_0001"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 tt.main_script.insert = function(this, store)

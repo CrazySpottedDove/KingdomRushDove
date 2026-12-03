@@ -13,10 +13,10 @@ return common.standard({
 	notifications = require("kr1.generations.kr4.notifications"),
 	ranges = {{1}},
 	battle_music = function()
-		return "MusicBattle_150"
+		return "MusicBattle_kr4_001"
 	end,
 	prep_music = function()
-		return "MusicBattlePrep_150"
+		return "MusicBattlePrep_kr4_001"
 	end,
 	required_textures = {"MapBackground_kr4", "kr4_level_thumbs"},
 	required_sounds = {"music_screen_map_kr4"}
