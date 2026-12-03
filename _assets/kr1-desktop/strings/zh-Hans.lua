@@ -207,7 +207,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -1563,6 +1563,9 @@ return {
 	ENEMY_BROODGUARD_DESCRIPTION = "无畏的蜥蜴勇士，身上的伤口能激起战斗的怒火，让他们速度更快。",
 	ENEMY_BROODGUARD_EXTRA = "- 受伤后速度提高",
 	ENEMY_BROODGUARD_NAME = "蜥蜴人护蛋卫士",
+	ENEMY_BRUISER_DESCRIPTION = "守在矮人王国入口的卫兵，负责拦下擅闯者。",
+	ENEMY_BRUISER_EXTRA = "- 生命值低\n- 移动缓慢",
+	ENEMY_BRUISER_NAME = "矮人卫兵",
 	ENEMY_BRUTE_DESCRIPTION = "一种势不可挡的高大爬行动物，挥舞着两条能量鞭！",
 	ENEMY_BRUTE_EXTRA = "- 非常坚韧\n- 范围攻击\n- 速度慢",
 	ENEMY_BRUTE_NAME = "蜥蜴狂战士",
@@ -2547,6 +2550,9 @@ return {
 	ENEMY_VILE_SPAWNER_DESCRIPTION = "恶毒眼巢将漫天魔眼投向敌人，每时每刻都向四面八方监视着敌人。",
 	ENEMY_VILE_SPAWNER_EXTRA = "- 生产小型魔眼",
 	ENEMY_VILE_SPAWNER_NAME = "恶毒眼巢",
+	ENEMY_WARHAMMER_GUARD_DESCRIPTION = "身披盔甲的守门人，用沉重的战锤驱赶闯入者。",
+	ENEMY_WARHAMMER_GUARD_EXTRA = "- 物理护甲\n- 近战伤害较高",
+	ENEMY_WARHAMMER_GUARD_NAME = "战锤守卫",
 	ENEMY_WASP_DESCRIPTION = "这些可怕的生物通常被训练为空中猎手。",
 	ENEMY_WASP_EXTRA = "- 速度平均\n- 飞行",
 	ENEMY_WASP_NAME = "巨型黄蜂",
@@ -4501,6 +4507,10 @@ return {
 	LEVEL_KR3_022_TITLE = "污染矿坑",
 	LEVEL_KR4_001_HISTORY = "终于自由了！等不及了，好想回我的防御塔…啥？！我的宝贝塔怎么了？！这是什么鬼东西？！迪纳斯！肯定是那个懒虫国王搞的鬼！但他得瑟不了多久了…",
 	LEVEL_KR4_001_TITLE = "维兹南的塔",
+	LEVEL_KR4_002_DISCOVERY_DESCRIPTION = "毕尔波找到了隐藏的入口。",
+	LEVEL_KR4_002_DISCOVERY_TITLE = "山中密道",
+	LEVEL_KR4_002_HISTORY = "太好了！我的防御塔终于重现往日的荣光了。是时候出征了！那些矮人可真够傻的，总是一心去找什么宝藏，却不知道我在这儿等着招待他们呢！将官，为了证明你不是个废物，快去统领我的军队，开始侵略吧！",
+	LEVEL_KR4_002_TITLE = "矮人之门",
 	LEVEL_KR5_001_HISTORY = "数月以来，我们在南方森林中搜寻，却始终没能成功找到迪纳斯国王的踪迹。这期间，我们与自然之灵——树灵结为了朋友，并遇到了他们不太友善的邻居——野兽族，它们一见到我们就不断袭击。\n我们必须尽快结束这场战斗，好继续寻找国王。",
 	LEVEL_KR5_001_TITLE = "树之海洋",
 	LEVEL_KR5_002_HISTORY = "保持警惕，消息通过仙灵传到了我们这里！森林之心正遭受攻击！我们必须回去帮助树灵。一些黑暗大军的部队会与我们一起加入战场，要时刻保持警惕。目前我们可能同舟共济，但情况随时可能发生改变。",

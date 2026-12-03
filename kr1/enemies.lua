@@ -16261,6 +16261,55 @@ tt.render.sprites[2].z = Z_DECALS + 1
 tt.sound_events.death = "EnemyDarksteelHammererDeath"
 tt.ui.click_rect = r(-17, 0, 34, 30)
 
+tt = RT("enemy_bruiser", "enemy")
+AC(tt, "melee")
+tt.enemy.gold = 3
+tt.enemy.melee_slot = v(28, 0)
+tt.health.hp_max = 30
+tt.health_bar.offset = v(0, 32)
+tt.info.portrait = "kr4_info_portraits_enemies_0003"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_mixed.update
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_max = 4
+tt.melee.attacks[1].damage_min = 2
+tt.melee.attacks[1].hit_time = fts(8)
+tt.motion.max_speed = 30
+tt.render.sprites[1].prefix = "bruiser"
+tt.render.sprites[1].offset.y = 15
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].name = "bruiser_shadow"
+tt.render.sprites[2].anchor = v(0.5, 0.2)
+tt.render.sprites[2].z = Z_DECALS + 1
+tt.sound_events.death = "EnemyDarksteelHammererDeath"
+tt.ui.click_rect = r(-17, 0, 34, 30)
+
+tt = RT("enemy_warhammer_guard", "enemy")
+AC(tt, "melee")
+tt.enemy.gold = 8
+tt.enemy.melee_slot = v(28, 0)
+tt.health.hp_max = 70
+tt.health.armor = 0.2
+tt.health_bar.offset = v(0, 32)
+tt.info.portrait = "kr4_info_portraits_enemies_0004"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_mixed.update
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_max = 7
+tt.melee.attacks[1].damage_min = 5
+tt.melee.attacks[1].hit_time = fts(8)
+tt.motion.max_speed = 40
+tt.render.sprites[1].prefix = "warhammer_guard"
+tt.render.sprites[1].offset.y = 10
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].name = "warhammer_guard_shadow"
+tt.render.sprites[2].anchor = v(0.5, 0.2)
+tt.render.sprites[2].z = Z_DECALS + 1
+tt.sound_events.death = "EnemyDarksteelHammererDeath"
+tt.ui.click_rect = r(-17, 0, 34, 30)
+
 tt = RT("enemy_human_worker", "enemy")
 AC(tt, "melee")
 tt.enemy.gold = 5

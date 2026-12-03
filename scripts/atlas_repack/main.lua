@@ -19,7 +19,8 @@ local opts = {
 	backup = true,
 	nv = "nvcompress.exe",
 	repack_dds = false,
-	gen_png = false
+	gen_png = false,
+	force_repack = false
 }
 local function parse_args(...)
 	local lists = {...}
@@ -35,6 +36,8 @@ local function parse_args(...)
 						opts.repack_dds = true
 					elseif x == "--gen-png" then
 						opts.gen_png = true
+					elseif x == "--force-repack" then
+						opts.force_repack = true
 					elseif x:match("^%-%-only=") then
 						opts.only = x:match("=(.+)$")
 					elseif x:match("^%-%-limit=") then
@@ -499,7 +502,7 @@ local function main()
 				-- repack（有 PNG 或有 --repack-dds）
 				if ok_phys and #phys > 0 and (png_ok or opts.repack_dds) then
 					local rw, rh, pl = optimize_repack(phys)
-					if rw and rw * rh < cur then
+					if rw and (opts.force_repack or rw * rh < cur) then
 						entry.rw, entry.rh, entry.rpl = rw, rh, pl
 						entry.repack_area = rw * rh
 					end
@@ -513,7 +516,9 @@ local function main()
 				if entry.repack_area and entry.repack_area < best then
 					best = entry.repack_area
 				end
-				if entry.repack_area and entry.repack_area == best then
+				if opts.force_repack and entry.repack_area then
+					entry.mode = "repack"
+				elseif entry.repack_area and entry.repack_area == best then
 					entry.mode = "repack"
 				elseif entry.crop_area and entry.crop_area == best and entry.crop_area < cur then
 					entry.mode = "crop"
