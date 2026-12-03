@@ -2,6 +2,7 @@
 local class = require("middleclass")
 local F = require("lib.klove.font_db")
 local I = require("lib.klove.image_db")
+local SH = require("klove.shader_db")
 local V = require("lib.klua.vector")
 local signal = require("lib.hump.signal")
 local storage = require("all.storage")
@@ -316,6 +317,26 @@ function screen:init(w, h, done_callback)
 		end
 
 		v:on_exit()
+	end
+
+	-- The banner buttons include pieces of the stone background right up to their atlas edges.
+	local shader = SH:get("p_clamp_frame")
+	if shader then
+		local function draw_banner_button(button)
+			local quad = button.image_ss.quad
+			local x, y, w, h = quad:getViewport()
+			local tw, th = quad:getTextureDimensions()
+			local previous = love.graphics.getShader()
+
+			shader:send("uv_bounds", {(x + 0.5) / tw, (y + 0.5) / th, (x + w - 0.5) / tw, (y + h - 0.5) / th})
+			love.graphics.setShader(shader)
+			KImageButton._draw_self(button)
+			love.graphics.setShader(previous)
+		end
+
+		for _, button in ipairs({show_slots, show_options, show_credits}) do
+			button._draw_self = draw_banner_button
+		end
 	end
 
 	local delete_view = window:get_child_by_id("delete_view")
