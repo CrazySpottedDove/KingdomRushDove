@@ -5243,6 +5243,7 @@ return {
 	PLUGIN_MGR_MD_MEMBER_GONE = "（已下架）",
 	PLUGIN_MGR_MD_MEMBER_LIST = "## 成员列表",
 	PLUGIN_MGR_MD_MEMBER_META = "（%s%s）",
+	PLUGIN_MGR_META_DOWNLOAD_SIZE = "  大小:%s",
 	PLUGIN_MGR_META_PACK = "v%s · 成员:%s · 下载:%s · 作者:%s",
 	PLUGIN_MGR_META_PLUGIN_AUTHOR = "%s v%s  作者: %s",
 	PLUGIN_MGR_META_STORE_ITEM = "v%s  下载:%s  作者:%s",

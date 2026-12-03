@@ -5240,6 +5240,7 @@ return {
 	PLUGIN_MGR_MD_MEMBER_GONE = " (delisted)",
 	PLUGIN_MGR_MD_MEMBER_LIST = "## Member List",
 	PLUGIN_MGR_MD_MEMBER_META = " (%s%s)",
+	PLUGIN_MGR_META_DOWNLOAD_SIZE = "  Size: %s",
 	PLUGIN_MGR_META_PACK = "v%s · Members: %s · Downloads: %s · Author: %s",
 	PLUGIN_MGR_META_PLUGIN_AUTHOR = "%s v%s  Author: %s",
 	PLUGIN_MGR_META_STORE_ITEM = "v%s  Downloads: %s  Author: %s",
