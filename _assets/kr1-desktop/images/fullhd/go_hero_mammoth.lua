@@ -6,7 +6,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {265, 1507, 155, 113},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_2"] = {
@@ -16,7 +16,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {265, 1622, 155, 101},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_3"] = {
@@ -26,7 +26,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {645, 559, 152, 97},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_4"] = {
@@ -36,7 +36,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {675, 658, 150, 91},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_5"] = {
@@ -46,7 +46,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {799, 559, 145, 89},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_6"] = {
@@ -56,7 +56,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1721, 109, 80},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_7"] = {
@@ -66,7 +66,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {782, 951, 99, 71},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_8"] = {
@@ -76,7 +76,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {619, 1042, 88, 65},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_9"] = {
@@ -86,7 +86,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {304, 891, 80, 54},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_10"] = {
@@ -96,7 +96,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {483, 1553, 75, 43},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["ass_Mammoth_death_out_11"] = {
@@ -106,7 +106,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {569, 1673, 90, 17},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_ancestral_force_dash"] = {
@@ -116,7 +116,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 346, 289, 227},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_ancestral_force_dash_2"] = {
@@ -126,7 +126,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 575, 274, 223},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_ancestral_force_dash_3"] = {
@@ -136,7 +136,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1513, 142, 206},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_ancestral_force_dash_4"] = {
@@ -146,7 +146,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {289, 952, 52, 112},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_1"] = {
@@ -156,7 +156,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {852, 1253, 46, 43},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_1_ancestralforce_1"] = {
@@ -166,7 +166,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {830, 1403, 46, 47},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_1_attack_3"] = {
@@ -176,7 +176,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {752, 1646, 43, 41},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_1_frenzy_2"] = {
@@ -186,7 +186,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {638, 1598, 46, 53},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2"] = {
@@ -196,7 +196,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {740, 1591, 47, 53},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_ancestralforce_1"] = {
@@ -206,7 +206,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {789, 1591, 47, 53},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_attack_4"] = {
@@ -216,7 +216,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {872, 386, 57, 68},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_attack_5"] = {
@@ -226,7 +226,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {506, 1110, 57, 71},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_attack_6"] = {
@@ -236,7 +236,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {830, 1336, 46, 65},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_c"] = {
@@ -246,7 +246,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {797, 1646, 45, 42},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_death"] = {
@@ -256,7 +256,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {712, 1490, 55, 61},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_frenzy_1"] = {
@@ -266,7 +266,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {604, 1739, 52, 57},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_arm_2_lvl_up"] = {
@@ -276,7 +276,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {855, 1185, 43, 66},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_attack_arm_3"] = {
@@ -286,7 +286,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {883, 951, 65, 35},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_basic_attack_dash_1"] = {
@@ -296,7 +296,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 952, 286, 145},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_basic_attack_dash_2"] = {
@@ -306,7 +306,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1369, 216, 142},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_basic_attack_dash_3"] = {
@@ -316,7 +316,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {789, 1, 149, 133},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_1"] = {
@@ -326,7 +326,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {409, 1110, 95, 68},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_1b"] = {
@@ -336,7 +336,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {412, 325, 224, 131},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_2"] = {
@@ -346,7 +346,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {477, 1337, 89, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_2b"] = {
@@ -356,7 +356,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1233, 230, 134},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_3"] = {
@@ -366,7 +366,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {476, 1262, 91, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_3b"] = {
@@ -376,7 +376,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {410, 743, 221, 128},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_4b"] = {
@@ -386,7 +386,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {292, 346, 118, 178},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_dash_body_5b"] = {
@@ -396,7 +396,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {145, 1513, 118, 156},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_1"] = {
@@ -406,7 +406,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {893, 1683, 50, 42},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_2"] = {
@@ -416,7 +416,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {872, 320, 76, 64},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_3"] = {
@@ -426,7 +426,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {545, 873, 86, 74},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_4"] = {
@@ -436,7 +436,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {381, 1260, 93, 79},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_5"] = {
@@ -446,7 +446,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {409, 1180, 94, 78},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_6"] = {
@@ -456,7 +456,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {383, 1386, 92, 78},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_7"] = {
@@ -466,7 +466,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {381, 1341, 90, 43},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_8"] = {
@@ -476,7 +476,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {838, 1584, 50, 53},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_9"] = {
@@ -486,7 +486,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {686, 1591, 52, 53},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_10"] = {
@@ -496,7 +496,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {302, 1180, 53, 51},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_11"] = {
@@ -506,7 +506,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {894, 1308, 54, 50},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_12"] = {
@@ -516,7 +516,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {764, 1439, 53, 46},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_deathsmoke_13"] = {
@@ -526,7 +526,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {495, 1677, 51, 43},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_back02"] = {
@@ -536,7 +536,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {412, 458, 224, 108},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_back03"] = {
@@ -546,7 +546,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {412, 568, 231, 99},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_back04"] = {
@@ -556,7 +556,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {420, 137, 265, 98},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_back05"] = {
@@ -566,7 +566,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {398, 237, 257, 86},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_back06"] = {
@@ -576,7 +576,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {410, 669, 263, 72},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front01"] = {
@@ -586,7 +586,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {657, 244, 185, 89},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front02"] = {
@@ -596,7 +596,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {420, 1, 367, 134},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front03"] = {
@@ -606,7 +606,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1, 417, 163},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front04"] = {
@@ -616,7 +616,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 166, 395, 178},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front05"] = {
@@ -626,7 +626,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 800, 301, 150},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fall_front06"] = {
@@ -636,7 +636,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {1, 1099, 299, 132},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_fear_rayo_3"] = {
@@ -646,7 +646,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {357, 1207, 22, 18},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_1a"] = {
@@ -656,7 +656,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {505, 1183, 74, 77},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_2a"] = {
@@ -666,7 +666,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {483, 1474, 74, 77},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_3a"] = {
@@ -676,7 +676,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {422, 1601, 71, 78},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_4a"] = {
@@ -686,7 +686,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {569, 1262, 75, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_5a"] = {
@@ -696,7 +696,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {546, 1033, 71, 75},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_6a"] = {
@@ -706,7 +706,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {568, 1337, 74, 75},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_7a"] = {
@@ -716,7 +716,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {495, 1598, 72, 77},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_8a"] = {
@@ -726,7 +726,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {581, 1183, 72, 77},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_9a"] = {
@@ -736,7 +736,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {568, 1414, 74, 74},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frency_fire_10a"] = {
@@ -746,7 +746,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {204, 1725, 70, 76},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_arms_1"] = {
@@ -756,7 +756,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {411, 970, 131, 66},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_1"] = {
@@ -766,7 +766,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {870, 1049, 74, 63},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_2"] = {
@@ -776,7 +776,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {779, 1185, 74, 63},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_3"] = {
@@ -786,7 +786,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {544, 975, 73, 56},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_4"] = {
@@ -796,7 +796,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {560, 1552, 72, 44},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_5"] = {
@@ -806,7 +806,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {779, 1250, 71, 47},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_6"] = {
@@ -816,7 +816,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {383, 1466, 71, 39},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_7"] = {
@@ -826,7 +826,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {422, 1681, 69, 39},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_8"] = {
@@ -836,7 +836,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {789, 1299, 70, 35},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_9"] = {
@@ -846,7 +846,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {711, 980, 69, 33},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_10"] = {
@@ -856,7 +856,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {870, 1520, 66, 24},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fire_end_11"] = {
@@ -866,7 +866,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {686, 1646, 64, 22},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_frenzy_fx_1"] = {
@@ -876,7 +876,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {869, 1776, 28, 23},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_grieta"] = {
@@ -886,7 +886,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {422, 1081, 122, 27},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_hand_death_1"] = {
@@ -896,7 +896,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {547, 1739, 55, 56},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_hand_death_2"] = {
@@ -906,7 +906,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {870, 1114, 73, 66},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head"] = {
@@ -916,7 +916,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {569, 1598, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_death_1"] = {
@@ -926,7 +926,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {711, 1015, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_1"] = {
@@ -936,7 +936,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {710, 1090, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_1_ojos_1"] = {
@@ -946,7 +946,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {710, 1165, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_1_ojos_2"] = {
@@ -956,7 +956,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {646, 1262, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_3"] = {
@@ -966,7 +966,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {477, 1412, 89, 60},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_3_ojos_4"] = {
@@ -976,7 +976,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {559, 1490, 89, 60},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_4"] = {
@@ -986,7 +986,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {779, 1123, 88, 60},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_5"] = {
@@ -996,7 +996,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {619, 980, 90, 60},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_6"] = {
@@ -1006,7 +1006,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {619, 1109, 89, 62},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_7"] = {
@@ -1016,7 +1016,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {780, 1024, 88, 62},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_head_frenzy_8"] = {
@@ -1026,7 +1026,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {644, 1411, 67, 73},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_hit_c1"] = {
@@ -1036,7 +1036,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {861, 1298, 31, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_hit_c2"] = {
@@ -1046,7 +1046,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {912, 805, 32, 39},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_hit_c3"] = {
@@ -1056,7 +1056,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {680, 1550, 30, 39},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_hit_c4"] = {
@@ -1066,7 +1066,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {393, 791, 15, 22},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_hit_decal"] = {
@@ -1076,7 +1076,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {770, 1400, 58, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_hit_light_b_1c"] = {
@@ -1086,7 +1086,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {900, 1182, 48, 48},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_idle"] = {
@@ -1096,7 +1096,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {233, 1233, 146, 153},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_leg"] = {
@@ -1106,7 +1106,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {870, 1546, 57, 34},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_leg_1"] = {
@@ -1116,7 +1116,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {456, 1474, 23, 27},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_leg_2"] = {
@@ -1126,7 +1126,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {658, 1776, 23, 25},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_leg_death_1"] = {
@@ -1136,7 +1136,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {900, 1271, 48, 35},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_leg_death_2"] = {
@@ -1146,7 +1146,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {900, 1232, 48, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1a"] = {
@@ -1156,7 +1156,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {805, 335, 65, 119},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1b"] = {
@@ -1166,7 +1166,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {343, 947, 66, 109},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1c"] = {
@@ -1176,7 +1176,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {422, 1507, 59, 92},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1d"] = {
@@ -1186,7 +1186,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {655, 1173, 52, 75},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1e"] = {
@@ -1196,7 +1196,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {716, 1336, 52, 75},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1f"] = {
@@ -1206,7 +1206,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {713, 1413, 49, 75},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_1g"] = {
@@ -1216,7 +1216,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {867, 1745, 33, 29},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2a"] = {
@@ -1226,7 +1226,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {565, 1110, 52, 71},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2b"] = {
@@ -1236,7 +1236,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {769, 1487, 52, 63},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2c"] = {
@@ -1246,7 +1246,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {844, 1639, 47, 51},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2d"] = {
@@ -1256,7 +1256,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {824, 1543, 44, 39},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2e"] = {
@@ -1266,7 +1266,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {795, 1690, 40, 29},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2f"] = {
@@ -1276,7 +1276,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {890, 1582, 39, 51},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_2g"] = {
@@ -1286,7 +1286,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {876, 1727, 23, 16},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_3a"] = {
@@ -1296,7 +1296,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {837, 1692, 39, 27},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_3b"] = {
@@ -1306,7 +1306,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {795, 1721, 39, 21},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_3c"] = {
@@ -1316,7 +1316,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {835, 1782, 32, 16},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_3d"] = {
@@ -1326,7 +1326,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {910, 937, 30, 12},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_3e"] = {
@@ -1336,7 +1336,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {655, 1250, 29, 10},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_4a"] = {
@@ -1346,7 +1346,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {910, 857, 38, 40},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_4b"] = {
@@ -1356,7 +1356,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {746, 1732, 38, 35},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_4c"] = {
@@ -1366,7 +1366,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {902, 1727, 37, 27},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_4d"] = {
@@ -1376,7 +1376,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {836, 1721, 38, 22},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_legacy_4e"] = {
@@ -1386,7 +1386,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {707, 1775, 37, 17},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lone_wolf_buff_2"] = {
@@ -1396,7 +1396,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {644, 1337, 70, 72},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lone_wolf_circle_red_1"] = {
@@ -1406,7 +1406,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {545, 949, 84, 24},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lone_wolf_light_2"] = {
@@ -1416,7 +1416,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {302, 1066, 39, 99},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lone_wolf_Light_red_1"] = {
@@ -1426,7 +1426,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {715, 1302, 72, 32},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lvl_up_grieta_1"] = {
@@ -1436,7 +1436,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {422, 931, 121, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lvl_up_grieta_2"] = {
@@ -1446,7 +1446,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {548, 1692, 98, 24},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_lvl_up_grietas_3"] = {
@@ -1456,7 +1456,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {411, 1038, 132, 41},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_lvlup_bottom01"] = {
@@ -1466,7 +1466,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {664, 1670, 64, 22},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b1"] = {
@@ -1476,7 +1476,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {276, 1786, 65, 15},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b2"] = {
@@ -1486,7 +1486,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {780, 1088, 88, 33},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b3"] = {
@@ -1496,7 +1496,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {277, 752, 125, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b4"] = {
@@ -1506,7 +1506,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {633, 924, 147, 54},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b5"] = {
@@ -1516,7 +1516,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {276, 1725, 155, 59},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b6"] = {
@@ -1526,7 +1526,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {633, 863, 163, 59},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b7"] = {
@@ -1536,7 +1536,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {393, 873, 150, 56},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b8"] = {
@@ -1546,7 +1546,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {277, 752, 125, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b9"] = {
@@ -1556,7 +1556,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {780, 1088, 88, 33},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_Lvlup_lava_b10"] = {
@@ -1566,7 +1566,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {276, 1786, 65, 15},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_lvlup_part"] = {
@@ -1576,7 +1576,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {289, 1066, 11, 11},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_lvlupcenter"] = {
@@ -1586,7 +1586,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {931, 386, 17, 56},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_lvlupgral"] = {
@@ -1596,7 +1596,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {707, 1732, 37, 41},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mammoth_manito_2_frenzy"] = {
@@ -1606,7 +1606,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {912, 763, 34, 40},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_piedrita1"] = {
@@ -1616,7 +1616,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {771, 1769, 26, 30},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_piedrita2"] = {
@@ -1626,7 +1626,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {799, 1769, 34, 30},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_piedrita3"] = {
@@ -1636,7 +1636,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {746, 1769, 23, 32},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_piedrita4"] = {
@@ -1646,7 +1646,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {902, 1756, 30, 27},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_rayo_fear_2_a"] = {
@@ -1656,7 +1656,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {638, 1653, 24, 18},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_rayo_fear_light_a"] = {
@@ -1666,7 +1666,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {786, 1744, 33, 23},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_shadow"] = {
@@ -1676,7 +1676,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {548, 1718, 80, 19},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_shoulder"] = {
@@ -1686,7 +1686,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {634, 1552, 44, 44},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_shoulder_ancestralforce_1"] = {
@@ -1696,7 +1696,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {823, 1486, 45, 55},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_shoulder_ancestralforce_2"] = {
@@ -1706,7 +1706,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {893, 1635, 47, 46},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_shoulder_ancestralforce_3"] = {
@@ -1716,7 +1716,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {658, 1732, 47, 42},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_taparrabo_1"] = {
@@ -1726,7 +1726,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {819, 1452, 47, 32},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_tierra_1"] = {
@@ -1736,7 +1736,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {357, 1151, 50, 54},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody"] = {
@@ -1746,7 +1746,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {433, 1722, 57, 79},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_ancestralforce_1"] = {
@@ -1756,7 +1756,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {492, 1722, 53, 79},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_dash_1"] = {
@@ -1766,7 +1766,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {712, 1553, 54, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_dash_2"] = {
@@ -1776,7 +1776,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {768, 1553, 54, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_dash_3"] = {
@@ -1786,7 +1786,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {704, 1694, 53, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_dash_4"] = {
@@ -1796,7 +1796,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {648, 1694, 54, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_upperbody_death_2"] = {
@@ -1806,7 +1806,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {343, 1058, 64, 91},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon"] = {
@@ -1816,7 +1816,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {687, 137, 146, 105},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_2"] = {
@@ -1826,7 +1826,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {292, 526, 118, 91},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_3"] = {
@@ -1836,7 +1836,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {304, 791, 87, 98},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_ancestralforce_1"] = {
@@ -1846,7 +1846,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {638, 335, 165, 110},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_ancestralforce_2"] = {
@@ -1856,7 +1856,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {638, 447, 165, 110},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_ancestralforce_6"] = {
@@ -1866,7 +1866,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {633, 751, 165, 110},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_ancestralforce_7"] = {
@@ -1876,7 +1876,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {219, 1388, 162, 117},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mammoth_weapon_lvl_up"] = {
@@ -1886,7 +1886,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {805, 456, 136, 101},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_Mamooth_light_lvl_up_3"] = {
@@ -1896,7 +1896,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {277, 619, 131, 131},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_mamut_decal_buff_glow"] = {
@@ -1906,7 +1906,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {827, 650, 111, 111},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_1"] = {
@@ -1916,7 +1916,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {870, 1468, 58, 50},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_2"] = {
@@ -1926,7 +1926,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {112, 1725, 90, 76},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_3"] = {
@@ -1936,7 +1936,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {844, 230, 100, 88},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_4"] = {
@@ -1946,7 +1946,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {835, 136, 108, 92},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_5"] = {
@@ -1956,7 +1956,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {800, 763, 110, 92},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_6"] = {
@@ -1966,7 +1966,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {800, 857, 108, 92},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_7"] = {
@@ -1976,7 +1976,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {145, 1671, 106, 50},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_8"] = {
@@ -1986,7 +1986,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {770, 1336, 58, 62},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_9"] = {
@@ -1996,7 +1996,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {650, 1486, 60, 62},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_10"] = {
@@ -2006,7 +2006,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {715, 1240, 62, 60},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_11"] = {
@@ -2016,7 +2016,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {883, 988, 63, 59},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_12"] = {
@@ -2026,7 +2026,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {878, 1360, 62, 54},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_deathsmoke_13"] = {
@@ -2036,7 +2036,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {878, 1416, 60, 50},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_piedrita1"] = {
@@ -2046,7 +2046,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {835, 1745, 30, 35},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_piedrita2"] = {
@@ -2056,7 +2056,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {910, 899, 38, 36},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_piedrita3"] = {
@@ -2066,7 +2066,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {381, 1207, 26, 37},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	},
 	["asst_silverwing_raptor_piedrita4"] = {
@@ -2076,7 +2076,7 @@ return {
 		a_size = {949, 1802},
 		f_quad = {759, 1689, 34, 32},
 		alias = {},
-		textureRotated = false,
+
 		ref_scale = 0.707
 	}
 }

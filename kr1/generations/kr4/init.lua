@@ -11,12 +11,15 @@ return common.standard({
 	level_data = require("kr1.generations.kr4.data.level_data"),
 	encyclopedia_entries = require("kr1.generations.kr4.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr4.notifications"),
-	ranges = {{1}},
-	battle_music = function()
-		return "MusicBattle_kr4_001"
+	ranges = {{1, 2}},
+	thumb_key = function(local_idx)
+		return string.format("stage_thumbs_kr4_%04d", local_idx)
 	end,
-	prep_music = function()
-		return "MusicBattlePrep_kr4_001"
+	battle_music = function(local_idx)
+		return local_idx == 1 and "MusicBattle_kr4_001" or "MusicBattle_kr4_002"
+	end,
+	prep_music = function(local_idx)
+		return local_idx == 1 and "MusicBattlePrep_kr4_001" or "MusicBattlePrep_kr4_002"
 	end,
 	required_textures = {"MapBackground_kr4", "kr4_level_thumbs"},
 	required_sounds = {"music_screen_map_kr4"}

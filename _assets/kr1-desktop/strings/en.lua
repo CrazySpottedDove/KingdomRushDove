@@ -204,7 +204,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
 }
 
 return {
@@ -1560,6 +1560,9 @@ return {
 	ENEMY_BROODGUARD_DESCRIPTION = "Fearless lizard-like warriors, their wounds fuel their combat rage, making them faster.",
 	ENEMY_BROODGUARD_EXTRA = "- WALKS FASTER AS IT GETS INJURED",
 	ENEMY_BROODGUARD_NAME = "Saurian Broodguard",
+	ENEMY_BRUISER_DESCRIPTION = "A sentry who keeps watch on the roads into the dwarven kingdom.",
+	ENEMY_BRUISER_EXTRA = "- Low health\n- Slow speed",
+	ENEMY_BRUISER_NAME = "Dwarven Sentry",
 	ENEMY_BRUTE_DESCRIPTION = "Towering, unstoppable angry reptiles armed with energy whips!",
 	ENEMY_BRUTE_EXTRA = "- VERY TOUGH\n- AREA ATTACK\n- SLOW SPEED",
 	ENEMY_BRUTE_NAME = "Saurian Brute",
@@ -2544,6 +2547,9 @@ return {
 	ENEMY_VILE_SPAWNER_DESCRIPTION = "Flinging their many flying eyes over enemies, the Vile Spawners are always watching in every direction.",
 	ENEMY_VILE_SPAWNER_EXTRA = "- Spawns Lesser Eyes",
 	ENEMY_VILE_SPAWNER_NAME = "Vile Spawner",
+	ENEMY_WARHAMMER_GUARD_DESCRIPTION = "An armored gate guard who clears intruders out of the way with his warhammer.",
+	ENEMY_WARHAMMER_GUARD_EXTRA = "- Physical armor\n- Strong melee attacks",
+	ENEMY_WARHAMMER_GUARD_NAME = "Warhammer Guard",
 	ENEMY_WASP_DESCRIPTION = "These fearful creatures are often trained to serve as aerial hunters.",
 	ENEMY_WASP_EXTRA = "- AVERAGE SPEED\n- FLYING",
 	ENEMY_WASP_NAME = "Giant Wasp",
@@ -4498,6 +4504,10 @@ return {
 	LEVEL_KR3_022_TITLE = "Tainted Pit",
 	LEVEL_KR4_001_HISTORY = "Vez’nan returns to his tower to find that King Denas has made himself at home. It’s time to take it back.",
 	LEVEL_KR4_001_TITLE = "Vez’nan’s Tower",
+	LEVEL_KR4_002_DISCOVERY_DESCRIPTION = "Bilbo found the hidden entrance.",
+	LEVEL_KR4_002_DISCOVERY_TITLE = "A Secret in the Stone",
+	LEVEL_KR4_002_HISTORY = "At last, my tower has regained its former glory. It is time to march! Those dwarves are fools, always searching for treasure and never seeing the welcome I have prepared. Commander, prove your worth: lead my army and begin the invasion!",
+	LEVEL_KR4_002_TITLE = "Dwarven Gate",
 	LEVEL_KR5_001_HISTORY = "We have been scouring the southern forests for months unsuccessfully as King Denas is nowhere to be found. In the meantime we befriended the Arboreans, spirits of nature and met their warring neighbors, the Wildbeasts, who keep attacking us on sight.\nLet's get this fight done so we can keep looking for the King.",
 	LEVEL_KR5_001_TITLE = "Sea of Trees",
 	LEVEL_KR5_002_HISTORY = "Be alert, word reached us by wisp! The Heart of the Forest is under attack! We must go back and help the Arboreans. Some Dark Army forces will join us on the battlefield, so keep an eye open. We might be in the same boat for now, but that could change at any moment.",

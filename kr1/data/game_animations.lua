@@ -1,4 +1,64 @@
 return {
+	stage_kr4_002_chain_left = {
+		prefix = "Stage1_chainEngineLeft",
+		from = 1,
+		to = 15
+	},
+	stage_kr4_002_chain_right = {
+		prefix = "Stage1_chainEngineRight",
+		from = 1,
+		to = 15
+	},
+	stage_kr4_002_bridge_dirt = {
+		prefix = "Stage1_bridge_dirt",
+		from = 1,
+		to = 6
+	},
+	stage_kr4_002_bridge_smoke = {
+		prefix = "Stage1_bridge_smoke",
+		from = 1,
+		to = 15
+	},
+	stage_kr4_002_brazier_fire = {
+		prefix = "Stage_1_fire",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_002_brazier_out = {
+		prefix = "FireOff",
+		from = 1,
+		to = 32
+	},
+	stage_kr4_002_bilbo_layer1_idle = {
+		prefix = "Stage_1_bilbo_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_002_bilbo_layer1_active = {
+		prefix = "Stage_1_bilbo_layer1",
+		from = 2,
+		to = 95
+	},
+	stage_kr4_002_bilbo_layer1_appear = {
+		prefix = "Stage_1_bilbo_layer1",
+		from = 96,
+		to = 326
+	},
+	stage_kr4_002_bilbo_layer2_idle = {
+		prefix = "Stage_1_bilbo_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_002_bilbo_layer2_active = {
+		prefix = "Stage_1_bilbo_layer2",
+		from = 2,
+		to = 95
+	},
+	stage_kr4_002_bilbo_layer2_appear = {
+		prefix = "Stage_1_bilbo_layer2",
+		from = 96,
+		to = 326
+	},
 	human_woodcutter_idle = {
 		prefix = "human_woodcutter",
 		from = 1,
@@ -47312,5 +47372,65 @@ return {
 		from = 1,
 		prefix = "tower_buho_tower_owl_lvl4",
 		to = 1
+	},
+	bruiser_idle = {
+		prefix = "bruiser",
+		from = 1,
+		to = 1
+	},
+	bruiser_walkingRightLeft = {
+		prefix = "bruiser",
+		from = 2,
+		to = 21
+	},
+	bruiser_walkingDown = {
+		prefix = "bruiser",
+		from = 22,
+		to = 41
+	},
+	bruiser_walkingUp = {
+		prefix = "bruiser",
+		from = 42,
+		to = 61
+	},
+	bruiser_attack = {
+		prefix = "bruiser",
+		from = 62,
+		to = 79
+	},
+	bruiser_death = {
+		prefix = "bruiser",
+		from = 80,
+		to = 93
+	},
+	warhammer_guard_idle = {
+		prefix = "warhammer_guard",
+		from = 1,
+		to = 1
+	},
+	warhammer_guard_walkingRightLeft = {
+		prefix = "warhammer_guard",
+		from = 2,
+		to = 23
+	},
+	warhammer_guard_walkingUp = {
+		prefix = "warhammer_guard",
+		from = 24,
+		to = 45
+	},
+	warhammer_guard_walkingDown = {
+		prefix = "warhammer_guard",
+		from = 46,
+		to = 67
+	},
+	warhammer_guard_attack = {
+		prefix = "warhammer_guard",
+		from = 68,
+		to = 90
+	},
+	warhammer_guard_death = {
+		prefix = "warhammer_guard",
+		from = 91,
+		to = 104
 	}
 }
