@@ -302,6 +302,10 @@ local function get_platform()
 	return "windows"
 end
 
+local function get_package_size(sizes, platform)
+	return sizes.platforms[platform] or sizes.full
+end
+
 local function parse_content_range(h)
 	if not h then
 		return nil
@@ -1811,13 +1815,12 @@ end
 
 --- 分块下载 URL 到内存；单块失败时按当前偏移重试（续传）。
 ---@param url string
----@param opts table|nil { task, cancel_fn, active_name, chunk_size, timeout_sec, max_retries, method, headers, data }
+---@param opts table|nil { task, estimated_total, active_name, chunk_size, timeout_sec, max_retries, method, headers, data }
 ---@return string|nil data
 ---@return string|nil err
 function PluginManagerView:_download_url_chunked(url, opts)
 	opts = opts or {}
 	local task = opts.task
-	local cancel_fn = opts.cancel_fn
 	local active_name = opts.active_name or self._active_download_name or ""
 	local chunk_size = math.max(DOWNLOAD_CHUNK_MIN_SIZE, math.min(opts.chunk_size or (1024 * 1024), DOWNLOAD_CHUNK_MAX_SIZE))
 	local timeout_sec = opts.timeout_sec or DOWNLOAD_CHUNK_TIMEOUT
@@ -1829,11 +1832,12 @@ function PluginManagerView:_download_url_chunked(url, opts)
 	local chunks = {}
 	local downloaded = 0
 	local total = nil
+	local estimated_total = opts.estimated_total or 0
 	local speed_bps = 0
 	local transfer_phase = _("PLUGIN_MGR_STATUS_DOWNLOADING")
 
 	local function is_cancelled()
-		return (task and task.cancelled) or (cancel_fn and cancel_fn()) or self._cancel_requested
+		return (task and task.cancelled) or self._cancel_requested
 	end
 
 	local function wait_retry(seconds)
@@ -1845,6 +1849,10 @@ function PluginManagerView:_download_url_chunked(url, opts)
 			coroutine.yield()
 		end
 		return not is_cancelled()
+	end
+
+	if estimated_total > 0 then
+		self:_set_transfer(active_name, transfer_phase, 0, estimated_total, 0, 0, false, task)
 	end
 
 	while not total or downloaded < total do
@@ -1886,8 +1894,8 @@ function PluginManagerView:_download_url_chunked(url, opts)
 				return is_cancelled()
 			end, nil, function(received)
 				local current = downloaded + received
-				local current_total = total or 0
-				local percent = current_total > 0 and current * 100 / math.max(current_total, 1) or 0
+				local current_total = total or (current <= estimated_total and estimated_total or 0)
+				local percent = current_total > 0 and math.min(100, current * 100 / current_total) or 0
 				local now = love.timer.getTime()
 				local elapsed = now - progress_t0
 				if elapsed >= 0.05 then
@@ -1942,11 +1950,10 @@ function PluginManagerView:_download_url_chunked(url, opts)
 			return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_EMPTY")
 		end
 
-		if not total then
-			total = parse_content_range(headers and headers["content-range"]) or tonumber(headers and headers["content-length"])
-			if total and code == 200 then
-				total = #body
-			end
+		if code == 200 then
+			total = #body
+		elseif not total then
+			total = parse_content_range(headers["content-range"])
 		end
 		chunks[#chunks + 1] = body
 		downloaded = downloaded + #body
@@ -1988,10 +1995,12 @@ function PluginManagerView:_download_zip(item, task)
 		return nil, _("PLUGIN_MGR_ERR_PLUGIN_NO_FILENAME")
 	end
 	local item_branch = item.branch or branch
-	local url = base .. "/download/" .. url_encode(filename) .. "?platform=" .. get_platform() .. "&branch=" .. url_encode(item_branch)
+	local platform = get_platform()
+	local url = base .. "/download/" .. url_encode(filename) .. "?platform=" .. platform .. "&branch=" .. url_encode(item_branch)
 	self._active_download_name = item.name or item.entry or filename
 	return self:_download_url_chunked(url, {
-		task = task
+		task = task,
+		estimated_total = item.package_sizes and get_package_size(item.package_sizes, platform)
 	})
 end
 
@@ -2222,6 +2231,7 @@ function PluginManagerView:_download_patch(entry, platform, version, changed, de
 	end
 	self._active_download_name = entry
 	local patch_data, err = self:_download_url_chunked(base .. "/download_patch", {
+		task = task,
 		method = "POST",
 		headers = {
 			["Content-Type"] = "application/json"
@@ -2233,10 +2243,7 @@ function PluginManagerView:_download_patch(entry, platform, version, changed, de
 			branch = target_branch or branch,
 			changed = changed,
 			deleted = deleted
-		}),
-		cancel_fn = function()
-			return task and task.cancelled
-		end
+		})
 	})
 	if not patch_data then
 		if err == "cancelled" then
@@ -2866,6 +2873,7 @@ end
 function PluginManagerView:_render_store_list()
 	self.plugin_list:clear_rows()
 	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
+	local platform = get_platform()
 	for _i, item in ipairs(self.store_items) do
 		local local_plugin = self.local_by_entry[item.entry]
 		-- 只看未安装：本地再过滤一次（防本页请求后刚安装的条目残留）
@@ -2953,9 +2961,11 @@ function PluginManagerView:_render_store_list()
 		if is_dev and release_version and release_version ~= "" then
 			release_tag = string.format(_("PLUGIN_MGR_DEV_RELEASE_VERSION"), utf8_util.sanitize(release_version))
 		end
+		local package_size = item.package_sizes and get_package_size(item.package_sizes, platform)
+		local size_text = package_size and string.format(_("PLUGIN_MGR_META_DOWNLOAD_SIZE"), format_bytes(package_size)) or ""
 		local row = PluginItemRow:new({
 			title = item.name or item.entry,
-			meta = string.format(_("PLUGIN_MGR_META_STORE_ITEM"), utf8_util.sanitize(item.version), utf8_util.sanitize(item.downloads), utf8_util.sanitize(item.by)) .. (is_dev and "  [dev]" or "") .. release_tag,
+			meta = string.format(_("PLUGIN_MGR_META_STORE_ITEM"), utf8_util.sanitize(item.version), utf8_util.sanitize(item.downloads), utf8_util.sanitize(item.by)) .. size_text .. (is_dev and "  [dev]" or "") .. release_tag,
 			desc = item.desc or "",
 			status = status,
 			show_toggle = false,
