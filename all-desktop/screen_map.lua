@@ -105,7 +105,8 @@ screen_map.required_textures = {
 	"gui_ico",
 	"gui_common",
 	"gui_portraits",
-	"power_portraits"
+	"power_portraits",
+	"spell_picker_icons"
 }
 screen_map.plugin_required_textures = {}
 screen_map.plugin_required_sounds = {}
@@ -7657,7 +7658,10 @@ function SpellSelectView:build_list()
 		frame.scale = v(tile_scale, tile_scale)
 		tile:add_child(frame)
 
-		local icon_name = def.button_icon or nil
+		local icon_name = def.button_icon
+		if icon_name and I.db_atlas[icon_name .. "_picker"] then
+			icon_name = icon_name .. "_picker"
+		end
 
 		if icon_name and I:s(icon_name) then
 			local icon = KImageView:new(icon_name)
@@ -7838,8 +7842,10 @@ function SpellSelectView:show()
 
 	local tile = spell and self.tiles[spell.name] or nil
 
-	if tile then
+	if tile and self.thumbs._bottom_y > self.thumbs.size.y then
 		self.thumbs:scroll_to_show_y(tile.pos.y + tile.size.y * 0.5)
+	else
+		self.thumbs:scroll_to_top()
 	end
 end
 
