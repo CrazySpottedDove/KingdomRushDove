@@ -5,7 +5,7 @@ return {
 	room = {
 		available = {
 			mode = "level",
-			gen = "kr1",
+			gen = "kr4",
 			level = 1
 		},
 		stats = {9, 0, 9, 5},
