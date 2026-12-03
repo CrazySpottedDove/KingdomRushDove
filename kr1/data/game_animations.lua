@@ -59,11 +59,6 @@ return {
 		from = 82,
 		to = 101
 	},
-	stage_150_light = {
-		prefix = "stage_150_light",
-		from = 1,
-		to = 4
-	},
 	aspectofsol_hit_fuerte_run = {
 		prefix = "aspectofsol_hit_fuerte",
 		to = 6,
