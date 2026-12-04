@@ -299,7 +299,13 @@ local update_response = nil
 local function async_request(url, options, timeout, on_progress)
 	local response, err = network.request(url, options, timeout or DOWNLOAD_CONFIG.base_timeout, on_progress)
 	if not response then
-		return 0, err == "timeout" and _("UPDATER_UI_ERR_REQUEST_TIMEOUT") or err, {}, 0
+		local detail = err == "timeout" and _("UPDATER_UI_ERR_REQUEST_TIMEOUT") or err
+		log_error(_("UPDATER_UI_ERR_NETWORK") .. detail)
+		return 0, detail, {}, 0
+	end
+	if response.code == 0 then
+		local detail = response.body:match("^Internet%a+ failed %(WinINet error %d+, HTTP %d+, %d+ bytes read%)$")
+		log_error(_("UPDATER_UI_ERR_NETWORK") .. (detail or "0"))
 	end
 	return response.code, response.body, response.headers, response.elapsed or 0
 end
@@ -332,7 +338,6 @@ end
 -- 判断是否应该重试
 local function should_retry_error(code, retry_count)
 	if code == 0 then -- 网络错误
-		log_error(_("UPDATER_UI_ERR_NETWORK") .. tostring(code))
 		return true, "network"
 	end
 	if code >= 500 then -- 服务器错误
