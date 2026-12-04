@@ -616,11 +616,21 @@ function game_gui:init(w, h, game)
 			local gg = self.game_gui
 			local store = gg.game.simulation.store
 
-			-- 1. 红色边框绘制所有 ui.click_rect
 			G.setColor(1, 0, 0, 1)
 			G.setLineWidth(1)
 
-			for _, e in pairs(store.entities_with_ui) do
+			-- 鼠标坐标（世界坐标，与 levelXX_data.lua 的 pos 一致）
+			local mx, my = gg.window._last_mouse_screen_pos.x, gg.window._last_mouse_screen_pos.y
+			local gx, gy = gg:u2g(V.v(mx, my))
+			coordinate_label.text = string.format("(%.1f, %.1f)", gx, gy)
+			-- 在 mx, my 位置绘制中心圆点
+			G.circle("fill", mx, my, 3)
+			G.translate(mx + 12, my + 12)
+			coordinate_label:draw()
+			G.translate(-mx - 12, -my - 12)
+
+			for _, e in pairs(store.entities) do
+				-- 若有 ui，绘制点击框
 				if e.ui and e.ui.click_rect and not e.pending_removal then
 					local r = e.ui.click_rect
 					local x1 = e.pos.x + r.pos.x
@@ -639,21 +649,17 @@ function game_gui:init(w, h, game)
 					if w ~= 0 and h ~= 0 then
 						G.rectangle("line", x, y, w, h)
 					end
-					-- 也绘制坐标中心
+				end
+
+				if e.pos then
+					-- 坐标中心
 					local cx, cy = gg:g2u(V.v(e.pos.x, e.pos.y))
 					G.circle("line", cx, cy, 3)
+
+					-- 标出模板名称
+					G.print(e.template_name, cx + 5, cy + 5)
 				end
 			end
-
-			-- 2. 鼠标坐标（世界坐标，与 levelXX_data.lua 的 pos 一致）
-			local mx, my = gg.window._last_mouse_screen_pos.x, gg.window._last_mouse_screen_pos.y
-			local gx, gy = gg:u2g(V.v(mx, my))
-			coordinate_label.text = string.format("(%.1f, %.1f)", gx, gy)
-			-- 在 mx, my 位置绘制中心圆点
-			G.circle("fill", mx, my, 3)
-			G.translate(mx + 12, my + 12)
-			coordinate_label:draw()
-			G.translate(-mx - 12, -my - 12)
 		end
 
 		layer_gui_top:add_child(coordinate_debug)

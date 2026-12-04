@@ -448,7 +448,7 @@ end
 --- U.animation_start 的显式默认实现，性能更优
 ---@param entity table
 ---@param name string
----@param flip_x boolean
+---@param flip_x boolean?
 ---@param ts number
 ---@param loop boolean?
 function U.animation_start_default(entity, name, flip_x, ts, loop)

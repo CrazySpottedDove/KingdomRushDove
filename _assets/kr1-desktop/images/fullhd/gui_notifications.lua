@@ -2375,48 +2375,12 @@ return {
 		alias = {},
 		ref_scale = 768 / 1080
 	},
-	["kr4_alert_creep_notxt_0001_stage_199"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {146, 2, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0001_stage_200"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {290, 2, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
 	["kr4_alert_creep_notxt_0002"] = {
 		a_name = "gui_notifications-kr4.dds",
 		a_size = {1728, 1188},
 		f_quad = {434, 2, 136, 128},
 		size = {180, 128},
 		trim = {25, 0, 19, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0002_stage_199"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {578, 2, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0002_stage_200"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {722, 2, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
 		alias = {},
 		ref_scale = 768 / 1080
 	},
@@ -2465,15 +2429,6 @@ return {
 		alias = {},
 		ref_scale = 768 / 1080
 	},
-	["kr4_alert_creep_notxt_0007_stage_196"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {1586, 2, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
 	["kr4_alert_creep_notxt_0008"] = {
 		a_name = "gui_notifications-kr4.dds",
 		a_size = {1728, 1188},
@@ -2483,30 +2438,12 @@ return {
 		alias = {},
 		ref_scale = 768 / 1080
 	},
-	["kr4_alert_creep_notxt_0008_stage_196"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {146, 134, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
 	["kr4_alert_creep_notxt_0009"] = {
 		a_name = "gui_notifications-kr4.dds",
 		a_size = {1728, 1188},
 		f_quad = {290, 134, 136, 128},
 		size = {180, 128},
 		trim = {25, 0, 19, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0009_stage_196"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {434, 134, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
 		alias = {},
 		ref_scale = 768 / 1080
 	},
@@ -2543,15 +2480,6 @@ return {
 		f_quad = {1010, 134, 136, 128},
 		size = {180, 128},
 		trim = {25, 0, 19, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0013_stage_197"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {1154, 134, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
 		alias = {},
 		ref_scale = 768 / 1080
 	},
@@ -2897,15 +2825,6 @@ return {
 		alias = {},
 		ref_scale = 768 / 1080
 	},
-	["kr4_alert_creep_notxt_0051_stage_193"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {1586, 530, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
 	["kr4_alert_creep_notxt_0053"] = {
 		a_name = "gui_notifications-kr4.dds",
 		a_size = {1728, 1188},
@@ -2915,28 +2834,10 @@ return {
 		alias = {},
 		ref_scale = 768 / 1080
 	},
-	["kr4_alert_creep_notxt_0053_stage_194"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {146, 662, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
 	["kr4_alert_creep_notxt_0055"] = {
 		a_name = "gui_notifications-kr4.dds",
 		a_size = {1728, 1188},
 		f_quad = {290, 662, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0055_stage_194"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {434, 662, 138, 128},
 		size = {180, 128},
 		trim = {24, 0, 18, 0},
 		alias = {},
@@ -3056,15 +2957,6 @@ return {
 		f_quad = {578, 794, 136, 128},
 		size = {180, 128},
 		trim = {25, 0, 19, 0},
-		alias = {},
-		ref_scale = 768 / 1080
-	},
-	["kr4_alert_creep_notxt_0075_stage_183"] = {
-		a_name = "gui_notifications-kr4.dds",
-		a_size = {1728, 1188},
-		f_quad = {722, 794, 138, 128},
-		size = {180, 128},
-		trim = {24, 0, 18, 0},
 		alias = {},
 		ref_scale = 768 / 1080
 	},

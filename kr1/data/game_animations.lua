@@ -29,6 +29,41 @@ return {
 		from = 1,
 		to = 32
 	},
+	fire_deco_run = {
+		prefix = "fire_deco",
+		from = 1,
+		to = 12
+	},
+	stage2_firepit_run = {
+		prefix = "Stage2_firepit",
+		from = 1,
+		to = 12
+	},
+	stage_2_armadillo_idle = {
+		prefix = "stage_2_armadillo",
+		from = 1,
+		to = 1
+	},
+	stage_2_armadillo_walk = {
+		prefix = "stage_2_armadillo",
+		from = 2,
+		to = 13
+	},
+	stage_2_armadillo_toBall = {
+		prefix = "stage_2_armadillo",
+		from = 14,
+		to = 82
+	},
+	stage_2_armadillo_idleBall = {
+		prefix = "stage_2_armadillo",
+		from = 83,
+		to = 83
+	},
+	stage_2_armadillo_toIdle = {
+		prefix = "stage_2_armadillo",
+		from = 84,
+		to = 101
+	},
 	stage_kr4_002_bilbo_layer1_idle = {
 		prefix = "Stage_1_bilbo_layer1",
 		from = 1,
@@ -47432,5 +47467,75 @@ return {
 		prefix = "warhammer_guard",
 		from = 91,
 		to = 104
+	},
+	clockwork_spider_idle = {
+		prefix = "clockwork_spider",
+		from = 1,
+		to = 1
+	},
+	clockwork_spider_walkingRightLeft = {
+		prefix = "clockwork_spider",
+		from = 2,
+		to = 10
+	},
+	clockwork_spider_walkingDown = {
+		prefix = "clockwork_spider",
+		from = 11,
+		to = 19
+	},
+	clockwork_spider_walkingUp = {
+		prefix = "clockwork_spider",
+		from = 20,
+		to = 28
+	},
+	clockwork_spider_attack = {
+		prefix = "clockwork_spider",
+		from = 29,
+		to = 47
+	},
+	clockwork_spider_death = {
+		prefix = "clockwork_spider",
+		from = 48,
+		to = 65
+	},
+	chompbot_idle = {
+		prefix = "chompbot",
+		from = 1,
+		to = 1
+	},
+	chompbot_walkingRightLeft = {
+		prefix = "chompbot",
+		from = 2,
+		to = 21
+	},
+	chompbot_walkingUp = {
+		prefix = "chompbot",
+		from = 22,
+		to = 43
+	},
+	chompbot_walkingDown = {
+		prefix = "chompbot",
+		from = 44,
+		to = 65
+	},
+	chompbot_attack = {
+		prefix = "chompbot",
+		from = 66,
+		to = 85
+	},
+	chompbot_overheatStart = {
+		prefix = "chompbot",
+		from = 86,
+		to = 95
+	},
+	chompbot_overheatLoop = {
+		prefix = "chompbot",
+		from = 96,
+		to = 119
+	},
+	chompbot_death = {
+		prefix = "chompbot",
+		from = 120,
+		to = 142
 	}
 }
