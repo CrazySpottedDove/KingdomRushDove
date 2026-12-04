@@ -313,3 +313,42 @@ tt = E:register_t("decal_kr4_004_trolley_explosion", "decal_tween")
 tt.render.sprites[1].name = "stage_kr4_004_cart_explotionDecal"
 tt.render.sprites[1].z = Z_DECALS
 tt.tween.props[1].keys = {{1.5, 255}, {4, 0}}
+
+tt = E:register_t("decal_kr4_004_mole", "decal_scripted")
+E:add_comps(tt, "ui")
+tt.ui.can_select = false
+tt.ui.can_click = false
+tt.ui.click_rect = V.r(-16, 2, 32, 46)
+tt.render.sprites[1].name = "Stage3_mole_layer1_0001"
+tt.render.sprites[1].animated = false
+tt.render.sprites[1].anchor = v(0.5, 0.21)
+tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[2] = E:clone_c("sprite")
+tt.render.sprites[2].name = "stage_kr4_004_mole2_jump"
+tt.render.sprites[2].anchor = v(0.5, 0.21)
+tt.render.sprites[2].hidden = true
+tt.render.sprites[2].z = Z_OBJECTS
+
+---@param this table
+---@param store table
+tt.main_script.update = function(this, store)
+	local sprite = this.render.sprites[2]
+	while true do
+		U.y_wait_unconditional(store, math.random(12, 48))
+		sprite.hidden = false
+		U.animation_start_once_specific_no_flip(this, "stage_kr4_004_mole2_jump", store.tick_ts, 2)
+
+		this.ui.can_click = true
+		while not U.animation_finished(this, 2) do
+			coroutine.yield()
+		end
+
+		this.ui.can_click = false
+		if this.ui.clicked then
+			this.ui.clicked = nil
+			S:queue("mole_hit_kr4_004")
+			U.y_animation_play_once_specific_no_flip(this, "stage_kr4_004_mole2_hit", store.tick_ts, 2)
+		end
+		sprite.hidden = true
+	end
+end
