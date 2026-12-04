@@ -22,5 +22,21 @@ return {
 	enemy_clockwork_spider = {
 		icon = "kr4_alert_creep_notxt_0006",
 		layout = N_ENEMY
+	},
+	enemy_tinbeard_gunman = {
+		icon = "kr4_alert_creep_notxt_0007",
+		layout = N_ENEMY
+	},
+	enemy_cyclopter_pilot = {
+		icon = "kr4_alert_creep_notxt_0008",
+		layout = N_ENEMY
+	},
+	enemy_smokebeard_engineer = {
+		icon = "kr4_alert_creep_notxt_0009",
+		layout = N_ENEMY
 	}
+-- 10: 药剂师
+-- 11： 矿工
+-- 12：德鲁伊
+-- 13：机甲
 }

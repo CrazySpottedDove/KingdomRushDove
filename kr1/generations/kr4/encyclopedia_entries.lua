@@ -22,4 +22,16 @@ return {{
 	template_name = "enemy_clockwork_spider",
 	thumbnail = "kr4_encyclopedia_creep_thumbs_0008",
 	portrait = "kr4_encyclopedia_creeps_0008"
+}, {
+	template_name = "enemy_smokebeard_engineer",
+	thumbnail = "kr4_encyclopedia_creep_thumbs_0007",
+	portrait = "kr4_encyclopedia_creeps_0007"
+}, {
+	template_name = "enemy_tinbeard_gunman",
+	thumbnail = "kr4_encyclopedia_creep_thumbs_0009",
+	portrait = "kr4_encyclopedia_creeps_0009"
+}, {
+	template_name = "enemy_cyclopter_pilot",
+	thumbnail = "kr4_encyclopedia_creep_thumbs_0013",
+	portrait = "kr4_encyclopedia_creeps_0013"
 }}

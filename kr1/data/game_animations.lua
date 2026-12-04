@@ -1,4 +1,444 @@
 return {
+	dwarf_flyer_death = {
+		prefix = "dwarf_flyer",
+		from = 75,
+		to = 95
+	},
+	dwarf_flyer_idle = {
+		prefix = "dwarf_flyer",
+		from = 2,
+		to = 25
+	},
+	dwarf_flyer_walk = {
+		prefix = "dwarf_flyer",
+		from = 2,
+		to = 25
+	},
+	dwarf_flyer_walkDown = {
+		prefix = "dwarf_flyer",
+		from = 26,
+		to = 50
+	},
+	dwarf_flyer_walkUp = {
+		prefix = "dwarf_flyer",
+		from = 51,
+		to = 74
+	},
+	smokebeard_engineer_attack = {
+		prefix = "smokebeard_engineer",
+		from = 68,
+		to = 92
+	},
+	smokebeard_engineer_death = {
+		prefix = "smokebeard_engineer",
+		from = 120,
+		to = 133
+	},
+	smokebeard_engineer_idle = {
+		prefix = "smokebeard_engineer",
+		from = 67,
+		to = 67
+	},
+	smokebeard_engineer_ray_hit_run = {
+		prefix = "smokebeard_engineer_ray_hit",
+		from = 1,
+		to = 14
+	},
+	smokebeard_engineer_ray_travel = {
+		prefix = "smokebeard_engineer_ray",
+		from = 1,
+		to = 10
+	},
+	smokebeard_engineer_repair = {
+		prefix = "smokebeard_engineer",
+		from = 93,
+		to = 99
+	},
+	smokebeard_engineer_repairEnd = {
+		prefix = "smokebeard_engineer",
+		from = 114,
+		to = 119
+	},
+	smokebeard_engineer_repairLoop = {
+		prefix = "smokebeard_engineer",
+		from = 100,
+		to = 113
+	},
+	smokebeard_engineer_walk = {
+		prefix = "smokebeard_engineer",
+		from = 1,
+		to = 22
+	},
+	smokebeard_engineer_walkDown = {
+		prefix = "smokebeard_engineer",
+		from = 45,
+		to = 66
+	},
+	smokebeard_engineer_walkUp = {
+		prefix = "smokebeard_engineer",
+		from = 23,
+		to = 44
+	},
+	stage_kr4_004_cart1_downBruiser2 = {
+		prefix = "cart_layer1",
+		from = 58,
+		to = 76
+	},
+	stage_kr4_004_cart1_downBruiser2Warhammer1 = {
+		prefix = "cart_layer1",
+		from = 115,
+		to = 133
+	},
+	stage_kr4_004_cart1_downDK = {
+		prefix = "cart_layer1",
+		from = 229,
+		to = 247
+	},
+	stage_kr4_004_cart1_downIJ = {
+		prefix = "cart_layer1",
+		from = 286,
+		to = 304
+	},
+	stage_kr4_004_cart1_downKremling = {
+		prefix = "cart_layer1",
+		from = 343,
+		to = 361
+	},
+	stage_kr4_004_cart1_downWarhammer2 = {
+		prefix = "cart_layer1",
+		from = 172,
+		to = 190
+	},
+	stage_kr4_004_cart1_downWarhammer3 = {
+		prefix = "cart_layer1",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_004_cart1_fallBruiser2 = {
+		prefix = "cart_explotion_layer1",
+		from = 35,
+		to = 68
+	},
+	stage_kr4_004_cart1_fallBruiser2Warhammer1 = {
+		prefix = "cart_explotion_layer1",
+		from = 69,
+		to = 102
+	},
+	stage_kr4_004_cart1_fallWarhammer2 = {
+		prefix = "cart_explotion_layer1",
+		from = 103,
+		to = 136
+	},
+	stage_kr4_004_cart1_fallWarhammer3 = {
+		prefix = "cart_explotion_layer1",
+		from = 1,
+		to = 34
+	},
+	stage_kr4_004_cart1_sideBruiser2 = {
+		prefix = "cart_layer1",
+		from = 77,
+		to = 95
+	},
+	stage_kr4_004_cart1_sideBruiser2Warhammer1 = {
+		prefix = "cart_layer1",
+		from = 134,
+		to = 152
+	},
+	stage_kr4_004_cart1_sideDK = {
+		prefix = "cart_layer1",
+		from = 248,
+		to = 266
+	},
+	stage_kr4_004_cart1_sideIJ = {
+		prefix = "cart_layer1",
+		from = 305,
+		to = 323
+	},
+	stage_kr4_004_cart1_sideKremling = {
+		prefix = "cart_layer1",
+		from = 362,
+		to = 380
+	},
+	stage_kr4_004_cart1_sideWarhammer2 = {
+		prefix = "cart_layer1",
+		from = 191,
+		to = 209
+	},
+	stage_kr4_004_cart1_sideWarhammer3 = {
+		prefix = "cart_layer1",
+		from = 20,
+		to = 38
+	},
+	stage_kr4_004_cart1_upBruiser2 = {
+		prefix = "cart_layer1",
+		from = 96,
+		to = 114
+	},
+	stage_kr4_004_cart1_upBruiser2Warhammer1 = {
+		prefix = "cart_layer1",
+		from = 153,
+		to = 171
+	},
+	stage_kr4_004_cart1_upDK = {
+		prefix = "cart_layer1",
+		from = 267,
+		to = 285
+	},
+	stage_kr4_004_cart1_upIJ = {
+		prefix = "cart_layer1",
+		from = 324,
+		to = 342
+	},
+	stage_kr4_004_cart1_upKremling = {
+		prefix = "cart_layer1",
+		from = 381,
+		to = 399
+	},
+	stage_kr4_004_cart1_upWarhammer2 = {
+		prefix = "cart_layer1",
+		from = 210,
+		to = 228
+	},
+	stage_kr4_004_cart1_upWarhammer3 = {
+		prefix = "cart_layer1",
+		from = 39,
+		to = 57
+	},
+	stage_kr4_004_cart2_downBruiser2 = {
+		prefix = "cart_layer2",
+		from = 58,
+		to = 76
+	},
+	stage_kr4_004_cart2_downBruiser2Warhammer1 = {
+		prefix = "cart_layer2",
+		from = 115,
+		to = 133
+	},
+	stage_kr4_004_cart2_downDK = {
+		prefix = "cart_layer2",
+		from = 229,
+		to = 247
+	},
+	stage_kr4_004_cart2_downIJ = {
+		prefix = "cart_layer2",
+		from = 286,
+		to = 304
+	},
+	stage_kr4_004_cart2_downKremling = {
+		prefix = "cart_layer2",
+		from = 343,
+		to = 361
+	},
+	stage_kr4_004_cart2_downWarhammer2 = {
+		prefix = "cart_layer2",
+		from = 172,
+		to = 190
+	},
+	stage_kr4_004_cart2_downWarhammer3 = {
+		prefix = "cart_layer2",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_004_cart2_fallBruiser2 = {
+		prefix = "cart_explotion_layer2",
+		from = 35,
+		to = 68
+	},
+	stage_kr4_004_cart2_fallBruiser2Warhammer1 = {
+		prefix = "cart_explotion_layer2",
+		from = 69,
+		to = 102
+	},
+	stage_kr4_004_cart2_fallWarhammer2 = {
+		prefix = "cart_explotion_layer2",
+		from = 103,
+		to = 136
+	},
+	stage_kr4_004_cart2_fallWarhammer3 = {
+		prefix = "cart_explotion_layer2",
+		from = 1,
+		to = 34
+	},
+	stage_kr4_004_cart2_sideBruiser2 = {
+		prefix = "cart_layer2",
+		from = 77,
+		to = 95
+	},
+	stage_kr4_004_cart2_sideBruiser2Warhammer1 = {
+		prefix = "cart_layer2",
+		from = 134,
+		to = 152
+	},
+	stage_kr4_004_cart2_sideDK = {
+		prefix = "cart_layer2",
+		from = 248,
+		to = 266
+	},
+	stage_kr4_004_cart2_sideIJ = {
+		prefix = "cart_layer2",
+		from = 305,
+		to = 323
+	},
+	stage_kr4_004_cart2_sideKremling = {
+		prefix = "cart_layer2",
+		from = 362,
+		to = 380
+	},
+	stage_kr4_004_cart2_sideWarhammer2 = {
+		prefix = "cart_layer2",
+		from = 191,
+		to = 209
+	},
+	stage_kr4_004_cart2_sideWarhammer3 = {
+		prefix = "cart_layer2",
+		from = 20,
+		to = 38
+	},
+	stage_kr4_004_cart2_upBruiser2 = {
+		prefix = "cart_layer2",
+		from = 96,
+		to = 114
+	},
+	stage_kr4_004_cart2_upBruiser2Warhammer1 = {
+		prefix = "cart_layer2",
+		from = 153,
+		to = 171
+	},
+	stage_kr4_004_cart2_upDK = {
+		prefix = "cart_layer2",
+		from = 267,
+		to = 285
+	},
+	stage_kr4_004_cart2_upIJ = {
+		prefix = "cart_layer2",
+		from = 324,
+		to = 342
+	},
+	stage_kr4_004_cart2_upKremling = {
+		prefix = "cart_layer2",
+		from = 381,
+		to = 399
+	},
+	stage_kr4_004_cart2_upWarhammer2 = {
+		prefix = "cart_layer2",
+		from = 210,
+		to = 228
+	},
+	stage_kr4_004_cart2_upWarhammer3 = {
+		prefix = "cart_layer2",
+		from = 39,
+		to = 57
+	},
+	stage_kr4_004_cart_explotion = {
+		prefix = "cart_explotion_touch",
+		from = 5,
+		to = 17
+	},
+	stage_kr4_004_cart_explotionDecal = {
+		prefix = "cart_explotion_decal",
+		from = 1,
+		to = 34
+	},
+	stage_kr4_004_firepit_alt = {
+		prefix = "stage_kr4_004_firepit_alt",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_004_mole1_hit = {
+		prefix = "Stage3_mole_layer1",
+		from = 34,
+		to = 125
+	},
+	stage_kr4_004_mole1_jump = {
+		prefix = "Stage3_mole_layer1",
+		from = 1,
+		to = 33
+	},
+	stage_kr4_004_mole2_hit = {
+		prefix = "Stage3_mole_layer2",
+		from = 34,
+		to = 125
+	},
+	stage_kr4_004_mole2_jump = {
+		prefix = "Stage3_mole_layer2",
+		from = 1,
+		to = 33
+	},
+	stage_kr4_004_stage3_firepit_run = {
+		prefix = "Stage3_firepit",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_004_stage_3_cart_poke_effect_run = {
+		prefix = "stage_3_cart_poke_effect",
+		from = 1,
+		to = 13
+	},
+	tinbeard_gunman_attack = {
+		prefix = "tinbeard_gunman",
+		from = 68,
+		to = 82
+	},
+	tinbeard_gunman_death = {
+		prefix = "tinbeard_gunman",
+		from = 201,
+		to = 220
+	},
+	tinbeard_gunman_idle = {
+		prefix = "tinbeard_gunman",
+		from = 1,
+		to = 1
+	},
+	tinbeard_gunman_proyectile_hit = {
+		prefix = "tinbeard_gunman_proyectile",
+		from = 2,
+		to = 18
+	},
+	tinbeard_gunman_proyectile_particle1_run = {
+		prefix = "tinbeard_gunman_proyectile_particle1",
+		from = 1,
+		to = 12
+	},
+	tinbeard_gunman_proyectile_particle2_run = {
+		prefix = "tinbeard_gunman_proyectile_particle2",
+		from = 1,
+		to = 12
+	},
+	tinbeard_gunman_proyectile_travel = {
+		prefix = "tinbeard_gunman_proyectile",
+		from = 1,
+		to = 1
+	},
+	tinbeard_gunman_shoot = {
+		prefix = "tinbeard_gunman",
+		from = 83,
+		to = 122
+	},
+	tinbeard_gunman_shootDown = {
+		prefix = "tinbeard_gunman",
+		from = 162,
+		to = 200
+	},
+	tinbeard_gunman_shootUp = {
+		prefix = "tinbeard_gunman",
+		from = 123,
+		to = 161
+	},
+	tinbeard_gunman_walk = {
+		prefix = "tinbeard_gunman",
+		from = 2,
+		to = 23
+	},
+	tinbeard_gunman_walkDown = {
+		prefix = "tinbeard_gunman",
+		from = 46,
+		to = 67
+	},
+	tinbeard_gunman_walkUp = {
+		prefix = "tinbeard_gunman",
+		from = 24,
+		to = 45
+	},
 	stage_kr4_002_chain_left = {
 		prefix = "Stage1_chainEngineLeft",
 		from = 1,
