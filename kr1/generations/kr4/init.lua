@@ -1,6 +1,6 @@
 local common = require("kr1.generations.common")
-local battle_music = {"MusicBattle_kr4_001", "MusicBattle_kr4_002", "MusicBattle_kr4_003"}
-local prep_music = {"MusicBattlePrep_kr4_001", "MusicBattlePrep_kr4_002", "MusicBattlePrep_kr4_003"}
+local battle_music = {"MusicBattle_kr4_001", "MusicBattle_kr4_002", "MusicBattle_kr4_003", "MusicBattle_kr4_004"}
+local prep_music = {"MusicBattlePrep_kr4_001", "MusicBattlePrep_kr4_002", "MusicBattlePrep_kr4_003", "MusicBattlePrep_kr4_004"}
 
 return common.standard({
 	name = "kr4",
@@ -13,7 +13,7 @@ return common.standard({
 	level_data = require("kr1.generations.kr4.data.level_data"),
 	encyclopedia_entries = require("kr1.generations.kr4.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr4.notifications"),
-	ranges = {{1, 3}},
+	ranges = {{1, 4}},
 	thumb_key = function(local_idx)
 		return string.format("stage_thumbs_kr4_%04d", local_idx)
 	end,
