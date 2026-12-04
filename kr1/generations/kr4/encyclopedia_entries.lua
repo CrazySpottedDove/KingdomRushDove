@@ -14,4 +14,12 @@ return {{
 	template_name = "enemy_warhammer_guard",
 	thumbnail = "kr4_encyclopedia_creep_thumbs_0004",
 	portrait = "kr4_encyclopedia_creeps_0004"
+}, {
+	template_name = "enemy_chomp_bot",
+	thumbnail = "kr4_encyclopedia_creep_thumbs_0005",
+	portrait = "kr4_encyclopedia_creeps_0005"
+}, {
+	template_name = "enemy_clockwork_spider",
+	thumbnail = "kr4_encyclopedia_creep_thumbs_0008",
+	portrait = "kr4_encyclopedia_creeps_0008"
 }}

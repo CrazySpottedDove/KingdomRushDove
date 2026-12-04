@@ -14,5 +14,13 @@ return {
 	enemy_warhammer_guard = {
 		icon = "kr4_alert_creep_notxt_0004",
 		layout = N_ENEMY
+	},
+	enemy_chomp_bot = {
+		icon = "kr4_alert_creep_notxt_0005",
+		layout = N_ENEMY
+	},
+	enemy_clockwork_spider = {
+		icon = "kr4_alert_creep_notxt_0006",
+		layout = N_ENEMY
 	}
 }

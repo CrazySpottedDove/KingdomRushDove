@@ -639,8 +639,13 @@ function LU.insert_hero(store, name, pos, force_full_level)
 			if type(store.level.custom_spawn_pos) == "cdata" then
 				pos = store.level.custom_spawn_pos
 			-- 然后看这是多个位置还是单个位置，直接用索引判断。
-			elseif store.level.custom_spawn_pos[i] then
-				pos = store.level.custom_spawn_pos[i].pos
+			elseif type(store.level.custom_spawn_pos) == "table" and store.level.custom_spawn_pos[1].pos then
+				for j = i, 1, -1 do
+					if store.level.custom_spawn_pos[j] then
+						pos = store.level.custom_spawn_pos[j].pos:clone()
+						break
+					end
+				end
 			else
 				pos = store.level.custom_spawn_pos
 			end
