@@ -2898,12 +2898,14 @@ function MapView:show_flags(gen)
 
 		self.show_flags_in_progress = nil
 
-		if DBG_SHOW_BALLOONS or #levels == 1 then
+		local first_flag = screen_map.map_points.flags and screen_map.map_points.flags[1]
+		local show_start_here = DBG_SHOW_BALLOONS or #levels == 1
+
+		if show_start_here then
 			local start_here = KImageView:new("mapBalloon_starthere_notxt")
 
 			start_here.anchor = v(start_here.size.x / 2, start_here.size.y)
-
-			start_here.pos = V.vclone(gen.map.start_here_pos)
+			start_here.pos = v(first_flag.pos.x, first_flag.pos.y - 30)
 
 			self:add_child(start_here)
 
