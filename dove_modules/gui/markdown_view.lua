@@ -334,7 +334,9 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 
 	local panel_w, panel_h = sw, sh
 	local header_h = IS_TOUCH_UI and 58 or 44
-	local close_size = IS_TOUCH_UI and 44 or header_h * 0.7
+	local close_h = IS_TOUCH_UI and 44 or header_h * 0.7
+	local close_w = close_h * 1.6
+	local close_x = panel_w - (IS_TOUCH_UI and 48 or 24) - (close_w - close_h) / 2
 
 	self.colors.background = C_BG
 
@@ -354,7 +356,9 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	header_rule.pos = V.v(0, header_h - 1)
 	self._panel:add_child(header_rule)
 
-	local title_lbl = GGLabel:new(V.v(panel_w - (IS_TOUCH_UI and 100 or 80), header_h))
+	local title_x = 20
+	local title_w = close_x - close_w / 2 - title_x - header_h / 4
+	local title_lbl = GGLabel:new(V.v(title_w, header_h))
 	title_lbl.font_name = "sans_bold"
 	title_lbl.font_size = FS_TITLE * RS
 	title_lbl.text_align = "left"
@@ -363,10 +367,10 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	title_lbl.text = utf8_util.sanitize(self._title) .. " - " .. _("MARKDOWN_UI_DETAILS")
 	title_lbl.fit_lines = 1
 	title_lbl.fit_size = true
-	title_lbl.pos = V.v(20, 0)
+	title_lbl.pos = V.v(title_x, 0)
 	self._panel:add_child(title_lbl)
 
-	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
+	local close_btn = PluginActionButton:new("×", V.v(close_w, close_h))
 	close_btn._label.font_size = IS_TOUCH_UI and 20 or 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.default_background = C_SURFACE
@@ -374,7 +378,7 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	close_btn.foreground = C_TEXT_BODY
 	close_btn.border_color = C_BORDER
 	close_btn:_refresh()
-	close_btn.pos = V.v(panel_w - (IS_TOUCH_UI and 48 or 24), header_h / 2)
+	close_btn.pos = V.v(close_x, header_h / 2)
 	close_btn:set_anchor_to_center()
 	close_btn.on_press = function()
 		self:hide()

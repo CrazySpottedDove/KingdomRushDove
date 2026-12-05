@@ -126,6 +126,8 @@ local function hero_tramin_update(this, store)
 				r.new = false
 
 				U.unblock_target(store, this)
+				S:queue(this.sound_events.change_rally_point)
+
 				U.set_destination(this, r.pos)
 
 				local offset = V.v(r.pos.x - r.center.x, r.pos.y - r.center.y)
