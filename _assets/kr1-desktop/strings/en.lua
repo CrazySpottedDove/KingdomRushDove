@@ -5415,6 +5415,7 @@ return {
 	PLUGIN_MGR_STATUS_DEPRECATED_BLOCKED = "This plugin is deprecated and cannot be installed",
 	PLUGIN_MGR_STATUS_DEPRECATED_LOCAL = "Incompatible with this game version; disabling is recommended",
 	PLUGIN_MGR_STATUS_DETAILS_FETCHED = "Details fetched",
+	PLUGIN_MGR_STATUS_DONE = "Done",
 	PLUGIN_MGR_STATUS_DOWNLOADING = "Downloading",
 	PLUGIN_MGR_STATUS_DOWNLOADING_ELLIPSIS = "Downloading…",
 	PLUGIN_MGR_STATUS_DOWNLOADING_PACK = "Downloading pack: %s",
