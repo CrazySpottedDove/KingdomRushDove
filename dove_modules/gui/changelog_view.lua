@@ -293,6 +293,8 @@ function ChangelogView:_show_version_picker()
 	local picker_h = math.min(panel_h - unit * 4, unit * 30)
 	local picker = KView:new(V.v(picker_w, picker_h))
 
+	self._picker = picker
+
 	picker.colors.background = {18, 19, 22, 245}
 	picker.anchor = V.v(picker_w / 2, picker_h / 2)
 	picker.pos = V.v(panel_w / 2, panel_h / 2)
@@ -326,7 +328,14 @@ function ChangelogView:_show_version_picker()
 
 	close_btn.on_press = function()
 		S:queue("GUIButtonCommon")
-		picker.parent:remove_child(picker)
+
+		if picker.parent then
+			picker.parent:remove_child(picker)
+		end
+
+		if self._picker == picker then
+			self._picker = nil
+		end
 	end
 
 	local list = KScrollList:new(V.v(picker_w - 2 * gap, picker_h - unit * 4 - gap))
@@ -390,7 +399,15 @@ function ChangelogView:_show_version_picker()
 		row.on_click = function()
 			S:queue("GUIButtonCommon")
 			self._ver_idx = idx
-			picker.parent:remove_child(picker)
+
+			if picker.parent then
+				picker.parent:remove_child(picker)
+			end
+
+			if self._picker == picker then
+				self._picker = nil
+			end
+
 			self:_render_version()
 		end
 
@@ -398,6 +415,24 @@ function ChangelogView:_show_version_picker()
 	end
 
 	picker:order_to_front()
+end
+
+function ChangelogView:has_secondary_view()
+	return self._picker ~= nil
+end
+
+function ChangelogView:keypressed(key)
+	if key == "escape" and self._picker then
+		if self._picker.parent then
+			self._picker.parent:remove_child(self._picker)
+		end
+
+		self._picker = nil
+
+		return true
+	end
+
+	return false
 end
 
 return ChangelogView

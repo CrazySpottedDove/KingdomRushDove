@@ -3711,6 +3711,38 @@ function PluginManagerView:show()
 	self._controller:focus_view(nil)
 end
 
+function PluginManagerView:has_secondary_view()
+	if not self._sort_panel.hidden or not self._local_filter_panel.hidden then
+		return true
+	end
+
+	if self._confirm_dialog and not self._confirm_dialog.hidden then
+		return true
+	end
+
+	if self._dl_view_open then
+		return true
+	end
+
+	if self._pack_confirm_layer and not self._pack_confirm_layer.hidden then
+		return true
+	end
+
+	if self._group_editor_layer and not self._group_editor_layer.hidden then
+		return true
+	end
+
+	for i = #self.children, 1, -1 do
+		local child = self.children[i]
+
+		if child ~= self.back and not child.hidden then
+			return true
+		end
+	end
+
+	return self:task_running() or self:_has_pending_changes()
+end
+
 function PluginManagerView:keypressed(key, isrepeat)
 	local window = self._controller
 	local root = window
@@ -3728,6 +3760,10 @@ function PluginManagerView:keypressed(key, isrepeat)
 	if key == "escape" and not window.responder then
 		if self._confirm_dialog.hidden == false then
 			self._confirm_dialog.hidden = true
+		elseif not self._sort_panel.hidden then
+			self._sort_panel.hidden = true
+		elseif not self._local_filter_panel.hidden then
+			self._local_filter_panel.hidden = true
 		elseif root == self._dl_view then
 			self:_toggle_dl_view()
 		elseif root == self._pack_confirm_layer then

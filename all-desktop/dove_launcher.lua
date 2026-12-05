@@ -162,9 +162,7 @@ function screen:current_config_view()
 end
 
 function screen:plugin_manager_has_modal()
-	local manager = self.plugin_manager
-
-	return (manager._confirm_dialog and not manager._confirm_dialog.hidden) or manager._dl_view_open or (manager._pack_confirm_layer and not manager._pack_confirm_layer.hidden) or (manager._group_editor_layer and not manager._group_editor_layer.hidden) or manager:task_running() or manager:_has_pending_changes()
+	return self.plugin_manager:has_secondary_view()
 end
 
 function screen:show_page(page)
@@ -1198,7 +1196,15 @@ function screen:keypressed(key, isrepeat)
 		end
 	elseif self.overlays[self.page] then
 		if key == "escape" and not isrepeat then
-			self:request_exit()
+			local view = self.overlays[self.page]
+
+			if view.has_secondary_view and view:has_secondary_view() then
+				view:keypressed(key, isrepeat)
+			elseif self.window.responder then
+				self.window:keypressed(key, isrepeat)
+			else
+				self:request_exit()
+			end
 
 			return
 		end
