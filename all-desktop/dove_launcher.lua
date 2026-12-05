@@ -536,89 +536,640 @@ local function option_list(parent, x, y, w, h, options, selected_index, row_h, o
 	return list
 end
 
-local function star_points(x, y, outer, inner)
-	local points = {}
-
-	for i = 1, 10 do
-		local angle = -math.pi / 2 + (i - 1) * math.pi / 5
-		local r = i % 2 == 1 and outer or inner
-
-		points[#points + 1] = x + math.cos(angle) * r
-		points[#points + 1] = y + math.sin(angle) * r
-	end
-
-	return points
-end
-
-local function draw_star(x, y, radius)
-	local outer = radius * 1.18
-
-	G.setColor(0.32, 0.24, 0.08, 1)
-	G.polygon("fill", star_points(x, y + radius * 0.12, outer, outer * 0.46))
-	G.setColor(0.98, 0.73, 0.05, 1)
-	G.polygon("fill", star_points(x, y, outer, outer * 0.46))
-	G.setColor(1, 0.92, 0.42, 1)
-	G.polygon("fill", star_points(x - radius * 0.12, y - radius * 0.16, outer * 0.6, outer * 0.26))
-end
-
-local function draw_shield(x, y, radius)
-	local function shield_points(scale)
-		return {
-			x,
-			y - radius * 0.62 * scale,
-			x + radius * 0.58 * scale,
-			y - radius * 0.42 * scale,
-			x + radius * 0.58 * scale,
-			y + radius * 0.16 * scale,
-			x,
-			y + radius * 0.86 * scale,
-			x - radius * 0.58 * scale,
-			y + radius * 0.16 * scale,
-			x - radius * 0.58 * scale,
-			y - radius * 0.42 * scale
-		}
-	end
-
-	for side = -1, 1, 2 do
-		for i = 1, 5 do
-			local leaf_y = y - radius * 0.55 + (i - 1) * radius * 0.27
-			local leaf_x = x + side * (radius * 0.95 - math.abs(leaf_y - y) * 0.12)
-
-			G.setColor(0.68, 0.47, 0.24, 1)
-			G.ellipse("fill", leaf_x, leaf_y, radius * 0.18, radius * 0.1, 10)
-		end
-	end
-
-	G.setColor(0.92, 0.9, 0.84, 1)
-	G.polygon("fill", shield_points(1))
-	G.setColor(0.48, 0.49, 0.52, 1)
-	G.polygon("fill", shield_points(0.82))
-	G.setColor(0.72, 0.72, 0.7, 1)
-	G.setLineWidth(1)
-	G.line(x, y - radius * 0.45, x, y + radius * 0.6)
-	G.setLineWidth(1)
-end
-
-local function draw_iron(x, y, radius)
-	G.setColor(0.42, 0.28, 0.16, 1)
-	G.rectangle("fill", x - radius * 0.52, y + radius * 0.34, radius * 1.04, radius * 0.4, 2, 2)
-	G.setColor(0.82, 0.6, 0.37, 1)
-	G.rectangle("fill", x - radius * 0.44, y + radius * 0.37, radius * 0.88, radius * 0.22, 1, 1)
-
-	G.setColor(0.52, 0.36, 0.22, 1)
-	G.rectangle("fill", x - radius * 0.46, y - radius * 0.38, radius * 0.92, radius * 0.78, 3, 3)
-	G.setColor(0.8, 0.58, 0.36, 1)
-	G.rectangle("fill", x - radius * 0.38, y - radius * 0.32, radius * 0.76, radius * 0.64, 2, 2)
-
-	for i = 0, 3 do
-		local knuckle_x = x - radius * 0.28 + i * radius * 0.19
-
-		G.setColor(0.6, 0.42, 0.25, 1)
-		G.circle("fill", knuckle_x, y - radius * 0.34, radius * 0.14)
-		G.setColor(0.9, 0.68, 0.44, 1)
-		G.circle("fill", knuckle_x - radius * 0.02, y - radius * 0.37, radius * 0.08)
-	end
-end
+local slot_badges = {{
+	width = 26,
+	height = 24,
+	layers = {{99, 69, 16, {
+		0,
+		9,
+		9,
+		7.5,
+		12.5,
+		0.5,
+		17,
+		7.5,
+		25.5,
+		9,
+		25.5,
+		11,
+		19.5,
+		15.5,
+		22,
+		23.5,
+		20,
+		23.5,
+		13,
+		19.5,
+		5,
+		23.5,
+		3.5,
+		22.5,
+		6,
+		15.5,
+		0,
+		11
+	}}, {247, 170, 0, {
+		2.5,
+		10,
+		10,
+		8.5,
+		12.5,
+		3.5,
+		16,
+		8.5,
+		23.5,
+		10.5,
+		18,
+		15.5,
+		20.5,
+		21.5,
+		13,
+		18,
+		5,
+		21,
+		7.5,
+		15
+	}}, {255, 231, 0, {
+		2.5,
+		10,
+		10,
+		8.5,
+		12.5,
+		3.5,
+		16,
+		8.5,
+		23.5,
+		10.5,
+		19.5,
+		14,
+		15.5,
+		12.5,
+		8.5,
+		13.5,
+		7.5,
+		15
+	}}, {255, 255, 181, {
+		11,
+		8.5,
+		12.5,
+		3.5,
+		16,
+		8.5,
+		23.5,
+		10.5,
+		18.5,
+		12,
+		15,
+		10,
+		13,
+		9.5
+	}}, {255, 255, 222, {11.5, 6.5, 12.5, 4, 14, 5.5, 15, 8, 13.2, 7.8}}, {250, 191, 0, {16.5, 15.5, 18, 15, 20.5, 21.5, 18.5, 20.5}}}
+}, {
+	width = 32,
+	height = 26,
+	layers = {
+		{77, 60, 52, {
+			0.5,
+			8,
+			3,
+			4,
+			6,
+			0,
+			8.5,
+			0,
+			8,
+			6,
+			11,
+			17,
+			16,
+			20.5,
+			21,
+			17,
+			24.5,
+			6.5,
+			22,
+			0.5,
+			25,
+			0.5,
+			29,
+			4,
+			31.5,
+			8,
+			31,
+			15,
+			28,
+			21,
+			23,
+			24,
+			17.5,
+			25.5,
+			11,
+			25,
+			6,
+			23,
+			2,
+			19,
+			0.5,
+			14
+		}},
+		{148, 121, 96, {
+			6,
+			3,
+			7.5,
+			1,
+			7.5,
+			4.5,
+			4.5,
+			7,
+			5,
+			10,
+			3,
+			12.5,
+			5.5,
+			13,
+			5,
+			15,
+			8,
+			16,
+			7,
+			18,
+			11,
+			20,
+			10,
+			21.5,
+			14,
+			23,
+			10,
+			23.5,
+			5,
+			21,
+			3.5,
+			18,
+			2,
+			15,
+			1,
+			10,
+			2.5,
+			7.5
+		}},
+		{148, 121, 96, {
+			24,
+			1,
+			27,
+			2.5,
+			29.5,
+			7,
+			31,
+			11,
+			30,
+			15,
+			27.5,
+			19,
+			25,
+			22,
+			21.5,
+			23.5,
+			17.5,
+			24,
+			22,
+			21,
+			21,
+			19.5,
+			25,
+			18,
+			24.5,
+			16.5,
+			28,
+			14,
+			26.5,
+			12,
+			29,
+			10.5,
+			27,
+			8.5,
+			28,
+			6,
+			25,
+			4
+		}},
+		{192, 175, 151, {2.5, 8.5, 3.5, 5.5, 6.5, 3, 5, 6.5, 4, 7}},
+		{192, 175, 151, {25, 1.5, 27.5, 3, 29, 6, 27.5, 5.5}},
+		{173, 150, 122, {3.5, 10, 5.5, 8, 5, 11, 3, 13}},
+		{173, 150, 122, {4, 14, 6.5, 12.5, 6, 15.5, 4.5, 17}},
+		{173, 150, 122, {5.5, 18, 8.5, 17, 10, 20, 7.5, 19.5}},
+		{173, 150, 122, {27, 8, 29, 7.5, 30, 10.5, 28.5, 10}},
+		{173, 150, 122, {27, 13, 30, 11.5, 29.5, 14, 27.5, 15.5}},
+		{173, 150, 122, {24.5, 18, 28.5, 16, 27, 19.5, 24.5, 20}},
+		{115, 83, 60, {
+			7,
+			22,
+			11,
+			21.5,
+			16,
+			23,
+			22,
+			21,
+			25,
+			21.5,
+			21.5,
+			23.5,
+			16.5,
+			24.5,
+			11,
+			24
+		}},
+		{90, 60, 41, {
+			8,
+			4.5,
+			12,
+			3,
+			16.5,
+			0.5,
+			20,
+			2.5,
+			25.5,
+			4,
+			26,
+			11,
+			24,
+			17.5,
+			21.5,
+			21,
+			17,
+			24,
+			12.5,
+			22,
+			9,
+			18,
+			7,
+			12,
+			7,
+			7
+		}},
+		{189, 178, 148, {
+			9,
+			5,
+			13,
+			4,
+			16.5,
+			2,
+			20,
+			4,
+			24.5,
+			5,
+			25,
+			10,
+			23.5,
+			16,
+			21,
+			20,
+			17,
+			22.5,
+			13,
+			20.5,
+			10,
+			17,
+			8.5,
+			12
+		}},
+		{222, 211, 181, {
+			16.5,
+			3.5,
+			20,
+			4.5,
+			24,
+			5.5,
+			25,
+			9.5,
+			24,
+			15.5,
+			21.5,
+			19.5,
+			17.5,
+			22.5,
+			17,
+			20,
+			21,
+			16.5,
+			22.5,
+			11,
+			22,
+			7,
+			18.5,
+			5.5
+		}},
+		{107, 97, 90, {
+			10.5,
+			7.5,
+			16.5,
+			5,
+			17,
+			20,
+			13.5,
+			18,
+			11.5,
+			15,
+			10,
+			10.5
+		}},
+		{148, 138, 123, {
+			16.5,
+			5,
+			22.5,
+			7.5,
+			23,
+			11,
+			21.5,
+			15.5,
+			19.5,
+			18.5,
+			17,
+			20
+		}}
+	}
+}, {
+	width = 20,
+	height = 27,
+	layers = {
+		{74, 52, 41, {
+			0.5,
+			5,
+			2.5,
+			3,
+			4,
+			3.5,
+			5.5,
+			1.5,
+			9,
+			1.5,
+			11,
+			0,
+			15.5,
+			0.5,
+			17,
+			3.5,
+			18.5,
+			5,
+			19,
+			8.5,
+			16.5,
+			14,
+			16.5,
+			17,
+			19.5,
+			18.5,
+			19,
+			25.5,
+			15.5,
+			26.5,
+			4,
+			26.5,
+			0.5,
+			25,
+			0.5,
+			19.5,
+			3.5,
+			17,
+			4,
+			13,
+			2.5,
+			11,
+			0.5,
+			9
+		}},
+		{123, 101, 90, {
+			3,
+			7.5,
+			7.5,
+			5,
+			13,
+			2,
+			16.5,
+			4.5,
+			18,
+			6.5,
+			17.5,
+			10,
+			15.5,
+			13,
+			15.5,
+			18.5,
+			18,
+			19,
+			18,
+			24.5,
+			15.5,
+			25.5,
+			4,
+			25.5,
+			2,
+			24.5,
+			2,
+			20,
+			5,
+			18,
+			5,
+			13,
+			4,
+			11
+		}},
+		{99, 81, 66, {
+			3,
+			9,
+			9.5,
+			9.5,
+			13.5,
+			8,
+			12.5,
+			12.5,
+			11.5,
+			18.5,
+			5.5,
+			19,
+			6,
+			13,
+			4,
+			11
+		}},
+		{195, 179, 148, {
+			1.5,
+			5,
+			3,
+			4,
+			4,
+			4.5,
+			3.5,
+			7,
+			4,
+			9.5,
+			2.5,
+			9,
+			1.5,
+			7
+		}},
+		{239, 227, 198, {
+			4.5,
+			3,
+			7.5,
+			2,
+			8.5,
+			3,
+			6,
+			4.5,
+			5.5,
+			7.5,
+			4.5,
+			6.5,
+			4,
+			4.5
+		}},
+		{222, 211, 181, {
+			7.5,
+			3,
+			10.5,
+			1.5,
+			13.5,
+			0.5,
+			15.5,
+			1.5,
+			15,
+			3,
+			12,
+			2.8,
+			9.5,
+			4,
+			8,
+			6,
+			7,
+			5
+		}},
+		{107, 85, 74, {
+			10.5,
+			4,
+			14,
+			3.5,
+			16,
+			4.5,
+			17,
+			7.5,
+			15.5,
+			10.5,
+			12,
+			11,
+			9.5,
+			9,
+			7,
+			8,
+			8.5,
+			6,
+			11,
+			7
+		}},
+		{156, 140, 118, {
+			8.5,
+			5.5,
+			11.5,
+			4,
+			15,
+			4,
+			17,
+			5.5,
+			17.5,
+			7.5,
+			16,
+			9,
+			14.5,
+			7.5,
+			12,
+			6.5,
+			10,
+			7
+		}},
+		{239, 227, 198, {
+			12.5,
+			4.5,
+			16,
+			4.5,
+			17.5,
+			5.5,
+			18,
+			8,
+			16.5,
+			11.5,
+			15.5,
+			14,
+			16,
+			17.5,
+			18,
+			18.5,
+			18,
+			24.5,
+			16.5,
+			25.5,
+			13.5,
+			25,
+			13.5,
+			20,
+			14,
+			17,
+			14,
+			13,
+			15,
+			10,
+			16.5,
+			7.5,
+			15,
+			6,
+			13.5,
+			6
+		}},
+		{148, 128, 110, {
+			4,
+			11,
+			6,
+			11.5,
+			8.5,
+			12,
+			9.5,
+			13.5,
+			7,
+			13,
+			6.5,
+			16.5,
+			4.5,
+			18,
+			5,
+			13
+		}},
+		{247, 235, 206, {
+			2.5,
+			18.5,
+			5,
+			17.5,
+			6,
+			18.5,
+			14,
+			18.5,
+			15.5,
+			17.5,
+			18.5,
+			19,
+			17.5,
+			20.5,
+			5,
+			20,
+			4,
+			21,
+			4,
+			24.5,
+			2.5,
+			24.5,
+			2,
+			22
+		}},
+		{115, 89, 74, {5, 20.5, 12.5, 21, 13.5, 25, 5, 25}}
+	}
+}}
 
 local function selected_index_of(options, match)
 	for index, option in ipairs(options) do
@@ -838,6 +1389,30 @@ function screen:build_slots()
 
 	local slot_row_w = slot_list.size.x - slot_list.scroller_rect.size.x
 	local total_stars = GENS:total_max_stars()
+	local col_star = slot_row_w * 0.28
+	local col_heroic = slot_row_w * 0.43
+	local col_iron = slot_row_w * 0.56
+	local badge_columns = {col_star, col_heroic, col_iron}
+	local badge_scale = unit / slot_badges[2].width
+	local badge_meshes = {}
+	local stat_offset = unit / 2 + gap / 6
+	local stat_gap = gap / 2
+
+	for i, badge in ipairs(slot_badges) do
+		local vertices = {}
+
+		for _, layer in ipairs(badge.layers) do
+			local r, g, b = layer[1] / 255, layer[2] / 255, layer[3] / 255
+
+			for _, triangle in ipairs(love.math.triangulate(layer[4])) do
+				for j = 1, 6, 2 do
+					vertices[#vertices + 1] = {triangle[j] - badge.width / 2, triangle[j + 1] - badge.height / 2, 0, 0, r, g, b, 1}
+				end
+			end
+		end
+
+		badge_meshes[i] = G.newMesh(vertices, "triangles", "static")
+	end
 
 	local function rebuild_slots()
 		local scroll = slot_list.scroll_origin_y
@@ -847,9 +1422,6 @@ function screen:build_slots()
 		indices = list_slot_indices()
 		self.selected_slot_idx = self.selected_slot_idx or indices[1] or 1
 
-		local col_star = slot_row_w * 0.28
-		local col_heroic = slot_row_w * 0.43
-		local col_iron = slot_row_w * 0.56
 		local delete_w = math.floor(unit * 4.5)
 		local delete_x = slot_row_w - delete_w - gap
 
@@ -880,11 +1452,15 @@ function screen:build_slots()
 			row.draw = function(view)
 				KView.draw(view)
 
-				local center_y = slot_row_h / 2
+				local r, g, b, a = G.getColor()
 
-				draw_star(col_star, center_y, unit / 2.5)
-				draw_shield(col_heroic, center_y, unit / 2.5)
-				draw_iron(col_iron, center_y, unit / 2.5)
+				G.setColor(1, 1, 1, a * view.alpha)
+
+				for i, mesh in ipairs(badge_meshes) do
+					G.draw(mesh, badge_columns[i], slot_row_h / 2, 0, badge_scale, badge_scale)
+				end
+
+				G.setColor(r, g, b, a)
 			end
 
 			slot_list:add_row(row)
@@ -893,15 +1469,15 @@ function screen:build_slots()
 
 			name_label.propagate_on_click = true
 
-			local star_label = label(row, col_star + 10, 0, col_heroic - col_star - 18, slot_row_h, string.format("%d/%d", stars, total_stars), unit * 0.72)
+			local star_label = label(row, col_star + stat_offset, 0, col_heroic - col_star - stat_offset - stat_gap, slot_row_h, string.format("%d/%d", stars, total_stars), unit * 0.72)
 
 			star_label.propagate_on_click = true
 
-			local heroic_label = label(row, col_heroic + 10, 0, col_iron - col_heroic - 18, slot_row_h, tostring(heroic), unit * 0.72)
+			local heroic_label = label(row, col_heroic + stat_offset, 0, col_iron - col_heroic - stat_offset - stat_gap, slot_row_h, tostring(heroic), unit * 0.72)
 
 			heroic_label.propagate_on_click = true
 
-			local iron_label = label(row, col_iron + 10, 0, delete_x - col_iron - gap * 2, slot_row_h, tostring(iron), unit * 0.72)
+			local iron_label = label(row, col_iron + stat_offset, 0, delete_x - col_iron - stat_offset - stat_gap, slot_row_h, tostring(iron), unit * 0.72)
 
 			iron_label.propagate_on_click = true
 
