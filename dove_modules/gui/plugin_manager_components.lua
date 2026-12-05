@@ -353,6 +353,7 @@ function PluginToggleButton:initialize(initial_value, size, label_font)
 		args = {"fill", 0, 0, w, h, 9, 9}
 	}
 	self.value = initial_value ~= false
+	self.status_colors = false
 	self._hover = false
 	self.colors.focused_outline = {116, 192, 252, 255}
 	self.propagate_on_down = true
@@ -380,15 +381,21 @@ function PluginToggleButton:set_value(v)
 end
 
 function PluginToggleButton:_refresh()
-	if self.value then
+	if self.status_colors then
+		if self.value then
+			self.colors.background = self._hover and {58, 194, 102, 255} or {35, 148, 68, 255}
+		else
+			self.colors.background = self._hover and {214, 82, 74, 255} or {158, 46, 42, 255}
+		end
+		self._label.colors.text = {255, 255, 255, 255}
+	elseif self.value then
 		self.colors.background = self._hover and {48, 105, 151, 255} or {34, 75, 112, 255}
 		self._label.colors.text = {215, 238, 255, 255}
-		self._label.text = self._enable_text
 	else
 		self.colors.background = self._hover and {55, 72, 90, 255} or {37, 51, 67, 255}
 		self._label.colors.text = {186, 202, 217, 255}
-		self._label.text = self._disable_text
 	end
+	self._label.text = self.value and self._enable_text or self._disable_text
 end
 
 function PluginToggleButton:on_enter()

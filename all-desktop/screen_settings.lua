@@ -75,6 +75,8 @@ function screen:open_plugins()
 			self:show_page(self.next_page)
 		end, self.runtime, function()
 			self.starting = "restart"
+		end, function()
+			self.starting = "play"
 		end)
 		manager.pos.y = self.header_h
 		manager.on_applied = function()
@@ -90,9 +92,7 @@ function screen:show_page(page)
 	if self.page == "plugins" and not self.plugin_manager.hidden then
 		if page ~= "plugins" then
 			self.next_page = page
-			if self.plugin_manager:apply() then
-				self.plugin_manager:close()
-			end
+			self.plugin_manager:hide()
 		end
 		return
 	end
