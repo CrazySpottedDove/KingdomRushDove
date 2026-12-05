@@ -13,7 +13,7 @@ return common.standard({
 	level_data = require("kr1.generations.kr4.data.level_data"),
 	encyclopedia_entries = require("kr1.generations.kr4.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr4.notifications"),
-	ranges = {{1, 4}},
+	ranges = {{1, 3}},
 	thumb_key = function(local_idx)
 		return string.format("stage_thumbs_kr4_%04d", local_idx)
 	end,
