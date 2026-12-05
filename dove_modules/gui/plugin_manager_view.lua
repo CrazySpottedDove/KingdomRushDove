@@ -12,7 +12,6 @@ local json = require("lib.json")
 local persistence = require("lib.klua.persistence")
 local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
-local tooltip = require("dove_modules.gui.control_tooltip")
 local markdown_view = require("dove_modules.gui.markdown_view")
 local zip = require("lib.zip")
 local gitignore = require("dove_modules.gitignore")
@@ -28,6 +27,11 @@ require("lib.klua.string")
 require("gg_views_custom")
 local ROW_H = REF_H / 5
 local STORE_PAGE_SIZE = 20
+local COVER_CACHE_DIR = "cache/plugin-covers-v1"
+local COVER_CACHE_TTL = 30 * 24 * 60 * 60
+local COVER_CACHE_LIMIT = 64 * 1024 * 1024
+local COVER_MAX_BODY = 1024 * 1024
+local COVER_MAX_HEADER = 1024
 
 ffi.cdef[[
 	int WebPGetInfo(const uint8_t*, size_t, int*, int*);
@@ -397,6 +401,9 @@ local function enable_row_culling(list)
 				local cy = c.pos.y
 
 				if cy + c.size.y >= top - CULL_MARGIN and cy <= bottom + CULL_MARGIN then
+					if c.load_cards then
+						c:load_cards()
+					end
 					c:draw()
 				end
 
@@ -422,36 +429,28 @@ local function add_card_grid(view, opts_list, with_covers)
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
 	local card_w = (list_w - (cols - 1) * card_gap) / cols
 	local cover_h = with_covers and card_w * 9 / 16 or 0
-	local index = 0
-	while index < #opts_list do
+	for first = 1, #opts_list, cols do
 		local row = KView:new(V.v(list_w, card_h + cover_h))
-		local filled = 0
-		for column = 1, cols do
-			index = index + 1
-			local opts = opts_list[index]
-			if not opts then
-				break
-			end
-			opts.cover_h = cover_h
-			local card = PluginCard:new(opts, card_w)
-			if with_covers then
-				local local_cover = view._cover_cache[opts.cover_key]
-				if not opts.cover_key or local_cover ~= nil then
-					card.cover.image = local_cover or view._cover_cache[opts.cover_url] or nil
+		row.cover_h = cover_h
+		function row:load_cards()
+			self.load_cards = nil
+			for index = first, math.min(first + cols - 1, #opts_list) do
+				local opts = opts_list[index]
+				opts.cover_h = cover_h
+				opts.cover_cache = view._cover_cache
+				if opts.cover_url then
+					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
+				end
+				local card = PluginCard:new(opts, card_w)
+				card.pos = V.v((index - first) * (card_w + card_gap), 0)
+				self:add_child(card)
+				if opts.dimmed then
+					card:set_dimmed(true)
 				end
 			end
-			card.pos = V.v((column - 1) * (card_w + card_gap), 0)
-			row:add_child(card)
-			view._plugin_rows[#view._plugin_rows + 1] = card
-			if opts.dimmed then
-				card:set_dimmed(true)
-			end
-			filled = filled + 1
 		end
-		if filled > 0 then
-			list:add_row(row)
-			list:add_row(KVirtualView:new(V.v(list_w, card_gap)))
-		end
+		list:add_row(row)
+		list:add_row(KVirtualView:new(V.v(list_w, card_gap)))
 	end
 end
 
@@ -541,12 +540,8 @@ end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
 
-local store_session
-local store_likes = {}
-
-function PluginManagerView:initialize(sw, sh, keyboard, controller, params, on_closed, runtime, on_restart)
+function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart)
 	PopUpView.initialize(self, V.v(sw, sh))
-	self._keyboard = keyboard
 	self._controller = controller
 	self._sw = sw
 	self._sh = sh
@@ -620,13 +615,11 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller, params, on_c
 	self.store_items = {}
 	self._store_page_cache = {}
 	self._cover_cache = {}
-	self._cover_cache_keys = {}
 	self._remote_entry_cache = {}
 	self._remote_lookup_done = false
 	self.remote_by_entry = self._remote_entry_cache
 	self.local_plugins = {}
 	self.local_by_entry = {}
-	self._plugin_rows = {}
 	self._progress_target = 0
 	self._progress_value = 0
 	self._status_text = _("PLUGIN_MGR_EMPTY_LOAD_HINT")
@@ -875,29 +868,6 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller, params, on_c
 	self.dl_manager_btn.on_press = function()
 		self:_toggle_dl_view()
 	end
-	self.store_account_btn = header_btn(_("PLUGIN_MGR_SIGN_IN"), my_plugins_x, row1_y, w_my_plugins)
-	self.store_account_btn.on_press = function()
-		if self._active_task then
-			return
-		end
-		local session = store_session
-		if session and session.site == self._selected_site then
-			self:_start_task(_("PLUGIN_MGR_SIGN_OUT"), function()
-				store_session = nil
-				store_likes = {}
-				self:_request(session.site:gsub("/+$", "") .. "/plugins/logout", {
-					method = "POST",
-					headers = {
-						Authorization = "Bearer " .. session.token
-					}
-				}, 10)
-				self:_set_status("", 0)
-				return true
-			end)
-		else
-			self:_open_store_login()
-		end
-	end
 
 	-- 视图切换按钮：本地=插件/分组；商店=插件/整合包
 	self.scope_btn = header_btn(_("LAUNCHER_VIEW_PLUGINS"), scope_x, row1_y, scope_btn_w)
@@ -1133,11 +1103,6 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller, params, on_c
 		self:apply()
 	end
 
-	self.tooltip = tooltip:new(self.size)
-	self.tooltip.owner = self
-	self.tooltip.hidden = true
-	controller:add_child(self.tooltip)
-
 	-- 未保存修改确认对话框
 	-- 宽度 480 是给中文量的（提示行「已卸载或更新正在运行的插件，退出必须重启游戏：」约 466 单位），
 	-- 英文同义句约 673 单位会折行，这里放宽到 620（与删除分组确认弹层一致）再配合 fit_lines 兜底。
@@ -1274,17 +1239,11 @@ function PluginManagerView:_refresh_header_buttons()
 	local in_store = self.mode == "store"
 	local in_packs = self.scope == "packs"
 	self.header_title.text = _(in_store and "PLUGIN_MGR_STORE_TITLE" or "PLUGIN_MGR_TITLE")
-	local session = store_session
-	local signed_in = session and session.site == self._selected_site
-	self.store_account_btn.hidden = not in_store
-	self.store_account_btn:set_text(signed_in and _("PLUGIN_MGR_SIGN_OUT") or _("PLUGIN_MGR_SIGN_IN"))
-	self.store_account_btn.hint = signed_in and session.username or nil
 	self.global_toggle.hidden = in_store
 	-- 只看未安装只对插件商店有意义（整合包商店不落本地记录，无“已装”概念）
 	self.uninstalled_btn.hidden = not in_store or in_packs
 	-- 搜索框常驻：商店模式搜索远端，本地模式过滤本地
 	local task_running = self._active_task ~= nil
-	self.store_account_btn:set_enabled(not task_running)
 	local apply_blocked = self:task_running()
 	if self._apply_btn then
 		self._apply_btn:set_enabled(not apply_blocked)
@@ -2746,20 +2705,19 @@ end
 
 function PluginManagerView:_render_local_list()
 	self.plugin_list:clear_rows()
-	self._plugin_rows = {}
 	local card_opts = {}
 	local global_disabled = not self.global_toggle.value
 	local platform = get_platform()
 
 	local category_option = CATEGORY_OPTIONS[self.category_idx]
+	local query = self._search_query:lower()
 
 	for _i, plugin_data in ipairs(self.local_plugins) do
 		local cfg = plugin_data.config
 		local plugin_category = cfg.category
 		-- 搜索过滤（本地即时）
-		if self._search_query and self._search_query ~= "" then
-			local q = self._search_query:lower()
-			local hit = (cfg.name and cfg.name:lower():find(q, 1, true)) or (cfg.desc and cfg.desc:lower():find(q, 1, true)) or (cfg.by and cfg.by:lower():find(q, 1, true)) or (plugin_data.config.entry and plugin_data.config.entry:lower():find(q, 1, true))
+		if query ~= "" then
+			local hit = cfg.name:lower():find(query, 1, true) or cfg.desc:lower():find(query, 1, true) or cfg.by:lower():find(query, 1, true) or cfg.entry:lower():find(query, 1, true)
 
 			if not hit then
 				goto continue
@@ -2840,7 +2798,9 @@ function PluginManagerView:_render_local_list()
 				plugin_data = plugin_data,
 				cover_key = "local:" .. cfg.entry .. ":" .. utf8_util.sanitize(cfg.version),
 				cover_entry = cfg.entry,
-				cover_url = remote and remote.has_cover and self:_cover_url(cfg.entry) or nil,
+				cover_url = (not remote or remote.has_cover) and self:_cover_url(cfg.entry) or nil,
+				cover_version = remote and remote.version,
+				cover_disk_only = not remote,
 				title = cfg.name,
 				version = "v" .. utf8_util.sanitize(cfg.version),
 				package_size = package_size and format_bytes(package_size) or nil,
@@ -2867,7 +2827,6 @@ function PluginManagerView:_render_local_list()
 				master_off = global_disabled,
 				_sw = self._sw,
 				_sh = self._sh,
-				_keyboard = self._keyboard,
 				_controller = self._controller
 			}
 		end
@@ -2878,7 +2837,7 @@ function PluginManagerView:_render_local_list()
 		card_opts = {}
 		local entries = {}
 		for entry in pairs(self._broken_entries) do
-			if entry:lower():find(self._search_query:lower(), 1, true) then
+			if entry:lower():find(query, 1, true) then
 				entries[#entries + 1] = entry
 			end
 		end
@@ -2904,11 +2863,8 @@ end
 
 function PluginManagerView:_render_store_list()
 	self.plugin_list:clear_rows()
-	self._plugin_rows = {}
 	local card_opts = {}
 	local platform = get_platform()
-	local session = store_session
-	local likes = session and session.site == self._selected_site and store_likes or {}
 	for _i, item in ipairs(self.store_items) do
 		local local_plugin = self.local_by_entry[item.entry]
 		-- 只看未安装：本地再过滤一次（防本页请求后刚安装的条目残留）
@@ -2933,16 +2889,8 @@ function PluginManagerView:_render_store_list()
 			status = ""
 		end
 
-		local liked = likes[item.entry]
 		local download_hint = deprecated and _("PLUGIN_MGR_BTN_UNAVAILABLE") or installed and (needs_update and _("UPDATE_POPUP") or _("PLUGIN_MGR_BTN_REINSTALL")) or _("PLUGIN_MGR_BTN_INSTALL")
 		local actions = {{
-			text = _(liked and "PLUGIN_MGR_LIKED" or "PLUGIN_MGR_LIKE") .. "  " .. tostring(item.like_count or 0),
-			hint = _(liked and "PLUGIN_MGR_UNLIKE" or "PLUGIN_MGR_LIKE"),
-			active = liked,
-			on_press = function()
-				self:_toggle_store_like(item)
-			end
-		}, {
 			text = string.format(_("PLUGIN_MGR_META_DOWNLOADS"), tostring(item.downloads or 0)),
 			hint = download_hint,
 			enabled = not deprecated and not dl_task,
@@ -2963,9 +2911,10 @@ function PluginManagerView:_render_store_list()
 		local row_opts = {
 			title = item.name or item.entry,
 			cover_url = item.has_cover and self:_cover_url(item.entry) or nil,
+			cover_version = item.version,
 			version = "v" .. utf8_util.sanitize(item.version),
 			package_size = package_size and format_bytes(package_size) or nil,
-			meta = utf8_util.sanitize(item.by) .. (is_dev and "  [dev]" or "") .. release_tag,
+			meta = utf8_util.sanitize(item.by) .. release_tag,
 			category = _(CATEGORY_LABELS[item.category] or CATEGORY_LABELS.other),
 			desc = item.desc or "",
 			status = status,
@@ -3003,6 +2952,7 @@ function PluginManagerView:_render_current_list()
 	if plugin_list then
 		local max_scroll = -(plugin_list._bottom_y - plugin_list.size.y)
 		plugin_list.scroll_origin_y = km.clamp(max_scroll, 0, saved_scroll)
+		self._next_card_row = 1
 	end
 	self:_sanitize_view_texts(self.back)
 	self:_refresh_header_buttons()
@@ -3027,7 +2977,6 @@ function PluginManagerView:_sanitize_view_texts(view)
 end
 
 function PluginManagerView:show()
-	plugin_paths.ensure_storage_ready()
 	self._unsaved_changes = false
 	self._cancel_requested = false
 	-- 每次打开都清空修改记忆，避免上次会话残留污染
@@ -3037,12 +2986,12 @@ function PluginManagerView:show()
 		updated = {}
 	}
 	-- 从磁盘读取初始状态，但仅在此处（后续 _reload_local_plugins 不会覆盖用户未保存的修改）
+	self:_reload_local_plugins()
 	local cfg = plugin_paths.load_main_config()
 	local saved_cb = self.global_toggle.on_change
 	self.global_toggle.on_change = nil
 	self.global_toggle:set_value(cfg.enabled)
 	self.global_toggle.on_change = saved_cb
-	self:_reload_local_plugins()
 	-- 本地分组：从磁盘读取（只刷新分组数据，不覆盖未保存的插件开关）
 	self:_reload_local_packs()
 	self:_capture_state()
@@ -3052,13 +3001,12 @@ function PluginManagerView:show()
 	self:_set_status("", 0)
 	self:order_to_front()
 	self.hidden = false
-	self.tooltip.hidden = false
-	self.tooltip:order_to_front()
 	self._controller:focus_view(nil)
 end
 
 function PluginManagerView:keypressed(key, isrepeat)
-	local root = self._controller
+	local window = self._controller
+	local root = window
 	for i = #self.children, 1, -1 do
 		local child = self.children[i]
 		if child ~= self.back and not child.hidden then
@@ -3066,7 +3014,7 @@ function PluginManagerView:keypressed(key, isrepeat)
 			break
 		end
 	end
-	if key == "escape" and not self._controller.responder then
+	if key == "escape" and not window.responder then
 		if self._confirm_dialog.hidden == false then
 			self._confirm_dialog.hidden = true
 		elseif root == self._dl_view then
@@ -3075,17 +3023,29 @@ function PluginManagerView:keypressed(key, isrepeat)
 			self:_hide_pack_confirm()
 		elseif root == self._group_editor_layer then
 			self:_hide_group_editor()
-		elseif root ~= self._controller and root.hide then
+		elseif root ~= window and root.hide then
 			root:hide()
 		else
 			self:hide()
 		end
-		self._controller:focus_view(nil)
-	else
+		window:focus_view(nil)
+	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "tab" or key == "up" or key == "down" or key == "left" or key == "right") then
 		if not self._confirm_dialog.hidden then
 			root = self._confirm_dialog
 		end
-		self.tooltip:navigate(root, key, isrepeat)
+		if root == window then
+			self:_build_pending_card_rows(math.huge)
+		end
+		local view = window:find_next_focus(root, window.focused, key, love.keyboard.isDown("lshift", "rshift"))
+		window:focus_view(view)
+		local parent = view and view.parent
+		while parent and not parent.scroll_to_show_y do
+			parent = parent.parent
+		end
+		if parent then
+			local _, y = view:view_to_view(0, 0, parent)
+			parent:scroll_to_show_y(y - parent.scroll_origin_y + view.size.y / 2)
+		end
 	end
 end
 
@@ -3096,12 +3056,27 @@ function PluginManagerView:_blur_inputs()
 	self:_blur_group_inputs()
 end
 
-function PluginManagerView:close()
+function PluginManagerView:_cancel_cover_load()
 	self._cancel_requested = true
 	if self._cover_request then
 		coroutine.resume(self._cover_request)
 		self._cover_request = nil
 	end
+end
+
+function PluginManagerView:destroy()
+	self:_cancel_cover_load()
+	for key, image in pairs(self._cover_cache) do
+		if image then
+			image:release()
+		end
+		self._cover_cache[key] = nil
+	end
+	PluginManagerView.super.destroy(self)
+end
+
+function PluginManagerView:close()
+	self:_cancel_cover_load()
 	self:_blur_inputs()
 	self:_hide_group_editor()
 	self:_hide_pack_confirm()
@@ -3121,7 +3096,6 @@ function PluginManagerView:close()
 	self._controller:set_responder(nil)
 	self._controller:focus_view(nil)
 	self.hidden = true
-	self.tooltip.hidden = true
 	self.on_closed()
 end
 
@@ -3162,17 +3136,12 @@ local function decode_cover(data, max_size)
 	end
 end
 
-function PluginManagerView:_cover_url(entry, pack)
-	local base = (self._selected_site or self.params.update_last_site):gsub("/+$", "")
+function PluginManagerView:_cover_url(entry, pack, site)
+	local base = (site or self._selected_site or self.params.update_last_site or STORE_BACKUP_SITES[1]):gsub("/+$", "")
 	return base .. (pack and "/packs/" or "/plugins/") .. url_encode(entry) .. "/cover?size=thumb&v=3"
 end
 
 function PluginManagerView:_cache_cover(key, image_data)
-	local keys = self._cover_cache_keys
-	if #keys == STORE_PAGE_SIZE * 4 then
-		self._cover_cache[table.remove(keys, 1)] = nil
-	end
-	keys[#keys + 1] = key
 	self._cover_cache[key] = false
 	if image_data then
 		local image = G.newImage(image_data)
@@ -3187,10 +3156,143 @@ function PluginManagerView:_cache_cover(key, image_data)
 			G.setColor(1, 1, 1)
 			G.draw(image, 0, 0, 0, scale)
 			G.pop()
+			image:release()
 			image = thumbnail
 		end
 		self._cover_cache[key] = image
 	end
+end
+
+local function cover_filename(url)
+	return love.data.encode("string", "hex", love.data.hash("sha256", url)) .. ".cover"
+end
+
+local function read_cover_record(filename)
+	local path = COVER_CACHE_DIR .. "/" .. filename
+	local info = FS.getInfo(path, "file")
+	if info and info.size <= COVER_MAX_BODY + 2 * COVER_MAX_HEADER + 80 then
+		local record = FS.read(path)
+		if record then
+			local revision, size, etag, modified, body = record:match("^([0-9a-f]+)\n(%d+)\n([^\r\n]*)\n([^\r\n]*)\n(.+)$")
+			if size and #body == tonumber(size) and #body <= COVER_MAX_BODY and #etag <= COVER_MAX_HEADER and #modified <= COVER_MAX_HEADER then
+				local image = decode_cover(body, 320)
+				if image then
+					FS.write(path .. ".use", "1")
+					return {
+						image = image,
+						body = body,
+						revision = revision,
+						validated_at = info.modtime,
+						etag = etag,
+						last_modified = modified
+					}
+				end
+			end
+		end
+	end
+end
+
+local function write_cover_record(filename, revision, body, headers)
+	local etag = tostring(headers["etag"] or ""):sub(1, COVER_MAX_HEADER):match("^[^\r\n]*$") or ""
+	local modified = tostring(headers["last-modified"] or ""):sub(1, COVER_MAX_HEADER):match("^[^\r\n]*$") or ""
+	local path = COVER_CACHE_DIR .. "/" .. filename
+	if not FS.createDirectory(COVER_CACHE_DIR) or not FS.write(path, table.concat({revision, tostring(#body), etag, modified, body}, "\n")) then
+		return
+	end
+	FS.write(path .. ".use", "1")
+
+	local bytes = 0
+	local files = {}
+	for _, name in ipairs(FS.getDirectoryItems(COVER_CACHE_DIR)) do
+		if #name == #filename and name:match("^[0-9a-f]+%.cover$") then
+			local entry_path = COVER_CACHE_DIR .. "/" .. name
+			local info = FS.getInfo(entry_path, "file")
+			if info then
+				bytes = bytes + info.size + 1
+				if name ~= filename then
+					files[#files + 1] = {
+						path = entry_path,
+						size = info.size + 1,
+						written = info.modtime
+					}
+				end
+			end
+		end
+	end
+	if bytes <= COVER_CACHE_LIMIT then
+		return
+	end
+	for _, file in ipairs(files) do
+		local access = FS.getInfo(file.path .. ".use", "file")
+		file.used = access and access.modtime or file.written
+	end
+	table.sort(files, function(a, b)
+		return a.used < b.used or a.used == b.used and a.path < b.path
+	end)
+	for _, file in ipairs(files) do
+		if FS.remove(file.path) then
+			FS.remove(file.path .. ".use")
+			bytes = bytes - file.size
+			if bytes <= COVER_CACHE_LIMIT then
+				break
+			end
+		end
+	end
+end
+
+function PluginManagerView:_load_remote_cover(opts)
+	if self._cancel_requested then
+		return
+	end
+	local key = opts.cover_remote_key
+	local filename = cover_filename(opts.cover_url)
+	local cached = read_cover_record(filename)
+	if opts.cover_disk_only then
+		for _, site in ipairs(STORE_BACKUP_SITES) do
+			if cached then
+				break
+			end
+			local url = self:_cover_url(opts.cover_entry, false, site)
+			if url ~= opts.cover_url then
+				cached = read_cover_record(cover_filename(url))
+			end
+		end
+		self:_cache_cover(key, cached and cached.image)
+		return
+	end
+
+	local revision = love.data.encode("string", "hex", love.data.hash("sha256", key))
+	local image_data = cached and cached.image
+	local request_headers = {}
+	if cached then
+		if cached.revision == revision and os.time() - cached.validated_at < COVER_CACHE_TTL then
+			self:_cache_cover(key, image_data)
+			return
+		end
+		request_headers["If-None-Match"] = cached.etag ~= "" and cached.etag or nil
+		request_headers["If-Modified-Since"] = cached.last_modified ~= "" and cached.last_modified or nil
+	end
+	local response = self:_request(opts.cover_url, {
+		method = "GET",
+		headers = request_headers
+	}, 4)
+	if self._cancel_requested then
+		return
+	end
+	local code = response and tonumber(response.code)
+	if code == 304 and cached then
+		local headers = normalize_headers(response.headers)
+		headers.etag = headers.etag or cached.etag
+		headers["last-modified"] = headers["last-modified"] or cached.last_modified
+		write_cover_record(filename, revision, cached.body, headers)
+	elseif code == 200 and #response.body <= COVER_MAX_BODY then
+		local fresh = decode_cover(response.body, 320)
+		if fresh then
+			image_data = fresh
+			write_cover_record(filename, revision, response.body, normalize_headers(response.headers))
+		end
+	end
+	self:_cache_cover(key, image_data)
 end
 
 function PluginManagerView:_update_covers()
@@ -3211,50 +3313,56 @@ function PluginManagerView:_update_covers()
 	local list = self.plugin_list
 	local top = -list.scroll_origin_y
 	local bottom = top + list.size.y
-	for _, card in ipairs(self._plugin_rows) do
-		local cover = card.cover
-		local y = card.parent.pos.y
+	for _, row in ipairs(list.children) do
+		local y = row.pos.y
 		if y >= bottom then
 			break
 		end
-		if cover and not cover.image and y + cover.size.y > top then
-			local key, entry, url = card.opts.cover_key, card.opts.cover_entry, card.opts.cover_url
-			if key and self._cover_cache[key] == nil then
-				local directory = plugin_paths.plugin_dir(entry)
-				local image_data
-				for _, name in ipairs(FS.getDirectoryItems(directory)) do
-					if name:lower():match("^cover%.") then
-						local path = directory .. "/" .. name
-						local info = FS.getInfo(path, "file")
-						if info and info.size <= 8 * 1024 * 1024 then
-							local data = FS.read(path)
-							if data then
-								image_data = decode_cover(data, 4096)
-							end
-							if image_data then
-								break
+		if row.cover_h and row.cover_h > 0 and y + row.cover_h > top then
+			for _, card in ipairs(row.children) do
+				local opts = card.opts
+				local key, remote_key = opts.cover_key, opts.cover_remote_key
+				local local_image = self._cover_cache[key]
+				if key and local_image == nil then
+					local directory = plugin_paths.plugin_dir(opts.cover_entry)
+					local image_data
+					for _, name in ipairs(FS.getDirectoryItems(directory)) do
+						if name:lower():match("^cover%.") then
+							local path = directory .. "/" .. name
+							local info = FS.getInfo(path, "file")
+							if info and info.size <= 8 * 1024 * 1024 then
+								local data = FS.read(path)
+								if data then
+									image_data = decode_cover(data, 4096)
+								end
+								if image_data then
+									break
+								end
 							end
 						end
 					end
+					self:_cache_cover(key, image_data)
+					return
 				end
-				self:_cache_cover(key, image_data)
+				if not local_image and remote_key and self._cover_cache[remote_key] == nil then
+					self._cover_request = coroutine.create(function()
+						self:_load_remote_cover(opts)
+					end)
+					return
+				end
 			end
-			cover.image = self._cover_cache[key] or self._cover_cache[url] or nil
-			if not cover.image and url and self._cover_cache[url] == nil then
-				self._cover_request = coroutine.create(function()
-					local response = self:_request(url, {
-						method = "GET"
-					}, 4)
-					if not self._cancel_requested then
-						local image_data
-						if response and tonumber(response.code) == 200 and #response.body <= 1024 * 1024 then
-							image_data = decode_cover(response.body, 320)
-						end
-						self:_cache_cover(url, image_data)
-					end
-				end)
-				break
-			end
+		end
+	end
+end
+
+function PluginManagerView:_build_pending_card_rows(max_rows)
+	local rows = self.plugin_list.children
+	while self._next_card_row <= #rows and max_rows > 0 do
+		local row = rows[self._next_card_row]
+		self._next_card_row = self._next_card_row + 1
+		if row.load_cards then
+			row:load_cards()
+			max_rows = max_rows - 1
 		end
 	end
 end
@@ -3263,13 +3371,16 @@ function PluginManagerView:update(dt)
 	if self.hidden then
 		return
 	end
+	local scroll_y = self.plugin_list.scroll_origin_y
 	PluginManagerView.super.update(self, dt)
-	self.tooltip:order_to_front()
+	self:_build_pending_card_rows(1)
 	-- 本帧被拒的插件统一汇总成一个弹窗（批量入口会在同一帧连续命中多个）
 	self:_flush_min_version_blocked()
 	self:_render_progress()
 	self:_update_dl_queue()
-	self:_update_covers()
+	if self._cover_request or self.plugin_list.scroll_origin_y == scroll_y then
+		self:_update_covers()
+	end
 	if not self._active_task then
 		if self._cover_yes_btn.hidden and self._cover_no_btn.hidden then
 			self.task_dialog.hidden = true
@@ -3477,202 +3588,6 @@ function PluginManagerView:_developer_login()
 	end
 	self._developer_token = body.token
 	return true, nil
-end
-
-function PluginManagerView:_open_store_login(expired)
-	self.search_box:set_focused(false)
-	local unit = F:f("sans", 13 * GGLabel.static.ref_h / REF_H):getHeight()
-	local pad = unit
-	local gap = unit / 2
-	local row_h = unit * 2
-	local panel_w = math.min(self.size.x - 2 * pad, unit * 26)
-	local panel_h = pad * 2 + row_h * 4 + gap * 3
-	local content_w = panel_w - 2 * pad
-	local layer = KView:new(self.size)
-	layer.colors.background = {0, 0, 0, 154}
-	layer.on_click = function()
-		return true
-	end
-	self:add_child(layer)
-	local panel = KView:new(V.v(panel_w, panel_h))
-	panel.pos = V.v((self.size.x - panel_w) / 2, (self.size.y - panel_h) / 2)
-	panel.colors.background = {37, 38, 43, 255}
-	panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, panel_w, panel_h, gap, gap}
-	}
-	layer:add_child(panel)
-
-	local title = PluginLabel:new(V.v(content_w, row_h))
-	title.pos = V.v(pad, pad)
-	title.font_name = "sans_bold"
-	title.font_size = unit
-	title.text_align = "left"
-	title.vertical_align = "middle"
-	title.colors.text = {255, 255, 255, 255}
-	title.text = _(expired and "PLUGIN_MGR_SESSION_EXPIRED" or "PLUGIN_MGR_SIGN_IN")
-	panel:add_child(title)
-
-	local account = PluginSearchBox:new({
-		controller = self._controller,
-		width = content_w,
-		height = row_h,
-		placeholder = _("PLUGIN_MGR_ACCOUNT")
-	})
-	local password = PluginSearchBox:new({
-		controller = self._controller,
-		width = content_w,
-		height = row_h,
-		placeholder = _("PLUGIN_MGR_PASSWORD"),
-		masked = true
-	})
-	account.pos = V.v(pad, pad + row_h + gap)
-	password.pos = V.v(pad, account.pos.y + row_h + gap)
-	panel:add_child(account)
-	panel:add_child(password)
-	account.on_click = function(box)
-		password:set_focused(false)
-		PluginSearchBox.on_click(box)
-	end
-	password.on_click = function(box)
-		account:set_focused(false)
-		PluginSearchBox.on_click(box)
-	end
-	account.on_submit = function()
-		password:set_focused(true)
-	end
-
-	layer.hide = function()
-		account:set_focused(false)
-		password:set_focused(false)
-		password:set_text("")
-		self._controller:focus_view(nil)
-		self:remove_child(layer)
-		layer:destroy()
-	end
-	local function login_keys(box, key)
-		if key == "escape" then
-			layer:hide()
-			return true
-		elseif key == "tab" then
-			box:set_focused(false)
-			local next_box = box == account and password or account
-			next_box:set_focused(true)
-			return true
-		end
-		return PluginSearchBox.on_keypressed(box, key)
-	end
-	account.on_keypressed = login_keys
-	password.on_keypressed = login_keys
-	local button_w = (content_w - gap) / 2
-	local cancel = PluginActionButton:new(_("Cancel"), V.v(button_w, row_h))
-	local submit = PluginActionButton:new(_("PLUGIN_MGR_SIGN_IN"), V.v(button_w, row_h))
-	cancel.pos = V.v(pad, password.pos.y + row_h + gap)
-	submit.pos = V.v(pad + button_w + gap, cancel.pos.y)
-	cancel._label.font_name = "sans"
-	submit._label.font_name = "sans"
-	cancel.default_background = {37, 38, 43, 255}
-	cancel.border_color = {55, 58, 64, 255}
-	submit.default_background = {77, 171, 247, 255}
-	submit.hover_background = {116, 192, 252, 255}
-	submit.foreground = {26, 27, 30, 255}
-	cancel.on_press = layer.hide
-	submit.on_press = function()
-		local username, secret = account:get_text(), password:get_text()
-		if username == "" or secret == "" then
-			return
-		end
-		layer:hide()
-		self:_start_task(_("PLUGIN_MGR_SIGN_IN"), function()
-			local base = self:_select_store_base_url()
-			if not base then
-				return false, _("PLUGIN_MGR_ERR_NO_STORE_SITE")
-			end
-			local body, err = self:_authenticate_store(base, username, secret)
-			secret = nil
-			if not body then
-				return false, err
-			end
-			local response = self:_request(base .. "/my_likes", {
-				method = "GET",
-				headers = {
-					Authorization = "Bearer " .. body.token
-				}
-			}, 10)
-			if not response or tonumber(response.code) ~= 200 then
-				return false, _("PLUGIN_MGR_LIKES_LOAD_FAILED")
-			end
-			local ok, entries = pcall(json.decode, response.body)
-			if not ok or type(entries) ~= "table" then
-				return false, _("PLUGIN_MGR_LIKES_LOAD_FAILED")
-			end
-			local likes = {}
-			for _, entry in ipairs(entries) do
-				likes[entry] = true
-			end
-			store_likes = likes
-			store_session = {
-				site = self._selected_site,
-				token = body.token,
-				username = body.username or username
-			}
-			self:_set_status("", 0)
-			return true
-		end)
-	end
-	password.on_submit = submit.on_press
-	account.on_change = function(text)
-		submit:set_enabled(text ~= "" and password:get_text() ~= "")
-	end
-	password.on_change = function(text)
-		submit:set_enabled(text ~= "" and account:get_text() ~= "")
-	end
-	submit:set_enabled(false)
-	panel:add_child(cancel)
-	panel:add_child(submit)
-	self._controller:focus_view(nil)
-	account:set_focused(true)
-end
-
-function PluginManagerView:_toggle_store_like(item)
-	if self._active_task then
-		return
-	end
-	local session = store_session
-	if not session or session.site ~= self._selected_site then
-		self:_open_store_login()
-		return
-	end
-	local liked = store_likes[item.entry]
-	local action = _(liked and "PLUGIN_MGR_UNLIKE" or "PLUGIN_MGR_LIKE")
-	self:_start_task(action, function()
-		local url = session.site:gsub("/+$", "") .. "/plugins/" .. url_encode(item.entry) .. "/like"
-		local response = self:_request(url, {
-			method = liked and "DELETE" or "POST",
-			headers = {
-				Authorization = "Bearer " .. session.token
-			}
-		}, 10)
-		local code = response and tonumber(response.code)
-		if code == 401 then
-			store_session = nil
-			store_likes = {}
-			self:_open_store_login(true)
-			return false, _("PLUGIN_MGR_SESSION_EXPIRED")
-		end
-		if code ~= 200 then
-			return false, _("PLUGIN_MGR_LIKE_FAILED")
-		end
-		local ok, body = pcall(json.decode, response.body)
-		if not ok or type(body) ~= "table" or type(body.like_count) ~= "number" then
-			return false, _("PLUGIN_MGR_LIKE_FAILED")
-		end
-		store_likes[item.entry] = not liked
-		item.like_count = body.like_count
-		self._store_page_cache = {}
-		self:_set_status("", 0)
-		return true
-	end)
 end
 
 function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitignore)
@@ -4663,13 +4578,11 @@ function PluginManagerView:_build_dl_view()
 	hint.pos = V.v(20, 44)
 	panel:add_child(hint)
 
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 23, 23)
-	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
-	close_btn.on_click = function()
-		S:queue("GUIButtonCommon")
+	close_btn.on_press = function()
 		self:_toggle_dl_view()
 	end
 	panel:add_child(close_btn)
@@ -4974,7 +4887,6 @@ end
 
 function PluginManagerView:_render_local_groups_list()
 	self.plugin_list:clear_rows()
-	self._plugin_rows = {}
 	local card_opts = {}
 	local rs = GGLabel.static.ref_h / REF_H
 	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
@@ -5226,7 +5138,6 @@ end
 
 function PluginManagerView:_render_store_packs_list()
 	self.plugin_list:clear_rows()
-	self._plugin_rows = {}
 	local card_opts = {}
 	local rs = GGLabel.static.ref_h / REF_H
 	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
@@ -5260,6 +5171,7 @@ function PluginManagerView:_render_store_packs_list()
 		card_opts[#card_opts + 1] = {
 			title = item.name or item.entry,
 			cover_url = item.has_cover and self:_cover_url(item.entry, true) or nil,
+			cover_version = item.version,
 			meta = string.format(_("PLUGIN_MGR_META_PACK"), utf8_util.sanitize(item.version or ""), tostring(item.plugin_count or "?"), utf8_util.sanitize(tostring(item.downloads or 0)), utf8_util.sanitize(item.by or "")),
 			desc = item.desc or "",
 			status = status,
@@ -5664,13 +5576,11 @@ function PluginManagerView:_show_pack_confirm(opts)
 	title.pos = V.v(16, 6)
 	panel:add_child(title)
 
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 20, 21)
-	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
-	close_btn.on_click = function()
-		S:queue("GUIButtonCommon")
+	close_btn.on_press = function()
 		self:_hide_pack_confirm()
 	end
 	panel:add_child(close_btn)
@@ -5834,13 +5744,11 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	title.pos = V.v(pad, title_y)
 	panel:add_child(title)
 
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 23, 23)
-	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
-	close_btn.on_click = function()
-		S:queue("GUIButtonCommon")
+	close_btn.on_press = function()
 		self:_hide_group_editor()
 	end
 	panel:add_child(close_btn)

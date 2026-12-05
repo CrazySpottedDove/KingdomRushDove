@@ -2,6 +2,7 @@ local log = require("lib.klua.log"):new("EditablePanelView")
 local class = require("middleclass")
 local V = require("lib.klua.vector")
 local S = require("sound_db")
+local F = require("lib.klove.font_db")
 local i18n = require("i18n")
 local utf8 = require("utf8")
 local KF = require("lib.klove.kui_fast_fn")
@@ -41,7 +42,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.key_label.colors.text = {200, 200, 200, 255}
 	self.key_label.colors.text_default = {200, 200, 200, 255}
 	self.key_label.colors.text_hover = {255, 255, 255, 255}
-	self.key_label.colors.text_focused = {255, 220, 100, 255} -- 新增：焦点颜色
+	self.key_label.colors.text_focused = editable_group.focus_text or {255, 220, 100, 255}
 	self.key_label.propagate_on_click = true
 
 	self:add_child(self.key_label)
@@ -61,7 +62,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.value_label.colors.text_yes_hover = {150, 255, 150, 255}
 	self.value_label.colors.text_no_hover = {255, 150, 150, 255}
 	self.value_label.colors.text_default = {200, 200, 200, 255}
-	self.value_label.colors.text_focused = {255, 255, 100, 255} -- 新增：焦点颜色
+	self.value_label.colors.text_focused = editable_group.focus_text or {255, 255, 100, 255}
 	self.value_label.propagate_on_click = true
 
 	self:add_child(self.value_label)
@@ -144,7 +145,7 @@ function EditableItem:update_display()
 	-- 更新边框颜色
 	if self.input_border and not self.input_border.hidden then
 		if self.is_focused then
-			self.colors.background = {80, 70, 30, 150} -- 焦点时的背景色
+			self.colors.background = self.editable_group.focus_background
 		end
 	end
 
@@ -180,7 +181,7 @@ function EditableItem:set_focused(focused)
 
 	if focused then
 		-- 获得焦点时的视觉效果
-		self.colors.background = {80, 70, 30, 150}
+		self.colors.background = self.editable_group.focus_background
 		self.key_label.colors.text = self.key_label.colors.text_focused
 
 		if self._type == "number" or self._type == "string" then
@@ -202,7 +203,7 @@ function EditableItem:on_exit()
 		self.colors.background = {0, 0, 0, 0}
 		self.key_label.colors.text = self.key_label.colors.text_default
 	else
-		self.colors.background = {80, 70, 30, 150}
+		self.colors.background = self.editable_group.focus_background
 		self.key_label.colors.text = self.key_label.colors.text_focused
 	end
 
@@ -304,12 +305,14 @@ function EditableItem:on_keypressed(key)
 			end
 
 			self:set_value_lable()
+			return true
 		elseif key == "return" then
 			S:queue("GUIButtonCommon")
 			-- 按回车或ESC确认输入并取消焦点
 			self:set_focused(false)
 			-- screen_map.window:set_responder()
 			self.controller:set_responder()
+			return true
 		end
 	end
 end
@@ -325,6 +328,7 @@ function EditableGroup:initialize(size, keyboard, controller)
 	KView.initialize(self, size)
 
 	self.key_label_map = {}
+	self.focus_background = {80, 70, 30, 150}
 	self.items = {}
 	self.item_height = 45
 	self.padding = V.v(10, 10) -- 修正：使用向量表示水平和垂直内边距
@@ -568,8 +572,80 @@ end
 
 local EditablePanelView = class("EditablePanelView", PopUpView)
 
-function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data)
+function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data, plugin_style)
 	PopUpView.initialize(self, V.v(sw, sh))
+	self.header = title
+	self.controller = controller
+
+	if plugin_style then
+		local rs = GGLabel.static.ref_h / REF_H
+		local unit = F:f("sans", 13 * rs):getHeight()
+		local pad = unit
+		local w = math.min(sw - 2 * pad, unit * 40)
+		local h = math.min(sh - 2 * pad, unit * 32)
+		local bar_h = unit * 2
+		local panel = KView:new(V.v(w, h))
+		self.back = panel
+		self.colors.background = {0, 0, 0, 160}
+		panel.colors.background = {26, 27, 30, 255}
+		panel.anchor = V.v(w / 2, h / 2)
+		panel.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, w, h, pad / 2, pad / 2}
+		}
+		self:add_child(panel)
+
+		local header = PluginLabel:new(V.v(w - 2 * pad, bar_h))
+		header.pos = V.v(pad, 0)
+		header.font_name = "sans_bold"
+		header.font_size = unit * 1.12
+		header.text_align = "left"
+		header.vertical_align = "middle"
+		header.colors.text = {242, 247, 252, 255}
+		header.fit_lines = 1
+		header.fit_size = true
+		header.text = title
+		panel:add_child(header)
+
+		local footer_y = h - bar_h - pad
+		for _, y in ipairs({bar_h, footer_y}) do
+			local divider = KView:new(V.v(w - 2 * pad, rs))
+			divider.pos = V.v(pad, y)
+			divider.colors.background = {55, 58, 64, 255}
+			panel:add_child(divider)
+		end
+
+		self.data_group = EditableGroup:new(V.v(w - 2 * pad, footer_y - bar_h), keyboard, controller)
+		self.data_group.pos = V.v(pad, bar_h)
+		self.data_group.focus_background = {44, 58, 75, 255}
+		self.data_group.focus_text = {116, 192, 252, 255}
+		self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
+		self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
+		panel:add_child(self.data_group)
+
+		local button_w = unit * 6
+		for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
+			self:save()
+			self:hide()
+		end}, {"reset_button", _("Reset"), function()
+			self:reset()
+		end}, {"cancel_button", _("Cancel"), function()
+			self:hide()
+		end}}) do
+			local btn = PluginActionButton:new(action[2], V.v(button_w, bar_h - pad / 2))
+			btn.pos = V.v(w - i * (button_w + pad), footer_y + pad * 0.75)
+			btn._label.font_name = "sans"
+			btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
+			btn.hover_background = {44, 58, 75, 255}
+			btn.border_color = {55, 58, 64, 255}
+			btn:_refresh()
+			btn.on_press = action[3]
+			panel:add_child(btn)
+			self[action[1]] = btn
+		end
+		self:set_default_data(default_data)
+		return
+	end
 
 	self.back = KImageView:new("options_bg_notxt")
 	self.pos = v(0, 0)
@@ -586,8 +662,6 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	back_scale = math.max(back_scale, 0.7)
 	self.back.scale = v(back_scale, back_scale)
 
-	self.header = title
-	self.controller = controller
 	self:add_child(self.back)
 	self.back.alpha = 1
 

@@ -79,10 +79,10 @@ local C = {
 -- ─────────────────────────────────────────────────────────────
 -- NumKeyButton：键盘单个按键
 -- ─────────────────────────────────────────────────────────────
-NumKeyButton = class("NumKeyButton", KButton)
+NumKeyButton = class("NumKeyButton", KButtonNoText)
 
 function NumKeyButton:initialize(label, w, h, bg_n, bg_h)
-	KButton.initialize(self, V.v(w, h))
+	KButtonNoText.initialize(self, V.v(w, h))
 
 	self._bg_n = bg_n or C.btn
 	self._bg_h = bg_h or C.btn_h
@@ -142,7 +142,7 @@ end
 -- ─────────────────────────────────────────────────────────────
 NumericKeyboardView = class("NumericKeyboardView", PopUpView)
 
-function NumericKeyboardView:initialize(sw, sh)
+function NumericKeyboardView:initialize(sw, sh, plugin_style)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self.is_virtual_keyboard = true
@@ -168,24 +168,39 @@ function NumericKeyboardView:initialize(sw, sh)
 	self.back = back
 
 	-- ── 标题 ──────────────────────────────────────────────────
-	local title_lbl = GGPanelHeader:new(_("NUMPAD_UI_TITLE"), PANEL_W - 40)
-	title_lbl.pos = V.v(20, 6)
+	local title_lbl, close_btn
+	if plugin_style then
+		title_lbl = PluginLabel:new(V.v(PANEL_W - 4 * PAD, HEADER_H))
+		title_lbl.font_name = "sans_bold"
+		title_lbl.font_size = 18 * rs
+		title_lbl.text = _("NUMPAD_UI_TITLE")
+		title_lbl.vertical_align = "middle"
+		title_lbl.text_align = "center"
+		title_lbl.fit_lines = 1
+		title_lbl.pos = V.v((PANEL_W - title_lbl.size.x) / 2, 6)
+		close_btn = PluginActionButton:new("×", V.v(HEADER_H - GAP, HEADER_H - GAP))
+		close_btn.on_press = function()
+			self:_cancel()
+		end
+	else
+		title_lbl = GGPanelHeader:new(_("NUMPAD_UI_TITLE"), PANEL_W - 40)
+		title_lbl.pos = V.v(20, 6)
+		close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+		close_btn.on_click = function()
+			S:queue("GUIButtonCommon")
+			self:_cancel()
+		end
+	end
 	back:add_child(title_lbl)
 	self._title_lbl = title_lbl
 
 	-- ── 关闭按钮 ──────────────────────────────────────────────
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(PANEL_W - 18, 18)
 	close_btn:set_anchor_to_center()
 	back:add_child(close_btn)
 
 	local this = self
-	function close_btn.on_click()
-		S:queue("GUIButtonCommon")
-		this:_cancel()
-	end
-
 	-- ── 显示框边框（金色，略大于内框） ─────────────────────────
 	local field_x = PAD
 	local field_y = PAD + HEADER_H + 8
