@@ -2,7 +2,6 @@
 -- 支持 markdown 的简单渲染（标题、加粗、代码块等）
 local class = require("middleclass")
 local V = require("lib.klua.vector")
-local S = require("sound_db")
 local km = require("lib.klua.macros")
 local utf8_util = require("lib.utf8_utils")
 
@@ -374,13 +373,12 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	title_lbl.pos = V.v(16, 0)
 	self._panel:add_child(title_lbl)
 
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	local button_size = header_bg.size.y * 0.7
+	local close_btn = PluginActionButton:new("×", V.v(button_size, button_size))
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(panel_w - 23, 23)
-	close_btn.scale:set(1.5, 1.5)
 	close_btn:set_anchor_to_center()
-	close_btn.on_click = function()
-		S:queue("GUIButtonCommon")
+	close_btn.on_press = function()
 		self:hide()
 	end
 	self._panel:add_child(close_btn)

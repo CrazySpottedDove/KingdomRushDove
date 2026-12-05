@@ -1,7 +1,5 @@
 local V = require("lib.klua.vector")
 local F = require("lib.klove.font_db")
-local I = require("lib.klove.image_db")
-local SH = require("klove.shader_db")
 local timer = require("lib.hump.timer")
 local i18n = require("i18n")
 local storage = require("all.storage")
@@ -12,8 +10,6 @@ local U = require("utils")
 local GENS = require("generations.registry")
 local FS = love.filesystem
 local PluginManager = require("dove_modules.gui.plugin_manager_view")
-
-require("dove_modules.gui.numeric_keyboard_view")
 
 local G = love.graphics
 local screen = {}
@@ -75,21 +71,7 @@ function screen:open_plugins()
 	if not self.plugin_manager then
 		local window = self.window
 		local sw, sh = window.size.x, window.size.y - self.header_h
-		if not self.runtime and not self.atlas_scale then
-			local texture_path = KR_PATH_ASSETS_GAME_TARGET .. "/images/" .. self.params.texture_size
-			local scale = REF_H / TEXTURE_SIZE_ALIAS[self.params.texture_size]
-			SH:init(KR_PATH_ASSETS_ALL_TARGET .. "/shaders")
-			for _, group in ipairs({"view_options", "level_select"}) do
-				I:load_atlas_new(scale, texture_path, group)
-			end
-			self.atlas_scale = scale
-		end
-		local keyboard = NumericKeyboardView:new(window.size.x, window.size.y)
-		keyboard.responder_setter = function(view)
-			window:set_responder(view)
-		end
-		window:add_child(keyboard)
-		local manager = PluginManager:new(sw, sh, keyboard, window, self.params, function()
+		local manager = PluginManager:new(sw, sh, window, self.params, function()
 			self:show_page(self.next_page)
 		end, self.runtime, function()
 			self.starting = "restart"
@@ -582,12 +564,6 @@ function screen:destroy()
 	self.window:destroy()
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
 	self.header, self.status, self.page = nil, nil, nil
-	if self.atlas_scale then
-		for _, group in ipairs({"view_options", "level_select"}) do
-			I:unload_atlas(group, self.atlas_scale)
-		end
-		self.atlas_scale = nil
-	end
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
 end

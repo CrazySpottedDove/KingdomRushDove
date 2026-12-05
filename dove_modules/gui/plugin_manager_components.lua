@@ -441,7 +441,17 @@ local function open_plugin_config(opts)
 		manager:_set_status(_("LAUNCHER_PLUGIN_CONFIG_INVALID"), 0)
 		return
 	end
-	local config_view = editable_panel_view:new(opts._sw, opts._sh, opts.title, opts._keyboard, opts._controller)
+	local controller = opts._controller
+	if not manager._keyboard then
+		require("dove_modules.gui.numeric_keyboard_view")
+		local keyboard = NumericKeyboardView:new(controller.size.x, controller.size.y, true)
+		keyboard.responder_setter = function(view)
+			controller:set_responder(view)
+		end
+		controller:add_child(keyboard)
+		manager._keyboard = keyboard
+	end
+	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil, true)
 	config_view._config_path = config_path
 	function config_view:load()
 		self.data_group:set_all_data(read_current_config())
@@ -532,13 +542,15 @@ function PluginCard:initialize(opts, w)
 		cover.colors.background = {26, 27, 32, 255}
 		cover._draw_self = function(view)
 			KView._draw_self(view)
-			if view.image then
-				local iw, ih = view.image:getDimensions()
+			local local_image = opts.cover_cache[opts.cover_key]
+			local image = local_image or ((not opts.cover_key or local_image == false) and opts.cover_cache[opts.cover_remote_key])
+			if image then
+				local iw, ih = image:getDimensions()
 				local scale = math.max(w / iw, cover_h / ih)
 				local crop_w, crop_h = w / scale, cover_h / scale
 				view.quad:setViewport((iw - crop_w) / 2, (ih - crop_h) / 2, crop_w, crop_h, iw, ih)
 				G.setColor(1, 1, 1)
-				G.draw(view.image, view.quad, 0, 0, 0, scale)
+				G.draw(image, view.quad, 0, 0, 0, scale)
 			else
 				local x, y = w / 2, cover_h / 2
 				local d = math.min(w, cover_h) / 11
@@ -562,7 +574,7 @@ function PluginCard:initialize(opts, w)
 
 	local accent = KView:new(V.v(3 * rs, 15 * rs))
 	accent.pos = V.v(pad, cover_h + 92 * rs)
-	accent.hidden = not opts.accent_state and not opts.show_toggle
+	accent.hidden = not opts.accent_state
 	accent.colors.background = {85, 160, 214, 255}
 	self:add_child(accent)
 	self._accent = accent
@@ -652,15 +664,29 @@ function PluginCard:initialize(opts, w)
 	status_lbl.text_align = "left"
 	status_lbl.vertical_align = "middle"
 	status_lbl.colors.text = {144, 146, 150, 255}
-	fit_card_text(status_lbl, utf8_util.sanitize(opts.status and opts.status ~= "" and opts.status or opts.activity or ""), 1)
+	local status = opts.status and opts.status ~= "" and opts.status or opts.activity or ""
+	if opts.master_off then
+		status = _("PLUGIN_MGR_NOT_RUNNING") .. "  ·  " .. status
+	end
+	fit_card_text(status_lbl, utf8_util.sanitize(status), 1)
 	status_lbl.pos = V.v(status_indent, cover_h + 91 * rs)
 	status_lbl.propagate_on_click = true
 	self:add_child(status_lbl)
-	self._status_lbl = status_lbl
-
-	local footer = KView:new(V.v(w - 2 * rs, rs))
-	footer.pos = V.v(rs, cover_h + 112 * rs)
+	local footer_y = cover_h + 112 * rs
+	local footer_h = opts.show_toggle and h - footer_y - rs or rs
+	local footer = KView:new(V.v(w - 2 * rs, footer_h))
+	footer.pos = V.v(rs, footer_y)
 	footer.colors.background = {55, 58, 64, 255}
+	footer.propagate_on_click = true
+	footer.propagate_on_down = true
+	footer.propagate_on_up = true
+	if opts.show_toggle then
+		footer.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, footer.size.x, footer_h, pad / 2, pad / 2}
+		}
+		self._footer = footer
+	end
 	self:add_child(footer)
 
 	local action_h = 21 * rs
@@ -678,7 +704,7 @@ function PluginCard:initialize(opts, w)
 			if opts.on_toggle then
 				opts.on_toggle(value)
 			end
-			self:_refresh_accent(value)
+			self:_refresh_state(value)
 		end
 		self:add_child(toggle)
 		self.toggle = toggle
@@ -705,7 +731,7 @@ function PluginCard:initialize(opts, w)
 		widths[index] = width
 		total_width = total_width + width + action_gap
 	end
-	local split = opts.store_footer and (w - 2 * pad - action_gap) / #actions
+	local split = opts.store_footer and (w - 2 * pad)
 	local action_scale = math.min(1, (action_right - pad) / math.max(1, total_width))
 	local x = split and pad or action_right - total_width * action_scale
 	for index, action in ipairs(actions) do
@@ -713,10 +739,10 @@ function PluginCard:initialize(opts, w)
 		local btn = PluginActionButton:new(action.text, V.v(bw, action_h))
 		btn.pos = V.v(x, action_y)
 		btn._label.font_name = "sans"
-		btn.default_background = action.active and {61, 15, 15, 255} or {37, 38, 43, 255}
-		btn.hover_background = action.active and {94, 32, 38, 255} or {44, 58, 75, 255}
-		btn.foreground = action.active and {255, 107, 107, 255} or action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
-		btn.border_color = action.active and {134, 55, 62, 255} or {55, 58, 64, 255}
+		btn.default_background = {37, 38, 43, 255}
+		btn.hover_background = {44, 58, 75, 255}
+		btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
+		btn.border_color = {55, 58, 64, 255}
 		btn.hint = action.hint
 		btn:set_enabled(action.enabled ~= false)
 		btn.on_press = action.on_press
@@ -725,9 +751,9 @@ function PluginCard:initialize(opts, w)
 	end
 
 	if self.toggle then
-		self:_refresh_accent(self.toggle.value)
+		self:_refresh_state(self.toggle.value)
 	else
-		self:_refresh_accent(true)
+		self:_refresh_state(true)
 	end
 end
 
@@ -739,7 +765,7 @@ function PluginCard:_draw_children()
 	G.rectangle("line", rs / 2, rs / 2, self.size.x - rs, self.size.y - rs, 10 * rs, 10 * rs)
 end
 
-function PluginCard:_refresh_accent(enabled)
+function PluginCard:_refresh_state(enabled)
 	if self.accent_state then
 		if self.accent_state == "on" then
 			self._accent.colors.background = {55, 185, 80, 235}
@@ -751,12 +777,7 @@ function PluginCard:_refresh_accent(enabled)
 		return
 	end
 	if self.opts.show_toggle then
-		self._accent.colors.background = enabled and {105, 219, 124, 255} or {255, 107, 107, 255}
-		local status = self.opts.status
-		if self.opts.master_off then
-			status = _("PLUGIN_MGR_NOT_RUNNING") .. "  ·  " .. status
-		end
-		fit_card_text(self._status_lbl, utf8_util.sanitize(status), 1)
+		self._footer.colors.background = enabled and not self.opts.master_off and {43, 96, 60, 255} or {105, 43, 48, 255}
 	end
 end
 
@@ -767,7 +788,7 @@ function PluginCard:set_dimmed(dimmed)
 	else
 		self.colors.background = {self._base_bg[1], self._base_bg[2], self._base_bg[3], self._base_bg[4]}
 		if self.toggle then
-			self:_refresh_accent(self.toggle.value)
+			self:_refresh_state(self.toggle.value)
 		end
 	end
 	self._hover_bg = dimmed and {18, 14, 10, 200} or self._default_hover_bg
