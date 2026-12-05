@@ -5317,6 +5317,8 @@ return {
 	PLUGIN_MGR_SEP_SEMICOLON = "; ",
 	PLUGIN_MGR_SORT_MOST_DOWNLOADED = "Most Downloaded",
 	PLUGIN_MGR_SORT_NEWEST = "Newest",
+	PLUGIN_MGR_SORT_SIZE_ASC = "Smallest First",
+	PLUGIN_MGR_SORT_SIZE_DESC = "Largest First",
 	PLUGIN_MGR_SORT_TRENDING = "Trending",
 	PLUGIN_MGR_SORT_TRENDING_SHORT = "Trending",
 	PLUGIN_MGR_STATUS_ABORT_REQUESTED = "Disconnect requested, stopping the current network operation…",

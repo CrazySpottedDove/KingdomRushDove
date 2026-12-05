@@ -121,6 +121,14 @@ local SORT_OPTIONS = {{
 }, {
 	label = "PLUGIN_MGR_SORT_NEWEST",
 	value = "newest"
+}, {
+	label = "PLUGIN_MGR_SORT_SIZE_ASC",
+	value = "size_asc",
+	plugins_only = true
+}, {
+	label = "PLUGIN_MGR_SORT_SIZE_DESC",
+	value = "size_desc",
+	plugins_only = true
 }}
 local LOCAL_FILTER_OPTIONS = {{
 	label = "PLUGIN_MGR_CATEGORY_ALL",
@@ -752,6 +760,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	-- 视图状态
 	self.mode = "local"
 	self.sort_idx = 1
+	self.pack_sort_idx = 1
 	self.category_idx = 1
 	self.local_filter_idx = 1
 	self._uninstalled_only = true -- 商店默认只看未安装
@@ -953,10 +962,14 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		gap = gap,
 		btn_h = header_btn_h,
 		get_idx = function()
-			return self.sort_idx
+			return self.scope == "packs" and self.pack_sort_idx or self.sort_idx
 		end,
 		set_idx = function(v)
-			self.sort_idx = v
+			if self.scope == "packs" then
+				self.pack_sort_idx = v
+			else
+				self.sort_idx = v
+			end
 		end,
 		on_select = function()
 			self:_reset_store_page()
@@ -1077,6 +1090,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	-- 视图切换按钮：本地=插件/分组；商店=插件/整合包
 	self.scope_btn = header_btn(_("LAUNCHER_VIEW_PLUGINS"), scope_x, row1_y, scope_btn_w)
 	self.scope_btn.on_press = function()
+		self._sort_panel.hidden = true
+
 		if self.scope == "plugins" then
 			self.scope = "packs"
 
@@ -1549,7 +1564,9 @@ function PluginManagerView:_refresh_header_buttons()
 		self.scope_btn:set_text(_("LAUNCHER_VIEW_PLUGINS"))
 	end
 
-	self.sort_btn:set_text(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _(SORT_OPTIONS[self.sort_idx].label)))
+	local sort_idx = self.scope == "packs" and self.pack_sort_idx or self.sort_idx
+
+	self.sort_btn:set_text(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _(SORT_OPTIONS[sort_idx].label)))
 	self.local_filter_btn:set_text(string.format(_("PLUGIN_MGR_BTN_FILTER_FMT"), _(LOCAL_FILTER_OPTIONS[self.local_filter_idx].label)))
 	refresh_dropdown(self._local_filter_buttons, function()
 		return self.local_filter_idx
@@ -1637,8 +1654,23 @@ function PluginManagerView:_toggle_sort_panel()
 	if not self._sort_panel.hidden then
 		self._local_filter_panel.hidden = true
 
+		local in_packs = self.scope == "packs"
+		local last_visible = self._sort_buttons[1]
+
+		for i, btn in ipairs(self._sort_buttons) do
+			btn.hidden = in_packs and SORT_OPTIONS[i].plugins_only == true
+
+			if not btn.hidden then
+				last_visible = btn
+			end
+		end
+
+		local height = last_visible.pos.y + last_visible.size.y + self._sort_buttons[1].pos.y
+
+		self._sort_panel.size.y = height
+		self._sort_panel.shape.args[5] = height
 		refresh_dropdown(self._sort_buttons, function()
-			return self.sort_idx
+			return in_packs and self.pack_sort_idx or self.sort_idx
 		end)
 		self._sort_panel:order_to_front()
 	end
@@ -1853,6 +1885,7 @@ function PluginManagerView:_build_exclude_param()
 end
 
 function PluginManagerView:_get_store_page(base, sort_val, category_val, page, use_cache)
+	local platform = get_platform()
 	local exclude_param = self:_build_exclude_param()
 	local q_param = ""
 
@@ -1860,13 +1893,13 @@ function PluginManagerView:_get_store_page(base, sort_val, category_val, page, u
 		q_param = "&q=" .. url_encode(self._search_query)
 	end
 
-	local key = table.concat({base or "", sort_val or "", category_val or "", tostring(page or 1), tostring(STORE_PAGE_SIZE), exclude_param, q_param}, "::")
+	local key = table.concat({base or "", sort_val or "", platform, category_val or "", tostring(page or 1), tostring(STORE_PAGE_SIZE), exclude_param, q_param}, "::")
 
 	if use_cache ~= false and self._store_page_cache[key] then
 		return true, self._store_page_cache[key], true
 	end
 
-	local url = string.format("%s/list?page=%d&page_size=%d&sort=%s&category=%s&branch=%s&core_version=%s%s%s", base, page, STORE_PAGE_SIZE, sort_val, category_val, branch, url_encode(version.id or ""), exclude_param, q_param)
+	local url = string.format("%s/list?page=%d&page_size=%d&limit=%d&sort=%s&platform=%s&category=%s&branch=%s&core_version=%s%s%s", base, page, STORE_PAGE_SIZE, STORE_PAGE_SIZE, sort_val, platform, category_val, branch, url_encode(version.id or ""), exclude_param, q_param)
 	local resp, err = self:_request(url, {
 		method = "GET"
 	}, 20)
@@ -6382,7 +6415,7 @@ function PluginManagerView:_fetch_pack_store_list()
 		return false, _("PLUGIN_MGR_ERR_NO_PACK_STORE_SITE")
 	end
 
-	local sort_val = SORT_OPTIONS[self.sort_idx].value
+	local sort_val = SORT_OPTIONS[self.pack_sort_idx].value
 	local page = math.max(1, self.pack_store_page)
 
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_REFRESHING_PACK_STORE"), page), 5)
