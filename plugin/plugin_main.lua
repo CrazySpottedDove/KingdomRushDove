@@ -10,8 +10,6 @@ package.path = FS.getRequirePath()
 
 plugin_paths.ensure_storage_ready()
 
-require("plugin_globals")
-
 local plugin_utils = require("plugin_utils")
 local hook_utils = require("hook_utils")
 local plugin_db = require("plugin_db")
@@ -50,11 +48,10 @@ end
 plugin_main.load_plugin_module = load_plugin_module
 
 function plugin_main:init(director, load_plugins)
-	plugin_db:init()
-	local plugin_main_config = plugin_paths.load_main_config()
+	require("plugin_globals")
 	director:init(main.params)
 
-	if load_plugins ~= false and plugin_main_config.enabled then
+	if load_plugins ~= false and plugin_paths.load_main_config().enabled then
 		self:after_init()
 	end
 end
@@ -62,6 +59,7 @@ end
 --- 初始化所有已启用的插件
 ---@return nil
 function plugin_main:after_init()
+	plugin_db:init()
 	-- 提前初始化，确保 errorhandler 能通过模块读取 registry
 	self.registry = {}
 	PLUGIN_ERRORS = {}

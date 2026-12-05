@@ -225,6 +225,14 @@ local i18n = require("i18n")
 main = {}
 main.handler = nil
 main.log_output = nil
+local boot_marker = "plugin_startup_pending"
+
+function main:finish_startup()
+	self.plugins_starting = false
+	if love.filesystem.getInfo(boot_marker, "file") then
+		love.filesystem.remove(boot_marker)
+	end
+end
 
 function main:set_locale(locale)
 	i18n.load_locale(locale)
@@ -265,7 +273,14 @@ local loader
 local function load_director()
 	local director = require("director")
 	main.handler = director
-	require("plugin.plugin_main"):init(director)
+	local plugins_enabled = not main.skip_plugins and require("plugin_paths").load_main_config().enabled == true
+	if plugins_enabled then
+		main.plugins_starting = true
+		love.filesystem.write(boot_marker, "plugins")
+	else
+		main:finish_startup()
+	end
+	require("plugin.plugin_main"):init(director, plugins_enabled)
 end
 
 --- -test：不进入任何场景，只启动命令宿主。第一条命令决定去哪。
@@ -274,6 +289,10 @@ local function load_test()
 end
 
 local function load_update_manager()
+	if not main.params.update_enabled then
+		loader:load_next()
+		return
+	end
 	local update_manager = require("dove_modules.updater.update_manager")
 	main.handler = update_manager
 	update_manager:init(main.params, function()
@@ -281,8 +300,6 @@ local function load_update_manager()
 	end)
 end
 
---- 安卓端没有设置界面，语言选择改到启动流程最前（作者的话之前）。
---- 必须在作者的话/首次答题之前定好语言，否则外语用户看不懂、也答不出题。
 local function load_language_select()
 	local language_select = require("dove_modules.notice.language_select")
 	main.handler = language_select
@@ -302,29 +319,19 @@ local function load_must_read()
 	end)
 end
 
-local function load_app_settings()
-	local settings = require("screen_settings")
-
-	local w, h = G.getDimensions()
-
-	local function done_cb()
-		storage:save_settings(main.params)
+local function load_launcher()
+	local launcher = require("screen_settings")
+	launcher:init(main.params, main.recovering_startup, function()
+		main.skip_plugins = false
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
-		if not main.params.update_enabled then
-			table.removeobject(loader.items, "update_manager")
-		end
 		loader:load_next()
-	end
-
-	settings:init(w, h, main.params, done_cb)
-
-	main.handler = settings
+	end, nil, "home")
+	main.handler = launcher
 end
 
 loader = {
-	items = {"settings", "language_select", "must_read", "update_manager", "director"},
 	methods = {
-		settings = load_app_settings,
+		launcher = load_launcher,
 		language_select = load_language_select,
 		must_read = load_must_read,
 		update_manager = load_update_manager,
@@ -334,6 +341,11 @@ loader = {
 }
 
 function loader:load()
+	local marker = love.filesystem.read(boot_marker)
+	main.recovering_startup = marker == "plugins"
+	if not main.params.test and marker == "launcher" then
+		main:finish_startup()
+	end
 	if main.params.test then
 		-- 测试模式：跳过 settings / language_select / must_read / update_manager，
 		-- 只保留命令宿主。窗口不可见（conf.lua），静音，不重置窗口模式。
@@ -343,29 +355,37 @@ function loader:load()
 		main.params.volume_music = 0
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		self.items = {"test"}
-	elseif main.params.tmp_restart then
+	elseif main.params.tmp_restart and not marker then
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		self.items = {"director"}
 	else
 		local launch_options = main.params.launch_options
-		if launch_options.skip_must_read then
-			table.removeobject(self.items, "must_read")
+		self.items = {}
+		if marker then
+			main.params.tmp_restart = false
 		end
-		-- 安卓端禁用设置界面，因为也没啥自由度，而且画出来老是有问题
-		if launch_options.skip_settings or IS_ANDROID then
-			table.removeobject(self.items, "settings")
+		if not launch_options.skip_settings or marker or love.keyboard.isDown("lshift", "rshift") then
+			self.items[#self.items + 1] = "launcher"
+		else
 			MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		end
-		-- 语言启动屏只在安卓端出现；在 设置 → 启动选项 里打开「跳过语言选择」后不再出现
-		if not IS_ANDROID or launch_options.skip_language_select then
-			table.removeobject(self.items, "language_select")
-		end
+		self.items[#self.items + 1] = "language_select"
+		self.items[#self.items + 1] = "must_read"
+		self.items[#self.items + 1] = "update_manager"
+		self.items[#self.items + 1] = "director"
 	end
 
 	self:load_next()
 end
 
 function loader:load_next()
+	local options = main.params.launch_options
+	if self.items[1] == "language_select" and (not IS_ANDROID or options.skip_language_select) then
+		table.remove(self.items, 1)
+	end
+	if self.items[1] == "must_read" and options.skip_must_read and storage:load_lua("must_read.lua") then
+		table.remove(self.items, 1)
+	end
 	local next_item = table.remove(self.items, 1)
 	if next_item then
 		self.methods[next_item]()
@@ -765,51 +785,24 @@ local function find_plugin_from_traceback(traceback)
 end
 
 local function auto_disable_crashing_plugin(entry)
-	local cfg_path = "plugins/" .. entry .. "/config.lua"
-	if not love.filesystem.getInfo(cfg_path, "file") then
-		log.error("auto_disable_crashing_plugin: config file not found for %s", cfg_path)
+	local paths = require("plugin_paths")
+	local plugin = paths.load_plugin(entry)
+	if not plugin then
 		return false
 	end
-
-	local chunk, err = love.filesystem.load(cfg_path)
-	if not chunk then
-		log.error("auto_disable_crashing_plugin: load failed for %s: %s", cfg_path, tostring(err))
-		return false
-	end
-
-	local ok, cfg = pcall(chunk)
-	if not ok or type(cfg) ~= "table" then
-		log.error("auto_disable_crashing_plugin: invalid config for %s", cfg_path)
-		return false
-	end
-
-	if cfg.enabled == false then
+	if not plugin.config.enabled then
 		return true
 	end
-
-	cfg.enabled = false
-	local persistence = require("lib.klua.persistence")
-	local written = love.filesystem.write(cfg_path, persistence.serialize_to_string(cfg))
-	if not written then
-		log.error("auto_disable_crashing_plugin: write failed for %s", cfg_path)
-		return false
-	end
-
-	return true
+	plugin.config.enabled = false
+	return paths.write_lua_table(paths.metadata_path(entry), plugin.config)
 end
 
 local function disabled_all_plugins()
-	-- 只要把插件管理器的总开关关闭即可
-	local cfg_path = "plugins/plugin_main_config.lua"
-	if not love.filesystem.getInfo(cfg_path, "file") then
-		return false
-	end
-	local chunk = love.filesystem.load(cfg_path)
-	local _, cfg = pcall(chunk)
-	if cfg.enabled == true then
-		cfg.enabled = false
-		storage:write_lua(cfg_path, cfg)
-		return true
+	local paths = require("plugin_paths")
+	local config = paths.load_main_config()
+	if config.enabled then
+		config.enabled = false
+		return paths.write_lua_table(paths.MAIN_CONFIG_PATH, config)
 	end
 	return false
 end
@@ -951,7 +944,7 @@ function love.errorhandler(msg)
 	end
 
 	-- 某个没被定位的插件导致了游戏进都进不去，采用保守措施，把所有插件全都禁用
-	if not blamed_plugins and not main.screen_map_entered then
+	if not blamed_plugins and main.plugins_starting then
 		if disabled_all_plugins() then
 			table.insert(tip, _("CRASH_UI_UNKNOWN_PLUGIN_DISABLE_ALL"))
 		end

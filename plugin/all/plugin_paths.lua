@@ -1,5 +1,4 @@
 local FS = love.filesystem
-local log = require("lib.klua.log"):new("plugin_paths")
 local persistence = require("lib.klua.persistence")
 local plugin_paths = {}
 
@@ -79,38 +78,35 @@ end
 ---@return table|nil { config = table, has_plugin_config = boolean }
 function plugin_paths.load_plugin(entry)
 	local config = load_lua_table(plugin_paths.metadata_path(entry))
-	if not config then
+	if not config or config.entry ~= entry or not FS.getInfo(plugin_paths.entry_path(entry), "file") then
 		return nil
 	end
+	for _, field in ipairs({"name", "version", "by", "desc"}) do
+		if type(config[field]) ~= "string" then
+			config[field] = field == "name" and entry or ""
+		end
+	end
+	config.priority = tonumber(config.priority) or 0
+	config.enabled = config.enabled == true
+
 	return {
 		config = config,
 		has_plugin_config = plugin_paths.has_plugin_config(entry)
 	}
 end
 
---- 扫描 plugins/ 下的插件目录，返回 entry 列表。
---- 没有 config.lua 的目录按「不是插件」跳过；缺 entry、或目录名与 entry 不一致时直接报错
---- （位置由 entry 推导，两边不一致就无法定位）。
+function plugin_paths.load_plugin_config(entry)
+	return load_lua_table(plugin_paths.plugin_config_path(entry))
+end
+
+--- 扫描插件目录，损坏的插件也可在管理器中卸载。
 ---@return table string
 function plugin_paths.list_plugin_entries()
 	local entries = {}
 	local items = FS.getDirectoryItems(plugin_paths.LOCAL_PLUGINS_DIR) or {}
 	for _, dir_name in ipairs(items) do
-		local dir_path = plugin_paths.LOCAL_PLUGINS_DIR .. "/" .. dir_name
-		if FS.getInfo(dir_path, "directory") then
-			local config = load_lua_table(dir_path .. "/config.lua")
-			if config then
-				local entry = config.entry
-				if type(entry) ~= "string" or entry == "" then
-					error(string.format("插件目录 %s 的 config.lua 缺少 entry；entry 是插件的唯一标识", dir_name))
-				end
-				if entry ~= dir_name then
-					error(string.format("插件目录名（%s）与 config.lua 的 entry（%s）不一致：目录名必须等于 entry", dir_name, entry))
-				end
-				entries[#entries + 1] = entry
-			else
-				log.error("跳过不是插件的目录（缺少可读取的 config.lua）：%s", dir_name)
-			end
+		if FS.getInfo(plugin_paths.metadata_path(dir_name), "file") or FS.getInfo(plugin_paths.entry_path(dir_name), "file") then
+			entries[#entries + 1] = dir_name
 		end
 	end
 	return entries

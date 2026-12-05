@@ -52,15 +52,11 @@ function mu.parse_args(arg, params)
 	end
 
 	if has_arg("msaa") then
-		params.msaa = argv("msaa")
+		params.msaa = tonumber(argv("msaa"))
 	end
 
 	if has_arg("nojit") then
 		params.nojit = true
-	end
-
-	if has_arg("texture_size") then
-		params.texture_size = argv("texture_size")
 	end
 
 	if has_arg("vsync") then
@@ -163,7 +159,7 @@ function mu.default_params(params, game_name, game_target, game_platform)
 
 	d("width", 1024)
 	d("height", 768)
-	d("texture_size", "fullhd")
+	d("texture_size", "fullhd", true)
 	d("fps", 144)
 	d("msaa", 0)
 	d("vsync", false)
@@ -181,16 +177,18 @@ function mu.default_params(params, game_name, game_target, game_platform)
 	d("locale", "zh-Hans") -- 默认中文
 end
 
-function mu.apply_params(params, game_name, game_target, game_platform)
-	DRAW_FPS = tonumber(params.fps)
+function mu.apply_fps(fps)
+	DRAW_FPS = tonumber(fps)
 	TICK_LENGTH = 1 / DRAW_FPS
-	SOUND_POOL_SIZE_FACTOR = params.sound_pool_size
 
-	-- 告诉 Android 目标帧率：系统据此选择显示刷新率并设置 ADPF 调度目标。
-	-- 非 Android 平台为 no-op。注意这里用的是用户选择的帧率上限，不是自适应降帧后的值。
-	if love.system and love.system.setTargetFrameRate then
+	if love.system.setTargetFrameRate then
 		love.system.setTargetFrameRate(DRAW_FPS)
 	end
+end
+
+function mu.apply_params(params, game_name, game_target, game_platform)
+	mu.apply_fps(params.fps)
+	SOUND_POOL_SIZE_FACTOR = 1
 
 	-- 测试模式不重置窗口：conf.lua 已经把窗口建成不可见。
 	if not IS_ANDROID and not params.test then
@@ -200,6 +198,13 @@ function mu.apply_params(params, game_name, game_target, game_platform)
 			vsync = params.vsync,
 			msaa = params.msaa,
 			highdpi = params.highdpi
+		})
+	elseif IS_ANDROID and not params.test then
+		local w, h = love.window.getDesktopDimensions()
+		love.window.setMode(w, h, {
+			fullscreen = true,
+			vsync = params.vsync,
+			msaa = params.msaa
 		})
 	end
 
@@ -218,10 +223,6 @@ function mu.apply_params(params, game_name, game_target, game_platform)
 	if params.nojit then
 		jit.off()
 		log.info("jit.status: %s", jit.status())
-	end
-
-	if params.fullscreen and game_platform ~= "ios" then
-		params.highdpi = nil
 	end
 end
 

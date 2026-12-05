@@ -1,17 +1,18 @@
 -- chunkname: @./all-desktop/plugin_manager_view.lua
 -- 插件管理器 + 插件商店（游戏内）
+local ffi = require("ffi")
 local log = require("lib.klua.log"):new("plugin_manager_view")
 local class = require("middleclass")
+local F = require("lib.klove.font_db")
 local V = require("lib.klua.vector")
 local FS = love.filesystem
 local S = require("sound_db")
-local restart = require("all.restart")
 local storage = require("all.storage")
 local json = require("lib.json")
 local persistence = require("lib.klua.persistence")
 local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
-local editable_panel_view = require("dove_modules.gui.editable_panel_view")
+local tooltip = require("dove_modules.gui.control_tooltip")
 local markdown_view = require("dove_modules.gui.markdown_view")
 local zip = require("lib.zip")
 local gitignore = require("dove_modules.gitignore")
@@ -25,17 +26,14 @@ local G = love.graphics
 local utf8_util = require("lib.utf8_utils")
 require("lib.klua.string")
 require("gg_views_custom")
-local PANEL_MIN_W = 900
-local PANEL_MAX_W = 10000
--- local PANEL_MAX_W = 1020
-local PANEL_MIN_H = 730
--- local PANEL_MAX_H = 800
-local PANEL_MAX_H = 10000
--- local PANEL_MARGIN = 36
-local PANEL_MARGIN = 150
-local ROW_H = 156
-local LIST_TOP_Y = 208
+local ROW_H = REF_H / 5
 local STORE_PAGE_SIZE = 20
+
+ffi.cdef[[
+	int WebPGetInfo(const uint8_t*, size_t, int*, int*);
+	uint8_t* WebPDecodeRGBAInto(const uint8_t*, size_t, uint8_t*, size_t, int);
+]]
+local has_webp, webp = pcall(ffi.load, "webp")
 
 -- 大插件走分块上传：避免单次请求体撞到反向代理/CDN 的 100 MB 限制，
 -- 也避免服务端一次性把整个包读进 web::Bytes。
@@ -57,63 +55,67 @@ local STORE_BACKUP_SITES = {"https://krdovedownload6.crazyspotteddove.top:52000/
 
 local CATEGORY_OPTIONS = {
 	{
-		label = _("PLUGIN_MGR_CATEGORY_ALL"),
+		label = "PLUGIN_MGR_CATEGORY_ALL",
 		value = "all"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_GAMEPLAY"),
+		label = "PLUGIN_MGR_CATEGORY_GAMEPLAY",
 		value = "gameplay"
 	},
 	{
-		label = _("Towers"),
-		value = "tower"
-	},
-	{
-		label = _("Heroes"),
-		value = "hero"
-	},
-	{
-		label = _("PLUGIN_MGR_CATEGORY_DISPLAY"),
-		value = "display"
-	},
-	{
-		label = _("PLUGIN_MGR_CATEGORY_COSMETIC"),
+		label = "PLUGIN_MGR_CATEGORY_COSMETIC",
 		value = "cosmetic"
 	},
 	{
-		label = _("Enemies"),
+		label = "PLUGIN_MGR_CATEGORY_DISPLAY",
+		value = "display"
+	},
+	{
+		label = "Towers",
+		value = "tower"
+	},
+	{
+		label = "Heroes",
+		value = "hero"
+	},
+	{
+		label = "Enemies",
 		value = "enemy"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_LEVELS"),
+		label = "PLUGIN_MGR_CATEGORY_LEVELS",
 		value = "level"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_UPGRADE"),
+		label = "PLUGIN_MGR_CATEGORY_UPGRADE",
 		value = "upgrade"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_GENERATION"),
+		label = "PLUGIN_MGR_CATEGORY_GENERATION",
 		value = "generation"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_SPELL"),
+		label = "PLUGIN_MGR_CATEGORY_SPELL",
 		value = "spell"
 	},
 	{
-		label = _("PLUGIN_MGR_CATEGORY_OTHER"),
+		label = "PLUGIN_MGR_CATEGORY_OTHER",
 		value = "other"
 	}
 }
+local CATEGORY_LABELS = {}
+for _, option in ipairs(CATEGORY_OPTIONS) do
+	CATEGORY_LABELS[option.value] = option.label
+end
 
 local SORT_OPTIONS = {{
-	label = _("PLUGIN_MGR_SORT_TRENDING"),
+	label = "PLUGIN_MGR_SORT_TRENDING",
 	value = "hot"
 }, {
-	label = _("PLUGIN_MGR_SORT_MOST_DOWNLOADED"),
+	label = "PLUGIN_MGR_SORT_MOST_DOWNLOADED",
 	value = "downloads"
 }, {
-	label = _("PLUGIN_MGR_SORT_NEWEST"),
+	label = "PLUGIN_MGR_SORT_NEWEST",
 	value = "newest"
 }}
 
@@ -406,17 +408,64 @@ local function enable_row_culling(list)
 	end
 end
 
+--- 将卡片参数按网格排入滚动列表（每行一个容器 KView，卡片作为其子节点）
+---@param opts_list table 每个元素是 PluginCard:new 的 opts
+---@param with_covers boolean? 是否预留封面
+local function add_card_grid(view, opts_list, with_covers)
+	local list = view.plugin_list
+	local rs = GGLabel.static.ref_h / REF_H
+	local unit = F:f("sans", 13 * rs):getHeight()
+	local card_gap = unit * 0.75
+	local min_w = unit * 13.5 / math.min(1, GGLabel.static.font_scale)
+	local card_h = PluginCard.static.body_h * rs
+	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
+	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
+	local card_w = (list_w - (cols - 1) * card_gap) / cols
+	local cover_h = with_covers and card_w * 9 / 16 or 0
+	local index = 0
+	while index < #opts_list do
+		local row = KView:new(V.v(list_w, card_h + cover_h))
+		local filled = 0
+		for column = 1, cols do
+			index = index + 1
+			local opts = opts_list[index]
+			if not opts then
+				break
+			end
+			opts.cover_h = cover_h
+			local card = PluginCard:new(opts, card_w)
+			if with_covers then
+				local local_cover = view._cover_cache[opts.cover_key]
+				if not opts.cover_key or local_cover ~= nil then
+					card.cover.image = local_cover or view._cover_cache[opts.cover_url] or nil
+				end
+			end
+			card.pos = V.v((column - 1) * (card_w + card_gap), 0)
+			row:add_child(card)
+			view._plugin_rows[#view._plugin_rows + 1] = card
+			if opts.dimmed then
+				card:set_dimmed(true)
+			end
+			filled = filled + 1
+		end
+		if filled > 0 then
+			list:add_row(row)
+			list:add_row(KVirtualView:new(V.v(list_w, card_gap)))
+		end
+	end
+end
+
 -- ─────────────────────────────────────────────
 -- 下拉选择面板公共辅助函数
 -- ─────────────────────────────────────────────
 local function create_dropdown(self, cfg)
 	local panel = KView:new(V.v(cfg.width, cfg.height))
-	panel.colors.background = {35, 25, 12, 240}
+	panel.colors.background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
 	panel.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, cfg.width, cfg.height, 10, 10}
 	}
-	panel.hidden = true
+	panel.hidden = not cfg.persistent
 	self.back:add_child(panel)
 	panel.pos = V.v(cfg.x, cfg.y)
 
@@ -438,36 +487,36 @@ local function create_dropdown(self, cfg)
 		local bx = pad + col * (btn_w + gap)
 		local by = pad + row * (btn_h + gap)
 
-		local btn = PluginActionButton:new(opt.label, V.v(btn_w, btn_h))
+		local btn = PluginActionButton:new(_(opt.label), V.v(btn_w, btn_h))
+		btn._label.font_name = "sans"
 		btn.pos = V.v(bx, by)
-
-		local orig_enter = btn.on_enter
-		local orig_exit = btn.on_exit
-
-		function btn:on_enter()
-			orig_enter(self)
-			if self._is_selected then
-				self.colors.background = {58, 183, 90, 245}
-				self._label.colors.text = {195, 255, 178, 255}
-			end
+		if cfg.persistent then
+			btn.default_background = {26, 27, 30, 255}
+			btn.hover_background = {42, 43, 49, 255}
+			btn._label.text_align = "left"
+			btn._label.pos.x = pad
+			btn._label.text_size = V.v(btn_w - pad * 2, btn_h)
 		end
 
-		function btn:on_exit()
-			orig_exit(self)
-			if self._is_selected then
-				self.colors.background = {35, 148, 68, 215}
-				self._label.colors.text = {195, 255, 178, 255}
+		btn._normal_bg, btn._normal_hover = btn.default_background, btn.hover_background
+		if cfg.persistent then
+			btn._draw_self = function(view)
+				KView._draw_self(view)
+				if view._is_selected then
+					G.setColor_old({77, 171, 247, 255})
+					G.rectangle("line", 0.5, 0.5, btn_w - 1, btn_h - 1, gap, gap)
+				end
 			end
 		end
 
 		btn.on_press = function()
 			if cfg.get_idx() == i then
-				panel.hidden = true
+				panel.hidden = not cfg.persistent
 				return
 			end
 			cfg.set_idx(i)
 			cfg.on_select()
-			panel.hidden = true
+			panel.hidden = not cfg.persistent
 		end
 
 		panel:add_child(btn)
@@ -483,94 +532,82 @@ local function refresh_dropdown(buttons, get_idx)
 	for i, btn in ipairs(buttons) do
 		local selected = i == get_idx()
 		btn._is_selected = selected
+		btn.default_background = selected and {28, 49, 80, 255} or btn._normal_bg
+		btn.hover_background = selected and {35, 61, 95, 255} or btn._normal_hover
+		btn.foreground = selected and {116, 192, 252, 255} or {193, 194, 197, 255}
 		btn:_refresh()
-		if selected then
-			btn.colors.background = {35, 148, 68, 215}
-			btn._label.colors.text = {195, 255, 178, 255}
-		end
-	end
-end
-
-local function toggle_dropdown(panel, other_panel, buttons, get_idx)
-	if not panel then
-		return
-	end
-	if panel.hidden then
-		if other_panel then
-			other_panel.hidden = true
-		end
-		refresh_dropdown(buttons, get_idx)
-		panel.hidden = false
-		panel:order_to_front()
-	else
-		panel.hidden = true
 	end
 end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
 
-function PluginManagerView:initialize(sw, sh, keyboard, controller)
+local store_session
+local store_likes = {}
+
+function PluginManagerView:initialize(sw, sh, keyboard, controller, params, on_closed, runtime, on_restart)
 	PopUpView.initialize(self, V.v(sw, sh))
 	self._keyboard = keyboard
 	self._controller = controller
 	self._sw = sw
 	self._sh = sh
+	self.params = params
+	self.on_closed = on_closed
+	self.runtime = runtime
+	self.on_restart = on_restart
+	self._restart_required = false
 	local rs = GGLabel.static.ref_h / REF_H
-
-	-- 面板尺寸与缩放
-	local panel_w = math.min(PANEL_MAX_W, sw - PANEL_MARGIN)
-	panel_w = math.max(PANEL_MIN_W, panel_w)
-	panel_w = math.min(panel_w, sw - 12)
-	local panel_h = math.min(PANEL_MAX_H, sh - PANEL_MARGIN)
-	panel_h = math.max(PANEL_MIN_H, panel_h)
-	panel_h = math.min(panel_h, sh - 12)
-	local ui_scale = math.max(panel_w / PANEL_MIN_W, panel_h / PANEL_MIN_H)
-	local touch_scale = km.clamp(ui_scale * (IS_ANDROID and 1.12 or 1.0), 1.0, 1.35)
-	-- 供下载任务管理视图复用同一套动态布局（随屏幕缩放，与主面板一致）
+	local panel_w, panel_h = sw, sh
+	local touch_scale = km.clamp(sw / REF_W, 1, IS_ANDROID and 1.4 or 1.3)
+	local unit = F:f("sans", 13 * rs):getHeight()
+	local gap = unit / 2
+	local inset = unit
 	self._panel_w = panel_w
 	self._panel_h = panel_h
 	self._dl_touch_scale = touch_scale
-	local header_btn_w = math.floor(132 * touch_scale + 0.5)
-	local header_btn_h = math.floor(30 * touch_scale + 0.5)
-	local header_btn_gap = math.floor(10 * touch_scale + 0.5)
-	local pager_btn_w = math.floor(90 * touch_scale + 0.5)
-	local pager_btn_h = math.floor(24 * touch_scale + 0.5)
-	local pager_page_w = math.floor(100 * touch_scale + 0.5)
-	local hint_h = math.max(math.floor(20 * touch_scale + 0.5), pager_btn_h + 4)
-	local global_label_y = 56
-	local global_label_h = 28
-	local global_toggle_w = km.clamp(math.floor(92 * touch_scale + 0.5), 84, 120)
-	local global_toggle_h = km.clamp(math.floor(40 * touch_scale + 0.5), 36, 42)
-	local global_toggle_center_y = global_label_y + math.floor(global_label_h / 2) + 2
-	local global_row_bottom = math.max(global_label_y + global_label_h, global_toggle_center_y + math.floor(global_toggle_h / 2))
-	local header_top_gap = km.clamp(math.floor(16 * touch_scale + 0.5), 14, 24)
-	local header_top_y = global_row_bottom + header_top_gap
-	local header_row_gap = math.max(6, math.floor(6 * touch_scale + 0.5))
-	local header_row2_y = header_top_y + header_btn_h + header_row_gap
-	local sep_y = header_row2_y + header_btn_h + 6
-	-- 商店搜索行（store 模式显示）：sep 下方独立一行
-	local search_h = math.floor(32 * touch_scale + 0.5)
-	local search_y = sep_y + 8
-	local hint_y = search_y + search_h + 6
-	local pager_y = hint_y + math.max(0, math.floor((hint_h - pager_btn_h) / 2))
-	local list_top_y = math.max(LIST_TOP_Y, hint_y + hint_h + 10)
-	local footer_y = panel_h - 44
-	local scroll_h = math.max(260, footer_y - list_top_y - 14)
-	local header_group_x = panel_w - 20 - (header_btn_w * 4 + header_btn_gap * 3)
-	self._row_action_button_size = V.v(km.clamp(math.floor(122 * touch_scale + 0.5), 122, 160), km.clamp(math.floor(34 * touch_scale + 0.5), 34, 38))
-	self._row_toggle_size = V.v(km.clamp(math.floor(84 * touch_scale + 0.5), 84, 110), km.clamp(math.floor(36 * touch_scale + 0.5), 36, 44))
-	self._row_status_width = km.clamp(math.floor(300 * touch_scale + 0.5), 300, 380)
-	local row_right_pad = math.floor((IS_ANDROID and 30 or 26) * touch_scale + 0.5)
-	self._row_right_pad = km.clamp(row_right_pad, IS_ANDROID and 32 or 28, IS_ANDROID and 44 or 38)
-	self._row_action_bottom_margin = km.clamp(math.floor(18 * touch_scale + 0.5), 18, 26)
-	self._row_toggle_top_margin = km.clamp(math.floor(18 * touch_scale + 0.5), 18, 26)
-	-- 整合包行的动作按钮/状态列尺寸：动作较多时适度压缩宽度，减少与文本区重叠
-	self._pack_action_button_size = V.v(math.max(86, math.floor(self._row_action_button_size.x * 0.72 + 0.5)), self._row_action_button_size.y)
-	self._pack_row_status_width = km.clamp(math.floor(self._row_status_width * 0.8 + 0.5), 190, 300)
-	-- 头部第 2 行左侧的作用域切换按钮
-	local scope_btn_w = math.floor(84 * touch_scale + 0.5)
-	local scope_btn_gap = math.floor(8 * touch_scale + 0.5)
-	self._scope_btn_w = scope_btn_w
+	local header_btn_h = unit * (IS_ANDROID and 2.6 or 1.85)
+	local header_btn_w = unit * 6
+	local pager_btn_w = unit * 5
+	local pager_btn_h = header_btn_h
+	local pager_page_w = unit * 4
+	local hint_h = unit * 1.3
+	local header_h = header_btn_h
+	local global_toggle_w = unit * 5
+	local global_toggle_h = header_btn_h
+	local row1_y = inset
+	local row2_y = row1_y + header_h + gap
+	local status_y = row2_y + header_btn_h + gap
+	local list_top_y = status_y + hint_h + gap
+	local footer_y = panel_h - inset - header_btn_h
+	local scroll_h = footer_y - list_top_y - gap
+	local sidebar_w = km.clamp(unit * 7, unit * 11, panel_w * 0.15)
+	local search_x = inset + sidebar_w + unit
+	local mode_btn_w = unit * 8
+	local scope_btn_w = unit * 8
+	local dl_w = unit * 9
+	local dl_x = panel_w - inset - dl_w
+	local title_x = inset
+	local title_font = F:f("sans_bold", unit * 1.12)
+	local title_w = math.max(title_font:getWidth(_("PLUGIN_MGR_TITLE")), title_font:getWidth(_("PLUGIN_MGR_STORE_TITLE"))) + gap * 2
+	local mode_x = title_x + title_w + gap
+	local scope_x = mode_x + mode_btn_w + gap
+	local toggle_x = scope_x + scope_btn_w + gap
+	local w_my_plugins = unit * 8
+	local my_plugins_x = dl_x - gap - w_my_plugins
+	local w_uninstalled = unit * 8
+	local w_sort = unit * 7
+	local w_refresh = unit * 7
+	local w_update_all = unit * 8
+	local uninstalled_x = panel_w - inset - w_uninstalled
+	local sort_x = uninstalled_x - gap - w_sort
+	local refresh_x = inset
+	local update_all_x = refresh_x + w_refresh + gap
+	local search_w = sort_x - gap - search_x
+	local apply_w = unit * 8
+	local apply_x = panel_w - inset - apply_w
+	local pager_w = pager_btn_w * 2 + pager_page_w + 2 * gap
+	local prev_x = (panel_w - pager_w) / 2
+	local page_x = prev_x + pager_btn_w + gap
+	local next_x = page_x + pager_page_w + gap
 
 	-- 视图状态
 	self.mode = "local"
@@ -582,6 +619,8 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self.store_total_pages = 1
 	self.store_items = {}
 	self._store_page_cache = {}
+	self._cover_cache = {}
+	self._cover_cache_keys = {}
 	self._remote_entry_cache = {}
 	self._remote_lookup_done = false
 	self.remote_by_entry = self._remote_entry_cache
@@ -613,7 +652,6 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self._dl_view_dirty = false
 	self._dl_row_by_id = {}
 	self._unsaved_changes = false
-	self._pending_close = false
 	self._saved_state = {}
 	-- 本次打开期间的修改记忆（点「应用」或关闭管理器后清空，避免下次打开污染）。
 	-- 三张表都以插件 entry（唯一标识）为键：
@@ -670,35 +708,33 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	end
 
 	self.back = KView:new(V.v(panel_w, panel_h))
-	self.back.colors.background = {47, 34, 6, 226}
-	self.back.anchor = V.v(panel_w / 2, panel_h / 2)
-	self.back.pos = V.v(sw / 2, sh / 2)
-	self.back.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, panel_w, panel_h, 20, 20}
-	}
+	self.back.colors.background = {26, 27, 30, 255}
 	self:add_child(self.back)
+	local divider = KView:new(V.v(rs, footer_y - row2_y))
+	divider.pos = V.v(search_x - gap, row2_y)
+	divider.colors.background = {55, 58, 64, 255}
+	self.back:add_child(divider)
+	local footer_rule = KView:new(V.v(panel_w - inset * 2, rs))
+	footer_rule.pos = V.v(inset, footer_y - gap)
+	footer_rule.colors.background = divider.colors.background
+	self.back:add_child(footer_rule)
 
-	-- 面板标题
-	local header = GGPanelHeader:new(_("PLUGIN_MGR_TITLE"), panel_w - 40)
-	header.pos = V.v(20, 14)
+	local header = PluginLabel:new(V.v(title_w, header_h))
+	header.pos = V.v(title_x, row1_y)
+	header.font_name = "sans_bold"
+	header.font_size = unit * 1.12
+	header.text_align = "left"
+	header.vertical_align = "middle"
+	header.fit_lines = 1
+	header.fit_size = true
+	header.colors.text = {242, 247, 252, 255}
+	header.text = _("PLUGIN_MGR_TITLE")
 	self.back:add_child(header)
+	self.header_title = header
 
-	-- 插件管理器总开关
-	-- 宽度不能写死 300：中文「插件管理器总开关」约 270 单位，而英文
-	-- "Plugin Manager Master Switch" 在 h 字号（20*rs）下约 429 单位，会折成两行。
-	-- 这里给足宽度，并保留 fit_lines=1 作为其它语言（更长的译文）的兜底收缩。
-	local global_lbl = GGOptionsLabel:new(V.v(math.min(panel_w - 220, 560), global_label_h))
-	global_lbl.text = _("PLUGIN_MGR_MASTER_SWITCH")
-	global_lbl.text_align = "left"
-	global_lbl.vertical_align = "middle"
-	global_lbl:do_fit_lines(1)
-	global_lbl.pos = V.v(20, global_label_y)
-	self.back:add_child(global_lbl)
-
-	self.global_toggle = PluginToggleButton:new(false, V.v(global_toggle_w, global_toggle_h))
-	self.global_toggle.anchor = V.v(self.global_toggle.size.x / 2, self.global_toggle.size.y / 2)
-	self.global_toggle.pos = V.v(panel_w - 24 - self.global_toggle.size.x / 2, global_toggle_center_y)
+	self.global_toggle = PluginToggleButton:new(false, V.v(global_toggle_w, global_toggle_h), 13)
+	self.global_toggle.pos = V.v(toggle_x, row1_y)
+	self.global_toggle.hint = _("LAUNCHER_HINT_PLUGIN_MASTER")
 	self.global_toggle.on_change = function(_, v)
 		self._unsaved_changes = self:_check_unsaved()
 		self:_render_current_list()
@@ -711,39 +747,27 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 		h = h or header_btn_h
 		local btn = PluginActionButton:new(text, V.v(w, h))
 		btn.pos = V.v(x, y)
+		btn._label.font_name = "sans"
+		btn.default_background = {37, 38, 43, 255}
+		btn.hover_background = {42, 43, 49, 255}
+		btn.foreground = {193, 194, 197, 255}
+		btn.border_color = {55, 58, 64, 255}
+		btn:_refresh()
 		self.back:add_child(btn)
 		return btn
 	end
 
-	self.mode_btn = header_btn(_("PLUGIN_MGR_BTN_GO_TO_STORE"), header_group_x, header_top_y)
+	self.mode_btn = header_btn(_("LAUNCHER_SOURCE_LOCAL"), mode_x, row1_y, mode_btn_w)
 	self.mode_btn.on_press = function()
-		self._category_panel.hidden = true
-		self._sort_panel.hidden = true
-		local prev_mode = self.mode
-		self.mode = (self.mode == "local") and "store" or "local"
-		self:_refresh_header_buttons()
-		self:_render_current_list()
-		-- 回到本地且当前为分组（packs）作用域：从磁盘刷新本地分组列表（不覆盖未保存的插件开关）
-		if self.mode == "local" and self.scope == "packs" then
-			self:_reload_local_packs()
-			self:_render_current_list()
-		end
-		if prev_mode ~= "store" and self.mode == "store" then
-			self:_ensure_store_data_if_needed()
-		end
+		self:set_mode(self.mode == "local" and "store" or "local")
 	end
 
-	self.sort_btn = header_btn(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _("PLUGIN_MGR_SORT_TRENDING_SHORT")), header_group_x + header_btn_w + header_btn_gap, header_top_y)
+	self.sort_btn = header_btn(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _("PLUGIN_MGR_SORT_TRENDING_SHORT")), sort_x, row2_y, w_sort)
 	self.sort_btn.on_press = function()
 		self:_toggle_sort_panel()
 	end
 
-	self.category_btn = header_btn(string.format(_("PLUGIN_MGR_BTN_CATEGORY_FMT"), _("PLUGIN_MGR_CATEGORY_ALL")), header_group_x + (header_btn_w + header_btn_gap) * 2, header_top_y)
-	self.category_btn.on_press = function()
-		self:_toggle_category_panel()
-	end
-
-	self.uninstalled_btn = header_btn(_("PLUGIN_MGR_BTN_SHOW_UNINSTALLED"), header_group_x + (header_btn_w + header_btn_gap) * 3, header_top_y)
+	self.uninstalled_btn = header_btn(_("PLUGIN_MGR_BTN_SHOW_UNINSTALLED"), uninstalled_x, row2_y, w_uninstalled)
 	self.uninstalled_btn.on_press = function()
 		self._uninstalled_only = not self._uninstalled_only
 		self:_refresh_header_buttons()
@@ -754,16 +778,18 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	end
 
 	-- 排序选择下拉面板
-	local sort_btn_x = header_group_x + header_btn_w + header_btn_gap
-	local sort_panel_x = math.max(20, sort_btn_x)
+	local sort_btn_x = sort_x
+	local sort_panel_w = unit * 14
+	local sort_panel_x = math.min(sort_btn_x, panel_w - inset - sort_panel_w)
 	self._sort_panel, self._sort_buttons = create_dropdown(self, {
 		options = SORT_OPTIONS,
-		width = 220,
-		height = 3 * 38 + 18,
+		width = sort_panel_w,
+		height = #SORT_OPTIONS * (header_btn_h + gap) + gap,
 		x = sort_panel_x,
-		y = sep_y + 2,
-		pad = 9,
-		btn_h = 32,
+		y = row2_y + header_btn_h + gap,
+		pad = gap,
+		gap = gap,
+		btn_h = header_btn_h,
 		get_idx = function()
 			return self.sort_idx
 		end,
@@ -780,16 +806,17 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	})
 
 	-- 分类选择下拉面板
-	local cat_panel_x = math.max(20, panel_w - 20 - 380)
+	local sidebar_h = footer_y - gap - row2_y
 	self._category_panel, self._category_buttons = create_dropdown(self, {
 		options = CATEGORY_OPTIONS,
-		width = 380,
-		height = 180,
-		x = cat_panel_x,
-		y = sep_y + 2,
-		columns = 2,
-		pad = 12,
-		btn_h = 32,
+		width = sidebar_w,
+		height = sidebar_h,
+		x = inset,
+		y = row2_y,
+		persistent = true,
+		pad = gap,
+		gap = gap / 2,
+		btn_h = math.min(header_btn_h, (sidebar_h - gap * (1.5 + #CATEGORY_OPTIONS / 2)) / #CATEGORY_OPTIONS),
 		get_idx = function()
 			return self.category_idx
 		end,
@@ -807,7 +834,7 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 		end
 	})
 
-	self.refresh_btn = header_btn(_("PLUGIN_MGR_BTN_REFRESH_STORE"), header_group_x, header_row2_y)
+	self.refresh_btn = header_btn(_("PLUGIN_MGR_BTN_REFRESH_STORE"), refresh_x, footer_y, w_refresh)
 	self.refresh_btn.on_press = function()
 		if self.mode == "store" then
 			self:_start_store_refresh()
@@ -823,18 +850,18 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 		end
 	end
 
-	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), header_group_x + header_btn_w + header_btn_gap, header_row2_y)
+	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), update_all_x, footer_y)
 	self.new_group_btn.hidden = true
 	self.new_group_btn.on_press = function()
 		self:_open_group_editor(nil)
 	end
 
-	self.update_all_btn = header_btn(_("PLUGIN_MGR_BTN_UPDATE_ALL"), header_group_x + header_btn_w + header_btn_gap, header_row2_y)
+	self.update_all_btn = header_btn(_("PLUGIN_MGR_BTN_UPDATE_ALL"), update_all_x, footer_y, w_update_all)
 	self.update_all_btn.on_press = function()
 		self:_update_all_plugins()
 	end
 
-	self.my_plugins_btn = header_btn(_("PLUGIN_MGR_BTN_MY_PLUGINS"), header_group_x + (header_btn_w + header_btn_gap) * 2, header_row2_y)
+	self.my_plugins_btn = header_btn(_("PLUGIN_MGR_BTN_MY_PLUGINS"), my_plugins_x, row1_y, w_my_plugins)
 	self.my_plugins_btn.on_press = function()
 		self._my_plugins_only = not self._my_plugins_only
 		if self.mode ~= "store" then
@@ -844,49 +871,58 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	end
 	self.my_plugins_btn.hidden = not self._developer_mode
 
-	self.dl_manager_btn = header_btn(_("PLUGIN_MGR_BTN_DOWNLOAD_MANAGER"), header_group_x + (header_btn_w + header_btn_gap) * 3, header_row2_y)
+	self.dl_manager_btn = header_btn(_("PLUGIN_MGR_BTN_DOWNLOAD_MANAGER"), dl_x, row1_y, dl_w)
 	self.dl_manager_btn.on_press = function()
 		self:_toggle_dl_view()
 	end
-
-	-- 作用域切换按钮（两种 mode 均显示；位于头部第 2 行左侧，不占用右侧按钮区）
-	self.scope_plugins_btn = header_btn(_("PLUGIN_MGR_SCOPE_PLUGINS"), 20, header_row2_y, scope_btn_w, header_btn_h)
-	self.scope_plugins_btn.on_press = function()
-		if self.scope == "plugins" then
+	self.store_account_btn = header_btn(_("PLUGIN_MGR_SIGN_IN"), my_plugins_x, row1_y, w_my_plugins)
+	self.store_account_btn.on_press = function()
+		if self._active_task then
 			return
 		end
-		self.scope = "plugins"
-		self:_refresh_header_buttons()
-		self:_render_current_list()
-		if self.mode == "store" then
-			self:_ensure_store_data_if_needed()
+		local session = store_session
+		if session and session.site == self._selected_site then
+			self:_start_task(_("PLUGIN_MGR_SIGN_OUT"), function()
+				store_session = nil
+				store_likes = {}
+				self:_request(session.site:gsub("/+$", "") .. "/plugins/logout", {
+					method = "POST",
+					headers = {
+						Authorization = "Bearer " .. session.token
+					}
+				}, 10)
+				self:_set_status("", 0)
+				return true
+			end)
+		else
+			self:_open_store_login()
 		end
 	end
-	self.scope_packs_btn = header_btn(_("PLUGIN_MGR_SCOPE_GROUPS"), 20 + scope_btn_w + scope_btn_gap, header_row2_y, scope_btn_w, header_btn_h)
-	self.scope_packs_btn.on_press = function()
-		if self.scope == "packs" then
-			return
-		end
-		self.scope = "packs"
-		if self.mode == "local" then
-			-- 本地分组视图：从磁盘读取最新 pack（分组）文件（不触发 _reload_local_plugins）
-			self:_reload_local_packs()
+
+	-- 视图切换按钮：本地=插件/分组；商店=插件/整合包
+	self.scope_btn = header_btn(_("LAUNCHER_VIEW_PLUGINS"), scope_x, row1_y, scope_btn_w)
+	self.scope_btn.on_press = function()
+		if self.scope == "plugins" then
+			self.scope = "packs"
+			if self.mode == "local" then
+				self:_reload_local_packs()
+			end
+		else
+			self.scope = "plugins"
 		end
 		self:_refresh_header_buttons()
 		self:_render_current_list()
 		if self.mode == "store" then
-			-- 整合包商店：首次进入自动拉取第一页（与插件商店表现一致）
 			self:_ensure_store_data_if_needed()
 		end
 	end
 
 	-- 分页控件与状态提示
-	local pager_gap = 10
-	local pager_next_x = panel_w - 20 - pager_btn_w
-	local pager_page_x = pager_next_x - pager_gap - pager_page_w
-	local pager_prev_x = pager_page_x - pager_gap - pager_btn_w
+	local pager_next_x = next_x
+	local pager_page_x = page_x
+	local pager_prev_x = prev_x
 
-	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), pager_prev_x, pager_y, pager_btn_w, pager_btn_h)
+	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), pager_prev_x, footer_y, pager_btn_w, pager_btn_h)
 	self.prev_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -905,16 +941,11 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 		self:_start_store_refresh()
 	end
 
-	local sep = KView:new(V.v(panel_w - 40, 1))
-	sep.colors.background = {95, 75, 40, 255}
-	sep.pos = V.v(20, sep_y)
-	self.back:add_child(sep)
-
 	-- 商店搜索框（store 模式显示；本地模式隐藏）
-	local search_box_w = math.floor(340 * touch_scale + 0.5)
+	local search_box_w = search_w
 	self.search_box = PluginSearchBox:new({
 		width = search_box_w,
-		height = search_h,
+		height = header_btn_h,
 		controller = self._controller,
 		placeholder = _("PLUGIN_MGR_PLACEHOLDER_SEARCH"),
 		on_change = function(text)
@@ -928,31 +959,34 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 			self:_on_search_submit(text)
 		end
 	})
-	self.search_box.pos = V.v(20, search_y)
+	self.search_box.pos = V.v(search_x, row2_y)
+	self.search_box.hint = _("LAUNCHER_HINT_PLUGIN_SEARCH")
 	self.back:add_child(self.search_box)
 
-	-- 状态提示文本与翻页标签
-	self.hint_lbl = PluginLabel:new(V.v(panel_w - 40, hint_h))
-	self.hint_lbl.font_name = "body"
+	-- 状态提示文本（列表上方的上栏）
+	self.hint_lbl = PluginLabel:new(V.v(panel_w - search_x - inset, hint_h))
+	self.hint_lbl.font_name = "sans"
 	self.hint_lbl.font_size = 12 * rs
 	self.hint_lbl.text_align = "left"
-	self.hint_lbl.colors.text = {214, 193, 144, 255}
-	self.hint_lbl.pos = V.v(20, hint_y)
+	self.hint_lbl.colors.text = {144, 146, 150, 255}
+	self.hint_lbl.vertical_align = "middle"
+	self.hint_lbl.fit_lines = 1
+	self.hint_lbl.pos = V.v(search_x, status_y)
 	self.hint_lbl.text = self._status_text
 	self.back:add_child(self.hint_lbl)
 
 	self.page_lbl = PluginLabel:new(V.v(pager_page_w, pager_btn_h))
-	self.page_lbl.font_name = "body"
+	self.page_lbl.font_name = "sans"
 	self.page_lbl.font_size = 12 * rs
 	self.page_lbl.text_align = "center"
 	self.page_lbl.vertical_align = "middle"
 	self.page_lbl.fit_lines = 1
 	self.page_lbl.fit_size = true
-	self.page_lbl.colors.text = {232, 214, 166, 255}
-	self.page_lbl.pos = V.v(pager_page_x, pager_y)
+	self.page_lbl.colors.text = {116, 192, 252, 255}
+	self.page_lbl.pos = V.v(pager_page_x, footer_y)
 	self.back:add_child(self.page_lbl)
 
-	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), pager_next_x, pager_y, pager_btn_w, pager_btn_h)
+	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), pager_next_x, footer_y, pager_btn_w, pager_btn_h)
 	self.next_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -975,7 +1009,7 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self.task_dialog = KView:new(V.v(math.min(560, panel_w - 80), 150))
 	self.task_dialog.anchor = V.v(self.task_dialog.size.x / 2, self.task_dialog.size.y / 2)
 	self.task_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self.task_dialog.colors.background = {30, 21, 9, 235}
+	self.task_dialog.colors.background = {22, 34, 49, 250}
 	self.task_dialog.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, self.task_dialog.size.x, self.task_dialog.size.y, 12, 12}
@@ -984,11 +1018,11 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self.back:add_child(self.task_dialog)
 
 	self.task_title_lbl = PluginLabel:new(V.v(self.task_dialog.size.x - 24, 24))
-	self.task_title_lbl.font_name = "h"
+	self.task_title_lbl.font_name = "sans_bold"
 	self.task_title_lbl.font_size = 15 * rs
 	self.task_title_lbl.text_align = "left"
 	self.task_title_lbl.vertical_align = "middle"
-	self.task_title_lbl.colors.text = {244, 221, 165, 255}
+	self.task_title_lbl.colors.text = {242, 247, 252, 255}
 	self.task_title_lbl.text = _("PLUGIN_MGR_TASK_NETWORK_RUNNING")
 	self.task_title_lbl.pos = V.v(12, 10)
 	self.task_dialog:add_child(self.task_title_lbl)
@@ -1001,13 +1035,13 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self.task_status_lbl.fit_lines = 2
 	self.task_status_lbl.fit_size = true
 	self.task_status_lbl.line_height = 1.2
-	self.task_status_lbl.colors.text = {223, 202, 152, 255}
+	self.task_status_lbl.colors.text = {182, 198, 215, 255}
 	self.task_status_lbl.text = self._status_text
 	self.task_status_lbl.pos = V.v(12, 36)
 	self.task_dialog:add_child(self.task_status_lbl)
 
 	self.progress_bg = KView:new(V.v(self.task_dialog.size.x - 24, 10))
-	self.progress_bg.colors.background = {75, 62, 34, 210}
+	self.progress_bg.colors.background = {42, 62, 82, 255}
 	self.progress_bg.pos = V.v(12, 90)
 	self.progress_bg.shape = {
 		name = "rectangle",
@@ -1016,7 +1050,7 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self.task_dialog:add_child(self.progress_bg)
 
 	self.progress_fill = KView:new(V.v(0, 10))
-	self.progress_fill.colors.background = {227, 190, 68, 235}
+	self.progress_fill.colors.background = {82, 165, 226, 255}
 	self.progress_fill.pos = V.v(0, 0)
 	self.progress_fill.shape = {
 		name = "rectangle",
@@ -1083,59 +1117,26 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self._confirm_cancel_btn.hidden = true
 	self.task_dialog:add_child(self._confirm_cancel_btn)
 
-	-- 禁用警告与插件列表
-	self._disabled_warning = PluginLabel:new(V.v(panel_w - 40, 28))
-	self._disabled_warning.font_name = "body"
-	self._disabled_warning.font_size = 14 * rs
-	self._disabled_warning.text_align = "center"
-	self._disabled_warning.vertical_align = "middle"
-	self._disabled_warning.colors.text = {255, 180, 100, 255}
-	self._disabled_warning.text = _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF")
-	self._disabled_warning.pos = V.v(20, list_top_y - 32)
-	self._disabled_warning.hidden = true
-	self.back:add_child(self._disabled_warning)
-
-	self.plugin_list = KScrollList:new(V.v(panel_w - 40, scroll_h))
+	self.plugin_list = KScrollList:new(V.v(panel_w - search_x - inset, scroll_h))
 	enable_row_culling(self.plugin_list)
-	self.plugin_list.pos = V.v(20, list_top_y)
+	self.plugin_list.pos = V.v(search_x, list_top_y)
 	self.plugin_list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 	self.plugin_list.scroll_amount = ROW_H
-	self.plugin_list.colors.scroller_background = {45, 36, 22, 200}
-	self.plugin_list.colors.scroller_foreground = {110, 90, 50, 255}
-	-- 加宽滑块
-	self.plugin_list.scroller_width = 24
+	self.plugin_list.colors.scroller_background = self.back.colors.background
+	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
+	self.plugin_list:set_scroller_size(gap, gap / 2)
 	self.back:add_child(self.plugin_list)
 
-	-- 底部按钮（应用 / 浏览器商店 / 关闭）
-	local y_btn = footer_y
-	local save_btn = GGOptionsButton:new(_("PLUGIN_MGR_BTN_APPLY"))
-	save_btn:set_anchor_to_center()
-	save_btn.pos = V.v(panel_w / 3, y_btn)
-	self.back:add_child(save_btn)
-	self._apply_btn = save_btn
-	save_btn.on_click = function()
-		S:queue("GUIButtonCommon")
+	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w)
+	self._apply_btn.hint = _("LAUNCHER_HINT_PLUGIN_APPLY")
+	self._apply_btn.on_press = function()
 		self:apply()
 	end
 
-	local shop_btn = GGOptionsButton:new(_("PLUGIN_MGR_BTN_BROWSER_STORE"))
-	shop_btn:set_anchor_to_center()
-	shop_btn.pos = V.v(panel_w * 2 / 3, y_btn)
-	self.back:add_child(shop_btn)
-	shop_btn.on_click = function()
-		S:queue("GUIButtonCommon")
-		love.system.openURL((self._selected_site or (main and main.params and main.params.update_last_site) or STORE_BACKUP_SITES[1]):gsub("/+$", "") .. "/plugins")
-	end
-
-	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
-	close_btn.pos = V.v(panel_w - 23, 23)
-	close_btn.scale:set(1.5, 1.5)
-	close_btn:set_anchor_to_center()
-	self.back:add_child(close_btn)
-	close_btn.on_click = function()
-		S:queue("GUIButtonCommon")
-		self:hide()
-	end
+	self.tooltip = tooltip:new(self.size)
+	self.tooltip.owner = self
+	self.tooltip.hidden = true
+	controller:add_child(self.tooltip)
 
 	-- 未保存修改确认对话框
 	-- 宽度 480 是给中文量的（提示行「已卸载或更新正在运行的插件，退出必须重启游戏：」约 466 单位），
@@ -1156,7 +1157,7 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	confirm_title.font_size = 15 * rs
 	confirm_title.text_align = "left"
 	confirm_title.vertical_align = "middle"
-	confirm_title.colors.text = {244, 221, 165, 255}
+	confirm_title.colors.text = {242, 247, 252, 255}
 	confirm_title.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE")
 	confirm_title.pos = V.v(12, 10)
 	self._confirm_dialog:add_child(confirm_title)
@@ -1201,8 +1202,9 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 		y = row_y1,
 		action = function()
 			self._confirm_dialog.hidden = true
-			-- 应用成功会通过 _pending_close 自动关闭；不可热重载时走重启逻辑
-			self:apply()
+			if self:apply() then
+				self:close()
+			end
 		end
 	}, {
 		text = _("PLUGIN_MGR_BTN_EXIT_DIRECTLY"),
@@ -1215,10 +1217,11 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 			self:_clear_pending_changes()
 			self._unsaved_changes = false
 			if needs_restart then
-				restart.tmp()
-				return
+				self._restart_required = true
+				self.on_restart()
+			else
+				self:close()
 			end
-			self._pending_close = true
 		end
 	}})
 
@@ -1234,41 +1237,62 @@ function PluginManagerView:initialize(sw, sh, keyboard, controller)
 	self:_refresh_header_buttons()
 end
 
+function PluginManagerView:set_mode(mode)
+	if self.mode == mode then
+		return
+	end
+	self._sort_panel.hidden = true
+	self:_blur_inputs()
+	self.mode = mode
+	if mode == "local" and self.scope == "packs" then
+		self:_reload_local_packs()
+	end
+	self:_set_status("", 0)
+	self:_render_current_list()
+	if mode == "store" then
+		self:_ensure_store_data_if_needed()
+	end
+end
+
 function PluginManagerView:_refresh_header_buttons()
-	self.mode_btn:set_text(self.mode == "local" and _("PLUGIN_MGR_BTN_GO_TO_STORE") or _("PLUGIN_MGR_BTN_BACK_TO_LOCAL"))
-	-- 作用域按钮：本地模式下 packs 作用域是「分组」；商店模式下是「整合包」（整合包商店）
-	self.scope_packs_btn:set_text(self.mode == "local" and _("PLUGIN_MGR_SCOPE_GROUPS") or _("PLUGIN_MGR_SCOPE_PACKS"))
-	self:_refresh_scope_buttons()
-	self.sort_btn:set_text(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), SORT_OPTIONS[self.sort_idx].label))
-	self.category_btn:set_text(string.format(_("PLUGIN_MGR_BTN_CATEGORY_FMT"), CATEGORY_OPTIONS[self.category_idx].label))
+	self.mode_btn:set_text(self.mode == "local" and _("LAUNCHER_SOURCE_LOCAL") or _("LAUNCHER_SOURCE_STORE"))
+	if self.scope == "packs" then
+		self.scope_btn:set_text(self.mode == "local" and _("LAUNCHER_VIEW_GROUPS") or _("LAUNCHER_VIEW_PACKS"))
+	else
+		self.scope_btn:set_text(_("LAUNCHER_VIEW_PLUGINS"))
+	end
+	self.sort_btn:set_text(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _(SORT_OPTIONS[self.sort_idx].label)))
+	self:_refresh_category_buttons_highlight()
 	if self._uninstalled_only then
 		self.uninstalled_btn:set_text(_("PLUGIN_MGR_BTN_SHOW_UNINSTALLED"))
-		self.uninstalled_btn.colors.background = {161, 122, 45, 245}
-		self.uninstalled_btn._label.colors.text = {255, 240, 190, 255}
+		self.uninstalled_btn.colors.background = {36, 96, 149, 255}
+		self.uninstalled_btn._label.colors.text = {242, 247, 252, 255}
 	else
 		self.uninstalled_btn:set_text(_("PLUGIN_MGR_BTN_SHOW_ALL"))
 		self.uninstalled_btn:_refresh()
 	end
 	local in_store = self.mode == "store"
 	local in_packs = self.scope == "packs"
+	self.header_title.text = _(in_store and "PLUGIN_MGR_STORE_TITLE" or "PLUGIN_MGR_TITLE")
+	local session = store_session
+	local signed_in = session and session.site == self._selected_site
+	self.store_account_btn.hidden = not in_store
+	self.store_account_btn:set_text(signed_in and _("PLUGIN_MGR_SIGN_OUT") or _("PLUGIN_MGR_SIGN_IN"))
+	self.store_account_btn.hint = signed_in and session.username or nil
+	self.global_toggle.hidden = in_store
 	-- 只看未安装只对插件商店有意义（整合包商店不落本地记录，无“已装”概念）
 	self.uninstalled_btn.hidden = not in_store or in_packs
 	-- 搜索框常驻：商店模式搜索远端，本地模式过滤本地
 	local task_running = self._active_task ~= nil
-	local apply_blocked = self._active_task ~= nil or self._dl_running ~= nil
+	self.store_account_btn:set_enabled(not task_running)
+	local apply_blocked = self:task_running()
 	if self._apply_btn then
-		if apply_blocked then
-			self._apply_btn:disable()
-		else
-			self._apply_btn:enable()
-		end
+		self._apply_btn:set_enabled(not apply_blocked)
 	end
 	-- 本地分组视图的“刷新”只是重读磁盘（不联网）
 	self.refresh_btn:set_text(in_store and _("PLUGIN_MGR_BTN_REFRESH_STORE") or (in_packs and _("PLUGIN_MGR_BTN_REFRESH_GROUPS") or _("PLUGIN_MGR_BTN_QUERY_REMOTE")))
 	-- 分类按钮常显：本地插件按分类过滤、商店（插件/整合包）按分类筛选、本地分组按分组 tag 筛选
-	self.category_btn.hidden = false
-	self.category_btn:set_enabled(true)
-	self.sort_btn.hidden = in_packs and not in_store
+	self.sort_btn.hidden = not in_store
 	self.sort_btn:set_enabled(in_store and not self._active_task)
 	self.refresh_btn:set_enabled(not self._active_task)
 	self.prev_page_btn.hidden = not in_store
@@ -1292,8 +1316,8 @@ function PluginManagerView:_refresh_header_buttons()
 	if not self.my_plugins_btn.hidden then
 		if self._my_plugins_only then
 			self.my_plugins_btn:set_text(_("PLUGIN_MGR_BTN_SWITCH_LOCAL_PLUGINS"))
-			self.my_plugins_btn.colors.background = {161, 122, 45, 245}
-			self.my_plugins_btn._label.colors.text = {255, 240, 190, 255}
+			self.my_plugins_btn.colors.background = {36, 96, 149, 255}
+			self.my_plugins_btn._label.colors.text = {242, 247, 252, 255}
 		else
 			self.my_plugins_btn:set_text(_("PLUGIN_MGR_BTN_SWITCH_MY_PLUGINS"))
 			self.my_plugins_btn:_refresh()
@@ -1301,36 +1325,14 @@ function PluginManagerView:_refresh_header_buttons()
 	end
 end
 
---- 刷新作用域切换按钮（本地：插件/分组；商店：插件/整合包）的高亮态
-function PluginManagerView:_refresh_scope_buttons()
-	local function style(btn, active)
-		if active then
-			btn.colors.background = {161, 122, 45, 245}
-			btn._label.colors.text = {255, 240, 190, 255}
-		else
-			btn:_refresh()
-		end
-	end
-	style(self.scope_plugins_btn, self.scope ~= "packs")
-	style(self.scope_packs_btn, self.scope == "packs")
-end
-
 function PluginManagerView:_toggle_sort_panel()
-	toggle_dropdown(self._sort_panel, self._category_panel, self._sort_buttons, function()
-		return self.sort_idx
-	end)
-end
-
-function PluginManagerView:_refresh_sort_buttons_highlight()
-	refresh_dropdown(self._sort_buttons, function()
-		return self.sort_idx
-	end)
-end
-
-function PluginManagerView:_toggle_category_panel()
-	toggle_dropdown(self._category_panel, self._sort_panel, self._category_buttons, function()
-		return self.category_idx
-	end)
+	self._sort_panel.hidden = not self._sort_panel.hidden
+	if not self._sort_panel.hidden then
+		refresh_dropdown(self._sort_buttons, function()
+			return self.sort_idx
+		end)
+		self._sort_panel:order_to_front()
+	end
 end
 
 function PluginManagerView:_refresh_category_buttons_highlight()
@@ -1341,7 +1343,7 @@ end
 
 function PluginManagerView:_set_status(text, progress)
 	self._status_text = utf8_util.sanitize(text or "")
-	self.hint_lbl.text = self._status_text
+	self.hint_lbl.text = not self.global_toggle.value and self._status_text == "" and _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF") or self._status_text
 	if self.task_status_lbl then
 		self.task_status_lbl.text = self._status_text
 	end
@@ -1413,11 +1415,10 @@ function PluginManagerView:_request(url, options, timeout_sec, cancel_fn, on_tic
 end
 
 function PluginManagerView:_select_store_base_url()
-	if self._selected_site and self._selected_site ~= "" then
+	if self._selected_site == self.params.update_last_site and self._selected_site then
 		return self._selected_site:gsub("/+$", "") .. "/plugins"
 	end
-	local params_tmp = main and main.params or {}
-	local last_site = params_tmp and params_tmp.update_last_site or STORE_BACKUP_SITES[1]
+	local last_site = self.params.update_last_site or STORE_BACKUP_SITES[1]
 	local candidates = {last_site}
 	for _, site in ipairs(STORE_BACKUP_SITES) do
 		if site ~= last_site then
@@ -1434,11 +1435,7 @@ function PluginManagerView:_select_store_base_url()
 			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE"), site, err), 0)
 		elseif tonumber(resp.code) == 200 then
 			self._selected_site = site
-			local params = main and main.params
-			if params and params.update_last_site ~= site then
-				params.update_last_site = site
-				storage:save_settings(params)
-			end
+			self.params.update_last_site = site
 			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_STORE_SITE_SELECTED"), site), 0)
 			return site:gsub("/+$", "") .. "/plugins"
 		else
@@ -1690,13 +1687,14 @@ function PluginManagerView:_reload_local_plugins()
 
 	self.local_plugins = {}
 	self.local_by_entry = {}
-
-	-- 目录名必须等于 entry（见 plugin_paths.list_plugin_entries）
+	self._broken_entries = {}
 	for _, entry in ipairs(plugin_paths.list_plugin_entries()) do
 		local plugin_data = self:_load_local_plugin(entry)
 		if plugin_data then
 			self.local_plugins[#self.local_plugins + 1] = plugin_data
 			self.local_by_entry[plugin_data.config.entry] = plugin_data
+		else
+			self._broken_entries[entry] = true
 		end
 	end
 	self:_sort_local_plugins()
@@ -1765,6 +1763,7 @@ function PluginManagerView:_reload_local_plugin(entry)
 	end
 
 	local plugin_data = self:_load_local_plugin(entry)
+	self._broken_entries[entry] = plugin_data == nil or nil
 	if plugin_data then
 		self.local_plugins[#self.local_plugins + 1] = plugin_data
 		self.local_by_entry[plugin_data.config.entry] = plugin_data
@@ -1791,26 +1790,43 @@ end
 ---@param entry string 插件 entry（唯一标识）
 function PluginManagerView:_delete_local_plugin(entry)
 	local plugin_data = self.local_by_entry[entry]
-	if not plugin_data then
-		return false, _("PLUGIN_MGR_ERR_LOCAL_PLUGIN_MISSING")
-	end
-	-- 记忆删除：点「应用」时若插件仍在运行（文件已移除），无法安全热应用，直接重启
-	self._pending.deleted[entry] = plugin_data
 	local dir = plugin_paths.plugin_dir(entry)
-	local ok = remove_dir_recursive(dir)
-	if not ok then
+	if plugin_data then
+		self._pending.deleted[entry] = plugin_data
+	end
+	if not remove_dir_recursive(dir) then
+		self._unsaved_changes = self:_check_unsaved()
 		return false, string.format(_("PLUGIN_MGR_ERR_DELETE_FAILED"), dir)
 	end
-	-- 只从内存中移除该插件，保留其他插件尚未落盘的开关修改；
-	-- 不需要重新扫描磁盘导致未保存的开关状态被覆盖。
-	self._pending.plugins[entry] = nil
-	table.removeobject(self.local_plugins, plugin_data)
-	if self.local_by_entry[plugin_data.config.entry] == plugin_data then
-		self.local_by_entry[plugin_data.config.entry] = nil
+	if plugin_data then
+		self._pending.plugins[entry] = nil
+		table.removeobject(self.local_plugins, plugin_data)
+		self.local_by_entry[entry] = nil
 	end
+	self._broken_entries[entry] = nil
 	self:_render_current_list()
 	self._unsaved_changes = self:_check_unsaved()
-	return true, nil
+	return true
+end
+
+function PluginManagerView:_confirm_delete_plugin(entry, name)
+	self:_show_pack_confirm({
+		title = _("LAUNCHER_UNINSTALL_TITLE"),
+		lines = {name, _("LAUNCHER_UNINSTALL_HINT")},
+		buttons = {{
+			text = _("PLUGIN_MGR_BTN_DELETE"),
+			on_press = function()
+				self:_hide_pack_confirm()
+				self:_start_task(_("PLUGIN_MGR_TASK_DELETE_PLUGIN"), function()
+					local ok, err = self:_delete_local_plugin(entry)
+					if ok then
+						self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PLUGIN_DELETED"), entry), 0)
+					end
+					return ok, err
+				end)
+			end
+		}}
+	})
 end
 
 --- 分块下载 URL 到内存；单块失败时按当前偏移重试（续传）。
@@ -2401,7 +2417,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	title.font_size = 15 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {244, 221, 165, 255}
+	title.colors.text = {242, 247, 252, 255}
 	title.text = _("PLUGIN_MGR_MIN_VERSION_TITLE")
 	title.fit_lines = 1
 	title.fit_size = true
@@ -2411,8 +2427,8 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	local list = KScrollList:new(V.v(list_w, list_h))
 	enable_row_culling(list)
 	list.pos = V.v(16, header_h)
-	list.colors.scroller_background = {45, 36, 22, 200}
-	list.colors.scroller_foreground = {110, 90, 50, 255}
+	list.colors.scroller_background = {28, 40, 54, 200}
+	list.colors.scroller_foreground = {68, 94, 121, 255}
 	list.scroller_width = 10
 	list.scroller_margin = 4
 	list.scroll_amount = 60
@@ -2731,8 +2747,9 @@ end
 function PluginManagerView:_render_local_list()
 	self.plugin_list:clear_rows()
 	self._plugin_rows = {}
-	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
+	local card_opts = {}
 	local global_disabled = not self.global_toggle.value
+	local platform = get_platform()
 
 	local category_option = CATEGORY_OPTIONS[self.category_idx]
 
@@ -2751,6 +2768,7 @@ function PluginManagerView:_render_local_list()
 		-- 过滤分类
 		if (category_option.value == "all" or category_option.value == plugin_category) and (not self._my_plugins_only or cfg.by == self._developer_config.account) then
 			local remote = self.remote_by_entry[plugin_data.config.entry]
+			local package_size = remote and remote.package_sizes and get_package_size(remote.package_sizes, platform)
 			local status = ""
 			local local_ahead = self:_is_local_ahead(plugin_data)
 			local own = self:_is_own_plugin(cfg)
@@ -2785,28 +2803,16 @@ function PluginManagerView:_render_local_list()
 					end
 				}
 			end
-			actions[#actions + 1] = {
-				text = _("PLUGIN_MGR_BTN_DETAILS"),
-				on_press = function()
-					self:_show_local_plugin_detail(plugin_data)
-				end
-			}
-			-- 作者自己的插件：本地视图同样禁止删除，防止误删
+			-- 作者自己的插件：本地视图不提供删除入口，防止误删
 			local is_own = self._developer_mode and cfg and cfg.by == self._developer_config.account
-			actions[#actions + 1] = {
-				text = is_own and _("PLUGIN_MGR_BTN_MY_PLUGINS") or _("PLUGIN_MGR_BTN_DELETE"),
-				enabled = not is_own,
-				on_press = function()
-					self:_start_task(_("PLUGIN_MGR_TASK_DELETE_PLUGIN"), function()
-						local ok, err = self:_delete_local_plugin(plugin_data.config.entry)
-						if ok then
-							self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PLUGIN_DELETED"), plugin_data.config.entry), 0)
-							return true, nil
-						end
-						return false, err
-					end)
-				end
-			}
+			if not is_own then
+				actions[#actions + 1] = {
+					text = _("PLUGIN_MGR_BTN_DELETE"),
+					on_press = function()
+						self:_confirm_delete_plugin(plugin_data.config.entry, plugin_data.config.name)
+					end
+				}
+			end
 			if (is_deprecated(remote) or missing) and cfg.enabled then
 				actions[#actions + 1] = {
 					text = _("PLUGIN_MGR_BTN_DISABLE"),
@@ -2822,6 +2828,7 @@ function PluginManagerView:_render_local_list()
 			if remote and not is_deprecated(remote) and version_lt(cfg.version, remote.version) then
 				local dl_task = self:_find_dl_task_by_entry(remote.entry)
 				actions[#actions + 1] = {
+					primary = true,
 					text = dl_task and _("PLUGIN_MGR_BTN_UPDATING") or _("UPDATE_POPUP"),
 					on_press = function()
 						self:_enqueue_download(remote, true)
@@ -2829,19 +2836,19 @@ function PluginManagerView:_render_local_list()
 				}
 			end
 
-			local row = PluginItemRow:new({
+			card_opts[#card_opts + 1] = {
 				plugin_data = plugin_data,
+				cover_key = "local:" .. cfg.entry .. ":" .. utf8_util.sanitize(cfg.version),
+				cover_entry = cfg.entry,
+				cover_url = remote and remote.has_cover and self:_cover_url(cfg.entry) or nil,
 				title = cfg.name,
-				meta = string.format(_("PLUGIN_MGR_META_PLUGIN_AUTHOR"), plugin_data.config.entry, utf8_util.sanitize(cfg.version), utf8_util.sanitize(cfg.by)) .. self:_group_tag_for(plugin_data.config.entry) .. release_tag,
+				version = "v" .. utf8_util.sanitize(cfg.version),
+				package_size = package_size and format_bytes(package_size) or nil,
+				meta = utf8_util.sanitize(cfg.by) .. self:_group_tag_for(cfg.entry) .. release_tag,
+				category = _(CATEGORY_LABELS[cfg.category] or CATEGORY_LABELS.other),
 				desc = cfg.desc,
 				status = status,
-				show_toggle = not global_disabled,
-				action_button_size = self._row_action_button_size,
-				toggle_size = self._row_toggle_size,
-				status_width = self._row_status_width,
-				right_pad = self._row_right_pad,
-				action_bottom_margin = self._row_action_bottom_margin,
-				toggle_top_margin = self._row_toggle_top_margin,
+				show_toggle = true,
 				enabled = cfg.enabled,
 				bg_color = (is_deprecated(remote) or missing) and DEPRECATED_BG or (is_dev and DEV_BG or (local_ahead and LOCAL_AHEAD_BG or nil)),
 				hover_bg_color = (is_deprecated(remote) or missing) and DEPRECATED_HOVER_BG or (is_dev and DEV_HOVER_BG or (local_ahead and LOCAL_AHEAD_HOVER_BG or nil)),
@@ -2852,28 +2859,56 @@ function PluginManagerView:_render_local_list()
 					end
 					self._unsaved_changes = self:_check_unsaved()
 				end,
-				manager = self, -- 供配置编辑器延迟写盘与记忆待应用修改
-				actions = global_disabled and {} or actions,
+				manager = self,
+				actions = actions,
+				on_open = function()
+					self:_show_local_plugin_detail(plugin_data)
+				end,
+				master_off = global_disabled,
 				_sw = self._sw,
 				_sh = self._sh,
 				_keyboard = self._keyboard,
 				_controller = self._controller
-			}, list_w)
-			if global_disabled then
-				row:set_dimmed(true)
-			end
-			self.plugin_list:add_row(row)
-			self.plugin_list:add_row(KVirtualView:new(V.v(list_w, 10)))
-			self._plugin_rows[#self._plugin_rows + 1] = row
+			}
 		end
 		::continue::
+	end
+	add_card_grid(self, card_opts, true)
+	if category_option.value == "all" and not self._my_plugins_only then
+		card_opts = {}
+		local entries = {}
+		for entry in pairs(self._broken_entries) do
+			if entry:lower():find(self._search_query:lower(), 1, true) then
+				entries[#entries + 1] = entry
+			end
+		end
+		table.sort(entries)
+		for _index, entry in ipairs(entries) do
+			card_opts[#card_opts + 1] = {
+				title = entry,
+				desc = _("LAUNCHER_PLUGIN_INVALID"),
+				accent_state = "off",
+				bg_color = DEPRECATED_BG,
+				hover_bg_color = DEPRECATED_HOVER_BG,
+				actions = {{
+					text = _("PLUGIN_MGR_BTN_DELETE"),
+					on_press = function()
+						self:_confirm_delete_plugin(entry, entry)
+					end
+				}}
+			}
+		end
+		add_card_grid(self, card_opts, true)
 	end
 end
 
 function PluginManagerView:_render_store_list()
 	self.plugin_list:clear_rows()
-	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
+	self._plugin_rows = {}
+	local card_opts = {}
 	local platform = get_platform()
+	local session = store_session
+	local likes = session and session.site == self._selected_site and store_likes or {}
 	for _i, item in ipairs(self.store_items) do
 		local local_plugin = self.local_by_entry[item.entry]
 		-- 只看未安装：本地再过滤一次（防本页请求后刚安装的条目残留）
@@ -2894,64 +2929,27 @@ function PluginManagerView:_render_store_list()
 			else
 				status = _("PLUGIN_MGR_STATUS_ADDED_TO_DL_QUEUE_SHORT")
 			end
-		elseif installed then
-			if needs_update then
-				status = string.format(_("PLUGIN_MGR_STATUS_INSTALLED_UPDATE_AVAILABLE"), utf8_util.sanitize(local_plugin.config.version), utf8_util.sanitize(item.version))
-			else
-				status = _("PLUGIN_MGR_STATUS_INSTALLED_LATEST")
-			end
 		else
-			status = _("PLUGIN_MGR_STATUS_NOT_INSTALLED")
+			status = ""
 		end
 
-		local actions = {}
-		actions[#actions + 1] = {
-			text = _("PLUGIN_MGR_BTN_DETAILS"),
+		local liked = likes[item.entry]
+		local download_hint = deprecated and _("PLUGIN_MGR_BTN_UNAVAILABLE") or installed and (needs_update and _("UPDATE_POPUP") or _("PLUGIN_MGR_BTN_REINSTALL")) or _("PLUGIN_MGR_BTN_INSTALL")
+		local actions = {{
+			text = _(liked and "PLUGIN_MGR_LIKED" or "PLUGIN_MGR_LIKE") .. "  " .. tostring(item.like_count or 0),
+			hint = _(liked and "PLUGIN_MGR_UNLIKE" or "PLUGIN_MGR_LIKE"),
+			active = liked,
 			on_press = function()
-				self:_show_store_plugin_detail(item)
+				self:_toggle_store_like(item)
 			end
-		}
-		if deprecated then
-			actions[#actions + 1] = {
-				text = _("PLUGIN_MGR_BTN_UNAVAILABLE"),
-				enabled = false,
-				on_press = function()
-				end
-			}
-		elseif dl_task then
-			-- 已在下载队列：按钮改为排队提示（点击不再重复入队，_enqueue_download 会提示）
-			actions[#actions + 1] = {
-				text = dl_task.state == "running" and _("PLUGIN_MGR_STATUS_DOWNLOADING") or _("PLUGIN_MGR_STATUS_QUEUED"),
-				on_press = function()
-					self:_enqueue_download(item, installed and needs_update)
-				end
-			}
-		else
-			actions[#actions + 1] = {
-				text = installed and (needs_update and _("UPDATE_POPUP") or _("PLUGIN_MGR_BTN_REINSTALL")) or _("PLUGIN_MGR_BTN_INSTALL"),
-				on_press = function()
-					self:_enqueue_download(item, installed and needs_update)
-				end
-			}
-		end
-		if installed then
-			-- 作者自己的插件：商店视图中禁用删除按钮，防止误删本地插件
-			local is_own = self._developer_mode and local_plugin.config and local_plugin.config.by == self._developer_config.account
-			actions[#actions + 1] = {
-				text = is_own and _("PLUGIN_MGR_BTN_MY_PLUGINS") or _("PLUGIN_MGR_BTN_DELETE"),
-				enabled = not is_own,
-				on_press = function()
-					self:_start_task(_("PLUGIN_MGR_TASK_DELETE_PLUGIN"), function()
-						local ok, err = self:_delete_local_plugin(local_plugin.config.entry)
-						if ok then
-							self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PLUGIN_DELETED"), local_plugin.config.entry), 0)
-							return true, nil
-						end
-						return false, err
-					end)
-				end
-			}
-		end
+		}, {
+			text = string.format(_("PLUGIN_MGR_META_DOWNLOADS"), tostring(item.downloads or 0)),
+			hint = download_hint,
+			enabled = not deprecated and not dl_task,
+			on_press = function()
+				self:_enqueue_download(item, installed and needs_update)
+			end
+		}}
 
 		local release_version = item.release_version
 		if (not release_version or release_version == "") and local_plugin and local_plugin.config then
@@ -2962,29 +2960,32 @@ function PluginManagerView:_render_store_list()
 			release_tag = string.format(_("PLUGIN_MGR_DEV_RELEASE_VERSION"), utf8_util.sanitize(release_version))
 		end
 		local package_size = item.package_sizes and get_package_size(item.package_sizes, platform)
-		local size_text = package_size and string.format(_("PLUGIN_MGR_META_DOWNLOAD_SIZE"), format_bytes(package_size)) or ""
-		local row = PluginItemRow:new({
+		local row_opts = {
 			title = item.name or item.entry,
-			meta = string.format(_("PLUGIN_MGR_META_STORE_ITEM"), utf8_util.sanitize(item.version), utf8_util.sanitize(item.downloads), utf8_util.sanitize(item.by)) .. size_text .. (is_dev and "  [dev]" or "") .. release_tag,
+			cover_url = item.has_cover and self:_cover_url(item.entry) or nil,
+			version = "v" .. utf8_util.sanitize(item.version),
+			package_size = package_size and format_bytes(package_size) or nil,
+			meta = utf8_util.sanitize(item.by) .. (is_dev and "  [dev]" or "") .. release_tag,
+			category = _(CATEGORY_LABELS[item.category] or CATEGORY_LABELS.other),
 			desc = item.desc or "",
 			status = status,
 			show_toggle = false,
-			action_button_size = self._row_action_button_size,
-			status_width = self._row_status_width,
-			right_pad = self._row_right_pad,
-			action_bottom_margin = self._row_action_bottom_margin,
 			bg_color = deprecated and DEPRECATED_BG or (is_dev and DEV_BG or nil),
 			hover_bg_color = deprecated and DEPRECATED_HOVER_BG or (is_dev and DEV_HOVER_BG or nil),
-			actions = actions
-		}, list_w)
-		self.plugin_list:add_row(row)
-		self.plugin_list:add_row(KVirtualView:new(V.v(list_w, 10)))
+			actions = actions,
+			store_footer = true,
+			on_open = function()
+				self:_show_store_plugin_detail(item)
+			end
+		}
+		card_opts[#card_opts + 1] = row_opts
 		::continue::
 	end
+	add_card_grid(self, card_opts, true)
 end
 
 function PluginManagerView:_render_current_list()
-	self._disabled_warning.hidden = self.global_toggle.value
+	self:_set_status(self._status_text)
 	-- 渲染前后保存/恢复滚动位置，避免重绘列表（如安装/更新完成后）把视野弹回顶部
 	local plugin_list = self.plugin_list
 	local saved_scroll = plugin_list and plugin_list.scroll_origin_y or 0
@@ -3028,6 +3029,7 @@ end
 function PluginManagerView:show()
 	plugin_paths.ensure_storage_ready()
 	self._unsaved_changes = false
+	self._cancel_requested = false
 	-- 每次打开都清空修改记忆，避免上次会话残留污染
 	self._pending = {
 		plugins = {},
@@ -3046,10 +3048,45 @@ function PluginManagerView:show()
 	self:_capture_state()
 	self:_render_current_list()
 	self.task_dialog.hidden = true
-	self._category_panel.hidden = true
 	self._sort_panel.hidden = true
-	self:_set_status(_("PLUGIN_MGR_STATUS_AUTO_FETCH_FIRST_PAGE"), 0)
-	PluginManagerView.super.show(self)
+	self:_set_status("", 0)
+	self:order_to_front()
+	self.hidden = false
+	self.tooltip.hidden = false
+	self.tooltip:order_to_front()
+	self._controller:focus_view(nil)
+end
+
+function PluginManagerView:keypressed(key, isrepeat)
+	local root = self._controller
+	for i = #self.children, 1, -1 do
+		local child = self.children[i]
+		if child ~= self.back and not child.hidden then
+			root = child
+			break
+		end
+	end
+	if key == "escape" and not self._controller.responder then
+		if self._confirm_dialog.hidden == false then
+			self._confirm_dialog.hidden = true
+		elseif root == self._dl_view then
+			self:_toggle_dl_view()
+		elseif root == self._pack_confirm_layer then
+			self:_hide_pack_confirm()
+		elseif root == self._group_editor_layer then
+			self:_hide_group_editor()
+		elseif root ~= self._controller and root.hide then
+			root:hide()
+		else
+			self:hide()
+		end
+		self._controller:focus_view(nil)
+	else
+		if not self._confirm_dialog.hidden then
+			root = self._confirm_dialog
+		end
+		self.tooltip:navigate(root, key, isrepeat)
+	end
 end
 
 --- 归还输入焦点（关闭管理器/弹确认框时调用，否则 window.responder 会一直拦截快捷键）
@@ -3059,44 +3096,180 @@ function PluginManagerView:_blur_inputs()
 	self:_blur_group_inputs()
 end
 
-function PluginManagerView:hide()
-	if self._unsaved_changes then
-		self:_blur_group_inputs()
-		-- 卸载/更新正在运行的插件时，退出必须重启，提示文案说明原因
-		if self._confirm_hint then
-			if self:_needs_restart() then
-				self._confirm_hint.text = _("PLUGIN_MGR_CONFIRM_RESTART_HINT")
-			else
-				self._confirm_hint.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
-			end
+function PluginManagerView:close()
+	self._cancel_requested = true
+	if self._cover_request then
+		coroutine.resume(self._cover_request)
+		self._cover_request = nil
+	end
+	self:_blur_inputs()
+	self:_hide_group_editor()
+	self:_hide_pack_confirm()
+	if self._dl_view_open then
+		self:_toggle_dl_view()
+	end
+	for i = #self.children, 1, -1 do
+		local child = self.children[i]
+		if child ~= self.back and child ~= self._dl_view then
+			self:remove_child(child)
+			child:destroy()
 		end
+	end
+	self:_reset_cover_prompt()
+	self._confirm_dialog.hidden = true
+	self:_clear_pending_changes()
+	self._controller:set_responder(nil)
+	self._controller:focus_view(nil)
+	self.hidden = true
+	self.tooltip.hidden = true
+	self.on_closed()
+end
+
+function PluginManagerView:hide()
+	if not self.runtime then
+		if self:apply() then
+			self:close()
+		end
+	elseif self:task_running() then
+		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
+	elseif self._unsaved_changes then
+		self:_blur_group_inputs()
+		self._confirm_hint.text = _(self:_needs_restart() and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
 		self._confirm_dialog.hidden = false
 		self._confirm_dialog:order_to_front()
+	elseif self._restart_required or self:_needs_restart() then
+		self.on_restart()
+	else
+		self:close()
+	end
+end
+
+local function decode_cover(data, max_size)
+	if data:sub(9, 12) == "WEBP" and has_webp then
+		local width, height = ffi.new("int[1]"), ffi.new("int[1]")
+		if webp.WebPGetInfo(data, #data, width, height) == 1 and width[0] <= max_size and height[0] <= max_size then
+			local size = width[0] * height[0] * 4
+			local rgba = ffi.new("uint8_t[?]", size)
+			if webp.WebPDecodeRGBAInto(data, #data, rgba, size, width[0] * 4) ~= nil then
+				return love.image.newImageData(width[0], height[0], "rgba8", ffi.string(rgba, size))
+			end
+		end
+	else
+		local ok, decoded = pcall(love.image.newImageData, love.data.newByteData(data))
+		if ok and decoded:getWidth() <= max_size and decoded:getHeight() <= max_size then
+			return decoded
+		end
+	end
+end
+
+function PluginManagerView:_cover_url(entry, pack)
+	local base = (self._selected_site or self.params.update_last_site):gsub("/+$", "")
+	return base .. (pack and "/packs/" or "/plugins/") .. url_encode(entry) .. "/cover?size=thumb&v=3"
+end
+
+function PluginManagerView:_cache_cover(key, image_data)
+	local keys = self._cover_cache_keys
+	if #keys == STORE_PAGE_SIZE * 4 then
+		self._cover_cache[table.remove(keys, 1)] = nil
+	end
+	keys[#keys + 1] = key
+	self._cover_cache[key] = false
+	if image_data then
+		local image = G.newImage(image_data)
+		local w, h = image:getDimensions()
+		local scale = math.min(1, 320 / w, 180 / h)
+		if scale < 1 then
+			local thumbnail = G.newCanvas(math.max(1, math.floor(w * scale)), math.max(1, math.floor(h * scale)))
+			G.push("all")
+			G.setCanvas(thumbnail)
+			G.origin()
+			G.setBlendMode("replace")
+			G.setColor(1, 1, 1)
+			G.draw(image, 0, 0, 0, scale)
+			G.pop()
+			image = thumbnail
+		end
+		self._cover_cache[key] = image
+	end
+end
+
+function PluginManagerView:_update_covers()
+	if self._cover_request then
+		local ok, err = coroutine.resume(self._cover_request)
+		if not ok then
+			log.warning("plugin cover request failed: %s", tostring(err))
+		end
+		if not ok or coroutine.status(self._cover_request) == "dead" then
+			self._cover_request = nil
+		end
 		return
 	end
-	if self:_needs_restart() then
-		-- 防御：存在已卸载/更新的运行中插件但未被标记为未保存修改（正常流程不会走到）
-		restart.tmp()
+	if self:task_running() then
 		return
 	end
-	-- 关闭管理器：清理本次修改记忆，避免下次打开污染
-	self:_blur_inputs()
-	self:_clear_pending_changes()
-	self._cancel_requested = true
-	PluginManagerView.super.hide(self)
+
+	local list = self.plugin_list
+	local top = -list.scroll_origin_y
+	local bottom = top + list.size.y
+	for _, card in ipairs(self._plugin_rows) do
+		local cover = card.cover
+		local y = card.parent.pos.y
+		if y >= bottom then
+			break
+		end
+		if cover and not cover.image and y + cover.size.y > top then
+			local key, entry, url = card.opts.cover_key, card.opts.cover_entry, card.opts.cover_url
+			if key and self._cover_cache[key] == nil then
+				local directory = plugin_paths.plugin_dir(entry)
+				local image_data
+				for _, name in ipairs(FS.getDirectoryItems(directory)) do
+					if name:lower():match("^cover%.") then
+						local path = directory .. "/" .. name
+						local info = FS.getInfo(path, "file")
+						if info and info.size <= 8 * 1024 * 1024 then
+							local data = FS.read(path)
+							if data then
+								image_data = decode_cover(data, 4096)
+							end
+							if image_data then
+								break
+							end
+						end
+					end
+				end
+				self:_cache_cover(key, image_data)
+			end
+			cover.image = self._cover_cache[key] or self._cover_cache[url] or nil
+			if not cover.image and url and self._cover_cache[url] == nil then
+				self._cover_request = coroutine.create(function()
+					local response = self:_request(url, {
+						method = "GET"
+					}, 4)
+					if not self._cancel_requested then
+						local image_data
+						if response and tonumber(response.code) == 200 and #response.body <= 1024 * 1024 then
+							image_data = decode_cover(response.body, 320)
+						end
+						self:_cache_cover(url, image_data)
+					end
+				end)
+				break
+			end
+		end
+	end
 end
 
 function PluginManagerView:update(dt)
-	PluginManagerView.super.update(self, dt)
-	-- 本帧被拒的插件统一汇总成一个弹窗（批量入口会在同一帧连续命中多个）
-	self:_flush_min_version_blocked()
-	if self._pending_close then
-		self._pending_close = false
-		self:hide()
+	if self.hidden then
 		return
 	end
+	PluginManagerView.super.update(self, dt)
+	self.tooltip:order_to_front()
+	-- 本帧被拒的插件统一汇总成一个弹窗（批量入口会在同一帧连续命中多个）
+	self:_flush_min_version_blocked()
 	self:_render_progress()
 	self:_update_dl_queue()
+	self:_update_covers()
 	if not self._active_task then
 		if self._cover_yes_btn.hidden and self._cover_no_btn.hidden then
 			self.task_dialog.hidden = true
@@ -3265,12 +3438,7 @@ function PluginManagerView:_handle_upload_plugin(plugin_data)
 	end
 end
 
-function PluginManagerView:_developer_login()
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
-	if not base then
-		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
-	end
-
+function PluginManagerView:_authenticate_store(base, username, password)
 	self:_set_status(_("PLUGIN_MGR_STATUS_LOGGING_IN"), 5)
 	local resp, err = self:_request(base .. "/login", {
 		method = "POST",
@@ -3278,25 +3446,233 @@ function PluginManagerView:_developer_login()
 			["Content-Type"] = "application/json"
 		},
 		data = json.encode({
-			username = self._developer_config.account,
-			password = self._developer_config.password
+			username = username,
+			password = password
 		})
 	}, 15)
 
 	if err then
-		return false, string.format(_("PLUGIN_MGR_ERR_LOGIN"), err)
+		return nil, string.format(_("PLUGIN_MGR_ERR_LOGIN"), err)
 	end
 	if tonumber(resp.code) ~= 200 then
-		return false, string.format(_("PLUGIN_MGR_ERR_LOGIN_HTTP"), tostring(resp.code), tostring(resp.body))
+		local message = tonumber(resp.code) == 401 and _("PLUGIN_MGR_BAD_CREDENTIALS") or ""
+		return nil, string.format(_("PLUGIN_MGR_ERR_LOGIN_HTTP"), tostring(resp.code), message)
 	end
 
 	local ok, body = pcall(json.decode, resp.body)
-	if not ok or not body.token then
-		return false, _("PLUGIN_MGR_ERR_LOGIN_PARSE")
+	if not ok or type(body) ~= "table" or type(body.token) ~= "string" then
+		return nil, _("PLUGIN_MGR_ERR_LOGIN_PARSE")
 	end
+	return body
+end
 
+function PluginManagerView:_developer_login()
+	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	if not base then
+		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
+	end
+	local body, err = self:_authenticate_store(base, self._developer_config.account, self._developer_config.password)
+	if not body then
+		return false, err
+	end
 	self._developer_token = body.token
 	return true, nil
+end
+
+function PluginManagerView:_open_store_login(expired)
+	self.search_box:set_focused(false)
+	local unit = F:f("sans", 13 * GGLabel.static.ref_h / REF_H):getHeight()
+	local pad = unit
+	local gap = unit / 2
+	local row_h = unit * 2
+	local panel_w = math.min(self.size.x - 2 * pad, unit * 26)
+	local panel_h = pad * 2 + row_h * 4 + gap * 3
+	local content_w = panel_w - 2 * pad
+	local layer = KView:new(self.size)
+	layer.colors.background = {0, 0, 0, 154}
+	layer.on_click = function()
+		return true
+	end
+	self:add_child(layer)
+	local panel = KView:new(V.v(panel_w, panel_h))
+	panel.pos = V.v((self.size.x - panel_w) / 2, (self.size.y - panel_h) / 2)
+	panel.colors.background = {37, 38, 43, 255}
+	panel.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, panel_w, panel_h, gap, gap}
+	}
+	layer:add_child(panel)
+
+	local title = PluginLabel:new(V.v(content_w, row_h))
+	title.pos = V.v(pad, pad)
+	title.font_name = "sans_bold"
+	title.font_size = unit
+	title.text_align = "left"
+	title.vertical_align = "middle"
+	title.colors.text = {255, 255, 255, 255}
+	title.text = _(expired and "PLUGIN_MGR_SESSION_EXPIRED" or "PLUGIN_MGR_SIGN_IN")
+	panel:add_child(title)
+
+	local account = PluginSearchBox:new({
+		controller = self._controller,
+		width = content_w,
+		height = row_h,
+		placeholder = _("PLUGIN_MGR_ACCOUNT")
+	})
+	local password = PluginSearchBox:new({
+		controller = self._controller,
+		width = content_w,
+		height = row_h,
+		placeholder = _("PLUGIN_MGR_PASSWORD"),
+		masked = true
+	})
+	account.pos = V.v(pad, pad + row_h + gap)
+	password.pos = V.v(pad, account.pos.y + row_h + gap)
+	panel:add_child(account)
+	panel:add_child(password)
+	account.on_click = function(box)
+		password:set_focused(false)
+		PluginSearchBox.on_click(box)
+	end
+	password.on_click = function(box)
+		account:set_focused(false)
+		PluginSearchBox.on_click(box)
+	end
+	account.on_submit = function()
+		password:set_focused(true)
+	end
+
+	layer.hide = function()
+		account:set_focused(false)
+		password:set_focused(false)
+		password:set_text("")
+		self._controller:focus_view(nil)
+		self:remove_child(layer)
+		layer:destroy()
+	end
+	local function login_keys(box, key)
+		if key == "escape" then
+			layer:hide()
+			return true
+		elseif key == "tab" then
+			box:set_focused(false)
+			local next_box = box == account and password or account
+			next_box:set_focused(true)
+			return true
+		end
+		return PluginSearchBox.on_keypressed(box, key)
+	end
+	account.on_keypressed = login_keys
+	password.on_keypressed = login_keys
+	local button_w = (content_w - gap) / 2
+	local cancel = PluginActionButton:new(_("Cancel"), V.v(button_w, row_h))
+	local submit = PluginActionButton:new(_("PLUGIN_MGR_SIGN_IN"), V.v(button_w, row_h))
+	cancel.pos = V.v(pad, password.pos.y + row_h + gap)
+	submit.pos = V.v(pad + button_w + gap, cancel.pos.y)
+	cancel._label.font_name = "sans"
+	submit._label.font_name = "sans"
+	cancel.default_background = {37, 38, 43, 255}
+	cancel.border_color = {55, 58, 64, 255}
+	submit.default_background = {77, 171, 247, 255}
+	submit.hover_background = {116, 192, 252, 255}
+	submit.foreground = {26, 27, 30, 255}
+	cancel.on_press = layer.hide
+	submit.on_press = function()
+		local username, secret = account:get_text(), password:get_text()
+		if username == "" or secret == "" then
+			return
+		end
+		layer:hide()
+		self:_start_task(_("PLUGIN_MGR_SIGN_IN"), function()
+			local base = self:_select_store_base_url()
+			if not base then
+				return false, _("PLUGIN_MGR_ERR_NO_STORE_SITE")
+			end
+			local body, err = self:_authenticate_store(base, username, secret)
+			secret = nil
+			if not body then
+				return false, err
+			end
+			local response = self:_request(base .. "/my_likes", {
+				method = "GET",
+				headers = {
+					Authorization = "Bearer " .. body.token
+				}
+			}, 10)
+			if not response or tonumber(response.code) ~= 200 then
+				return false, _("PLUGIN_MGR_LIKES_LOAD_FAILED")
+			end
+			local ok, entries = pcall(json.decode, response.body)
+			if not ok or type(entries) ~= "table" then
+				return false, _("PLUGIN_MGR_LIKES_LOAD_FAILED")
+			end
+			local likes = {}
+			for _, entry in ipairs(entries) do
+				likes[entry] = true
+			end
+			store_likes = likes
+			store_session = {
+				site = self._selected_site,
+				token = body.token,
+				username = body.username or username
+			}
+			self:_set_status("", 0)
+			return true
+		end)
+	end
+	password.on_submit = submit.on_press
+	account.on_change = function(text)
+		submit:set_enabled(text ~= "" and password:get_text() ~= "")
+	end
+	password.on_change = function(text)
+		submit:set_enabled(text ~= "" and account:get_text() ~= "")
+	end
+	submit:set_enabled(false)
+	panel:add_child(cancel)
+	panel:add_child(submit)
+	self._controller:focus_view(nil)
+	account:set_focused(true)
+end
+
+function PluginManagerView:_toggle_store_like(item)
+	if self._active_task then
+		return
+	end
+	local session = store_session
+	if not session or session.site ~= self._selected_site then
+		self:_open_store_login()
+		return
+	end
+	local liked = store_likes[item.entry]
+	local action = _(liked and "PLUGIN_MGR_UNLIKE" or "PLUGIN_MGR_LIKE")
+	self:_start_task(action, function()
+		local url = session.site:gsub("/+$", "") .. "/plugins/" .. url_encode(item.entry) .. "/like"
+		local response = self:_request(url, {
+			method = liked and "DELETE" or "POST",
+			headers = {
+				Authorization = "Bearer " .. session.token
+			}
+		}, 10)
+		local code = response and tonumber(response.code)
+		if code == 401 then
+			store_session = nil
+			store_likes = {}
+			self:_open_store_login(true)
+			return false, _("PLUGIN_MGR_SESSION_EXPIRED")
+		end
+		if code ~= 200 then
+			return false, _("PLUGIN_MGR_LIKE_FAILED")
+		end
+		local ok, body = pcall(json.decode, response.body)
+		if not ok or type(body) ~= "table" or type(body.like_count) ~= "number" then
+			return false, _("PLUGIN_MGR_LIKE_FAILED")
+		end
+		store_likes[item.entry] = not liked
+		item.like_count = body.like_count
+		self._store_page_cache = {}
+		self:_set_status("", 0)
+		return true
+	end)
 end
 
 function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitignore)
@@ -4108,72 +4484,75 @@ function PluginManagerView:_has_disk_changes()
 	return false
 end
 
---- 应用按钮：先检查本次所有修改能否热重载；任一修改无法热重载则沿用原「保存并重启」逻辑。
---- 热应用成功后自动关闭管理器；部分失败时保持打开并在状态栏提示。
---- 没有任何需要应用的修改时直接关闭，不提示。
-function PluginManagerView:apply()
+function PluginManagerView:task_running()
 	if self._active_task or self._dl_running then
-		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
-		return
+		return true
 	end
+	for _, task in ipairs(self._dl_queue) do
+		if task.state == "queued" then
+			return true
+		end
+	end
+	return false
+end
+
+function PluginManagerView:apply()
+	if self:task_running() then
+		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
+		return false
+	end
+	if self._restart_required then
+		self.on_restart()
+		return false
+	end
+
+	if not self.runtime then
+		if (self._unsaved_changes or self:_has_disk_changes()) and not self:save() then
+			return false
+		end
+		self:_clear_pending_changes()
+		return true
+	end
+
 	local changes = self:_collect_changes()
 	local has_runtime_actions = changes.unloads[1] or changes.reloads[1] or changes.configs[1]
-	local has_pending_config = next(self._pending.plugins) ~= nil
-	local has_pending_deleted = next(self._pending.deleted) ~= nil
 	local needs_restart = self:_needs_restart()
-
-	if not has_runtime_actions and not has_pending_config and not has_pending_deleted and not needs_restart and not self:_has_disk_changes() then
-		-- 没有任何需要应用的修改：直接关闭
-		self._pending_close = true
-		return
+	if not has_runtime_actions and not next(self._pending.plugins) and not next(self._pending.deleted) and not needs_restart and not self:_has_disk_changes() then
+		return true
 	end
-
-	-- 先落盘（含延迟的插件配置修改与开闭状态），确保热加载/重启读取的都是新配置
-	self:save()
-
-	if needs_restart then
-		-- 更新/删除了正在运行的插件：文件已替换/移除，无法安全热应用，直接重启
-		restart.tmp()
-		return
+	if not self:save() then
+		return false
 	end
-
-	if not has_runtime_actions then
-		-- 只有磁盘层面的修改（如新下载的插件被关闭）：无需热重载或重启
+	if not needs_restart and not has_runtime_actions then
 		self:_clear_pending_changes()
-		self._pending_close = true
-		return
+		return true
+	end
+	if needs_restart or not plugin_main:can_hot_apply(changes) then
+		self._restart_required = true
+		self.on_restart()
+		return false
 	end
 
-	local hot_ok = plugin_main:can_hot_apply(changes)
-	if not hot_ok then
-		-- 存在无法热重载的修改：沿用原重启逻辑
-		restart.tmp()
-		return
-	end
-
-	-- 热重载路径：执行 reload/unload/on_config_change
 	local ok, errors = plugin_main:apply_hot(changes)
 	self:_clear_pending_changes()
-	-- 通知宿主（如 screen_map）刷新自制关卡列表等依赖插件运行状态的界面
-	if self.on_applied then
-		self.on_applied()
-	end
+	self.on_applied()
 	if ok then
 		self:_set_status(_("PLUGIN_MGR_STATUS_HOT_APPLIED"), 0)
-		-- 应用成功自动关闭管理器
-		self._pending_close = true
 	else
 		self:_set_status(string.format(_("PLUGIN_MGR_ERR_HOT_APPLY_PARTIAL"), table.concat(errors, _("PLUGIN_MGR_SEP_SEMICOLON"))), 0)
 	end
+	return ok
 end
 
 function PluginManagerView:save()
+	local saved = true
 	local base_cfg = plugin_paths.load_main_config()
 	base_cfg.enabled = self.global_toggle.value
 
 	if base_cfg.enabled ~= self._saved_state.global_enabled then
 		local ok = storage:write_lua(plugin_paths.MAIN_CONFIG_PATH, base_cfg)
 		if not ok then
+			saved = false
 			log.error(_("PLUGIN_MGR_LOG_WRITE_FAILED"), plugin_paths.MAIN_CONFIG_PATH)
 		end
 	end
@@ -4200,6 +4579,7 @@ function PluginManagerView:save()
 			end
 			local wok = storage:write_lua(plugin_paths.metadata_path(entry), out)
 			if not wok then
+				saved = false
 				log.error(_("PLUGIN_MGR_LOG_WRITE_FAILED"), plugin_paths.metadata_path(entry))
 			end
 		end
@@ -4213,12 +4593,18 @@ function PluginManagerView:save()
 				local cfg_path = plugin_paths.plugin_config_path(plugin_data.config.entry)
 				local wok = storage:write_lua(cfg_path, info.config)
 				if not wok then
+					saved = false
 					log.error(_("PLUGIN_MGR_LOG_WRITE_FAILED"), cfg_path)
 				end
 			end
 		end
 	end
-	self:_capture_state()
+	if saved then
+		self:_capture_state()
+	else
+		self:_set_status(_("LAUNCHER_WRITE_FAILED"), 0)
+	end
+	return saved
 end
 
 -- ─────────────────────────────────────────────
@@ -4226,12 +4612,12 @@ end
 -- ─────────────────────────────────────────────
 
 local DL_STATE_TEXT = {
-	queued = _("PLUGIN_MGR_STATUS_QUEUED"),
-	running = _("PLUGIN_MGR_STATUS_DOWNLOADING"),
-	cancelling = _("PLUGIN_MGR_STATUS_CANCELLING"),
-	done = _("Done"),
-	failed = _("PLUGIN_MGR_STATUS_FAILED"),
-	cancelled = _("PLUGIN_MGR_STATUS_CANCELLED")
+	queued = "PLUGIN_MGR_STATUS_QUEUED",
+	running = "PLUGIN_MGR_STATUS_DOWNLOADING",
+	cancelling = "PLUGIN_MGR_STATUS_CANCELLING",
+	done = "Done",
+	failed = "PLUGIN_MGR_STATUS_FAILED",
+	cancelled = "PLUGIN_MGR_STATUS_CANCELLED"
 }
 
 function PluginManagerView:_build_dl_view()
@@ -4262,7 +4648,7 @@ function PluginManagerView:_build_dl_view()
 	title.font_size = 16 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {244, 221, 165, 255}
+	title.colors.text = {242, 247, 252, 255}
 	title.text = _("PLUGIN_MGR_DL_MANAGER_TITLE")
 	title.pos = V.v(20, 12)
 	panel:add_child(title)
@@ -4278,6 +4664,7 @@ function PluginManagerView:_build_dl_view()
 	panel:add_child(hint)
 
 	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 23, 23)
 	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
@@ -4290,8 +4677,8 @@ function PluginManagerView:_build_dl_view()
 	self._dl_list = KScrollList:new(V.v(pw - 40, ph - 118))
 	enable_row_culling(self._dl_list)
 	self._dl_list.pos = V.v(20, 74)
-	self._dl_list.colors.scroller_background = {45, 36, 22, 200}
-	self._dl_list.colors.scroller_foreground = {110, 90, 50, 255}
+	self._dl_list.colors.scroller_background = {28, 40, 54, 200}
+	self._dl_list.colors.scroller_foreground = {68, 94, 121, 255}
 	self._dl_list.scroller_width = math.max(10, math.floor(14 * us + 0.5))
 	self._dl_list.scroll_amount = math.floor(66 * us + 0.5)
 	panel:add_child(self._dl_list)
@@ -4352,7 +4739,7 @@ function PluginManagerView:_render_dl_task_view()
 		name_lbl.pos = V.v(12, math.floor(6 * us + 0.5))
 		row:add_child(name_lbl)
 
-		local state_text = DL_STATE_TEXT[task.state] or task.state
+		local state_text = _(DL_STATE_TEXT[task.state] or task.state)
 		if task.state == "running" and task.total and task.total > 0 then
 			state_text = state_text .. "  " .. format_transfer_metrics(task.transferred or 0, task.total, task.speed)
 		end
@@ -4368,7 +4755,7 @@ function PluginManagerView:_render_dl_task_view()
 		state_lbl.text_align = "right"
 		state_lbl.vertical_align = "middle"
 		state_lbl.fit_lines = 1
-		state_lbl.colors.text = {214, 193, 144, 255}
+		state_lbl.colors.text = {182, 198, 215, 255}
 		state_lbl.text = state_text
 		state_lbl.pos = V.v(list_w - state_lbl_w - math.floor(12 * us + 0.5), math.floor(6 * us + 0.5))
 		state_lbl.font_name = "body"
@@ -4452,7 +4839,7 @@ end
 
 --- 每帧刷新管理视图中的进度条与状态文本（不重建行）
 function PluginManagerView:_update_dl_view_progress()
-	for _, task in ipairs(self._dl_queue) do
+	for _index, task in ipairs(self._dl_queue) do
 		if task._bar_fill then
 			local w = task._bar_w * task.progress / 100
 			task._bar_fill.shape.args[4] = w
@@ -4463,7 +4850,7 @@ function PluginManagerView:_update_dl_view_progress()
 			task._progress_lbl.text = pct .. "%"
 		end
 		if task._state_lbl then
-			local state_text = DL_STATE_TEXT[task.state] or task.state
+			local state_text = _(DL_STATE_TEXT[task.state] or task.state)
 			if task.state == "running" and task.total and task.total > 0 then
 				state_text = state_text .. "  " .. format_transfer_metrics(task.transferred or 0, task.total, task.speed)
 			end
@@ -4588,6 +4975,7 @@ end
 function PluginManagerView:_render_local_groups_list()
 	self.plugin_list:clear_rows()
 	self._plugin_rows = {}
+	local card_opts = {}
 	local rs = GGLabel.static.ref_h / REF_H
 	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
 	local global_disabled = not self.global_toggle.value
@@ -4599,7 +4987,7 @@ function PluginManagerView:_render_local_groups_list()
 		lbl.font_name = "body"
 		lbl.font_size = 14 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {214, 193, 144, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_LIST_EMPTY")
 		self.plugin_list:add_row(lbl)
 		return
@@ -4616,7 +5004,7 @@ function PluginManagerView:_render_local_groups_list()
 			local cat_opt = CATEGORY_OPTIONS[self.category_idx]
 			if cat_opt.value ~= "all" then
 				local gcat_norm = "other"
-				for _, co in ipairs(CATEGORY_OPTIONS) do
+				for _index, co in ipairs(CATEGORY_OPTIONS) do
 					if co.value == gcat then
 						gcat_norm = gcat
 						break
@@ -4664,47 +5052,38 @@ function PluginManagerView:_render_local_groups_list()
 			local meta = string.format(_("PLUGIN_MGR_GROUP_META_MEMBERS"), member_count)
 			if gcat ~= "other" then
 				local gtag_label = gcat
-				for _, co in ipairs(CATEGORY_OPTIONS) do
+				for _index, co in ipairs(CATEGORY_OPTIONS) do
 					if co.value == gcat then
-						gtag_label = co.label
+						gtag_label = _(co.label)
 						break
 					end
 				end
 				meta = meta .. " · " .. tostring(gtag_label)
 			end
-			local pack_row = PluginItemRow:new({
+			card_opts[#card_opts + 1] = {
 				title = title,
 				meta = meta,
 				desc = (cfg.desc and cfg.desc ~= "") and cfg.desc or _("PLUGIN_MGR_NO_SUMMARY"),
 				status = status,
 				show_toggle = false,
 				accent_state = agg.state,
-				action_button_size = self._pack_action_button_size,
-				status_width = self._pack_row_status_width,
-				right_pad = self._row_right_pad,
-				action_bottom_margin = self._row_action_bottom_margin,
-				actions = global_disabled and {} or actions
-			}, list_w)
-			if global_disabled then
-				pack_row:set_dimmed(true)
-			end
-			self.plugin_list:add_row(pack_row)
-			self.plugin_list:add_row(KVirtualView:new(V.v(list_w, 10)))
+				actions = global_disabled and {} or actions,
+				on_open = function()
+					self:_open_group_editor(cfg)
+				end,
+				dimmed = global_disabled
+			}
 		else
 			-- 损坏的分组文件行：仅提供删除清理入口
 			if q and not tostring(row.entry):lower():find(q, 1, true) then
 				goto continue
 			end
-			local pack_row = PluginItemRow:new({
+			card_opts[#card_opts + 1] = {
 				title = string.format(_("PLUGIN_MGR_GROUP_TITLE_CORRUPT"), tostring(row.entry)),
 				meta = "packs/" .. tostring(row.entry) .. "/pack.lua",
 				desc = _("PLUGIN_MGR_GROUP_CORRUPT_DESC"),
 				status = _("PLUGIN_MGR_GROUP_STATUS_CORRUPT"),
 				show_toggle = false,
-				action_button_size = self._pack_action_button_size,
-				status_width = self._pack_row_status_width,
-				right_pad = self._row_right_pad,
-				action_bottom_margin = self._row_action_bottom_margin,
 				actions = global_disabled and {} or {{
 					text = _("PLUGIN_MGR_BTN_DELETE_GROUP"),
 					enabled = idle,
@@ -4712,12 +5091,11 @@ function PluginManagerView:_render_local_groups_list()
 						self:_confirm_delete_group(row)
 					end
 				}}
-			}, list_w)
-			self.plugin_list:add_row(pack_row)
-			self.plugin_list:add_row(KVirtualView:new(V.v(list_w, 10)))
+			}
 		end
 		::continue::
 	end
+	add_card_grid(self, card_opts)
 end
 
 -- ─────────────────────────────────────────────
@@ -4762,11 +5140,10 @@ end
 
 --- 整合包商店站点基址（与插件商店同源，/packs 命名空间）
 function PluginManagerView:_select_packs_base_url()
-	if self._selected_site and self._selected_site ~= "" then
+	if self._selected_site == self.params.update_last_site and self._selected_site then
 		return self._selected_site:gsub("/+$", "") .. "/packs"
 	end
-	local params_tmp = main and main.params or {}
-	local last_site = params_tmp and params_tmp.update_last_site or STORE_BACKUP_SITES[1]
+	local last_site = self.params.update_last_site or STORE_BACKUP_SITES[1]
 	local candidates = {last_site}
 	for _, site in ipairs(STORE_BACKUP_SITES) do
 		if site ~= last_site then
@@ -4783,11 +5160,7 @@ function PluginManagerView:_select_packs_base_url()
 			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE"), site, err), 0)
 		elseif tonumber(resp.code) == 200 then
 			self._selected_site = site
-			local params = main and main.params
-			if params and params.update_last_site ~= site then
-				params.update_last_site = site
-				storage:save_settings(params)
-			end
+			self.params.update_last_site = site
 			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PACK_SITE_SELECTED"), site), 0)
 			return site:gsub("/+$", "") .. "/packs"
 		else
@@ -4853,6 +5226,8 @@ end
 
 function PluginManagerView:_render_store_packs_list()
 	self.plugin_list:clear_rows()
+	self._plugin_rows = {}
+	local card_opts = {}
 	local rs = GGLabel.static.ref_h / REF_H
 	local list_w = self.plugin_list.size.x - self.plugin_list.scroller_width - 2 * self.plugin_list.scroller_margin - 4
 	local idle = self._active_task == nil
@@ -4862,7 +5237,7 @@ function PluginManagerView:_render_store_packs_list()
 		lbl.font_name = "body"
 		lbl.font_size = 14 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {214, 193, 144, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_PACK_LIST_EMPTY")
 		self.plugin_list:add_row(lbl)
 		return
@@ -4875,13 +5250,6 @@ function PluginManagerView:_render_store_packs_list()
 
 		local actions = {}
 		actions[#actions + 1] = {
-			text = _("PLUGIN_MGR_BTN_DETAILS"),
-			enabled = idle,
-			on_press = function()
-				self:_show_store_pack_detail(item)
-			end
-		}
-		actions[#actions + 1] = {
 			text = syncing and _("PLUGIN_MGR_STATUS_SYNCING") or _("PLUGIN_MGR_BTN_INSTALL"),
 			enabled = idle,
 			on_press = function()
@@ -4889,22 +5257,21 @@ function PluginManagerView:_render_store_packs_list()
 			end
 		}
 
-		local pack_row = PluginItemRow:new({
+		card_opts[#card_opts + 1] = {
 			title = item.name or item.entry,
+			cover_url = item.has_cover and self:_cover_url(item.entry, true) or nil,
 			meta = string.format(_("PLUGIN_MGR_META_PACK"), utf8_util.sanitize(item.version or ""), tostring(item.plugin_count or "?"), utf8_util.sanitize(tostring(item.downloads or 0)), utf8_util.sanitize(item.by or "")),
 			desc = item.desc or "",
 			status = status,
 			show_toggle = false,
-			action_button_size = self._pack_action_button_size,
-			status_width = self._pack_row_status_width,
-			right_pad = self._row_right_pad,
-			action_bottom_margin = self._row_action_bottom_margin,
-			actions = actions
-		}, list_w)
-		self.plugin_list:add_row(pack_row)
-		self.plugin_list:add_row(KVirtualView:new(V.v(list_w, 10)))
+			actions = actions,
+			on_open = function()
+				self:_show_store_pack_detail(item)
+			end
+		}
 		::continue::
 	end
+	add_card_grid(self, card_opts, true)
 end
 
 --- 开始商店整合包的「安装/重新同步」任务（下载 zip 清单 → 同步成员插件）
@@ -5290,7 +5657,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 	title.font_size = 15 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {244, 221, 165, 255}
+	title.colors.text = {242, 247, 252, 255}
 	title.text = utf8_util.sanitize(opts.title or _("BUTTON_CONFIRM"))
 	title.fit_lines = 1
 	title.fit_size = true
@@ -5298,6 +5665,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 	panel:add_child(title)
 
 	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 20, 21)
 	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
@@ -5461,12 +5829,13 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	title.font_size = 15 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {244, 221, 165, 255}
+	title.colors.text = {242, 247, 252, 255}
 	title.text = is_new and _("PLUGIN_MGR_GROUP_EDITOR_NEW_TITLE") or _("PLUGIN_MGR_GROUP_EDITOR_EDIT_TITLE")
 	title.pos = V.v(pad, title_y)
 	panel:add_child(title)
 
 	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 23, 23)
 	close_btn.scale:set(1.2, 1.2)
 	close_btn:set_anchor_to_center()
@@ -5535,7 +5904,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	gcat_lbl.pos = V.v(pad, gcat_y)
 	panel:add_child(gcat_lbl)
 	local gcat_opts = {}
-	for _, o in ipairs(CATEGORY_OPTIONS) do
+	for _index, o in ipairs(CATEGORY_OPTIONS) do
 		if o.value ~= "all" then
 			gcat_opts[#gcat_opts + 1] = o
 		end
@@ -5550,8 +5919,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	end
 	do
 		local gx = pad + gcat_lbl_w
-		for _, o in ipairs(gcat_opts) do
-			local b = PluginActionButton:new(o.label, V.v(gcat_btn_w, gcat_h))
+		for _index, o in ipairs(gcat_opts) do
+			local b = PluginActionButton:new(_(o.label), V.v(gcat_btn_w, gcat_h))
 			b.pos = V.v(gx, gcat_y)
 			b._gcat_value = o.value
 			bind_chip(b)
@@ -5621,8 +5990,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	end
 	do
 		local cx = pad
-		for _, opt in ipairs(CATEGORY_OPTIONS) do
-			local b = PluginActionButton:new(opt.label, V.v(cat_btn_w, cat_h))
+		for _index, opt in ipairs(CATEGORY_OPTIONS) do
+			local b = PluginActionButton:new(_(opt.label), V.v(cat_btn_w, cat_h))
 			b.pos = V.v(cx, cat_y)
 			b._cat_value = opt.value
 			bind_chip(b)
@@ -5653,7 +6022,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		lbl.font_size = 12 * rs
 		lbl.text_align = "left"
 		lbl.vertical_align = "middle"
-		lbl.colors.text = {214, 193, 144, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = text
 		lbl.pos = V.v(x, header_y)
 		panel:add_child(lbl)
@@ -5667,8 +6036,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		list.pos = V.v(x, list_top)
 		list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 		list.scroll_amount = 50
-		list.colors.scroller_background = {45, 36, 22, 200}
-		list.colors.scroller_foreground = {110, 90, 50, 255}
+		list.colors.scroller_background = {28, 40, 54, 200}
+		list.colors.scroller_foreground = {68, 94, 121, 255}
 		list.scroller_width = 16
 		panel:add_child(list)
 		return list
