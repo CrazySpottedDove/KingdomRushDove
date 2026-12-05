@@ -175,6 +175,7 @@ function NumericKeyboardView:initialize(sw, sh)
 
 	-- ── 关闭按钮 ──────────────────────────────────────────────
 	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(PANEL_W - 18, 18)
 	close_btn:set_anchor_to_center()
 	back:add_child(close_btn)

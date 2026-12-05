@@ -87,11 +87,9 @@ function director:init(params)
 
 	if params.test then
 	-- -test 空宿主：不自动进入任何场景，由命令决定。
-	elseif params.launch_options.skip_slot or params.tmp_restart then
-		if params.tmp_restart then
-			params.tmp_restart = false
-			storage:save_settings(params)
-		end
+	elseif params.tmp_restart then
+		params.tmp_restart = false
+		storage:save_settings(params)
 		self.next_item_name = "map"
 		self.next_item_args = {
 			next_item_name = "map",
@@ -99,7 +97,16 @@ function director:init(params)
 		}
 		storage:set_active_slot(params.last_slot_idx)
 	else
-		self.next_item_name = "slots"
+		local slot_idx = params.last_slot_idx or 1
+		if not storage:load_slot(slot_idx, true) then
+			storage:create_slot(slot_idx)
+		end
+		storage:set_active_slot(slot_idx)
+		self.next_item_name = "map"
+		self.next_item_args = {
+			next_item_name = "map",
+			slot_idx = slot_idx
+		}
 	end
 
 	if params.level or params.screen then
@@ -126,7 +133,11 @@ function director:init(params)
 		end
 	end
 
-	-- perf.tmp_start("director_init_cursor")
+	self:apply_cursor()
+end
+
+function director:apply_cursor()
+	local params = self.params
 	if params.screen == "game_editor" then
 		local c = love.mouse.newCursor(KR_PATH_ASSETS_ALL_TARGET .. "/cursors/crosshair.png", 16, 16)
 
@@ -143,7 +154,6 @@ function director:init(params)
 
 		love.mouse.setCursor(self.cursor_up)
 	end
--- perf.tmp_stop("director_init_cursor")
 end
 
 function director:quit()

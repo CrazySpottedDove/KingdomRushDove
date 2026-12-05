@@ -439,7 +439,7 @@ end
 sound_db.request_queue = {}
 
 function sound_db:queue(id, options)
-	if not id then
+	if not id or not self.path then
 		return
 	end
 

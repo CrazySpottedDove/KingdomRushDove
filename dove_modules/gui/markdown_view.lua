@@ -375,6 +375,7 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._panel:add_child(title_lbl)
 
 	local close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
+	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(panel_w - 23, 23)
 	close_btn.scale:set(1.5, 1.5)
 	close_btn:set_anchor_to_center()

@@ -386,7 +386,7 @@ function screen:on_end_credits()
 		end
 
 		self.done_callback({
-			next_item_name = "slots"
+			next_item_name = "map"
 		})
 	end)
 end

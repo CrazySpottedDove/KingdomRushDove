@@ -28,7 +28,6 @@ local timer = require("hump.timer").new()
 local utf8 = require("utf8")
 local tower_data
 local configer = require("dove_modules.configer")
-local R = require("all.restart")
 local perf = require("dove_modules.perf.perf")
 local damage_icons = require("kr1-desktop.data.damage_icons")
 require("klove.kui")
@@ -39,7 +38,7 @@ require("gg_views_custom")
 require("dove_modules.gui.numeric_keyboard_view")
 local SCU = require("screen_custom_map")
 -- if not IS_ANDROID then
-require("dove_modules.gui.plugin_manager_view")
+local launcher = require("screen_settings")
 require("dove_modules.gui.changelog_view")
 -- end
 
@@ -956,7 +955,7 @@ function screen_map:init(w, h)
 		self.difficulty_view:show()
 	end
 
-	main.screen_map_entered = true
+	main:finish_startup()
 
 	-- store bottom button refs for state reset in change_generation
 	self._change_btn = change_button
@@ -1258,38 +1257,6 @@ function screen_map:ensure_ui_settings_panel_view()
 	return ui_settings_panel_view
 end
 
-function screen_map:ensure_launch_options_panel_view()
-	if self.launch_options_panel_view then
-		return self.launch_options_panel_view
-	end
-
-	local launch_options_panel_view = LaunchOptionsPanelView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	self.window:add_child(launch_options_panel_view)
-	self.launch_options_panel_view = launch_options_panel_view
-
-	return launch_options_panel_view
-end
-
-function screen_map:ensure_plugin_manager_view()
-	-- if IS_ANDROID then
-	-- 	return nil
-	-- end
-
-	if self.plugin_manager_view then
-		return self.plugin_manager_view
-	end
-
-	local plugin_manager_view = PluginManagerView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	self.window:add_child(plugin_manager_view)
-	self.plugin_manager_view = plugin_manager_view
-	-- 应用插件修改后立即刷新自制关卡列表（热加载/热卸载即时反映，无需切换标签页）
-	plugin_manager_view.on_applied = function()
-		self:refresh_custom_map_view()
-	end
-
-	return plugin_manager_view
-end
-
 function screen_map:ensure_changelog_view()
 	if self.changelog_view then
 		return self.changelog_view
@@ -1588,18 +1555,8 @@ function screen_map:keypressed(key, isrepeat)
 			self.keyset_panel_view:hide()
 
 			return true
-		elseif self.launch_options_panel_view and not self.launch_options_panel_view.hidden then
-			self.launch_options_panel_view:hide()
-
-			return true
 		elseif self.ui_settings_panel_view and not self.ui_settings_panel_view.hidden then
 			self.ui_settings_panel_view:hide()
-
-			return true
-		-- end
-		-- if not IS_ANDROID then
-		elseif self.plugin_manager_view and not self.plugin_manager_view.hidden then
-			self.plugin_manager_view:hide()
 
 			return true
 		elseif self.changelog_view and not self.changelog_view.hidden then
@@ -1639,10 +1596,9 @@ function screen_map:keypressed(key, isrepeat)
 	elseif key == "f2" then
 		hide_others()
 		self:ensure_criket_panel_view():show()
-	-- elseif key == "f3" and not IS_ANDROID then
-	elseif key == "f3" then
+	elseif key == "f3" and not isrepeat then
 		hide_others()
-		self:ensure_plugin_manager_view():show()
+		launcher:open_from_map(self, "home")
 	elseif key == "f4" then
 		hide_others()
 		self:ensure_ui_settings_panel_view():show()
@@ -1683,9 +1639,6 @@ function screen_map:keypressed(key, isrepeat)
 	elseif key == "k" then
 		hide_others()
 		self:ensure_keyset_panel_view():show()
-	elseif key == "l" then
-		hide_others()
-		self:ensure_launch_options_panel_view():show()
 	elseif key == "w" then
 		if self.map_view.pos.y ~= 0 then
 			if self.map_tween_handle then
@@ -7963,19 +7916,6 @@ function OptionsView:initialize(sw, sh)
 
 	self.back:add_child(keyset_button)
 
-	button_height = button_height + 100
-	local launch_options_button = GGOptionsButton:new(_("MAP_UI_EDIT_LAUNCH_OPTIONS"))
-	launch_options_button:set_anchor_to_center()
-	launch_options_button.pos.x = -75
-	launch_options_button.pos.y = button_height
-	function launch_options_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:ensure_launch_options_panel_view():show()
-	end
-
-	self.back:add_child(launch_options_button)
-
 	-- if not IS_ANDROID then
 	button_height = button_height + 100
 	local plugin_manager_button = GGOptionsButton:new(_("MAP_UI_PLUGIN_MANAGER"))
@@ -7985,24 +7925,11 @@ function OptionsView:initialize(sw, sh)
 	function plugin_manager_button.on_click()
 		S:queue("GUIButtonCommon")
 		screen_map.option_panel:hide()
-		screen_map:ensure_plugin_manager_view():show()
+		launcher:open_from_map(screen_map, "plugins")
 	end
 
 	self.back:add_child(plugin_manager_button)
 	-- end
-
-	button_height = button_height + 100
-	local restart_button = GGOptionsButton:new(_("MAP_UI_RESTART_GAME"))
-	restart_button:set_anchor_to_center()
-	restart_button.pos.x = -75
-	restart_button.pos.y = button_height
-	function restart_button.on_click()
-		S:queue("GUIButtonCommon")
-
-		R.full()
-	end
-
-	self.back:add_child(restart_button)
 
 	button_height = 100
 	local history_button = GGOptionsButton:new(_("MAP_UI_VIEW_CHANGELOG"))
@@ -8031,38 +7958,17 @@ function OptionsView:initialize(sw, sh)
 	self.back:add_child(ui_settings_button)
 
 	button_height = button_height + 100
-	local fps_button = GGOptionsButton:new(string.format(_("MAP_UI_FPS_FMT"), main.params.fps))
-	fps_button:set_anchor_to_center()
-	fps_button.pos.x = self.back.size.x + 75
-	fps_button.pos.y = button_height
-	fps_button.fps_options = {30, 60, 90, 120, 144}
-	fps_button.current_fps_index = 1
-	for i, fps in ipairs(fps_button.fps_options) do
-		if main.params.fps == fps then
-			fps_button.current_fps_index = i
-			break
-		end
-	end
-	function fps_button.on_click()
+	local settings_button = GGOptionsButton:new(_("LAUNCHER_SETTINGS"))
+	settings_button:set_anchor_to_center()
+	settings_button.pos.x = self.back.size.x + 75
+	settings_button.pos.y = button_height
+	function settings_button.on_click()
 		S:queue("GUIButtonCommon")
-		fps_button.current_fps_index = fps_button.current_fps_index % #fps_button.fps_options + 1
-		local new_fps = fps_button.fps_options[fps_button.current_fps_index]
-		main.params.fps = new_fps
-		DRAW_FPS = new_fps
-		TICK_LENGTH = 1 / new_fps
-
-		-- 同步 Android 目标帧率（显示刷新率 + ADPF 调度目标）；非 Android 为 no-op
-		if love.system and love.system.setTargetFrameRate then
-			love.system.setTargetFrameRate(new_fps)
-		end
-
-		local settings = storage:load_settings()
-		settings.fps = new_fps
-		storage:save_settings(settings)
-		fps_button.label.text = string.format(_("MAP_UI_FPS_FMT"), new_fps)
+		screen_map.option_panel:hide()
+		launcher:open_from_map(screen_map, "settings")
 	end
 
-	self.back:add_child(fps_button)
+	self.back:add_child(settings_button)
 
 	if not IS_ANDROID then
 		button_height = button_height + 100
@@ -8129,15 +8035,14 @@ function OptionsView:initialize(sw, sh)
 
 	local b
 
-	b = GGOptionsButton:new(_("BUTTON_QUIT"))
+	b = GGOptionsButton:new(_("LAUNCHER_OPEN"))
 	b.anchor.x = 0
 	b.pos = V.v(mx, y)
 
 	function b.on_click()
-		screen_map.done_callback({
-			next_item_name = "slots"
-		})
 		S:queue("GUIButtonCommon")
+		screen_map.option_panel:hide()
+		launcher:open_from_map(screen_map, "home")
 	end
 
 	self.quit = b
@@ -8513,40 +8418,6 @@ function KeysetPanelView:save()
 	end
 
 	configer.save("keyset")
-end
-
-LaunchOptionsPanelView = class("LaunchOptionsPanelView", EditablePanelView)
-
-function LaunchOptionsPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_LAUNCH_OPTIONS_TITLE"), keyboard, controller, require("settings_template").launch_options)
-
-	local key_label_map = {
-		skip_settings = _("MAP_UI_LAUNCH_SKIP_SETTINGS"),
-		skip_must_read = _("MAP_UI_LAUNCH_SKIP_MUST_READ"),
-		skip_slot = _("MAP_UI_LAUNCH_SKIP_SLOT")
-	}
-
-	-- 语言启动屏只在安卓端存在，电脑端不显示这个开关（电脑端由设置界面选语言）
-	if IS_ANDROID then
-		key_label_map.skip_language_select = _("MAP_UI_LAUNCH_SKIP_LANGUAGE_SELECT")
-	end
-
-	self:set_key_label_map(key_label_map)
-end
-
-function LaunchOptionsPanelView:load()
-	local launch_options = main.params.launch_options
-	self.data_group:set_all_data(launch_options)
-end
-
-function LaunchOptionsPanelView:save()
-	local launch_options = main.params.launch_options
-
-	for k, v in pairs(self.data_group:get_all_data()) do
-		launch_options[k] = v
-	end
-
-	storage:save_settings(main.params)
 end
 
 UISettingsPanelView = class("UIPanelView", EditablePanelView)

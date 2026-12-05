@@ -1,6 +1,9 @@
 -- chunkname: @./plugin/all/plugin_db.lua
 local plugin_paths = require("plugin_paths")
-local plugin_db = {}
+local plugin_db = {
+	plugins_datas = {},
+	plugins_count = 0
+}
 
 function plugin_db:init()
 	-- 初始化插件数据库
