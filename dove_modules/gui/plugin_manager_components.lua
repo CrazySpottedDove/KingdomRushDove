@@ -451,14 +451,14 @@ local function open_plugin_config(opts)
 	local controller = opts._controller
 	if not manager._keyboard then
 		require("dove_modules.gui.numeric_keyboard_view")
-		local keyboard = NumericKeyboardView:new(controller.size.x, controller.size.y, true)
+		local keyboard = NumericKeyboardView:new(controller.size.x, controller.size.y)
 		keyboard.responder_setter = function(view)
 			controller:set_responder(view)
 		end
 		controller:add_child(keyboard)
 		manager._keyboard = keyboard
 	end
-	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil, true)
+	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil)
 	config_view._config_path = config_path
 	function config_view:load()
 		self.data_group:set_all_data(read_current_config())

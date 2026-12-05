@@ -9,7 +9,7 @@ function ConfigPanelView:initialize(sw, sh, keyboard, controller)
 
 	default.on = configer.default("criket").on
 
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_CUSTOM_CONFIG_TITLE"), keyboard, controller, default, true)
+	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_CUSTOM_CONFIG_TITLE"), keyboard, controller, default)
 	self:set_key_label_map({
 		hero_level_at_start = _("MAP_UI_CFG_HERO_LEVEL_AT_START"),
 		reverse_path = _("MAP_UI_CFG_REVERSE_PATH"),
@@ -64,7 +64,7 @@ end
 local KeysetPanelView = class("KeysetPanelView", EditablePanelView)
 
 function KeysetPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_KEYSET_TITLE"), keyboard, controller, configer.default("keyset"), true)
+	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_KEYSET_TITLE"), keyboard, controller, configer.default("keyset"))
 	self:set_key_label_map({
 		pow_1 = _("MAP_UI_KEY_POW_1"),
 		pow_2 = _("MAP_UI_KEY_POW_2"),
@@ -108,7 +108,7 @@ end
 local UISettingsPanelView = class("UIPanelView", EditablePanelView)
 
 function UISettingsPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_UI_SETTINGS"), keyboard, controller, configer.default("ui_settings"), true)
+	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_UI_SETTINGS"), keyboard, controller, configer.default("ui_settings"))
 	self:set_key_label_map({
 		hud_scale = _("MAP_UI_UISET_HUD_SCALE"),
 		damage_numbers_enabled = _("MAP_UI_UISET_DAMAGE_NUMBERS"),

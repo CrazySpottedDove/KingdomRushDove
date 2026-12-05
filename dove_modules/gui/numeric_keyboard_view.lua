@@ -14,7 +14,7 @@ local class = require("middleclass")
 local V = require("lib.klua.vector")
 local S = require("sound_db")
 
-require("gg_views_custom") -- PopUpView, GGPanelHeader, GGLabel, KView, KButton …
+require("gg_views_custom") -- PopUpView, GGLabel, KView, KButton …
 
 -- ─────────────────────────────────────────────────────────────
 -- 布局常量
@@ -36,31 +36,8 @@ local ROW_DY = BTN_H + GAP -- 每行步进
 -- 面板总高度：4 数字行 + 1 导航行 + 1 操作行
 local PANEL_H = ROWS_Y + 6 * ROW_DY + PAD
 -- ─────────────────────────────────────────────────────────────
--- 颜色方案（与王国保卫战 UI 风格匹配）
+-- 颜色方案（与启动器 / 插件管理器风格匹配）
 -- ─────────────────────────────────────────────────────────────
-local C = {
-	panel = {47, 34, 6, 232},
-	sep = {95, 75, 40, 200},
-	disp_bg = {16, 10, 2, 248},
-	disp_bor = {130, 100, 38, 255}, -- 金色边框
-	disp_err = {200, 60, 40, 220}, -- 非法数字时的底色提示
-	text = {238, 218, 162, 255},
-	text_hint = {150, 135, 90, 180},
-	text_err = {255, 120, 80, 255},
-	btn = {62, 46, 18, 215},
-	btn_h = {95, 70, 26, 255},
-	btn_del = {118, 52, 16, 230},
-	btn_del_h = {158, 70, 22, 255},
-	btn_nav = {48, 52, 78, 215}, -- 蓝紫色，区分导航键
-	btn_nav_h = {68, 76, 112, 255},
-	btn_ok = {35, 148, 68, 215},
-	btn_ok_h = {55, 180, 85, 250},
-	btn_no = {148, 38, 38, 215},
-	btn_no_h = {178, 55, 55, 250},
-	btn_dis = {40, 35, 25, 130}, -- 禁用状态
-	text_dis = {110, 100, 75, 130},
-	cursor = {255, 210, 100, 200}
-}
 local PLUGIN_THEME = {
 	panel = {26, 27, 30, 255},
 	sep = {55, 58, 64, 255},
@@ -93,7 +70,7 @@ NumKeyButton = class("NumKeyButton", KButtonNoText)
 function NumKeyButton:initialize(label, w, h, bg_n, bg_h, theme)
 	KButtonNoText.initialize(self, V.v(w, h))
 
-	self._theme = theme or C
+	self._theme = theme or PLUGIN_THEME
 	self._bg_n = bg_n or self._theme.btn
 	self._bg_h = bg_h or self._theme.btn_h
 	self._disabled_vis = false
@@ -153,12 +130,12 @@ end
 -- ─────────────────────────────────────────────────────────────
 NumericKeyboardView = class("NumericKeyboardView", PopUpView)
 
-function NumericKeyboardView:initialize(sw, sh, plugin_style)
+function NumericKeyboardView:initialize(sw, sh)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self.is_virtual_keyboard = true
 
-	local theme = plugin_style and PLUGIN_THEME or C
+	local theme = PLUGIN_THEME
 
 	self._theme = theme
 
@@ -187,37 +164,28 @@ function NumericKeyboardView:initialize(sw, sh, plugin_style)
 	self.back = back
 
 	-- ── 标题 ──────────────────────────────────────────────────
-	local title_lbl, close_btn
+	local title_lbl = PluginLabel:new(V.v(PANEL_W - 4 * PAD, HEADER_H))
 
-	if plugin_style then
-		title_lbl = PluginLabel:new(V.v(PANEL_W - 4 * PAD, HEADER_H))
-		title_lbl.font_name = "sans_bold"
-		title_lbl.font_size = 18 * rs
-		title_lbl.text = _("NUMPAD_UI_TITLE")
-		title_lbl.vertical_align = "middle"
-		title_lbl.text_align = "center"
-		title_lbl.fit_lines = 1
-		title_lbl.colors.text = {unpack(theme.text)}
-		title_lbl.pos = V.v((PANEL_W - title_lbl.size.x) / 2, 6)
-		close_btn = PluginActionButton:new("×", V.v(HEADER_H - GAP, HEADER_H - GAP))
-		close_btn.default_background = theme.btn
-		close_btn.hover_background = theme.btn_h
-		close_btn.foreground = theme.text
-		close_btn.border_color = theme.sep
+	title_lbl.font_name = "sans_bold"
+	title_lbl.font_size = 18 * rs
+	title_lbl.text = _("NUMPAD_UI_TITLE")
+	title_lbl.vertical_align = "middle"
+	title_lbl.text_align = "center"
+	title_lbl.fit_lines = 1
+	title_lbl.colors.text = {unpack(theme.text)}
+	title_lbl.pos = V.v((PANEL_W - title_lbl.size.x) / 2, 6)
 
-		close_btn:_refresh()
+	local close_btn = PluginActionButton:new("×", V.v(HEADER_H - GAP, HEADER_H - GAP))
 
-		close_btn.on_press = function()
-			self:_cancel()
-		end
-	else
-		title_lbl = GGPanelHeader:new(_("NUMPAD_UI_TITLE"), PANEL_W - 40)
-		title_lbl.pos = V.v(20, 6)
-		close_btn = KImageButton:new("levelSelect_closeBtn_0001", "levelSelect_closeBtn_0002", "levelSelect_closeBtn_0003")
-		close_btn.on_click = function()
-			S:queue("GUIButtonCommon")
-			self:_cancel()
-		end
+	close_btn.default_background = theme.btn
+	close_btn.hover_background = theme.btn_h
+	close_btn.foreground = theme.text
+	close_btn.border_color = theme.sep
+
+	close_btn:_refresh()
+
+	close_btn.on_press = function()
+		self:_cancel()
 	end
 
 	back:add_child(title_lbl)

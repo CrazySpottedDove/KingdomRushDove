@@ -3,7 +3,6 @@ local class = require("middleclass")
 local V = require("lib.klua.vector")
 local S = require("sound_db")
 local F = require("lib.klove.font_db")
-local i18n = require("i18n")
 local utf8 = require("utf8")
 
 require("lib.klua.table")
@@ -11,10 +10,6 @@ require("klove.kui")
 require("gg_views_custom")
 
 local v = V.v
-
-local function CJK(default, zh, ja, kr)
-	return i18n.cjk(i18n, default, zh, ja, kr)
-end
 
 local function deep_equal(a, b)
 	if type(a) ~= "table" then
@@ -701,199 +696,103 @@ end
 
 local EditablePanelView = class("EditablePanelView", PopUpView)
 
-function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data, plugin_style)
+function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data)
 	PopUpView.initialize(self, V.v(sw, sh))
 
-	self.header = title
 	self.controller = controller
 
-	if plugin_style then
-		local rs = GGLabel.static.ref_h / REF_H
-		local unit = F:f("sans", 13 * rs):getHeight()
-		local pad = unit
-		local w, h = sw, sh
-		local bar_h = unit * 2.2
-		local panel = KView:new(V.v(w, h))
+	local rs = GGLabel.static.ref_h / REF_H
+	local unit = F:f("sans", 13 * rs):getHeight()
+	local pad = unit
+	local w, h = sw, sh
+	local bar_h = unit * 2.2
+	local panel = KView:new(V.v(w, h))
 
-		self.back = panel
-		self._fullscreen_style = true
-		self.colors.background = {0, 0, 0, 0}
-		panel.colors.background = {26, 27, 30, 255}
+	self.back = panel
+	self.colors.background = {0, 0, 0, 0}
+	panel.colors.background = {26, 27, 30, 255}
 
-		self:add_child(panel)
+	self:add_child(panel)
 
-		local header = PluginLabel:new(V.v(w - 2 * pad, bar_h))
+	local header = PluginLabel:new(V.v(w - 2 * pad, bar_h))
 
-		header.pos = V.v(pad, 0)
-		header.font_name = "sans_bold"
-		header.font_size = unit * 1.12
-		header.text_align = "left"
-		header.vertical_align = "middle"
-		header.colors.text = {242, 247, 252, 255}
-		header.fit_lines = 1
-		header.fit_size = true
-		header.text = title
+	header.pos = V.v(pad, 0)
+	header.font_name = "sans_bold"
+	header.font_size = unit * 1.12
+	header.text_align = "left"
+	header.vertical_align = "middle"
+	header.colors.text = {242, 247, 252, 255}
+	header.fit_lines = 1
+	header.fit_size = true
+	header.text = title
 
-		panel:add_child(header)
+	panel:add_child(header)
 
-		local footer_y = h - bar_h
+	local footer_y = h - bar_h
 
-		for _, y in ipairs({bar_h, footer_y}) do
-			local divider = KView:new(V.v(w - 2 * pad, rs))
+	for _, y in ipairs({bar_h, footer_y}) do
+		local divider = KView:new(V.v(w - 2 * pad, rs))
 
-			divider.pos = V.v(pad, y)
-			divider.colors.background = {55, 58, 64, 255}
+		divider.pos = V.v(pad, y)
+		divider.colors.background = {55, 58, 64, 255}
 
-			panel:add_child(divider)
-		end
-
-		local content_top = bar_h + pad * 0.5
-		local content_h = math.max(1, footer_y - content_top - pad * 0.5)
-
-		self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit * 20, unit, 3)
-		self.data_group.pos = V.v(pad, content_top)
-		self.data_group.focus_background = {44, 58, 75, 255}
-		self.data_group.focus_text = {116, 192, 252, 255}
-
-		self.data_group.list:set_scroller_size(unit * 0.8, 0)
-
-		self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
-		self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
-
-		panel:add_child(self.data_group)
-
-		local button_w = math.min(unit * 6, (w - 4 * pad) / 3)
-		local button_h = bar_h - pad * 0.5
-		local button_y = footer_y + (bar_h - button_h) * 0.5
-
-		for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
-			self:save()
-			self:mark_clean()
-
-			if self.on_done then
-				self:on_done()
-			else
-				self:hide()
-			end
-		end}, {"reset_button", _("Reset"), function()
-			self:reset()
-		end}, {"cancel_button", _("Cancel"), function()
-			if self.on_cancel then
-				self:on_cancel()
-			else
-				self:hide()
-			end
-		end}}) do
-			local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
-
-			btn.pos = V.v(w - i * (button_w + pad), button_y)
-			btn._label.font_name = "sans"
-			btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
-			btn.hover_background = {44, 58, 75, 255}
-			btn.border_color = {55, 58, 64, 255}
-
-			btn:_refresh()
-
-			btn.on_press = action[3]
-
-			panel:add_child(btn)
-
-			self[action[1]] = btn
-		end
-
-		self:set_default_data(default_data)
-
-		return
+		panel:add_child(divider)
 	end
 
-	self.back = KImageView:new("options_bg_notxt")
-	self.pos = v(0, 0)
+	local content_top = bar_h + pad * 0.5
+	local content_h = math.max(1, footer_y - content_top - pad * 0.5)
 
-	-- 原生尺寸 720×570，back.size 会随 ref_res 缩放（ref_scale = back.size.y/570）
-	local NATIVE_W = 720
-	local NATIVE_H = 570
-	local rs = self.back.size.y / NATIVE_H
+	self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit * 20, unit, 3)
+	self.data_group.pos = V.v(pad, content_top)
+	self.data_group.focus_background = {44, 58, 75, 255}
+	self.data_group.focus_text = {116, 192, 252, 255}
 
-	self.back.anchor = v(self.back.size.x / 2, self.back.size.y / 2)
-	self.back.pos = v(sw / 2, sh / 2 - 50)
+	self.data_group.list:set_scroller_size(unit * 0.8, 0)
 
-	-- 背景缩放：使弹窗在坐标系下完整显示
-	local back_scale = math.min(1.45, (sh - 80) / self.back.size.y)
+	self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
+	self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
 
-	back_scale = math.max(back_scale, 0.7)
-	self.back.scale = v(back_scale, back_scale)
+	panel:add_child(self.data_group)
 
-	self:add_child(self.back)
+	local button_w = math.min(unit * 6, (w - 4 * pad) / 3)
+	local button_h = bar_h - pad * 0.5
+	local button_y = footer_y + (bar_h - button_h) * 0.5
 
-	self.back.alpha = 1
-
-	-- 标题（位置大小均按 rs 缩放）
-	local header = GGPanelHeader:new(self.header, 242 * rs)
-
-	header.pos = V.v(240 * rs, CJK(41, 39, nil, 39) * rs)
-
-	self.back:add_child(header)
-
-	-- 控件组：尺寸和位置均按 rs 缩放
-	local dg_local_h = 438 * rs
-
-	self.data_group = EditableGroup:new(V.v(self.back.size.x, dg_local_h), keyboard, controller)
-	self.data_group.pos = V.v(100 * rs, 100 * rs)
-	self.data_group.scale = v(1 / back_scale, 1 / back_scale)
-
-	self.data_group:set_on_data_change_callback(function(key, value, all_data)
-	end)
-	self.back:add_child(self.data_group)
-
-	-- 按钮 Y：控件组视觉高度 = dg_local_h*(1/back_scale)*back_scale = dg_local_h（rs 已含）
-	local GAP_VISUAL = 66
-	local controls_y = 100 * rs + math.ceil((dg_local_h + GAP_VISUAL) / back_scale)
-	-- 底部按钮（位置按 rs 缩放）
-	local cancel_btn = GGOptionsButton:new(CJK("Cancel", "取消"))
-
-	cancel_btn.scale = V.v(0.62, 0.62)
-	cancel_btn.anchor = V.v(cancel_btn.size.x / 2, cancel_btn.size.y / 2)
-	cancel_btn.pos = V.v(NATIVE_W / 2 * rs - 135 * rs, controls_y)
-
-	function cancel_btn.on_click()
-		S:queue("GUIButtonCommon")
-		self:hide()
-	end
-
-	self.cancel_button = cancel_btn
-
-	self.back:add_child(cancel_btn)
-
-	local reset_btn = GGOptionsButton:new(CJK("Reset", "重置"))
-
-	reset_btn.scale = V.v(0.62, 0.62)
-	reset_btn.anchor = V.v(reset_btn.size.x / 2, reset_btn.size.y / 2)
-	reset_btn.pos = V.v(NATIVE_W / 2 * rs, controls_y)
-
-	function reset_btn.on_click()
-		S:queue("GUIButtonCommon")
-		self:reset()
-	end
-
-	self.reset_button = reset_btn
-
-	self.back:add_child(reset_btn)
-
-	local done_btn = GGOptionsButton:new(_("BUTTON_DONE"))
-
-	done_btn.scale = V.v(0.62, 0.62)
-	done_btn.anchor = V.v(done_btn.size.x / 2, done_btn.size.y / 2)
-	done_btn.pos = V.v(NATIVE_W / 2 * rs + 135 * rs, controls_y)
-
-	function done_btn.on_click()
-		S:queue("GUIButtonCommon")
+	for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
 		self:save()
-		self:hide()
+		self:mark_clean()
+
+		if self.on_done then
+			self:on_done()
+		else
+			self:hide()
+		end
+	end}, {"reset_button", _("Reset"), function()
+		self:reset()
+	end}, {"cancel_button", _("Cancel"), function()
+		if self.on_cancel then
+			self:on_cancel()
+		else
+			self:hide()
+		end
+	end}}) do
+		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
+
+		btn.pos = V.v(w - i * (button_w + pad), button_y)
+		btn._label.font_name = "sans"
+		btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
+		btn.hover_background = {44, 58, 75, 255}
+		btn.border_color = {55, 58, 64, 255}
+
+		btn:_refresh()
+
+		btn.on_press = action[3]
+
+		panel:add_child(btn)
+
+		self[action[1]] = btn
 	end
 
-	self.done_button = done_btn
-
-	self.back:add_child(done_btn)
 	self:set_default_data(default_data)
 end
 
@@ -943,19 +842,12 @@ function EditablePanelView:is_dirty()
 end
 
 function EditablePanelView:show()
-	if self._fullscreen_style and not self.hidden then
+	if not self.hidden then
 		return
 	end
 
 	self:load()
 	self:mark_clean()
-
-	if not self._fullscreen_style then
-		EditablePanelView.super.show(self)
-
-		return
-	end
-
 	self:cancel_timers()
 	self:enable(false)
 
@@ -976,12 +868,6 @@ function EditablePanelView:hide()
 	-- screen_map.window:set_responder() -- 隐藏时归还输入控制权
 	-- self.parent:set_responder()
 	self.controller:set_responder()
-
-	if not self._fullscreen_style then
-		EditablePanelView.super.hide(self)
-
-		return
-	end
 
 	self:cancel_timers()
 	self:disable(false)

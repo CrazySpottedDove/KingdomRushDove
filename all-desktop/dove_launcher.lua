@@ -89,7 +89,7 @@ end
 
 function screen:ensure_numeric_keyboard()
 	if not self.numeric_keyboard then
-		local keyboard = NumericKeyboardView:new(self.sw, self.sh, true)
+		local keyboard = NumericKeyboardView:new(self.sw, self.sh)
 
 		keyboard.pos = V.v(0, 0)
 		keyboard.responder_setter = function(view)
@@ -769,12 +769,6 @@ function screen:build_settings()
 	y = toggle_line(right_x, y, _("MAP_UI_LAUNCH_SKIP_MUST_READ"), launch_options.skip_must_read, function(value)
 		launch_options.skip_must_read = value
 	end)
-
-	if IS_ANDROID then
-		y = toggle_line(right_x, y, _("MAP_UI_LAUNCH_SKIP_LANGUAGE_SELECT"), launch_options.skip_language_select, function(value)
-			launch_options.skip_language_select = value
-		end)
-	end
 
 	y = toggle_line(right_x, y, _("LAUNCHER_SKIP"), launch_options.skip_settings, function(value)
 		launch_options.skip_settings = value
