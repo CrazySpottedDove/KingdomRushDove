@@ -77,7 +77,6 @@ function common.standard(config)
 			vignette = "map_vignette_small",
 			music = config.music,
 			points = config.points,
-			start_here_pos = v(292, 775),
 			animations = config.map_animations,
 			animation_transform = config.map_animation_transform,
 			progress = config.map_progress,
