@@ -558,6 +558,36 @@ function deco_fn.ship:update(dt)
 	end
 end
 
+deco_fn.kr4_map_status = {}
+
+local function kr4_map_set_animation(this, name, loop)
+	local animation = this.ctx.data.animations[name]
+
+	this.animation = animation
+	this.loop = loop or false
+	this.ts = 0
+end
+
+function deco_fn.kr4_map_status.prepare(this)
+	local data = this.ctx.data
+	local unlock_data = this.ctx.screen_map.unlock_data
+	local fresh_level = unlock_data.show_stars_level == data.status_level and (unlock_data.star_count_before or 0) == 0
+
+	if fresh_level then
+		kr4_map_set_animation(this, data.unlock_animation, data.unlock_loop)
+
+		local duration = (this.animation.to - this.animation.from + 1) / 30
+
+		this.ctx.timer:after(duration, function()
+			kr4_map_set_animation(this, data.completed_animation, data.completed_loop)
+		end)
+	elseif this.ctx.map_view:level_completed(data.status_level) then
+		kr4_map_set_animation(this, data.completed_animation, data.completed_loop)
+	else
+		kr4_map_set_animation(this, data.default_animation, data.default_loop)
+	end
+end
+
 deco_fn.md_ft_mountain = {}
 
 function deco_fn.md_ft_mountain.unlock(this, wait)

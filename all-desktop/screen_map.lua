@@ -2149,6 +2149,45 @@ function MapView:load_map_animations(gen)
 			ani.scale = ani.scale_list[1]
 		end
 
+		local transform = gen.map.animation_transform
+
+		if transform then
+			local flip_y = transform.flip_y
+			local ox = transform.offset and transform.offset.x or 0
+			local oy = transform.offset and transform.offset.y or 0
+
+			local function transform_pos(pos)
+				local x, y = pos.x, pos.y
+
+				if flip_y then
+					y = flip_y - y
+				end
+
+				return v(x + ox, y + oy)
+			end
+
+			if ani.pos_list then
+				for j = 1, #ani.pos_list do
+					ani.pos_list[j] = transform_pos(ani.pos_list[j])
+				end
+
+				ani.pos = ani.pos_list[1]
+			elseif ani.pos then
+				ani.pos = transform_pos(ani.pos)
+			end
+
+			if ani.path then
+				for j = 1, #ani.path do
+					ani.path[j] = transform_pos(ani.path[j])
+				end
+			end
+
+			if ani.move then
+				ani.move.from = transform_pos(ani.move.from)
+				ani.move.to = transform_pos(ani.move.to)
+			end
+		end
+
 		ani.animation = ani.animation or ani.idle_animation
 
 		local av
@@ -2166,7 +2205,12 @@ function MapView:load_map_animations(gen)
 			v = v or KView:new()
 			v.pos = V.vclone(ani.pos)
 			v.anchor = ani.anchor and V.vclone(ani.anchor) or V.v(v.size.x / 2, v.size.y / 2)
+			v.r = ani.r or v.r
 			v.loop = ani.loop
+
+			if ani.scale then
+				v.scale = V.vclone(ani.scale)
+			end
 
 			if ani.fns then
 				for fk, fn in pairs(ani.fns) do
@@ -2176,6 +2220,7 @@ function MapView:load_map_animations(gen)
 
 			v.ctx = {
 				screen_map = screen_map,
+				map_view = self,
 				timer = timer,
 				data = ani
 			}
@@ -2193,20 +2238,19 @@ function MapView:load_map_animations(gen)
 
 			local transform = gen.map.animation_transform
 
-			if transform then
-				local sx = transform.scale and transform.scale.x or 1
-				local sy = transform.scale and transform.scale.y or 1
-				local ox = transform.offset and transform.offset.x or 0
-				local oy = transform.offset and transform.offset.y or 0
+			if transform and transform.scale then
+				local sx = transform.scale.x
+				local sy = transform.scale.y
 
-				av.pos = v(av.pos.x * sx + ox, av.pos.y * sy + oy)
+				av.pos = v(av.pos.x * sx, av.pos.y * sy)
 				av.scale = v(av.scale.x * sx, av.scale.y * sy)
 			end
 		elseif ani.pos or ani.path or ani.move then
 			local f1 = string.format("%s_%04d", ani.animation.prefix, ani.animation.from)
 
 			av = KImageView:new(f1)
-			av.anchor = v(av.size.x / 2, av.size.y / 2)
+			av.anchor = ani.anchor and V.vclone(ani.anchor) or v(av.size.x / 2, av.size.y / 2)
+			av.r = ani.r or av.r
 
 			if ani.scale then
 				av.scale = ani.scale
