@@ -1198,7 +1198,7 @@ end
 
 function screen_map:open_launcher(page)
 	if self.option_panel and not self.option_panel.hidden then
-		self.option_panel:hide()
+		self.option_panel:hide(true)
 	end
 
 	launcher:open_from_map(self, page)
@@ -1453,7 +1453,7 @@ function screen_map:show_custom_level_select(map)
 end
 
 function screen_map:keypressed(key, isrepeat)
-	local function hide_others()
+	local function hide_others(for_launcher)
 		if self.level_select and not self.level_select.hidden then
 			self.level_select:hide()
 
@@ -1474,7 +1474,7 @@ function screen_map:keypressed(key, isrepeat)
 			-- block empty
 			return true
 		elseif self.option_panel and not self.option_panel.hidden then
-			self.option_panel:hide()
+			self.option_panel:hide(for_launcher)
 
 			return true
 		elseif self._custom_level_select and not self._custom_level_select.hidden then
@@ -1505,13 +1505,13 @@ function screen_map:keypressed(key, isrepeat)
 	end
 
 	if key == "f1" then
-		hide_others()
+		hide_others(true)
 		self:open_launcher("config")
 	elseif key == "f3" and not isrepeat then
-		hide_others()
+		hide_others(true)
 		self:open_launcher("plugins")
 	elseif key == "f4" then
-		hide_others()
+		hide_others(true)
 		self:open_launcher("ui_settings")
 	elseif main.params.atlas_manager_on and key == "f12" then
 		self.done_callback({
@@ -1548,7 +1548,7 @@ function screen_map:keypressed(key, isrepeat)
 			self:change_generation("kr6")
 		end
 	elseif key == "k" then
-		hide_others()
+		hide_others(true)
 		self:open_launcher("keyset")
 	elseif key == "w" then
 		if self.map_view.pos.y ~= 0 then
@@ -7977,8 +7977,14 @@ function OptionsView:show()
 	self._last_volume_music = km.clamp(0, 1, self:get_child_by_id("s_music").value)
 end
 
-function OptionsView:hide()
-	OptionsView.super.hide(self)
+function OptionsView:hide(immediate)
+	if immediate then
+		self:disable(false)
+		self.hidden = true
+		self.alpha = 1
+	else
+		OptionsView.super.hide(self)
+	end
 
 	local s_sfx = self:get_child_by_id("s_sfx")
 	local s_music = self:get_child_by_id("s_music")
