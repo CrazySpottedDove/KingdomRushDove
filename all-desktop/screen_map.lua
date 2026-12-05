@@ -37,7 +37,7 @@ local kui_db = require("klove.kui_db")
 require("gg_views_custom")
 local SCU = require("screen_custom_map")
 -- if not IS_ANDROID then
-local launcher = require("screen_settings")
+local launcher = require("dove_launcher")
 -- end
 
 --- 自制关卡列表内容签名（entry 集合），用于判断插件热加载/热卸载后列表是否变化

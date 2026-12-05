@@ -58,7 +58,7 @@ KingdomRushDove/
 ├── all-desktop/              # 桌面端专用覆盖代码
 │   ├── game_gui.lua          # 桌面版游戏内 HUD
 │   ├── screen_map.lua        # 地图选关屏幕
-│   ├── screen_settings.lua   # 设置屏幕
+│   ├── dove_launcher.lua     # 启动器 / 设置屏幕
 │   ├── screen_slots.lua      # 存档槽位屏幕
 │   └── screen_loading.lua    # 加载屏幕
 ├── kr1/                      # kr1 版本专用逻辑
@@ -122,7 +122,7 @@ love.run()
       → MU.basic_init() / parse_args / default_params
       → main:set_locale(locale)
       → loader:load()   ← 顺序加载以下 4 个阶段
-          1. "settings"        → screen_settings 设置屏幕
+          1. "settings"        → dove_launcher 启动器
           2. "must_read"       → dove_modules.notice.must_read 必读公告
           3. "update_manager"  → dove_modules.updater.update_manager 更新检查
           4. "director"        → director:init() + plugin_main:init(director)

@@ -7,22 +7,21 @@ local utf8_util = require("lib.utf8_utils")
 
 require("gg_views_custom")
 
-local PANEL_MARGIN = 150
-local PANEL_MIN_W = 900
-local PANEL_MAX_W = 10000
-local PANEL_MIN_H = 730
-local PANEL_MAX_H = 10000
 local RS = GGLabel.static.ref_h / REF_H
 
 -- ─────────────────────────────────────────────
--- 颜色常量（所有文字颜色集中定义，方便统一调亮）
+-- 颜色常量（与插件管理器保持一致）
 -- ─────────────────────────────────────────────
-local C_TEXT_TITLE = {250, 232, 180, 255}
-local C_TEXT_BODY = {205, 196, 168, 255}
-local C_TEXT_TABLE = {215, 206, 178, 255}
-local C_TEXT_QUOTE = {195, 186, 158, 255}
-local C_TEXT_CODE = {195, 215, 180, 255}
-local C_TEXT_EMPTY = {210, 195, 150, 255}
+local C_BG = {26, 27, 30, 255}
+local C_SURFACE = {37, 38, 43, 255}
+local C_BORDER = {55, 58, 64, 255}
+local C_ACCENT = {77, 171, 247, 255}
+local C_TEXT_TITLE = {242, 247, 252, 255}
+local C_TEXT_BODY = {193, 194, 197, 255}
+local C_TEXT_TABLE = {193, 194, 197, 255}
+local C_TEXT_QUOTE = {151, 165, 180, 255}
+local C_TEXT_CODE = {134, 179, 214, 255}
+local C_TEXT_EMPTY = {151, 165, 180, 255}
 
 -- ─────────────────────────────────────────────
 -- 字号常量
@@ -333,36 +332,28 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._fallback_text = fallback_text or _("MARKDOWN_UI_NO_DOC")
 	self._title = utf8_util.sanitize(title or _("MARKDOWN_UI_DETAILS"))
 
-	local panel_w = math.min(PANEL_MAX_W, sw - PANEL_MARGIN)
-	panel_w = math.max(PANEL_MIN_W, panel_w)
-	panel_w = math.min(panel_w, sw - 12)
-	local panel_h = math.min(PANEL_MAX_H, sh - PANEL_MARGIN)
-	panel_h = math.max(PANEL_MIN_H, panel_h)
-	panel_h = math.min(panel_h, sh - 12)
+	local panel_w, panel_h = sw, sh
 
-	self.colors.background = {0, 0, 0, 160}
+	self.colors.background = C_BG
 
 	self._panel = KView:new(V.v(panel_w, panel_h))
-	self._panel.colors.background = {33, 24, 4, 255}
+	self._panel.colors.background = C_BG
 	self._panel.anchor = V.v(panel_w / 2, panel_h / 2)
 	self._panel.pos = V.v(sw / 2, sh / 2)
-	self._panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, panel_w, panel_h, 16, 16}
-	}
 	self:add_child(self._panel)
 
 	local header_bg = KView:new(V.v(panel_w, 44))
-	header_bg.colors.background = {38, 28, 8, 220}
-	header_bg.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, panel_w, 44, 16, 16, 0, 0}
-	}
+	header_bg.colors.background = C_SURFACE
 	header_bg.pos = V.v(0, 0)
 	self._panel:add_child(header_bg)
 
+	local header_rule = KView:new(V.v(panel_w, 1))
+	header_rule.colors.background = C_BORDER
+	header_rule.pos = V.v(0, 43)
+	self._panel:add_child(header_rule)
+
 	local title_lbl = GGLabel:new(V.v(panel_w - 80, 44))
-	title_lbl.font_name = "h"
+	title_lbl.font_name = "sans_bold"
 	title_lbl.font_size = FS_TITLE * RS
 	title_lbl.text_align = "left"
 	title_lbl.vertical_align = "middle"
@@ -370,30 +361,35 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	title_lbl.text = utf8_util.sanitize(self._title) .. " - " .. _("MARKDOWN_UI_DETAILS")
 	title_lbl.fit_lines = 1
 	title_lbl.fit_size = true
-	title_lbl.pos = V.v(16, 0)
+	title_lbl.pos = V.v(20, 0)
 	self._panel:add_child(title_lbl)
 
 	local button_size = header_bg.size.y * 0.7
 	local close_btn = PluginActionButton:new("×", V.v(button_size, button_size))
 	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.pos = V.v(panel_w - 23, 23)
+	close_btn.default_background = C_SURFACE
+	close_btn.hover_background = {58, 77, 98, 255}
+	close_btn.foreground = C_TEXT_BODY
+	close_btn.border_color = C_BORDER
+	close_btn:_refresh()
+	close_btn.pos = V.v(panel_w - 24, header_bg.size.y / 2)
 	close_btn:set_anchor_to_center()
 	close_btn.on_press = function()
 		self:hide()
 	end
 	self._panel:add_child(close_btn)
 
-	local scroll_top = 52
-	local scroll_bottom = 16
-	local scroll_w = panel_w - 40
+	local scroll_top = 60
+	local scroll_bottom = 20
+	local scroll_w = panel_w - 80
 	local scroll_h = panel_h - scroll_top - scroll_bottom
 
 	self._scroll = KScrollList:new(V.v(scroll_w, scroll_h))
-	self._scroll.pos = V.v(20, scroll_top)
+	self._scroll.pos = V.v(40, scroll_top)
 	self._scroll.drag_scroll_threshold = 8
 	self._scroll.scroll_amount = 24
-	self._scroll.colors.scroller_background = {45, 36, 22, 200}
-	self._scroll.colors.scroller_foreground = {110, 90, 50, 255}
+	self._scroll.colors.scroller_background = C_BG
+	self._scroll.colors.scroller_foreground = {104, 110, 121, 255}
 	self._scroll.scroller_width = 18
 
 	local orig_add_row = self._scroll.add_row
@@ -480,7 +476,7 @@ end
 function MarkdownView:_add_hr_row(scroll_w)
 	self:_add_spacer_row(6)
 	local hr = KView:new(V.v(scroll_w, 3))
-	hr.colors.background = {95, 75, 40, 200}
+	hr.colors.background = C_BORDER
 	hr.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, scroll_w, 3, 2, 2}
@@ -558,14 +554,14 @@ function MarkdownView:_add_code_row(text, scroll_w)
 	code_lbl.size = V.v(scroll_w - padding_h - 8, h)
 
 	local row = KView:new(V.v(scroll_w, h))
-	row.colors.background = {22, 18, 12, 210}
+	row.colors.background = C_SURFACE
 	row.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, scroll_w, h, 8, 8}
 	}
 
 	local accent_bar = KView:new(V.v(5, h))
-	accent_bar.colors.background = {60, 140, 90, 220}
+	accent_bar.colors.background = C_ACCENT
 	accent_bar.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, 5, h, 2, 2, 0, 0}
@@ -609,7 +605,7 @@ function MarkdownView:_add_table_block(block, scroll_w)
 		local row = KView:new(V.v(scroll_w, row_h))
 
 		local bottom_line = KView:new(V.v(scroll_w, 1))
-		bottom_line.colors.background = {80, 65, 35, 180}
+		bottom_line.colors.background = C_BORDER
 		bottom_line.pos = V.v(0, row_h - 2)
 		row:add_child(bottom_line)
 
@@ -659,7 +655,7 @@ function MarkdownView:_add_quote_row(text, scroll_w)
 	lbl.size = V.v(scroll_w - 20, h)
 
 	local quote_bar = KView:new(V.v(4, h))
-	quote_bar.colors.background = {161, 122, 45, 200}
+	quote_bar.colors.background = C_ACCENT
 	quote_bar.pos = V.v(0, 0)
 	row:add_child(quote_bar)
 
