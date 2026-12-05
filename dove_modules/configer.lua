@@ -20,6 +20,10 @@ local REGISTRY = {
 	ui_settings = {
 		filename = "ui_settings.lua",
 		default = require("patches.ui_settings_template")
+	},
+	plugin_manager_settings = {
+		filename = "plugin_manager_settings.lua",
+		default = require("patches.plugin_manager_settings_template")
 	}
 }
 
@@ -118,6 +122,10 @@ end
 
 function Configer.ui_settings()
 	return Configer.get_all("ui_settings")
+end
+
+function Configer.plugin_manager_settings()
+	return Configer.get_all("plugin_manager_settings")
 end
 
 return Configer
