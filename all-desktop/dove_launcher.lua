@@ -205,10 +205,6 @@ function screen:show_page(page)
 	self.page = page
 	self.next_page = "settings"
 
-	if self.status_labels[page] then
-		self.status = self.status_labels[page]
-	end
-
 	for key, view in pairs(self.pages) do
 		view.hidden = key ~= page
 	end
@@ -407,12 +403,10 @@ function screen:set_background(image)
 	self.background = image
 end
 
-function screen:add_action_buttons(parent, y, page)
+function screen:add_action_buttons(parent, y)
 	local sw, unit, gap = self.sw, self.unit, self.gap
 	local w, h = unit * 12, unit * 2.9
 	local status = label(parent, gap * 2, y - unit * 1.6, sw - gap * 4, unit * 1.4, self.recovery and _("LAUNCHER_RECOVERY") or "", unit * 0.9)
-
-	self.status_labels[page] = status
 
 	button(parent, sw - 3 * w - gap * 4, y, w, h, _("LAUNCHER_WEBSITE"), _("LAUNCHER_HINT_WEBSITE"), function()
 		if not love.system.openURL("https://krdove.crazyspotteddove.top") then
@@ -431,6 +425,8 @@ function screen:add_action_buttons(parent, y, page)
 	play.default_background = colors.accent
 
 	play:_refresh()
+
+	return status
 end
 
 function screen:build()
@@ -443,7 +439,6 @@ function screen:build()
 	self.pages = {}
 	self.navigation = {}
 	self.overlays = {}
-	self.status_labels = {}
 	self.overlay_pages = {
 		plugins = true,
 		changelog = true,
@@ -461,8 +456,6 @@ function screen:build()
 		self.pages.settings.colors.background = panel_background
 		self.pages.slots.colors.background = panel_background
 	end
-
-	self.status = self.status_labels.settings
 
 	local header = KView:new(V.v(sw, self.header_h))
 
@@ -1342,7 +1335,7 @@ function screen:build_settings()
 	end)
 
 	local action_y = root.size.y - gap * 2 - unit * 2.9
-	self:add_action_buttons(root, action_y, "settings")
+	self.settings_status = self:add_action_buttons(root, action_y)
 end
 
 function screen:build_slots()
@@ -1560,7 +1553,7 @@ function screen:build_slots()
 
 	local action_y = root.size.y - gap * 2 - action_h
 
-	self:add_action_buttons(root, action_y, "slots")
+	self:add_action_buttons(root, action_y)
 end
 
 function screen:init(params, recovery, done_callback, map, page)
@@ -1652,7 +1645,7 @@ function screen:destroy()
 	self:set_background(nil)
 
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
-	self.header, self.status, self.page = nil, nil, nil
+	self.header, self.settings_status, self.page = nil, nil, nil
 	self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
@@ -1663,10 +1656,10 @@ function screen:finish(restarting)
 	local index = self.selected_slot_idx
 
 	if not storage:load_slot(index) and not storage:create_slot(index) then
-		self.status_labels.settings.text = _("LAUNCHER_WRITE_FAILED")
+		self.settings_status.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.status_labels.settings.text, 0)
+			self.plugin_manager:_set_status(self.settings_status.text, 0)
 		else
 			self:show_page("settings")
 		end
@@ -1677,10 +1670,10 @@ function screen:finish(restarting)
 	params.last_slot_idx = index
 
 	if not storage:save_settings(params) then
-		self.status_labels.settings.text = _("LAUNCHER_WRITE_FAILED")
+		self.settings_status.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.status_labels.settings.text, 0)
+			self.plugin_manager:_set_status(self.settings_status.text, 0)
 		else
 			self:show_page("settings")
 		end

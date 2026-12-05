@@ -59,7 +59,6 @@ KingdomRushDove/
 │   ├── game_gui.lua          # 桌面版游戏内 HUD
 │   ├── screen_map.lua        # 地图选关屏幕
 │   ├── dove_launcher.lua     # 启动器 / 设置屏幕
-│   ├── screen_slots.lua      # 存档槽位屏幕
 │   └── screen_loading.lua    # 加载屏幕
 ├── kr1/                      # kr1 版本专用逻辑
 │   ├── game_settings.lua     # 塔/英雄分类列表（GS）
