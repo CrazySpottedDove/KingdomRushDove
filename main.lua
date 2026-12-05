@@ -325,7 +325,7 @@ local function load_launcher()
 		main.skip_plugins = false
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		loader:load_next()
-	end, nil, "home")
+	end, nil, "settings")
 	main.handler = launcher
 end
 

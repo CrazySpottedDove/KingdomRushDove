@@ -16,6 +16,26 @@ local function CJK(default, zh, ja, kr)
 	return i18n.cjk(i18n, default, zh, ja, kr)
 end
 
+local function deep_equal(a, b)
+	if type(a) ~= "table" then
+		return a == b
+	end
+
+	for k, v in pairs(a) do
+		if not deep_equal(v, b[k]) then
+			return false
+		end
+	end
+
+	for k in pairs(b) do
+		if a[k] == nil then
+			return false
+		end
+	end
+
+	return true
+end
+
 local FORCE_NUMERIC_KEYBOARD = false
 
 for _, value in pairs(arg or {}) do
@@ -748,11 +768,21 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 		for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
 			self:save()
-			self:hide()
+			self:mark_clean()
+
+			if self.on_done then
+				self:on_done()
+			else
+				self:hide()
+			end
 		end}, {"reset_button", _("Reset"), function()
 			self:reset()
 		end}, {"cancel_button", _("Cancel"), function()
-			self:hide()
+			if self.on_cancel then
+				self:on_cancel()
+			else
+				self:hide()
+			end
 		end}}) do
 			local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
 
@@ -900,12 +930,25 @@ function EditablePanelView:save()
 	log.error("EditablePanelView:save not implemented")
 end
 
+function EditablePanelView:mark_clean()
+	self._pristine = self.data_group:get_all_data()
+end
+
+function EditablePanelView:is_dirty()
+	if not self._pristine then
+		return false
+	end
+
+	return not deep_equal(self.data_group:get_all_data(), self._pristine)
+end
+
 function EditablePanelView:show()
 	if self._fullscreen_style and not self.hidden then
 		return
 	end
 
 	self:load()
+	self:mark_clean()
 
 	if not self._fullscreen_style then
 		EditablePanelView.super.show(self)
