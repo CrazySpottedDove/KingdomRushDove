@@ -7068,13 +7068,6 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local bw, bh = self.back.size.x, self.back.size.y
 	local layer = KView:new(V.v(bw, bh))
 
-	layer.colors.background = {0, 0, 0, 150}
-	-- 遮罩与插件管理器主面板同轮廓：圆角矩形，避免直角外露
-	layer.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, bw, bh, 20, 20}
-	}
-
 	self.back:add_child(layer)
 
 	self._group_editor_layer = layer
@@ -7106,14 +7099,9 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	end
 
 	local ts = self._dl_touch_scale or 1
-	-- 弹窗尺寸：相对可用区域并适当放大（安卓端用相对尺寸，避免内容挤压/重叠）
 	local pad = 18
-	local pw = math.min(880, bw - pad * 2)
-
-	pw = math.max(pw, math.floor(bw * 0.62))
-
-	local ph = math.max(560, math.min(bh - 32, math.floor(bh * 0.94)))
-	-- 纵向按需增高（不超过可用区域）
+	local pw = bw
+	local ph = bh
 	local title_h = math.max(30, math.floor(34 * ts + 0.5))
 	local name_h = math.max(36, math.floor(42 * ts + 0.5))
 	local err_h = 24
@@ -7132,24 +7120,15 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local header_y = cat_y + cat_h + 8
 	local list_top = header_y + header_h + 6
 	local bar_h = btn_h + 22
-	local need_ph = list_top + 200 + bar_h + 6
-
-	if need_ph > ph and need_ph <= bh - 12 then
-		ph = need_ph
-	end
-
-	pw = math.min(pw, bw - 12)
-	ph = math.min(ph, bh - 12)
-
 	local list_h = math.max(160, ph - list_top - bar_h)
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {40, 29, 10, 250}
-	panel.anchor = V.v(pw / 2, ph / 2)
-	panel.pos = V.v(bw / 2, bh / 2)
+	panel.colors.background = {26, 27, 30, 255}
+	panel.anchor = V.v(0, 0)
+	panel.pos = V.v(0, 0)
 	panel.shape = {
 		name = "rectangle",
-		args = {"fill", 0, 0, pw, ph, 14, 14}
+		args = {"fill", 0, 0, pw, ph, 0, 0}
 	}
 
 	layer:add_child(panel)
@@ -7169,10 +7148,17 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	panel:add_child(title)
 
+	local header_rule = KView:new(V.v(pw - pad * 2, 1))
+
+	header_rule.pos = V.v(pad, title_y + title_h + 2)
+	header_rule.colors.background = {55, 58, 64, 255}
+
+	panel:add_child(header_rule)
+
 	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
 
 	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.pos = V.v(pw - 23, 23)
+	close_btn.pos = V.v(pw - pad - title_h / 2, title_y + title_h / 2)
 
 	close_btn:set_anchor_to_center()
 
@@ -7202,14 +7188,13 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	panel:add_child(self._group_name_box)
 	self._group_name_box:set_text(self._group_editor_name)
 
-	-- 可选中 chip 的绿色高亮：选中态绿色；悬停时背景变亮（利用按钮自身 _hover）
+	-- 可选中 chip 的蓝色高亮：选中态主色；悬停时背景变亮（利用按钮自身 _hover）
 	local function chip_sel(btn, sel)
 		btn._chip_selected = sel
 
 		if sel then
-			-- 选中：普通绿 / 悬停亮绿
-			btn.colors.background = btn._hover and {66, 200, 110, 255} or {35, 148, 68, 235}
-			btn._label.colors.text = {220, 255, 225, 255}
+			btn.colors.background = btn._hover and {52, 124, 182, 255} or {36, 96, 149, 255}
+			btn._label.colors.text = {244, 249, 255, 255}
 		else
 			btn:_refresh()
 		end
@@ -7240,7 +7225,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	gcat_lbl.vertical_align = "middle"
 	gcat_lbl.fit_lines = 1
 	gcat_lbl.fit_size = true
-	gcat_lbl.colors.text = {175, 162, 122, 255}
+	gcat_lbl.colors.text = {182, 198, 215, 255}
 	gcat_lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_CATEGORY_LABEL")
 	-- 分类标签按文本实测宽度留位（KLabel 里 text_size 与 size 是同一张量，
 	-- 与 all/gg_views.lua:800 的 `l.size.x = l:get_text_width(l.text)` 做法一致）
@@ -7421,8 +7406,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		list.pos = V.v(x, list_top)
 		list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
 		list.scroll_amount = 50
-		list.colors.scroller_background = {28, 40, 54, 200}
-		list.colors.scroller_foreground = {68, 94, 121, 255}
+		list.colors.scroller_background = {26, 27, 30, 255}
+		list.colors.scroller_foreground = {104, 110, 121, 255}
 
 		if IS_TOUCH_UI then
 			list:set_scroller_size(20, 6)
@@ -7440,6 +7425,13 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	-- 底部按钮：取消居左下角、保存居右下角
 	local bottom_y = ph - 12 - btn_h
+	local footer_rule = KView:new(V.v(pw - pad * 2, 1))
+
+	footer_rule.pos = V.v(pad, bottom_y - 10)
+	footer_rule.colors.background = {55, 58, 64, 255}
+
+	panel:add_child(footer_rule)
+
 	local btn_w = 112
 	local cancel_btn = PluginActionButton:new(_("Cancel"), V.v(btn_w, btn_h))
 
@@ -7454,6 +7446,10 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local save_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SAVE"), V.v(btn_w, btn_h))
 
 	save_btn.pos = V.v(pw - pad - btn_w, bottom_y)
+	save_btn.default_background = {36, 96, 149, 255}
+	save_btn.hover_background = {52, 124, 182, 255}
+	save_btn.foreground = {255, 255, 255, 255}
+	save_btn:_refresh()
 	save_btn.on_press = function()
 		S:queue("GUIButtonCommon")
 		self:_group_editor_save()
@@ -7502,7 +7498,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	local right_zone = is_member and 172 or (opts.btn_w + 24)
 	local row = KView:new(V.v(opts.list_w, row_h))
 
-	row.colors.background = {56, 44, 24, 210}
+	row.colors.background = {37, 38, 43, 255}
 	row.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, opts.list_w, row_h, 8, 8}
@@ -7521,7 +7517,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	name_lbl.font_size = 13 * rs
 	name_lbl.text_align = "left"
 	name_lbl.vertical_align = "middle"
-	name_lbl.colors.text = {238, 218, 162, 255}
+	name_lbl.colors.text = {242, 247, 252, 255}
 	name_lbl.text = utf8_util.sanitize(opts.name)
 	name_lbl.fit_lines = 1
 	name_lbl.fit_size = true
@@ -7536,7 +7532,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	entry_lbl.font_size = 10 * rs
 	entry_lbl.text_align = "left"
 	entry_lbl.vertical_align = "middle"
-	entry_lbl.colors.text = {150, 138, 112, 255}
+	entry_lbl.colors.text = {144, 146, 150, 255}
 	entry_lbl.text = utf8_util.sanitize(opts.entry)
 	entry_lbl.fit_lines = 1
 	entry_lbl.fit_size = true
@@ -7613,7 +7609,7 @@ function PluginManagerView:_render_group_candidates()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {200, 185, 150, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_NO_LOCAL_PLUGINS")
 
 		list:add_row(lbl)
@@ -7679,7 +7675,7 @@ function PluginManagerView:_render_group_candidates()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {200, 185, 150, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = q and _("PLUGIN_MGR_GROUP_EDITOR_NO_MATCH") or _("PLUGIN_MGR_GROUP_EDITOR_NO_AVAILABLE")
 
 		list:add_row(lbl)
@@ -7750,7 +7746,7 @@ function PluginManagerView:_render_group_members()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {200, 185, 150, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_NO_MEMBERS")
 
 		list:add_row(lbl)
