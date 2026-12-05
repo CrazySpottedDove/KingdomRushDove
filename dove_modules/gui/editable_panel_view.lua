@@ -695,6 +695,7 @@ function EditableGroup:set_on_data_change_callback(callback)
 end
 
 local EditablePanelView = class("EditablePanelView", PopUpView)
+EditablePanelView.static.panel_background = {26, 27, 30, 255}
 
 function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data)
 	PopUpView.initialize(self, V.v(sw, sh))
@@ -710,7 +711,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self.back = panel
 	self.colors.background = {0, 0, 0, 0}
-	panel.colors.background = {26, 27, 30, 255}
+	panel.colors.background = self.class.static.panel_background
 
 	self:add_child(panel)
 

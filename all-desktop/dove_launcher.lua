@@ -15,6 +15,8 @@ local ConfigViews = require("dove_modules.gui.config_panel_views")
 require("dove_modules.gui.numeric_keyboard_view")
 local G = love.graphics
 local screen = {}
+local BACKGROUND_DIR = "launcher_backgrounds"
+local BACKGROUND_UI_OPACITY = 0.9
 local colors = {
 	background = {18, 19, 22, 255},
 	surface = {37, 38, 43, 255},
@@ -80,7 +82,6 @@ function screen:resize()
 		self.window.scale = V.v(scale, scale)
 		self.window.origin = V.v(x, y)
 		self.window.timer = timer()
-		self.window.colors.background = colors.background
 	end
 
 	GGLabel.static.font_scale = scale
@@ -387,12 +388,22 @@ end
 
 function screen:quit_game()
 	storage:save_settings(self.params)
+	self:set_background(nil)
 	love.event.quit()
 end
 
----设置主页背景，传 nil 时使用默认纯色底。
+---接管启动器背景纹理，传 nil 时释放并恢复纯色底。
 ---@param image love.Image|nil
 function screen:set_background(image)
+	if self.background and self.background ~= image then
+		self.background:release()
+	end
+
+	if not image and self.background_ui_target then
+		self.background_ui_target[1]:release()
+		self.background_ui_target = nil
+	end
+
 	self.background = image
 end
 
@@ -443,6 +454,13 @@ function screen:build()
 
 	self:build_settings()
 	self:build_slots()
+
+	if self.background then
+		local panel_background = ConfigViews.UISettingsPanelView.static.panel_background
+
+		self.pages.settings.colors.background = panel_background
+		self.pages.slots.colors.background = panel_background
+	end
 
 	self.status = self.status_labels.settings
 
@@ -1559,6 +1577,32 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.old_font_scale = GGLabel.static.font_scale
 	self.old_ref_h = GGLabel.static.ref_h
 
+	if not FS.getInfo(BACKGROUND_DIR, "directory") then
+		FS.createDirectory(BACKGROUND_DIR)
+	end
+
+	local backgrounds = {}
+
+	for _, name in ipairs(FS.getDirectoryItems(BACKGROUND_DIR)) do
+		local ext = name:lower():match("%.(%w+)$")
+		local path = BACKGROUND_DIR .. "/" .. name
+
+		if (ext == "png" or ext == "jpg" or ext == "jpeg") and FS.getInfo(path, "file") then
+			backgrounds[#backgrounds + 1] = path
+		end
+	end
+
+	while #backgrounds > 0 do
+		local path = table.remove(backgrounds, love.math.random(#backgrounds))
+		local ok, image = pcall(G.newImage, path)
+
+		if ok then
+			self:set_background(image)
+
+			break
+		end
+	end
+
 	GENS:init()
 	self:resize()
 
@@ -1605,6 +1649,7 @@ end
 
 function screen:destroy()
 	self.window:destroy()
+	self:set_background(nil)
 
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
 	self.header, self.status, self.page = nil, nil, nil
@@ -1740,7 +1785,48 @@ end
 
 function screen:draw()
 	G.clear(colors.background[1] / 255, colors.background[2] / 255, colors.background[3] / 255)
+
+	if not self.background then
+		self.window:draw()
+
+		return
+	end
+
+	local w, h = G.getDimensions()
+	local iw, ih = self.background:getDimensions()
+	local scale = math.max(w / iw, h / ih)
+	local dpi = love.window.getDPIScale()
+	local target = self.background_ui_target
+	local canvas = target and target[1]
+
+	if not canvas or canvas:getWidth() ~= w or canvas:getHeight() ~= h or canvas:getDPIScale() ~= dpi then
+		if canvas then
+			canvas:release()
+		end
+
+		canvas = G.newCanvas(w, h, {
+			dpiscale = dpi
+		})
+		target = {
+			canvas,
+			stencil = true
+		}
+		self.background_ui_target = target
+	end
+
+	G.push("all")
+	G.setBlendMode("alpha")
+	G.setColor(1, 1, 1)
+	G.draw(self.background, (w - iw * scale) / 2, (h - ih * scale) / 2, 0, scale, scale)
+
+	G.setCanvas(target)
+	G.clear(0, 0, 0, 0)
 	self.window:draw()
+	G.setCanvas()
+	G.setBlendMode("alpha", "premultiplied")
+	G.setColor(BACKGROUND_UI_OPACITY, BACKGROUND_UI_OPACITY, BACKGROUND_UI_OPACITY, BACKGROUND_UI_OPACITY)
+	G.draw(canvas)
+	G.pop()
 end
 
 function screen:keypressed(key, isrepeat)
