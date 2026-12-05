@@ -166,6 +166,7 @@ fi
 # .love 输入指纹（增量跳过打包）
 calc_love_fingerprint() {
     {
+        echo "release_commit=$RELEASE_COMMIT"
         echo "cache_key=$CACHE_KEY"
         echo "audio_compress=$AUDIO_COMPRESS_MODE|$AUDIO_CACHE_KEY"
         # .love 直接打包的源文件（排除项需与 zip 保持一致）
@@ -205,6 +206,7 @@ calc_love_fingerprint() {
     } | sha256sum | awk '{print $1}'
 }
 
+RELEASE_COMMIT="$(git rev-parse --verify master)"
 new_fingerprint="$(calc_love_fingerprint)"
 old_fingerprint="$(cat "$LOVE_FINGERPRINT_FILE" 2>/dev/null || true)"
 
@@ -279,13 +281,8 @@ if [ "$rebuild_love" -eq 1 ]; then
         # 音频将由压缩步骤单独写入 staging，避免先拷贝原始 ogg。
         MANUAL_EXCLUDES+=("_assets/kr1-desktop/sounds/files/*.ogg")
     fi
-    EXCLUDE_ARGS=()
-    while IFS= read -r arg; do
-        EXCLUDE_ARGS+=("$arg")
-    done < <(gitignore_excludes)
-    rsync -a --delete \
-        --include="_assets/kr1-desktop/images/fullhd/*.abin" \
-        "${EXCLUDE_ARGS[@]}" ./ "$stage_dir"/
+    stage_package "$stage_dir" "$RELEASE_COMMIT" \
+        --include="_assets/kr1-desktop/images/fullhd/*.abin"
 
     # 分析图像大小，生成缩放映射
     echo "Analyzing image sizes from Lua definitions..."

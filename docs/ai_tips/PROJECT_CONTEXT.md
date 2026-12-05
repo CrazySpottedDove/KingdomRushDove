@@ -539,7 +539,8 @@ perf.reset() -- 每帧重置
 ## 十五、格式化规范
 
 使用专有 VSCode 插件 `dlfmt` 格式化（配置见 `dlfmt_task.json`）。
-提交前必须右键 `dlfmt_task.json` 运行 JSON 任务，确保格式一致且必要数据资源已压缩。
+开发阶段用 `dlfmt_task.json` 格式化源码。发布阶段由 `make package` 在临时目录运行
+`makefiles/dlfmt_release_task.json`，将压缩 Lua 写入 `master`。
 
 ---
 

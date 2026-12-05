@@ -78,11 +78,9 @@ MANUAL_EXCLUDES=(
     "存档位置.lnk"
     "all/librender_sort.dll"
 )
-EXCLUDE_ARGS=()
-while IFS= read -r arg; do
-    EXCLUDE_ARGS+=("$arg")
-done < <(gitignore_excludes)
-rsync -a "${EXCLUDE_ARGS[@]}" ./ "$DEST_DIR/"
+COMMIT_HASH="$(git rev-parse --verify master)"
+stage_package "$DEST_DIR" "$COMMIT_HASH"
+printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
 
 echo "Creating archive -> $ARCHIVE_DIR"
 (

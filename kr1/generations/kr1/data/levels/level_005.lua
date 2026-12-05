@@ -1,19 +1,19 @@
-local log=require("lib.klua.log"):new("level05")
-local signal=require("lib.hump.signal")
-local E=require("entity_db")
-local S=require("sound_db")
-local U=require("utils")
-local LU=require("level_utils")
-local V=require("lib.klua.vector")
-local P=require("path_db")
+local log = require("lib.klua.log"):new("level05")
+local signal = require("lib.hump.signal")
+local E = require("entity_db")
+local S = require("sound_db")
+local U = require("utils")
+local LU = require("level_utils")
+local V = require("lib.klua.vector")
+local P = require("path_db")
 require("all.constants")
-local level={}
+local level = {}
 function level:update(store)
-if store.level_mode==GAME_MODE_CAMPAIGN then
-while not store.waves_finished or LU.has_alive_enemies(store) do
-coroutine.yield()
-end
-log.debug("-- WON")
-end
+	if store.level_mode == GAME_MODE_CAMPAIGN then
+		while not store.waves_finished or LU.has_alive_enemies(store) do
+			coroutine.yield()
+		end
+		log.debug("-- WON")
+	end
 end
 return level

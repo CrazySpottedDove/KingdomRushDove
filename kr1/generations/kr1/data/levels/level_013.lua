@@ -1,2 +1,2 @@
-local level={}
+local level = {}
 return level
