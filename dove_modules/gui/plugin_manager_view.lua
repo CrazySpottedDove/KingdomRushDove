@@ -5668,7 +5668,7 @@ local DL_STATE_TEXT = {
 	queued = "PLUGIN_MGR_STATUS_QUEUED",
 	running = "PLUGIN_MGR_STATUS_DOWNLOADING",
 	cancelling = "PLUGIN_MGR_STATUS_CANCELLING",
-	done = "Done",
+	done = "PLUGIN_MGR_STATUS_DONE",
 	failed = "PLUGIN_MGR_STATUS_FAILED",
 	cancelled = "PLUGIN_MGR_STATUS_CANCELLED"
 }
@@ -5691,12 +5691,12 @@ function PluginManagerView:_build_dl_view()
 	local us = self._dl_touch_scale or 1
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {40, 29, 10, 245}
+	panel.colors.background = {37, 38, 43, 245}
 	panel.anchor = V.v(pw / 2, ph / 2)
 	panel.pos = V.v(vw / 2, vh / 2)
 	panel.shape = {
 		name = "rectangle",
-		args = {"fill", 0, 0, pw, ph, 14, 14}
+		args = {"fill", 0, 0, pw, ph, 12, 12}
 	}
 
 	self._dl_view:add_child(panel)
@@ -5719,7 +5719,7 @@ function PluginManagerView:_build_dl_view()
 	hint.font_name = "body"
 	hint.text_align = "left"
 	hint.vertical_align = "middle"
-	hint.colors.text = {200, 185, 150, 255}
+	hint.colors.text = {144, 146, 150, 255}
 	hint.text = _("PLUGIN_MGR_DL_MANAGER_HINT")
 	hint.pos = V.v(20, 44)
 
@@ -5743,8 +5743,8 @@ function PluginManagerView:_build_dl_view()
 	enable_row_culling(self._dl_list)
 
 	self._dl_list.pos = V.v(20, 74)
-	self._dl_list.colors.scroller_background = {28, 40, 54, 200}
-	self._dl_list.colors.scroller_foreground = {68, 94, 121, 255}
+	self._dl_list.colors.scroller_background = {26, 27, 30, 255}
+	self._dl_list.colors.scroller_foreground = {104, 110, 121, 255}
 	self._dl_list.scroller_width = math.max(10, math.floor(14 * us + 0.5))
 	self._dl_list.scroll_amount = math.floor(66 * us + 0.5)
 
@@ -5786,7 +5786,7 @@ function PluginManagerView:_render_dl_task_view()
 
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {200, 185, 150, 255}
+		lbl.colors.text = {182, 198, 215, 255}
 		lbl.font_name = "body"
 		lbl.text = _("PLUGIN_MGR_DL_MANAGER_EMPTY")
 
@@ -5801,7 +5801,7 @@ function PluginManagerView:_render_dl_task_view()
 	for _i, task in ipairs(self._dl_queue) do
 		local row = KView:new(V.v(list_w, row_h))
 
-		row.colors.background = {62, 48, 22, 220}
+		row.colors.background = {26, 27, 30, 255}
 		row.shape = {
 			name = "rectangle",
 			args = {"fill", 0, 0, list_w, row_h, 8, 8}
@@ -5814,7 +5814,7 @@ function PluginManagerView:_render_dl_task_view()
 		name_lbl.text_align = "left"
 		name_lbl.vertical_align = "middle"
 		name_lbl.font_name = "body"
-		name_lbl.colors.text = {240, 228, 200, 255}
+		name_lbl.colors.text = {242, 247, 252, 255}
 		name_lbl.text = utf8_util.sub(task.item.name or task.item.entry or ("#" .. tostring(task.id)), 22)
 		name_lbl.pos = V.v(12, math.floor(6 * us + 0.5))
 
@@ -5840,7 +5840,7 @@ function PluginManagerView:_render_dl_task_view()
 		state_lbl.text_align = "right"
 		state_lbl.vertical_align = "middle"
 		state_lbl.fit_lines = 1
-		state_lbl.colors.text = {182, 198, 215, 255}
+		state_lbl.colors.text = {144, 146, 150, 255}
 		state_lbl.text = state_text
 		state_lbl.pos = V.v(list_w - state_lbl_w - math.floor(12 * us + 0.5), math.floor(6 * us + 0.5))
 		state_lbl.font_name = "body"
@@ -5855,7 +5855,7 @@ function PluginManagerView:_render_dl_task_view()
 		local bar_h = math.max(4, math.floor(8 * us + 0.5))
 		local bar_bg = KView:new(V.v(bar_w, bar_h))
 
-		bar_bg.colors.background = {30, 22, 10, 220}
+		bar_bg.colors.background = {42, 62, 82, 255}
 		bar_bg.pos = V.v(12, math.floor(34 * us + 0.5))
 		bar_bg.shape = {
 			name = "rectangle",
@@ -5866,7 +5866,7 @@ function PluginManagerView:_render_dl_task_view()
 
 		local bar_fill = KView:new(V.v(0, bar_h))
 
-		bar_fill.colors.background = {227, 190, 68, 235}
+		bar_fill.colors.background = {82, 165, 226, 255}
 		bar_fill.pos = V.v(0, 0)
 		bar_fill.shape = {
 			name = "rectangle",
@@ -5889,7 +5889,7 @@ function PluginManagerView:_render_dl_task_view()
 		progress_lbl.font_size = 12 * rs
 		progress_lbl.text_align = "left"
 		progress_lbl.vertical_align = "middle"
-		progress_lbl.colors.text = {227, 190, 68, 255}
+		progress_lbl.colors.text = {116, 192, 252, 255}
 		progress_lbl.text = (task.state == "done" and "100%" or tostring(math.floor(task.progress + 0.5)) .. "%")
 		progress_lbl.pos = V.v(12 + bar_w + math.floor(10 * us + 0.5), math.floor(28 * us + 0.5))
 		progress_lbl.font_name = "body"

@@ -389,7 +389,7 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._scroll = KScrollList:new(V.v(scroll_w, scroll_h))
 	self._scroll.pos = V.v(40, scroll_top)
 	self._scroll.drag_scroll_threshold = 8
-	self._scroll.scroll_amount = 24
+	self._scroll.scroll_amount = 60
 	self._scroll.colors.scroller_background = C_BG
 	self._scroll.colors.scroller_foreground = {104, 110, 121, 255}
 	self._scroll.scroller_width = 18
