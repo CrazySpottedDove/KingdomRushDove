@@ -3928,6 +3928,12 @@ function scripts.enemy_nightscale.update(this, store)
 		return hide_times < h.max_times and this.enemy.can_do_magic and not this.unit.is_stunned and terrain_type == TERRAIN_LAND and this.health.hp / this.health.hp_max <= h.trigger_health_factor and P:nodes_to_defend_point(this.nav_path.pi, this.nav_path.spi, this.nav_path.ni) > h.nodeslimit
 	end
 
+	if this._hide_bans_added then
+		this.render.sprites[1].alpha = 255
+		U.bans_remove(this.vis, bor(F_BLOCK, F_RANGED, F_BLOOD, F_TWISTER, F_MOCKING, F_SCARE))
+		this._hide_bans_added = nil
+	end
+
 	::label_30_0::
 
 	while true do
@@ -3951,6 +3957,7 @@ function scripts.enemy_nightscale.update(this, store)
 				U.unblock_all(store, this)
 
 				U.bans_add(this.vis, bor(F_BLOCK, F_RANGED, F_BLOOD, F_TWISTER, F_MOCKING, F_SCARE))
+				this._hide_bans_added = true
 
 				S:queue(this.sound_events.hide)
 				U.y_animation_play(this, "hide", nil, store.tick_ts)
@@ -3967,8 +3974,11 @@ function scripts.enemy_nightscale.update(this, store)
 					end
 				end
 
-				this.render.sprites[1].alpha = 255
-				U.bans_remove(this.vis, bor(F_BLOCK, F_RANGED, F_BLOOD, F_TWISTER, F_MOCKING, F_SCARE))
+				if this._hide_bans_added then
+					this.render.sprites[1].alpha = 255
+					U.bans_remove(this.vis, bor(F_BLOCK, F_RANGED, F_BLOOD, F_TWISTER, F_MOCKING, F_SCARE))
+					this._hide_bans_added = nil
+				end
 			end
 
 			local ignore_soldiers = terrain_type == TERRAIN_CLIFF

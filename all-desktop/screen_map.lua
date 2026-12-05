@@ -7846,14 +7846,14 @@ function OptionsView:initialize(sw, sh)
 
 	self.back:add_child(title)
 
-	local button_height = 100
+	local launcher_button = GGOptionsButton:new(_("LAUNCHER_OPEN"))
+	launcher_button:set_anchor_to_center()
+	launcher_button.pos = v(self.back.size.x + 75, self.back.size.y / 3)
 
 	if not IS_ANDROID then
-		button_height = button_height + 100
 		local editor_button = GGOptionsButton:new(_("MAP_UI_MAP_EDITOR"))
 		editor_button:set_anchor_to_center()
-		editor_button.pos.x = self.back.size.x + 75
-		editor_button.pos.y = button_height
+		editor_button.pos = v(launcher_button.pos.x, launcher_button.pos.y)
 		function editor_button.on_click()
 			S:queue("GUIButtonCommon")
 			screen_map.done_callback({
@@ -7862,7 +7862,15 @@ function OptionsView:initialize(sw, sh)
 		end
 
 		self.back:add_child(editor_button)
+		launcher_button.pos.y = editor_button.pos.y + editor_button.size.y
 	end
+
+	function launcher_button.on_click()
+		S:queue("GUIButtonCommon")
+		screen_map:open_launcher("plugins")
+	end
+
+	self.back:add_child(launcher_button)
 
 	self.difficulty_idx = screen_map.user_data.difficulty
 
@@ -7913,14 +7921,16 @@ function OptionsView:initialize(sw, sh)
 
 	local b
 
-	b = GGOptionsButton:new(_("LAUNCHER_OPEN"))
+	b = GGOptionsButton:new(_("LAUNCHER_QUIT"))
 	b.anchor.x = 0
 	b.pos = V.v(mx, y)
 
 	function b.on_click()
 		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:open_launcher("plugins")
+		self:hide()
+		screen_map.done_callback({
+			quit = true
+		})
 	end
 
 	self.quit = b
