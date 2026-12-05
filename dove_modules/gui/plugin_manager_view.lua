@@ -705,9 +705,9 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
 	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
-	local mode_x = title_x + title_w + gap
+	local toggle_x = title_x + title_w + gap
+	local mode_x = toggle_x + global_toggle_w + gap
 	local scope_x = mode_x + mode_btn_w + gap
-	local toggle_x = scope_x + scope_btn_w + gap
 	local w_my_plugins = unit * 8
 	local w_uninstalled = unit * 8
 	local w_sort = unit * 7
@@ -718,7 +718,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local sort_x = uninstalled_x - gap - w_sort
 	local local_filter_x = uninstalled_x
 	local my_plugins_x = uninstalled_x - gap - w_my_plugins
-	local refresh_x = toggle_x + global_toggle_w + gap
+	local refresh_x = scope_x + scope_btn_w + gap
 	local update_all_x = refresh_x + w_refresh + gap
 	local search_w = my_plugins_x - gap - search_x
 	local apply_w = unit * 8
@@ -1621,7 +1621,11 @@ end
 
 function PluginManagerView:_set_status(text, progress)
 	self._status_text = utf8_util.sanitize(text or "")
-	self.hint_lbl.text = not self.global_toggle.value and self._status_text == "" and _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF") or self._status_text
+
+	local warning = not self.global_toggle.value and self._status_text == ""
+
+	self.hint_lbl.text = warning and _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF") or self._status_text
+	self.hint_lbl.colors.text = warning and {255, 96, 96, 255} or {144, 146, 150, 255}
 
 	if self.task_status_lbl then
 		self.task_status_lbl.text = self._status_text

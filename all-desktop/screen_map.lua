@@ -35,11 +35,9 @@ require("klove.kui")
 local kui_db = require("klove.kui_db")
 
 require("gg_views_custom")
-require("dove_modules.gui.numeric_keyboard_view")
 local SCU = require("screen_custom_map")
 -- if not IS_ANDROID then
 local launcher = require("screen_settings")
-require("dove_modules.gui.changelog_view")
 -- end
 
 --- 自制关卡列表内容签名（entry 集合），用于判断插件热加载/热卸载后列表是否变化
@@ -925,15 +923,6 @@ function screen_map:init(w, h)
 
 	self.window:add_child(self.difficulty_view)
 
-	-- 数字键盘弹窗（安卓 + 电脑均可用）
-	self.numeric_keyboard = NumericKeyboardView:new(sw, sh)
-	self.numeric_keyboard.pos = v(0, 0)
-	local _smw = self.window
-	self.numeric_keyboard.responder_setter = function(view_or_nil)
-		_smw:set_responder(view_or_nil)
-	end
-	self.window:add_child(self.numeric_keyboard)
-
 	queue_generation_music(self.gen_id)
 
 	self.stime = 0
@@ -1207,67 +1196,12 @@ function screen_map:ensure_option_panel()
 	return option_panel
 end
 
-function screen_map:ensure_config_panel_view()
-	if self.config_panel_view then
-		return self.config_panel_view
+function screen_map:open_launcher(page)
+	if self.option_panel and not self.option_panel.hidden then
+		self.option_panel:hide()
 	end
 
-	local config_panel_view = ConfigPanelView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	config_panel_view.pos = v(0, 0)
-	self.window:add_child(config_panel_view)
-	self.config_panel_view = config_panel_view
-
-	return config_panel_view
-end
-
-function screen_map:ensure_criket_panel_view()
-	if self.criket_panel_view then
-		return self.criket_panel_view
-	end
-
-	local criket_panel_view = CriketPanelView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	criket_panel_view.pos = v(0, 0)
-	self.window:add_child(criket_panel_view)
-	self.criket_panel_view = criket_panel_view
-
-	return criket_panel_view
-end
-
-function screen_map:ensure_keyset_panel_view()
-	if self.keyset_panel_view then
-		return self.keyset_panel_view
-	end
-
-	local keyset_panel_view = KeysetPanelView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	self.window:add_child(keyset_panel_view)
-	self.keyset_panel_view = keyset_panel_view
-
-	return keyset_panel_view
-end
-
-function screen_map:ensure_ui_settings_panel_view()
-	if self.ui_settings_panel_view then
-		return self.ui_settings_panel_view
-	end
-
-	local ui_settings_panel_view = UISettingsPanelView:new(self.sw, self.sh, self.numeric_keyboard, self.window)
-	self.window:add_child(ui_settings_panel_view)
-	self.ui_settings_panel_view = ui_settings_panel_view
-
-	return ui_settings_panel_view
-end
-
-function screen_map:ensure_changelog_view()
-	if self.changelog_view then
-		return self.changelog_view
-	end
-
-	local changelog_view = ChangelogView:new(self.sw, self.sh)
-	changelog_view.pos = v(0, 0)
-	self.window:add_child(changelog_view)
-	self.changelog_view = changelog_view
-
-	return changelog_view
+	launcher:open_from_map(self, page)
 end
 
 function screen_map:destroy()
@@ -1543,26 +1477,6 @@ function screen_map:keypressed(key, isrepeat)
 			self.option_panel:hide()
 
 			return true
-		elseif self.config_panel_view and not self.config_panel_view.hidden then
-			self.config_panel_view:hide()
-
-			return true
-		elseif self.criket_panel_view and not self.criket_panel_view.hidden then
-			self.criket_panel_view:hide()
-
-			return true
-		elseif self.keyset_panel_view and not self.keyset_panel_view.hidden then
-			self.keyset_panel_view:hide()
-
-			return true
-		elseif self.ui_settings_panel_view and not self.ui_settings_panel_view.hidden then
-			self.ui_settings_panel_view:hide()
-
-			return true
-		elseif self.changelog_view and not self.changelog_view.hidden then
-			self.changelog_view:hide()
-
-			return true
 		elseif self._custom_level_select and not self._custom_level_select.hidden then
 			self._custom_level_select:hide()
 
@@ -1592,16 +1506,13 @@ function screen_map:keypressed(key, isrepeat)
 
 	if key == "f1" then
 		hide_others()
-		self:ensure_config_panel_view():show()
-	elseif key == "f2" then
-		hide_others()
-		self:ensure_criket_panel_view():show()
+		self:open_launcher("config")
 	elseif key == "f3" and not isrepeat then
 		hide_others()
-		launcher:open_from_map(self, "home")
+		self:open_launcher("plugins")
 	elseif key == "f4" then
 		hide_others()
-		self:ensure_ui_settings_panel_view():show()
+		self:open_launcher("ui_settings")
 	elseif main.params.atlas_manager_on and key == "f12" then
 		self.done_callback({
 			next_item_name = "atlas_manager"
@@ -1638,7 +1549,7 @@ function screen_map:keypressed(key, isrepeat)
 		end
 	elseif key == "k" then
 		hide_others()
-		self:ensure_keyset_panel_view():show()
+		self:open_launcher("keyset")
 	elseif key == "w" then
 		if self.map_view.pos.y ~= 0 then
 			if self.map_tween_handle then
@@ -7891,85 +7802,6 @@ function OptionsView:initialize(sw, sh)
 
 	local button_height = 100
 
-	local config_button = GGOptionsButton:new(_("MAP_UI_EDIT_CONFIG"))
-	config_button:set_anchor_to_center()
-	config_button.pos.x = -75
-	config_button.pos.y = button_height
-	function config_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:ensure_config_panel_view():show()
-	end
-
-	self.back:add_child(config_button)
-
-	button_height = button_height + 100
-	local keyset_button = GGOptionsButton:new(_("MAP_UI_EDIT_KEYSET"))
-	keyset_button:set_anchor_to_center()
-	keyset_button.pos.x = -75
-	keyset_button.pos.y = button_height
-	function keyset_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:ensure_keyset_panel_view():show()
-	end
-
-	self.back:add_child(keyset_button)
-
-	-- if not IS_ANDROID then
-	button_height = button_height + 100
-	local plugin_manager_button = GGOptionsButton:new(_("MAP_UI_PLUGIN_MANAGER"))
-	plugin_manager_button:set_anchor_to_center()
-	plugin_manager_button.pos.x = -75
-	plugin_manager_button.pos.y = button_height
-	function plugin_manager_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		launcher:open_from_map(screen_map, "plugins")
-	end
-
-	self.back:add_child(plugin_manager_button)
-	-- end
-
-	button_height = 100
-	local history_button = GGOptionsButton:new(_("MAP_UI_VIEW_CHANGELOG"))
-	history_button:set_anchor_to_center()
-	history_button.pos.x = self.back.size.x + 75
-	history_button.pos.y = button_height
-	function history_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:ensure_changelog_view():show()
-	end
-
-	self.back:add_child(history_button)
-
-	button_height = button_height + 100
-	local ui_settings_button = GGOptionsButton:new(_("MAP_UI_UI_SETTINGS"))
-	ui_settings_button:set_anchor_to_center()
-	ui_settings_button.pos.x = self.back.size.x + 75
-	ui_settings_button.pos.y = button_height
-	function ui_settings_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		screen_map:ensure_ui_settings_panel_view():show()
-	end
-
-	self.back:add_child(ui_settings_button)
-
-	button_height = button_height + 100
-	local settings_button = GGOptionsButton:new(_("LAUNCHER_SETTINGS"))
-	settings_button:set_anchor_to_center()
-	settings_button.pos.x = self.back.size.x + 75
-	settings_button.pos.y = button_height
-	function settings_button.on_click()
-		S:queue("GUIButtonCommon")
-		screen_map.option_panel:hide()
-		launcher:open_from_map(screen_map, "settings")
-	end
-
-	self.back:add_child(settings_button)
-
 	if not IS_ANDROID then
 		button_height = button_height + 100
 		local editor_button = GGOptionsButton:new(_("MAP_UI_MAP_EDITOR"))
@@ -8042,7 +7874,7 @@ function OptionsView:initialize(sw, sh)
 	function b.on_click()
 		S:queue("GUIButtonCommon")
 		screen_map.option_panel:hide()
-		launcher:open_from_map(screen_map, "home")
+		screen_map:open_launcher("plugins")
 	end
 
 	self.quit = b
@@ -8302,167 +8134,6 @@ function DifficultyView:initialize(sw, sh)
 	tip.pos = v(354 + 82, 584)
 
 	self.back:add_child(tip)
-end
-
-local EditablePanelView = require("dove_modules.gui.editable_panel_view")
-
-ConfigPanelView = class("ConfigPanelView", EditablePanelView)
-
-function ConfigPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_CUSTOM_CONFIG_TITLE"), keyboard, controller, configer.default("config"))
-	self:set_key_label_map({
-		hero_level_at_start = _("MAP_UI_CFG_HERO_LEVEL_AT_START"),
-		reverse_path = _("MAP_UI_CFG_REVERSE_PATH"),
-		enabled = _("MAP_UI_CFG_ENABLED"),
-		enemy_count_multiplier = _("MAP_UI_CFG_ENEMY_COUNT_MULTIPLIER"),
-		enemy_gold_multiplier = _("MAP_UI_CFG_ENEMY_GOLD_MULTIPLIER"),
-		enemy_health_multiplier = _("MAP_UI_CFG_ENEMY_HEALTH_MULTIPLIER"),
-		enemy_damage_multiplier = _("MAP_UI_CFG_ENEMY_DAMAGE_MULTIPLIER"),
-		enemy_health_damage_multiplier = _("MAP_UI_CFG_ENEMY_HEALTH_DAMAGE_MULTIPLIER"),
-		enemy_speed_multiplier = _("MAP_UI_CFG_ENEMY_SPEED_MULTIPLIER"),
-		gold_multiplier = _("MAP_UI_CFG_GOLD_MULTIPLIER"),
-		hero_damage_multiplier = _("MAP_UI_CFG_HERO_DAMAGE_MULTIPLIER"),
-		hero_xp_gain_multiplier = _("MAP_UI_CFG_HERO_XP_GAIN_MULTIPLIER"),
-		hero_health_damage_multiplier = _("MAP_UI_CFG_HERO_HEALTH_DAMAGE_MULTIPLIER"),
-		ban_random_towers = _("MAP_UI_CFG_BAN_RANDOM_TOWERS"),
-		random_creeps = _("MAP_UI_CFG_RANDOM_CREEPS"),
-		build_random_towers = _("MAP_UI_CFG_BUILD_RANDOM_TOWERS"),
-		random_hero = _("MAP_UI_CFG_RANDOM_HERO"),
-		tower_cooldown_divider = _("MAP_UI_CFG_TOWER_COOLDOWN_DIVIDER"),
-		tower_damage_multiplier = _("MAP_UI_CFG_TOWER_DAMAGE_MULTIPLIER"),
-		tower_range_multiplier = _("MAP_UI_CFG_TOWER_RANGE_MULTIPLIER"),
-		extra_soldiers = _("MAP_UI_CFG_EXTRA_SOLDIERS")
-	})
-end
-
-function ConfigPanelView:load()
-	self.data_group:set_all_data(configer.config())
-end
-
-function ConfigPanelView:save()
-	local config = configer.config()
-
-	for k, v in pairs(self.data_group:get_all_data()) do
-		config[k] = v
-	end
-
-	configer.save("config")
-end
-
-CriketPanelView = class("CriketPanelView", EditablePanelView)
-
-function CriketPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_CRIKET_CONFIG_TITLE"), keyboard, controller, configer.default("criket"))
-	self:set_key_label_map({
-		on = _("MAP_UI_CRIKET_ENABLED")
-	-- fps_transformed = "请勿修改本条",
-	-- gold_judge = "启用金币裁判",
-	-- cash = "初始资金",
-	-- gold_base = "金币基准值"
-	})
-end
-
-function CriketPanelView:load()
-	self.data_group:set_all_data(configer.criket())
-end
-
-function CriketPanelView:save()
-	local criket = configer.criket()
-
-	for k, v in pairs(self.data_group:get_all_data()) do
-		criket[k] = v
-	end
-
-	configer.save("criket")
-end
-
-KeysetPanelView = class("KeysetPanelView", EditablePanelView)
-
-function KeysetPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_KEYSET_TITLE"), keyboard, controller, configer.default("keyset"))
-	self:set_key_label_map({
-		pow_1 = _("MAP_UI_KEY_POW_1"),
-		pow_2 = _("MAP_UI_KEY_POW_2"),
-		hero_1 = _("MAP_UI_KEY_HERO_1"),
-		hero_2 = _("MAP_UI_KEY_HERO_2"),
-		hero_3 = _("MAP_UI_KEY_HERO_3"),
-		hero_4 = _("MAP_UI_KEY_HERO_4"),
-		hero_5 = _("MAP_UI_KEY_HERO_5"),
-		reinforce = _("MAP_UI_KEY_REINFORCE"),
-		reinforce_other = _("MAP_UI_KEY_REINFORCE_OTHER"),
-		next_wave = _("MAP_UI_KEY_NEXT_WAVE"),
-		slow = _("MAP_UI_KEY_SLOW"),
-		quick = _("MAP_UI_KEY_QUICK"),
-		normal = _("MAP_UI_KEY_NORMAL"),
-		criket_toggle = _("MAP_UI_KEY_CRIKET_TOGGLE"),
-		barrack_seek = _("MAP_UI_KEY_BARRACK_SEEK"),
-		hero_menu_toggle = _("MAP_UI_KEY_HERO_MENU_TOGGLE"),
-		force_next_wave = _("MAP_UI_KEY_FORCE_NEXT_WAVE"),
-		wealthy = _("MAP_UI_KEY_WEALTHY"),
-		healthy = _("MAP_UI_KEY_HEALTHY"),
-		fps = _("MAP_UI_KEY_FPS"),
-		restart = _("MAP_UI_KEY_RESTART"),
-		random_towers = _("MAP_UI_KEY_RANDOM_TOWERS")
-	})
-end
-
-function KeysetPanelView:load()
-	self.data_group:set_all_data(configer.keyset())
-end
-
-function KeysetPanelView:save()
-	local keyset = configer.keyset()
-
-	for k, v in pairs(self.data_group:get_all_data()) do
-		keyset[k] = v
-	end
-
-	configer.save("keyset")
-end
-
-UISettingsPanelView = class("UIPanelView", EditablePanelView)
-
-function UISettingsPanelView:initialize(sw, sh, keyboard, controller)
-	EditablePanelView.initialize(self, sw, sh, _("MAP_UI_UI_SETTINGS"), keyboard, controller, configer.default("ui_settings"))
-	self:set_key_label_map({
-		hud_scale = _("MAP_UI_UISET_HUD_SCALE"),
-		damage_numbers_enabled = _("MAP_UI_UISET_DAMAGE_NUMBERS"),
-		heal_numbers_enabled = _("MAP_UI_UISET_HEAL_NUMBERS"),
-		perf_enabled = _("MAP_UI_UISET_PERF_ENABLED"),
-		coordinate_enabled = _("MAP_UI_UISET_COORDINATE"),
-		hero_menu_enabled = _("MAP_UI_UISET_HERO_MENU"),
-		tower_menu_enabled = _("MAP_UI_UISET_TOWER_MENU"),
-		tower_menu_grid_background_hidden = _("MAP_UI_UISET_TOWER_MENU_GRID_BG_HIDDEN"),
-		tower_menu_grid_rows = _("MAP_UI_UISET_TOWER_MENU_GRID_ROWS"),
-		tower_menu_grid_cols = _("MAP_UI_UISET_TOWER_MENU_GRID_COLS"),
-		game_gui_minified = _("MAP_UI_UISET_GAME_GUI_MINIFIED"),
-		damage_trace_enabled = _("MAP_UI_UISET_DAMAGE_TRACE")
-	})
-end
-
-function UISettingsPanelView:load()
-	local ui_settings = configer.ui_settings()
-
-	if IS_ANDROID then
-		-- 这里要通过长宽比来判断，因为有些安卓设备虽然是移动平台但屏幕比较大，适合用桌面版的 HUD 布局和大小
-		local aspect_ratio = self.sw / self.sh
-		if aspect_ratio > 1920 / 1080 and ui_settings.hud_scale < 1.35 then
-			-- 屏幕更宽的设备使用放大 HUD，屏幕更窄的设备使用桌面的 HUD
-			ui_settings.hud_scale = 1.35
-			configer.save("ui_settings")
-		end
-	end
-	self.data_group:set_all_data(ui_settings)
-end
-
-function UISettingsPanelView:save()
-	local ui_settings = configer.ui_settings()
-
-	for k, v in pairs(self.data_group:get_all_data()) do
-		ui_settings[k] = v
-	end
-
-	configer.save("ui_settings")
 end
 
 return screen_map

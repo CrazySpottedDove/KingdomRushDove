@@ -10,17 +10,25 @@ local U = require("utils")
 local GENS = require("generations.registry")
 local FS = love.filesystem
 local PluginManager = require("dove_modules.gui.plugin_manager_view")
+local ChangelogView = require("dove_modules.gui.changelog_view")
+local ConfigViews = require("dove_modules.gui.config_panel_views")
+require("dove_modules.gui.numeric_keyboard_view")
 local G = love.graphics
 local screen = {}
 local colors = {
-	background = {17, 26, 36, 255},
-	surface = {28, 40, 54, 255},
-	border = {52, 72, 92, 255},
-	title = {241, 246, 252, 255},
-	text = {182, 198, 215, 255},
+	background = {18, 19, 22, 255},
+	surface = {37, 38, 43, 255},
+	border = {55, 58, 64, 255},
+	title = {242, 247, 252, 255},
+	text = {193, 194, 197, 255},
 	accent = {36, 96, 149, 255},
-	nav = {38, 53, 70, 255},
-	nav_hover = {48, 66, 86, 255}
+	nav = {37, 38, 43, 255},
+	nav_hover = {58, 77, 98, 255}
+}
+local CONFIG_PAGES = {
+	ui_settings = true,
+	config = true,
+	keyset = true
 }
 local update_sites = {{"IPv6", "https://krdovedownload6.crazyspotteddove.top:52000/"}, {"IPv4", "https://krdovedownload4.crazyspotteddove.top/"}}
 
@@ -79,11 +87,34 @@ function screen:resize()
 	GGLabel.static.ref_h = REF_H
 end
 
-function screen:open_plugins()
-	if not self.plugin_manager then
-		local window = self.window
-		local sw, sh = window.size.x, window.size.y - self.header_h
-		local manager = PluginManager:new(sw, sh, window, self.params, function()
+function screen:ensure_numeric_keyboard()
+	if not self.numeric_keyboard then
+		local keyboard = NumericKeyboardView:new(self.sw, self.sh, true)
+
+		keyboard.pos = V.v(0, 0)
+		keyboard.responder_setter = function(view)
+			self.window:set_responder(view)
+		end
+
+		self.window:add_child(keyboard)
+
+		self.numeric_keyboard = keyboard
+	end
+
+	return self.numeric_keyboard
+end
+
+function screen:ensure_overlay(page)
+	if self.overlays[page] then
+		return self.overlays[page]
+	end
+
+	local window = self.window
+	local sw, sh = window.size.x, window.size.y - self.header_h
+	local view
+
+	if page == "plugins" then
+		view = PluginManager:new(sw, sh, window, self.params, function()
 			self:show_page(self.next_page)
 		end, self.runtime, function()
 			self.starting = "restart"
@@ -91,20 +122,60 @@ function screen:open_plugins()
 			self.starting = "play"
 		end)
 
-		manager.pos.y = self.header_h
-		manager.on_applied = function()
+		view.on_applied = function()
 			self.map_dirty = true
 		end
 
-		window:add_child(manager)
-
-		self.plugin_manager = manager
+		self.plugin_manager = view
+	elseif page == "changelog" then
+		view = ChangelogView:new(sw, sh)
+	elseif page == "config" then
+		view = ConfigViews.ConfigPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
+	elseif page == "keyset" then
+		view = ConfigViews.KeysetPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
+	elseif page == "ui_settings" then
+		view = ConfigViews.UISettingsPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
 	end
 
-	self.plugin_manager:show()
+	view.pos = V.v(0, self.header_h)
+
+	if CONFIG_PAGES[page] then
+		view.on_done = function()
+			self.starting = "play"
+		end
+		view.on_cancel = function()
+			self:show_page("settings")
+		end
+	end
+
+	window:add_child(view)
+
+	self.overlays[page] = view
+
+	return view
+end
+
+function screen:current_config_view()
+	if CONFIG_PAGES[self.page] then
+		return self.overlays[self.page]
+	end
+end
+
+function screen:plugin_manager_has_modal()
+	local manager = self.plugin_manager
+
+	return (manager._confirm_dialog and not manager._confirm_dialog.hidden) or manager._dl_view_open or (manager._pack_confirm_layer and not manager._pack_confirm_layer.hidden) or (manager._group_editor_layer and not manager._group_editor_layer.hidden) or manager:task_running() or manager:_has_pending_changes()
 end
 
 function screen:show_page(page)
+	if page == self.page then
+		local overlay = self.overlays[page]
+
+		if not overlay or not overlay.hidden then
+			return
+		end
+	end
+
 	if self.page == "plugins" and not self.plugin_manager.hidden then
 		if page ~= "plugins" then
 			self.next_page = page
@@ -115,11 +186,29 @@ function screen:show_page(page)
 		return
 	end
 
+	for key, view in pairs(self.overlays) do
+		if key ~= page and not view.hidden then
+			if key == "plugins" then
+				view:hide()
+			else
+				if CONFIG_PAGES[key] then
+					view.data_group:clear_focus()
+				end
+
+				view.hidden = true
+			end
+		end
+	end
+
 	self.window:set_responder(nil)
 	self.window:focus_view(nil)
 
 	self.page = page
-	self.next_page = "home"
+	self.next_page = "settings"
+
+	if self.status_labels[page] then
+		self.status = self.status_labels[page]
+	end
 
 	for key, view in pairs(self.pages) do
 		view.hidden = key ~= page
@@ -132,10 +221,175 @@ function screen:show_page(page)
 		item:_refresh()
 	end
 
-	if page == "plugins" then
-		self:open_plugins()
+	if self.overlay_pages[page] then
+		self:ensure_overlay(page):show()
 		self.header:order_to_front()
 	end
+end
+
+function screen:request_page(page)
+	if page == self.page then
+		return
+	end
+
+	local config_view = self:current_config_view()
+
+	if config_view and config_view:is_dirty() then
+		self._pending_page = page
+		self._pending_exit = nil
+
+		self:show_config_confirm()
+
+		return
+	end
+
+	self:show_page(page)
+end
+
+function screen:exit_launcher()
+	if self.runtime then
+		self.starting = "play"
+	else
+		self:quit_game()
+	end
+end
+
+function screen:request_exit()
+	local config_view = self:current_config_view()
+
+	if config_view and config_view:is_dirty() then
+		self._pending_exit = true
+		self._pending_page = nil
+
+		self:show_config_confirm()
+
+		return
+	end
+
+	self:exit_launcher()
+end
+
+function screen:show_config_confirm()
+	if not self._config_confirm then
+		local unit = self.unit
+		local gap = self.gap
+		local layer = KView:new(V.v(self.sw, self.sh))
+
+		layer.colors.background = {0, 0, 0, 140}
+		layer.propagate_on_click = true
+
+		local panel_w = math.min(unit * 30, self.sw - gap * 4)
+		local panel_h = unit * 10
+		local panel = KView:new(V.v(panel_w, panel_h))
+
+		panel.anchor = V.v(panel_w / 2, panel_h / 2)
+		panel.pos = V.v(self.sw / 2, self.sh / 2)
+		panel.colors.background = {26, 27, 30, 255}
+		panel.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, panel_w, panel_h, 10, 10}
+		}
+		layer:add_child(panel)
+
+		local title = PluginLabel:new(V.v(panel_w - gap * 2, unit * 2))
+
+		title.pos = V.v(gap, gap)
+		title.font_name = "sans_bold"
+		title.font_size = unit * 1.05
+		title.text_align = "left"
+		title.vertical_align = "middle"
+		title.colors.text = colors.title
+		title.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE")
+		panel:add_child(title)
+
+		local hint = PluginLabel:new(V.v(panel_w - gap * 2, unit * 2))
+
+		hint.pos = V.v(gap, gap + unit * 2)
+		hint.font_name = "body"
+		hint.font_size = unit * 0.85
+		hint.text_align = "left"
+		hint.vertical_align = "middle"
+		hint.colors.text = colors.text
+		hint.fit_lines = 1
+		hint.text = _("LAUNCHER_CONFIG_UNSAVED_HINT")
+		panel:add_child(hint)
+
+		local button_w = unit * 6
+		local button_h = unit * 2
+		local button_y = panel_h - gap - button_h
+		local button_x = panel_w - gap - button_w
+
+		local function confirm_button(text, x, primary)
+			local btn = PluginActionButton:new(text, V.v(button_w, button_h))
+
+			btn.pos = V.v(x, button_y)
+			btn._label.font_name = "sans"
+			btn.default_background = primary and colors.accent or colors.surface
+			btn.hover_background = colors.nav_hover
+			btn.border_color = colors.border
+			btn:_refresh()
+			panel:add_child(btn)
+
+			return btn
+		end
+
+		local function finish_pending(should_save)
+			local view = self:current_config_view()
+
+			if should_save then
+				view:save()
+				view:mark_clean()
+			end
+
+			local exit = self._pending_exit
+
+			self._config_confirm.hidden = true
+			self._pending_exit = nil
+
+			if exit then
+				self:exit_launcher()
+			else
+				self:show_page(self._pending_page)
+			end
+		end
+
+		local save_btn = confirm_button(_("PLUGIN_MGR_BTN_SAVE"), button_x, true)
+
+		save_btn.on_press = function()
+			finish_pending(true)
+		end
+
+		local discard_btn = confirm_button(_("PLUGIN_MGR_BTN_EXIT_DIRECTLY"), button_x - button_w - gap, false)
+
+		discard_btn.on_press = function()
+			finish_pending(false)
+		end
+
+		local cancel_btn = confirm_button(_("UPDATER_UI_CANCEL_BTN"), button_x - (button_w + gap) * 2, false)
+
+		cancel_btn.on_press = function()
+			self._config_confirm.hidden = true
+			self._pending_exit = nil
+			self._pending_page = nil
+		end
+
+		self.window:add_child(layer)
+
+		self._config_confirm = layer
+		self._config_confirm._panel = panel
+	else
+		self._config_confirm._panel:order_to_front()
+	end
+
+	self._config_confirm.hidden = false
+	self._config_confirm:order_to_front()
+	self.window:set_responder(nil)
+	self.window:focus_view(nil)
+end
+
+function screen:quit_game()
+	storage:save_settings(self.params)
+	love.event.quit()
 end
 
 ---设置主页背景，传 nil 时使用默认纯色底。
@@ -144,38 +398,24 @@ function screen:set_background(image)
 	self.background = image
 end
 
-function screen:build_home()
-	local sw, sh, gap, unit = self.sw, self.sh, self.gap, self.unit
-	local root = KView:new(V.v(sw, sh))
-
-	self.window:add_child(root)
-
-	self.pages.home = root
-	root.background_quad = G.newQuad(0, 0, 1, 1, 1, 1)
-	root._draw_self = function()
-		if self.background then
-			local w, h = self.background:getDimensions()
-			local scale = math.max(sw / w, sh / h)
-			local width, height = sw / scale, sh / scale
-
-			root.background_quad:setViewport((w - width) / 2, (h - height) / 2, width, height, w, h)
-			G.setColor(1, 1, 1)
-			G.draw(self.background, root.background_quad, 0, 0, 0, scale)
-		end
-	end
-
+function screen:add_action_buttons(parent, y, page)
+	local sw, unit, gap = self.sw, self.unit, self.gap
 	local w, h = unit * 12, unit * 2.9
-	local y = sh - gap * 2 - h
+	local status = label(parent, gap * 2, y - unit * 1.6, sw - gap * 4, unit * 1.4, self.recovery and _("LAUNCHER_RECOVERY") or "", unit * 0.9)
 
-	self.status = label(root, gap * 2, y - unit * 1.6, sw - gap * 4, unit * 1.4, self.recovery and _("LAUNCHER_RECOVERY") or "", unit * 0.9)
+	self.status_labels[page] = status
 
-	button(root, sw - 2 * w - gap * 3, y, w, h, _("LAUNCHER_WEBSITE"), _("LAUNCHER_HINT_WEBSITE"), function()
+	button(parent, sw - 3 * w - gap * 4, y, w, h, _("LAUNCHER_WEBSITE"), _("LAUNCHER_HINT_WEBSITE"), function()
 		if not love.system.openURL("https://krdove.crazyspotteddove.top") then
-			self.status.text = _("LAUNCHER_BROWSER_FAILED")
+			status.text = _("LAUNCHER_BROWSER_FAILED")
 		end
 	end)
 
-	local play = button(root, sw - w - gap * 2, y, w, h, self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY"), nil, function()
+	button(parent, sw - 2 * w - gap * 3, y, w, h, _("LAUNCHER_QUIT"), _("LAUNCHER_HINT_QUIT"), function()
+		self:quit_game()
+	end)
+
+	local play = button(parent, sw - w - gap * 2, y, w, h, self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY"), nil, function()
 		self.starting = "play"
 	end)
 
@@ -193,10 +433,20 @@ function screen:build()
 	self.header_h = unit * 3
 	self.pages = {}
 	self.navigation = {}
+	self.overlays = {}
+	self.status_labels = {}
+	self.overlay_pages = {
+		plugins = true,
+		changelog = true,
+		ui_settings = true,
+		config = true,
+		keyset = true
+	}
 
-	self:build_home()
 	self:build_settings()
 	self:build_slots()
+
+	self.status = self.status_labels.settings
 
 	local header = KView:new(V.v(sw, self.header_h))
 
@@ -210,31 +460,47 @@ function screen:build()
 
 	label(header, gap * 1.5, 0, title_w, self.header_h, _("LAUNCHER_TITLE"), unit * 1.08, true)
 
+	local nav_items = {{"settings", "LAUNCHER_SETTINGS"}, {"slots", "LAUNCHER_SLOTS"}, {"ui_settings", "LAUNCHER_UI_SETTINGS"}, {"config", "LAUNCHER_CONFIG"}, {"keyset", "LAUNCHER_KEYSET"}, {"changelog", "LAUNCHER_CHANGELOG"}, {"plugins", "LAUNCHER_PLUGINS"}}
 	local nav_h = unit * 2.3
-	local nav_w = math.min((sw - title_w - gap * 5) / 4, unit * 9)
-	local x = sw - gap - 4 * (nav_w + gap / 2)
+	local nav_gap = gap / 2
+	local nav_w = math.min((sw - title_w - gap * 4 - nav_gap * (#nav_items - 1)) / #nav_items, unit * 9)
+	local x = sw - gap - #nav_items * nav_w - (#nav_items - 1) * nav_gap
 
-	for nav_index, item in ipairs({{"home", "LAUNCHER_HOME"}, {"slots", "LAUNCHER_SLOTS"}, {"settings", "LAUNCHER_SETTINGS"}, {"plugins", "LAUNCHER_PLUGINS"}}) do
+	for nav_index, item in ipairs(nav_items) do
 		local page, key = item[1], item[2]
 
 		self.navigation[page] = button(header, x, (self.header_h - nav_h) / 2, nav_w, nav_h, _(key), nil, function()
-			self:show_page(page)
+			self:request_page(page)
 		end)
-		x = x + nav_w + gap / 2
+		x = x + nav_w + nav_gap
+	end
+end
+
+local function keep_scroll_list_state(list)
+	local draw = list.draw
+
+	function list:draw()
+		local r, g, b, a = G.getColor()
+
+		draw(self)
+		G.setColor(r, g, b, a)
+		G.setStencilTest()
 	end
 end
 
 local function option_list(parent, x, y, w, h, options, selected_index, row_h, on_select)
 	local list = KScrollList:new(V.v(w, h))
 
+	keep_scroll_list_state(list)
+
 	list.pos = V.v(x, y)
 	list.drag_scroll_threshold = row_h / 3
 	list.scroll_amount = row_h
 
-	list:set_scroller_size(6)
+	list:set_scroller_size(8, 2)
 
-	list.colors.scroller_background = colors.surface
-	list.colors.scroller_foreground = colors.border
+	list.colors.scroller_background = {26, 27, 30, 255}
+	list.colors.scroller_foreground = {68, 94, 121, 255}
 
 	parent:add_child(list)
 
@@ -254,6 +520,7 @@ local function option_list(parent, x, y, w, h, options, selected_index, row_h, o
 		local row = PluginActionButton:new(option[1], V.v(item_w, row_h))
 
 		row.shape.args = {"fill", 0, 0, item_w, row_h, 0, 0}
+		row.border_color = colors.border
 		row.on_press = function()
 			selected = index
 
@@ -262,7 +529,6 @@ local function option_list(parent, x, y, w, h, options, selected_index, row_h, o
 		end
 
 		list:add_row(row)
-		list:add_row(KVirtualView:new(V.v(item_w, 2)))
 
 		rows[index] = row
 	end
@@ -272,46 +538,88 @@ local function option_list(parent, x, y, w, h, options, selected_index, row_h, o
 	return list
 end
 
-local function draw_star(x, y, radius)
+local function star_points(x, y, outer, inner)
 	local points = {}
 
 	for i = 1, 10 do
 		local angle = -math.pi / 2 + (i - 1) * math.pi / 5
-		local r = i % 2 == 1 and radius or radius * 0.45
+		local r = i % 2 == 1 and outer or inner
 
 		points[#points + 1] = x + math.cos(angle) * r
 		points[#points + 1] = y + math.sin(angle) * r
 	end
 
-	G.setColor(0.89, 0.75, 0.27, 1)
-	G.polygon("fill", points)
+	return points
+end
+
+local function draw_star(x, y, radius)
+	local outer = radius * 1.18
+
+	G.setColor(0.32, 0.24, 0.08, 1)
+	G.polygon("fill", star_points(x, y + radius * 0.12, outer, outer * 0.46))
+	G.setColor(0.98, 0.73, 0.05, 1)
+	G.polygon("fill", star_points(x, y, outer, outer * 0.46))
+	G.setColor(1, 0.92, 0.42, 1)
+	G.polygon("fill", star_points(x - radius * 0.12, y - radius * 0.16, outer * 0.6, outer * 0.26))
 end
 
 local function draw_shield(x, y, radius)
-	local points = {
-		x,
-		y - radius,
-		x + radius * 0.9,
-		y - radius * 0.45,
-		x + radius * 0.7,
-		y + radius * 0.55,
-		x,
-		y + radius,
-		x - radius * 0.7,
-		y + radius * 0.55,
-		x - radius * 0.9,
-		y - radius * 0.45
-	}
+	local function shield_points(scale)
+		return {
+			x,
+			y - radius * 0.62 * scale,
+			x + radius * 0.58 * scale,
+			y - radius * 0.42 * scale,
+			x + radius * 0.58 * scale,
+			y + radius * 0.16 * scale,
+			x,
+			y + radius * 0.86 * scale,
+			x - radius * 0.58 * scale,
+			y + radius * 0.16 * scale,
+			x - radius * 0.58 * scale,
+			y - radius * 0.42 * scale
+		}
+	end
 
-	G.setColor(0.47, 0.67, 1, 1)
-	G.polygon("fill", points)
+	for side = -1, 1, 2 do
+		for i = 1, 5 do
+			local leaf_y = y - radius * 0.55 + (i - 1) * radius * 0.27
+			local leaf_x = x + side * (radius * 0.95 - math.abs(leaf_y - y) * 0.12)
+
+			G.setColor(0.68, 0.47, 0.24, 1)
+			G.ellipse("fill", leaf_x, leaf_y, radius * 0.18, radius * 0.1, 10)
+		end
+	end
+
+	G.setColor(0.92, 0.9, 0.84, 1)
+	G.polygon("fill", shield_points(1))
+	G.setColor(0.48, 0.49, 0.52, 1)
+	G.polygon("fill", shield_points(0.82))
+	G.setColor(0.72, 0.72, 0.7, 1)
+	G.setLineWidth(1)
+	G.line(x, y - radius * 0.45, x, y + radius * 0.6)
+	G.setLineWidth(1)
 end
 
 local function draw_iron(x, y, radius)
-	local points = {x, y - radius, x + radius, y, x, y + radius, x - radius, y}
+	G.setColor(0.42, 0.28, 0.16, 1)
+	G.rectangle("fill", x - radius * 0.52, y + radius * 0.34, radius * 1.04, radius * 0.4, 2, 2)
+	G.setColor(0.82, 0.6, 0.37, 1)
+	G.rectangle("fill", x - radius * 0.44, y + radius * 0.37, radius * 0.88, radius * 0.22, 1, 1)
 
-	G.setColor(0.78, 0.45, 0.45, 1)
-	G.polygon("fill", points)
+	G.setColor(0.52, 0.36, 0.22, 1)
+	G.rectangle("fill", x - radius * 0.46, y - radius * 0.38, radius * 0.92, radius * 0.78, 3, 3)
+	G.setColor(0.8, 0.58, 0.36, 1)
+	G.rectangle("fill", x - radius * 0.38, y - radius * 0.32, radius * 0.76, radius * 0.64, 2, 2)
+
+	for i = 0, 3 do
+		local knuckle_x = x - radius * 0.28 + i * radius * 0.19
+
+		G.setColor(0.6, 0.42, 0.25, 1)
+		G.circle("fill", knuckle_x, y - radius * 0.34, radius * 0.14)
+		G.setColor(0.9, 0.68, 0.44, 1)
+		G.circle("fill", knuckle_x - radius * 0.02, y - radius * 0.37, radius * 0.08)
+	end
 end
 
 local function selected_index_of(options, match)
@@ -326,7 +634,7 @@ end
 
 function screen:build_settings()
 	local sw, sh, unit, gap = self.sw, self.sh, self.unit, self.gap
-	local row_h = unit * 2.1
+	local row_h = unit * 1.65
 	local list_row_h = unit * 1.65
 	local label_h = unit * 1.6
 	local root = KView:new(V.v(sw, sh - self.header_h))
@@ -344,7 +652,7 @@ function screen:build_settings()
 	local left_x = left
 	local right_x = left + col_w + col_gap
 	local control_w = col_w * 0.26
-	local control_h = row_h * 0.85
+	local control_h = row_h * 0.7
 	local label_w = col_w - control_w - gap * 2
 
 	local function section_label(x, y, text)
@@ -360,14 +668,21 @@ function screen:build_settings()
 		row.colors.background = colors.surface
 		row.shape = {
 			name = "rectangle",
-			args = {"fill", 0, 0, col_w, row_h, gap / 3, gap / 3}
+			args = {"fill", 0, 0, col_w, row_h, 0, 0}
 		}
+		row._draw_self = function(view)
+			KView._draw_self(view)
+			G.setColor_old(colors.border)
+			G.rectangle("line", 0.5, 0.5, col_w - 1, row_h - 1, 0, 0)
+		end
 
 		root:add_child(row)
 		label(row, gap, 0, label_w, row_h, text, unit * 0.78)
 
 		local control = PluginToggleButton:new(value, V.v(control_w, control_h), 11)
 
+		control.status_colors = true
+		control:_refresh()
 		control.pos = V.v(col_w - control_w - gap, (row_h - control_h) / 2)
 		control.on_change = function(_, new_value)
 			on_change(new_value)
@@ -464,6 +779,9 @@ function screen:build_settings()
 	y = toggle_line(right_x, y, _("LAUNCHER_SKIP"), launch_options.skip_settings, function(value)
 		launch_options.skip_settings = value
 	end)
+
+	local action_y = root.size.y - gap * 2 - unit * 2.9
+	self:add_action_buttons(root, action_y, "settings")
 end
 
 function screen:build_slots()
@@ -479,6 +797,7 @@ function screen:build_slots()
 	local left = gap * 1.5
 	local label_h = unit * 1.8
 	local row_h = unit * 2.55
+	local action_h = unit * 2.9
 
 	local function list_slot_indices()
 		local indices = {}
@@ -510,7 +829,9 @@ function screen:build_slots()
 	local slot_list_y = slots_y + label_h
 	local slot_row_h = row_h
 	local indices = {}
-	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - gap * 1.5))
+	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - action_h - unit * 2.2 - gap * 2))
+
+	keep_scroll_list_state(slot_list)
 
 	slot_list.pos = V.v(left, slot_list_y)
 	slot_list.drag_scroll_threshold = gap / 2
@@ -569,9 +890,9 @@ function screen:build_slots()
 
 				local center_y = slot_row_h / 2
 
-				draw_star(col_star, center_y, unit / 3)
-				draw_shield(col_heroic, center_y, unit / 3)
-				draw_iron(col_iron, center_y, unit / 3)
+				draw_star(col_star, center_y, unit / 2.5)
+				draw_shield(col_heroic, center_y, unit / 2.5)
+				draw_iron(col_iron, center_y, unit / 2.5)
 			end
 
 			slot_list:add_row(row)
@@ -631,7 +952,8 @@ function screen:build_slots()
 		local new_row = PluginActionButton:new(_("LAUNCHER_SLOT_NEW"), V.v(slot_row_w, slot_row_h))
 
 		new_row.shape.args = {"fill", 0, 0, slot_row_w, slot_row_h, 0, 0}
-		new_row.default_background = colors.border
+		new_row.default_background = colors.surface
+		new_row.border_color = colors.border
 
 		new_row:_refresh()
 
@@ -649,6 +971,10 @@ function screen:build_slots()
 	end
 
 	rebuild_slots()
+
+	local action_y = root.size.y - gap * 2 - action_h
+
+	self:add_action_buttons(root, action_y, "slots")
 end
 
 function screen:init(params, recovery, done_callback, map, page)
@@ -714,6 +1040,7 @@ function screen:destroy()
 
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
 	self.header, self.status, self.page = nil, nil, nil
+	self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
 end
@@ -723,12 +1050,12 @@ function screen:finish(restarting)
 	local index = self.selected_slot_idx
 
 	if not storage:load_slot(index) and not storage:create_slot(index) then
-		self.status.text = _("LAUNCHER_WRITE_FAILED")
+		self.status_labels.settings.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.status.text, 0)
+			self.plugin_manager:_set_status(self.status_labels.settings.text, 0)
 		else
-			self:show_page("home")
+			self:show_page("settings")
 		end
 
 		return false
@@ -737,12 +1064,12 @@ function screen:finish(restarting)
 	params.last_slot_idx = index
 
 	if not storage:save_settings(params) then
-		self.status.text = _("LAUNCHER_WRITE_FAILED")
+		self.status_labels.settings.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.status.text, 0)
+			self.plugin_manager:_set_status(self.status_labels.settings.text, 0)
 		else
-			self:show_page("home")
+			self:show_page("settings")
 		end
 
 		return false
@@ -829,6 +1156,7 @@ function screen:update(dt)
 		self.window:destroy()
 
 		self.window, self.plugin_manager, self.page = nil, nil, nil
+		self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
 
 		self:resize()
 		self:build()
@@ -848,20 +1176,46 @@ function screen:draw()
 end
 
 function screen:keypressed(key, isrepeat)
-	if self.page == "plugins" then
-		if key == "f3" and not isrepeat and self.runtime then
-			self:show_page("home")
+	if self._config_confirm and not self._config_confirm.hidden then
+		if key == "escape" and not isrepeat then
+			self._config_confirm.hidden = true
+			self._pending_exit = nil
+			self._pending_page = nil
+		end
 
-			if self.page == "home" then
+		return
+	end
+
+	if self.page == "plugins" then
+		if key == "escape" and not isrepeat then
+			if self:plugin_manager_has_modal() then
+				self.plugin_manager:keypressed(key, isrepeat)
+			else
+				self:request_exit()
+			end
+		elseif key == "f3" and not isrepeat and self.runtime then
+			self:show_page("settings")
+
+			if self.page == "settings" then
 				self.starting = "play"
 			end
 		else
 			self.plugin_manager:keypressed(key, isrepeat)
 		end
-	elseif not isrepeat and (key == "f3" or key == "escape") and self.runtime then
+	elseif self.overlays[self.page] then
+		if key == "escape" and not isrepeat then
+			self:request_exit()
+
+			return
+		end
+
+		self.window:keypressed(key, isrepeat)
+	elseif not isrepeat and key == "escape" then
+		self:request_exit()
+	elseif not isrepeat and key == "f3" and self.runtime then
 		self.starting = "play"
 	elseif not self.window:keypressed(key, isrepeat) then
-		if key == "return" and not isrepeat and self.page == "home" then
+		if key == "return" and not isrepeat and self.page == "settings" then
 			self.starting = "play"
 		elseif key == "tab" or key == "left" or key == "right" or key == "up" or key == "down" then
 			local window = self.window
