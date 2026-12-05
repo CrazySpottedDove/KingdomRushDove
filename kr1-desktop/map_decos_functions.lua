@@ -1,6 +1,8 @@
 -- chunkname: @./kr1-desktop/map_decos_functions.lua
 local km = require("lib.klua.macros")
 local V = require("lib.klua.vector")
+local G = love.graphics
+local I = require("lib.klove.image_db")
 local v = V.v
 local deco_fn = {}
 
@@ -586,6 +588,36 @@ function deco_fn.kr4_map_status.prepare(this)
 	else
 		kr4_map_set_animation(this, data.default_animation, data.default_loop)
 	end
+end
+
+deco_fn.kr4_map_snow = {}
+
+function deco_fn.kr4_map_snow.prepare(this)
+	local frame = I:s("snow_particle")
+	local snow = G.newParticleSystem(I:i(frame.atlas), 448)
+	local area = this.ctx.data.area
+
+	snow:setQuads(frame.quad)
+	snow:setOffset(frame.size[0] * 0.5, frame.size[1] * 0.5)
+	snow:setEmissionArea("uniform", area.x, area.y)
+	snow:setEmissionRate(30)
+	snow:setParticleLifetime(5, 9)
+	snow:setDirection(math.pi * 0.36)
+	snow:setSpread(math.pi * 0.18)
+	snow:setSpeed(12, 27)
+	snow:setSizes(0.96 * frame.ref_scale, 0.68 * frame.ref_scale)
+	snow:setSizeVariation(0.4)
+	snow:setColors(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.95, 1, 1, 1, 0)
+	snow:update(9)
+	this.snow = snow
+end
+
+function deco_fn.kr4_map_snow.update(this, dt)
+	this.snow:update(dt)
+end
+
+function deco_fn.kr4_map_snow._draw_self(this)
+	G.draw(this.snow)
 end
 
 deco_fn.md_ft_mountain = {}
