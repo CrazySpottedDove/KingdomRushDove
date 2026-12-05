@@ -109,16 +109,15 @@ MANUAL_EXCLUDES=(
     "https.so"
     "all/librender_sort.so"
 )
-EXCLUDE_ARGS=()
-while IFS= read -r arg; do
-    EXCLUDE_ARGS+=("$arg")
-done < <(gitignore_excludes)
-rsync -a "${EXCLUDE_ARGS[@]}" ./ "$DEST_DIR/"
-
 COMMIT_HASH="$(git rev-parse --verify --quiet "$PACKAGE_BRANCH")"
 if [ -z "$COMMIT_HASH" ]; then
     echo "ERROR: 本地没有 $PACKAGE_BRANCH 分支，无法写入 current_version_commit_hash.txt" >&2
     exit 1
+fi
+if [ "$PACKAGE_BRANCH" = "master" ]; then
+    stage_package "$DEST_DIR" "$COMMIT_HASH"
+else
+    stage_package "$DEST_DIR" ""
 fi
 printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
 cat > "$DEST_DIR/build_info.lua" <<EOF

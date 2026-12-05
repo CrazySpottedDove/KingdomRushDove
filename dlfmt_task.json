@@ -4,12 +4,6 @@
 			"type": "format",
 			"directory": ".",
 			"exclude": [
-				"_assets/kr1-desktop/sounds",
-				"_assets/kr1-desktop/pixel_art",
-				"kr1/data/exoskeletons",
-				"kr1-desktop/data",
-				"all-desktop/data",
-				"dove_modules/data",
 				".versions",
 				".images",
 				".git",
@@ -17,62 +11,8 @@
 				".codewhale",
 				".vscode",
 				"love_env",
-				"tmp",
-				"kr1/generations/kr1/data",
-				"kr1/generations/kr2/data",
-				"kr1/generations/kr3/data",
-				"kr1/generations/kr4/data",
-				"kr1/generations/kr5/data",
-				"kr1/generations/kr6/data"
+				"tmp"
 			]
-		},
-		{
-			"type": "compress",
-			"directory": "dove_modules/data"
-		},
-		{
-			"type": "compress",
-			"directory": "_assets/kr1-desktop/sounds"
-		},
-		{
-			"type": "compress",
-			"directory": "_assets/kr1-desktop/pixel_art"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/data/exoskeletons"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr1/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr2/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr3/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr4/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr5/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1/generations/kr6/data"
-		},
-		{
-			"type": "compress",
-			"directory": "kr1-desktop/data"
-		},
-		{
-			"type": "compress",
-			"directory": "all-desktop/data"
 		}
 	],
 	"params": {

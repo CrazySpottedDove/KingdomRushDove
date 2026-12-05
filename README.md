@@ -130,7 +130,9 @@ server  ssh://dove@10.112.99.5:60001/srv/git/KingdomRushDove.git (push)
 
 本项目使用专有 vscode 插件 `dlfmt` 格式化。在提交更改前，请右键
 `dlfmt_task.json`，选择使用
-`dlfmt: 运行 JSON 任务`，以保证整个项目格式一致，且压缩了必要的数据资源。
+`dlfmt: 运行 JSON 任务`，统一开发源码格式。
+`make package` 在临时目录按 `makefiles/dlfmt_release_task.json` 压缩 Lua，
+并将结果写入 `master`。正式安装包从 `master` 取这些 Lua 文件。
 
 ## 文本输入（textinput / IME）规范
 

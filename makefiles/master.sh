@@ -1,5 +1,5 @@
 #!/bin/bash
-# 将开发分支投影为 master：master 只保留“编译产物”，剔除仅源码文件
+# 将开发分支投影为 master：压缩发布用 Lua，剔除已有编译产物的源码
 # （源码清单由 makefiles/gen_release_source_paths.sh 生成）。
 #
 # 采用 git read-tree 快照而非 merge：因为 merge 会把开发分支的源码重新带回 master，
@@ -13,175 +13,182 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-# 安全闸：read-tree -u --reset 会丢弃工作区改动，必须先提交
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-	echo "错误: 工作区有未提交的改动。请先 make add && make commit 再执行。" >&2
-	exit 1
-fi
-
 # 源分支：优先环境变量，其次 makefiles/.branch，最后回退 dev
 SOURCE_BRANCH="${SOURCE_BRANCH:-$(cat makefiles/.branch 2>/dev/null || true)}"
 if [ -z "$SOURCE_BRANCH" ] || ! git show-ref --verify --quiet "refs/heads/$SOURCE_BRANCH"; then
 	SOURCE_BRANCH="dev"
 fi
 
-MANIFEST="makefiles/.release_source_paths"
-MANIFEST_TMP="$(mktemp)"
-TMP_INDEX="$(mktemp)"
-trap 'rm -f "$MANIFEST_TMP" "$TMP_INDEX"' EXIT
-rm -f "$TMP_INDEX"
+REPO_ROOT="$PWD"
+REPO_GIT_DIR="$(git rev-parse --absolute-git-dir)"
+source makefiles/_excludes.sh
+RELEASE_CONFIG="$REPO_ROOT/makefiles/dlfmt_release_task.json"
+TMP_ROOT="$(mktemp -d)"
+trap 'rm -rf "$TMP_ROOT"' EXIT
+MANIFEST_TMP="$TMP_ROOT/source_paths"
+TMP_INDEX="$TMP_ROOT/index"
+MASTER_HEAD="$(git rev-parse --verify refs/heads/master)"
+MASTER_TREE="$(git rev-parse "$MASTER_HEAD^{tree}")"
+SOURCE_HEAD="$(git rev-parse --verify "refs/heads/$SOURCE_BRANCH")"
+if git cat-file -e "$SOURCE_HEAD:makefiles/dlfmt_release_task.json" 2>/dev/null; then
+	RELEASE_CONFIG="$TMP_ROOT/release.json"
+	git show "$SOURCE_HEAD:makefiles/dlfmt_release_task.json" > "$RELEASE_CONFIG"
+fi
+BASE_CONFIG="$RELEASE_CONFIG"
+if git cat-file -e "$MASTER_HEAD:makefiles/dlfmt_release_task.json" 2>/dev/null; then
+	BASE_CONFIG="$TMP_ROOT/previous-release.json"
+	git show "$MASTER_HEAD:makefiles/dlfmt_release_task.json" > "$BASE_CONFIG"
+fi
+BASE_DIRS="$(release_lua_directories "$BASE_CONFIG")"
+BASE_EXCLUDES=()
+while IFS= read -r dir; do
+	BASE_EXCLUDES+=(":(exclude,glob)$dir/**/*.lua")
+done <<< "$BASE_DIRS"
 
-# master 投影额外排除的开发文档（不属于“仅源码”清单）
-MASTER_EXCLUDE_FILES=()
+if git worktree list --porcelain | rg -Fx 'branch refs/heads/master' >/dev/null; then
+	echo "错误: 请先退出已检出 master 的工作区。" >&2
+	exit 1
+fi
 
 echo "源分支: $SOURCE_BRANCH"
+git push origin "$SOURCE_HEAD:refs/heads/$SOURCE_BRANCH"
 
-# 1) 同步并推送源分支
-git checkout "$SOURCE_BRANCH"
-git push origin "$SOURCE_BRANCH"
+projection_tree() (
+	set -e
+	local ref="$1" config="$2" stage dirs dir
+	local -a paths=()
+	export GIT_INDEX_FILE="$TMP_INDEX"
 
-# 某个提交投影到 master 后的 tree id（临时索引，只读，不碰工作区）
-# 用法: projection_tree <提交> <仅源码清单>
-projection_tree() {
-	local ref="$1" manifest="$2"
-
-	rm -f "$TMP_INDEX"
-	GIT_INDEX_FILE="$TMP_INDEX" git read-tree "$ref"
-
-	if [ -s "$manifest" ]; then
-		GIT_INDEX_FILE="$TMP_INDEX" git rm --cached -r -q -f --ignore-unmatch --pathspec-from-file="$manifest"
+	git read-tree --empty || return
+	git read-tree "$ref" || return
+	bash makefiles/gen_release_source_paths.sh "$ref" > "$MANIFEST_TMP" || return
+	if [ -s "$MANIFEST_TMP" ]; then
+		git update-index --force-remove --stdin < "$MANIFEST_TMP" || return
 	fi
 
-	for extra in "${MASTER_EXCLUDE_FILES[@]}"; do
-		GIT_INDEX_FILE="$TMP_INDEX" git rm --cached -q -f --ignore-unmatch -- "$extra"
-	done
+	if [ -n "$config" ]; then
+		dirs="$(release_lua_directories "$config")" || return
+		while IFS= read -r dir; do
+			paths+=(":(glob)$dir/**/*.lua")
+		done <<< "$dirs"
+		git ls-files -z -- "${paths[@]}" > "$TMP_ROOT/lua_paths" || return
+		if [ -s "$TMP_ROOT/lua_paths" ]; then
+			stage="$(mktemp -d "$TMP_ROOT/stage.XXXXXX")" || return
+			while IFS= read -r dir; do
+				mkdir -p "$stage/$dir" || return
+			done <<< "$dirs"
+			git checkout-index --prefix="$stage/" -z --stdin < "$TMP_ROOT/lua_paths" || return
+			(cd "$stage" && dlfmt --json-task "$config") >&2 || return
+			(cd "$stage" && git --git-dir="$REPO_GIT_DIR" --work-tree=. --literal-pathspecs add \
+				--pathspec-from-file="$TMP_ROOT/lua_paths" --pathspec-file-nul) || return
+			rm -rf "$stage" || return
+		fi
+	fi
 
-	GIT_INDEX_FILE="$TMP_INDEX" git write-tree
+	git write-tree
+)
+
+matches_projection() {
+	local commit="$1" tree
+	tree="$(projection_tree "$commit" "")" || return 2
+	if [ "$tree" = "$MASTER_TREE" ]; then
+		return
+	fi
+	if git diff --quiet "$tree" "$MASTER_TREE" -- . "${BASE_EXCLUDES[@]}"; then
+		tree="$(projection_tree "$commit" "$BASE_CONFIG")" || return 2
+		[ "$tree" = "$MASTER_TREE" ]
+	else
+		return 1
+	fi
 }
 
-# 找到 master HEAD 对应的源分支提交
-#   1) master 与源分支仍共享历史时，master HEAD 本身就是源分支提交；
-#   2) 否则按“提交信息 + 作者日期 + 投影树”匹配；
-#   3) 兜底：从源分支 HEAD 往回找第一个投影树等于 master HEAD 树的提交。
 resolve_base_commit() {
-	local master_subject master_date master_tree commit subject date checked
+	local master_subject master_date commit subject date checked
+	local -a candidates=()
 
-	if git merge-base --is-ancestor master "$SOURCE_BRANCH"; then
-		git rev-parse master
-
-		return 0
+	if git merge-base --is-ancestor "$MASTER_HEAD" "$SOURCE_HEAD"; then
+		printf '%s\n' "$MASTER_HEAD"
+		return
 	fi
 
-	master_subject="$(git log -1 --format=%s master)"
-	master_date="$(git log -1 --format=%aI master)"
-	master_tree="$(git rev-parse master^{tree})"
+	master_subject="$(git log -1 --format=%s "$MASTER_HEAD")"
+	master_date="$(git log -1 --format=%aI "$MASTER_HEAD")"
 
-	while IFS=$'\t' read -r commit subject date; do
-		if [ "$subject" = "$master_subject" ] && [ "$date" = "$master_date" ]; then
-			bash makefiles/gen_release_source_paths.sh "$commit" > "$MANIFEST_TMP"
-
-			if [ "$(projection_tree "$commit" "$MANIFEST_TMP")" = "$master_tree" ]; then
-				printf '%s\n' "$commit"
-
-				return 0
-			fi
-		fi
-	done < <(git log --format=$'%H\t%s\t%aI' "$SOURCE_BRANCH")
-
-	# 作者日期被改过等情况：只按“提交信息 + 投影树”匹配
-	while IFS=$'\t' read -r commit subject; do
+	while IFS=$'\t' read -r commit date subject; do
 		if [ "$subject" = "$master_subject" ]; then
-			bash makefiles/gen_release_source_paths.sh "$commit" > "$MANIFEST_TMP"
-
-			if [ "$(projection_tree "$commit" "$MANIFEST_TMP")" = "$master_tree" ]; then
-				printf '%s\n' "$commit"
-
-				return 0
+			if [ "$date" = "$master_date" ]; then
+				if matches_projection "$commit"; then
+					printf '%s\n' "$commit"
+					return
+				elif [ "$?" -ne 1 ]; then
+					return 1
+				fi
+			else
+				candidates+=("$commit")
 			fi
 		fi
-	done < <(git log --format=$'%H\t%s' "$SOURCE_BRANCH")
+	done < <(git log --format=$'%H\t%aI\t%s' "$SOURCE_HEAD")
 
-	# 兜底：从源分支 HEAD 往回找第一个投影树等于 master HEAD 树的提交
+	for commit in "${candidates[@]}"; do
+		if matches_projection "$commit"; then
+			printf '%s\n' "$commit"
+			return
+		elif [ "$?" -ne 1 ]; then
+			return 1
+		fi
+	done
+
 	checked=0
-
 	while IFS= read -r commit; do
 		checked=$((checked + 1))
-
 		if [ "$checked" -gt 300 ]; then
 			break
 		fi
-
-		bash makefiles/gen_release_source_paths.sh "$commit" > "$MANIFEST_TMP"
-
-		if [ "$(projection_tree "$commit" "$MANIFEST_TMP")" = "$master_tree" ]; then
+		if matches_projection "$commit"; then
 			printf '%s\n' "$commit"
-
-			return 0
+			return
+		elif [ "$?" -ne 1 ]; then
+			return 1
 		fi
-	done < <(git log --format='%H' "$SOURCE_BRANCH")
+	done < <(git rev-list "$SOURCE_HEAD")
 
 	return 1
 }
 
-if ! git show-ref --verify --quiet refs/heads/master; then
-	echo "错误: 本地没有 master 分支。请先同步远端 master（如 git checkout -b master origin/master）再打包。" >&2
-	exit 1
-fi
-
-git checkout master
-
 if ! BASE_COMMIT="$(resolve_base_commit)"; then
 	echo "错误: 无法确定 master HEAD 对应的源分支提交。" >&2
-	echo "      master HEAD: $(git log -1 --format='%h %s' master)" >&2
+	echo "      master HEAD: $(git log -1 --format='%h %s' "$MASTER_HEAD")" >&2
 	exit 1
 fi
 
 echo "上次已投影的开发提交: $(git log -1 --format='%h %s' "$BASE_COMMIT")"
 
-# 2) 逐条投影新的开发提交
-bash makefiles/gen_release_source_paths.sh "$BASE_COMMIT" > "$MANIFEST_TMP"
-
-REPLAY_LIST=""
-
-# 极端情况：master 仍直接跟着 dev（树里还有源码），base 本身也要投影一次
-if [ "$(projection_tree "$BASE_COMMIT" "$MANIFEST_TMP")" != "$(git rev-parse master^{tree})" ]; then
-	REPLAY_LIST="$BASE_COMMIT"$'\n'
+BASE_TREE="$(projection_tree "$BASE_COMMIT" "$RELEASE_CONFIG")"
+REPLAY_LIST="$(git rev-list --reverse --topo-order "$BASE_COMMIT..$SOURCE_HEAD")"
+if [ "$BASE_TREE" != "$MASTER_TREE" ]; then
+	REPLAY_LIST="$BASE_COMMIT"$'\n'"$REPLAY_LIST"
 fi
 
-REPLAY_LIST+="$(git rev-list --reverse --topo-order "$BASE_COMMIT..$SOURCE_BRANCH")"
-
+NEXT_HEAD="$MASTER_HEAD"
 REPLAY_COUNT=0
-
 while IFS= read -r commit; do
 	[ -n "$commit" ] || continue
 
-	# 该提交自己的仅源码清单（编译产物在不同提交上可能不同）
-	bash makefiles/gen_release_source_paths.sh "$commit" > "$MANIFEST_TMP"
-
-	# 让工作区与索引精确等于该提交的树（同时处理新增、修改与删除）
-	git read-tree -u --reset "$commit"
-
-	# 从索引与工作区移除仅源码文件（-f 必需：源码相对上一次快照可能是“新增但已暂存”）
-	if [ -s "$MANIFEST_TMP" ]; then
-		git rm -r -q -f --ignore-unmatch --pathspec-from-file="$MANIFEST_TMP"
+	if [ "$commit" = "$BASE_COMMIT" ]; then
+		tree="$BASE_TREE"
+	else
+		tree="$(projection_tree "$commit" "$RELEASE_CONFIG")"
 	fi
 
-	for extra in "${MASTER_EXCLUDE_FILES[@]}"; do
-		git rm -q -f --ignore-unmatch -- "$extra"
-	done
-
-	AUTHOR="$(git log -1 --format='%an <%ae>' "$commit")"
-	DATE="$(git log -1 --format=%aI "$commit")"
-
-	# --allow-empty: 只有源码改动的提交投影后树不变，仍需保留提交信息
-	git log -1 --format=%B "$commit" | git commit -q --allow-empty --allow-empty-message --cleanup=verbatim --author="$AUTHOR" --date="$DATE" -F -
-
+	NEXT_HEAD="$(git cat-file commit "$commit" | sed '1,/^$/d' | \
+		GIT_AUTHOR_NAME="$(git show -s --format=%an "$commit")" \
+		GIT_AUTHOR_EMAIL="$(git show -s --format=%ae "$commit")" \
+		GIT_AUTHOR_DATE="$(git show -s --format=%aI "$commit")" \
+		git commit-tree "$tree" -p "$NEXT_HEAD")"
 	REPLAY_COUNT=$((REPLAY_COUNT + 1))
 done <<< "$REPLAY_LIST"
 
-# 3) 记录最终仅源码清单（打包排除规则用，见 makefiles/_excludes.sh）
-bash makefiles/gen_release_source_paths.sh "$SOURCE_BRANCH" > "$MANIFEST"
-
+git update-ref refs/heads/master "$NEXT_HEAD" "$MASTER_HEAD"
 if [ "$REPLAY_COUNT" -eq 0 ]; then
 	echo "master 已与 $SOURCE_BRANCH 对齐，无需新增提交。"
 else
