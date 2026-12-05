@@ -184,7 +184,7 @@ function ChangelogView:_build_ui(rs, unit, gap, inset, panel_w, panel_h, title_h
 	self.scroll_list = KScrollList:new(V.v(panel_w - 2 * inset, scroll_h))
 
 	self.scroll_list.pos = V.v(inset, list_top)
-	self.scroll_list.drag_scroll_threshold = IS_ANDROID and 20 or 6
+	self.scroll_list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
 	self.scroll_list.scroll_amount = 60
 	self.scroll_list.colors.scroller_background = {37, 38, 43, 255}
 	self.scroll_list.colors.scroller_foreground = {68, 94, 121, 255}
@@ -341,7 +341,7 @@ function ChangelogView:_show_version_picker()
 	local list = KScrollList:new(V.v(picker_w - 2 * gap, picker_h - unit * 4 - gap))
 
 	list.pos = V.v(gap, unit * 3 + gap)
-	list.drag_scroll_threshold = IS_ANDROID and 20 or 6
+	list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
 	list.scroll_amount = unit * 2
 	list.colors.scroller_background = {37, 38, 43, 255}
 	list.colors.scroller_foreground = {68, 94, 121, 255}

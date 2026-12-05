@@ -477,9 +477,14 @@ local function add_card_grid(view, opts_list, with_covers)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local card_gap = unit * 0.75
 	local min_w = unit * 13.5 / math.min(1, GGLabel.static.font_scale)
-	local card_h = PluginCard.static.body_h * rs
+	local card_h = PluginCard.get_body_h() * rs
 	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
+
+	if IS_TOUCH_UI then
+		cols = math.min(cols, 3)
+	end
+
 	local card_w = (list_w - (cols - 1) * card_gap) / cols
 	local cover_h = with_covers and card_w * 9 / 16 or 0
 
@@ -487,6 +492,11 @@ local function add_card_grid(view, opts_list, with_covers)
 		local row = KView:new(V.v(list_w, card_h + cover_h))
 
 		row.cover_h = cover_h
+		row.propagate_on_down = true
+		row.propagate_on_up = true
+		row.propagate_on_touch_down = true
+		row.propagate_on_touch_up = true
+		row.propagate_on_touch_move = true
 
 		function row:load_cards()
 			self.load_cards = nil
@@ -514,7 +524,13 @@ local function add_card_grid(view, opts_list, with_covers)
 		end
 
 		list:add_row(row)
-		list:add_row(KVirtualView:new(V.v(list_w, card_gap)))
+		local gap_row = KVirtualView:new(V.v(list_w, card_gap))
+		gap_row.propagate_on_down = true
+		gap_row.propagate_on_up = true
+		gap_row.propagate_on_touch_down = true
+		gap_row.propagate_on_touch_up = true
+		gap_row.propagate_on_touch_move = true
+		list:add_row(gap_row)
 	end
 end
 
@@ -667,7 +683,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	local rs = GGLabel.static.ref_h / REF_H
 	local panel_w, panel_h = sw, sh
-	local touch_scale = km.clamp(sw / REF_W, 1, IS_ANDROID and 1.4 or 1.3)
+	local touch_scale = km.clamp(sw / REF_W, 1, IS_TOUCH_UI and 1.4 or 1.3)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local gap = unit / 2
 	local inset = unit
@@ -676,7 +692,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._panel_h = panel_h
 	self._dl_touch_scale = touch_scale
 
-	local header_btn_h = unit * (IS_ANDROID and 2.6 or 1.85)
+	local header_btn_h = unit * (IS_TOUCH_UI and 2.6 or 1.85)
 	local header_btn_w = unit * 6
 	local pager_btn_w = unit * 5
 	local pager_btn_h = header_btn_h
@@ -1303,12 +1319,16 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	enable_row_culling(self.plugin_list)
 
 	self.plugin_list.pos = V.v(search_x, list_top_y)
-	self.plugin_list.drag_scroll_threshold = IS_ANDROID and 20 or 6
+	self.plugin_list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
 	self.plugin_list.scroll_amount = ROW_H
 	self.plugin_list.colors.scroller_background = self.back.colors.background
 	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
 
-	self.plugin_list:set_scroller_size(gap, gap / 2)
+	if IS_TOUCH_UI then
+		self.plugin_list:set_scroller_size(math.floor(unit * 1.1), math.floor(unit * 0.35))
+	else
+		self.plugin_list:set_scroller_size(gap, gap / 2)
+	end
 	self.back:add_child(self.plugin_list)
 
 	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w)
@@ -1338,7 +1358,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._confirm_dialog = KView:new(V.v(math.min(620, panel_w - 120), 180))
 	self._confirm_dialog.anchor = V.v(self._confirm_dialog.size.x / 2, self._confirm_dialog.size.y / 2)
 	self._confirm_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self._confirm_dialog.colors.background = {30, 21, 9, 235}
+	self._confirm_dialog.colors.background = {37, 38, 43, 245}
 	self._confirm_dialog.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, self._confirm_dialog.size.x, self._confirm_dialog.size.y, 12, 12}
@@ -1365,7 +1385,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	confirm_hint.font_size = 12 * rs
 	confirm_hint.text_align = "left"
 	confirm_hint.vertical_align = "middle"
-	confirm_hint.colors.text = {223, 202, 152, 255}
+	confirm_hint.colors.text = {193, 194, 197, 255}
 	confirm_hint.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
 	-- 提示文案会在 hide() 里按场景替换，长度随语言变化；fit_lines=1 保证任何译文都保持单行
 	-- （文本变化时 GGLabel:_fit_text 会按 _fitted_text 自动重新收缩字号）
@@ -1376,8 +1396,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self._confirm_hint = confirm_hint
 
-	local bw = 120
-	local bh = 30
+	local bw = IS_TOUCH_UI and 132 or 120
+	local bh = IS_TOUCH_UI and 44 or 30
 	local gap = 16
 	local row_y1 = self._confirm_dialog.size.y - bh * 2 - 16
 	local row_y2 = self._confirm_dialog.size.y - bh - 8
@@ -6883,16 +6903,16 @@ function PluginManagerView:_show_pack_confirm(opts)
 		shown_lines = shown_lines + 1 -- 追加“…等 N 行”汇总行
 	end
 
-	local line_h = 23
-	local header_h = 42
-	local btn_h = 36
+	local line_h = IS_TOUCH_UI and 28 or 23
+	local header_h = IS_TOUCH_UI and 50 or 42
+	local btn_h = IS_TOUCH_UI and 44 or 36
 	local ph = header_h + 10 + shown_lines * line_h + 10 + btn_h + 10
 
 	ph = math.max(170, math.min(ph, bh - 80))
 
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {40, 29, 10, 250}
+	panel.colors.background = {37, 38, 43, 250}
 	panel.anchor = V.v(pw / 2, ph / 2)
 	panel.pos = V.v(bw / 2, bh / 2)
 	panel.shape = {
@@ -6902,7 +6922,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 
 	layer:add_child(panel)
 
-	local title = PluginLabel:new(V.v(pw - 80, 30))
+	local title = PluginLabel:new(V.v(pw - 90, 30))
 
 	title.font_name = "h"
 	title.font_size = 15 * rs
@@ -6916,10 +6936,12 @@ function PluginManagerView:_show_pack_confirm(opts)
 
 	panel:add_child(title)
 
-	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
+	local close_size = IS_TOUCH_UI and 40 or title.size.y
+	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
 
+	close_btn._label.font_size = IS_TOUCH_UI and 20 or 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.pos = V.v(pw - 20, 21)
+	close_btn.pos = V.v(pw - 12 - close_size / 2, header_h / 2)
 
 	close_btn:set_anchor_to_center()
 
@@ -6946,7 +6968,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 		lbl.font_size = 12 * rs
 		lbl.text_align = "left"
 		lbl.vertical_align = "top"
-		lbl.colors.text = {223, 202, 152, 255}
+		lbl.colors.text = {193, 194, 197, 255}
 		lbl.text = utf8_util.sub(utf8_util.sanitize(text), 46)
 		lbl.pos = V.v(28, line_top)
 
@@ -6969,7 +6991,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 		end
 	}
 
-	local btn_w = 112
+	local btn_w = IS_TOUCH_UI and 132 or 112
 	local btn_gap = 10
 	local total_w = #buttons * btn_w + (#buttons - 1) * btn_gap
 	local x = pw - 16 - total_w
@@ -6979,6 +7001,9 @@ function PluginManagerView:_show_pack_confirm(opts)
 		local btn = PluginActionButton:new(b.text, V.v(btn_w, btn_h))
 
 		btn.pos = V.v(x, y)
+		btn.default_background = {39, 55, 73, 255}
+		btn.hover_background = {43, 87, 127, 255}
+		btn.border_color = {55, 58, 64, 255}
 
 		if b.enabled == false then
 			btn:set_enabled(false)
@@ -7370,11 +7395,16 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		enable_row_culling(list)
 
 		list.pos = V.v(x, list_top)
-		list.drag_scroll_threshold = IS_ANDROID and 20 or 6
+		list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
 		list.scroll_amount = 50
 		list.colors.scroller_background = {28, 40, 54, 200}
 		list.colors.scroller_foreground = {68, 94, 121, 255}
-		list.scroller_width = 16
+
+		if IS_TOUCH_UI then
+			list:set_scroller_size(20, 6)
+		else
+			list:set_scroller_size(16, 4)
+		end
 
 		panel:add_child(list)
 

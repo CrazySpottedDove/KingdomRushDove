@@ -4,6 +4,8 @@ GEN_WAVES_ENABLED = false
 PATH_POINTS_DISTANCE = 7
 -- 运行时平台是否为安卓
 IS_ANDROID = love.system.getOS() == "Android"
+-- 触摸布局（安卓，或开发时用 KRD_TOUCH_UI=1 在宽屏分辨率下模拟）
+IS_TOUCH_UI = IS_ANDROID or os.getenv("KRD_TOUCH_UI") == "1"
 NULL = "__NULL__"
 FPS = 30
 INT_32_MAX = 2147483647
