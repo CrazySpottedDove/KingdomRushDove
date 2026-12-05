@@ -10,6 +10,7 @@ local S = require("sound_db")
 local storage = require("all.storage")
 local json = require("lib.json")
 local persistence = require("lib.klua.persistence")
+local configer = require("dove_modules.configer")
 local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
 local markdown_view = require("dove_modules.gui.markdown_view")
@@ -718,6 +719,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local scope_btn_w = unit * 8
 	local dl_w = unit * 9
 	local dl_x = panel_w - inset - dl_w
+	local cover_btn_w = unit * 7
+	local cover_btn_x = dl_x - gap - cover_btn_w
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
 	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
@@ -829,6 +832,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._upload_pending_cover = nil
 	self._upload_pending_convert_master = false
 	self._my_plugins_only = false
+	self._show_covers = configer.plugin_manager_settings().show_covers ~= false
 
 	do
 		local dev_chunk = FS.load("developer.lua")
@@ -1055,6 +1059,17 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		self:_refresh_header_buttons()
 	end
 	self.my_plugins_btn.hidden = not self._developer_mode
+	self.cover_btn = header_btn(_("PLUGIN_MGR_BTN_COVERS_ON"), cover_btn_x, row1_y, cover_btn_w)
+	self.cover_btn.hint = _("LAUNCHER_HINT_PLUGIN_COVERS")
+	self.cover_btn.on_press = function()
+		self._show_covers = not self._show_covers
+
+		local settings = configer.plugin_manager_settings()
+
+		settings.show_covers = self._show_covers
+		configer.save("plugin_manager_settings")
+		self:_render_current_list()
+	end
 	self.dl_manager_btn = header_btn(_("PLUGIN_MGR_BTN_DOWNLOAD_MANAGER"), dl_x, row1_y, dl_w)
 	self.dl_manager_btn.on_press = function()
 		self:_toggle_dl_view()
@@ -1518,6 +1533,15 @@ end
 
 function PluginManagerView:_refresh_header_buttons()
 	self.mode_btn:set_text(self.mode == "local" and _("LAUNCHER_SOURCE_LOCAL") or _("LAUNCHER_SOURCE_STORE"))
+
+	if self._show_covers then
+		self.cover_btn:set_text(_("PLUGIN_MGR_BTN_COVERS_ON"))
+		self.cover_btn.colors.background = {36, 96, 149, 255}
+		self.cover_btn._label.colors.text = {242, 247, 252, 255}
+	else
+		self.cover_btn:set_text(_("PLUGIN_MGR_BTN_COVERS_OFF"))
+		self.cover_btn:_refresh()
+	end
 
 	if self.scope == "packs" then
 		self.scope_btn:set_text(self.mode == "local" and _("LAUNCHER_VIEW_GROUPS") or _("LAUNCHER_VIEW_PACKS"))
@@ -3522,7 +3546,7 @@ function PluginManagerView:_render_local_list()
 		::continue::
 	end
 
-	add_card_grid(self, card_opts, true)
+	add_card_grid(self, card_opts, self._show_covers)
 
 	if category_option.value == "all" and filter_option.value == "all" and not self._my_plugins_only then
 		card_opts = {}
@@ -3553,7 +3577,7 @@ function PluginManagerView:_render_local_list()
 			}
 		end
 
-		add_card_grid(self, card_opts, true)
+		add_card_grid(self, card_opts, self._show_covers)
 	end
 end
 
@@ -3637,7 +3661,7 @@ function PluginManagerView:_render_store_list()
 		::continue::
 	end
 
-	add_card_grid(self, card_opts, true)
+	add_card_grid(self, card_opts, self._show_covers)
 end
 
 function PluginManagerView:_render_current_list()
@@ -6433,7 +6457,7 @@ function PluginManagerView:_render_store_packs_list()
 		::continue::
 	end
 
-	add_card_grid(self, card_opts, true)
+	add_card_grid(self, card_opts, self._show_covers)
 end
 
 --- 开始商店整合包的「安装/重新同步」任务（下载 zip 清单 → 同步成员插件）

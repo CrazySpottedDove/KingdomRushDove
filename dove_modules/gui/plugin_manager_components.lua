@@ -697,9 +697,6 @@ function PluginCard:initialize(opts, w)
 	status_lbl.vertical_align = "middle"
 	status_lbl.colors.text = {144, 146, 150, 255}
 	local status = opts.status and opts.status ~= "" and opts.status or opts.activity or ""
-	if opts.master_off then
-		status = _("PLUGIN_MGR_NOT_RUNNING") .. "  ·  " .. status
-	end
 	fit_card_text(status_lbl, utf8_util.sanitize(status), 1)
 	status_lbl.pos = V.v(status_indent, cover_h + 91 * rs)
 	status_lbl.propagate_on_click = true
