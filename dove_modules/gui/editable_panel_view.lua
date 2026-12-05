@@ -706,7 +706,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local pad = unit
 	local w, h = sw, sh
-	local bar_h = unit * 2.2
+	local bar_h = unit * (IS_TOUCH_UI and 3 or 2.2)
 	local panel = KView:new(V.v(w, h))
 
 	self.back = panel
@@ -748,14 +748,14 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	self.data_group.focus_background = {44, 58, 75, 255}
 	self.data_group.focus_text = {116, 192, 252, 255}
 
-	self.data_group.list:set_scroller_size(unit * 0.8, 0)
+	self.data_group.list:set_scroller_size(IS_TOUCH_UI and unit * 1.1 or unit * 0.8, 0)
 
 	self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
 	self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
 
 	panel:add_child(self.data_group)
 
-	local button_w = math.min(unit * 6, (w - 4 * pad) / 3)
+	local button_w = math.min(unit * (IS_TOUCH_UI and 8 or 6), (w - 4 * pad) / 3)
 	local button_h = bar_h - pad * 0.5
 	local button_y = footer_y + (bar_h - button_h) * 0.5
 

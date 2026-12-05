@@ -333,6 +333,8 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._title = utf8_util.sanitize(title or _("MARKDOWN_UI_DETAILS"))
 
 	local panel_w, panel_h = sw, sh
+	local header_h = IS_TOUCH_UI and 58 or 44
+	local close_size = IS_TOUCH_UI and 44 or header_h * 0.7
 
 	self.colors.background = C_BG
 
@@ -342,17 +344,17 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._panel.pos = V.v(sw / 2, sh / 2)
 	self:add_child(self._panel)
 
-	local header_bg = KView:new(V.v(panel_w, 44))
+	local header_bg = KView:new(V.v(panel_w, header_h))
 	header_bg.colors.background = C_SURFACE
 	header_bg.pos = V.v(0, 0)
 	self._panel:add_child(header_bg)
 
 	local header_rule = KView:new(V.v(panel_w, 1))
 	header_rule.colors.background = C_BORDER
-	header_rule.pos = V.v(0, 43)
+	header_rule.pos = V.v(0, header_h - 1)
 	self._panel:add_child(header_rule)
 
-	local title_lbl = GGLabel:new(V.v(panel_w - 80, 44))
+	local title_lbl = GGLabel:new(V.v(panel_w - (IS_TOUCH_UI and 100 or 80), header_h))
 	title_lbl.font_name = "sans_bold"
 	title_lbl.font_size = FS_TITLE * RS
 	title_lbl.text_align = "left"
@@ -364,22 +366,22 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	title_lbl.pos = V.v(20, 0)
 	self._panel:add_child(title_lbl)
 
-	local button_size = header_bg.size.y * 0.7
-	local close_btn = PluginActionButton:new("×", V.v(button_size, button_size))
+	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
+	close_btn._label.font_size = IS_TOUCH_UI and 20 or 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.default_background = C_SURFACE
 	close_btn.hover_background = {58, 77, 98, 255}
 	close_btn.foreground = C_TEXT_BODY
 	close_btn.border_color = C_BORDER
 	close_btn:_refresh()
-	close_btn.pos = V.v(panel_w - 24, header_bg.size.y / 2)
+	close_btn.pos = V.v(panel_w - (IS_TOUCH_UI and 48 or 24), header_h / 2)
 	close_btn:set_anchor_to_center()
 	close_btn.on_press = function()
 		self:hide()
 	end
 	self._panel:add_child(close_btn)
 
-	local scroll_top = 60
+	local scroll_top = header_h + 16
 	local scroll_bottom = 20
 	local scroll_w = panel_w - 80
 	local scroll_h = panel_h - scroll_top - scroll_bottom

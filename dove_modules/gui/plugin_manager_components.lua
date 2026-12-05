@@ -428,8 +428,27 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 -- PluginCard：插件管理器 / 商店的卡片视图
 -- ─────────────────────────────────────────────
 local CARD_PAD = 12
+local CARD_TOGGLE_W = IS_TOUCH_UI and 120 or 63
+local CARD_MIN_ACTION_W = IS_TOUCH_UI and 112 or 0
 PluginCard = class("PluginCard", KView)
-PluginCard.static.body_h = 148
+
+local TOUCH_ACTION_PX = 72
+
+function PluginCard.get_action_h()
+	if not IS_TOUCH_UI then
+		return 21
+	end
+
+	return math.max(46, TOUCH_ACTION_PX / GGLabel.static.font_scale)
+end
+
+function PluginCard.get_body_h()
+	if not IS_TOUCH_UI then
+		return 148
+	end
+
+	return 112 + PluginCard.get_action_h() + 24
+end
 
 local function open_plugin_config(opts)
 	local config_path = plugin_paths.plugin_config_path(opts.plugin_data.config.entry)
@@ -519,7 +538,7 @@ end
 function PluginCard:initialize(opts, w)
 	local rs = GGLabel.static.ref_h / REF_H
 	local cover_h = opts.cover_h or 0
-	local h = PluginCard.static.body_h * rs + cover_h
+	local h = PluginCard.get_body_h() * rs + cover_h
 	local pad = CARD_PAD * rs
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
@@ -535,7 +554,10 @@ function PluginCard:initialize(opts, w)
 		args = {"fill", 0, 0, w, h, 10 * rs, 10 * rs}
 	}
 	if opts.on_open then
-		self.on_click = function()
+		self.on_click = function(_, _, _, _, _, moved)
+			if moved then
+				return
+			end
 			S:queue("GUIButtonCommon")
 			opts.on_open()
 		end
@@ -620,9 +642,12 @@ function PluginCard:initialize(opts, w)
 		local chip_h = meta_lbl.size.y
 		local scale = GGLabel.static.font_scale
 		local chip_w = math.min((w - 2 * pad) / 3, small_font:getWidth(opts.category) / scale + meta_padding * 2)
-		meta_lbl.text_size.x = math.min(w - 2 * pad - chip_w - meta_padding, small_font:getWidth(meta) / scale + rs)
+		local meta_text_w = small_font:getWidth(meta) / scale
+		local meta_avail_w = math.max(1, w - 2 * pad - chip_w - meta_padding)
+		-- 留出余量，避免宽度刚好等于文字宽度时被 G.printf 在最后一个字符处换行
+		meta_lbl.text_size.x = math.min(meta_avail_w, meta_text_w + pad)
 		local chip = KView:new(V.v(chip_w, chip_h))
-		chip.pos = V.v(pad + meta_lbl.text_size.x + meta_padding, cover_h + 32 * rs)
+		chip.pos = V.v(pad + math.min(meta_text_w, meta_avail_w) + meta_padding, cover_h + 32 * rs)
 		chip.colors.background = {28, 49, 80, 255}
 		chip.shape = {
 			name = "rectangle",
@@ -696,13 +721,13 @@ function PluginCard:initialize(opts, w)
 	end
 	self:add_child(footer)
 
-	local action_h = 21 * rs
+	local action_h = PluginCard.get_action_h() * rs
 	local action_y = cover_h + 119 * rs
 	local action_right = w - pad
 	local action_gap = pad / 3
 	if opts.show_toggle then
-		local toggle_w = 63 * rs
-		local toggle = PluginToggleButton:new(opts.enabled ~= false, V.v(toggle_w, action_h), 12)
+		local toggle_w = CARD_TOGGLE_W * rs
+		local toggle = PluginToggleButton:new(opts.enabled ~= false, V.v(toggle_w, action_h), IS_TOUCH_UI and 15 or 12)
 		toggle._label.font_name = "sans"
 		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
 		toggle.pos = V.v(action_right - toggle_w, action_y)
@@ -730,11 +755,12 @@ function PluginCard:initialize(opts, w)
 		actions[#actions + 1] = action
 	end
 
-	local action_font = F:f("sans", 13 * rs)
+	local action_font_size = IS_TOUCH_UI and 16 or 13
+	local action_font = F:f("sans", action_font_size * rs)
 	local total_width = 0
 	local widths = {}
 	for index, action in ipairs(actions) do
-		local width = action_font:getWidth(action.text) + pad
+		local width = math.max(action_font:getWidth(action.text) + pad, CARD_MIN_ACTION_W * rs)
 		widths[index] = width
 		total_width = total_width + width + action_gap
 	end
@@ -746,6 +772,7 @@ function PluginCard:initialize(opts, w)
 		local btn = PluginActionButton:new(action.text, V.v(bw, action_h))
 		btn.pos = V.v(x, action_y)
 		btn._label.font_name = "sans"
+		btn._label.font_size = action_font_size * rs
 		btn.default_background = {37, 38, 43, 255}
 		btn.hover_background = {44, 58, 75, 255}
 		btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
@@ -755,6 +782,23 @@ function PluginCard:initialize(opts, w)
 		btn.on_press = action.on_press
 		self:add_child(btn)
 		x = x + bw + action_gap
+	end
+
+	for _, child in ipairs(self.children) do
+		local stack = {child}
+
+		while #stack > 0 do
+			local view = table.remove(stack)
+			view.propagate_on_down = true
+			view.propagate_on_up = true
+			view.propagate_on_touch_down = true
+			view.propagate_on_touch_up = true
+			view.propagate_on_touch_move = true
+
+			for _, nested in ipairs(view.children or {}) do
+				stack[#stack + 1] = nested
+			end
+		end
 	end
 
 	if self.toggle then

@@ -317,7 +317,7 @@ local function load_launcher()
 		main.skip_plugins = false
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		loader:load_next()
-	end, nil, "settings")
+	end, nil, os.getenv("KRD_START_PAGE") or "settings")
 	main.handler = launcher
 end
 
@@ -381,6 +381,15 @@ end
 
 local function load(arg)
 	local w, h = love.window.getDesktopDimensions()
+	local test_res = os.getenv("KRD_TEST_RESOLUTION")
+
+	if test_res then
+		local tw, th = test_res:match("^(%d+)x(%d+)$")
+
+		if tw then
+			w, h = tonumber(tw), tonumber(th)
+		end
+	end
 
 	-- 测试模式（-test）：这里再 setMode 会把 conf.lua 建好的不可见窗口重新显示出来，
 	-- 抢走正在全屏游玩的本体的焦点。所以保留 conf.lua 创建的那个不可见窗口。
