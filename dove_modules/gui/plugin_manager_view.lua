@@ -540,7 +540,7 @@ end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
 
-function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart)
+function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart, on_play)
 	PopUpView.initialize(self, V.v(sw, sh))
 	self._controller = controller
 	self._sw = sw
@@ -549,6 +549,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.on_closed = on_closed
 	self.runtime = runtime
 	self.on_restart = on_restart
+	self.on_play = on_play
 	self._restart_required = false
 	local rs = GGLabel.static.ref_h / REF_H
 	local panel_w, panel_h = sw, sh
@@ -582,7 +583,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local dl_x = panel_w - inset - dl_w
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
-	local title_w = math.max(title_font:getWidth(_("PLUGIN_MGR_TITLE")), title_font:getWidth(_("PLUGIN_MGR_STORE_TITLE"))) + gap * 2
+	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
 	local mode_x = title_x + title_w + gap
 	local scope_x = mode_x + mode_btn_w + gap
 	local toggle_x = scope_x + scope_btn_w + gap
@@ -599,6 +600,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local search_w = sort_x - gap - search_x
 	local apply_w = unit * 8
 	local apply_x = panel_w - inset - apply_w
+	local launch_w = unit * 10
+	local launch_x = apply_x - gap - launch_w
 	local pager_w = pager_btn_w * 2 + pager_page_w + 2 * gap
 	local prev_x = (panel_w - pager_w) / 2
 	local page_x = prev_x + pager_btn_w + gap
@@ -726,6 +729,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.header_title = header
 
 	self.global_toggle = PluginToggleButton:new(false, V.v(global_toggle_w, global_toggle_h), 13)
+	self.global_toggle.status_colors = true
 	self.global_toggle.pos = V.v(toggle_x, row1_y)
 	self.global_toggle.hint = _("LAUNCHER_HINT_PLUGIN_MASTER")
 	self.global_toggle.on_change = function(_, v)
@@ -742,7 +746,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		btn.pos = V.v(x, y)
 		btn._label.font_name = "sans"
 		btn.default_background = {37, 38, 43, 255}
-		btn.hover_background = {42, 43, 49, 255}
+		btn.hover_background = {58, 77, 98, 255}
 		btn.foreground = {193, 194, 197, 255}
 		btn.border_color = {55, 58, 64, 255}
 		btn:_refresh()
@@ -1103,6 +1107,19 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		self:apply()
 	end
 
+	local launch_text = self.runtime and _("PLUGIN_MGR_BTN_APPLY_AND_RESUME") or _("PLUGIN_MGR_BTN_APPLY_AND_PLAY")
+	self._launch_btn = header_btn(launch_text, launch_x, footer_y, launch_w)
+	self._launch_btn.default_background = {36, 96, 149, 255}
+	self._launch_btn.hover_background = {52, 124, 182, 255}
+	self._launch_btn.foreground = {255, 255, 255, 255}
+	self._launch_btn:_refresh()
+	self._launch_btn.hint = self.runtime and _("LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME") or _("LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY")
+	self._launch_btn.on_press = function()
+		if self:apply() then
+			self.on_play()
+		end
+	end
+
 	-- 未保存修改确认对话框
 	-- 宽度 480 是给中文量的（提示行「已卸载或更新正在运行的插件，退出必须重启游戏：」约 466 单位），
 	-- 英文同义句约 673 单位会折行，这里放宽到 620（与删除分组确认弹层一致）再配合 fit_lines 兜底。
@@ -1219,6 +1236,29 @@ function PluginManagerView:set_mode(mode)
 	end
 end
 
+function PluginManagerView:_has_pending_changes()
+	return self:_check_unsaved() or self:_has_disk_changes()
+end
+
+function PluginManagerView:_refresh_apply_buttons()
+	local pending = not self:task_running() and self:_has_pending_changes()
+	if pending then
+		self._apply_btn.default_background = {166, 108, 28, 255}
+		self._apply_btn.hover_background = {208, 146, 46, 255}
+		self._apply_btn.foreground = {255, 248, 232, 255}
+		self._apply_btn.border_color = {232, 178, 82, 255}
+		self._apply_btn:set_text(_("PLUGIN_MGR_BTN_APPLY_DIRTY"))
+	else
+		self._apply_btn.default_background = {37, 38, 43, 255}
+		self._apply_btn.hover_background = {58, 77, 98, 255}
+		self._apply_btn.foreground = {193, 194, 197, 255}
+		self._apply_btn.border_color = {55, 58, 64, 255}
+		self._apply_btn:set_text(_("PLUGIN_MGR_BTN_APPLY"))
+	end
+	self._apply_btn:set_enabled(pending)
+	self._launch_btn:set_enabled(not self:task_running())
+end
+
 function PluginManagerView:_refresh_header_buttons()
 	self.mode_btn:set_text(self.mode == "local" and _("LAUNCHER_SOURCE_LOCAL") or _("LAUNCHER_SOURCE_STORE"))
 	if self.scope == "packs" then
@@ -1238,16 +1278,12 @@ function PluginManagerView:_refresh_header_buttons()
 	end
 	local in_store = self.mode == "store"
 	local in_packs = self.scope == "packs"
-	self.header_title.text = _(in_store and "PLUGIN_MGR_STORE_TITLE" or "PLUGIN_MGR_TITLE")
-	self.global_toggle.hidden = in_store
+	self.header_title.text = _("PLUGIN_MGR_TITLE")
 	-- 只看未安装只对插件商店有意义（整合包商店不落本地记录，无“已装”概念）
 	self.uninstalled_btn.hidden = not in_store or in_packs
 	-- 搜索框常驻：商店模式搜索远端，本地模式过滤本地
 	local task_running = self._active_task ~= nil
-	local apply_blocked = self:task_running()
-	if self._apply_btn then
-		self._apply_btn:set_enabled(not apply_blocked)
-	end
+	self:_refresh_apply_buttons()
 	-- 本地分组视图的“刷新”只是重读磁盘（不联网）
 	self.refresh_btn:set_text(in_store and _("PLUGIN_MGR_BTN_REFRESH_STORE") or (in_packs and _("PLUGIN_MGR_BTN_REFRESH_GROUPS") or _("PLUGIN_MGR_BTN_QUERY_REMOTE")))
 	-- 分类按钮常显：本地插件按分类过滤、商店（插件/整合包）按分类筛选、本地分组按分组 tag 筛选
@@ -2818,6 +2854,7 @@ function PluginManagerView:_render_local_list()
 						cfg.last_used_at = os.time()
 					end
 					self._unsaved_changes = self:_check_unsaved()
+					self:_refresh_apply_buttons()
 				end,
 				manager = self,
 				actions = actions,
@@ -3100,13 +3137,9 @@ function PluginManagerView:close()
 end
 
 function PluginManagerView:hide()
-	if not self.runtime then
-		if self:apply() then
-			self:close()
-		end
-	elseif self:task_running() then
+	if self:task_running() then
 		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
-	elseif self._unsaved_changes then
+	elseif self:_has_pending_changes() then
 		self:_blur_group_inputs()
 		self._confirm_hint.text = _(self:_needs_restart() and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
 		self._confirm_dialog.hidden = false
@@ -4295,6 +4328,7 @@ function PluginManagerView:_set_pending_config(entry, config)
 	info.config = table.deepclone(config or {})
 	self._pending.plugins[entry] = info
 	self._unsaved_changes = self:_check_unsaved()
+	self:_refresh_apply_buttons()
 end
 
 --- 清除某插件的待应用配置（编辑结果与磁盘原配置一致时调用，
@@ -4304,6 +4338,7 @@ function PluginManagerView:_clear_pending_config(entry)
 	if self._pending.plugins[entry] then
 		self._pending.plugins[entry] = nil
 		self._unsaved_changes = self:_check_unsaved()
+		self:_refresh_apply_buttons()
 	end
 end
 
@@ -4426,6 +4461,7 @@ function PluginManagerView:apply()
 			return false
 		end
 		self:_clear_pending_changes()
+		self:_refresh_apply_buttons()
 		return true
 	end
 
@@ -4440,6 +4476,7 @@ function PluginManagerView:apply()
 	end
 	if not needs_restart and not has_runtime_actions then
 		self:_clear_pending_changes()
+		self:_refresh_apply_buttons()
 		return true
 	end
 	if needs_restart or not plugin_main:can_hot_apply(changes) then
@@ -4450,6 +4487,7 @@ function PluginManagerView:apply()
 
 	local ok, errors = plugin_main:apply_hot(changes)
 	self:_clear_pending_changes()
+	self:_refresh_apply_buttons()
 	self.on_applied()
 	if ok then
 		self:_set_status(_("PLUGIN_MGR_STATUS_HOT_APPLIED"), 0)
@@ -6236,6 +6274,7 @@ function PluginManagerView:_render_group_members()
 						mpd.config.last_used_at = os.time()
 					end
 					self._unsaved_changes = self:_check_unsaved()
+					self:_refresh_apply_buttons()
 				end
 			end,
 			on_press = function()
