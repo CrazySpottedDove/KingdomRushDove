@@ -9,7 +9,7 @@ love . -test script.jsonl    # 从脚本文件读命令
 
 `-test` 同时开启：
 
-- 跳过 settings / language_select / must_read / update_manager
+- 跳过 settings / must_read / update_manager
 - 不可见窗口（conf.lua）
 - 不自动渲染（`set_render true` 可打开）
 - 任何错误走 `love.errorhandler` 时直接退出，不再停在错误界面

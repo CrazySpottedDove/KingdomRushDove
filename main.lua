@@ -300,14 +300,6 @@ local function load_update_manager()
 	end)
 end
 
-local function load_language_select()
-	local language_select = require("dove_modules.notice.language_select")
-	main.handler = language_select
-	language_select:init(main.params, function()
-		loader:load_next()
-	end)
-end
-
 local function load_must_read()
 	local must_read = require("dove_modules.notice.must_read")
 	main.handler = must_read
@@ -332,7 +324,6 @@ end
 loader = {
 	methods = {
 		launcher = load_launcher,
-		language_select = load_language_select,
 		must_read = load_must_read,
 		update_manager = load_update_manager,
 		director = load_director,
@@ -347,7 +338,7 @@ function loader:load()
 		main:finish_startup()
 	end
 	if main.params.test then
-		-- 测试模式：跳过 settings / language_select / must_read / update_manager，
+		-- 测试模式：跳过 settings / must_read / update_manager，
 		-- 只保留命令宿主。窗口不可见（conf.lua），静音，不重置窗口模式。
 		main.params.fullscreen = false
 		main.params.vsync = false
@@ -369,7 +360,6 @@ function loader:load()
 		else
 			MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
 		end
-		self.items[#self.items + 1] = "language_select"
 		self.items[#self.items + 1] = "must_read"
 		self.items[#self.items + 1] = "update_manager"
 		self.items[#self.items + 1] = "director"
@@ -380,9 +370,6 @@ end
 
 function loader:load_next()
 	local options = main.params.launch_options
-	if self.items[1] == "language_select" and (not IS_ANDROID or options.skip_language_select) then
-		table.remove(self.items, 1)
-	end
 	if self.items[1] == "must_read" and options.skip_must_read and storage:load_lua("must_read.lua") then
 		table.remove(self.items, 1)
 	end
