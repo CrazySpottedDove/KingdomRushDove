@@ -2419,7 +2419,7 @@ function PluginManagerView:_download_url_chunked(url, opts)
 end
 
 function PluginManagerView:_download_zip(item, task)
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return nil, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -2725,7 +2725,7 @@ function PluginManagerView:_apply_patch_to_dir(target_dir, patch_data)
 end
 
 function PluginManagerView:_download_patch(entry, platform, version, changed, deleted, target_branch, task)
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return nil, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -3870,7 +3870,7 @@ local function decode_cover(data, max_size)
 end
 
 function PluginManagerView:_cover_url(entry, pack, site)
-	local base = (site or self._selected_site or self.params.update_last_site or STORE_BACKUP_SITES[1]):gsub("/+$", "")
+	local base = (site or self.params.update_last_site or self._selected_site or STORE_BACKUP_SITES[1]):gsub("/+$", "")
 
 	return base .. (pack and "/packs/" or "/plugins/") .. url_encode(entry) .. "/cover?size=thumb&v=3"
 end
@@ -4260,7 +4260,7 @@ end
 function PluginManagerView:_show_store_plugin_detail(item)
 	-- 网络获取商店插件的 README
 	self:_start_task(_("PLUGIN_MGR_TASK_FETCH_PLUGIN_DETAILS"), function()
-		local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+		local base = self:_select_store_base_url()
 
 		if not base then
 			return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -4426,7 +4426,7 @@ function PluginManagerView:_authenticate_store(base, username, password)
 end
 
 function PluginManagerView:_developer_login()
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -4512,7 +4512,7 @@ function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitigno
 end
 
 function PluginManagerView:_hash_check(entry, version, hashes, platform, mode, target_branch)
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -4828,7 +4828,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 		return false, _("PLUGIN_MGR_ERR_PACK_DELTA")
 	end
 
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -5128,7 +5128,7 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 		return false, _("PLUGIN_MGR_ERR_PACK_EMPTY_DIR")
 	end
 
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
@@ -5219,7 +5219,7 @@ end
 function PluginManagerView:_upload_cover(entry, cover_data, cover_ext)
 	self:_set_transfer(entry, _("PLUGIN_MGR_STATUS_UPLOADING_COVER"), 0, #cover_data, 0, 90, true)
 
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return
@@ -6472,7 +6472,7 @@ function PluginManagerView:_lookup_remote_plugins(entries)
 		return result, nil
 	end
 
-	local base = self._selected_site and (self._selected_site:gsub("/+$", "") .. "/plugins") or self:_select_store_base_url()
+	local base = self:_select_store_base_url()
 
 	if not base then
 		return nil, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
