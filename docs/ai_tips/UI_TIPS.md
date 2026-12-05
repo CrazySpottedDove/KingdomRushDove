@@ -1,7 +1,7 @@
 # KUI 界面开发经验总结
 
 > 本文档记录在 KingdomRushDove 项目中进行 KUI 界面开发时积累的经验、坑点与最佳实践。
-> 主要来源：`all-desktop/screen_settings.lua` 美化工作（2026-03）
+> 主要来源：`all-desktop/dove_launcher.lua` 美化工作（2026-03）
 
 ---
 
@@ -161,9 +161,9 @@ b_play.default_text_color = colors.text_white
 
 ## 六、draw() 装饰层
 
-### screen_settings:draw() 执行顺序
+### screen:draw() 执行顺序
 ```lua
-function screen_settings:draw()
+function screen:draw()
     self.window:draw()   -- 先画窗口内容
     -- 再在上面叠加全局装饰（分隔线、边框等）
     local G = love.graphics

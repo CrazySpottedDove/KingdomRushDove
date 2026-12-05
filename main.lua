@@ -320,7 +320,7 @@ local function load_must_read()
 end
 
 local function load_launcher()
-	local launcher = require("screen_settings")
+	local launcher = require("dove_launcher")
 	launcher:init(main.params, main.recovering_startup, function()
 		main.skip_plugins = false
 		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
