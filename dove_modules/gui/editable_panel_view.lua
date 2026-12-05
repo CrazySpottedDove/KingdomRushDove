@@ -705,6 +705,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	local rs = GGLabel.static.ref_h / REF_H
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local pad = unit
+	local gap = unit / 2
 	local w, h = sw, sh
 	local bar_h = unit * (IS_TOUCH_UI and 3 or 2.2)
 	local panel = KView:new(V.v(w, h))
@@ -729,9 +730,11 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	panel:add_child(header)
 
-	local footer_y = h - bar_h
+	local button_h = unit * (IS_TOUCH_UI and 2.5 or 1.85)
+	local footer_y = h - pad - button_h
+	local footer_rule_y = footer_y - gap
 
-	for _, y in ipairs({bar_h, footer_y}) do
+	for _, y in ipairs({bar_h, footer_rule_y}) do
 		local divider = KView:new(V.v(w - 2 * pad, rs))
 
 		divider.pos = V.v(pad, y)
@@ -740,8 +743,8 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 		panel:add_child(divider)
 	end
 
-	local content_top = bar_h + pad * 0.5
-	local content_h = math.max(1, footer_y - content_top - pad * 0.5)
+	local content_top = bar_h + gap
+	local content_h = math.max(1, footer_rule_y - content_top - gap)
 
 	self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit * 20, unit, 3)
 	self.data_group.pos = V.v(pad, content_top)
@@ -755,9 +758,8 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	panel:add_child(self.data_group)
 
-	local button_w = math.min(unit * (IS_TOUCH_UI and 8 or 6), (w - 4 * pad) / 3)
-	local button_h = bar_h - pad * 0.5
-	local button_y = footer_y + (bar_h - button_h) * 0.5
+	local button_unit = math.min(unit, (w - 2 * pad - 2 * gap) / (IS_TOUCH_UI and 24 or 26))
+	local button_right = w - pad
 
 	for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
 		self:save()
@@ -777,9 +779,11 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 			self:hide()
 		end
 	end}}) do
+		local button_w = button_unit * (not IS_TOUCH_UI and i == 1 and 10 or 8)
 		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
 
-		btn.pos = V.v(w - i * (button_w + pad), button_y)
+		btn.pos = V.v(button_right - button_w, footer_y)
+		button_right = btn.pos.x - gap
 		btn._label.font_name = "sans"
 		btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
 		btn.hover_background = {44, 58, 75, 255}
