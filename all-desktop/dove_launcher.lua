@@ -9,6 +9,7 @@ local restart = require("all.restart")
 local version = require("version")
 local U = require("utils")
 local GENS = require("generations.registry")
+local tower_catalog = require("data.tower_data")
 local FS = love.filesystem
 local PluginManager = require("dove_modules.gui.plugin_manager_view")
 local components = require("dove_modules.gui.plugin_manager_components")
@@ -693,6 +694,82 @@ local function keep_scroll_list_state(list)
 	end
 end
 
+local bookmark_layers = {{20, 40, 60, {
+	0,
+	2,
+	8,
+	4,
+	15,
+	3,
+	22,
+	0,
+	25,
+	5,
+	26,
+	26,
+	24,
+	28,
+	3,
+	28,
+	2,
+	15
+}}, {42, 111, 160, {
+	2,
+	4,
+	9,
+	6,
+	16,
+	5,
+	22,
+	2,
+	23,
+	6,
+	24,
+	26,
+	5,
+	26,
+	4,
+	15
+}}, {103, 181, 225, {
+	2,
+	4,
+	9,
+	6,
+	16,
+	5,
+	22,
+	2,
+	23,
+	6,
+	21,
+	5,
+	16,
+	7,
+	8,
+	8,
+	4,
+	7,
+	6,
+	25,
+	5,
+	26
+}}, {30, 84, 128, {
+	21,
+	7,
+	22,
+	10,
+	24,
+	26,
+	5,
+	26,
+	5,
+	24,
+	19,
+	24,
+	21,
+	22
+}}}
+
 local slot_badges = {{
 	width = 26,
 	height = 24,
@@ -1326,6 +1403,234 @@ local slot_badges = {{
 		}},
 		{115, 89, 74, {5, 20.5, 12.5, 21, 13.5, 25, 5, 25}}
 	}
+}, {
+	width = 26,
+	height = 28,
+	layers = table.append(bookmark_layers, {{19, 43, 65, {
+		6,
+		9,
+		9,
+		7,
+		17,
+		7,
+		20,
+		9,
+		19,
+		14,
+		17,
+		16,
+		19,
+		19,
+		20,
+		23,
+		17,
+		24,
+		8,
+		24,
+		6,
+		22,
+		7,
+		18,
+		9,
+		16,
+		7,
+		14
+	}}, {113, 164, 196, {
+		9,
+		13,
+		17,
+		13,
+		16,
+		17,
+		18,
+		20,
+		18,
+		22,
+		8,
+		22,
+		8,
+		20,
+		10,
+		17
+	}}, {229, 245, 252, {
+		7,
+		9,
+		10,
+		8,
+		10,
+		10,
+		12,
+		10,
+		12,
+		8,
+		15,
+		8,
+		15,
+		10,
+		17,
+		10,
+		17,
+		8,
+		19,
+		9,
+		18,
+		13,
+		16,
+		14,
+		9,
+		14,
+		8,
+		12
+	}}, {194, 225, 244, {10, 16, 15, 16, 15, 18, 13, 19, 9, 18}}, {228, 245, 252, {
+		8,
+		20,
+		11,
+		21,
+		16,
+		20,
+		17,
+		19,
+		18,
+		20,
+		18,
+		22,
+		15,
+		23,
+		9,
+		23,
+		8,
+		22
+	}}}, true)
+}, {
+	width = 26,
+	height = 28,
+	layers = table.append(bookmark_layers, {{19, 43, 65, {
+		5,
+		11,
+		7,
+		8,
+		12,
+		7,
+		17,
+		7,
+		20,
+		9,
+		22,
+		13,
+		21,
+		17,
+		17,
+		19,
+		17,
+		22,
+		15,
+		24,
+		11,
+		24,
+		9,
+		22,
+		9,
+		20,
+		6,
+		18,
+		4,
+		15
+	}}, {145, 193, 222, {
+		6,
+		12,
+		8,
+		9,
+		13,
+		8,
+		18,
+		9,
+		20,
+		12,
+		20,
+		16,
+		16,
+		18,
+		16,
+		21,
+		14,
+		23,
+		11,
+		22,
+		10,
+		19,
+		7,
+		17,
+		5,
+		14
+	}}, {229, 245, 252, {
+		6,
+		12,
+		8,
+		9,
+		13,
+		8,
+		18,
+		9,
+		20,
+		12,
+		19,
+		15,
+		16,
+		16,
+		15,
+		19,
+		11,
+		19,
+		10,
+		17,
+		7,
+		16,
+		5,
+		14
+	}}, {23, 49, 71, {
+		6.5,
+		13,
+		8.5,
+		12,
+		11,
+		13,
+		12.5,
+		16,
+		9,
+		16,
+		7,
+		15
+	}}, {23, 49, 71, {
+		14,
+		15.5,
+		15.5,
+		12.5,
+		18,
+		12,
+		19,
+		13,
+		18,
+		15,
+		16,
+		16
+	}}, {23, 49, 71, {12.5, 18.5, 13.5, 16.5, 15, 18.5}}, {209, 235, 249, {
+		10.5,
+		20,
+		12,
+		20.5,
+		13,
+		20,
+		14,
+		20.5,
+		15.5,
+		19.5,
+		15.5,
+		21.5,
+		13,
+		22.5,
+		11,
+		22
+	}}}, true)
 }}
 
 function screen:build_settings()
@@ -1495,7 +1800,10 @@ function screen:build_slots()
 	label(root, left, slots_y, sw - 2 * left, label_h, _("LAUNCHER_SLOTS"), unit * 0.85, true)
 
 	local slot_list_y = slots_y + label_h
-	local card_h = unit * 12
+	local stat_top, stat_h = unit * 6.02, unit * 3.25
+	local stat_stride = stat_h + unit * 0.55
+	local footer_y = stat_top + stat_stride + stat_h + unit * 0.73
+	local card_h = footer_y + unit * 2.2
 	local row_gap = gap * 0.75
 	local indices = {}
 	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - gap))
@@ -1518,7 +1826,7 @@ function screen:build_slots()
 	local pad = unit * 0.9
 	local radius = unit * 0.42
 	local total_stars = GENS:total_max_stars()
-	local badge_rows = {unit * 4.02, unit * 8.17, unit * 8.17}
+	local enemy_catalog = GENS.encyclopedia_entries
 	local badge_scale = unit / slot_badges[2].width
 	local badge_meshes = {}
 
@@ -1550,7 +1858,22 @@ function screen:build_slots()
 		local card_w = (slot_row_w - (columns - 1) * row_gap) / columns
 		local content_w = card_w - pad * 2
 		local stat_w = (content_w - row_gap) / 2
-		local badge_columns = {pad, pad + unit * 0.45, pad + stat_w + row_gap + unit * 0.45}
+		local stats = {}
+		for i, key in ipairs({"LEVEL_MODE_HEROIC", "LEVEL_MODE_IRON", "Towers", "Enemies"}) do
+			local bookmark = i > 2
+			local x = pad + ((i - 1) % 2) * (stat_w + row_gap)
+			local y = stat_top + math.floor((i - 1) / 2) * stat_stride
+			stats[i] = {
+				title = _(key),
+				x = x,
+				y = y,
+				title_x = x + unit * (bookmark and 2.2 or 0.45),
+				value_x = x + unit * (bookmark and 2.2 or 1.75),
+				icon_x = x + unit * (bookmark and 1.17 or 0.95),
+				icon_y = y + (bookmark and stat_h / 2 or unit * 2.15),
+				icon_scale = bookmark and unit * 1.48 / slot_badges[i + 1].width or badge_scale
+			}
+		end
 
 		if window.focused and window.focused:is_child_of(slot_list) then
 			window:focus_view(nil)
@@ -1565,7 +1888,8 @@ function screen:build_slots()
 		for position = 1, #indices + 1 do
 			local col = (position - 1) % columns
 			if col == 0 then
-				grid_row = KView:new(V.v(slot_row_w, card_h + row_gap))
+				local has_next_row = position + columns <= #indices + 1
+				grid_row = KView:new(V.v(slot_row_w, card_h + (has_next_row and row_gap or 0)))
 				grid_row.propagate_on_down = true
 				grid_row.propagate_on_up = true
 				slot_list:add_row(grid_row)
@@ -1597,9 +1921,25 @@ function screen:build_slots()
 
 			local slot = storage:load_slot(index, true)
 			local stars, heroic, iron = 0, 0, 0
+			local towers, enemies = 0, 0
 
 			if slot then
 				stars, heroic, iron = U.count_stars(slot)
+				local locked = slot.locked_towers or {}
+				local victory = slot.last_victory
+				local pending = victory and slot.last_generation ~= "custom" and victory.unlock_towers or {}
+				local seen = slot.seen or {}
+
+				for _, tower in ipairs(tower_catalog) do
+					if not table.find(locked, tower.name) or table.find(pending, tower.name) then
+						towers = towers + 1
+					end
+				end
+				for _, enemy in ipairs(enemy_catalog) do
+					if seen[enemy.template_name] then
+						enemies = enemies + 1
+					end
+				end
 			end
 
 			local selected = index == self.selected_slot_idx
@@ -1626,16 +1966,18 @@ function screen:build_slots()
 
 				G.setColor(0.08, 0.09, 0.11, alpha)
 				G.rectangle("fill", pad, unit * 4.98, content_w, bar_h, bar_h / 2)
-				G.rectangle("fill", pad, unit * 6.02, stat_w, unit * 3.25, radius)
-				G.rectangle("fill", pad + stat_w + row_gap, unit * 6.02, stat_w, unit * 3.25, radius)
+				for _, stat in ipairs(stats) do
+					G.rectangle("fill", stat.x, stat.y, stat_w, stat_h, radius)
+				end
 				G.setColor(0.95, 0.68, 0.22, alpha)
 				G.rectangle("fill", pad, unit * 4.98, content_w * ratio, bar_h, math.min(bar_h, content_w * ratio) / 2)
 				G.setColor(1, 1, 1, alpha * 0.14)
-				G.rectangle("fill", pad, unit * 9.8, content_w, unit * 0.05)
+				G.rectangle("fill", pad, footer_y - unit * 0.2, content_w, unit * 0.05)
 				G.setColor(1, 1, 1, alpha)
 
-				for i, mesh in ipairs(badge_meshes) do
-					G.draw(mesh, badge_columns[i] + unit / 2, badge_rows[i], 0, badge_scale, badge_scale)
+				G.draw(badge_meshes[1], pad + unit / 2, unit * 4.02, 0, badge_scale, badge_scale)
+				for i, stat in ipairs(stats) do
+					G.draw(badge_meshes[i + 1], stat.icon_x, stat.icon_y, 0, stat.icon_scale, stat.icon_scale)
 				end
 			end
 
@@ -1643,7 +1985,7 @@ function screen:build_slots()
 			local name_label = label(card, pad, pad, content_w - menu_size - row_gap, menu_size, name, unit * 1.12, true)
 			local star_label = label(card, pad + unit * 1.3, unit * 3.2, content_w * 0.6, unit * 1.65, string.format("%d / %d", stars, total_stars), unit * 0.92, true)
 			local percent = label(card, pad + content_w * 0.72, unit * 3.2, content_w * 0.28, unit * 1.65, string.format("%d%%", math.floor(ratio * 100 + 0.5)), unit * 0.85, true)
-			local footer = label(card, pad, unit * 10, content_w, unit * 1.65, _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT"), unit * 0.72)
+			local footer = label(card, pad, footer_y, content_w, unit * 1.65, _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT"), unit * 0.72)
 
 			star_label.colors.text = {249, 191, 76, 255}
 			name_label.fit_size = true
@@ -1651,13 +1993,14 @@ function screen:build_slots()
 			footer.font_name = "sans"
 			footer.colors.text = selected and {156, 210, 255, 255} or colors.text
 			local labels = {name_label, star_label, percent, footer}
+			local values = {tostring(heroic), tostring(iron), string.format("%d / %d", towers, #tower_catalog), string.format("%d / %d", enemies, #enemy_catalog)}
 
-			for i, key in ipairs({"LEVEL_MODE_HEROIC", "LEVEL_MODE_IRON"}) do
-				local stat_x = badge_columns[i + 1]
-				local stat_label = label(card, stat_x, unit * 6.23, stat_w - unit * 0.9, unit * 1.28, _(key), unit * 0.7)
+			for i, stat in ipairs(stats) do
+				local text_right = stat.x + stat_w - unit * 0.45
+				local stat_label = label(card, stat.title_x, stat.y + unit * 0.21, text_right - stat.title_x, unit * 1.28, stat.title, unit * 0.7)
 				stat_label.font_name = "sans"
 				labels[#labels + 1] = stat_label
-				labels[#labels + 1] = label(card, stat_x + unit * 1.3, unit * 7.43, stat_w - unit * 1.75, unit * 1.48, tostring(i == 1 and heroic or iron), unit * 0.9, true)
+				labels[#labels + 1] = label(card, stat.value_x, stat.y + unit * 1.41, text_right - stat.value_x, unit * 1.48, values[i], unit * 0.9, true)
 			end
 
 			for _, child in ipairs(labels) do
