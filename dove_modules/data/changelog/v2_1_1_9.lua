@@ -89,5 +89,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 删除启动器的补间动画"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 增大插件管理器的页码文字大小"
 	}
 }
