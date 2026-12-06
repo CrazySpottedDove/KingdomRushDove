@@ -1357,7 +1357,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self.page_lbl = PluginLabel:new(V.v(pager_page_w, pager_btn_h))
 	self.page_lbl.font_name = "sans"
-	self.page_lbl.font_size = 12 * rs
+	self.page_lbl.font_size = 14 * rs
 	self.page_lbl.text_align = "center"
 	self.page_lbl.vertical_align = "middle"
 	self.page_lbl.fit_lines = 1
