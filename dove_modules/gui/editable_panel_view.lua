@@ -702,12 +702,13 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self.controller = controller
 
+	local wide_layout = controller.launcher_wide_layout
 	local rs = GGLabel.static.ref_h / REF_H
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local pad = unit
 	local gap = unit / 2
 	local w, h = sw, sh
-	local bar_h = unit * (IS_TOUCH_UI and 3 or 2.2)
+	local bar_h = unit * (wide_layout and 3 or 2.2)
 	local panel = KView:new(V.v(w, h))
 
 	self.back = panel
@@ -730,7 +731,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	panel:add_child(header)
 
-	local button_h = unit * (IS_TOUCH_UI and 2.5 or 1.85)
+	local button_h = unit * (wide_layout and 2.5 or 1.85)
 	local footer_y = h - pad - button_h
 	local footer_rule_y = footer_y - gap
 
@@ -751,14 +752,14 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	self.data_group.focus_background = {44, 58, 75, 255}
 	self.data_group.focus_text = {116, 192, 252, 255}
 
-	self.data_group.list:set_scroller_size(IS_TOUCH_UI and unit * 1.1 or unit * 0.8, 0)
+	self.data_group.list:set_scroller_size(wide_layout and unit * 1.1 or unit * 0.8, 0)
 
 	self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
 	self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
 
 	panel:add_child(self.data_group)
 
-	local button_unit = math.min(unit, (w - 2 * pad - 2 * gap) / (IS_TOUCH_UI and 24 or 26))
+	local button_unit = math.min(unit, (w - 2 * pad - 2 * gap) / (wide_layout and 24 or 26))
 	local button_right = w - pad
 
 	for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
@@ -779,7 +780,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 			self:hide()
 		end
 	end}}) do
-		local button_w = button_unit * (not IS_TOUCH_UI and i == 1 and 10 or 8)
+		local button_w = button_unit * (not wide_layout and i == 1 and 10 or 8)
 		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
 
 		btn.pos = V.v(button_right - button_w, footer_y)

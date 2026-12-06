@@ -6,6 +6,7 @@ local storage = require("all.storage")
 local MU = require("main_utils")
 local S = require("sound_db")
 local restart = require("all.restart")
+local version = require("version")
 local U = require("utils")
 local GENS = require("generations.registry")
 local FS = love.filesystem
@@ -32,6 +33,129 @@ local CONFIG_PAGES = {
 	config = true,
 	keyset = true
 }
+local nav_items = {{"settings", "LAUNCHER_SETTINGS", {{
+	5,
+	1,
+	7,
+	1,
+	7.5,
+	2.5,
+	9,
+	3.5,
+	10.5,
+	3.5,
+	11.5,
+	5.5,
+	10.5,
+	7,
+	10,
+	8.5,
+	10,
+	10,
+	8,
+	11,
+	6.5,
+	10,
+	5,
+	10,
+	3.5,
+	11,
+	1.5,
+	10,
+	1.5,
+	8.5,
+	1,
+	7,
+	0.5,
+	5.5,
+	1.5,
+	3.5,
+	3,
+	3.5,
+	4.5,
+	2.5,
+	5,
+	1
+}, {6, 4, 8, 6, 6, 8, 4, 6, 6, 4}}}, {"slots", "LAUNCHER_SLOTS", {{
+	1,
+	1,
+	9,
+	1,
+	11,
+	3,
+	11,
+	11,
+	1,
+	11,
+	1,
+	1
+}, {4, 1, 4, 4, 8, 4, 8, 1}, {3, 11, 3, 7, 9, 7, 9, 11}}}, {"ui_settings", "LAUNCHER_UI_SETTINGS", {{1, 2, 11, 2, 11, 10, 1, 10, 1, 2}, {1, 5, 11, 5}, {4, 5, 4, 10}}}, {"config", "LAUNCHER_CONFIG", {{2, 1, 2, 11}, {1, 4, 3, 4}, {6, 1, 6, 11}, {5, 8, 7, 8}, {10, 1, 10, 11}, {9, 5, 11, 5}}}, {"keyset", "LAUNCHER_KEYSET", {{1, 3, 11, 3, 11, 9, 1, 9, 1, 3}, {3, 5, 4, 5}, {5.5, 5, 6.5, 5}, {8, 5, 9, 5}, {3.5, 7, 8.5, 7}}}, {"changelog", "LAUNCHER_CHANGELOG", {{
+	2,
+	1,
+	7,
+	1,
+	10,
+	4,
+	10,
+	11,
+	2,
+	11,
+	2,
+	1
+}, {7, 1, 7, 4, 10, 4}, {4, 6, 8, 6}, {4, 8.5, 8, 8.5}}}, {"plugins", "LAUNCHER_PLUGINS", {{
+	1,
+	1,
+	6,
+	1,
+	11,
+	6,
+	6,
+	11,
+	1,
+	6,
+	1,
+	1
+}, {3.5, 2.5, 4.5, 3.5, 3.5, 4.5, 2.5, 3.5, 3.5, 2.5}}}}
+local action_icons = {
+	website = {{
+		6,
+		1,
+		9.5,
+		2.5,
+		11,
+		6,
+		9.5,
+		9.5,
+		6,
+		11,
+		2.5,
+		9.5,
+		1,
+		6,
+		2.5,
+		2.5,
+		6,
+		1
+	}, {
+		6,
+		1,
+		8,
+		3.5,
+		8,
+		8.5,
+		6,
+		11,
+		4,
+		8.5,
+		4,
+		3.5,
+		6,
+		1
+	}, {1, 6, 11, 6}},
+	quit = {{6, 1, 1, 1, 1, 11, 6, 11}, {4, 6, 11, 6}, {8, 3, 11, 6, 8, 9}},
+	play = {{3, 1.5, 10, 6, 3, 10.5, 3, 1.5}},
+	resume = {{5, 2, 1, 6, 5, 10}, {1, 6, 11, 6}}
+}
 local update_sites = {{"IPv6", "https://krdovedownload6.crazyspotteddove.top:52000/"}, {"IPv4", "https://krdovedownload4.crazyspotteddove.top/"}}
 
 local function label(parent, x, y, w, h, text, size, title)
@@ -51,12 +175,33 @@ local function label(parent, x, y, w, h, text, size, title)
 	return view
 end
 
-local function button(parent, x, y, w, h, text, hint, action)
+local function button(parent, x, y, w, h, text, icon, pad, action)
 	local view = PluginActionButton:new(text, V.v(w, h))
+	local icon_size = pad * 2
+	local text_x = icon_size + pad * 2
 
 	view.pos = V.v(x, y)
-	view.hint = hint
 	view.default_background = colors.surface
+	view._label.pos.x = text_x
+	view._label.size.x = w - text_x - pad
+	view._label.text_size = view._label.size
+	view._label.text_align = "left"
+	view._draw_self = function(btn)
+		PluginActionButton._draw_self(btn)
+
+		local color = btn._label.colors.text
+		local alpha = select(4, G.getColor())
+
+		G.push("all")
+		G.translate(pad, (h - icon_size) / 2)
+		G.scale(icon_size / 12)
+		G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, color[4] / 255 * alpha)
+		G.setLineWidth(1)
+		for i = 1, #icon do
+			G.line(icon[i])
+		end
+		G.pop()
+	end
 
 	view:_refresh()
 
@@ -79,6 +224,7 @@ function screen:resize()
 		self.window.origin = V.v(x + (safe_w - size.x * scale) / 2, y + (safe_h - size.y * scale) / 2)
 	else
 		self.window = KWindow:new(V.v(safe_w / scale, safe_h / scale))
+		self.window.launcher_wide_layout = safe_w * 9 > safe_h * 16
 		self.window.scale = V.v(scale, scale)
 		self.window.origin = V.v(x, y)
 		self.window.timer = timer()
@@ -90,7 +236,7 @@ end
 
 function screen:ensure_numeric_keyboard()
 	if not self.numeric_keyboard then
-		local keyboard = NumericKeyboardView:new(self.sw, self.sh)
+		local keyboard = NumericKeyboardView:new(self.window.size.x, self.sh)
 
 		keyboard.pos = V.v(0, 0)
 		keyboard.responder_setter = function(view)
@@ -111,7 +257,7 @@ function screen:ensure_overlay(page)
 	end
 
 	local window = self.window
-	local sw, sh = window.size.x, window.size.y - self.header_h
+	local sw, sh = self.sw, self.sh
 	local view
 
 	if page == "plugins" then
@@ -119,8 +265,6 @@ function screen:ensure_overlay(page)
 			self:show_page(self.next_page)
 		end, self.runtime, function()
 			self.starting = "restart"
-		end, function()
-			self.starting = "play"
 		end)
 
 		view.on_applied = function()
@@ -138,9 +282,14 @@ function screen:ensure_overlay(page)
 		view = ConfigViews.UISettingsPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
 	end
 
-	view.pos = V.v(0, self.header_h)
+	view.pos.x = self.sidebar_w
 
 	if CONFIG_PAGES[page] then
+		local shift = view.done_button.pos.x + view.done_button.size.x - view.reset_button.pos.x - view.reset_button.size.x
+
+		view.done_button.hidden = true
+		view.reset_button.pos.x = view.reset_button.pos.x + shift
+		view.cancel_button.pos.x = view.cancel_button.pos.x + shift
 		view.on_done = function()
 			self.starting = "play"
 		end
@@ -163,7 +312,9 @@ function screen:current_config_view()
 end
 
 function screen:plugin_manager_has_modal()
-	return self.plugin_manager:has_secondary_view()
+	local view = self.plugin_manager
+
+	return view:has_secondary_view() or view:task_running() or view:_has_pending_changes()
 end
 
 function screen:show_page(page)
@@ -218,8 +369,11 @@ function screen:show_page(page)
 
 	if self.overlay_pages[page] then
 		self:ensure_overlay(page):show()
-		self.header:order_to_front()
 	end
+
+	local apply = page == "plugins" or CONFIG_PAGES[page]
+
+	self.launch_button.hint = apply and _(self.runtime and "LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME" or "LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY") or nil
 end
 
 function screen:request_page(page)
@@ -268,17 +422,16 @@ function screen:show_config_confirm()
 	if not self._config_confirm then
 		local unit = self.unit
 		local gap = self.gap
-		local layer = KView:new(V.v(self.sw, self.sh))
+		local sw = self.window.size.x
+		local layer = KView:new(V.v(sw, self.sh))
 
 		layer.colors.background = {0, 0, 0, 140}
-		layer.propagate_on_click = true
-
-		local panel_w = math.min(unit * 30, self.sw - gap * 4)
+		local panel_w = math.min(unit * 30, sw - gap * 4)
 		local panel_h = unit * 10
 		local panel = KView:new(V.v(panel_w, panel_h))
 
 		panel.anchor = V.v(panel_w / 2, panel_h / 2)
-		panel.pos = V.v(self.sw / 2, self.sh / 2)
+		panel.pos = V.v(sw / 2, self.sh / 2)
 		panel.colors.background = {26, 27, 30, 255}
 		panel.shape = {
 			name = "rectangle",
@@ -329,19 +482,27 @@ function screen:show_config_confirm()
 		end
 
 		local function finish_pending(should_save)
-			local view = self:current_config_view()
+			local exit = self._pending_exit
 
 			if should_save then
-				view:save()
-				view:mark_clean()
-			end
+				if self.page == "plugins" then
+					if not self.plugin_manager:save() then
+						return
+					end
+				else
+					local view = self:current_config_view()
 
-			local exit = self._pending_exit
+					view:save()
+					view:mark_clean()
+				end
+			end
 
 			self._config_confirm.hidden = true
 			self._pending_exit = nil
 
-			if exit then
+			if exit == "quit" then
+				self:quit_game()
+			elseif exit then
 				self:exit_launcher()
 			else
 				self:show_page(self._pending_page)
@@ -403,39 +564,73 @@ function screen:set_background(image)
 	self.background = image
 end
 
-function screen:add_action_buttons(parent, y)
-	local sw, unit, gap = self.sw, self.unit, self.gap
-	local w, h = unit * 12, unit * 2.9
-	local status = label(parent, gap * 2, y - unit * 1.6, sw - gap * 4, unit * 1.4, self.recovery and _("LAUNCHER_RECOVERY") or "", unit * 0.9)
+function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
+	local y = self.sh - inset - h
+	local status_h = self.unit * 5
+	local status = label(sidebar, inset, y - (h + gap) * 2 - status_h - gap, w, status_h, self.recovery and _("LAUNCHER_RECOVERY") or "", self.unit * 0.75)
 
-	button(parent, sw - 3 * w - gap * 4, y, w, h, _("LAUNCHER_WEBSITE"), _("LAUNCHER_HINT_WEBSITE"), function()
-		if not love.system.openURL("https://krdove.crazyspotteddove.top") then
+	status.fit_lines = 4
+	status.fit_size = true
+	self.action_status = status
+
+	local website = button(sidebar, inset, y - (h + gap) * 2, w, h, _("LAUNCHER_WEBSITE"), action_icons.website, pad, function()
+		if not love.system.openURL(self.params.update_last_site) then
 			status.text = _("LAUNCHER_BROWSER_FAILED")
 		end
 	end)
+	website.hint = _("LAUNCHER_HINT_WEBSITE")
 
-	button(parent, sw - 2 * w - gap * 3, y, w, h, _("LAUNCHER_QUIT"), _("LAUNCHER_HINT_QUIT"), function()
-		self:quit_game()
+	self.quit_button = button(sidebar, inset, y - h - gap, w, h, _("QUIT"), action_icons.quit, pad, function()
+		local config_view = self:current_config_view()
+
+		if (config_view and config_view:is_dirty()) or (self.page == "plugins" and self.plugin_manager:_has_pending_changes()) then
+			self._pending_exit = "quit"
+			self._pending_page = nil
+			self:show_config_confirm()
+		else
+			self:quit_game()
+		end
 	end)
+	self.quit_button.hint = _("LAUNCHER_HINT_QUIT")
 
-	local play = button(parent, sw - w - gap * 2, y, w, h, self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY"), nil, function()
-		self.starting = "play"
+	local launch_text = self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY")
+	local launch_icon = self.runtime and action_icons.resume or action_icons.play
+	local play = button(sidebar, inset, y, w, h, launch_text, launch_icon, pad, function()
+		if self.page == "plugins" then
+			if self.plugin_manager:apply() then
+				self.starting = "play"
+			end
+		elseif CONFIG_PAGES[self.page] then
+			self:current_config_view().done_button.on_press()
+		else
+			self.starting = "play"
+		end
 	end)
 
 	play.default_background = colors.accent
-
+	play.hover_background = colors.nav_hover
 	play:_refresh()
-
-	return status
+	self.launch_button = play
 end
 
 function screen:build()
 	local sw, sh = self.window.size.x, self.window.size.y
-	local unit = F:f("body", 13):getHeight()
+	local font = F:f("body", 13)
+	local unit = font:getHeight()
 	local gap = unit
+	local version_text, version_size = "v" .. version.id, unit * 0.65
+	local nav_inset, nav_pad = unit * 0.35, unit * 0.45
+	local text_w = 0
 
-	self.sw, self.sh, self.unit, self.gap = sw, sh, unit, gap
-	self.header_h = unit * 3
+	for i = 1, #nav_items do
+		text_w = math.max(text_w, font:getWidth(_(nav_items[i][2])))
+	end
+
+	local version_w = F:f("body", version_size):getWidth(version_text)
+	local sidebar_w = math.min(math.max(text_w + nav_pad * 5, version_w) + nav_inset * 2, unit * 7, sw * 0.16)
+
+	self.sw, self.sh, self.unit, self.gap = sw - sidebar_w, sh, unit, gap
+	self.sidebar_w = sidebar_w
 	self.pages = {}
 	self.navigation = {}
 	self.overlays = {}
@@ -447,6 +642,29 @@ function screen:build()
 		keyset = true
 	}
 
+	local sidebar = KView:new(V.v(sidebar_w, sh))
+
+	sidebar.colors.background = colors.surface
+	self.window:add_child(sidebar)
+
+	local nav_h = unit * (IS_TOUCH_UI and 2.15 or 1.9)
+	local nav_gap = unit * 0.18
+	local nav_w = sidebar_w - nav_inset * 2
+	local version_h = unit * 1.25
+	local y = nav_inset + version_h + unit * 0.55
+
+	label(sidebar, nav_inset + nav_pad, nav_inset, nav_w - nav_pad * 2, version_h, version_text, version_size)
+
+	for i = 1, #nav_items do
+		local page, key, icon = unpack(nav_items[i])
+
+		self.navigation[page] = button(sidebar, nav_inset, y, nav_w, nav_h, _(key), icon, nav_pad, function()
+			self:request_page(page)
+		end)
+		y = y + nav_h + nav_gap
+	end
+
+	self:add_action_buttons(sidebar, nav_inset, nav_w, unit * (IS_TOUCH_UI and 2.65 or 2.4), nav_gap, nav_pad)
 	self:build_settings()
 	self:build_slots()
 
@@ -455,33 +673,6 @@ function screen:build()
 
 		self.pages.settings.colors.background = panel_background
 		self.pages.slots.colors.background = panel_background
-	end
-
-	local header = KView:new(V.v(sw, self.header_h))
-
-	header.colors.background = colors.surface
-
-	self.window:add_child(header)
-
-	self.header = header
-
-	local title_w = math.min(sw * 0.35, unit * 24)
-
-	label(header, gap * 1.5, 0, title_w, self.header_h, _("LAUNCHER_TITLE"), unit * 1.08, true)
-
-	local nav_items = {{"settings", "LAUNCHER_SETTINGS"}, {"slots", "LAUNCHER_SLOTS"}, {"ui_settings", "LAUNCHER_UI_SETTINGS"}, {"config", "LAUNCHER_CONFIG"}, {"keyset", "LAUNCHER_KEYSET"}, {"changelog", "LAUNCHER_CHANGELOG"}, {"plugins", "LAUNCHER_PLUGINS"}}
-	local nav_h = unit * 2.3
-	local nav_gap = gap / 2
-	local nav_w = math.min((sw - title_w - gap * 4 - nav_gap * (#nav_items - 1)) / #nav_items, unit * 9)
-	local x = sw - gap - #nav_items * nav_w - (#nav_items - 1) * nav_gap
-
-	for nav_index, item in ipairs(nav_items) do
-		local page, key = item[1], item[2]
-
-		self.navigation[page] = button(header, x, (self.header_h - nav_h) / 2, nav_w, nav_h, _(key), nil, function()
-			self:request_page(page)
-		end)
-		x = x + nav_w + nav_gap
 	end
 end
 
@@ -1197,9 +1388,9 @@ function screen:build_settings()
 	local row_h = unit * 1.65
 	local list_row_h = unit * 1.65
 	local label_h = unit * 1.6
-	local root = KView:new(V.v(sw, sh - self.header_h))
+	local root = KView:new(V.v(sw, sh))
 
-	root.pos.y = self.header_h
+	root.pos.x = self.sidebar_w
 
 	self.window:add_child(root)
 
@@ -1333,16 +1524,13 @@ function screen:build_settings()
 	y = toggle_line(right_x, y, _("LAUNCHER_SKIP"), launch_options.skip_settings, function(value)
 		launch_options.skip_settings = value
 	end)
-
-	local action_y = root.size.y - gap * 2 - unit * 2.9
-	self.settings_status = self:add_action_buttons(root, action_y)
 end
 
 function screen:build_slots()
 	local sw, sh, unit, gap = self.sw, self.sh, self.unit, self.gap
-	local root = KView:new(V.v(sw, sh - self.header_h))
+	local root = KView:new(V.v(sw, sh))
 
-	root.pos.y = self.header_h
+	root.pos.x = self.sidebar_w
 
 	self.window:add_child(root)
 
@@ -1351,7 +1539,6 @@ function screen:build_slots()
 	local left = gap * 1.5
 	local label_h = unit * 1.8
 	local row_h = unit * 2.55
-	local action_h = unit * 2.9
 
 	local function list_slot_indices()
 		local indices = {}
@@ -1383,7 +1570,7 @@ function screen:build_slots()
 	local slot_list_y = slots_y + label_h
 	local slot_row_h = row_h
 	local indices = {}
-	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - action_h - unit * 2.2 - gap * 2))
+	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - gap))
 
 	keep_scroll_list_state(slot_list)
 
@@ -1550,10 +1737,6 @@ function screen:build_slots()
 	end
 
 	rebuild_slots()
-
-	local action_y = root.size.y - gap * 2 - action_h
-
-	self:add_action_buttons(root, action_y)
 end
 
 function screen:init(params, recovery, done_callback, map, page)
@@ -1645,7 +1828,7 @@ function screen:destroy()
 	self:set_background(nil)
 
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
-	self.header, self.settings_status, self.page = nil, nil, nil
+	self.action_status, self.launch_button, self.quit_button, self.page = nil, nil, nil, nil
 	self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
@@ -1656,10 +1839,10 @@ function screen:finish(restarting)
 	local index = self.selected_slot_idx
 
 	if not storage:load_slot(index) and not storage:create_slot(index) then
-		self.settings_status.text = _("LAUNCHER_WRITE_FAILED")
+		self.action_status.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.settings_status.text, 0)
+			self.plugin_manager:_set_status(self.action_status.text, 0)
 		else
 			self:show_page("settings")
 		end
@@ -1670,10 +1853,10 @@ function screen:finish(restarting)
 	params.last_slot_idx = index
 
 	if not storage:save_settings(params) then
-		self.settings_status.text = _("LAUNCHER_WRITE_FAILED")
+		self.action_status.text = _("LAUNCHER_WRITE_FAILED")
 
 		if self.page == "plugins" then
-			self.plugin_manager:_set_status(self.settings_status.text, 0)
+			self.plugin_manager:_set_status(self.action_status.text, 0)
 		else
 			self:show_page("settings")
 		end
@@ -1722,7 +1905,7 @@ function screen:finish(restarting)
 		end
 
 		if reload_map or w ~= map.original_w or h ~= map.original_h then
-			love.window.setTitle(_("APP_TITLE") .. require("version").id)
+			love.window.setTitle(_("APP_TITLE") .. version.id)
 			map.done_callback({
 				next_item_name = "map",
 				slot_idx = index
@@ -1772,6 +1955,15 @@ function screen:update(dt)
 	S:update(dt)
 	self.window:update(dt)
 	self.window.timer:update(dt)
+
+	local view = self.overlays[self.page]
+	local blocked = (self._config_confirm and not self._config_confirm.hidden) or (self.numeric_keyboard and not self.numeric_keyboard.hidden) or (view and view.has_secondary_view and view:has_secondary_view()) or (self.page == "plugins" and self.plugin_manager:task_running())
+	local enabled = not blocked
+
+	if self.launch_button.enabled ~= enabled then
+		self.launch_button:set_enabled(enabled)
+		self.quit_button:set_enabled(enabled)
+	end
 
 	return true
 end

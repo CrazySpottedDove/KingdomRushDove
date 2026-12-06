@@ -326,17 +326,17 @@ end
 -- ─────────────────────────────────────────────
 MarkdownView = class("MarkdownView", KView)
 
-function MarkdownView:initialize(sw, sh, title, content, fallback_text)
+function MarkdownView:initialize(sw, sh, title, content, fallback_text, wide_layout)
 	KView.initialize(self, V.v(sw, sh))
 	self._content = content or ""
 	self._fallback_text = fallback_text or _("MARKDOWN_UI_NO_DOC")
 	self._title = utf8_util.sanitize(title or _("MARKDOWN_UI_DETAILS"))
 
 	local panel_w, panel_h = sw, sh
-	local header_h = IS_TOUCH_UI and 58 or 44
-	local close_h = IS_TOUCH_UI and 44 or header_h * 0.7
+	local header_h = wide_layout and 58 or 44
+	local close_h = wide_layout and 44 or header_h * 0.7
 	local close_w = close_h * 1.6
-	local close_x = panel_w - (IS_TOUCH_UI and 48 or 24) - (close_w - close_h) / 2
+	local close_x = panel_w - (wide_layout and 48 or 24) - (close_w - close_h) / 2
 
 	self.colors.background = C_BG
 
@@ -371,7 +371,7 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._panel:add_child(title_lbl)
 
 	local close_btn = PluginActionButton:new("×", V.v(close_w, close_h))
-	close_btn._label.font_size = IS_TOUCH_UI and 20 or 13
+	close_btn._label.font_size = wide_layout and 20 or 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.default_background = C_SURFACE
 	close_btn.hover_background = {58, 77, 98, 255}
