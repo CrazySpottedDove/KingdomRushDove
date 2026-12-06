@@ -512,6 +512,24 @@ local function open_plugin_config(opts)
 	config_view:show()
 end
 
+local CATEGORY_ICON_COLOR = {250, 250, 252, 255}
+
+local function draw_category_icon(paths, x, y, size, color)
+	local _, _, _, alpha = G.getColor()
+
+	G.push("all")
+	G.translate(x, y)
+	G.scale(size / 16)
+	G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, color[4] * alpha / 255)
+	G.setLineWidth(1.5)
+
+	for _, path in ipairs(paths) do
+		G.line(path)
+	end
+
+	G.pop()
+end
+
 local function fit_card_text(label, text, line_count)
 	local scale = GGLabel.static.font_scale
 	local font = F:f(label.font_name, label.font_size * scale)
@@ -638,45 +656,41 @@ function PluginCard:initialize(opts, w, wide_layout)
 		self:add_child(detail_lbl)
 	end
 
-	local meta_lbl = PluginLabel:new(V.v(w - 2 * pad, 17 * rs))
-	local meta_padding = pad / 3
-	local meta = utf8_util.sanitize(opts.meta or "")
+	local meta_h = 17 * rs
+	local meta_x, meta_y = pad, cover_h + 32 * rs
+
 	if opts.category then
-		local chip_h = meta_lbl.size.y
-		local scale = GGLabel.static.font_scale
-		local chip_w = math.min((w - 2 * pad) / 3, small_font:getWidth(opts.category) / scale + meta_padding * 2)
-		local meta_text_w = small_font:getWidth(meta) / scale
-		local meta_avail_w = math.max(1, w - 2 * pad - chip_w - meta_padding)
-		-- 留出余量，避免宽度刚好等于文字宽度时被 G.printf 在最后一个字符处换行
-		meta_lbl.text_size.x = math.min(meta_avail_w, meta_text_w + pad)
-		local chip = KView:new(V.v(chip_w, chip_h))
-		chip.pos = V.v(pad + math.min(meta_text_w, meta_avail_w) + meta_padding, cover_h + 32 * rs)
-		chip.colors.background = {28, 49, 80, 255}
+		local category = opts.category
+		local chip = KView:new(V.v(meta_h, meta_h))
+		local radius = meta_h / 4
+		local icon_inset = meta_h / 10
+
+		chip.pos = V.v(pad, meta_y)
+		chip.colors.background = category.badge_color
 		chip.shape = {
 			name = "rectangle",
-			args = {"fill", 0, 0, chip_w, chip_h, chip_h / 2, chip_h / 2}
+			args = {"fill", 0, 0, meta_h, meta_h, radius, radius}
 		}
 		chip.propagate_on_click = true
 		chip.propagate_on_down = true
 		chip.propagate_on_up = true
-		local category = PluginLabel:new(chip.size)
-		category.font_name = "sans"
-		category.font_size = 12 * rs
-		category.text_align = "center"
-		category.vertical_align = "middle"
-		category.colors.text = {116, 192, 252, 255}
-		category.propagate_on_click = true
-		fit_card_text(category, opts.category, 1)
-		chip:add_child(category)
+		chip._draw_self = function(view)
+			KView._draw_self(view)
+			draw_category_icon(category.icon, icon_inset, icon_inset, meta_h - 2 * icon_inset, CATEGORY_ICON_COLOR)
+		end
+
 		self:add_child(chip)
+		meta_x = pad + meta_h + pad / 3
 	end
+
+	local meta_lbl = PluginLabel:new(V.v(w - meta_x - pad, meta_h))
 	meta_lbl.font_name = "sans"
 	meta_lbl.font_size = 12 * rs
 	meta_lbl.text_align = "left"
 	meta_lbl.vertical_align = "middle"
 	meta_lbl.colors.text = {154, 204, 163, 255}
-	fit_card_text(meta_lbl, meta, 1)
-	meta_lbl.pos = V.v(pad, cover_h + 32 * rs)
+	fit_card_text(meta_lbl, utf8_util.sanitize(opts.meta or ""), 1)
+	meta_lbl.pos = V.v(meta_x, meta_y)
 	meta_lbl.propagate_on_click = true
 	self:add_child(meta_lbl)
 
@@ -1014,3 +1028,7 @@ function PluginSearchBox:update(dt)
 		end
 	end
 end
+
+return {
+	draw_category_icon = draw_category_icon
+}

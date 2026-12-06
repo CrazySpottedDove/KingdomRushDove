@@ -54,5 +54,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 加强配置界面的能力，提供更多可编辑选项和i18n支持，并统一设置界面页使用配置界面"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 为插件商城添加图标"
 	}
 }

@@ -59,57 +59,232 @@ local STORE_BACKUP_SITES = {"https://krdovedownload6.crazyspotteddove.top:52000/
 local CATEGORY_OPTIONS = {
 	{
 		label = "PLUGIN_MGR_CATEGORY_ALL",
-		value = "all"
+		value = "all",
+		badge_color = {61, 73, 89, 255},
+		icon = {{2, 2, 6, 2, 6, 6, 2, 6, 2, 2}, {10, 2, 14, 2, 14, 6, 10, 6, 10, 2}, {2, 10, 6, 10, 6, 14, 2, 14, 2, 10}, {10, 10, 14, 10, 14, 14, 10, 14, 10, 10}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_GAMEPLAY",
-		value = "gameplay"
+		value = "gameplay",
+		badge_color = {43, 94, 142, 255},
+		icon = {{
+			5,
+			4,
+			11,
+			4,
+			13,
+			5,
+			15,
+			10,
+			14,
+			12,
+			12,
+			12,
+			10,
+			10,
+			6,
+			10,
+			4,
+			12,
+			2,
+			12,
+			1,
+			10,
+			3,
+			5,
+			5,
+			4
+		}, {3.5, 7, 7.5, 7}, {5.5, 5, 5.5, 9}, {10, 6.5, 11, 6.5}, {12, 8, 13, 8}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_COSMETIC",
-		value = "cosmetic"
+		value = "cosmetic",
+		badge_color = {137, 66, 111, 255},
+		icon = {{
+			6,
+			2,
+			7.5,
+			6.5,
+			12,
+			8,
+			7.5,
+			9.5,
+			6,
+			14,
+			4.5,
+			9.5,
+			1,
+			8,
+			4.5,
+			6.5,
+			6,
+			2
+		}, {11, 4, 15, 4}, {13, 2, 13, 6}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_DISPLAY",
-		value = "display"
+		value = "display",
+		badge_color = {31, 104, 114, 255},
+		icon = {{1.5, 3, 14.5, 3, 14.5, 11, 1.5, 11, 1.5, 3}, {8, 11, 8, 14}, {5, 14, 11, 14}}
 	},
 	{
 		label = "Towers",
-		value = "tower"
+		value = "tower",
+		badge_color = {137, 90, 45, 255},
+		icon = {{
+			2,
+			2,
+			5,
+			2,
+			5,
+			5,
+			7,
+			5,
+			7,
+			2,
+			9,
+			2,
+			9,
+			5,
+			11,
+			5,
+			11,
+			2,
+			14,
+			2,
+			14,
+			7,
+			12,
+			9,
+			12,
+			14,
+			4,
+			14,
+			4,
+			9,
+			2,
+			7,
+			2,
+			2
+		}, {8, 10, 8, 12}}
 	},
 	{
 		label = "Heroes",
-		value = "hero"
+		value = "hero",
+		badge_color = {145, 109, 35, 255},
+		icon = {{
+			8,
+			2,
+			14,
+			4,
+			13,
+			9,
+			11,
+			12,
+			8,
+			14,
+			5,
+			12,
+			3,
+			9,
+			2,
+			4,
+			8,
+			2
+		}, {8, 5, 8, 10}, {5.5, 7.5, 10.5, 7.5}}
 	},
 	{
 		label = "Enemies",
-		value = "enemy"
+		value = "enemy",
+		badge_color = {142, 56, 59, 255},
+		icon = {{
+			3,
+			7,
+			2,
+			2,
+			6,
+			5,
+			10,
+			5,
+			14,
+			2,
+			13,
+			7,
+			14,
+			10,
+			11,
+			14,
+			5,
+			14,
+			2,
+			10,
+			3,
+			7
+		}, {5, 8, 6.5, 9}, {11, 8, 9.5, 9}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_LEVELS",
-		value = "level"
+		value = "level",
+		badge_color = {51, 109, 65, 255},
+		icon = {{
+			3,
+			14,
+			3,
+			2,
+			13,
+			2,
+			10,
+			5,
+			13,
+			8,
+			3,
+			8
+		}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_UPGRADE",
-		value = "upgrade"
+		value = "upgrade",
+		badge_color = {106, 116, 43, 255},
+		icon = {{3, 7, 8, 2, 13, 7}, {3, 13, 8, 8, 13, 13}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_GENERATION",
-		value = "generation"
+		value = "generation",
+		badge_color = {67, 72, 135, 255},
+		icon = {{1.5, 5, 8, 2, 14.5, 5, 8, 8, 1.5, 5}, {1.5, 8, 8, 11, 14.5, 8}, {1.5, 11, 8, 14, 14.5, 11}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_SPELL",
-		value = "spell"
+		value = "spell",
+		badge_color = {111, 60, 147, 255},
+		icon = {{
+			9,
+			1.5,
+			3,
+			9,
+			7,
+			9,
+			6,
+			14.5,
+			13,
+			6.5,
+			9,
+			6.5,
+			9,
+			1.5
+		}}
 	},
 	{
 		label = "PLUGIN_MGR_CATEGORY_OTHER",
-		value = "other"
+		value = "other",
+		badge_color = {91, 92, 100, 255},
+		icon = {{2, 8, 4, 8}, {7, 8, 9, 8}, {12, 8, 14, 8}}
 	}
 }
-local CATEGORY_LABELS = {}
+local CATEGORIES_BY_VALUE = {}
 
 for _, option in ipairs(CATEGORY_OPTIONS) do
-	CATEGORY_LABELS[option.value] = option.label
+	CATEGORIES_BY_VALUE[option.value] = option
 end
 
 local SORT_OPTIONS = {{
@@ -441,7 +616,7 @@ local function format_transfer_metrics(current, total, speed)
 	return metrics
 end
 
-require("dove_modules.gui.plugin_manager_components")
+local components = require("dove_modules.gui.plugin_manager_components")
 
 -- 只绘制滚动列表里真正可见的行：KScrollList 默认会把全部行都画一遍
 -- （靠 stencil 裁掉），插件较多时离屏行的文本排版/换行是开启卡顿和
@@ -612,25 +787,30 @@ local function create_dropdown(self, cfg)
 		btn.pos = V.v(bx, by)
 
 		if cfg.persistent then
+			local icon_size = math.min(btn._label.font_size, btn_h / 2)
+			local label_x = pad + icon_size + gap
+
 			btn.default_background = {26, 27, 30, 255}
 			btn.hover_background = {42, 43, 49, 255}
 			btn._label.text_align = "left"
-			btn._label.pos.x = pad
-			btn._label.text_size = V.v(btn_w - pad * 2, btn_h)
-		end
+			btn._label.pos.x = label_x
+			btn._label.text_size = V.v(btn_w - label_x - pad, btn_h)
 
-		btn._normal_bg, btn._normal_hover = btn.default_background, btn.hover_background
-
-		if cfg.persistent then
 			btn._draw_self = function(view)
 				KView._draw_self(view)
 
 				if view._is_selected then
+					local r, g, b, a = G.getColor()
 					G.setColor_old({77, 171, 247, 255})
 					G.rectangle("line", 0.5, 0.5, btn_w - 1, btn_h - 1, gap, gap)
+					G.setColor(r, g, b, a)
 				end
+
+				components.draw_category_icon(opt.icon, pad, (btn_h - icon_size) / 2, icon_size, view._label.colors.text)
 			end
 		end
+
+		btn._normal_bg, btn._normal_hover = btn.default_background, btn.hover_background
 
 		btn.on_press = function()
 			if cfg.get_idx() == i then
@@ -3526,8 +3706,8 @@ function PluginManagerView:_render_local_list()
 				title = cfg.name,
 				version = "v" .. utf8_util.sanitize(cfg.version),
 				package_size = package_size and format_bytes(package_size) or nil,
-				meta = utf8_util.sanitize(cfg.by) .. self:_group_tag_for(cfg.entry) .. release_tag,
-				category = _(CATEGORY_LABELS[cfg.category] or CATEGORY_LABELS.other),
+				meta = utf8_util.sanitize(cfg.by) .. release_tag,
+				category = CATEGORIES_BY_VALUE[cfg.category] or CATEGORIES_BY_VALUE.other,
 				desc = cfg.desc,
 				status = status,
 				show_toggle = true,
@@ -3674,7 +3854,7 @@ function PluginManagerView:_render_store_list()
 			version = "v" .. utf8_util.sanitize(item.version),
 			package_size = package_size and format_bytes(package_size) or nil,
 			meta = utf8_util.sanitize(item.by) .. release_tag,
-			category = _(CATEGORY_LABELS[item.category] or CATEGORY_LABELS.other),
+			category = CATEGORIES_BY_VALUE[item.category] or CATEGORIES_BY_VALUE.other,
 			desc = item.desc or "",
 			status = status,
 			show_toggle = false,
@@ -6075,34 +6255,6 @@ function PluginManagerView:_reload_local_packs()
 end
 
 --- 本地插件行 meta 的「所属分组」标记（历史遗留数据可能同属多组，取名前几个）
-function PluginManagerView:_group_tag_for(entry)
-	local owners = self._pack_members_by_plugin and self._pack_members_by_plugin[entry]
-
-	if not owners then
-		return ""
-	end
-
-	local names = {}
-
-	for ge in pairs(owners) do
-		local cfg = self.local_pack_by_entry and self.local_pack_by_entry[ge]
-
-		names[#names + 1] = (cfg and (cfg.name or ge)) or tostring(ge)
-	end
-
-	if #names == 0 then
-		return ""
-	end
-
-	table.sort(names)
-
-	if #names == 1 then
-		return string.format(_("PLUGIN_MGR_GROUP_TAG"), tostring(names[1]))
-	end
-
-	return string.format(_("PLUGIN_MGR_GROUP_TAG_MORE"), tostring(names[1]), #names - 1)
-end
-
 --- 插件是否属于「其它」分组（用于分组编辑器候选排他；editing_entry 为正在编辑的分组 entry，新建为 nil）
 function PluginManagerView:_member_in_other_group(entry, editing_entry)
 	local owners = self._pack_members_by_plugin[entry]
