@@ -478,7 +478,9 @@ local function open_plugin_config(opts)
 	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil)
 	config_view._config_path = config_path
 	function config_view:load()
-		self.data_group:set_all_data(read_current_config())
+		local data = table.clone(read_current_config() or config)
+		data.__config_ui = nil
+		self.data_group:set_all_data(data)
 	end
 	function config_view:save()
 		local cfg = read_current_config() or {}
@@ -499,6 +501,9 @@ local function open_plugin_config(opts)
 	config_view:set_key_label_map(config.key_label_map or {})
 	if type(config.key_order_list) == "table" then
 		config_view:set_key_order_list(config.key_order_list)
+	end
+	if type(config.__config_ui) == "table" then
+		config_view:set_config_ui(config.__config_ui)
 	end
 	if type(config.__default_config) == "table" then
 		config_view:set_default_data(config.__default_config)
