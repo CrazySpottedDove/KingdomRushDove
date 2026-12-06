@@ -4,6 +4,7 @@ return {
 		selected = {}
 	},
 	last_generation = "kr1",
+	display_name = "满存档",
 	locked_towers = {},
 	schema_version = 3,
 	seen = {

@@ -99,5 +99,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "perf: 使用后台线程加载插件封面，加快插件封面显示"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 修正星星总数计算逻辑，并优化存档界面"
 	}
 }

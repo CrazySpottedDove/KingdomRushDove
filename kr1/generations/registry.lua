@@ -63,7 +63,30 @@ function GENS:add(module)
 
 		module.levels.count = meta.count
 		module.levels.main_campaign_last = meta.main_campaign_last
-		module.levels.max_stars = meta.max_stars
+		if module.kind == "standard" then
+			local LU = require("level_utils")
+			local modes = {
+				[GAME_MODE_HEROIC] = {},
+				[GAME_MODE_IRON] = {}
+			}
+			local store = {
+				gen_id = module.name,
+				level_root = module.resource_root
+			}
+			local max_stars = meta.count * 3
+
+			for mode, levels in pairs(modes) do
+				for idx = 1, meta.count do
+					if LU.has_mode_wave_file(store, self:level_file(module.name, idx), mode) then
+						levels[idx] = true
+						max_stars = max_stars + 1
+					end
+				end
+			end
+
+			module.levels.challenge_modes = modes
+			module.levels.max_stars = max_stars
+		end
 	end
 
 	if module.order == nil then

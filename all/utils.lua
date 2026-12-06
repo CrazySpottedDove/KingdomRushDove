@@ -2080,18 +2080,24 @@ end
 ---计算单个世代的星星数量
 ---@param slot table 存档槽位
 ---@param gen_id string 世代 id
----@return number 战役星星数, number 英雄模式星星数, number 铁人模式星星数
+---@return number 总星星数, number 英雄模式星星数, number 钢铁模式星星数
 function U.count_stars_for_gen(slot, gen_id)
 	local campaign = 0
 	local heroic = 0
 	local iron = 0
 	local levels = slot.levels[gen_id]
+	local meta = GENS:get(gen_id).levels
+	local modes = meta.challenge_modes
 
 	if levels then
-		for _, v in pairs(levels) do
-			heroic = heroic + (v[GAME_MODE_HEROIC] and 1 or 0)
-			iron = iron + (v[GAME_MODE_IRON] and 1 or 0)
-			campaign = campaign + (v.stars or 0)
+		for idx = 1, meta.count do
+			local v = levels[idx]
+
+			if v then
+				heroic = heroic + (modes[GAME_MODE_HEROIC][idx] and v[GAME_MODE_HEROIC] and 1 or 0)
+				iron = iron + (modes[GAME_MODE_IRON][idx] and v[GAME_MODE_IRON] and 1 or 0)
+				campaign = campaign + (v.stars or 0)
+			end
 		end
 	end
 
@@ -2100,9 +2106,9 @@ end
 
 ---计算所有世代的星星数量
 ---@param slot table 存档槽位
----@return number 战役星星数, number 英雄模式星星数, number 铁人模式星星数
+---@return number 总星星数, number 英雄模式星星数, number 钢铁模式星星数
 function U.count_stars(slot)
-	local campaign = 0
+	local total = 0
 	local heroic = 0
 	local iron = 0
 
@@ -2110,13 +2116,13 @@ function U.count_stars(slot)
 		if gen.kind == "standard" then
 			local gen_total, gen_heroic, gen_iron = U.count_stars_for_gen(slot, gen.name)
 
-			campaign = campaign + gen_total
+			total = total + gen_total
 			heroic = heroic + gen_heroic
 			iron = iron + gen_iron
 		end
 	end
 
-	return campaign, heroic, iron
+	return total, heroic, iron
 end
 
 ---搜索范围内的下一个关卡

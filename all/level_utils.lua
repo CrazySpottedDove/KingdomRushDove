@@ -15,6 +15,7 @@ local configer = require("dove_modules.configer")
 local P = require("path_db")
 local bit = require("bit")
 local U = require("utils")
+local WAVE_DB = require("wave_db")
 local HEROES = require("heroes.registry")
 local LU = {}
 
@@ -178,6 +179,17 @@ function LU.find_level_path(store, relative)
 	end
 
 	return nil
+end
+
+--- 判断模式是否有独立的 Lua 或 TSV 波次文件。
+---@param store table 关卡资源上下文
+---@param level_file string 关卡文件名
+---@param mode number 游戏模式
+---@return boolean
+function LU.has_mode_wave_file(store, level_file, mode)
+	local base = "data/waves/" .. level_file .. "_waves_" .. WAVE_DB:mode_suffix(mode)
+
+	return LU.find_level_path(store, base .. ".lua") ~= nil or LU.find_level_path(store, base .. ".tsv") ~= nil
 end
 
 --- 解析关卡资源文件的最终虚拟路径。路径解析属于关卡层，不属于各个 DB。
