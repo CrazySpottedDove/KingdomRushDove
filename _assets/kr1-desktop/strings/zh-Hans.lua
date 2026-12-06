@@ -4759,7 +4759,7 @@ return {
 	MAP_HERO_ROOM_DESELECT = "取消",
 	MAP_HERO_ROOM_SELECT = "选择",
 	MAP_HERO_ROOM_SELECTED = "已选择",
-	MAP_HERO_ROOM_UNLOCK = "通过第%s关解锁",
+	MAP_HERO_ROOM_UNLOCK = "通过%s关解锁",
 	MAP_NEW_HERO_ALERT = "新的英雄！",
 	MAP_NEW_TOWER_ALERT = "新的防御塔！",
 	MAP_UI_CFG_BAN_RANDOM_TOWERS = "随机禁用高级塔",

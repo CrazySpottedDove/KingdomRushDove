@@ -114,5 +114,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 优化更新日志UI"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 优化EditablePanelView的文字尺寸"
 	}
 }
