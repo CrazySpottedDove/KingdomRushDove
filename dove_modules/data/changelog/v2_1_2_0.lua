@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-06",
 	author = "CrazySpottedDove",
 	message = "feat: 使启动器配色方案跟随背景图片"
+}, {
+	date = "2026-12-06",
+	author = "CrazySpottedDove",
+	message = "fix: 修复安卓端的两端裁剪直接露出背景图片的问题"
 }}
