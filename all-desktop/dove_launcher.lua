@@ -33,6 +33,7 @@ local CONFIG_PAGES = {
 	config = true,
 	keyset = true
 }
+local EDITABLE_SETTINGS = {"locale", "width", "height", "fps", "fullscreen", "vsync", "large_pointer", "update_enabled"}
 local nav_items = {{"settings", "LAUNCHER_SETTINGS", {{
 	5,
 	1,
@@ -290,9 +291,6 @@ function screen:ensure_overlay(page)
 		view.done_button.hidden = true
 		view.reset_button.pos.x = view.reset_button.pos.x + shift
 		view.cancel_button.pos.x = view.cancel_button.pos.x + shift
-		view.on_done = function()
-			self.starting = "play"
-		end
 		view.on_cancel = function()
 			self:show_page("settings")
 		end
@@ -309,12 +307,6 @@ function screen:current_config_view()
 	if CONFIG_PAGES[self.page] then
 		return self.overlays[self.page]
 	end
-end
-
-function screen:plugin_manager_has_modal()
-	local view = self.plugin_manager
-
-	return view:has_secondary_view() or view:task_running() or view:_has_pending_changes()
 end
 
 function screen:show_page(page)
@@ -395,27 +387,25 @@ function screen:request_page(page)
 	self:show_page(page)
 end
 
-function screen:exit_launcher()
-	if self.runtime then
-		self.starting = "play"
-	else
-		self:quit_game()
-	end
-end
-
-function screen:request_exit()
+function screen:request_exit(action)
 	local config_view = self:current_config_view()
+	local params, saved = self.params, main.params
+	local dirty = self.selected_slot_idx ~= self.saved_slot_idx or params.launch_options.skip_must_read ~= saved.launch_options.skip_must_read or params.launch_options.skip_settings ~= saved.launch_options.skip_settings or (self.update_site_changed and params.update_last_site ~= saved.update_last_site)
 
-	if config_view and config_view:is_dirty() then
-		self._pending_exit = true
+	for _, key in ipairs(EDITABLE_SETTINGS) do
+		dirty = dirty or params[key] ~= saved[key]
+	end
+
+	if dirty or (config_view and config_view:is_dirty()) or (self.page == "plugins" and self.plugin_manager:_has_pending_changes()) then
+		self._pending_exit = action
 		self._pending_page = nil
 
 		self:show_config_confirm()
-
-		return
+	elseif action == "quit" then
+		self:quit_game(true)
+	elseif self.page ~= "plugins" or self.plugin_manager:apply() then
+		self.starting = "play"
 	end
-
-	self:exit_launcher()
 end
 
 function screen:show_config_confirm()
@@ -459,7 +449,6 @@ function screen:show_config_confirm()
 		hint.vertical_align = "middle"
 		hint.colors.text = colors.text
 		hint.fit_lines = 1
-		hint.text = _("LAUNCHER_CONFIG_UNSAVED_HINT")
 		panel:add_child(hint)
 
 		local button_w = unit * 6
@@ -482,14 +471,17 @@ function screen:show_config_confirm()
 		end
 
 		local function finish_pending(should_save)
-			local exit = self._pending_exit
+			local action = self._pending_exit
+			local plugin = self.page == "plugins" and self.plugin_manager
 
 			if should_save then
-				if self.page == "plugins" then
-					if not self.plugin_manager:save() then
+				if plugin then
+					if action == "quit" and not plugin:save() then
+						return
+					elseif action == "play" and not plugin:apply() and self.starting ~= "restart" then
 						return
 					end
-				else
+				elseif CONFIG_PAGES[self.page] then
 					local view = self:current_config_view()
 
 					view:save()
@@ -499,11 +491,18 @@ function screen:show_config_confirm()
 
 			self._config_confirm.hidden = true
 			self._pending_exit = nil
+			self.window:focus_view(nil)
 
-			if exit == "quit" then
-				self:quit_game()
-			elseif exit then
-				self:exit_launcher()
+			if action == "quit" then
+				self:quit_game(should_save)
+			elseif action == "play" then
+				self.discard_settings = not should_save
+
+				if not should_save and plugin and (plugin._restart_required or plugin:_needs_restart()) then
+					self.starting = "restart"
+				else
+					self.starting = self.starting or "play"
+				end
 			else
 				self:show_page(self._pending_page)
 			end
@@ -527,24 +526,40 @@ function screen:show_config_confirm()
 			self._config_confirm.hidden = true
 			self._pending_exit = nil
 			self._pending_page = nil
+			self.window:focus_view(nil)
 		end
 
 		self.window:add_child(layer)
 
 		self._config_confirm = layer
 		self._config_confirm._panel = panel
+		self._config_confirm._hint = hint
 	else
 		self._config_confirm._panel:order_to_front()
 	end
 
+	local needs_restart = self._pending_exit == "play" and self.page == "plugins" and (self.plugin_manager._restart_required or self.plugin_manager:_needs_restart())
+
+	self._config_confirm._hint.text = _(needs_restart and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "LAUNCHER_CONFIG_UNSAVED_HINT")
 	self._config_confirm.hidden = false
 	self._config_confirm:order_to_front()
 	self.window:set_responder(nil)
 	self.window:focus_view(nil)
 end
 
-function screen:quit_game()
-	storage:save_settings(self.params)
+function screen:quit_game(should_save)
+	if should_save then
+		local params = table.clone(self.params)
+
+		params.last_slot_idx = self.selected_slot_idx
+
+		if not storage:save_settings(params) then
+			self.action_status.text = _("LAUNCHER_WRITE_FAILED")
+
+			return
+		end
+	end
+
 	self:set_background(nil)
 	love.event.quit()
 end
@@ -581,30 +596,14 @@ function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
 	website.hint = _("LAUNCHER_HINT_WEBSITE")
 
 	self.quit_button = button(sidebar, inset, y - h - gap, w, h, _("QUIT"), action_icons.quit, pad, function()
-		local config_view = self:current_config_view()
-
-		if (config_view and config_view:is_dirty()) or (self.page == "plugins" and self.plugin_manager:_has_pending_changes()) then
-			self._pending_exit = "quit"
-			self._pending_page = nil
-			self:show_config_confirm()
-		else
-			self:quit_game()
-		end
+		self:request_exit("quit")
 	end)
 	self.quit_button.hint = _("LAUNCHER_HINT_QUIT")
 
 	local launch_text = self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY")
 	local launch_icon = self.runtime and action_icons.resume or action_icons.play
 	local play = button(sidebar, inset, y, w, h, launch_text, launch_icon, pad, function()
-		if self.page == "plugins" then
-			if self.plugin_manager:apply() then
-				self.starting = "play"
-			end
-		elseif CONFIG_PAGES[self.page] then
-			self:current_config_view().done_button.on_press()
-		else
-			self.starting = "play"
-		end
+		self:request_exit("play")
 	end)
 
 	play.default_background = colors.accent
@@ -1481,6 +1480,7 @@ function screen:build_settings()
 	option_list(root, left_x, y, col_w, site_h, update_sites, selected_index_of(update_sites, function(option)
 		return option[2] == self.params.update_last_site
 	end), list_row_h, function(option)
+		self.update_site_changed = true
 		self.params.update_last_site = option[2]
 	end)
 
@@ -1703,6 +1703,10 @@ function screen:build_slots()
 					end
 
 					rebuild_slots()
+
+					if deleted and self.saved_slot_idx == index then
+						self.saved_slot_idx = indices[1] or 1
+					end
 				else
 					self._slot_delete_confirm = index
 
@@ -1747,6 +1751,8 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.done_callback = done_callback
 	self.selected_slot_idx = self.runtime and storage.active_slot_idx or params.last_slot_idx
 	self.starting = false
+	self.discard_settings = false
+	self.update_site_changed = false
 	self.changed_locale = false
 	self.map_dirty = false
 	self._slot_delete_confirm = nil
@@ -1820,6 +1826,7 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.locales, self.resolutions, self.fps_options = locales, resolutions, fps
 
 	self:build()
+	self.saved_slot_idx = self.selected_slot_idx
 	self:show_page(page)
 end
 
@@ -1834,9 +1841,10 @@ function screen:destroy()
 	GGLabel.static.ref_h = self.old_ref_h
 end
 
-function screen:finish(restarting)
-	local params, old = self.params, main.params
-	local index = self.selected_slot_idx
+function screen:finish(restarting, discard_settings)
+	local old = main.params
+	local params = discard_settings and table.clone(old) or self.params
+	local index = discard_settings and self.saved_slot_idx or self.selected_slot_idx
 
 	if not storage:load_slot(index) and not storage:create_slot(index) then
 		self.action_status.text = _("LAUNCHER_WRITE_FAILED")
@@ -1870,6 +1878,10 @@ function screen:finish(restarting)
 	local slot_changed = index ~= storage.active_slot_idx
 	local reload_map = self.map_dirty or slot_changed or window_changed or params.locale ~= old.locale
 	local map, director, done_callback = self.map, self.director, self.done_callback
+
+	if self.changed_locale or (discard_settings and self.params.locale ~= old.locale) then
+		main:set_locale(params.locale)
+	end
 
 	for key, value in pairs(params) do
 		old[key] = value
@@ -1930,15 +1942,17 @@ end
 function screen:update(dt)
 	if self.starting then
 		local restarting = self.starting == "restart"
+		local discard_settings = self.discard_settings
 
 		self.starting = false
+		self.discard_settings = false
 
-		if self:finish(restarting) then
+		if self:finish(restarting, discard_settings) then
 			return true
 		end
 	end
 
-	if self.changed_locale then
+	if self.changed_locale and (not self._config_confirm or self._config_confirm.hidden) then
 		self.changed_locale = false
 
 		main:set_locale(self.params.locale)
@@ -2020,26 +2034,31 @@ function screen:keypressed(key, isrepeat)
 			self._config_confirm.hidden = true
 			self._pending_exit = nil
 			self._pending_page = nil
+			self.window:focus_view(nil)
+		elseif not self.window:keypressed(key, isrepeat) and (key == "tab" or key == "left" or key == "right") then
+			local window = self.window
+
+			window:focus_view(window:find_next_focus(self._config_confirm._panel, window.focused, key, love.keyboard.isDown("lshift", "rshift")))
 		end
 
 		return
 	end
 
 	if self.page == "plugins" then
+		local view = self.plugin_manager
+
 		if key == "escape" and not isrepeat then
-			if self:plugin_manager_has_modal() then
-				self.plugin_manager:keypressed(key, isrepeat)
+			if view:has_secondary_view() or view:task_running() or self.window.responder then
+				view:keypressed(key, isrepeat)
 			else
-				self:request_exit()
+				self:request_exit(self.runtime and "play" or "quit")
 			end
 		elseif key == "f3" and not isrepeat and self.runtime then
-			self:show_page("settings")
-
-			if self.page == "settings" then
-				self.starting = "play"
+			if self.launch_button.enabled then
+				self:request_exit("play")
 			end
 		else
-			self.plugin_manager:keypressed(key, isrepeat)
+			view:keypressed(key, isrepeat)
 		end
 	elseif self.overlays[self.page] then
 		if key == "escape" and not isrepeat then
@@ -2050,7 +2069,7 @@ function screen:keypressed(key, isrepeat)
 			elseif self.window.responder then
 				self.window:keypressed(key, isrepeat)
 			else
-				self:request_exit()
+				self:request_exit(self.runtime and "play" or "quit")
 			end
 
 			return
@@ -2058,12 +2077,12 @@ function screen:keypressed(key, isrepeat)
 
 		self.window:keypressed(key, isrepeat)
 	elseif not isrepeat and key == "escape" then
-		self:request_exit()
+		self:request_exit(self.runtime and "play" or "quit")
 	elseif not isrepeat and key == "f3" and self.runtime then
-		self.starting = "play"
+		self:request_exit("play")
 	elseif not self.window:keypressed(key, isrepeat) then
 		if key == "return" and not isrepeat and self.page == "settings" then
-			self.starting = "play"
+			self:request_exit("play")
 		elseif key == "tab" or key == "left" or key == "right" or key == "up" or key == "down" then
 			local window = self.window
 

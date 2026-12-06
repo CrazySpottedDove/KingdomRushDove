@@ -35,4 +35,8 @@ return {{
 	date = "2026-12-06",
 	author = "CrazySpottedDove",
 	message = "feat: 将启动器的顶栏UI移动到侧栏，并添加icon"
+}, {
+	date = "2026-12-06",
+	author = "CrazySpottedDove",
+	message = "fix: 修正启动器部分保存弹窗提示"
 }}
