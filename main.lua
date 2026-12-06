@@ -407,7 +407,7 @@ local function load(arg)
 		-- conf.lua 的窗口仍会被 WM 映射并短暂抢焦点；启动后立刻最小化。
 		love.window.setPosition(-32000, -32000)
 		love.window.minimize()
-	elseif IS_ANDROID then
+	elseif love.system.getOS() == "Android" then
 		-- 安卓端强制全屏游戏
 		love.window.setMode(w, h, {
 			centered = false,

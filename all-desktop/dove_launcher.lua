@@ -224,6 +224,19 @@ end
 
 function screen:resize()
 	local x, y, safe_w, safe_h = love.window.getSafeArea()
+
+	if IS_ANDROID then
+		local w, h = G.getDimensions()
+
+		if w >= h * 2 then
+			local margin = h * 0.04
+			local right = math.min(x + safe_w, w - margin)
+
+			x = math.max(x, margin)
+			safe_w = right - x
+		end
+	end
+
 	local scale = math.min(safe_w / REF_W, safe_h / REF_H)
 
 	if self.window then
