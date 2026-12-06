@@ -34,6 +34,26 @@ function ConfigPanelView:initialize(sw, sh, keyboard, controller)
 		extra_soldiers = _("MAP_UI_CFG_EXTRA_SOLDIERS"),
 		on = _("MAP_UI_CRIKET_ENABLED")
 	})
+	self:set_config_ui({
+		order = {"enabled", "on", {
+			group = "custom_config"
+		}},
+		groups = {
+			custom_config = {{
+				title = _("MAP_UI_CFG_GROUP_ENEMIES"),
+				keys = {"enemy_count_multiplier", "enemy_health_multiplier", "enemy_damage_multiplier", "enemy_health_damage_multiplier", "enemy_speed_multiplier", "enemy_gold_multiplier"}
+			}, {
+				title = _("MAP_UI_CFG_GROUP_HEROES"),
+				keys = {"hero_level_at_start", "hero_damage_multiplier", "hero_health_damage_multiplier", "hero_xp_gain_multiplier", "extra_soldiers"}
+			}, {
+				title = _("MAP_UI_CFG_GROUP_TOWERS"),
+				keys = {"tower_damage_multiplier", "tower_range_multiplier", "tower_cooldown_divider", "gold_multiplier", "enemy_gold_multiplier"}
+			}, {
+				title = _("MAP_UI_CFG_GROUP_RANDOM"),
+				keys = {"reverse_path", "random_creeps", "build_random_towers", "ban_random_towers", "random_hero"}
+			}}
+		}
+	})
 end
 
 function ConfigPanelView:load()
@@ -122,6 +142,26 @@ function UISettingsPanelView:initialize(sw, sh, keyboard, controller)
 		tower_menu_grid_cols = _("MAP_UI_UISET_TOWER_MENU_GRID_COLS"),
 		game_gui_minified = _("MAP_UI_UISET_GAME_GUI_MINIFIED"),
 		damage_trace_enabled = _("MAP_UI_UISET_DAMAGE_TRACE")
+	})
+	self:set_config_ui({
+		order = {{
+			group = "ui_settings"
+		}},
+		groups = {
+			ui_settings = {{
+				title = _("MAP_UI_UISET_GROUP_FEATURES"),
+				keys = {"hero_menu_enabled", "tower_menu_enabled", "damage_numbers_enabled", "heal_numbers_enabled", "damage_trace_enabled"}
+			}, {
+				title = _("MAP_UI_UISET_GROUP_TOWER_UPGRADE_MENU"),
+				keys = {"tower_menu_grid_rows", "tower_menu_grid_cols", "tower_menu_grid_background_hidden"}
+			}, {
+				title = _("MAP_UI_UISET_GROUP_DEBUG"),
+				keys = {"perf_enabled", "coordinate_enabled"}
+			}, {
+				title = _("MAP_UI_UISET_GROUP_OTHER"),
+				keys = {"hud_scale", "game_gui_minified"}
+			}}
+		}
 	})
 end
 

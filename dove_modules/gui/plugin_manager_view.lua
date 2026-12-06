@@ -269,7 +269,7 @@ local function deep_equal(a, b)
 	return true
 end
 
-local preserved_keys = table.to_map({"__default_config", "key_label_map", "key_order_list", "branch"})
+local preserved_keys = table.to_map({"__default_config", "key_label_map", "key_order_list", "__config_ui", "branch"})
 
 -- 提取配置中的默认数值（排除保留字段本身）
 local function extract_default_config(cfg)
@@ -315,6 +315,7 @@ local function merge_plugin_config_with_defaults(preserved_local_cfg, remote_cfg
 		end
 	end
 
+	result.__config_ui = table.deepclone(remote_cfg.__config_ui)
 	result.__default_config = new_default
 
 	return result

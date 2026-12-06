@@ -4,12 +4,224 @@ local V = require("lib.klua.vector")
 local S = require("sound_db")
 local F = require("lib.klove.font_db")
 local utf8 = require("utf8")
+local i18n = require("i18n")
 
 require("lib.klua.table")
 require("klove.kui")
 require("gg_views_custom")
 
 local v = V.v
+local G = love.graphics
+
+local function localized_text(text)
+	if type(text) == "string" then
+		return text
+	end
+
+	local language = i18n.current_locale
+	if not text[language] then
+		language = i18n.default_locale
+		if not text[language] then
+			language = next(text)
+			for locale in pairs(text) do
+				if locale < language then
+					language = locale
+				end
+			end
+		end
+	end
+
+	return text[language]
+end
+
+local function add_description(parent, text, x, y, width, font_size)
+	local description = GGLabel:new(v(width, 0))
+	description.pos = v(x, y)
+	description.font_name = "body"
+	description.font_size = font_size
+	description.text = text
+	description.text_align = "left"
+	description.vertical_align = "top"
+	description.line_height = 1
+	description.colors.text = {171, 180, 193, 255}
+	description.propagate_on_click = true
+	description.propagate_on_down = true
+	description.propagate_on_up = true
+	description.propagate_on_touch_down = true
+	description.propagate_on_touch_up = true
+	description.propagate_on_touch_move = true
+
+	local _, lines = description:get_wrap_lines()
+	description.size.y = math.ceil(description:get_font_height() * lines)
+	description.text_size.y = description.size.y
+	parent:add_child(description)
+
+	return y + description.size.y
+end
+
+local function add_heading(parent, text, x, y, width, height, font_size, color)
+	local label = GGLabel:new(v(width, height))
+	label.pos = v(x, y)
+	label.font_name = "body"
+	label.font_size = font_size
+	label.text = text
+	label.text_align = "left"
+	label.vertical_align = "middle"
+	label.fit_lines = 1
+	label.fit_size = true
+	label.colors.text = color
+	label.propagate_on_down = true
+	label.propagate_on_up = true
+	label.propagate_on_touch_down = true
+	label.propagate_on_touch_up = true
+	label.propagate_on_touch_move = true
+	parent:add_child(label)
+end
+
+local ChoiceStrip = class("ChoiceStrip", KView)
+
+function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
+	KView.initialize(self, v(width, button_h))
+	self.clip = true
+	self.content = KView:new(v(0, button_h))
+	self.content.propagate_on_down = true
+	self.content.propagate_on_up = true
+	self:add_child(self.content)
+
+	local scale = GGLabel.static.font_scale
+	local font = F:f("body", 13 * GGLabel.static.ref_h / REF_H * scale)
+	local active_background = {36, 96, 149, 255}
+	local x = 0
+	for _, choice in ipairs(choices) do
+		local button_w = math.min(width, math.max(button_h, font:getWidth(choice.label) / scale + gap * 4))
+		local button = PluginActionButton:new(choice.label, v(button_w, button_h))
+		button.pos.x = x
+		button.on_focus = function(view)
+			self:reveal(view)
+		end
+		button.on_press = function(view)
+			if self.active ~= view then
+				self.active.default_background = nil
+				self.active:_refresh()
+				self.active = view
+				view.default_background = active_background
+				view:_refresh()
+				self:reveal(view)
+				on_change(choice.value, view)
+			end
+		end
+		if choice.value == value then
+			self.active = button
+			button.default_background = active_background
+			button:_refresh()
+		end
+		self.content:add_child(button)
+		x = x + button_w + gap
+	end
+
+	self.content.size.x = x - gap
+	self.scroll_range = math.max(0, self.content.size.x - width)
+	if self.scroll_range > 0 then
+		local bar_h = gap * 2
+		local track = KView:new(v(width, bar_h + gap * 2))
+		track.pos.y = button_h + gap * 0.5
+		track.propagate_on_up = true
+		self.size.y = track.pos.y + track.size.y
+		local thumb_w = math.max(button_h * 0.5, width * width / self.content.size.x)
+		thumb_w = math.min(width - gap, thumb_w)
+		local ratio = (width - thumb_w) / self.scroll_range
+		track._draw_self = function(view)
+			local r, g, b, a = G.getColor()
+			local y = (view.size.y - bar_h) * 0.5
+			local radius = bar_h * 0.5
+			G.setColor(0.15, 0.17, 0.20, a)
+			G.rectangle("fill", 0, y, view.size.x, bar_h, radius, radius)
+			G.setColor(0.36, 0.49, 0.64, a)
+			G.rectangle("fill", -self.content.pos.x * ratio, y, thumb_w, bar_h, radius, radius)
+			G.setColor(r, g, b, a)
+		end
+		track.on_down = function(view, button, px)
+			if button == 1 then
+				local thumb_x = -self.content.pos.x * ratio
+				if px < thumb_x or px > thumb_x + thumb_w then
+					self:set_offset((px - thumb_w * 0.5) / ratio)
+				end
+				self.drag = {
+					x = px,
+					offset = -self.content.pos.x,
+					ratio = ratio
+				}
+				return false
+			end
+			return true
+		end
+		self:add_child(track)
+	end
+	self:reveal(self.active)
+end
+
+function ChoiceStrip:set_offset(offset)
+	self.content.pos.x = -math.max(0, math.min(self.scroll_range, offset))
+end
+
+function ChoiceStrip:reveal(button)
+	local offset = -self.content.pos.x
+	local left = button.pos.x
+	local right = left + button.size.x
+	self:set_offset(math.max(right - self.size.x, math.min(left, offset)))
+end
+
+function ChoiceStrip:draw()
+	local scissor = {G.getScissor()}
+	local x, y = G.transformPoint(0, 0)
+	local right, bottom = G.transformPoint(self.size.x, self.size.y)
+	G.intersectScissor(x, y, right - x, bottom - y)
+	self:_draw_children()
+	G.setScissor(unpack(scissor))
+end
+
+function ChoiceStrip:on_down(button, x, y)
+	if button == 1 and self.scroll_range > 0 then
+		self.drag = {
+			x = x,
+			y = y,
+			offset = -self.content.pos.x
+		}
+	end
+	return true
+end
+
+function ChoiceStrip:on_up()
+	self.drag = nil
+	return true
+end
+
+function ChoiceStrip:on_scroll(button)
+	local offset = -self.content.pos.x
+	local direction = button == "wu" and -1 or 1
+	self:set_offset(offset + direction * self.size.x * 0.3)
+	return offset == -self.content.pos.x
+end
+
+function ChoiceStrip:update(dt)
+	KView.update(self, dt)
+	local drag = self.drag
+	if drag then
+		if not love.mouse.isDown(1) and #love.touch.getTouches() == 0 then
+			self.drag = nil
+			return
+		end
+		local window = self:get_window()
+		local x, y = self:screen_to_view(window._last_mouse_pos.x, window._last_mouse_pos.y)
+		local dx = x - drag.x
+		if drag.ratio then
+			self:set_offset(drag.offset + dx / drag.ratio)
+		elseif drag.horizontal or math.abs(dx) > math.max(math.abs(y - drag.y), window.drag_threshold) then
+			drag.horizontal = true
+			self:set_offset(drag.offset - dx)
+		end
+	end
+end
 
 local function deep_equal(a, b)
 	if type(a) ~= "table" then
@@ -57,7 +269,7 @@ end
 
 local EditableItem = class("EditableItem", KButtonNoText)
 
-function EditableItem:initialize(key_text, initial_value, size, keyboard, controller, editable_group, indent)
+function EditableItem:initialize(key_text, initial_value, size, keyboard, controller, editable_group, indent, description)
 	size = size or V.v(300, 40)
 
 	KButtonNoText.initialize(self, size)
@@ -105,10 +317,6 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.value_label.vertical_align = "middle"
 	self.value_label.fit_lines = 1
 	self.value_label.fit_size = true
-	self.value_label.colors.text_yes = {100, 255, 100, 255}
-	self.value_label.colors.text_no = {255, 100, 100, 255}
-	self.value_label.colors.text_yes_hover = {150, 255, 150, 255}
-	self.value_label.colors.text_no_hover = {255, 150, 150, 255}
 	self.value_label.colors.text_default = {200, 200, 200, 255}
 	self.value_label.colors.text_focused = editable_group.focus_text or {255, 255, 100, 255}
 	self.value_label.propagate_on_click = true
@@ -137,6 +345,42 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 
 	self.cursor_blink_time = 0
 	self._type = type(initial_value)
+	local description_width = key_w
+	local description_y = self.size.y * 0.76
+
+	if self._type == "boolean" then
+		self.value_label.hidden = true
+		self.colors.focused_outline = {116, 192, 252, 255}
+		local height = self.size.y * 0.42
+		local toggle = KView:new(v(height * 1.85, height))
+		toggle.pos = v(value_x + (value_w - toggle.size.x) / 2, (self.size.y - height) / 2)
+		description_width = math.max(1, self.size.x - key_x - ITEM_PAD_X)
+		description_y = toggle.pos.y + height + self.size.y * 0.05
+		toggle.propagate_on_click = true
+		toggle.propagate_on_down = true
+		toggle.propagate_on_up = true
+		toggle.propagate_on_touch_down = true
+		toggle.propagate_on_touch_up = true
+		toggle.propagate_on_touch_move = true
+		toggle._draw_self = function(view)
+			local r, g, b, a = G.getColor()
+			local radius = view.size.y / 2
+			if self.value then
+				G.setColor(0.12, 0.52, 0.37, a)
+			else
+				G.setColor(0.32, 0.35, 0.40, a)
+			end
+			G.rectangle("fill", 0, 0, view.size.x, view.size.y, radius, radius)
+			G.setColor(0.95, 0.97, 0.99, a)
+			G.circle("fill", self.value and view.size.x - radius or radius, radius, radius * 0.72)
+			G.setColor(r, g, b, a)
+		end
+		self:add_child(toggle)
+	end
+
+	if description then
+		self.size.y = math.max(self.size.y, add_description(self, description, key_x, description_y, description_width, self.key_label.font_size * 0.78))
+	end
 
 	-- 设置初始状态
 	self:update_display()
@@ -162,14 +406,6 @@ end
 function EditableItem:update_display()
 	if self._type == "boolean" then
 		self.input_border.hidden = true
-
-		if self.value then
-			self.value_label.text = _("YES")
-			self.value_label.colors.text = self.value_label.colors.text_yes
-		else
-			self.value_label.text = _("NO")
-			self.value_label.colors.text = self.value_label.colors.text_no
-		end
 	elseif self._type == "number" then
 		self.input_border.hidden = false
 
@@ -216,14 +452,6 @@ function EditableItem:on_enter()
 	end
 
 	self.key_label.colors.text = self.is_focused and self.key_label.colors.text_focused or self.key_label.colors.text_hover
-
-	if self._type == "boolean" then
-		if self.value then
-			self.value_label.colors.text = self.value_label.colors.text_yes_hover
-		else
-			self.value_label.colors.text = self.value_label.colors.text_no_hover
-		end
-	end
 
 	if self.value_label.redraw then
 		self.value_label:redraw()
@@ -349,7 +577,12 @@ function EditableItem:on_textinput(t)
 end
 
 function EditableItem:on_keypressed(key)
-	if self._type == "number" or self._type == "string" then
+	if self._type == "boolean" then
+		if key == "return" or key == "kpenter" or key == "space" then
+			self:on_click()
+			return true
+		end
+	elseif self._type == "number" or self._type == "string" then
 		if key == "backspace" then
 			local text = self.value_label.text
 			local byteoffset = utf8.offset(text, -1)
@@ -395,7 +628,8 @@ function EditableGroup:initialize(size, keyboard, controller, column_min_width, 
 	self.item_height = 45
 	self.padding = V.v(10, 10) -- 修正：使用向量表示水平和垂直内边距
 	self.data = {}
-	self.sorted_keys = {}
+	self.config_ui = {}
+	self.group_filters = {}
 	self.keyboard = keyboard
 	self.controller = controller
 	self.column_min_width = column_min_width
@@ -463,34 +697,160 @@ function EditableGroup:_clear_items()
 	self.items = {}
 end
 
-function EditableGroup:_collect_sorted_keys()
+local function by_label(a, b)
+	if a.label == b.label then
+		return tostring(a.key or a.value) < tostring(b.key or b.value)
+	end
+	return a.label < b.label
+end
+
+function EditableGroup:_collect_sections()
+	local metadata = self.config_ui
+	local fields = metadata.fields or {}
+	local order = metadata.order or {}
+	local groups = metadata.groups or {}
+	local ordered_groups, ordered_ids, default_ids = {}, {}, {}
+	local sections, seen = {}, {}
+
+	for _, entry in ipairs(order) do
+		if type(entry) == "table" and groups[entry.group] and not ordered_groups[entry.group] then
+			ordered_groups[entry.group] = true
+			ordered_ids[#ordered_ids + 1] = entry.group
+		end
+	end
+	for id in pairs(groups) do
+		if type(id) == "string" and not ordered_groups[id] then
+			default_ids[#default_ids + 1] = id
+		end
+	end
+	table.sort(default_ids)
+	table.append(ordered_ids, default_ids)
+
+	local function append(keys, rows, explicit, category_keys)
+		local collected = category_keys or seen
+		for _, key in ipairs(keys) do
+			local field = fields[key] or {}
+			local label = field.label or self.key_label_map[key]
+			if not label and (explicit or fields[key]) then
+				label = tostring(key)
+			end
+			if not seen[key] and not collected[key] and self.data[key] ~= nil and label then
+				rows[#rows + 1] = {
+					key = key,
+					label = localized_text(label) or tostring(key),
+					description = field.description and localized_text(field.description),
+					choices = field.choices
+				}
+				collected[key] = true
+			end
+		end
+	end
+
+	local group_sections = {}
+	for _index, id in ipairs(ordered_ids) do
+		local choices, rows_by_group = {}, {
+			[0] = {}
+		}
+		local default_order = not ordered_groups[id]
+		for index, group in ipairs(groups[id]) do
+			local rows = {}
+			append(group.keys, rows, true, {})
+			if #rows > 0 then
+				if default_order then
+					table.sort(rows, by_label)
+				end
+				choices[#choices + 1] = {
+					value = index,
+					label = localized_text(group.title)
+				}
+				rows_by_group[index] = rows
+			end
+		end
+		if #choices > 0 then
+			if default_order then
+				table.sort(choices, by_label)
+			end
+			for _, choice in ipairs(choices) do
+				for _, row in ipairs(rows_by_group[choice.value]) do
+					if not seen[row.key] then
+						rows_by_group[0][#rows_by_group[0] + 1] = row
+						seen[row.key] = true
+					end
+				end
+			end
+			table.insert(choices, 1, {
+				value = 0,
+				label = _("EDITABLE_PANEL_ALL_GROUPS")
+			})
+			local selected = self.group_filters[id] or 0
+			if not rows_by_group[selected] then
+				selected = 0
+			end
+			group_sections[id] = {
+				group = id,
+				choices = choices,
+				selected = selected,
+				rows = rows_by_group[selected]
+			}
+		end
+	end
+
+	local remaining = {}
+	for _, entry in ipairs(order) do
+		if type(entry) == "table" then
+			local section = group_sections[entry.group]
+			if section then
+				if #remaining > 0 then
+					sections[#sections + 1] = {
+						rows = remaining
+					}
+					remaining = {}
+				end
+				sections[#sections + 1] = section
+				group_sections[entry.group] = nil
+			end
+		else
+			append({entry}, remaining, true)
+		end
+	end
+
+	for _, group in ipairs(groups) do
+		append(group.keys, remaining, true)
+	end
+
 	if self.key_order_list then
-		self.sorted_keys = self.key_order_list
+		append(self.key_order_list, remaining, false)
 	else
 		local keys = {}
-
 		for key, value in pairs(self.data) do
-			if self:_is_editable_type(value) and self.key_label_map[key] then
+			if not seen[key] and self:_is_editable_type(value) then
 				keys[#keys + 1] = key
 			end
 		end
 
-		table.sort(keys, function(a, b)
-			local la = tostring(self.key_label_map[a] or a)
-			local lb = tostring(self.key_label_map[b] or b)
-
-			if la == lb then
-				return tostring(a) < tostring(b)
-			end
-
-			return la < lb
-		end)
-
-		self.sorted_keys = keys
+		local alphabetical = {}
+		append(keys, alphabetical, false)
+		table.sort(alphabetical, by_label)
+		for _, row in ipairs(alphabetical) do
+			remaining[#remaining + 1] = row
+		end
 	end
+
+	if #remaining > 0 then
+		sections[#sections + 1] = {
+			rows = remaining
+		}
+	end
+	for _, id in ipairs(default_ids) do
+		local section = group_sections[id]
+		if section then
+			sections[#sections + 1] = section
+		end
+	end
+	return sections
 end
 
-function EditableGroup:_render_list()
+function EditableGroup:_render_list(sections)
 	self:_clear_items()
 
 	local pad_x = self.padding.x
@@ -505,16 +865,13 @@ function EditableGroup:_render_list()
 	end
 
 	local col_w = (content_w - gap * (cols - 1)) / cols
-	local item_h = 40
-	local item_y = math.floor((self.item_height - item_h) * 0.5)
-	local col_heights = {}
+	local item_h = self.item_height * 8 / 9
+	local item_y = (self.item_height - item_h) / 2
+	local font_size = item_h * 0.4
+	local key_x, key_w = item_metrics(col_w, self.adaptive_layout)
+	local height = 0
 
-	for i = 1, cols do
-		col_heights[i] = 0
-	end
-
-	local container = KView:new(V.v(self.list.size.x, 1))
-
+	local container = KView:new(v(self.list.size.x, 1))
 	container.propagate_on_down = true
 	container.propagate_on_up = true
 	container.propagate_on_click = true
@@ -522,158 +879,189 @@ function EditableGroup:_render_list()
 	container.propagate_on_touch_up = true
 	container.propagate_on_touch_move = true
 
-	local function next_block()
-		local col = 1
-
-		for i = 2, cols do
-			if col_heights[i] < col_heights[col] then
-				col = i
-			end
-		end
-
-		return pad_x + (col - 1) * (col_w + gap), col_heights[col], col
-	end
-
 	local function add_row(x, y)
-		local row = KView:new(V.v(col_w, self.item_height))
-
-		row.pos = V.v(x, y)
+		local row = KView:new(v(col_w, self.item_height))
+		row.pos = v(x, y)
 		row.propagate_on_down = true
 		row.propagate_on_up = true
 		row.propagate_on_touch_down = true
 		row.propagate_on_touch_up = true
 		row.propagate_on_touch_move = true
-
 		container:add_child(row)
-
 		return row
 	end
 
-	for idx = 1, #self.sorted_keys do
-		local key = self.sorted_keys[idx]
-		local value = self.data[key]
-		local label = self.key_label_map[key]
+	local function add_item(row, description, index, value, label)
+		local indent = index and math.min(col_w * 0.04, item_h * 0.35)
+		local item = EditableItem:new(label, value, v(col_w, item_h), self.keyboard, self.controller, self, indent, description)
+		item.pos = v(0, item_y)
+		item.propagate_on_down = true
+		item.propagate_on_up = true
+		item.propagate_on_touch_down = true
+		item.propagate_on_touch_up = true
+		item.propagate_on_touch_move = true
+		row.size.y = item.size.y + 2 * item_y
+		row:add_child(item)
+		return item
+	end
 
-		-- 避免插件作者字打错了导致崩溃，这里做防御性编程
-		if value ~= nil and label ~= nil then
+	for _, section in ipairs(sections) do
+		if section.group then
+			local strip = ChoiceStrip:new(content_w - 2 * key_x, item_h * 0.86, item_h * 0.12, section.choices, section.selected, function(value, button)
+				local restore_focus = self.controller.focused == button
+				self.group_filters[section.group] = value
+				self.controller:set_responder()
+				self.controller:focus_view(nil)
+				self:_rebuild_and_render(true)
+				if restore_focus then
+					self.controller:focus_view(self.group_strips[section.group].active)
+				end
+			end)
+			strip.pos = v(pad_x + key_x, height)
+			self.group_strips[section.group] = strip
+			container:add_child(strip)
+			height = height + strip.size.y + item_y * 2
+		end
+
+		local col_heights = {}
+		for col = 1, cols do
+			col_heights[col] = height
+		end
+
+		for _, field in ipairs(section.rows) do
+			local key = field.key
+			local value = self.data[key]
+			local col = 1
+			for index = 2, cols do
+				if col_heights[index] < col_heights[col] then
+					col = index
+				end
+			end
+			local x, y = pad_x + (col - 1) * (col_w + gap), col_heights[col]
+
 			if type(value) == "table" and table.isarray(value) then
-				-- ======== 数组类型：标题行 + 每项各占一行，作为一个整体块 ========
-				local x, y, col = next_block()
-				local key_x, key_w = item_metrics(col_w, self.adaptive_layout)
-				local header_row = add_row(x, y)
-
-				header_row.colors.background = {37, 42, 51, 255}
-				header_row.shape = {
-					name = "rectangle",
-					args = {"fill", 0, 0, col_w, self.item_height, 6, 6}
-				}
-
-				local header_label = GGLabel:new(V.v(key_w, item_h))
-
-				header_label.pos = V.v(key_x, item_y)
-				header_label.font_name = "body"
-				header_label.font_size = 16
-				header_label.text = label
-				header_label.text_align = "left"
-				header_label.vertical_align = "middle"
-				header_label.fit_lines = 1
-				header_label.fit_size = true
-				header_label.colors.text = {200, 220, 220, 255}
-
-				header_row:add_child(header_label)
-
-				local cy = y + self.item_height
-				local indent = math.min(14, col_w * 0.04)
+				local header = add_row(x, y)
+				header.colors.background = {37, 42, 51, 255}
+				add_heading(header, field.label, key_x, item_y, key_w, item_h, font_size, {200, 220, 220, 255})
+				if field.description then
+					header.size.y = add_description(header, field.description, key_x, item_h * 0.8, col_w - 2 * key_x, font_size * 0.78) + item_y
+				end
+				y = y + header.size.y
 				local rendered = 0
-
-				for i, elem in ipairs(value) do
-					if type(elem) ~= "table" then
+				for index, element in ipairs(value) do
+					if type(element) ~= "table" then
 						rendered = rendered + 1
-
-						local elem_row = add_row(x, cy)
-
-						elem_row.colors.background = rendered % 2 == 1 and {30, 34, 41, 255} or {27, 30, 35, 255}
-
-						local elem_item = EditableItem:new("[" .. i .. "]", elem, V.v(col_w, item_h), self.keyboard, self.controller, self, indent)
-
-						elem_item.pos = V.v(0, item_y)
-						elem_item.propagate_on_down = true
-						elem_item.propagate_on_up = true
-						elem_item.propagate_on_touch_down = true
-						elem_item.propagate_on_touch_up = true
-						elem_item.propagate_on_touch_move = true
-						-- 箭头样式微调
-						elem_item.key_label.colors.text = {180, 180, 180, 255}
-						elem_item.key_label.colors.text_default = {180, 180, 180, 255}
-						elem_item.key_label.colors.text_hover = {220, 220, 220, 255}
-
-						local saved_key = key
-						local saved_idx = i
-
-						elem_item.on_change_callback = function(_, new_value)
-							if self.data[saved_key] and self.data[saved_key][saved_idx] ~= nil then
-								self.data[saved_key][saved_idx] = new_value
-
-								if self.on_data_change_callback then
-									self.on_data_change_callback(saved_key, self.data[saved_key], self:get_all_data())
-								end
-							end
+						local row = add_row(x, y)
+						row.colors.background = rendered % 2 == 1 and {30, 34, 41, 255} or {27, 30, 35, 255}
+						local item = add_item(row, nil, index, element, "[" .. index .. "]")
+						item.key_label.colors.text = {180, 180, 180, 255}
+						item.key_label.colors.text_default = {180, 180, 180, 255}
+						item.key_label.colors.text_hover = {220, 220, 220, 255}
+						item.on_change_callback = function(_, new_value)
+							self.data[key][index] = new_value
+							self:_notify_change(key)
 						end
-
-						elem_row:add_child(elem_item)
-
-						self.items[key .. "[" .. i .. "]"] = elem_item
-						cy = cy + self.item_height
+						self.items[key .. "[" .. index .. "]"] = item
+						y = y + row.size.y
 					end
 				end
-
-				col_heights[col] = cy
-			elseif type(value) ~= "table" then
-				-- ======== 基本类型：使用 EditableItem ========
-				local x, y, col = next_block()
+			elseif field.choices and (type(value) == "number" or type(value) == "string") then
 				local row = add_row(x, y)
-				local item = EditableItem:new(label, value, V.v(col_w, item_h), self.keyboard, self.controller, self)
-
-				item.pos = V.v(0, item_y)
-				item.propagate_on_down = true
-				item.propagate_on_up = true
-				item.propagate_on_touch_down = true
-				item.propagate_on_touch_up = true
-				item.propagate_on_touch_move = true
+				self:_render_choices(row, field, value, key_x, item_h, font_size)
+				y = y + row.size.y
+			elseif type(value) ~= "table" then
+				local row = add_row(x, y)
+				local item = add_item(row, field.description, nil, value, field.label)
 				item.on_change_callback = function(_, new_value)
 					self.data[key] = new_value
-
-					if self.on_data_change_callback then
-						self.on_data_change_callback(key, new_value, self:get_all_data())
-					end
+					self:_notify_change(key)
 				end
-
-				row:add_child(item)
-
 				self.items[key] = item
-				col_heights[col] = y + self.item_height
+				y = y + row.size.y
 			end
+
+			col_heights[col] = y
 		end
+
+		height = math.max(unpack(col_heights)) + item_y * 2
 	end
 
-	local max_h = 0
-
-	for i = 1, cols do
-		if col_heights[i] > max_h then
-			max_h = col_heights[i]
-		end
-	end
-
-	container.size.y = math.max(max_h, self.list.size.y)
-
+	container.size.y = math.max(height, self.list.size.y)
 	self.list:add_row(container)
 end
 
-function EditableGroup:_rebuild_and_render()
-	self:_collect_sorted_keys()
+function EditableGroup:_render_choices(row, field, value, pad, item_h, font_size)
+	local width = row.size.x - 2 * pad
+	local gap = item_h * 0.12
+	local label_h = item_h * 0.74
+	local y = label_h
+
+	add_heading(row, field.label, pad, 0, width, label_h, font_size, {200, 200, 200, 255})
+	if field.description then
+		y = add_description(row, field.description, pad, y, width, font_size * 0.78)
+	end
+	y = y + gap
+
+	local choices = {}
+	local selected
+	for _, choice in ipairs(field.choices) do
+		local choice_value, label = choice, tostring(choice)
+		if type(choice) == "table" then
+			choice_value = choice.value
+			label = choice.label and localized_text(choice.label) or tostring(choice_value)
+		end
+
+		choices[#choices + 1] = {
+			value = choice_value,
+			label = label
+		}
+		selected = selected or value == choice_value
+	end
+	if not selected then
+		choices[#choices + 1] = {
+			value = value,
+			label = tostring(value)
+		}
+	end
+
+	local strip = ChoiceStrip:new(width, item_h * 0.86, gap, choices, value, function(choice_value)
+		self:clear_focus()
+		self.controller:set_responder()
+		self.data[field.key] = choice_value
+		self:_notify_change(field.key)
+	end)
+	strip.pos = v(pad, y)
+	row:add_child(strip)
+	self.choice_strips[field.key] = strip
+	row.size.y = y + strip.size.y + gap
+end
+
+function EditableGroup:_notify_change(key)
+	if self.on_data_change_callback then
+		self.on_data_change_callback(key, self.data[key], self:get_all_data())
+	end
+end
+
+function EditableGroup:_rebuild_and_render(preserve_scroll)
+	local offset = preserve_scroll and self.list.scroll_origin_y or 0
+	local previous_groups, previous_choices = self.group_strips, self.choice_strips
 	self:clear_focus()
-	self:_render_list()
-	self.list:scroll_to_top()
+	self.group_strips = {}
+	self.choice_strips = {}
+	self:_render_list(self:_collect_sections())
+	self.list._target_y = nil
+	self.list.scroll_origin_y = math.max(self.list.size.y - self.list._bottom_y, offset)
+	if preserve_scroll then
+		for _, pair in ipairs({{self.group_strips, previous_groups}, {self.choice_strips, previous_choices}}) do
+			local strips, previous_strips = unpack(pair)
+			for key, strip in pairs(strips) do
+				local previous = previous_strips[key]
+				if previous then
+					strip:set_offset(-previous.content.pos.x)
+				end
+			end
+		end
+	end
 end
 
 function EditableGroup:get_value(key)
@@ -800,6 +1188,13 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	end
 
 	self:set_default_data(default_data)
+end
+
+---设置配置项的标题、描述、候选项、顺序和分组。
+---@param metadata table
+function EditablePanelView:set_config_ui(metadata)
+	self.data_group.config_ui = metadata
+	self.data_group:_rebuild_and_render()
 end
 
 function EditablePanelView:set_key_label_map(map)

@@ -13,6 +13,7 @@ local FS = love.filesystem
 local PluginManager = require("dove_modules.gui.plugin_manager_view")
 local ChangelogView = require("dove_modules.gui.changelog_view")
 local ConfigViews = require("dove_modules.gui.config_panel_views")
+local EditablePanelView = require("dove_modules.gui.editable_panel_view")
 require("dove_modules.gui.numeric_keyboard_view")
 local G = love.graphics
 local screen = {}
@@ -157,7 +158,13 @@ local action_icons = {
 	play = {{3, 1.5, 10, 6, 3, 10.5, 3, 1.5}},
 	resume = {{5, 2, 1, 6, 5, 10}, {1, 6, 11, 6}}
 }
-local update_sites = {{"IPv6", "https://krdovedownload6.crazyspotteddove.top:52000/"}, {"IPv4", "https://krdovedownload4.crazyspotteddove.top/"}}
+local update_sites = {{
+	label = "IPv6",
+	value = "https://krdovedownload6.crazyspotteddove.top:52000/"
+}, {
+	label = "IPv4",
+	value = "https://krdovedownload4.crazyspotteddove.top/"
+}}
 
 local function label(parent, x, y, w, h, text, size, title)
 	local view = PluginLabel:new(V.v(w, h))
@@ -670,7 +677,6 @@ function screen:build()
 	if self.background then
 		local panel_background = ConfigViews.UISettingsPanelView.static.panel_background
 
-		self.pages.settings.colors.background = panel_background
 		self.pages.slots.colors.background = panel_background
 	end
 end
@@ -685,56 +691,6 @@ local function keep_scroll_list_state(list)
 		G.setColor(r, g, b, a)
 		G.setStencilTest()
 	end
-end
-
-local function option_list(parent, x, y, w, h, options, selected_index, row_h, on_select)
-	local list = KScrollList:new(V.v(w, h))
-
-	keep_scroll_list_state(list)
-
-	list.pos = V.v(x, y)
-	list.drag_scroll_threshold = row_h / 3
-	list.scroll_amount = row_h
-
-	list:set_scroller_size(8, 2)
-
-	list.colors.scroller_background = {26, 27, 30, 255}
-	list.colors.scroller_foreground = {68, 94, 121, 255}
-
-	parent:add_child(list)
-
-	local item_w = w - list.scroller_rect.size.x
-	local rows = {}
-	local selected = selected_index
-
-	local function refresh()
-		for index, row in ipairs(rows) do
-			row.default_background = index == selected and colors.accent or colors.surface
-
-			row:_refresh()
-		end
-	end
-
-	for index, option in ipairs(options) do
-		local row = PluginActionButton:new(option[1], V.v(item_w, row_h))
-
-		row.shape.args = {"fill", 0, 0, item_w, row_h, 0, 0}
-		row.border_color = colors.border
-		row.on_press = function()
-			selected = index
-
-			refresh()
-			on_select(option)
-		end
-
-		list:add_row(row)
-
-		rows[index] = row
-	end
-
-	refresh()
-
-	return list
 end
 
 local slot_badges = {{
@@ -1372,158 +1328,118 @@ local slot_badges = {{
 	}
 }}
 
-local function selected_index_of(options, match)
-	for index, option in ipairs(options) do
-		if match(option) then
-			return index
-		end
-	end
-
-	return 1
-end
-
 function screen:build_settings()
-	local sw, sh, unit, gap = self.sw, self.sh, self.unit, self.gap
-	local row_h = unit * 1.65
-	local list_row_h = unit * 1.65
-	local label_h = unit * 1.6
-	local root = KView:new(V.v(sw, sh))
-
-	root.pos.x = self.sidebar_w
-
-	self.window:add_child(root)
-
-	self.pages.settings = root
-
-	local left = gap * 1.5
-	local content_top = gap
-	local col_gap = gap * 2
-	local col_w = (sw - 2 * left - col_gap) / 2
-	local left_x = left
-	local right_x = left + col_w + col_gap
-	local control_w = col_w * 0.26
-	local control_h = row_h * 0.7
-	local label_w = col_w - control_w - gap * 2
-
-	local function section_label(x, y, text)
-		label(root, x, y, col_w, label_h, text, unit * 0.85, true)
-
-		return y + label_h
-	end
-
-	local function toggle_line(x, y, text, value, on_change)
-		local row = KView:new(V.v(col_w, row_h))
-
-		row.pos = V.v(x, y)
-		row.colors.background = colors.surface
-		row.shape = {
-			name = "rectangle",
-			args = {"fill", 0, 0, col_w, row_h, 0, 0}
+	local params = self.params
+	local defaults = require("settings_template")
+	local function settings_data(source)
+		local data = {
+			locale = source.locale,
+			fps = source.fps,
+			update_last_site = source.update_last_site,
+			skip_must_read = source.launch_options.skip_must_read,
+			skip_settings = source.launch_options.skip_settings
 		}
-		row._draw_self = function(view)
-			KView._draw_self(view)
-			G.setColor_old(colors.border)
-			G.rectangle("line", 0.5, 0.5, col_w - 1, row_h - 1, 0, 0)
+		if not IS_ANDROID then
+			data.resolution = source.width .. " × " .. source.height
+			data.fullscreen = source.fullscreen
+			data.vsync = source.vsync
+			data.large_pointer = source.large_pointer
+			data.update_enabled = source.update_enabled
 		end
+		return data
+	end
 
-		root:add_child(row)
-		label(row, gap, 0, label_w, row_h, text, unit * 0.78)
+	local network_choices = table.clone(update_sites)
+	if params.update_last_site ~= update_sites[1].value and params.update_last_site ~= update_sites[2].value then
+		network_choices[#network_choices + 1] = {
+			value = params.update_last_site,
+			label = _("LAUNCHER_SETTINGS_CUSTOM_NETWORK")
+		}
+	end
 
-		local control = PluginToggleButton:new(value, V.v(control_w, control_h), 11)
+	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), self:ensure_numeric_keyboard(), self.window, settings_data(defaults))
+	view.pos.x = self.sidebar_w
+	view.done_button.hidden = true
+	view.cancel_button.hidden = true
+	view.reset_button.pos.x = view.done_button.pos.x + view.done_button.size.x - view.reset_button.size.x
+	view:set_config_ui({
+		fields = {
+			locale = {
+				label = _("SETTINGS_LANGUAGE"),
+				choices = self.locales
+			},
+			fps = {
+				label = _("SETTINGS_FRAMES_PER_SECOND"),
+				choices = {30, 60, 90, 120, 144}
+			},
+			resolution = {
+				label = _("SETTINGS_SCREEN_RESOLUTION"),
+				choices = self.resolutions
+			},
+			fullscreen = {
+				label = _("SETTINGS_FULLSCREEN")
+			},
+			vsync = {
+				label = _("SETTINGS_VSYNC"),
+				description = _("LAUNCHER_SETTINGS_VSYNC_DESC")
+			},
+			update_last_site = {
+				label = _("SETTINGS_UI_UPDATE_IPV"),
+				choices = network_choices
+			},
+			update_enabled = {
+				label = _("SETTINGS_UI_CHECK_UPDATE_ON_START"),
+				description = _("LAUNCHER_SETTINGS_UPDATE_DESC")
+			},
+			skip_must_read = {
+				label = _("MAP_UI_LAUNCH_SKIP_MUST_READ"),
+				description = _("LAUNCHER_SETTINGS_SKIP_NOTE_DESC")
+			},
+			skip_settings = {
+				label = _("LAUNCHER_SKIP"),
+				description = _("LAUNCHER_SETTINGS_SKIP_DESC")
+			},
+			large_pointer = {
+				label = _("SETTINGS_LARGE_MOUSE_POINTER")
+			}
+		},
+		order = {"locale", "fps", "resolution", "fullscreen", "vsync", "update_last_site", "update_enabled", "skip_must_read", "skip_settings", "large_pointer"}
+	})
+	view.data_group:set_all_data(settings_data(params))
 
-		control.status_colors = true
-		control:_refresh()
-		control.pos = V.v(col_w - control_w - gap, (row_h - control_h) / 2)
-		control.on_change = function(_, new_value)
-			on_change(new_value)
+	function view:save(edited_data)
+		local data = edited_data or self.data_group:get_all_data()
+		if params.locale ~= data.locale then
+			params.locale = data.locale
+			screen.changed_locale = true
 		end
-
-		row:add_child(control)
-
-		return y + row_h
+		if params.update_last_site ~= data.update_last_site then
+			params.update_last_site = data.update_last_site
+			screen.update_site_changed = true
+		end
+		params.fps = data.fps
+		params.launch_options.skip_must_read = data.skip_must_read
+		params.launch_options.skip_settings = data.skip_settings
+		if not IS_ANDROID then
+			local width, height = data.resolution:match("^(%d+) × (%d+)$")
+			params.width, params.height = tonumber(width), tonumber(height)
+			params.fullscreen = data.fullscreen
+			params.vsync = data.vsync
+			params.large_pointer = data.large_pointer
+			params.update_enabled = data.update_enabled
+		end
 	end
 
-	local y = content_top
-
-	y = section_label(left_x, y, _("SETTINGS_LANGUAGE"))
-
-	local locale_h = math.min(#self.locales, 4) * list_row_h
-
-	option_list(root, left_x, y, col_w, locale_h, self.locales, selected_index_of(self.locales, function(option)
-		return option[2] == self.params.locale
-	end), list_row_h, function(option)
-		self.params.locale = option[2]
-		self.changed_locale = true
-	end)
-
-	y = y + locale_h + gap * 2
-
-	if not IS_ANDROID then
-		y = section_label(left_x, y, _("SETTINGS_SCREEN_RESOLUTION"))
-
-		local resolution_h = math.min(#self.resolutions, 5) * list_row_h
-
-		option_list(root, left_x, y, col_w, resolution_h, self.resolutions, selected_index_of(self.resolutions, function(option)
-			return option[2] == self.params.width and option[3] == self.params.height
-		end), list_row_h, function(option)
-			self.params.width = option[2]
-			self.params.height = option[3]
-		end)
-
-		y = y + resolution_h + gap * 2
+	function view:reset()
+		EditablePanelView.reset(self)
+		self:save()
 	end
 
-	y = section_label(left_x, y, _("SETTINGS_UI_UPDATE_IPV"))
-
-	local site_h = math.min(#update_sites, 2) * list_row_h
-
-	option_list(root, left_x, y, col_w, site_h, update_sites, selected_index_of(update_sites, function(option)
-		return option[2] == self.params.update_last_site
-	end), list_row_h, function(option)
-		self.update_site_changed = true
-		self.params.update_last_site = option[2]
+	view.data_group:set_on_data_change_callback(function(key, value, data)
+		view:save(data)
 	end)
-
-	y = content_top
-	y = section_label(right_x, y, _("SETTINGS_FRAMES_PER_SECOND"))
-
-	local fps_h = math.min(#self.fps_options, 5) * list_row_h
-
-	option_list(root, right_x, y, col_w, fps_h, self.fps_options, selected_index_of(self.fps_options, function(option)
-		return option[2] == self.params.fps
-	end), list_row_h, function(option)
-		self.params.fps = option[2]
-	end)
-
-	y = y + fps_h + gap * 2
-
-	if not IS_ANDROID then
-		y = toggle_line(right_x, y, _("SETTINGS_FULLSCREEN"), self.params.fullscreen, function(value)
-			self.params.fullscreen = value
-		end)
-		y = toggle_line(right_x, y, _("SETTINGS_VSYNC"), self.params.vsync, function(value)
-			self.params.vsync = value
-		end)
-		y = toggle_line(right_x, y, _("SETTINGS_LARGE_MOUSE_POINTER"), self.params.large_pointer, function(value)
-			self.params.large_pointer = value
-		end)
-		y = toggle_line(right_x, y, _("SETTINGS_UI_CHECK_UPDATE_ON_START"), self.params.update_enabled, function(value)
-			self.params.update_enabled = value
-		end)
-	end
-
-	y = y + gap
-	y = section_label(right_x, y, _("MAP_UI_LAUNCH_OPTIONS_TITLE"))
-
-	local launch_options = self.params.launch_options
-
-	y = toggle_line(right_x, y, _("MAP_UI_LAUNCH_SKIP_MUST_READ"), launch_options.skip_must_read, function(value)
-		launch_options.skip_must_read = value
-	end)
-
-	y = toggle_line(right_x, y, _("LAUNCHER_SKIP"), launch_options.skip_settings, function(value)
-		launch_options.skip_settings = value
-	end)
+	self.window:add_child(view)
+	self.pages.settings = view
 end
 
 function screen:build_slots()
@@ -1791,7 +1707,10 @@ function screen:init(params, recovery, done_callback, map, page)
 	local locales = {}
 
 	for _, locale in ipairs(i18n.supported_locales) do
-		locales[#locales + 1] = {i18n.locale_names[locale], locale}
+		locales[#locales + 1] = {
+			label = i18n.locale_names[locale],
+			value = locale
+		}
 	end
 
 	local resolutions = {}
@@ -1813,17 +1732,15 @@ function screen:init(params, recovery, done_callback, map, page)
 		table.insert(resolutions, 1, {current, params.width, params.height})
 	end
 
-	local fps = {}
-
-	for _, value in ipairs({30, 60, 90, 120, 144}) do
-		fps[#fps + 1] = {tostring(value), value}
-	end
-
 	table.sort(resolutions, function(a, b)
 		return a[2] > b[2] or a[2] == b[2] and a[3] > b[3]
 	end)
 
-	self.locales, self.resolutions, self.fps_options = locales, resolutions, fps
+	for i, option in ipairs(resolutions) do
+		resolutions[i] = option[1]
+	end
+
+	self.locales, self.resolutions = locales, resolutions
 
 	self:build()
 	self.saved_slot_idx = self.selected_slot_idx
