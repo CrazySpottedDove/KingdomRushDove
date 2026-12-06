@@ -970,7 +970,9 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self:add_child(panel)
 
-	local header = components.add_panel_header(self, panel, title, modal, FONT_SIZE_SCALE)
+	local header = components.add_panel_header(panel, title, modal and function()
+		self:hide()
+	end)
 
 	local footer_size = PluginActionButton.footer_size(unit)
 	local button_h = footer_size.y

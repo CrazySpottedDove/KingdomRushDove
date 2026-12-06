@@ -2,6 +2,7 @@ local class = require("middleclass")
 local V = require("lib.klua.vector")
 local F = require("lib.klove.font_db")
 local S = require("sound_db")
+local components = require("dove_modules.gui.plugin_manager_components")
 local G = love.graphics
 
 require("klove.kui")
@@ -103,14 +104,13 @@ function ChangelogView:initialize(sw, sh)
 
 	local unit = F:f("body", 13):getHeight()
 	local inset = unit * 1.35
-	local top = inset + unit * 2.65
+	local header = components.add_panel_header(self, _("CHANGELOG_UI_TITLE"))
+	local top = header.size.y + inset
 	local height = sh - top - inset
 	local sidebar_w = math.min((sw - 2 * inset) * 0.3, unit * 20)
 
 	self.unit = unit
 	self.colors.background = colors.page
-
-	label(self, inset, inset, sw - 2 * inset, unit * 1.85, _("CHANGELOG_UI_TITLE"), unit * 1.35, colors.text, true)
 
 	if #changelog_index == 0 then
 		label(self, inset, top, sw - 2 * inset, unit * 2, _("CHANGELOG_UI_EMPTY"), unit * 0.85, colors.meta)

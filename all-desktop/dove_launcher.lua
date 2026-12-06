@@ -1770,7 +1770,6 @@ function screen:build_slots()
 	self.pages.slots = root
 
 	local left = gap * 1.5
-	local label_h = unit * 1.8
 
 	local function list_slot_indices()
 		local indices = {}
@@ -1795,11 +1794,8 @@ function screen:build_slots()
 		return sorted
 	end
 
-	local slots_y = gap
-
-	label(root, left, slots_y, sw - 2 * left, label_h, _("LAUNCHER_SLOTS"), unit * 0.85, true)
-
-	local slot_list_y = slots_y + label_h
+	local header = components.add_panel_header(root, _("LAUNCHER_SLOTS"))
+	local slot_list_y = header.size.y + gap
 	local stat_top, stat_h = unit * 6.02, unit * 3.25
 	local stat_stride = stat_h + unit * 0.55
 	local footer_y = stat_top + stat_stride + stat_h + unit * 0.73

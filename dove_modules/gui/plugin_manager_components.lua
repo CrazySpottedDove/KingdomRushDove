@@ -543,9 +543,8 @@ function BooleanSwitch:_draw_self()
 	G.setColor(r, g, b, a)
 end
 
-local function add_panel_header(owner, panel, title, closable, font_size_scale)
+local function add_panel_header(panel, title, on_close)
 	local rs = GGLabel.static.ref_h / REF_H
-	local font_rs = rs * (font_size_scale or 1)
 	local width = panel.size.x
 	local base_height = 44 * rs
 	local size_scale = 1.2
@@ -554,7 +553,7 @@ local function add_panel_header(owner, panel, title, closable, font_size_scale)
 	local close_w = close_h * 1.6 * size_scale
 	local close_x = width - 24 * rs - (close_w - close_h) / 2
 	local title_x = 20 * rs
-	local title_right = closable and close_x - close_w / 2 - base_height / 4 or width - title_x
+	local title_right = on_close and close_x - close_w / 2 - base_height / 4 or width - title_x
 	local surface = {37, 38, 43, 255}
 	local border = {55, 58, 64, 255}
 	local header = KView:new(V.v(width, height))
@@ -568,7 +567,7 @@ local function add_panel_header(owner, panel, title, closable, font_size_scale)
 
 	label.pos.x = title_x
 	label.font_name = "sans_bold"
-	label.font_size = 18 * font_rs
+	label.font_size = 18 * rs
 	label.text_align = "left"
 	label.vertical_align = "middle"
 	label.colors.text = {242, 247, 252, 255}
@@ -577,10 +576,10 @@ local function add_panel_header(owner, panel, title, closable, font_size_scale)
 	label.fit_size = true
 	header:add_child(label)
 
-	if closable then
+	if on_close then
 		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale))
 
-		close._label.font_size = 13 * font_rs
+		close._label.font_size = 13 * rs
 		close.hint = _("LAUNCHER_CLOSE")
 		close.default_background = {43, 47, 54, 255}
 		close.hover_background = {58, 77, 98, 255}
@@ -589,9 +588,7 @@ local function add_panel_header(owner, panel, title, closable, font_size_scale)
 		close:_refresh()
 		close.pos = V.v(close_x, height / 2)
 		close:set_anchor_to_center()
-		close.on_press = function()
-			owner:hide()
-		end
+		close.on_press = on_close
 		header:add_child(close)
 	end
 
