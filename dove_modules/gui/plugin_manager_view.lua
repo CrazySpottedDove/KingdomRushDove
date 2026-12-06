@@ -662,14 +662,9 @@ local function add_card_grid(view, opts_list, with_covers)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local card_gap = unit * 0.75
 	local min_w = unit * 13.5 / math.min(1, GGLabel.static.font_scale)
-	local wide_layout = view._controller.launcher_wide_layout
-	local card_h = PluginCard.get_body_h(wide_layout) * rs
+	local card_h = PluginCard.get_body_h() * rs
 	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
-
-	if wide_layout then
-		cols = math.min(cols, 3)
-	end
 
 	local card_w = (list_w - (cols - 1) * card_gap) / cols
 	local cover_h = with_covers and card_w * 9 / 16 or 0
@@ -697,7 +692,7 @@ local function add_card_grid(view, opts_list, with_covers)
 					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
 				end
 
-				local card = PluginCard:new(opts, card_w, wide_layout)
+				local card = PluginCard:new(opts, card_w)
 
 				card.pos = V.v((index - first) * (card_w + card_gap), 0)
 
@@ -873,8 +868,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	local rs = GGLabel.static.ref_h / REF_H
 	local panel_w, panel_h = sw, sh
-	local wide_layout = controller.launcher_wide_layout
-	local touch_scale = km.clamp(sw / REF_W, 1, wide_layout and 1.4 or 1.3)
+	local touch_scale = km.clamp(sw / REF_W, 1, 1.3)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local gap = unit / 2
 	local inset = unit
@@ -883,7 +877,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._panel_h = panel_h
 	self._dl_touch_scale = touch_scale
 
-	local header_btn_h = unit * (wide_layout and 2.6 or 1.85)
+	local header_btn_h = unit * 1.85
 	local header_btn_w = unit * 6
 	local pager_btn_w = unit * 5
 	local pager_btn_h = header_btn_h
@@ -895,7 +889,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local row2_y = row1_y + header_h + gap
 	local status_y = row2_y + header_btn_h + gap
 	local list_top_y = status_y + hint_h + gap
-	local apply_size = PluginActionButton.footer_size(unit, wide_layout)
+	local apply_size = PluginActionButton.footer_size(unit)
 	local footer_y = panel_h - inset - apply_size.y
 	local footer_controls_y = footer_y + (apply_size.y - header_btn_h) / 2
 	local scroll_h = footer_y - list_top_y - gap
@@ -1541,11 +1535,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.plugin_list.colors.scroller_background = self.back.colors.background
 	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
 
-	if wide_layout then
-		self.plugin_list:set_scroller_size(math.floor(unit * 1.1), math.floor(unit * 0.35))
-	else
-		self.plugin_list:set_scroller_size(gap, gap / 2)
-	end
+	self.plugin_list:set_scroller_size(gap, gap / 2)
 	self.back:add_child(self.plugin_list)
 
 	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w, apply_size.y)
@@ -1599,8 +1589,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self._confirm_hint = confirm_hint
 
-	local bw = wide_layout and 132 or 120
-	local bh = wide_layout and 44 or 30
+	local bw = 120
+	local bh = 30
 	local gap = 16
 	local row_y1 = self._confirm_dialog.size.y - bh * 2 - 16
 	local row_y2 = self._confirm_dialog.size.y - bh - 8
@@ -2555,7 +2545,11 @@ function PluginManagerView:_download_url_chunked(url, opts)
 			body = resp and (resp.body or "") or ""
 
 			-- 网络错误、超时、429/408/5xx、空分块都按当前偏移重试（续传）。
-			local retryable = err ~= nil or code == 0 or code == 429 or code == 408 or (code ~= nil and code >= 500) or (code == 206 and body == "")
+			local empty_chunk = code == 206 and body == ""
+			if empty_chunk then
+				network.log_failure(method, url, string.format("HTTP 206 returned an empty response for Range: bytes=%d-%d", downloaded, end_pos))
+			end
+			local retryable = err ~= nil or code == 0 or code == 429 or code == 408 or (code ~= nil and code >= 500) or empty_chunk
 
 			if not retryable or attempt >= max_retries then
 				break
@@ -2590,6 +2584,9 @@ function PluginManagerView:_download_url_chunked(url, opts)
 		end
 
 		if body == "" then
+			if code == 200 then
+				network.log_failure(method, url, string.format("HTTP 200 returned an empty response for Range: bytes=%d-%d", downloaded, end_pos))
+			end
 			return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_EMPTY")
 		end
 
@@ -2630,6 +2627,7 @@ function PluginManagerView:_download_url_chunked(url, opts)
 	end
 
 	if total and downloaded ~= total then
+		network.log_failure(method, url, string.format("incomplete download | expected %d bytes, received %d bytes", total, downloaded))
 		return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_INCOMPLETE")
 	end
 
@@ -3569,7 +3567,6 @@ function PluginManagerView:_render_local_list()
 	self.plugin_list:clear_rows()
 
 	local card_opts = {}
-	local global_disabled = not self.global_toggle.value
 	local platform = get_platform()
 	local category_option = CATEGORY_OPTIONS[self.category_idx]
 	local filter_option = LOCAL_FILTER_OPTIONS[self.local_filter_idx]
@@ -3710,7 +3707,6 @@ function PluginManagerView:_render_local_list()
 				on_open = function()
 					self:_show_local_plugin_detail(plugin_data)
 				end,
-				master_off = global_disabled,
 				_sw = self._sw,
 				_sh = self._sh,
 				_controller = self._controller
@@ -3837,7 +3833,6 @@ function PluginManagerView:_render_store_list()
 			bg_color = deprecated and DEPRECATED_BG or (is_dev and DEV_BG or nil),
 			hover_bg_color = deprecated and DEPRECATED_HOVER_BG or (is_dev and DEV_HOVER_BG or nil),
 			actions = actions,
-			store_footer = true,
 			on_open = function()
 				self:_show_store_plugin_detail(item)
 			end
@@ -4522,7 +4517,7 @@ function PluginManagerView:_show_local_plugin_detail(plugin_data)
 		content = nil
 	end
 
-	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback, self._controller.launcher_wide_layout)
+	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback)
 
 	self:add_child(detail)
 	detail:show()
@@ -4560,7 +4555,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 			-- 可能没有 README，使用 item.desc 作为备选
 			self:_set_status(_("PLUGIN_MGR_STATUS_NO_README"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
+			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
 
 			self:add_child(detail)
 			detail:show()
@@ -4576,7 +4571,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
+		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
 
 		self:add_child(detail)
 		detail:show()
@@ -6915,7 +6910,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 		if tonumber(resp.code) ~= 200 then
 			self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_UNAVAILABLE"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
+			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
 
 			self:add_child(detail)
 			detail:show()
@@ -6964,7 +6959,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
+		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
 
 		self:add_child(detail)
 		detail:show()
@@ -7090,10 +7085,9 @@ function PluginManagerView:_show_pack_confirm(opts)
 		shown_lines = shown_lines + 1 -- 追加“…等 N 行”汇总行
 	end
 
-	local wide_layout = self._controller.launcher_wide_layout
-	local line_h = wide_layout and 28 or 23
-	local header_h = wide_layout and 50 or 42
-	local btn_h = wide_layout and 44 or 36
+	local line_h = 23
+	local header_h = 42
+	local btn_h = 36
 	local ph = header_h + 10 + shown_lines * line_h + 10 + btn_h + 10
 
 	ph = math.max(170, math.min(ph, bh - 80))
@@ -7124,10 +7118,10 @@ function PluginManagerView:_show_pack_confirm(opts)
 
 	panel:add_child(title)
 
-	local close_size = wide_layout and 40 or title.size.y
+	local close_size = title.size.y
 	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
 
-	close_btn._label.font_size = wide_layout and 20 or 13
+	close_btn._label.font_size = 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 12 - close_size / 2, header_h / 2)
 
@@ -7179,7 +7173,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 		end
 	}
 
-	local btn_w = wide_layout and 132 or 112
+	local btn_w = 112
 	local btn_gap = 10
 	local total_w = #buttons * btn_w + (#buttons - 1) * btn_gap
 	local x = pw - 16 - total_w
@@ -7573,11 +7567,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		list.colors.scroller_background = {26, 27, 30, 255}
 		list.colors.scroller_foreground = {104, 110, 121, 255}
 
-		if self._controller.launcher_wide_layout then
-			list:set_scroller_size(20, 6)
-		else
-			list:set_scroller_size(16, 4)
-		end
+		list:set_scroller_size(16, 4)
 
 		panel:add_child(list)
 
