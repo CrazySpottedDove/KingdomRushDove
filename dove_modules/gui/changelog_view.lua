@@ -115,6 +115,17 @@ function ChangelogView:initialize(sw, sh, theme)
 		scroller = theme.selected_border
 	} or default_colors
 	self.palette = colors
+	self.badges = badges
+	if theme then
+		local accent = theme.accent
+		local light = theme.title[1] < theme.panel[1]
+		self.badges = {}
+		for kind, badge in pairs(badges) do
+			local reference = badge[light and 2 or 1]
+			local background = {(accent[1] + reference[1]) / 2, (accent[2] + reference[2]) / 2, (accent[3] + reference[3]) / 2, 255}
+			self.badges[kind] = {background, theme.title}
+		end
+	end
 
 	local unit = F:f("body", 13):getHeight()
 	local inset = unit * 1.35
@@ -292,7 +303,7 @@ function ChangelogView:_render_version(version)
 
 		if prefix then
 			local kind = prefix:match("^[%a][%w_%-]*")
-			local tint = badges[kind] or badges.chore
+			local tint = self.badges[kind] or self.badges.chore
 			local badge_size = unit * 0.69
 			local scale = GGLabel.static.font_scale
 			local badge_w = math.min(F:f("sans_bold", badge_size * scale):getWidth(prefix) / scale + pad, text_w * 0.35)
