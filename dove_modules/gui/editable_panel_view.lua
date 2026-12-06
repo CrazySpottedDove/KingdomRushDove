@@ -12,7 +12,6 @@ require("klove.kui")
 require("gg_views_custom")
 
 local v = V.v
-local G = love.graphics
 
 local function localized_text(text)
 	if type(text) == "string" then
@@ -79,54 +78,11 @@ local function add_heading(parent, text, x, y, width, height, font_size, color)
 	parent:add_child(label)
 end
 
-local ChoiceStrip = class("ChoiceStrip", KView)
+local ChoiceStrip = class("ChoiceStrip", components.ButtonStrip)
 
 function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
-	KView.initialize(self, v(width, button_h))
-	self.clip = true
-	self.content = KView:new(v(0, button_h))
-	self.content.propagate_on_down = true
-	self.content.propagate_on_up = true
-	self:add_child(self.content)
-
-	local scale = GGLabel.static.font_scale
-	local font = F:f("body", 13 * GGLabel.static.ref_h / REF_H * scale)
 	local active_background = {36, 96, 149, 255}
-	local widths = {}
-	local min_total = 0
-	for i, choice in ipairs(choices) do
-		local button_w = math.min(width, math.max(button_h, font:getWidth(choice.label) / scale + gap * 4))
-
-		widths[i] = button_w
-		min_total = min_total + button_w
-	end
-
-	local available = width - gap * (#choices - 1)
-	local fits = min_total <= available
-	local shared_width = 0
-	if fits then
-		local sorted_widths = table.clone(widths)
-
-		table.sort(sorted_widths)
-		shared_width = available / #choices
-		for i = #choices, 2, -1 do
-			if sorted_widths[i] <= shared_width then
-				break
-			end
-
-			available = available - sorted_widths[i]
-			shared_width = available / (i - 1)
-		end
-	end
-
-	local x = 0
-	for i, choice in ipairs(choices) do
-		local button_w = math.max(widths[i], shared_width)
-		local button = PluginActionButton:new(choice.label, v(button_w, button_h))
-		button.pos.x = x
-		button.on_focus = function(view)
-			self:reveal(view)
-		end
+	components.ButtonStrip.initialize(self, width, button_h, gap, choices, "label", gap * 4, function(button, choice)
 		button.on_press = function(view)
 			if self.active ~= view then
 				self.active.default_background = nil
@@ -143,112 +99,8 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
 			button.default_background = active_background
 			button:_refresh()
 		end
-		self.content:add_child(button)
-		x = x + button_w + gap
-	end
-
-	self.content.size.x = fits and width or x - gap
-	self.scroll_range = math.max(0, self.content.size.x - width)
-	if self.scroll_range > 0 then
-		local bar_h = gap * 2
-		local track = KView:new(v(width, bar_h + gap * 2))
-		track.pos.y = button_h + gap * 0.5
-		track.propagate_on_up = true
-		self.size.y = track.pos.y + track.size.y
-		local thumb_w = math.max(button_h * 0.5, width * width / self.content.size.x)
-		thumb_w = math.min(width - gap, thumb_w)
-		local ratio = (width - thumb_w) / self.scroll_range
-		track._draw_self = function(view)
-			local r, g, b, a = G.getColor()
-			local y = (view.size.y - bar_h) * 0.5
-			local radius = bar_h * 0.5
-			G.setColor(0.15, 0.17, 0.20, a)
-			G.rectangle("fill", 0, y, view.size.x, bar_h, radius, radius)
-			G.setColor(0.36, 0.49, 0.64, a)
-			G.rectangle("fill", -self.content.pos.x * ratio, y, thumb_w, bar_h, radius, radius)
-			G.setColor(r, g, b, a)
-		end
-		track.on_down = function(view, button, px)
-			if button == 1 then
-				local thumb_x = -self.content.pos.x * ratio
-				if px < thumb_x or px > thumb_x + thumb_w then
-					self:set_offset((px - thumb_w * 0.5) / ratio)
-				end
-				self.drag = {
-					x = px,
-					offset = -self.content.pos.x,
-					ratio = ratio
-				}
-				return false
-			end
-			return true
-		end
-		self:add_child(track)
-	end
+	end)
 	self:reveal(self.active)
-end
-
-function ChoiceStrip:set_offset(offset)
-	self.content.pos.x = -math.max(0, math.min(self.scroll_range, offset))
-end
-
-function ChoiceStrip:reveal(button)
-	local offset = -self.content.pos.x
-	local left = button.pos.x
-	local right = left + button.size.x
-	self:set_offset(math.max(right - self.size.x, math.min(left, offset)))
-end
-
-function ChoiceStrip:draw()
-	local scissor = {G.getScissor()}
-	local x, y = G.transformPoint(0, 0)
-	local right, bottom = G.transformPoint(self.size.x, self.size.y)
-	G.intersectScissor(x, y, right - x, bottom - y)
-	self:_draw_children()
-	G.setScissor(unpack(scissor))
-end
-
-function ChoiceStrip:on_down(button, x, y)
-	if button == 1 and self.scroll_range > 0 then
-		self.drag = {
-			x = x,
-			y = y,
-			offset = -self.content.pos.x
-		}
-	end
-	return true
-end
-
-function ChoiceStrip:on_up()
-	self.drag = nil
-	return true
-end
-
-function ChoiceStrip:on_scroll(button)
-	local offset = -self.content.pos.x
-	local direction = button == "wu" and -1 or 1
-	self:set_offset(offset + direction * self.size.x * 0.3)
-	return offset == -self.content.pos.x
-end
-
-function ChoiceStrip:update(dt)
-	KView.update(self, dt)
-	local drag = self.drag
-	if drag then
-		if not love.mouse.isDown(1) and #love.touch.getTouches() == 0 then
-			self.drag = nil
-			return
-		end
-		local window = self:get_window()
-		local x, y = self:screen_to_view(window._last_mouse_pos.x, window._last_mouse_pos.y)
-		local dx = x - drag.x
-		if drag.ratio then
-			self:set_offset(drag.offset + dx / drag.ratio)
-		elseif drag.horizontal or math.abs(dx) > math.max(math.abs(y - drag.y), window.drag_threshold) then
-			drag.horizontal = true
-			self:set_offset(drag.offset - dx)
-		end
-	end
 end
 
 local function deep_equal(a, b)
@@ -379,30 +231,11 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	if self._type == "boolean" then
 		self.value_label.hidden = true
 		self.colors.focused_outline = {116, 192, 252, 255}
-		local height = self.size.y * 0.42
-		local toggle = KView:new(v(height * 1.85, height))
-		toggle.pos = v(value_x + (value_w - toggle.size.x) / 2, (self.size.y - height) / 2)
+		local toggle = components.BooleanSwitch:new(self.size.y * 0.42, self.value)
+		toggle.pos = v(value_x + (value_w - toggle.size.x) / 2, (self.size.y - toggle.size.y) / 2)
 		description_width = math.max(1, self.size.x - key_x - ITEM_PAD_X)
-		description_y = toggle.pos.y + height + self.size.y * 0.05
-		toggle.propagate_on_click = true
-		toggle.propagate_on_down = true
-		toggle.propagate_on_up = true
-		toggle.propagate_on_touch_down = true
-		toggle.propagate_on_touch_up = true
-		toggle.propagate_on_touch_move = true
-		toggle._draw_self = function(view)
-			local r, g, b, a = G.getColor()
-			local radius = view.size.y / 2
-			if self.value then
-				G.setColor(0.12, 0.52, 0.37, a)
-			else
-				G.setColor(0.32, 0.35, 0.40, a)
-			end
-			G.rectangle("fill", 0, 0, view.size.x, view.size.y, radius, radius)
-			G.setColor(0.95, 0.97, 0.99, a)
-			G.circle("fill", self.value and view.size.x - radius or radius, radius, radius * 0.72)
-			G.setColor(r, g, b, a)
-		end
+		description_y = toggle.pos.y + toggle.size.y + self.size.y * 0.05
+		self.boolean_switch = toggle
 		self:add_child(toggle)
 	end
 
@@ -434,6 +267,7 @@ end
 function EditableItem:update_display()
 	if self._type == "boolean" then
 		self.input_border.hidden = true
+		self.boolean_switch.value = self.value
 	elseif self._type == "number" then
 		self.input_border.hidden = false
 
@@ -1140,7 +974,6 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	self.controller = controller
 	self.modal = modal
 
-	local wide_layout = controller.launcher_wide_layout
 	local rs = GGLabel.static.ref_h / REF_H
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local pad = unit
@@ -1154,9 +987,9 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self:add_child(panel)
 
-	local header = components.add_panel_header(self, panel, title, wide_layout, modal)
+	local header = components.add_panel_header(self, panel, title, modal)
 
-	local footer_size = PluginActionButton.footer_size(unit, wide_layout)
+	local footer_size = PluginActionButton.footer_size(unit)
 	local button_h = footer_size.y
 	local footer_y = h - pad - button_h
 	local footer_rule_y = footer_y - gap
@@ -1175,7 +1008,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	self.data_group.focus_background = {44, 58, 75, 255}
 	self.data_group.focus_text = {116, 192, 252, 255}
 
-	self.data_group.list:set_scroller_size(wide_layout and unit * 1.1 or unit * 0.8, 0)
+	self.data_group.list:set_scroller_size(unit * 0.8, 0)
 
 	self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
 	self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}

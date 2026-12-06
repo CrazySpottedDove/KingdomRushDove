@@ -138,8 +138,10 @@ local function log_info(line)
 end
 
 -- 记录错误日志
-local function log_error(line)
-	print("[ERROR] " .. line)
+local function log_error(line, console_reported)
+	if not console_reported then
+		print("[ERROR] " .. line)
+	end
 	table.insert(update_log_lines, _("UPDATER_UI_LOG_ERROR_PREFIX") .. utf8_util.sanitize(line))
 	if #update_log_lines > update_log_line_max_count then
 		table.remove(update_log_lines, 1)
@@ -300,12 +302,11 @@ local function async_request(url, options, timeout, on_progress)
 	local response, err = network.request(url, options, timeout or DOWNLOAD_CONFIG.base_timeout, on_progress)
 	if not response then
 		local detail = err == "timeout" and _("UPDATER_UI_ERR_REQUEST_TIMEOUT") or err
-		log_error(_("UPDATER_UI_ERR_NETWORK") .. detail)
+		log_error(_("UPDATER_UI_ERR_NETWORK") .. detail, true)
 		return 0, detail, {}, 0
 	end
 	if response.code == 0 then
-		local detail = response.body:match("^Internet%a+ failed %(WinINet error %d+, HTTP %d+, %d+ bytes read%)$")
-		log_error(_("UPDATER_UI_ERR_NETWORK") .. (detail or "0"))
+		log_error(_("UPDATER_UI_ERR_NETWORK") .. response.body, true)
 	end
 	return response.code, response.body, response.headers, response.elapsed or 0
 end
@@ -375,12 +376,14 @@ local function calculate_backoff(retry_count, error_type)
 end
 
 -- 校验分块响应；返回是否有效，以及下载后总长度（nil 表示不更新）
-local function validate_chunk_response(code, body, headers, chunk_start, chunk_end, total_size, current_size)
+local function validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, current_size)
 	if code == 206 then
-		local range_start, range_end, range_total = parse_content_range(headers and headers["content-range"])
+		local content_range = headers["content-range"]
+		local range_start, range_end, range_total = parse_content_range(content_range)
 		local expected_len = chunk_end - chunk_start + 1
 		if range_start ~= chunk_start or range_end ~= chunk_end or range_total ~= total_size or #body ~= expected_len then
-			log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE"), chunk_start, chunk_end, tostring(headers and headers["content-range"]), #body))
+			network.log_failure("GET", url, string.format("HTTP 206 failed download validation | requested bytes %d-%d/%d, expected %d bytes, received %d bytes, Content-Range=%s", chunk_start, chunk_end, total_size, expected_len, #body, tostring(content_range)))
+			log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE"), chunk_start, chunk_end, tostring(content_range), #body), true)
 			return false, nil
 		end
 		return true, current_size + #body
@@ -391,7 +394,8 @@ local function validate_chunk_response(code, body, headers, chunk_start, chunk_e
 		if #body == total_size then
 			return true, total_size
 		end
-		log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE_200"), #body, total_size))
+		network.log_failure("GET", url, string.format("HTTP 200 failed download validation | requested bytes %d-%d, expected full response of %d bytes, received %d bytes", chunk_start, chunk_end, total_size, #body))
+		log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE_200"), #body, total_size), true)
 		return false, nil
 	end
 
@@ -481,7 +485,7 @@ local function download_to_lovefs_chunked(url_base, file_param, fs_path, commit)
 			end)
 
 			if code == 206 or code == 200 then
-				local ok_resp, new_size = validate_chunk_response(code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
+				local ok_resp, new_size = validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
 				if ok_resp then
 					if code == 200 then
 						existing = body
@@ -626,7 +630,7 @@ local function download_bundle_zip(url, fs_path)
 			end)
 
 			if code == 206 or code == 200 then
-				local ok_resp, new_size = validate_chunk_response(code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
+				local ok_resp, new_size = validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
 				if ok_resp then
 					if code == 200 then
 						existing = body

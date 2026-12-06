@@ -96,7 +96,9 @@ function M.request(url, options, timeout, on_progress, on_tick, cancel_fn)
 	local id = request_id
 	local channel_response = response_channel
 	local method = options and (options.method or (options.data and "POST")) or "GET"
-	local state = { transferred = 0 }
+	local state = {
+		transferred = 0
+	}
 	pending[id] = state
 	local start_time = love.timer.getTime()
 	request_channel:push({
@@ -138,8 +140,7 @@ function M.request(url, options, timeout, on_progress, on_tick, cancel_fn)
 			pending[id] = nil
 			if result.code == 0 then
 				local detail = result.body ~= "" and result.body or "HTTPS backend returned no error details"
-				M.log_failure(method, url, string.format("request #%d failed after %.2fs in queue and %.2fs in HTTPS, %d bytes transferred | %s",
-					id, state.started - start_time, result.elapsed, state.transferred, detail))
+				M.log_failure(method, url, string.format("request #%d failed after %.2fs in queue and %.2fs in HTTPS, %d bytes transferred | %s", id, state.started - start_time, result.elapsed, state.transferred, detail))
 			end
 			return result
 		end

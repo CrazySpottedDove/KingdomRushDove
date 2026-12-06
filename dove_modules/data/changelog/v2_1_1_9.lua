@@ -74,5 +74,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 调整EditablePanelView的默认大小"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 优化插件卡片的下栏绘制"
 	}
 }

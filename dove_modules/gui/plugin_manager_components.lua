@@ -12,6 +12,7 @@ local utf8_util = require("lib.utf8_utils")
 local utf8 = require("utf8")
 
 require("gg_views_custom")
+require("lib.klua.table")
 
 -- ─────────────────────────────────────────────
 -- PluginLabel：缓存换行结果
@@ -241,8 +242,8 @@ end
 -- ─────────────────────────────────────────────
 PluginActionButton = class("PluginActionButton", KButtonNoText)
 
-function PluginActionButton.static.footer_size(unit, wide_layout)
-	return V.v(unit * 10, unit * (wide_layout and 2.9 or 2.25))
+function PluginActionButton.static.footer_size(unit)
+	return V.v(unit * 10, unit * 2.25)
 end
 
 function PluginActionButton:initialize(text, size)
@@ -340,15 +341,195 @@ function PluginActionButton:on_keypressed(key, isrepeat)
 	end
 end
 
-local function add_panel_header(owner, panel, title, wide_layout, closable)
+local ButtonStrip = class("ButtonStrip", KView)
+
+function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h, configure_button)
+	KView.initialize(self, V.v(width, button_h))
+	self.clip = true
+	self.content = KView:new(V.v(0, button_h))
+	self.content.propagate_on_down = true
+	self.content.propagate_on_up = true
+	self:add_child(self.content)
+
+	local scale = GGLabel.static.font_scale
+	local font = F:f("body", 13 * GGLabel.static.ref_h / REF_H * scale)
+	local widths = {}
+	local min_total = 0
+	for i, item in ipairs(items) do
+		local button_w = math.min(width, math.max(button_h, font:getWidth(item[label_key]) / scale + gap * 4))
+
+		widths[i] = button_w
+		min_total = min_total + button_w
+	end
+
+	local available = width - gap * (#items - 1)
+	local fits = min_total <= available
+	local shared_width = 0
+	if fits then
+		local sorted_widths = table.clone(widths)
+
+		table.sort(sorted_widths)
+		shared_width = available / #items
+		for i = #items, 2, -1 do
+			if sorted_widths[i] <= shared_width then
+				break
+			end
+
+			available = available - sorted_widths[i]
+			shared_width = available / (i - 1)
+		end
+	end
+
+	local x = 0
+	for i, item in ipairs(items) do
+		local button_w = math.max(widths[i], shared_width)
+		local button = PluginActionButton:new(item[label_key], V.v(button_w, button_h))
+		button.pos.x = x
+		button.on_focus = function(view)
+			self:reveal(view)
+		end
+		configure_button(button, item)
+		self.content:add_child(button)
+		x = x + button_w + gap
+	end
+
+	self.content.size.x = fits and width or x - gap
+	self.scroll_range = math.max(0, self.content.size.x - width)
+	if self.scroll_range > 0 then
+		local bar_h = track_h * 0.5
+		local track = KView:new(V.v(width, track_h))
+		track.pos.y = button_h + gap * 0.5
+		track.propagate_on_up = true
+		self.size.y = track.pos.y + track.size.y
+		local thumb_w = math.max(button_h * 0.5, width * width / self.content.size.x)
+		thumb_w = math.min(width - gap, thumb_w)
+		local ratio = (width - thumb_w) / self.scroll_range
+		track._draw_self = function(view)
+			local r, g, b, a = G.getColor()
+			local y = (view.size.y - bar_h) * 0.5
+			local radius = bar_h * 0.5
+			G.setColor(0.15, 0.17, 0.20, a)
+			G.rectangle("fill", 0, y, view.size.x, bar_h, radius, radius)
+			G.setColor(0.36, 0.49, 0.64, a)
+			G.rectangle("fill", -self.content.pos.x * ratio, y, thumb_w, bar_h, radius, radius)
+			G.setColor(r, g, b, a)
+		end
+		track.on_down = function(view, button, px)
+			if button == 1 then
+				local thumb_x = -self.content.pos.x * ratio
+				if px < thumb_x or px > thumb_x + thumb_w then
+					self:set_offset((px - thumb_w * 0.5) / ratio)
+				end
+				self.drag = {
+					x = px,
+					offset = -self.content.pos.x,
+					ratio = ratio
+				}
+				return false
+			end
+			return true
+		end
+		self:add_child(track)
+	end
+end
+
+function ButtonStrip:set_offset(offset)
+	self.content.pos.x = -math.max(0, math.min(self.scroll_range, offset))
+end
+
+function ButtonStrip:reveal(button)
+	local offset = -self.content.pos.x
+	local left = button.pos.x
+	local right = left + button.size.x
+	self:set_offset(math.max(right - self.size.x, math.min(left, offset)))
+end
+
+function ButtonStrip:draw()
+	local scissor = {G.getScissor()}
+	local x, y = G.transformPoint(0, 0)
+	local right, bottom = G.transformPoint(self.size.x, self.size.y)
+	G.intersectScissor(x, y, right - x, bottom - y)
+	self:_draw_children()
+	G.setScissor(unpack(scissor))
+end
+
+function ButtonStrip:on_down(button, x, y)
+	if button == 1 and self.scroll_range > 0 then
+		self.drag = {
+			x = x,
+			y = y,
+			offset = -self.content.pos.x
+		}
+	end
+	return true
+end
+
+function ButtonStrip:on_up()
+	self.drag = nil
+	return true
+end
+
+function ButtonStrip:on_scroll(button)
+	local offset = -self.content.pos.x
+	local direction = button == "wu" and -1 or 1
+	self:set_offset(offset + direction * self.size.x * 0.3)
+	return offset == -self.content.pos.x
+end
+
+function ButtonStrip:update(dt)
+	KView.update(self, dt)
+	local drag = self.drag
+	if drag then
+		if not love.mouse.isDown(1) and #love.touch.getTouches() == 0 then
+			self.drag = nil
+			return
+		end
+		local window = self:get_window()
+		local x, y = self:screen_to_view(window._last_mouse_pos.x, window._last_mouse_pos.y)
+		local dx = x - drag.x
+		if drag.ratio then
+			self:set_offset(drag.offset + dx / drag.ratio)
+		elseif drag.horizontal or math.abs(dx) > math.max(math.abs(y - drag.y), window.drag_threshold) then
+			drag.horizontal = true
+			self:set_offset(drag.offset - dx)
+		end
+	end
+end
+
+local BooleanSwitch = class("BooleanSwitch", KView)
+
+function BooleanSwitch:initialize(height, value)
+	local scaled_height = height * 1.2
+	KView.initialize(self, V.v(scaled_height * 1.85, scaled_height))
+	self.value = value
+	self.propagate_on_click = true
+	self.propagate_on_down = true
+	self.propagate_on_up = true
+end
+
+function BooleanSwitch:_draw_self()
+	local r, g, b, a = G.getColor()
+	local radius = self.size.y / 2
+	if self.value then
+		G.setColor(0.12, 0.52, 0.37, a)
+	else
+		G.setColor(185 / 255, 50 / 255, 45 / 255, a)
+	end
+	G.rectangle("fill", 0, 0, self.size.x, self.size.y, radius, radius)
+	G.setColor(0.95, 0.97, 0.99, a)
+	G.circle("fill", self.value and self.size.x - radius or radius, radius, radius * 0.72)
+	G.setColor(r, g, b, a)
+end
+
+local function add_panel_header(owner, panel, title, closable)
 	local rs = GGLabel.static.ref_h / REF_H
 	local width = panel.size.x
-	local base_height = (wide_layout and 58 or 44) * rs
+	local base_height = 44 * rs
 	local size_scale = 1.2
 	local height = base_height * size_scale
-	local close_h = wide_layout and 44 * rs or base_height * 0.7
+	local close_h = base_height * 0.7
 	local close_w = close_h * 1.6 * size_scale
-	local close_x = width - (wide_layout and 48 or 24) * rs - (close_w - close_h) / 2
+	local close_x = width - 24 * rs - (close_w - close_h) / 2
 	local title_x = 20 * rs
 	local title_right = closable and close_x - close_w / 2 - base_height / 4 or width - title_x
 	local surface = {37, 38, 43, 255}
@@ -376,7 +557,7 @@ local function add_panel_header(owner, panel, title, wide_layout, closable)
 	if closable then
 		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale))
 
-		close._label.font_size = (wide_layout and 20 or 13) * rs
+		close._label.font_size = 13 * rs
 		close.hint = _("LAUNCHER_CLOSE")
 		close.default_background = {43, 47, 54, 255}
 		close.hover_background = {58, 77, 98, 255}
@@ -544,22 +725,8 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 local CARD_PAD = 12
 PluginCard = class("PluginCard", KView)
 
-local WIDE_ACTION_H = 52
-
-function PluginCard.get_action_h(wide_layout)
-	if not wide_layout then
-		return 21
-	end
-
-	return WIDE_ACTION_H
-end
-
-function PluginCard.get_body_h(wide_layout)
-	if not wide_layout then
-		return 148
-	end
-
-	return 112 + PluginCard.get_action_h(wide_layout) + 24
+function PluginCard.get_body_h()
+	return 148
 end
 
 local function open_plugin_config(opts)
@@ -671,14 +838,13 @@ local function fit_card_text(label, text, line_count)
 	label.text = table.concat(lines, "\n", 1, math.min(line_count, #lines))
 end
 
-function PluginCard:initialize(opts, w, wide_layout)
+function PluginCard:initialize(opts, w)
 	local rs = GGLabel.static.ref_h / REF_H
 	local cover_h = opts.cover_h or 0
-	local h = PluginCard.get_body_h(wide_layout) * rs + cover_h
+	local h = PluginCard.get_body_h() * rs + cover_h
 	local pad = CARD_PAD * rs
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
-	self.accent_state = opts.accent_state
 	self._base_bg = opts.bg_color or {37, 38, 43, 255}
 	self._hover_bg = opts.hover_bg_color or {42, 43, 49, 255}
 	self._default_hover_bg = self._hover_bg
@@ -740,7 +906,13 @@ function PluginCard:initialize(opts, w, wide_layout)
 	local accent = KView:new(V.v(3 * rs, 15 * rs))
 	accent.pos = V.v(pad, cover_h + 92 * rs)
 	accent.hidden = not opts.accent_state
-	accent.colors.background = {85, 160, 214, 255}
+	if opts.accent_state == "on" then
+		accent.colors.background = {55, 185, 80, 235}
+	elseif opts.accent_state == "off" then
+		accent.colors.background = {185, 50, 45, 210}
+	elseif opts.accent_state then
+		accent.colors.background = {227, 190, 68, 235}
+	end
 	self:add_child(accent)
 	self._accent = accent
 
@@ -833,43 +1005,6 @@ function PluginCard:initialize(opts, w, wide_layout)
 	status_lbl.pos = V.v(status_indent, cover_h + 91 * rs)
 	status_lbl.propagate_on_click = true
 	self:add_child(status_lbl)
-	local footer_y = cover_h + 112 * rs
-	local footer_h = opts.show_toggle and h - footer_y - rs or rs
-	local footer = KView:new(V.v(w - 2 * rs, footer_h))
-	footer.pos = V.v(rs, footer_y)
-	footer.colors.background = {55, 58, 64, 255}
-	footer.propagate_on_click = true
-	footer.propagate_on_down = true
-	footer.propagate_on_up = true
-	if opts.show_toggle then
-		footer.shape = {
-			name = "rectangle",
-			args = {"fill", 0, 0, footer.size.x, footer_h, pad / 2, pad / 2}
-		}
-		self._footer = footer
-	end
-	self:add_child(footer)
-
-	local action_h = PluginCard.get_action_h(wide_layout) * rs
-	local action_y = cover_h + 119 * rs
-	local action_right = w - pad
-	local action_gap = pad / 3
-	if opts.show_toggle then
-		local toggle_w = (wide_layout and 120 or 63) * rs
-		local toggle = PluginToggleButton:new(opts.enabled ~= false, V.v(toggle_w, action_h), wide_layout and 15 or 12)
-		toggle._label.font_name = "sans"
-		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
-		toggle.pos = V.v(action_right - toggle_w, action_y)
-		action_right = toggle.pos.x - action_gap
-		toggle.on_change = function(_, value)
-			if opts.on_toggle then
-				opts.on_toggle(value)
-			end
-			self:_refresh_state(value)
-		end
-		self:add_child(toggle)
-		self.toggle = toggle
-	end
 
 	local actions = {}
 	if opts.show_toggle and opts.plugin_data.has_plugin_config then
@@ -884,33 +1019,69 @@ function PluginCard:initialize(opts, w, wide_layout)
 		actions[#actions + 1] = action
 	end
 
-	local action_font_size = wide_layout and 16 or 13
-	local action_font = F:f("sans", action_font_size * rs)
-	local total_width = 0
-	local widths = {}
-	for index, action in ipairs(actions) do
-		local width = math.max(action_font:getWidth(action.text) + pad, (wide_layout and 112 or 0) * rs)
-		widths[index] = width
-		total_width = total_width + width + action_gap
+	local has_controls = opts.show_toggle or #actions > 0
+	local footer_y = cover_h + 112 * rs
+	local footer_h = has_controls and h - footer_y - rs or rs
+	local footer = KView:new(V.v(w - 2 * rs, footer_h))
+	footer.pos = V.v(rs, footer_y)
+	footer.colors.background = {55, 58, 64, 255}
+	footer.propagate_on_click = true
+	footer.propagate_on_down = true
+	footer.propagate_on_up = true
+	if has_controls then
+		local width = footer.size.x
+		local radius = self.shape.args[6] - rs
+		local vertices = {0, 0, width, 0}
+		for side = 0, 1 do
+			local center_x = side == 0 and width - radius or radius
+			for segment = 0, 6 do
+				local angle = (side + segment / 6) * math.pi / 2
+				vertices[#vertices + 1] = center_x + math.cos(angle) * radius
+				vertices[#vertices + 1] = footer_h - radius + math.sin(angle) * radius
+			end
+		end
+		footer.shape = {
+			name = "polygon",
+			args = {"fill", vertices}
+		}
 	end
-	local split = opts.store_footer and (w - 2 * pad)
-	local action_scale = math.min(1, (action_right - pad) / math.max(1, total_width))
-	local x = split and pad or action_right - total_width * action_scale
-	for index, action in ipairs(actions) do
-		local bw = split or widths[index] * action_scale
-		local btn = PluginActionButton:new(action.text, V.v(bw, action_h))
-		btn.pos = V.v(x, action_y)
-		btn._label.font_name = "sans"
-		btn._label.font_size = action_font_size * rs
-		btn.default_background = {37, 38, 43, 255}
-		btn.hover_background = {44, 58, 75, 255}
-		btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
-		btn.border_color = {55, 58, 64, 255}
-		btn.hint = action.hint
-		btn:set_enabled(action.enabled ~= false)
-		btn.on_press = action.on_press
-		self:add_child(btn)
-		x = x + bw + action_gap
+	self:add_child(footer)
+
+	local action_h = 21 * rs
+	local action_y = cover_h + 119 * rs
+	local action_right = w - pad
+	local action_gap = pad / 3
+	if opts.show_toggle then
+		local toggle = BooleanSwitch:new(action_h, opts.enabled ~= false)
+		toggle.colors.focused_outline = {116, 192, 252, 255}
+		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
+		toggle.pos = V.v(action_right - toggle.size.x, action_y + (action_h - toggle.size.y) / 2)
+		action_right = toggle.pos.x - action_gap
+		toggle.on_click = function(view, button, x, y, istouch, moved)
+			if moved then
+				return
+			end
+			S:queue("GUIButtonCommon")
+			view.value = not view.value
+			opts.on_toggle(view.value)
+		end
+		toggle.on_keypressed = PluginActionButton.on_keypressed
+		self:add_child(toggle)
+	end
+
+	if #actions > 0 then
+		local track_h = h - action_y - action_h - action_gap / 2 - rs
+		local strip = ButtonStrip:new(action_right - pad, action_h, action_gap, actions, "text", track_h, function(btn, action)
+			btn.default_background = {37, 38, 43, 255}
+			btn.hover_background = {44, 58, 75, 255}
+			btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
+			btn.border_color = {55, 58, 64, 255}
+			btn.hint = action.hint
+			btn:set_enabled(action.enabled ~= false)
+			btn.on_press = action.on_press
+		end)
+		strip.pos = V.v(pad, action_y)
+		self:add_child(strip)
 	end
 
 	for _, child in ipairs(self.children) do
@@ -929,12 +1100,6 @@ function PluginCard:initialize(opts, w, wide_layout)
 			end
 		end
 	end
-
-	if self.toggle then
-		self:_refresh_state(self.toggle.value)
-	else
-		self:_refresh_state(true)
-	end
 end
 
 function PluginCard:_draw_children()
@@ -945,31 +1110,12 @@ function PluginCard:_draw_children()
 	G.rectangle("line", rs / 2, rs / 2, self.size.x - rs, self.size.y - rs, 10 * rs, 10 * rs)
 end
 
-function PluginCard:_refresh_state(enabled)
-	if self.accent_state then
-		if self.accent_state == "on" then
-			self._accent.colors.background = {55, 185, 80, 235}
-		elseif self.accent_state == "off" then
-			self._accent.colors.background = {185, 50, 45, 210}
-		else
-			self._accent.colors.background = {227, 190, 68, 235}
-		end
-		return
-	end
-	if self.opts.show_toggle then
-		self._footer.colors.background = enabled and not self.opts.master_off and {43, 96, 60, 255} or {105, 43, 48, 255}
-	end
-end
-
 function PluginCard:set_dimmed(dimmed)
 	if dimmed then
 		self._accent.colors.background = {80, 72, 58, 200}
 		self.colors.background = {22, 32, 45, 255}
 	else
 		self.colors.background = {self._base_bg[1], self._base_bg[2], self._base_bg[3], self._base_bg[4]}
-		if self.toggle then
-			self:_refresh_state(self.toggle.value)
-		end
 	end
 	self._hover_bg = dimmed and {18, 14, 10, 200} or self._default_hover_bg
 end
@@ -1146,5 +1292,7 @@ end
 
 return {
 	add_panel_header = add_panel_header,
-	draw_category_icon = draw_category_icon
+	draw_category_icon = draw_category_icon,
+	ButtonStrip = ButtonStrip,
+	BooleanSwitch = BooleanSwitch
 }
