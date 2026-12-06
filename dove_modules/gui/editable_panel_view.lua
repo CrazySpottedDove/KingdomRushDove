@@ -106,26 +106,6 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change,
 	self:reveal(self.active)
 end
 
-local function deep_equal(a, b)
-	if type(a) ~= "table" then
-		return a == b
-	end
-
-	for k, v in pairs(a) do
-		if not deep_equal(v, b[k]) then
-			return false
-		end
-	end
-
-	for k in pairs(b) do
-		if a[k] == nil then
-			return false
-		end
-	end
-
-	return true
-end
-
 local FORCE_NUMERIC_KEYBOARD = false
 
 for _, value in pairs(arg or {}) do
@@ -1111,7 +1091,7 @@ function EditablePanelView:is_dirty()
 		return false
 	end
 
-	return not deep_equal(self.data_group:get_all_data(), self._pristine)
+	return not table.deepequal(self.data_group:get_all_data(), self._pristine)
 end
 
 function EditablePanelView:show(immediate)
