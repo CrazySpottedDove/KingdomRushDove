@@ -207,7 +207,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -5147,12 +5147,14 @@ return {
 	PLUGIN_MGR_BTN_DELETE_GROUP = "删除分组",
 	PLUGIN_MGR_BTN_DISABLE = "禁用",
 	PLUGIN_MGR_BTN_DISABLE_GROUP = "停用整组",
+	PLUGIN_MGR_BTN_DOWNLOAD = "下载",
 	PLUGIN_MGR_BTN_DOWNLOAD_MANAGER = "下载管理",
 	PLUGIN_MGR_BTN_EDIT = "编辑",
 	PLUGIN_MGR_BTN_ENABLE_GROUP = "启用整组",
 	PLUGIN_MGR_BTN_EXIT_DIRECTLY = "不保存并离开",
 	PLUGIN_MGR_BTN_FILTER_FMT = "筛选：%s",
 	PLUGIN_MGR_BTN_INSTALL = "安装",
+	PLUGIN_MGR_BTN_LOCAL_AHEAD = "本地较新",
 	PLUGIN_MGR_BTN_MY_PLUGINS = "只显示我的插件",
 	PLUGIN_MGR_BTN_NEW_GROUP = "新建分组",
 	PLUGIN_MGR_BTN_NEXT_PAGE = "下一页",
@@ -5169,7 +5171,7 @@ return {
 	PLUGIN_MGR_BTN_SORT_FMT = "排序：%s",
 	PLUGIN_MGR_BTN_SWITCH_LOCAL_PLUGINS = "显示全部插件",
 	PLUGIN_MGR_BTN_SWITCH_MY_PLUGINS = "只显示我的插件",
-	PLUGIN_MGR_BTN_UNAVAILABLE = "不可安装",
+	PLUGIN_MGR_BTN_UNAVAILABLE = "不可用",
 	PLUGIN_MGR_BTN_UPDATE_ALL = "一键更新全部",
 	PLUGIN_MGR_BTN_UPDATING = "更新中",
 	PLUGIN_MGR_BTN_UPLOAD = "上传",

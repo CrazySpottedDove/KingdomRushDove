@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-05",
 	author = "CrazySpottedDove",
 	message = "chore: 取消dev分支的文件压缩，方便开发，只在master分支做压缩"
+}, {
+	date = "2026-12-06",
+	author = "CrazySpottedDove",
+	message = "fix: 修复插件商店视图的下载按钮文本没有按照插件不同差分的问题"
 }}
