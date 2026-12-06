@@ -1,6 +1,5 @@
 -- chunkname: @./all-desktop/plugin_manager_view.lua
 -- 插件管理器 + 插件商店（游戏内）
-local ffi = require("ffi")
 local log = require("lib.klua.log"):new("plugin_manager_view")
 local class = require("middleclass")
 local F = require("lib.klove.font_db")
@@ -29,18 +28,10 @@ require("gg_views_custom")
 
 local ROW_H = REF_H / 5
 local STORE_PAGE_SIZE = 20
-local COVER_CACHE_DIR = "cache/plugin-covers-v1"
 local COVER_CACHE_TTL = 30 * 24 * 60 * 60
-local COVER_CACHE_LIMIT = 64 * 1024 * 1024
 local COVER_MAX_BODY = 1024 * 1024
-local COVER_MAX_HEADER = 1024
+local cover_worker
 
-ffi.cdef[[
-	int WebPGetInfo(const uint8_t*, size_t, int*, int*);
-	uint8_t* WebPDecodeRGBAInto(const uint8_t*, size_t, uint8_t*, size_t, int);
-]]
-
-local has_webp, webp = pcall(ffi.load, "webp")
 -- 大插件走分块上传：避免单次请求体撞到反向代理/CDN 的 100 MB 限制，
 -- 也避免服务端一次性把整个包读进 web::Bytes。
 local UPLOAD_CHUNK_SIZE = 8 * 1024 * 1024
@@ -4033,16 +4024,20 @@ function PluginManagerView:_blur_inputs()
 end
 
 function PluginManagerView:_cancel_cover_load()
-	self._cancel_requested = true
-
 	if self._cover_request then
-		coroutine.resume(self._cover_request)
+		self._cover_request.cancelled = true
+		self:_resume_cover_load()
+	end
+end
 
-		self._cover_request = nil
+function PluginManagerView.static.wait_for_cover_worker()
+	if cover_worker then
+		cover_worker:wait()
 	end
 end
 
 function PluginManagerView:destroy()
+	self._cancel_requested = true
 	self:_cancel_cover_load()
 
 	for key, image in pairs(self._cover_cache) do
@@ -4057,6 +4052,7 @@ function PluginManagerView:destroy()
 end
 
 function PluginManagerView:close()
+	self._cancel_requested = true
 	self:_cancel_cover_load()
 	self:_blur_inputs()
 	self:_hide_group_editor()
@@ -4105,300 +4101,213 @@ function PluginManagerView:hide()
 	end
 end
 
-local function decode_cover(data, max_size)
-	if data:sub(9, 12) == "WEBP" and has_webp then
-		local width, height = ffi.new("int[1]"), ffi.new("int[1]")
-
-		if webp.WebPGetInfo(data, #data, width, height) == 1 and width[0] <= max_size and height[0] <= max_size then
-			local size = width[0] * height[0] * 4
-			local rgba = ffi.new("uint8_t[?]", size)
-
-			if webp.WebPDecodeRGBAInto(data, #data, rgba, size, width[0] * 4) ~= nil then
-				return love.image.newImageData(width[0], height[0], "rgba8", ffi.string(rgba, size))
-			end
-		end
-	else
-		local ok, decoded = pcall(love.image.newImageData, love.data.newByteData(data))
-
-		if ok and decoded:getWidth() <= max_size and decoded:getHeight() <= max_size then
-			return decoded
-		end
-	end
-end
-
 function PluginManagerView:_cover_url(entry, pack, site)
 	local base = (site or self.params.update_last_site or self._selected_site or STORE_BACKUP_SITES[1]):gsub("/+$", "")
 
 	return base .. (pack and "/packs/" or "/plugins/") .. url_encode(entry) .. "/cover?size=thumb&v=3"
 end
 
-function PluginManagerView:_cache_cover(key, image_data)
-	self._cover_cache[key] = false
-
-	if image_data then
-		local image = G.newImage(image_data)
-		local w, h = image:getDimensions()
-		local scale = math.min(1, 320 / w, 180 / h)
-
-		if scale < 1 then
-			local thumbnail = G.newCanvas(math.max(1, math.floor(w * scale)), math.max(1, math.floor(h * scale)))
-
-			G.push("all")
-			G.setCanvas(thumbnail)
-			G.origin()
-			G.setBlendMode("replace")
-			G.setColor(1, 1, 1)
-			G.draw(image, 0, 0, 0, scale)
-			G.pop()
-			image:release()
-
-			image = thumbnail
-		end
-
-		self._cover_cache[key] = image
-	end
-end
-
 local function cover_filename(url)
 	return love.data.encode("string", "hex", love.data.hash("sha256", url)) .. ".cover"
 end
 
-local function read_cover_record(filename)
-	local path = COVER_CACHE_DIR .. "/" .. filename
-	local info = FS.getInfo(path, "file")
+function PluginManagerView:_cover_work(request, job)
+	while not request.cancelled and cover_worker and cover_worker:isRunning() do
+		coroutine.yield()
+	end
 
-	if info and info.size <= COVER_MAX_BODY + 2 * COVER_MAX_HEADER + 80 then
-		local record = FS.read(path)
+	if request.cancelled then
+		return
+	end
 
-		if record then
-			local revision, size, etag, modified, body = record:match("^([0-9a-f]+)\n(%d+)\n([^\r\n]*)\n([^\r\n]*)\n(.+)$")
+	cover_worker = cover_worker or love.thread.newThread("dove_modules/gui/plugin_cover_worker.lua")
+	local results = love.thread.newChannel()
 
-			if size and #body == tonumber(size) and #body <= COVER_MAX_BODY and #etag <= COVER_MAX_HEADER and #modified <= COVER_MAX_HEADER then
-				local image = decode_cover(body, 320)
+	cover_worker:start(job, results)
 
-				if image then
-					FS.write(path .. ".use", "1")
+	while not request.cancelled do
+		local result = results:pop()
 
-					return {
-						image = image,
-						body = body,
-						revision = revision,
-						validated_at = info.modtime,
-						etag = etag,
-						last_modified = modified
-					}
-				end
-			end
+		if result then
+			return result
 		end
+
+		local err = cover_worker:getError()
+
+		if err then
+			error(err)
+		end
+		coroutine.yield()
 	end
 end
 
-local function write_cover_record(filename, revision, body, headers)
-	local etag = tostring(headers["etag"] or ""):sub(1, COVER_MAX_HEADER):match("^[^\r\n]*$") or ""
-	local modified = tostring(headers["last-modified"] or ""):sub(1, COVER_MAX_HEADER):match("^[^\r\n]*$") or ""
-	local path = COVER_CACHE_DIR .. "/" .. filename
+function PluginManagerView:_load_cover(request)
+	local opts = request.opts
 
-	if not FS.createDirectory(COVER_CACHE_DIR) or not FS.write(path, table.concat({revision, tostring(#body), etag, modified, body}, "\n")) then
-		return
+	if request.key == opts.cover_key then
+		local result = self:_cover_work(request, {
+			directory = plugin_paths.plugin_dir(opts.cover_entry)
+		})
+
+		return result and result.image
 	end
 
-	FS.write(path .. ".use", "1")
-
-	local bytes = 0
-	local files = {}
-
-	for _, name in ipairs(FS.getDirectoryItems(COVER_CACHE_DIR)) do
-		if #name == #filename and name:match("^[0-9a-f]+%.cover$") then
-			local entry_path = COVER_CACHE_DIR .. "/" .. name
-			local info = FS.getInfo(entry_path, "file")
-
-			if info then
-				bytes = bytes + info.size + 1
-
-				if name ~= filename then
-					files[#files + 1] = {
-						path = entry_path,
-						size = info.size + 1,
-						written = info.modtime
-					}
-				end
-			end
-		end
-	end
-
-	if bytes <= COVER_CACHE_LIMIT then
-		return
-	end
-
-	for _, file in ipairs(files) do
-		local access = FS.getInfo(file.path .. ".use", "file")
-
-		file.used = access and access.modtime or file.written
-	end
-
-	table.sort(files, function(a, b)
-		return a.used < b.used or a.used == b.used and a.path < b.path
-	end)
-
-	for _, file in ipairs(files) do
-		if FS.remove(file.path) then
-			FS.remove(file.path .. ".use")
-
-			bytes = bytes - file.size
-
-			if bytes <= COVER_CACHE_LIMIT then
-				break
-			end
-		end
-	end
-end
-
-function PluginManagerView:_load_remote_cover(opts)
-	if self._cancel_requested then
-		return
-	end
-
-	local key = opts.cover_remote_key
 	local filename = cover_filename(opts.cover_url)
-	local cached = read_cover_record(filename)
+	local filenames = {filename}
 
 	if opts.cover_disk_only then
 		for _, site in ipairs(STORE_BACKUP_SITES) do
-			if cached then
-				break
-			end
-
 			local url = self:_cover_url(opts.cover_entry, false, site)
 
 			if url ~= opts.cover_url then
-				cached = read_cover_record(cover_filename(url))
+				filenames[#filenames + 1] = cover_filename(url)
 			end
 		end
+	end
 
-		self:_cache_cover(key, cached and cached.image)
+	local cached = self:_cover_work(request, {
+		filenames = filenames
+	})
 
+	if request.cancelled then
 		return
 	end
 
-	local revision = love.data.encode("string", "hex", love.data.hash("sha256", key))
-	local image_data = cached and cached.image
-	local request_headers = {}
+	local image_data = cached.image
 
-	if cached then
+	if opts.cover_disk_only then
+		return image_data
+	end
+
+	local revision = love.data.encode("string", "hex", love.data.hash("sha256", request.key))
+	local headers = {}
+
+	if image_data then
 		if cached.revision == revision and os.time() - cached.validated_at < COVER_CACHE_TTL then
-			self:_cache_cover(key, image_data)
-
-			return
+			return image_data
 		end
 
-		request_headers["If-None-Match"] = cached.etag ~= "" and cached.etag or nil
-		request_headers["If-Modified-Since"] = cached.last_modified ~= "" and cached.last_modified or nil
+		headers["If-None-Match"] = cached.etag ~= "" and cached.etag or nil
+		headers["If-Modified-Since"] = cached.last_modified ~= "" and cached.last_modified or nil
+	end
+
+	while self._cover_scroll_moving and not request.cancelled do
+		coroutine.yield()
+	end
+
+	if request.cancelled then
+		return
 	end
 
 	local response = self:_request(opts.cover_url, {
 		method = "GET",
-		headers = request_headers
-	}, 4)
+		headers = headers
+	}, 4, function()
+		return request.cancelled
+	end)
 
-	if self._cancel_requested then
+	if request.cancelled then
 		return
 	end
 
 	local code = response and tonumber(response.code)
 
-	if code == 304 and cached then
+	if code == 304 and image_data then
 		local headers = normalize_headers(response.headers)
 
 		headers.etag = headers.etag or cached.etag
 		headers["last-modified"] = headers["last-modified"] or cached.last_modified
 
-		write_cover_record(filename, revision, cached.body, headers)
+		self:_cover_work(request, {
+			filename = filename,
+			revision = revision,
+			body = cached.body,
+			headers = headers,
+			validated = true
+		})
 	elseif code == 200 and #response.body <= COVER_MAX_BODY then
-		local fresh = decode_cover(response.body, 320)
+		local result = self:_cover_work(request, {
+			filename = filename,
+			revision = revision,
+			body = response.body,
+			headers = normalize_headers(response.headers)
+		})
 
-		if fresh then
-			image_data = fresh
-
-			write_cover_record(filename, revision, response.body, normalize_headers(response.headers))
-		end
+		image_data = result and result.image or image_data
 	end
 
-	self:_cache_cover(key, image_data)
+	return image_data
+end
+
+function PluginManagerView:_resume_cover_load()
+	local request = self._cover_request
+	local ok, result = coroutine.resume(request.thread)
+
+	if not ok then
+		self._cover_request = nil
+		log.warning("plugin cover request failed: %s", tostring(result))
+	elseif coroutine.status(request.thread) == "dead" then
+		self._cover_request = nil
+
+		if not request.cancelled then
+			self._cover_cache[request.key] = result and G.newImage(result) or false
+		end
+	end
 end
 
 function PluginManagerView:_update_covers()
-	if self._cover_request then
-		local ok, err = coroutine.resume(self._cover_request)
+	local request = self._cover_request
+	local key, opts
 
-		if not ok then
-			log.warning("plugin cover request failed: %s", tostring(err))
-		end
+	if self._show_covers and not self:task_running() then
+		local list = self.plugin_list
+		local top = -list.scroll_origin_y
+		local bottom = top + list.size.y
 
-		if not ok or coroutine.status(self._cover_request) == "dead" then
-			self._cover_request = nil
-		end
+		for _, row in ipairs(list.children) do
+			local y = row.pos.y
 
-		return
-	end
+			if y >= bottom then
+				break
+			end
 
-	if self:task_running() then
-		return
-	end
+			if row.cover_bottom and row.cover_bottom > 0 and y + row.cover_bottom > top then
+				for _, card in ipairs(row.children) do
+					local card_opts = card.opts
+					local local_key, remote_key = card_opts.cover_key, card_opts.cover_remote_key
+					local local_image = self._cover_cache[local_key]
+					local missing
 
-	local list = self.plugin_list
-	local top = -list.scroll_origin_y
-	local bottom = top + list.size.y
-
-	for _, row in ipairs(list.children) do
-		local y = row.pos.y
-
-		if y >= bottom then
-			break
-		end
-
-		if row.cover_bottom and row.cover_bottom > 0 and y + row.cover_bottom > top then
-			for _, card in ipairs(row.children) do
-				local opts = card.opts
-				local key, remote_key = opts.cover_key, opts.cover_remote_key
-				local local_image = self._cover_cache[key]
-
-				if key and local_image == nil then
-					local directory = plugin_paths.plugin_dir(opts.cover_entry)
-					local image_data
-
-					for _, name in ipairs(FS.getDirectoryItems(directory)) do
-						if name:lower():match("^cover%.") then
-							local path = directory .. "/" .. name
-							local info = FS.getInfo(path, "file")
-
-							if info and info.size <= 8 * 1024 * 1024 then
-								local data = FS.read(path)
-
-								if data then
-									image_data = decode_cover(data, 4096)
-								end
-
-								if image_data then
-									break
-								end
-							end
-						end
+					if local_key and local_image == nil then
+						missing = local_key
+					elseif not local_image and remote_key and self._cover_cache[remote_key] == nil then
+						missing = remote_key
 					end
 
-					self:_cache_cover(key, image_data)
+					if request and missing == request.key then
+						self:_resume_cover_load()
 
-					return
-				end
-
-				if not local_image and remote_key and self._cover_cache[remote_key] == nil then
-					self._cover_request = coroutine.create(function()
-						self:_load_remote_cover(opts)
-					end)
-
-					return
+						return
+					elseif missing and not key then
+						key, opts = missing, card_opts
+					end
 				end
 			end
 		end
+	end
+
+	if request then
+		self:_cancel_cover_load()
+	elseif key then
+		request = {
+			key = key,
+			opts = opts
+		}
+		request.thread = coroutine.create(function()
+			return self:_load_cover(request)
+		end)
+		self._cover_request = request
+		self:_resume_cover_load()
 	end
 end
 
@@ -4432,9 +4341,8 @@ function PluginManagerView:update(dt)
 	self:_render_progress()
 	self:_update_dl_queue()
 
-	if self._cover_request or self.plugin_list.scroll_origin_y == scroll_y then
-		self:_update_covers()
-	end
+	self._cover_scroll_moving = scroll_y ~= self.plugin_list.scroll_origin_y
+	self:_update_covers()
 
 	if not self._active_task then
 		if self._cover_yes_btn.hidden and self._cover_no_btn.hidden then
