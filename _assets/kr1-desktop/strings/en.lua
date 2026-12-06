@@ -5155,6 +5155,7 @@ return {
 	PLUGIN_MGR_BTN_MY_PLUGINS = "Only my plugins",
 	PLUGIN_MGR_BTN_NEW_GROUP = "New Group",
 	PLUGIN_MGR_BTN_NEXT_PAGE = "Next",
+	PLUGIN_MGR_BTN_OWN_PLUGIN = "My Plugin",
 	PLUGIN_MGR_BTN_PREV_PAGE = "Previous",
 	PLUGIN_MGR_BTN_QUERY_REMOTE = "Query Store",
 	PLUGIN_MGR_BTN_REFRESH_GROUPS = "Refresh Groups",

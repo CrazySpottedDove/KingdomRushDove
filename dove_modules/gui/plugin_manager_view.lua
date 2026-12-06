@@ -3629,6 +3629,7 @@ function PluginManagerView:_render_store_list()
 		end
 
 		local installed = local_plugin ~= nil
+		local own_installed = installed and self:_is_own_plugin(item)
 		local deprecated = is_deprecated(item)
 		local is_dev = item.branch == "dev"
 		local needs_update = installed and not deprecated and version_lt(local_plugin.config.version, item.version)
@@ -3650,7 +3651,9 @@ function PluginManagerView:_render_store_list()
 
 		local action_text = _("PLUGIN_MGR_BTN_DOWNLOAD")
 
-		if deprecated then
+		if own_installed then
+			action_text = _("PLUGIN_MGR_BTN_OWN_PLUGIN")
+		elseif deprecated then
 			action_text = _("PLUGIN_MGR_BTN_UNAVAILABLE")
 		elseif local_ahead then
 			action_text = _("PLUGIN_MGR_BTN_LOCAL_AHEAD")
@@ -3661,7 +3664,7 @@ function PluginManagerView:_render_store_list()
 		local actions = {{
 			text = action_text,
 			hint = string.format(_("PLUGIN_MGR_META_DOWNLOADS"), tostring(item.downloads or 0)),
-			enabled = not deprecated and not local_ahead and not dl_task,
+			enabled = not own_installed and not deprecated and not local_ahead and not dl_task,
 			on_press = function()
 				self:_enqueue_download(item, needs_update)
 			end
