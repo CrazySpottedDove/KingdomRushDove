@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-06",
 	author = "CrazySpottedDove",
 	message = "fix: 修复插件商店视图的下载按钮文本没有按照插件不同差分的问题"
+}, {
+	date = "2026-12-06",
+	author = "CrazySpottedDove",
+	message = "feat: 加强对插件商城的作者自有插件的保护"
 }}
