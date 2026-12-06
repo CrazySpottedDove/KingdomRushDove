@@ -360,7 +360,15 @@ function screen:show_page(page)
 	end
 
 	if self.overlay_pages[page] then
-		self:ensure_overlay(page):show()
+		local view = self:ensure_overlay(page)
+
+		if page == "changelog" then
+			view.hidden = false
+		elseif CONFIG_PAGES[page] then
+			view:show(true)
+		else
+			view:show()
+		end
 	elseif page == "settings" then
 		local view = self.pages.settings
 

@@ -84,5 +84,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 调整插件卡片为左右布局"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 删除启动器的补间动画"
 	}
 }

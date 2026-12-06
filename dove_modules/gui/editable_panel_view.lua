@@ -1111,7 +1111,7 @@ function EditablePanelView:is_dirty()
 	return not deep_equal(self.data_group:get_all_data(), self._pristine)
 end
 
-function EditablePanelView:show()
+function EditablePanelView:show(immediate)
 	if not self.hidden then
 		return
 	end
@@ -1121,16 +1121,18 @@ function EditablePanelView:show()
 	self:cancel_timers()
 	self:enable(false)
 
-	self.alpha = 0
+	self.alpha = immediate and 1 or 0
 	self.propagating = false
 	self.propagate_on_click = false
 	self.hidden = false
 
-	local timer = self:get_window().timer
+	if not immediate then
+		local timer = self:get_window().timer
 
-	table.insert(self._timers, timer:tween(0.25, self, {
-		alpha = 1
-	}, "out-quad"))
+		table.insert(self._timers, timer:tween(0.25, self, {
+			alpha = 1
+		}, "out-quad"))
+	end
 end
 
 function EditablePanelView:hide()
