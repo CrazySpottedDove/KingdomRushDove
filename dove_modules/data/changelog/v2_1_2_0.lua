@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-06",
 	author = "CrazySpottedDove",
 	message = "fix: 修复安卓端的两端裁剪直接露出背景图片的问题"
+}, {
+	date = "2026-12-07",
+	author = "CrazySpottedDove",
+	message = "feat: 优化启动器跟随背景图片配色方案的效果"
 }}
