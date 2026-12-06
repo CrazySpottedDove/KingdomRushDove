@@ -12,6 +12,7 @@ require("klove.kui")
 require("gg_views_custom")
 
 local v = V.v
+local FONT_SIZE_SCALE = IS_ANDROID and 1 or 0.85
 
 local function localized_text(text)
 	if type(text) == "string" then
@@ -80,9 +81,11 @@ end
 
 local ChoiceStrip = class("ChoiceStrip", components.ButtonStrip)
 
-function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
+function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change, font_size)
 	local active_background = {36, 96, 149, 255}
+	local choice_font_size = font_size * 0.9
 	components.ButtonStrip.initialize(self, width, button_h, gap, choices, "label", gap * 4, function(button, choice)
+		button._label.font_size = choice_font_size
 		button.on_press = function(view)
 			if self.active ~= view then
 				self.active.default_background = nil
@@ -99,7 +102,7 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
 			button.default_background = active_background
 			button:_refresh()
 		end
-	end)
+	end, choice_font_size)
 	self:reveal(self.active)
 end
 
@@ -173,7 +176,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.key_label = GGLabel:new(V.v(key_w, self.size.y))
 	self.key_label.pos = V.v(key_x, 0)
 	self.key_label.font_name = "body"
-	self.key_label.font_size = size.y * 0.4
+	self.key_label.font_size = size.y * 0.4 * FONT_SIZE_SCALE
 	self.key_label.text = key_text
 	self.key_label.text_align = "left"
 	self.key_label.vertical_align = "middle"
@@ -727,7 +730,7 @@ function EditableGroup:_render_list(sections)
 	local col_w = (content_w - gap * (cols - 1)) / cols
 	local item_h = self.item_height * 8 / 9
 	local item_y = (self.item_height - item_h) / 2
-	local font_size = item_h * 0.4
+	local font_size = item_h * 0.4 * FONT_SIZE_SCALE
 	local key_x, key_w = item_metrics(col_w, self.adaptive_layout)
 	local height = 0
 
@@ -789,7 +792,7 @@ function EditableGroup:_render_list(sections)
 				if restore_focus then
 					self.controller:focus_view(self.group_strips[section.group].active)
 				end
-			end)
+			end, font_size)
 			strip.pos = v(section_x + key_x, section_y)
 			self.group_strips[section.group] = strip
 			parent:add_child(strip)
@@ -912,7 +915,7 @@ function EditableGroup:_render_choices(row, field, value, pad, item_h, font_size
 		self.controller:set_responder()
 		self.data[field.key] = choice_value
 		self:_notify_change(field.key)
-	end)
+	end, font_size)
 	strip.pos = v(pad, y)
 	row:add_child(strip)
 	self.choice_strips[field.key] = strip
@@ -987,7 +990,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self:add_child(panel)
 
-	local header = components.add_panel_header(self, panel, title, modal)
+	local header = components.add_panel_header(self, panel, title, modal, FONT_SIZE_SCALE)
 
 	local footer_size = PluginActionButton.footer_size(unit)
 	local button_h = footer_size.y
@@ -1028,7 +1031,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 		btn.pos = V.v(button_right - button_w, footer_y)
 		button_right = btn.pos.x - gap
 		btn._label.font_name = "sans"
-		btn._label.font_size = unit * 0.84
+		btn._label.font_size = unit * 0.84 * FONT_SIZE_SCALE
 		btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
 		btn.hover_background = {44, 58, 75, 255}
 		btn.border_color = {55, 58, 64, 255}

@@ -343,7 +343,7 @@ end
 
 local ButtonStrip = class("ButtonStrip", KView)
 
-function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h, configure_button)
+function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h, configure_button, font_size)
 	KView.initialize(self, V.v(width, button_h))
 	self.clip = true
 	self.content = KView:new(V.v(0, button_h))
@@ -352,7 +352,7 @@ function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h,
 	self:add_child(self.content)
 
 	local scale = GGLabel.static.font_scale
-	local font = F:f("body", 13 * GGLabel.static.ref_h / REF_H * scale)
+	local font = F:f("body", (font_size or 13 * GGLabel.static.ref_h / REF_H) * scale)
 	local widths = {}
 	local min_total = 0
 	for i, item in ipairs(items) do
@@ -556,8 +556,9 @@ function BooleanSwitch:_draw_self()
 	G.setColor(r, g, b, a)
 end
 
-local function add_panel_header(owner, panel, title, closable)
+local function add_panel_header(owner, panel, title, closable, font_size_scale)
 	local rs = GGLabel.static.ref_h / REF_H
+	local font_rs = rs * (font_size_scale or 1)
 	local width = panel.size.x
 	local base_height = 44 * rs
 	local size_scale = 1.2
@@ -580,7 +581,7 @@ local function add_panel_header(owner, panel, title, closable)
 
 	label.pos.x = title_x
 	label.font_name = "sans_bold"
-	label.font_size = 18 * rs
+	label.font_size = 18 * font_rs
 	label.text_align = "left"
 	label.vertical_align = "middle"
 	label.colors.text = {242, 247, 252, 255}
@@ -592,7 +593,7 @@ local function add_panel_header(owner, panel, title, closable)
 	if closable then
 		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale))
 
-		close._label.font_size = 13 * rs
+		close._label.font_size = 13 * font_rs
 		close.hint = _("LAUNCHER_CLOSE")
 		close.default_background = {43, 47, 54, 255}
 		close.hover_background = {58, 77, 98, 255}
