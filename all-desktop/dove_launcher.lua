@@ -1812,6 +1812,7 @@ function screen:finish(restarting, discard_settings)
 	if restarting then
 		main.handler = director
 
+		PluginManager.wait_for_cover_worker()
 		restart.tmp()
 	elseif map then
 		main.handler = director

@@ -94,5 +94,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 增大插件管理器的页码文字大小"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "perf: 使用后台线程加载插件封面，加快插件封面显示"
 	}
 }
