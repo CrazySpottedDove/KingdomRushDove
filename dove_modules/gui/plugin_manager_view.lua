@@ -895,7 +895,9 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local row2_y = row1_y + header_h + gap
 	local status_y = row2_y + header_btn_h + gap
 	local list_top_y = status_y + hint_h + gap
-	local footer_y = panel_h - inset - header_btn_h
+	local apply_size = PluginActionButton.footer_size(unit, wide_layout)
+	local footer_y = panel_h - inset - apply_size.y
+	local footer_controls_y = footer_y + (apply_size.y - header_btn_h) / 2
 	local scroll_h = footer_y - list_top_y - gap
 	local category_pad = gap
 	local sidebar_w = km.clamp(unit * 7, unit * 11, panel_w * 0.15)
@@ -931,12 +933,12 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local refresh_x = scope_x + scope_btn_w + gap
 	local update_all_x = refresh_x + w_refresh + gap
 	local search_w = my_plugins_x - gap - search_x
-	local apply_w = unit * 8
-	local apply_x = panel_w - inset - apply_w
 	local pager_w = pager_btn_w * 2 + pager_page_w + 2 * gap
 	local prev_x = (panel_w - pager_w) / 2
 	local page_x = prev_x + pager_btn_w + gap
 	local next_x = page_x + pager_page_w + gap
+	local apply_w = math.min(apply_size.x, panel_w - inset - next_x - pager_btn_w - gap)
+	local apply_x = panel_w - inset - apply_w
 
 	-- 视图状态
 	self.mode = "local"
@@ -1240,7 +1242,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 			end)
 		end
 	end
-	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), inset, footer_y)
+	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), inset, footer_controls_y)
 	self.new_group_btn.hidden = true
 	self.new_group_btn.on_press = function()
 		self:_open_group_editor(nil)
@@ -1300,7 +1302,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local pager_page_x = page_x
 	local pager_prev_x = prev_x
 
-	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), pager_prev_x, footer_y, pager_btn_w, pager_btn_h)
+	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), pager_prev_x, footer_controls_y, pager_btn_w, pager_btn_h)
 	self.prev_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -1369,11 +1371,11 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.page_lbl.fit_lines = 1
 	self.page_lbl.fit_size = true
 	self.page_lbl.colors.text = {116, 192, 252, 255}
-	self.page_lbl.pos = V.v(pager_page_x, footer_y)
+	self.page_lbl.pos = V.v(pager_page_x, footer_controls_y)
 
 	self.back:add_child(self.page_lbl)
 
-	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), pager_next_x, footer_y, pager_btn_w, pager_btn_h)
+	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), pager_next_x, footer_controls_y, pager_btn_w, pager_btn_h)
 	self.next_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -1546,7 +1548,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	end
 	self.back:add_child(self.plugin_list)
 
-	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w)
+	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w, apply_size.y)
+	self._apply_btn._label.font_size = unit * 0.84
 	self._apply_btn.hint = _("LAUNCHER_HINT_PLUGIN_APPLY")
 	self._apply_btn.on_press = function()
 		self:apply()

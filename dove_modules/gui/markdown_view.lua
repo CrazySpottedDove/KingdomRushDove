@@ -4,6 +4,7 @@ local class = require("middleclass")
 local V = require("lib.klua.vector")
 local km = require("lib.klua.macros")
 local utf8_util = require("lib.utf8_utils")
+local components = require("dove_modules.gui.plugin_manager_components")
 
 require("gg_views_custom")
 
@@ -26,7 +27,6 @@ local C_TEXT_EMPTY = {151, 165, 180, 255}
 -- ─────────────────────────────────────────────
 -- 字号常量
 -- ─────────────────────────────────────────────
-local FS_TITLE = 18
 local FS_HEADING = {24, 21, 19, 17, 16, 14}
 local FS_BODY = 16
 local FS_CODE = 15
@@ -333,10 +333,6 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text, wide_lay
 	self._title = utf8_util.sanitize(title or _("MARKDOWN_UI_DETAILS"))
 
 	local panel_w, panel_h = sw, sh
-	local header_h = wide_layout and 58 or 44
-	local close_h = wide_layout and 44 or header_h * 0.7
-	local close_w = close_h * 1.6
-	local close_x = panel_w - (wide_layout and 48 or 24) - (close_w - close_h) / 2
 
 	self.colors.background = C_BG
 
@@ -346,46 +342,8 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text, wide_lay
 	self._panel.pos = V.v(sw / 2, sh / 2)
 	self:add_child(self._panel)
 
-	local header_bg = KView:new(V.v(panel_w, header_h))
-	header_bg.colors.background = C_SURFACE
-	header_bg.pos = V.v(0, 0)
-	self._panel:add_child(header_bg)
-
-	local header_rule = KView:new(V.v(panel_w, 1))
-	header_rule.colors.background = C_BORDER
-	header_rule.pos = V.v(0, header_h - 1)
-	self._panel:add_child(header_rule)
-
-	local title_x = 20
-	local title_w = close_x - close_w / 2 - title_x - header_h / 4
-	local title_lbl = GGLabel:new(V.v(title_w, header_h))
-	title_lbl.font_name = "sans_bold"
-	title_lbl.font_size = FS_TITLE * RS
-	title_lbl.text_align = "left"
-	title_lbl.vertical_align = "middle"
-	title_lbl.colors.text = C_TEXT_TITLE
-	title_lbl.text = utf8_util.sanitize(self._title) .. " - " .. _("MARKDOWN_UI_DETAILS")
-	title_lbl.fit_lines = 1
-	title_lbl.fit_size = true
-	title_lbl.pos = V.v(title_x, 0)
-	self._panel:add_child(title_lbl)
-
-	local close_btn = PluginActionButton:new("×", V.v(close_w, close_h))
-	close_btn._label.font_size = wide_layout and 20 or 13
-	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.default_background = C_SURFACE
-	close_btn.hover_background = {58, 77, 98, 255}
-	close_btn.foreground = C_TEXT_BODY
-	close_btn.border_color = C_BORDER
-	close_btn:_refresh()
-	close_btn.pos = V.v(close_x, header_h / 2)
-	close_btn:set_anchor_to_center()
-	close_btn.on_press = function()
-		self:hide()
-	end
-	self._panel:add_child(close_btn)
-
-	local scroll_top = header_h + 16
+	local header = components.add_panel_header(self, self._panel, self._title .. " - " .. _("MARKDOWN_UI_DETAILS"), wide_layout, true)
+	local scroll_top = header.size.y + 16
 	local scroll_bottom = 20
 	local scroll_w = panel_w - 80
 	local scroll_h = panel_h - scroll_top - scroll_bottom

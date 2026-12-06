@@ -5,6 +5,7 @@ local S = require("sound_db")
 local F = require("lib.klove.font_db")
 local utf8 = require("utf8")
 local i18n = require("i18n")
+local components = require("dove_modules.gui.plugin_manager_components")
 
 require("lib.klua.table")
 require("klove.kui")
@@ -91,9 +92,36 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
 	local scale = GGLabel.static.font_scale
 	local font = F:f("body", 13 * GGLabel.static.ref_h / REF_H * scale)
 	local active_background = {36, 96, 149, 255}
-	local x = 0
-	for _, choice in ipairs(choices) do
+	local widths = {}
+	local min_total = 0
+	for i, choice in ipairs(choices) do
 		local button_w = math.min(width, math.max(button_h, font:getWidth(choice.label) / scale + gap * 4))
+
+		widths[i] = button_w
+		min_total = min_total + button_w
+	end
+
+	local available = width - gap * (#choices - 1)
+	local fits = min_total <= available
+	local shared_width = 0
+	if fits then
+		local sorted_widths = table.clone(widths)
+
+		table.sort(sorted_widths)
+		shared_width = available / #choices
+		for i = #choices, 2, -1 do
+			if sorted_widths[i] <= shared_width then
+				break
+			end
+
+			available = available - sorted_widths[i]
+			shared_width = available / (i - 1)
+		end
+	end
+
+	local x = 0
+	for i, choice in ipairs(choices) do
+		local button_w = math.max(widths[i], shared_width)
 		local button = PluginActionButton:new(choice.label, v(button_w, button_h))
 		button.pos.x = x
 		button.on_focus = function(view)
@@ -119,7 +147,7 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change)
 		x = x + button_w + gap
 	end
 
-	self.content.size.x = x - gap
+	self.content.size.x = fits and width or x - gap
 	self.scroll_range = math.max(0, self.content.size.x - width)
 	if self.scroll_range > 0 then
 		local bar_h = gap * 2
@@ -293,7 +321,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.key_label = GGLabel:new(V.v(key_w, self.size.y))
 	self.key_label.pos = V.v(key_x, 0)
 	self.key_label.font_name = "body"
-	self.key_label.font_size = 16
+	self.key_label.font_size = size.y * 0.4
 	self.key_label.text = key_text
 	self.key_label.text_align = "left"
 	self.key_label.vertical_align = "middle"
@@ -311,7 +339,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.value_label = GGLabel:new(V.v(value_w, self.size.y))
 	self.value_label.pos = V.v(value_x, 0)
 	self.value_label.font_name = "body"
-	self.value_label.font_size = 16
+	self.value_label.font_size = self.key_label.font_size
 	self.value_label.text = nil
 	self.value_label.text_align = "center"
 	self.value_label.vertical_align = "middle"
@@ -617,25 +645,23 @@ end
 -- =====================================================
 local EditableGroup = class("EditableGroup", KView)
 
-function EditableGroup:initialize(size, keyboard, controller, column_min_width, column_gap, column_max)
-	size = size or V.v(400, 300)
-
+function EditableGroup:initialize(size, keyboard, controller, unit)
 	KView.initialize(self, size)
 
 	self.key_label_map = {}
 	self.focus_background = {80, 70, 30, 150}
 	self.items = {}
-	self.item_height = 45
-	self.padding = V.v(10, 10) -- 修正：使用向量表示水平和垂直内边距
+	self.item_height = unit * 3.4
+	self.padding = V.v(unit * 0.65, unit * 0.65)
 	self.data = {}
 	self.config_ui = {}
 	self.group_filters = {}
 	self.keyboard = keyboard
 	self.controller = controller
-	self.column_min_width = column_min_width
-	self.column_gap = column_gap or 0
-	self.column_max = column_max or 1
-	self.adaptive_layout = column_min_width ~= nil
+	self.column_min_width = unit * 20
+	self.column_gap = unit
+	self.column_max = 3
+	self.adaptive_layout = true
 	self.list = KScrollList:new(V.v(self.size.x - 2 * self.padding.x, self.size.y - 2 * self.padding.y))
 	self.list.pos = V.v(self.padding.x, self.padding.y)
 	self.list.scroll_acceleration = 0
@@ -879,7 +905,7 @@ function EditableGroup:_render_list(sections)
 	container.propagate_on_touch_up = true
 	container.propagate_on_touch_move = true
 
-	local function add_row(x, y)
+	local function add_row(parent, x, y)
 		local row = KView:new(v(col_w, self.item_height))
 		row.pos = v(x, y)
 		row.propagate_on_down = true
@@ -887,7 +913,7 @@ function EditableGroup:_render_list(sections)
 		row.propagate_on_touch_down = true
 		row.propagate_on_touch_up = true
 		row.propagate_on_touch_move = true
-		container:add_child(row)
+		parent:add_child(row)
 		return row
 	end
 
@@ -906,7 +932,20 @@ function EditableGroup:_render_list(sections)
 	end
 
 	for _, section in ipairs(sections) do
+		local parent, section_x, section_y = container, pad_x, height
 		if section.group then
+			parent = KView:new(v(content_w + pad_x, 0))
+			parent.pos = v(pad_x / 2, height)
+			parent.colors.background = {34, 37, 43, 255}
+			parent.propagate_on_down = true
+			parent.propagate_on_up = true
+			parent.propagate_on_click = true
+			parent.propagate_on_touch_down = true
+			parent.propagate_on_touch_up = true
+			parent.propagate_on_touch_move = true
+			container:add_child(parent)
+			section_x, section_y = pad_x / 2, pad_x
+
 			local strip = ChoiceStrip:new(content_w - 2 * key_x, item_h * 0.86, item_h * 0.12, section.choices, section.selected, function(value, button)
 				local restore_focus = self.controller.focused == button
 				self.group_filters[section.group] = value
@@ -917,15 +956,15 @@ function EditableGroup:_render_list(sections)
 					self.controller:focus_view(self.group_strips[section.group].active)
 				end
 			end)
-			strip.pos = v(pad_x + key_x, height)
+			strip.pos = v(section_x + key_x, section_y)
 			self.group_strips[section.group] = strip
-			container:add_child(strip)
-			height = height + strip.size.y + item_y * 2
+			parent:add_child(strip)
+			section_y = section_y + strip.size.y + item_y * 2
 		end
 
 		local col_heights = {}
 		for col = 1, cols do
-			col_heights[col] = height
+			col_heights[col] = section_y
 		end
 
 		for _, field in ipairs(section.rows) do
@@ -937,10 +976,10 @@ function EditableGroup:_render_list(sections)
 					col = index
 				end
 			end
-			local x, y = pad_x + (col - 1) * (col_w + gap), col_heights[col]
+			local x, y = section_x + (col - 1) * (col_w + gap), col_heights[col]
 
 			if type(value) == "table" and table.isarray(value) then
-				local header = add_row(x, y)
+				local header = add_row(parent, x, y)
 				header.colors.background = {37, 42, 51, 255}
 				add_heading(header, field.label, key_x, item_y, key_w, item_h, font_size, {200, 220, 220, 255})
 				if field.description then
@@ -951,7 +990,7 @@ function EditableGroup:_render_list(sections)
 				for index, element in ipairs(value) do
 					if type(element) ~= "table" then
 						rendered = rendered + 1
-						local row = add_row(x, y)
+						local row = add_row(parent, x, y)
 						row.colors.background = rendered % 2 == 1 and {30, 34, 41, 255} or {27, 30, 35, 255}
 						local item = add_item(row, nil, index, element, "[" .. index .. "]")
 						item.key_label.colors.text = {180, 180, 180, 255}
@@ -966,11 +1005,11 @@ function EditableGroup:_render_list(sections)
 					end
 				end
 			elseif field.choices and (type(value) == "number" or type(value) == "string") then
-				local row = add_row(x, y)
+				local row = add_row(parent, x, y)
 				self:_render_choices(row, field, value, key_x, item_h, font_size)
 				y = y + row.size.y
 			elseif type(value) ~= "table" then
-				local row = add_row(x, y)
+				local row = add_row(parent, x, y)
 				local item = add_item(row, field.description, nil, value, field.label)
 				item.on_change_callback = function(_, new_value)
 					self.data[key] = new_value
@@ -983,7 +1022,17 @@ function EditableGroup:_render_list(sections)
 			col_heights[col] = y
 		end
 
-		height = math.max(unpack(col_heights)) + item_y * 2
+		local bottom = math.max(unpack(col_heights))
+		if section.group then
+			parent.size.y = bottom + pad_x
+			local radius = pad_x
+			parent.shape = {
+				name = "rectangle",
+				args = {"fill", 0, 0, parent.size.x, parent.size.y, radius, radius}
+			}
+			bottom = height + parent.size.y
+		end
+		height = bottom + item_y * 2
 	end
 
 	container.size.y = math.max(height, self.list.size.y)
@@ -1085,10 +1134,11 @@ end
 local EditablePanelView = class("EditablePanelView", PopUpView)
 EditablePanelView.static.panel_background = {26, 27, 30, 255}
 
-function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data)
+function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data, modal)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self.controller = controller
+	self.modal = modal
 
 	local wide_layout = controller.launcher_wide_layout
 	local rs = GGLabel.static.ref_h / REF_H
@@ -1096,7 +1146,6 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	local pad = unit
 	local gap = unit / 2
 	local w, h = sw, sh
-	local bar_h = unit * (wide_layout and 3 or 2.2)
 	local panel = KView:new(V.v(w, h))
 
 	self.back = panel
@@ -1105,37 +1154,23 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self:add_child(panel)
 
-	local header = PluginLabel:new(V.v(w - 2 * pad, bar_h))
+	local header = components.add_panel_header(self, panel, title, wide_layout, modal)
 
-	header.pos = V.v(pad, 0)
-	header.font_name = "sans_bold"
-	header.font_size = unit * 1.12
-	header.text_align = "left"
-	header.vertical_align = "middle"
-	header.colors.text = {242, 247, 252, 255}
-	header.fit_lines = 1
-	header.fit_size = true
-	header.text = title
-
-	panel:add_child(header)
-
-	local button_h = unit * (wide_layout and 2.5 or 1.85)
+	local footer_size = PluginActionButton.footer_size(unit, wide_layout)
+	local button_h = footer_size.y
 	local footer_y = h - pad - button_h
 	local footer_rule_y = footer_y - gap
 
-	for _, y in ipairs({bar_h, footer_rule_y}) do
-		local divider = KView:new(V.v(w - 2 * pad, rs))
+	local divider = KView:new(V.v(w - 2 * pad, rs))
 
-		divider.pos = V.v(pad, y)
-		divider.colors.background = {55, 58, 64, 255}
+	divider.pos = V.v(pad, footer_rule_y)
+	divider.colors.background = {55, 58, 64, 255}
+	panel:add_child(divider)
 
-		panel:add_child(divider)
-	end
-
-	local content_top = bar_h + gap
+	local content_top = header.size.y + gap
 	local content_h = math.max(1, footer_rule_y - content_top - gap)
 
-	self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit * 20, unit, 3)
+	self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit)
 	self.data_group.pos = V.v(pad, content_top)
 	self.data_group.focus_background = {44, 58, 75, 255}
 	self.data_group.focus_text = {116, 192, 252, 255}
@@ -1147,33 +1182,20 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	panel:add_child(self.data_group)
 
-	local button_unit = math.min(unit, (w - 2 * pad - 2 * gap) / (wide_layout and 24 or 26))
+	local button_w = math.min(footer_size.x, (w - 2 * pad - gap) / 2)
 	local button_right = w - pad
 
-	for i, action in ipairs({{"done_button", _("BUTTON_DONE"), function()
-		self:save()
-		self:mark_clean()
-
-		if self.on_done then
-			self:on_done()
-		else
-			self:hide()
-		end
+	for i, action in ipairs({{"apply_button", _("PLUGIN_MGR_BTN_APPLY"), function()
+		self:apply()
 	end}, {"reset_button", _("Reset"), function()
 		self:reset()
-	end}, {"cancel_button", _("Cancel"), function()
-		if self.on_cancel then
-			self:on_cancel()
-		else
-			self:hide()
-		end
 	end}}) do
-		local button_w = button_unit * (not wide_layout and i == 1 and 10 or 8)
 		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
 
 		btn.pos = V.v(button_right - button_w, footer_y)
 		button_right = btn.pos.x - gap
 		btn._label.font_name = "sans"
+		btn._label.font_size = unit * 0.84
 		btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
 		btn.hover_background = {44, 58, 75, 255}
 		btn.border_color = {55, 58, 64, 255}
@@ -1228,6 +1250,20 @@ end
 
 function EditablePanelView:save()
 	log.error("EditablePanelView:save not implemented")
+end
+
+function EditablePanelView:apply()
+	if self:is_dirty() and self:save() == false then
+		return false
+	end
+
+	self:mark_clean()
+
+	if self.modal then
+		self:hide()
+	end
+
+	return true
 end
 
 function EditablePanelView:mark_clean()

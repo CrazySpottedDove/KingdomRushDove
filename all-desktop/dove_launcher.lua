@@ -34,7 +34,6 @@ local CONFIG_PAGES = {
 	config = true,
 	keyset = true
 }
-local EDITABLE_SETTINGS = {"locale", "width", "height", "fps", "fullscreen", "vsync", "large_pointer", "update_enabled"}
 local nav_items = {{"settings", "LAUNCHER_SETTINGS", {{
 	5,
 	1,
@@ -292,17 +291,6 @@ function screen:ensure_overlay(page)
 
 	view.pos.x = self.sidebar_w
 
-	if CONFIG_PAGES[page] then
-		local shift = view.done_button.pos.x + view.done_button.size.x - view.reset_button.pos.x - view.reset_button.size.x
-
-		view.done_button.hidden = true
-		view.reset_button.pos.x = view.reset_button.pos.x + shift
-		view.cancel_button.pos.x = view.cancel_button.pos.x + shift
-		view.on_cancel = function()
-			self:show_page("settings")
-		end
-	end
-
 	window:add_child(view)
 
 	self.overlays[page] = view
@@ -311,7 +299,9 @@ function screen:ensure_overlay(page)
 end
 
 function screen:current_config_view()
-	if CONFIG_PAGES[self.page] then
+	if self.page == "settings" then
+		return self.pages.settings
+	elseif CONFIG_PAGES[self.page] then
 		return self.overlays[self.page]
 	end
 end
@@ -333,6 +323,10 @@ function screen:show_page(page)
 		end
 
 		return
+	end
+
+	if self.page == "settings" then
+		self.pages.settings.data_group:clear_focus()
 	end
 
 	for key, view in pairs(self.overlays) do
@@ -368,9 +362,14 @@ function screen:show_page(page)
 
 	if self.overlay_pages[page] then
 		self:ensure_overlay(page):show()
+	elseif page == "settings" then
+		local view = self.pages.settings
+
+		view:load()
+		view:mark_clean()
 	end
 
-	local apply = page == "plugins" or CONFIG_PAGES[page]
+	local apply = page == "settings" or page == "plugins" or CONFIG_PAGES[page]
 
 	self.launch_button.hint = apply and _(self.runtime and "LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME" or "LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY") or nil
 end
@@ -396,12 +395,7 @@ end
 
 function screen:request_exit(action)
 	local config_view = self:current_config_view()
-	local params, saved = self.params, main.params
-	local dirty = self.selected_slot_idx ~= self.saved_slot_idx or params.launch_options.skip_must_read ~= saved.launch_options.skip_must_read or params.launch_options.skip_settings ~= saved.launch_options.skip_settings or (self.update_site_changed and params.update_last_site ~= saved.update_last_site)
-
-	for _, key in ipairs(EDITABLE_SETTINGS) do
-		dirty = dirty or params[key] ~= saved[key]
-	end
+	local dirty = self.selected_slot_idx ~= self.saved_slot_idx
 
 	if dirty or (config_view and config_view:is_dirty()) or (self.page == "plugins" and self.plugin_manager:_has_pending_changes()) then
 		self._pending_exit = action
@@ -488,11 +482,12 @@ function screen:show_config_confirm()
 					elseif action == "play" and not plugin:apply() and self.starting ~= "restart" then
 						return
 					end
-				elseif CONFIG_PAGES[self.page] then
+				else
 					local view = self:current_config_view()
 
-					view:save()
-					view:mark_clean()
+					if view and not view:apply() then
+						return
+					end
 				end
 			end
 
@@ -1354,9 +1349,6 @@ function screen:build_settings()
 
 	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), self:ensure_numeric_keyboard(), self.window, settings_data(defaults))
 	view.pos.x = self.sidebar_w
-	view.done_button.hidden = true
-	view.cancel_button.hidden = true
-	view.reset_button.pos.x = view.done_button.pos.x + view.done_button.size.x - view.reset_button.size.x
 	view:set_config_ui({
 		fields = {
 			locale = {
@@ -1400,39 +1392,46 @@ function screen:build_settings()
 		},
 		order = {"locale", "fps", "resolution", "fullscreen", "vsync", "update_last_site", "update_enabled", "skip_must_read", "skip_settings", "large_pointer"}
 	})
-	view.data_group:set_all_data(settings_data(params))
+	function view:load()
+		self.data_group:set_all_data(settings_data(params))
+	end
 
-	function view:save(edited_data)
-		local data = edited_data or self.data_group:get_all_data()
-		if params.locale ~= data.locale then
-			params.locale = data.locale
-			screen.changed_locale = true
-		end
-		if params.update_last_site ~= data.update_last_site then
-			params.update_last_site = data.update_last_site
-			screen.update_site_changed = true
-		end
-		params.fps = data.fps
-		params.launch_options.skip_must_read = data.skip_must_read
-		params.launch_options.skip_settings = data.skip_settings
+	function view:save()
+		local data = self.data_group:get_all_data()
+		local edited = table.deepclone(params)
+
+		edited.locale = data.locale
+		edited.update_last_site = data.update_last_site
+		edited.fps = data.fps
+		edited.launch_options.skip_must_read = data.skip_must_read
+		edited.launch_options.skip_settings = data.skip_settings
 		if not IS_ANDROID then
 			local width, height = data.resolution:match("^(%d+) × (%d+)$")
-			params.width, params.height = tonumber(width), tonumber(height)
-			params.fullscreen = data.fullscreen
-			params.vsync = data.vsync
-			params.large_pointer = data.large_pointer
-			params.update_enabled = data.update_enabled
+
+			edited.width, edited.height = tonumber(width), tonumber(height)
+			edited.fullscreen = data.fullscreen
+			edited.vsync = data.vsync
+			edited.large_pointer = data.large_pointer
+			edited.update_enabled = data.update_enabled
+		end
+
+		if not storage:save_settings(edited) then
+			screen.action_status.text = _("LAUNCHER_WRITE_FAILED")
+
+			return false
+		end
+
+		if screen.action_status.text == _("LAUNCHER_WRITE_FAILED") then
+			screen.action_status.text = ""
+		end
+
+		screen.changed_locale = params.locale ~= edited.locale
+		screen.saved_settings = edited
+		for key, value in pairs(table.deepclone(edited)) do
+			params[key] = value
 		end
 	end
 
-	function view:reset()
-		EditablePanelView.reset(self)
-		self:save()
-	end
-
-	view.data_group:set_on_data_change_callback(function(key, value, data)
-		view:save(data)
-	end)
 	self.window:add_child(view)
 	self.pages.settings = view
 end
@@ -1656,6 +1655,7 @@ end
 
 function screen:init(params, recovery, done_callback, map, page)
 	self.params = table.deepclone(params)
+	self.saved_settings = table.deepclone(params)
 	self.runtime = map ~= nil
 	self.map = map
 	self.recovery = recovery
@@ -1663,7 +1663,6 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.selected_slot_idx = self.runtime and storage.active_slot_idx or params.last_slot_idx
 	self.starting = false
 	self.discard_settings = false
-	self.update_site_changed = false
 	self.changed_locale = false
 	self.map_dirty = false
 	self._slot_delete_confirm = nil
@@ -1755,7 +1754,7 @@ end
 
 function screen:finish(restarting, discard_settings)
 	local old = main.params
-	local params = discard_settings and table.clone(old) or self.params
+	local params = discard_settings and self.saved_settings or self.params
 	local index = discard_settings and self.saved_slot_idx or self.selected_slot_idx
 
 	if not storage:load_slot(index) and not storage:create_slot(index) then
@@ -1791,7 +1790,7 @@ function screen:finish(restarting, discard_settings)
 	local reload_map = self.map_dirty or slot_changed or window_changed or params.locale ~= old.locale
 	local map, director, done_callback = self.map, self.director, self.done_callback
 
-	if self.changed_locale or (discard_settings and self.params.locale ~= old.locale) then
+	if self.changed_locale then
 		main:set_locale(params.locale)
 	end
 
@@ -1865,6 +1864,8 @@ function screen:update(dt)
 	end
 
 	if self.changed_locale and (not self._config_confirm or self._config_confirm.hidden) then
+		local page = self.page
+
 		self.changed_locale = false
 
 		main:set_locale(self.params.locale)
@@ -1875,7 +1876,7 @@ function screen:update(dt)
 
 		self:resize()
 		self:build()
-		self:show_page("settings")
+		self:show_page(page)
 	end
 
 	S:update(dt)
