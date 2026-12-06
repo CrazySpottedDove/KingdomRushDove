@@ -280,6 +280,18 @@ function screen:resize()
 	GGLabel.static.ref_h = REF_H
 end
 
+function screen:get_background_viewport()
+	if IS_ANDROID then
+		local window = self.window
+
+		return window.origin.x, window.origin.y, window.size.x * window.scale.x, window.size.y * window.scale.y
+	end
+
+	local w, h = G.getDimensions()
+
+	return 0, 0, w, h
+end
+
 function screen:ensure_numeric_keyboard()
 	if not self.numeric_keyboard then
 		local keyboard = NumericKeyboardView:new(self.window.size.x, self.sh)
@@ -2208,6 +2220,9 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.old_font_scale = GGLabel.static.font_scale
 	self.old_ref_h = GGLabel.static.ref_h
 
+	GENS:init()
+	self:resize()
+
 	if not FS.getInfo(BACKGROUND_DIR, "directory") then
 		FS.createDirectory(BACKGROUND_DIR)
 	end
@@ -2233,7 +2248,7 @@ function screen:init(params, recovery, done_callback, map, page)
 			if uploaded then
 				self:set_background(image)
 				local width, height = data:getDimensions()
-				local window_w, window_h = G.getDimensions()
+				local _, _, window_w, window_h = self:get_background_viewport()
 				local scale = math.max(window_w / width, window_h / height)
 				local visible_w, visible_h = window_w / scale, window_h / scale
 				local left, top = (width - visible_w) / 2, (height - visible_h) / 2
@@ -2317,9 +2332,6 @@ function screen:init(params, recovery, done_callback, map, page)
 			end
 		end
 	end
-
-	GENS:init()
-	self:resize()
 
 	local locales = {}
 
@@ -2530,8 +2542,9 @@ function screen:draw()
 	end
 
 	local w, h = G.getDimensions()
+	local x, y, viewport_w, viewport_h = self:get_background_viewport()
 	local iw, ih = self.background:getDimensions()
-	local scale = math.max(w / iw, h / ih)
+	local scale = math.max(viewport_w / iw, viewport_h / ih)
 	local dpi = love.window.getDPIScale()
 	local target = self.background_ui_target
 	local canvas = target and target[1]
@@ -2554,7 +2567,14 @@ function screen:draw()
 	G.push("all")
 	G.setBlendMode("alpha")
 	G.setColor(1, 1, 1)
-	G.draw(self.background, (w - iw * scale) / 2, (h - ih * scale) / 2, 0, scale, scale)
+	if IS_ANDROID then
+		G.push("all")
+		G.intersectScissor(x, y, viewport_w, viewport_h)
+	end
+	G.draw(self.background, x + (viewport_w - iw * scale) / 2, y + (viewport_h - ih * scale) / 2, 0, scale, scale)
+	if IS_ANDROID then
+		G.pop()
+	end
 
 	G.setCanvas(target)
 	G.clear(0, 0, 0, 0)
