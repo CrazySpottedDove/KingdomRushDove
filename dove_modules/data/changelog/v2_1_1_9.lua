@@ -59,5 +59,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 为插件商城添加图标"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 优化插件管理器的UI提示"
 	}
 }

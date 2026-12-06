@@ -337,6 +337,61 @@ function PluginActionButton:on_keypressed(key, isrepeat)
 	end
 end
 
+PluginSegmentedButton = class("PluginSegmentedButton", KView)
+
+function PluginSegmentedButton:initialize(labels, size, on_select)
+	KView.initialize(self, size)
+
+	local inset = size.y / 9
+	local radius = size.y / 3
+	local segment_h = size.y - 2 * inset
+	local segment_w = (size.x - 3 * inset) / 2
+
+	self.colors.background = {43, 47, 54, 255}
+	self.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, size.x, size.y, radius, radius}
+	}
+	self.segments = {}
+
+	for index, text in ipairs(labels) do
+		local segment = PluginActionButton:new(text, V.v(segment_w, segment_h))
+		segment.pos = V.v(inset + (index - 1) * (segment_w + inset), inset)
+		segment._label.font_name = "sans_bold"
+		segment._label.text_offset.x = inset / 2
+		segment._label.text_size = V.v(segment_w - inset, segment_h)
+		segment.shape.args[6] = segment_h / 3
+		segment.shape.args[7] = segment.shape.args[6]
+		segment.on_press = function()
+			if self.selected ~= index then
+				on_select(index)
+			end
+		end
+
+		self.segments[index] = segment
+		self:add_child(segment)
+	end
+
+	self:set_selection(1)
+end
+
+function PluginSegmentedButton:set_selection(selected)
+	if self.selected == selected then
+		return
+	end
+
+	self.selected = selected
+
+	for index, segment in ipairs(self.segments) do
+		local active = index == selected
+
+		segment.default_background = active and {34, 105, 177, 255} or {0, 0, 0, 0}
+		segment.hover_background = active and {39, 111, 184, 255} or {62, 69, 81, 255}
+		segment.foreground = active and {250, 252, 255, 255} or {205, 211, 220, 255}
+		segment:_refresh()
+	end
+end
+
 -- ─────────────────────────────────────────────
 -- PluginToggleButton
 -- ─────────────────────────────────────────────
