@@ -907,13 +907,13 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
 	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
-	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - gap * 7) / (5 + 8 + 8 + 7 + 8 + 7 + 9))
+	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - gap * 7) / (5 + 11 + 10 + 7 + 8 + 10 + 9))
 	local global_toggle_w = toolbar_unit * 5
-	local mode_btn_w = toolbar_unit * 8
-	local scope_btn_w = toolbar_unit * 8
+	local mode_btn_w = toolbar_unit * 11
+	local scope_btn_w = toolbar_unit * 10
 	local w_refresh = toolbar_unit * 7
 	local w_update_all = toolbar_unit * 8
-	local cover_btn_w = toolbar_unit * 7
+	local cover_btn_w = toolbar_unit * 10
 	local dl_w = toolbar_unit * 9
 	local dl_x = panel_w - inset - dl_w
 	local cover_btn_x = dl_x - gap - cover_btn_w
@@ -921,7 +921,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local mode_x = toggle_x + global_toggle_w + gap
 	local scope_x = mode_x + mode_btn_w + gap
 	local w_my_plugins = unit * 8
-	local w_uninstalled = unit * 8
+	local w_uninstalled = unit * 9
 	local w_sort = unit * 7
 	local w_local_filter = unit * 8
 	local uninstalled_x = panel_w - inset - w_uninstalled
@@ -1104,17 +1104,24 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		return btn
 	end
 
-	self.mode_btn = header_btn(_("LAUNCHER_SOURCE_LOCAL"), mode_x, row1_y, mode_btn_w)
-	self.mode_btn.on_press = function()
-		self:set_mode(self.mode == "local" and "store" or "local")
+	local function header_segments(labels, x, y, w, on_select)
+		local control = PluginSegmentedButton:new(labels, V.v(w, header_btn_h), on_select)
+
+		control.pos = V.v(x, y)
+		self.back:add_child(control)
+
+		return control
 	end
+
+	self.mode_btn = header_segments({string.format(_("LAUNCHER_SOURCE_LOCAL"), #self.local_plugins), _("LAUNCHER_SOURCE_STORE")}, mode_x, row1_y, mode_btn_w, function(index)
+		self:set_mode(index == 1 and "local" or "store")
+	end)
 	self.sort_btn = header_btn(string.format(_("PLUGIN_MGR_BTN_SORT_FMT"), _("PLUGIN_MGR_SORT_TRENDING_SHORT")), sort_x, row2_y, w_sort)
 	self.sort_btn.on_press = function()
 		self:_toggle_sort_panel()
 	end
-	self.uninstalled_btn = header_btn(_("PLUGIN_MGR_BTN_SHOW_UNINSTALLED"), uninstalled_x, row2_y, w_uninstalled)
-	self.uninstalled_btn.on_press = function()
-		self._uninstalled_only = not self._uninstalled_only
+	self.uninstalled_btn = header_segments({_("PLUGIN_MGR_BTN_SHOW_ALL"), _("PLUGIN_MGR_BTN_SHOW_UNINSTALLED")}, uninstalled_x, row2_y, w_uninstalled, function(index)
+		self._uninstalled_only = index == 2
 
 		self:_refresh_header_buttons()
 
@@ -1122,7 +1129,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 			self:_reset_store_page()
 			self:_start_store_refresh()
 		end
-	end
+	end)
 	self.local_filter_btn = header_btn(string.format(_("PLUGIN_MGR_BTN_FILTER_FMT"), _("PLUGIN_MGR_CATEGORY_ALL")), local_filter_x, row2_y, w_local_filter)
 	self.local_filter_btn.on_press = function()
 		self:_toggle_local_filter_panel()
@@ -1242,45 +1249,42 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.update_all_btn.on_press = function()
 		self:_update_all_plugins()
 	end
-	self.my_plugins_btn = header_btn(_("PLUGIN_MGR_BTN_MY_PLUGINS"), my_plugins_x, row2_y, w_my_plugins)
-	self.my_plugins_btn.on_press = function()
-		self._my_plugins_only = not self._my_plugins_only
+	self.my_plugins_btn = header_segments({_("PLUGIN_MGR_BTN_SHOW_ALL"), _("PLUGIN_MGR_BTN_MY_PLUGINS")}, my_plugins_x, row2_y, w_my_plugins, function(index)
+		self._my_plugins_only = index == 2
 
 		if self.mode ~= "store" then
 			self:_render_current_list()
 		end
 
 		self:_refresh_header_buttons()
-	end
+	end)
 	self.my_plugins_btn.hidden = not self._developer_mode
-	self.cover_btn = header_btn(_("PLUGIN_MGR_BTN_COVERS_ON"), cover_btn_x, row1_y, cover_btn_w)
-	self.cover_btn.hint = _("LAUNCHER_HINT_PLUGIN_COVERS")
-	self.cover_btn.on_press = function()
-		self._show_covers = not self._show_covers
+	self.cover_btn = header_segments({_("PLUGIN_MGR_BTN_COVERS_ON"), _("PLUGIN_MGR_BTN_COVERS_OFF")}, cover_btn_x, row1_y, cover_btn_w, function(index)
+		self._show_covers = index == 1
 
 		local settings = configer.plugin_manager_settings()
 
 		settings.show_covers = self._show_covers
 		configer.save("plugin_manager_settings")
 		self:_render_current_list()
+	end)
+
+	local cover_hint = _("LAUNCHER_HINT_PLUGIN_COVERS")
+
+	for _, segment in ipairs(self.cover_btn.segments) do
+		segment.hint = cover_hint
 	end
+
 	self.dl_manager_btn = header_btn(_("PLUGIN_MGR_BTN_DOWNLOAD_MANAGER"), dl_x, row1_y, dl_w)
 	self.dl_manager_btn.on_press = function()
 		self:_toggle_dl_view()
 	end
-	-- 视图切换按钮：本地=插件/分组；商店=插件/整合包
-	self.scope_btn = header_btn(_("LAUNCHER_VIEW_PLUGINS"), scope_x, row1_y, scope_btn_w)
-	self.scope_btn.on_press = function()
+	self.scope_btn = header_segments({_("LAUNCHER_VIEW_PLUGINS"), _("LAUNCHER_VIEW_GROUPS")}, scope_x, row1_y, scope_btn_w, function(index)
 		self._sort_panel.hidden = true
+		self.scope = index == 1 and "plugins" or "packs"
 
-		if self.scope == "plugins" then
-			self.scope = "packs"
-
-			if self.mode == "local" then
-				self:_reload_local_packs()
-			end
-		else
-			self.scope = "plugins"
+		if self.scope == "packs" and self.mode == "local" then
+			self:_reload_local_packs()
 		end
 
 		self:_refresh_header_buttons()
@@ -1289,7 +1293,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		if self.mode == "store" then
 			self:_ensure_store_data_if_needed()
 		end
-	end
+	end)
 
 	-- 分页控件与状态提示
 	local pager_next_x = next_x
@@ -1712,22 +1716,16 @@ function PluginManagerView:_refresh_apply_buttons()
 end
 
 function PluginManagerView:_refresh_header_buttons()
-	self.mode_btn:set_text(self.mode == "local" and _("LAUNCHER_SOURCE_LOCAL") or _("LAUNCHER_SOURCE_STORE"))
+	local in_store = self.mode == "store"
+	local in_packs = self.scope == "packs"
 
-	if self._show_covers then
-		self.cover_btn:set_text(_("PLUGIN_MGR_BTN_COVERS_ON"))
-		self.cover_btn.colors.background = {36, 96, 149, 255}
-		self.cover_btn._label.colors.text = {242, 247, 252, 255}
-	else
-		self.cover_btn:set_text(_("PLUGIN_MGR_BTN_COVERS_OFF"))
-		self.cover_btn:_refresh()
-	end
-
-	if self.scope == "packs" then
-		self.scope_btn:set_text(self.mode == "local" and _("LAUNCHER_VIEW_GROUPS") or _("LAUNCHER_VIEW_PACKS"))
-	else
-		self.scope_btn:set_text(_("LAUNCHER_VIEW_PLUGINS"))
-	end
+	self.mode_btn.segments[1]:set_text(string.format(_("LAUNCHER_SOURCE_LOCAL"), #self.local_plugins))
+	self.mode_btn:set_selection(in_store and 2 or 1)
+	self.scope_btn.segments[2]:set_text(in_store and _("LAUNCHER_VIEW_PACKS") or _("LAUNCHER_VIEW_GROUPS"))
+	self.scope_btn:set_selection(in_packs and 2 or 1)
+	self.cover_btn:set_selection(self._show_covers and 1 or 2)
+	self.uninstalled_btn:set_selection(self._uninstalled_only and 2 or 1)
+	self.my_plugins_btn:set_selection(self._my_plugins_only and 2 or 1)
 
 	local sort_idx = self.scope == "packs" and self.pack_sort_idx or self.sort_idx
 
@@ -1737,19 +1735,6 @@ function PluginManagerView:_refresh_header_buttons()
 		return self.local_filter_idx
 	end)
 	self:_refresh_category_buttons_highlight()
-
-	if self._uninstalled_only then
-		self.uninstalled_btn:set_text(_("PLUGIN_MGR_BTN_SHOW_UNINSTALLED"))
-
-		self.uninstalled_btn.colors.background = {36, 96, 149, 255}
-		self.uninstalled_btn._label.colors.text = {242, 247, 252, 255}
-	else
-		self.uninstalled_btn:set_text(_("PLUGIN_MGR_BTN_SHOW_ALL"))
-		self.uninstalled_btn:_refresh()
-	end
-
-	local in_store = self.mode == "store"
-	local in_packs = self.scope == "packs"
 
 	self.header_title.text = _("PLUGIN_MGR_TITLE")
 	-- 只看未安装只对插件商店有意义（整合包商店不落本地记录，无“已装”概念）
@@ -1799,18 +1784,6 @@ function PluginManagerView:_refresh_header_buttons()
 	self.new_group_btn.hidden = not (not in_store and in_packs)
 
 	self.update_all_btn:set_enabled(not task_running)
-
-	if not self.my_plugins_btn.hidden then
-		if self._my_plugins_only then
-			self.my_plugins_btn:set_text(_("PLUGIN_MGR_BTN_SWITCH_LOCAL_PLUGINS"))
-
-			self.my_plugins_btn.colors.background = {36, 96, 149, 255}
-			self.my_plugins_btn._label.colors.text = {242, 247, 252, 255}
-		else
-			self.my_plugins_btn:set_text(_("PLUGIN_MGR_BTN_SWITCH_MY_PLUGINS"))
-			self.my_plugins_btn:_refresh()
-		end
-	end
 end
 
 function PluginManagerView:_toggle_sort_panel()

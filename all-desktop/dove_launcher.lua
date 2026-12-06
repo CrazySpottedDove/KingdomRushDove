@@ -602,21 +602,16 @@ function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
 	end)
 	website.hint = _("LAUNCHER_HINT_WEBSITE")
 
-	self.quit_button = button(sidebar, inset, y - h - gap, w, h, _("QUIT"), action_icons.quit, pad, function()
-		self:request_exit("quit")
-	end)
-	self.quit_button.hint = _("LAUNCHER_HINT_QUIT")
-
 	local launch_text = self.runtime and _("LAUNCHER_RETURN") or _("LAUNCHER_PLAY")
 	local launch_icon = self.runtime and action_icons.resume or action_icons.play
-	local play = button(sidebar, inset, y, w, h, launch_text, launch_icon, pad, function()
+	self.launch_button = button(sidebar, inset, y - h - gap, w, h, launch_text, launch_icon, pad, function()
 		self:request_exit("play")
 	end)
 
-	play.default_background = colors.accent
-	play.hover_background = colors.nav_hover
-	play:_refresh()
-	self.launch_button = play
+	self.quit_button = button(sidebar, inset, y, w, h, _("QUIT"), action_icons.quit, pad, function()
+		self:request_exit("quit")
+	end)
+	self.quit_button.hint = _("LAUNCHER_HINT_QUIT")
 end
 
 function screen:build()
