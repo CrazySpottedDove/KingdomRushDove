@@ -1534,7 +1534,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	enable_row_culling(self.plugin_list)
 
 	self.plugin_list.pos = V.v(search_x, list_top_y)
-	self.plugin_list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
+	self.plugin_list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 	self.plugin_list.scroll_amount = ROW_H
 	self.plugin_list.colors.scroller_background = self.back.colors.background
 	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
@@ -7565,7 +7565,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		enable_row_culling(list)
 
 		list.pos = V.v(x, list_top)
-		list.drag_scroll_threshold = IS_TOUCH_UI and 20 or 6
+		list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 		list.scroll_amount = 50
 		list.colors.scroller_background = {26, 27, 30, 255}
 		list.colors.scroller_foreground = {104, 110, 121, 255}

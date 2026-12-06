@@ -485,14 +485,14 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 local CARD_PAD = 12
 PluginCard = class("PluginCard", KView)
 
-local TOUCH_ACTION_PX = 72
+local WIDE_ACTION_H = 52
 
 function PluginCard.get_action_h(wide_layout)
 	if not wide_layout then
 		return 21
 	end
 
-	return math.max(46, TOUCH_ACTION_PX / GGLabel.static.font_scale)
+	return WIDE_ACTION_H
 end
 
 function PluginCard.get_body_h(wide_layout)
