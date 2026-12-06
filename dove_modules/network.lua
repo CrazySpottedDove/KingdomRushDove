@@ -1,5 +1,6 @@
 local HTTP_WORKER = [[
 local https = require("https")
+local timer = require("love.timer")
 local req_ch, resp_ch = ...
 
 while true do
@@ -19,28 +20,20 @@ while true do
 			total = total
 		})
 	end
-	local start_time = os.time()
+	local start_time = timer.getTime()
+	resp_ch:push({ type = "started", id = req.id, time = start_time })
 	local ok, code, body, headers = pcall(https.request, req.url, options)
-	local elapsed = os.time() - start_time
-	if ok then
-		resp_ch:push({
-			type = "complete",
-			id = req.id,
-			code = code,
-			body = body,
-			headers = headers or {},
-			elapsed = elapsed
-		})
-	else
-		resp_ch:push({
-			type = "complete",
-			id = req.id,
-			code = 0,
-			body = tostring(code),
-			headers = {},
-			elapsed = elapsed
-		})
+	if not ok then
+		code, body = 0, tostring(code)
 	end
+	resp_ch:push({
+		type = "complete",
+		id = req.id,
+		code = code or 0,
+		body = body or "",
+		headers = headers or {},
+		elapsed = timer.getTime() - start_time
+	})
 end
 ]]
 
@@ -49,14 +42,12 @@ local worker
 local request_channel
 local response_channel
 local request_id = 0
-local responses = {}
-local progress = {}
-local ignored = {}
+local pending = {}
 
-local function clear_messages()
-	responses = {}
-	progress = {}
-	ignored = {}
+function M.log_failure(method, url, detail)
+	local address = url:gsub("[?#].*$", ""):gsub("(://)[^/]*@", "%1")
+	local message = detail:gsub("[%c]", " "):sub(1, 512)
+	print(string.format("[%s] [HTTP] %s %s | %s", os.date("%Y-%m-%d %H:%M:%S"), method, address:gsub("[%c]", " "), message))
 end
 
 function M.start()
@@ -67,7 +58,7 @@ function M.start()
 	response_channel = love.thread.newChannel()
 	worker = love.thread.newThread(HTTP_WORKER)
 	worker:start(request_channel, response_channel)
-	clear_messages()
+	pending = {}
 end
 
 function M.stop()
@@ -79,21 +70,22 @@ function M.stop()
 	worker = nil
 	request_channel = nil
 	response_channel = nil
-	clear_messages()
+	pending = {}
 end
 
 local function read_messages(channel)
 	while channel:getCount() > 0 do
 		local message = channel:pop()
-		if ignored[message.id] then
-			if message.type == "complete" then
-				ignored[message.id] = nil
-				progress[message.id] = nil
+		local state = pending[message.id]
+		if state then
+			if message.type == "started" then
+				state.started = message.time
+			elseif message.type == "progress" then
+				state.progress = message
+				state.transferred = message.received
+			else
+				state.result = message
 			end
-		elseif message.type == "progress" then
-			progress[message.id] = message
-		else
-			responses[message.id] = message
 		end
 	end
 end
@@ -102,43 +94,53 @@ function M.request(url, options, timeout, on_progress, on_tick, cancel_fn)
 	M.start()
 	request_id = request_id + 1
 	local id = request_id
-	local channel = request_channel
 	local channel_response = response_channel
-	channel:push({
+	local method = options and (options.method or (options.data and "POST")) or "GET"
+	local state = { transferred = 0 }
+	pending[id] = state
+	local start_time = love.timer.getTime()
+	request_channel:push({
 		id = id,
 		url = url,
 		options = options
 	})
 	timeout = timeout or 20
-	local start_time = love.timer.getTime()
 	local last_tick = 0
 	while true do
+		read_messages(channel_response)
 		local elapsed = love.timer.getTime() - start_time
 		if cancel_fn and cancel_fn() then
-			ignored[id] = true
-			progress[id] = nil
+			pending[id] = nil
 			return nil, "cancelled"
 		end
 		if elapsed > timeout then
-			ignored[id] = true
-			progress[id] = nil
+			pending[id] = nil
+			local phase = "waiting in HTTP queue"
+			if state.started then
+				phase = string.format("HTTPS call started after %.2fs in queue, %d bytes transferred", state.started - start_time, state.transferred)
+			end
+			M.log_failure(method, url, string.format("request #%d timed out after %.2fs (limit %.2fs), %s", id, elapsed, timeout, phase))
 			return nil, "timeout"
 		end
 		if on_tick and elapsed - last_tick >= 0.5 then
 			last_tick = elapsed
 			on_tick(elapsed)
 		end
-		read_messages(channel_response)
-		local current_progress = progress[id]
+		local current_progress = state.progress
 		if current_progress then
-			progress[id] = nil
+			state.progress = nil
 			if on_progress then
 				on_progress(current_progress.received, current_progress.total)
 			end
 		end
-		local result = responses[id]
+		local result = state.result
 		if result then
-			responses[id] = nil
+			pending[id] = nil
+			if result.code == 0 then
+				local detail = result.body ~= "" and result.body or "HTTPS backend returned no error details"
+				M.log_failure(method, url, string.format("request #%d failed after %.2fs in queue and %.2fs in HTTPS, %d bytes transferred | %s",
+					id, state.started - start_time, result.elapsed, state.transferred, detail))
+			end
 			return result
 		end
 		coroutine.yield()
