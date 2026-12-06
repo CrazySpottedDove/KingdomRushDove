@@ -216,27 +216,6 @@ function PluginLabel:_fit_text()
 	apply_fit(self, fitted, start_size, effective_fit_lines)
 end
 
---- 深比较两个值（插件配置为无环的 storage 数据，无需防环）
-local function deep_equal(a, b)
-	if type(a) ~= type(b) then
-		return false
-	end
-	if type(a) ~= "table" then
-		return a == b
-	end
-	for k, v in pairs(a) do
-		if not deep_equal(v, b[k]) then
-			return false
-		end
-	end
-	for k in pairs(b) do
-		if a[k] == nil then
-			return false
-		end
-	end
-	return true
-end
-
 -- ─────────────────────────────────────────────
 -- PluginActionButton
 -- ─────────────────────────────────────────────
@@ -445,10 +424,18 @@ function ButtonStrip:reveal(button)
 end
 
 function ButtonStrip:draw()
+	if self.scroll_range == 0 then
+		self:_draw_children()
+		return
+	end
+
 	local scissor = {G.getScissor()}
+	local canvas = G.getCanvas()
+	local dpi = canvas and canvas:getDPIScale() or love.window.getDPIScale()
 	local x, y = G.transformPoint(0, 0)
 	local right, bottom = G.transformPoint(self.size.x, self.size.y)
-	G.intersectScissor(x, y, right - x, bottom - y)
+	local left, top = math.floor(x * dpi), math.floor(y * dpi)
+	G.intersectScissor(left / dpi, top / dpi, (math.ceil(right * dpi) - left) / dpi, (math.ceil(bottom * dpi) - top) / dpi)
 	self:_draw_children()
 	G.setScissor(unpack(scissor))
 end
@@ -800,7 +787,7 @@ local function open_plugin_config(opts)
 		end
 		if manager then
 			local disk_config = plugin_paths.load_plugin_config(opts.plugin_data.config.entry)
-			if deep_equal(cfg, disk_config) then
+			if type(disk_config) == "table" and table.deepequal(cfg, disk_config) then
 				manager:_clear_pending_config(opts.plugin_data.config.entry)
 			else
 				manager:_set_pending_config(opts.plugin_data.config.entry, cfg)

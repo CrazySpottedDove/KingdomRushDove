@@ -24,6 +24,7 @@ local G = love.graphics
 local utf8_util = require("lib.utf8_utils")
 
 require("lib.klua.string")
+require("lib.klua.table")
 require("gg_views_custom")
 
 local ROW_H = REF_H / 5
@@ -415,26 +416,6 @@ local function merge_missing_or_mismatch_fields(local_cfg, remote_cfg)
 	end
 end
 
-local function deep_equal(a, b)
-	if type(a) ~= "table" then
-		return a == b
-	end
-
-	for k, v in pairs(a) do
-		if not deep_equal(v, b[k]) then
-			return false
-		end
-	end
-
-	for k in pairs(b) do
-		if a[k] == nil then
-			return false
-		end
-	end
-
-	return true
-end
-
 local preserved_keys = table.to_map({"__default_config", "key_label_map", "key_order_list", "__config_ui", "branch"})
 
 -- 提取配置中的默认数值（排除保留字段本身）
@@ -469,10 +450,12 @@ local function merge_plugin_config_with_defaults(preserved_local_cfg, remote_cfg
 
 		for k, v in pairs(preserved_local_cfg) do
 			if not preserved_keys[k] then
-				if old_default[k] == nil then
+				local previous = old_default[k]
+
+				if previous == nil then
 					-- 用户新增字段，保留
 					result[k] = table.deepclone(v)
-				elseif type(v) == type(old_default[k]) and not deep_equal(v, old_default[k]) then
+				elseif type(v) == type(previous) and v ~= previous and (type(v) ~= "table" or not table.deepequal(v, previous)) then
 					-- 用户自定义过，保留用户值。这里注意先比较类型，如果类型不同，可能是插件的配置项类型发生了改变，此时应该使用新的配置项。
 					result[k] = table.deepclone(v)
 				end

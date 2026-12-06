@@ -138,6 +138,32 @@ function table.deepclone(t)
 	end
 end
 
+---比较两个无环表中的键和值。
+---@param a table
+---@param b table
+---@return boolean
+function table.deepequal(a, b)
+	for k, v in pairs(a) do
+		local other = b[k]
+
+		if type(v) == "table" and type(other) == "table" then
+			if not table.deepequal(v, other) then
+				return false
+			end
+		elseif v ~= other then
+			return false
+		end
+	end
+
+	for k in pairs(b) do
+		if a[k] == nil then
+			return false
+		end
+	end
+
+	return true
+end
+
 function table.merge(t1, t2, new)
 	local m = new and table.clone(t1) or t1
 
