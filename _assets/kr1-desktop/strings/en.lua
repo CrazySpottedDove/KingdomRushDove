@@ -204,7 +204,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
 }
 
 return {
@@ -5144,12 +5144,14 @@ return {
 	PLUGIN_MGR_BTN_DELETE_GROUP = "Delete Group",
 	PLUGIN_MGR_BTN_DISABLE = "Disable",
 	PLUGIN_MGR_BTN_DISABLE_GROUP = "Disable Group",
+	PLUGIN_MGR_BTN_DOWNLOAD = "Download",
 	PLUGIN_MGR_BTN_DOWNLOAD_MANAGER = "Download Manager",
 	PLUGIN_MGR_BTN_EDIT = "Edit",
 	PLUGIN_MGR_BTN_ENABLE_GROUP = "Enable Group",
 	PLUGIN_MGR_BTN_EXIT_DIRECTLY = "Discard Changes",
 	PLUGIN_MGR_BTN_FILTER_FMT = "Filter: %s",
 	PLUGIN_MGR_BTN_INSTALL = "Install",
+	PLUGIN_MGR_BTN_LOCAL_AHEAD = "Local version newer",
 	PLUGIN_MGR_BTN_MY_PLUGINS = "Only my plugins",
 	PLUGIN_MGR_BTN_NEW_GROUP = "New Group",
 	PLUGIN_MGR_BTN_NEXT_PAGE = "Next",
