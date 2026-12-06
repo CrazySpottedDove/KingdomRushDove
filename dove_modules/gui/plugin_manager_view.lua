@@ -5651,48 +5651,31 @@ function PluginManagerView:_build_dl_view()
 
 	self._dl_view:add_child(panel)
 
-	local title = PluginLabel:new(V.v(pw - 80, 30))
+	local header = components.add_panel_header(panel, _("PLUGIN_MGR_DL_MANAGER_TITLE"), function()
+		self:_toggle_dl_view()
+	end)
+	local hint_font_size = 12 * rs
+	local pad = F:f("body", hint_font_size):getHeight()
+	local gap = pad / 2
+	local content_w = pw - pad * 2
+	local hint = PluginLabel:new(V.v(content_w, pad))
 
-	title.font_name = "h"
-	title.font_size = 16 * rs
-	title.text_align = "left"
-	title.vertical_align = "middle"
-	title.colors.text = {242, 247, 252, 255}
-	title.text = _("PLUGIN_MGR_DL_MANAGER_TITLE")
-	title.pos = V.v(20, 12)
-
-	panel:add_child(title)
-
-	local hint = PluginLabel:new(V.v(pw - 40, 20))
-
-	hint.font_size = 12 * rs
+	hint.font_size = hint_font_size
 	hint.font_name = "body"
 	hint.text_align = "left"
 	hint.vertical_align = "middle"
 	hint.colors.text = {144, 146, 150, 255}
 	hint.text = _("PLUGIN_MGR_DL_MANAGER_HINT")
-	hint.pos = V.v(20, 44)
+	hint.pos = V.v(pad, header.size.y + gap)
 
 	panel:add_child(hint)
 
-	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
-
-	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.pos = V.v(pw - 23, 23)
-
-	close_btn:set_anchor_to_center()
-
-	close_btn.on_press = function()
-		self:_toggle_dl_view()
-	end
-
-	panel:add_child(close_btn)
-
-	self._dl_list = KScrollList:new(V.v(pw - 40, ph - 118))
+	local list_top = hint.pos.y + hint.size.y + gap
+	self._dl_list = KScrollList:new(V.v(content_w, ph - list_top - pad))
 
 	enable_row_culling(self._dl_list)
 
-	self._dl_list.pos = V.v(20, 74)
+	self._dl_list.pos = V.v(pad, list_top)
 	self._dl_list.colors.scroller_background = {26, 27, 30, 255}
 	self._dl_list.colors.scroller_foreground = {104, 110, 121, 255}
 	self._dl_list.scroller_width = math.max(10, math.floor(14 * us + 0.5))

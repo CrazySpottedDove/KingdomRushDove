@@ -342,7 +342,9 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._panel.pos = V.v(sw / 2, sh / 2)
 	self:add_child(self._panel)
 
-	local header = components.add_panel_header(self, self._panel, self._title .. " - " .. _("MARKDOWN_UI_DETAILS"), true)
+	local header = components.add_panel_header(self._panel, self._title .. " - " .. _("MARKDOWN_UI_DETAILS"), function()
+		self:hide()
+	end)
 	local scroll_top = header.size.y + 16
 	local scroll_bottom = 20
 	local scroll_w = panel_w - 80
