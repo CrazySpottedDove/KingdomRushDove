@@ -4,21 +4,7 @@ local v = V.v
 
 local common = {}
 
-local function count_stars(ranges)
-	local total = 0
-
-	for _, range in ipairs(ranges) do
-		if #range == 2 then
-			total = total + (range[2] - range[1] + 1) * 5
-		else
-			total = total + 5
-		end
-	end
-
-	return total
-end
-
---- 由关卡范围推导关卡总数、主线末关与满星数。
+--- 由关卡范围推导关卡总数与主线末关。
 --- ranges 必须从 1 开始连续覆盖所有关卡，否则会在加载时报错。
 ---@param ranges table
 ---@return table
@@ -38,8 +24,7 @@ function common.level_meta(ranges)
 	return {
 		count = count,
 		main_campaign_last = ranges[1] and (ranges[1][2] or ranges[1][1]) or 0,
-		ranges = ranges,
-		max_stars = count_stars(ranges)
+		ranges = ranges
 	}
 end
 

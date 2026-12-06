@@ -605,34 +605,19 @@ function storage:get_slot_progress(slot)
 		return -1
 	end
 
-	local total = 0
+	local total = require("utils").count_stars(slot)
+	local victory = slot.last_victory
 
-	for _, gen in ipairs(GENS:all()) do
-		if gen.kind == "standard" then
-			local levels = slot.levels[gen.name]
+	if victory and GENS:is_level_valid(victory.gen_id, victory.level_idx) then
+		local mode = victory.level_mode
+		local gen_levels = slot.levels[victory.gen_id]
+		local level = gen_levels and gen_levels[victory.level_idx]
+		local modes = GENS:get(victory.gen_id).levels.challenge_modes
 
-			if levels then
-				for _, v in pairs(levels) do
-					total = total + (v.stars or 0) + (v[GAME_MODE_HEROIC] and 1 or 0) + (v[GAME_MODE_IRON] and 1 or 0)
-				end
-			end
-		end
-	end
-
-	if slot.last_victory then
-		local vidx = slot.last_victory.level_idx
-		local vmode = slot.last_victory.level_mode
-		local vstars = slot.last_victory.stars or 0
-		local gen_levels = slot.levels[slot.last_victory.gen_id]
-		local ll = gen_levels and gen_levels[vidx]
-		local lstars = ll and ll.stars or 0
-
-		if ll and ll[vmode] then
-			if vmode == GAME_MODE_CAMPAIGN and lstars < vstars then
-				total = total - lstars + vstars
-			end
-		else
-			total = total + vstars
+		if mode == GAME_MODE_CAMPAIGN then
+			total = total + math.max(0, (victory.stars or 0) - (level and level.stars or 0))
+		elseif modes[mode] and modes[mode][victory.level_idx] and not (level and level[mode]) then
+			total = total + (victory.stars or 0)
 		end
 	end
 

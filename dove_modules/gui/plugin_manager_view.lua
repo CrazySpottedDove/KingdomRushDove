@@ -712,123 +712,6 @@ end
 -- ─────────────────────────────────────────────
 -- 下拉选择面板公共辅助函数
 -- ─────────────────────────────────────────────
-local function create_dropdown(self, cfg)
-	local panel = KView:new(V.v(cfg.width, cfg.height))
-
-	panel.colors.background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
-	panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, cfg.width, cfg.height, 10, 10}
-	}
-	panel.hidden = not cfg.persistent
-
-	self.back:add_child(panel)
-
-	panel.pos = V.v(cfg.x, cfg.y)
-
-	local cols = cfg.columns or 1
-	local gap = cfg.gap or 6
-	local pad = cfg.pad or 12
-	local btn_h = cfg.btn_h or 32
-	local min_btn_h = cfg.min_btn_h or 0
-	local scroll = cfg.scrollable and btn_h < min_btn_h
-	local list
-	local content_w = cfg.width - pad * 2
-
-	if scroll then
-		btn_h = min_btn_h
-
-		local list_w = cfg.width - pad * 2
-		local list_h = cfg.height - pad * 2
-
-		list = KScrollList:new(V.v(list_w, list_h))
-		list.pos = V.v(pad, pad)
-		list.drag_scroll_threshold = gap
-		list.scroll_amount = btn_h + gap
-
-		list:set_scroller_size(math.max(6, gap), math.max(2, gap / 2))
-
-		list.colors.scroller_background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
-		list.colors.scroller_foreground = {68, 94, 121, 255}
-		content_w = list_w - list.scroller_width - 2 * list.scroller_margin - 4
-
-		panel:add_child(list)
-	end
-
-	local btn_w
-
-	if cols > 1 then
-		btn_w = math.floor((content_w - gap * (cols - 1)) / cols)
-	else
-		btn_w = content_w
-	end
-
-	local buttons = {}
-
-	for i, opt in ipairs(cfg.options) do
-		local col = (i - 1) % cols
-		local row = math.floor((i - 1) / cols)
-		local bx = pad + col * (btn_w + gap)
-		local by = pad + row * (btn_h + gap)
-		local btn = PluginActionButton:new(_(opt.label), V.v(btn_w, btn_h))
-
-		btn._label.font_name = "sans"
-		btn.pos = V.v(bx, by)
-
-		if cfg.persistent then
-			local icon_size = math.min(btn._label.font_size, btn_h / 2)
-			local label_x = pad + icon_size + gap
-
-			btn.default_background = {26, 27, 30, 255}
-			btn.hover_background = {42, 43, 49, 255}
-			btn._label.text_align = "left"
-			btn._label.pos.x = label_x
-			btn._label.text_size = V.v(btn_w - label_x - pad, btn_h)
-
-			btn._draw_self = function(view)
-				KView._draw_self(view)
-
-				if view._is_selected then
-					local r, g, b, a = G.getColor()
-					G.setColor_old({77, 171, 247, 255})
-					G.rectangle("line", 0.5, 0.5, btn_w - 1, btn_h - 1, gap, gap)
-					G.setColor(r, g, b, a)
-				end
-
-				components.draw_category_icon(opt.icon, pad, (btn_h - icon_size) / 2, icon_size, view._label.colors.text)
-			end
-		end
-
-		btn._normal_bg, btn._normal_hover = btn.default_background, btn.hover_background
-
-		btn.on_press = function()
-			if cfg.get_idx() == i then
-				panel.hidden = not cfg.persistent
-
-				return
-			end
-
-			cfg.set_idx(i)
-			cfg.on_select()
-
-			panel.hidden = not cfg.persistent
-		end
-
-		if scroll then
-			btn.pos = V.v(0, 0)
-
-			list:add_row(btn)
-			list:add_row(KVirtualView:new(V.v(btn_w, gap)))
-		else
-			panel:add_child(btn)
-		end
-
-		buttons[i] = btn
-	end
-
-	return panel, buttons
-end
-
 local function refresh_dropdown(buttons, get_idx)
 	if not buttons then
 		return
@@ -1125,7 +1008,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local sort_panel_w = unit * 14
 	local sort_panel_x = math.min(sort_btn_x, panel_w - inset - sort_panel_w)
 
-	self._sort_panel, self._sort_buttons = create_dropdown(self, {
+	self._sort_panel, self._sort_buttons = components.create_dropdown(self.back, {
 		options = SORT_OPTIONS,
 		width = sort_panel_w,
 		height = #SORT_OPTIONS * (header_btn_h + gap) + gap,
@@ -1137,14 +1020,13 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		get_idx = function()
 			return self.scope == "packs" and self.pack_sort_idx or self.sort_idx
 		end,
-		set_idx = function(v)
+		on_select = function(idx)
 			if self.scope == "packs" then
-				self.pack_sort_idx = v
+				self.pack_sort_idx = idx
 			else
-				self.sort_idx = v
+				self.sort_idx = idx
 			end
-		end,
-		on_select = function()
+
 			self:_reset_store_page()
 			self:_refresh_header_buttons()
 
@@ -1158,7 +1040,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local local_filter_panel_w = unit * 12
 	local local_filter_panel_x = math.max(inset, local_filter_x + w_local_filter - local_filter_panel_w)
 
-	self._local_filter_panel, self._local_filter_buttons = create_dropdown(self, {
+	self._local_filter_panel, self._local_filter_buttons = components.create_dropdown(self.back, {
 		options = LOCAL_FILTER_OPTIONS,
 		width = local_filter_panel_w,
 		height = #LOCAL_FILTER_OPTIONS * (header_btn_h + gap) + gap,
@@ -1170,10 +1052,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		get_idx = function()
 			return self.local_filter_idx
 		end,
-		set_idx = function(v)
-			self.local_filter_idx = v
-		end,
-		on_select = function()
+		on_select = function(idx)
+			self.local_filter_idx = idx
 			self:_render_current_list()
 		end
 	})
@@ -1181,7 +1061,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	-- 分类选择下拉面板
 	local sidebar_h = footer_y - gap - row2_y
 
-	self._category_panel, self._category_buttons = create_dropdown(self, {
+	self._category_panel, self._category_buttons = components.create_dropdown(self.back, {
 		options = CATEGORY_OPTIONS,
 		width = sidebar_w,
 		height = sidebar_h,
@@ -1196,10 +1076,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		get_idx = function()
 			return self.category_idx
 		end,
-		set_idx = function(v)
-			self.category_idx = v
-		end,
-		on_select = function()
+		on_select = function(idx)
+			self.category_idx = idx
 			self:_reset_store_page()
 			self:_refresh_header_buttons()
 
@@ -1793,6 +1671,7 @@ function PluginManagerView:_toggle_sort_panel()
 			return in_packs and self.pack_sort_idx or self.sort_idx
 		end)
 		self._sort_panel:order_to_front()
+		components.clear_hover(self._controller)
 	end
 end
 
@@ -1806,6 +1685,7 @@ function PluginManagerView:_toggle_local_filter_panel()
 			return self.local_filter_idx
 		end)
 		self._local_filter_panel:order_to_front()
+		components.clear_hover(self._controller)
 	end
 end
 
@@ -3957,7 +3837,7 @@ end
 
 function PluginManagerView:keypressed(key, isrepeat)
 	local window = self._controller
-	local root = window
+	local root = self._pack_confirm_layer or window
 
 	for i = #self.children, 1, -1 do
 		local child = self.children[i]
@@ -3989,6 +3869,8 @@ function PluginManagerView:keypressed(key, isrepeat)
 		end
 
 		window:focus_view(nil)
+	elseif root == self._pack_confirm_layer and root._panel then
+		return
 	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "tab" or key == "up" or key == "down" or key == "left" or key == "right") then
 		if not self._confirm_dialog.hidden then
 			root = self._confirm_dialog
@@ -6951,159 +6833,21 @@ function PluginManagerView:_remove_group(row)
 	end
 end
 
--- ─────────────────────────────────────────────
--- 轻量确认/选择弹层（自包含 overlay：遮罩 + 圆角面板 + 多行消息 + 按钮）
--- ─────────────────────────────────────────────
---- 展示确认弹层；opts = {title, lines={}, buttons={{text=, enabled=?, on_press=}}}
---- 自动追加「取消」按钮；遮罩铺满主面板，未关闭前阻挡下层交互
 function PluginManagerView:_show_pack_confirm(opts)
 	self:_hide_pack_confirm()
-
-	local rs = GGLabel.static.ref_h / REF_H
-	local bw, bh = self.back.size.x, self.back.size.y
-	local layer = KView:new(V.v(bw, bh))
-
-	layer.colors.background = {0, 0, 0, 150}
-	-- 遮罩与插件管理器主面板同轮廓：圆角矩形，避免直角外露
-	layer.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, bw, bh, 20, 20}
-	}
-
-	self.back:add_child(layer)
-
-	self._pack_confirm_layer = layer
-
-	local pw = math.min(620, bw - 120)
-	local lines = opts.lines or {}
-	local max_lines = 13
-	local truncated = #lines > max_lines
-	local shown_lines = math.min(max_lines, #lines)
-
-	if truncated then
-		shown_lines = shown_lines + 1 -- 追加“…等 N 行”汇总行
-	end
-
-	local line_h = 23
-	local header_h = 42
-	local btn_h = 36
-	local ph = header_h + 10 + shown_lines * line_h + 10 + btn_h + 10
-
-	ph = math.max(170, math.min(ph, bh - 80))
-
-	local panel = KView:new(V.v(pw, ph))
-
-	panel.colors.background = {37, 38, 43, 250}
-	panel.anchor = V.v(pw / 2, ph / 2)
-	panel.pos = V.v(bw / 2, bh / 2)
-	panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, pw, ph, 14, 14}
-	}
-
-	layer:add_child(panel)
-
-	local title = PluginLabel:new(V.v(pw - 90, 30))
-
-	title.font_name = "h"
-	title.font_size = 15 * rs
-	title.text_align = "left"
-	title.vertical_align = "middle"
-	title.colors.text = {242, 247, 252, 255}
-	title.text = utf8_util.sanitize(opts.title or _("BUTTON_CONFIRM"))
-	title.fit_lines = 1
-	title.fit_size = true
-	title.pos = V.v(16, 6)
-
-	panel:add_child(title)
-
-	local close_size = title.size.y
-	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
-
-	close_btn._label.font_size = 13
-	close_btn.hint = _("LAUNCHER_CLOSE")
-	close_btn.pos = V.v(pw - 12 - close_size / 2, header_h / 2)
-
-	close_btn:set_anchor_to_center()
-
-	close_btn.on_press = function()
+	self._pack_confirm_layer = components.confirm_dialog(self.back, self._controller, opts, function()
 		self:_hide_pack_confirm()
-	end
-
-	panel:add_child(close_btn)
-
-	local line_top = header_h
-
-	for i = 1, shown_lines do
-		local text
-
-		if i > #lines then
-			text = string.format(_("PLUGIN_MGR_CONFIRM_MORE_LINES"), #lines)
-		else
-			text = lines[i]
-		end
-
-		local lbl = PluginLabel:new(V.v(pw - 56, line_h))
-
-		lbl.font_name = "body"
-		lbl.font_size = 12 * rs
-		lbl.text_align = "left"
-		lbl.vertical_align = "top"
-		lbl.colors.text = {193, 194, 197, 255}
-		lbl.text = utf8_util.sub(utf8_util.sanitize(text), 46)
-		lbl.pos = V.v(28, line_top)
-
-		panel:add_child(lbl)
-
-		line_top = line_top + line_h
-	end
-
-	-- 底部按钮行（右侧：动作按钮 → 取消）
-	local buttons = {}
-
-	for _, b in ipairs(opts.buttons or {}) do
-		buttons[#buttons + 1] = b
-	end
-
-	buttons[#buttons + 1] = {
-		text = _("Cancel"),
-		on_press = function()
-			self:_hide_pack_confirm()
-		end
-	}
-
-	local btn_w = 112
-	local btn_gap = 10
-	local total_w = #buttons * btn_w + (#buttons - 1) * btn_gap
-	local x = pw - 16 - total_w
-	local y = ph - btn_h - 8
-
-	for _, b in ipairs(buttons) do
-		local btn = PluginActionButton:new(b.text, V.v(btn_w, btn_h))
-
-		btn.pos = V.v(x, y)
-		btn.default_background = {39, 55, 73, 255}
-		btn.hover_background = {43, 87, 127, 255}
-		btn.border_color = {55, 58, 64, 255}
-
-		if b.enabled == false then
-			btn:set_enabled(false)
-		end
-
-		btn.on_press = function()
-			if b.on_press then
-				b.on_press()
-			end
-		end
-
-		panel:add_child(btn)
-
-		x = x + btn_w + btn_gap
-	end
+	end)
 end
 
 function PluginManagerView:_hide_pack_confirm()
 	if self._pack_confirm_layer then
+		local focused = self._controller.focused
+
+		if focused and focused:is_child_of(self._pack_confirm_layer) then
+			self._controller:focus_view(nil)
+		end
+
 		local parent = self._pack_confirm_layer.parent
 
 		if parent then

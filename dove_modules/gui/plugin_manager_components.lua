@@ -1333,8 +1333,259 @@ function PluginSearchBox:update(dt)
 	end
 end
 
+local function clear_hover(window)
+	local view = window._last_enter_view
+	window._last_enter_view = nil
+	if view and view.on_exit then
+		view:on_exit(window._drag_view)
+	end
+end
+
+local function create_dropdown(parent, cfg)
+	local panel = KView:new(V.v(cfg.width, cfg.height))
+
+	panel.colors.background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
+	panel.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, cfg.width, cfg.height, 10, 10}
+	}
+	panel.hidden = not cfg.persistent
+	panel.propagate_on_enter = cfg.persistent == true
+
+	parent:add_child(panel)
+
+	panel.pos = V.v(cfg.x, cfg.y)
+
+	local cols = cfg.columns or 1
+	local gap = cfg.gap or 6
+	local pad = cfg.pad or 12
+	local btn_h = cfg.btn_h or 32
+	local min_btn_h = cfg.min_btn_h or 0
+	local scroll = cfg.scrollable and btn_h < min_btn_h
+	local list
+	local content_w = cfg.width - pad * 2
+
+	if scroll then
+		btn_h = min_btn_h
+
+		local list_w = cfg.width - pad * 2
+		local list_h = cfg.height - pad * 2
+
+		list = KScrollList:new(V.v(list_w, list_h))
+		list.pos = V.v(pad, pad)
+		list.drag_scroll_threshold = gap
+		list.scroll_amount = btn_h + gap
+
+		list:set_scroller_size(math.max(6, gap), math.max(2, gap / 2))
+
+		list.colors.scroller_background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
+		list.colors.scroller_foreground = {68, 94, 121, 255}
+		content_w = list_w - list.scroller_width - 2 * list.scroller_margin - 4
+
+		panel:add_child(list)
+	end
+
+	local btn_w
+
+	if cols > 1 then
+		btn_w = math.floor((content_w - gap * (cols - 1)) / cols)
+	else
+		btn_w = content_w
+	end
+
+	local buttons = {}
+
+	for i, opt in ipairs(cfg.options) do
+		local col = (i - 1) % cols
+		local row = math.floor((i - 1) / cols)
+		local bx = pad + col * (btn_w + gap)
+		local by = pad + row * (btn_h + gap)
+		local btn = PluginActionButton:new(_(opt.label), V.v(btn_w, btn_h))
+
+		btn._label.font_name = "sans"
+		btn.pos = V.v(bx, by)
+
+		if cfg.persistent then
+			local icon_size = math.min(btn._label.font_size, btn_h / 2)
+			local label_x = pad + icon_size + gap
+
+			btn.default_background = {26, 27, 30, 255}
+			btn.hover_background = {42, 43, 49, 255}
+			btn._label.text_align = "left"
+			btn._label.pos.x = label_x
+			btn._label.text_size = V.v(btn_w - label_x - pad, btn_h)
+
+			btn._draw_self = function(view)
+				KView._draw_self(view)
+
+				if view._is_selected then
+					local r, g, b, a = G.getColor()
+					G.setColor_old({77, 171, 247, 255})
+					G.rectangle("line", 0.5, 0.5, btn_w - 1, btn_h - 1, gap, gap)
+					G.setColor(r, g, b, a)
+				end
+
+				draw_category_icon(opt.icon, pad, (btn_h - icon_size) / 2, icon_size, view._label.colors.text)
+			end
+		end
+
+		btn._normal_bg, btn._normal_hover = btn.default_background, btn.hover_background
+		if opt.foreground then
+			btn.foreground = opt.foreground
+			btn:_refresh()
+		end
+
+		local on_select = opt.on_select or cfg.on_select
+		btn.on_press = function()
+			if not cfg.get_idx or cfg.get_idx() ~= i then
+				on_select(i)
+			end
+
+			panel.hidden = not cfg.persistent
+		end
+
+		if scroll then
+			btn.pos = V.v(0, 0)
+
+			list:add_row(btn)
+			list:add_row(KVirtualView:new(V.v(btn_w, gap)))
+		else
+			panel:add_child(btn)
+		end
+
+		buttons[i] = btn
+	end
+
+	return panel, buttons
+end
+
+--- 创建覆盖父视图的确认弹窗。
+---@param parent table 父视图
+---@param controller table 窗口控制器
+---@param opts table 标题、正文、可选输入文本和操作按钮
+---@param close function 关闭回调
+---@return table
+local function confirm_dialog(parent, controller, opts, close)
+	local unit = F:f("body", 13):getHeight()
+	local gap = unit * 0.6
+	local w, h = parent.size.x, parent.size.y
+	local layer = KView:new(V.v(w, h))
+	local radius = unit * 0.8
+	layer.colors.background = {0, 0, 0, 150}
+	layer.propagate_on_enter = false
+	layer.propagate_on_scroll = false
+	layer.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, w, h, radius, radius}
+	}
+	parent:add_child(layer)
+
+	local panel_w = math.min(unit * 36, w - gap * 4)
+	local lines = opts.lines
+	local shown = math.min(#lines, 13)
+	local line_h, title_h, button_h = unit * 1.35, unit * 2.4, unit * 2.1
+	local input_h = opts.input_text and button_h + gap or 0
+	local panel_h = math.max(unit * 10, title_h + input_h + (shown + (#lines > shown and 1 or 0)) * line_h + button_h + gap * 3)
+	local panel = KView:new(V.v(panel_w, panel_h))
+
+	panel.pos = V.v((w - panel_w) / 2, (h - panel_h) / 2)
+	panel.colors.background = {37, 38, 43, 250}
+	panel.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, panel_w, panel_h, radius, radius}
+	}
+	layer._panel = panel
+	layer:add_child(panel)
+
+	local title = PluginLabel:new(V.v(panel_w - gap * 5, title_h))
+	title.pos = V.v(gap * 1.6, 0)
+	title.font_name = "h"
+	title.font_size = unit * 0.9
+	title.text_align = "left"
+	title.vertical_align = "middle"
+	title.colors.text = {242, 247, 252, 255}
+	title.text = utf8_util.sanitize(opts.title)
+	title.fit_lines = 1
+	title.fit_size = true
+	panel:add_child(title)
+
+	local close_size = unit * 1.65
+	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
+	close_btn.hint = _("LAUNCHER_CLOSE")
+	close_btn.pos = V.v(panel_w - gap - close_size, (title_h - close_size) / 2)
+	close_btn.on_press = close
+	panel:add_child(close_btn)
+
+	local content_x = gap * 1.6
+	local content_w = panel_w - content_x * 2
+	local line_y = title_h
+	if opts.input_text then
+		local input = PluginSearchBox:new({
+			width = content_w,
+			height = button_h,
+			controller = controller,
+			placeholder = "",
+			on_submit = function()
+				opts.buttons[1].on_press(layer)
+			end
+		})
+		input.pos = V.v(content_x, line_y)
+		input:set_text(utf8_util.sanitize(opts.input_text))
+		panel:add_child(input)
+		layer._input = input
+		line_y = line_y + input_h
+	end
+
+	for i = 1, shown + (#lines > shown and 1 or 0) do
+		local line = PluginLabel:new(V.v(content_w, line_h))
+		line.pos = V.v(content_x, line_y)
+		line.font_name = "body"
+		line.font_size = unit * 0.72
+		line.text_align = "left"
+		line.vertical_align = "middle"
+		line.colors.text = {193, 194, 197, 255}
+		line.text = utf8_util.sanitize(lines[i] or string.format(_("PLUGIN_MGR_CONFIRM_MORE_LINES"), #lines))
+		line.fit_lines = 1
+		line.fit_size = true
+		panel:add_child(line)
+		layer._message = line
+		line_y = line_y + line_h
+	end
+
+	local button_w = unit * 6.5
+	local buttons = table.clone(opts.buttons)
+	buttons[#buttons + 1] = {
+		text = _("Cancel"),
+		on_press = close
+	}
+	local button_x = panel_w - content_x - #buttons * button_w - (#buttons - 1) * gap
+
+	for _, action in ipairs(buttons) do
+		local btn = PluginActionButton:new(action.text, V.v(button_w, button_h))
+		btn.pos = V.v(button_x, panel_h - button_h - gap)
+		btn.border_color = {55, 58, 64, 255}
+		btn:set_enabled(action.enabled ~= false)
+		btn.on_press = function()
+			action.on_press(layer)
+		end
+		panel:add_child(btn)
+		button_x = button_x + button_w + gap
+	end
+
+	clear_hover(controller)
+	controller:focus_view(nil)
+	if opts.input_text then
+		layer._input:set_focused(true)
+	end
+
+	return layer
+end
+
 return {
 	add_panel_header = add_panel_header,
+	clear_hover = clear_hover,
+	confirm_dialog = confirm_dialog,
+	create_dropdown = create_dropdown,
 	draw_category_icon = draw_category_icon,
 	ButtonStrip = ButtonStrip,
 	BooleanSwitch = BooleanSwitch

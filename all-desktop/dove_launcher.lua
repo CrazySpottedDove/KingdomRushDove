@@ -11,6 +11,7 @@ local U = require("utils")
 local GENS = require("generations.registry")
 local FS = love.filesystem
 local PluginManager = require("dove_modules.gui.plugin_manager_view")
+local components = require("dove_modules.gui.plugin_manager_components")
 local ChangelogView = require("dove_modules.gui.changelog_view")
 local ConfigViews = require("dove_modules.gui.config_panel_views")
 local EditablePanelView = require("dove_modules.gui.editable_panel_view")
@@ -155,7 +156,8 @@ local action_icons = {
 	}, {1, 6, 11, 6}},
 	quit = {{6, 1, 1, 1, 1, 11, 6, 11}, {4, 6, 11, 6}, {8, 3, 11, 6, 8, 9}},
 	play = {{3, 1.5, 10, 6, 3, 10.5, 3, 1.5}},
-	resume = {{5, 2, 1, 6, 5, 10}, {1, 6, 11, 6}}
+	resume = {{5, 2, 1, 6, 5, 10}, {1, 6, 11, 6}},
+	more = {{1, 6, 3, 6}, {5, 6, 7, 6}, {9, 6, 11, 6}}
 }
 local update_sites = {{
 	label = "IPv6",
@@ -229,6 +231,7 @@ function screen:resize()
 		scale = math.min(safe_w / size.x, safe_h / size.y)
 		self.window.scale = V.v(scale, scale)
 		self.window.origin = V.v(x + (safe_w - size.x * scale) / 2, y + (safe_h - size.y * scale) / 2)
+		self._resize_slots()
 	else
 		self.window = KWindow:new(V.v(safe_w / scale, safe_h / scale))
 		self.window.scale = V.v(scale, scale)
@@ -1443,6 +1446,14 @@ function screen:build_settings()
 	self.pages.settings = view
 end
 
+function screen:close_slot_overlay()
+	components.clear_hover(self.window)
+	self.window:set_responder(nil)
+	self.window:focus_view(nil)
+	self._slot_overlay:remove_from_parent()
+	self._slot_overlay = nil
+end
+
 function screen:build_slots()
 	local sw, sh, unit, gap = self.sw, self.sh, self.unit, self.gap
 	local root = KView:new(V.v(sw, sh))
@@ -1455,7 +1466,6 @@ function screen:build_slots()
 
 	local left = gap * 1.5
 	local label_h = unit * 1.8
-	local row_h = unit * 2.55
 
 	local function list_slot_indices()
 		local indices = {}
@@ -1485,7 +1495,8 @@ function screen:build_slots()
 	label(root, left, slots_y, sw - 2 * left, label_h, _("LAUNCHER_SLOTS"), unit * 0.85, true)
 
 	local slot_list_y = slots_y + label_h
-	local slot_row_h = row_h
+	local card_h = unit * 12
+	local row_gap = gap * 0.75
 	local indices = {}
 	local slot_list = KScrollList:new(V.v(sw - 2 * left, root.size.y - slot_list_y - gap))
 
@@ -1493,7 +1504,7 @@ function screen:build_slots()
 
 	slot_list.pos = V.v(left, slot_list_y)
 	slot_list.drag_scroll_threshold = gap / 2
-	slot_list.scroll_amount = slot_row_h
+	slot_list.scroll_amount = card_h + row_gap
 
 	slot_list:set_scroller_size(gap / 2)
 
@@ -1503,15 +1514,13 @@ function screen:build_slots()
 	root:add_child(slot_list)
 
 	local slot_row_w = slot_list.size.x - slot_list.scroller_rect.size.x
+	local columns
+	local pad = unit * 0.9
+	local radius = unit * 0.42
 	local total_stars = GENS:total_max_stars()
-	local col_star = slot_row_w * 0.28
-	local col_heroic = slot_row_w * 0.43
-	local col_iron = slot_row_w * 0.56
-	local badge_columns = {col_star, col_heroic, col_iron}
+	local badge_rows = {unit * 4.02, unit * 8.17, unit * 8.17}
 	local badge_scale = unit / slot_badges[2].width
 	local badge_meshes = {}
-	local stat_offset = unit / 2 + gap / 6
-	local stat_gap = gap / 2
 
 	for i, badge in ipairs(slot_badges) do
 		local vertices = {}
@@ -1529,18 +1538,63 @@ function screen:build_slots()
 		badge_meshes[i] = G.newMesh(vertices, "triangles", "static")
 	end
 
+	local window = self.window
+	self._slot_overlay = nil
+
+	local function close_overlay()
+		self:close_slot_overlay()
+	end
+
 	local function rebuild_slots()
 		local scroll = slot_list.scroll_origin_y
+		local card_w = (slot_row_w - (columns - 1) * row_gap) / columns
+		local content_w = card_w - pad * 2
+		local stat_w = (content_w - row_gap) / 2
+		local badge_columns = {pad, pad + unit * 0.45, pad + stat_w + row_gap + unit * 0.45}
 
+		if window.focused and window.focused:is_child_of(slot_list) then
+			window:focus_view(nil)
+		end
 		slot_list:clear_rows()
+		slot_list._target_y = nil
 
 		indices = list_slot_indices()
 		self.selected_slot_idx = self.selected_slot_idx or indices[1] or 1
 
-		local delete_w = math.floor(unit * 4.5)
-		local delete_x = slot_row_w - delete_w - gap
+		local grid_row
+		for position = 1, #indices + 1 do
+			local col = (position - 1) % columns
+			if col == 0 then
+				grid_row = KView:new(V.v(slot_row_w, card_h + row_gap))
+				grid_row.propagate_on_down = true
+				grid_row.propagate_on_up = true
+				slot_list:add_row(grid_row)
+			end
 
-		for slot_index, index in ipairs(indices) do
+			local x = col * (card_w + row_gap)
+			local index = indices[position]
+
+			if position > #indices then
+				local new_index = (indices[#indices] or 0) + 1
+				local new_card = PluginActionButton:new("+  " .. _("LAUNCHER_SLOT_NEW"), V.v(card_w, card_h))
+
+				new_card.pos.x = x
+				new_card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
+				new_card._label.font_name = "sans"
+				new_card.default_background = colors.surface
+				new_card.border_color = table.clone(colors.border)
+				new_card:_refresh()
+				new_card.on_press = function()
+					if storage:create_slot(new_index) then
+						self.selected_slot_idx = new_index
+					end
+
+					rebuild_slots()
+				end
+				grid_row:add_child(new_card)
+				break
+			end
+
 			local slot = storage:load_slot(index, true)
 			local stars, heroic, iron = 0, 0, 0
 
@@ -1549,115 +1603,198 @@ function screen:build_slots()
 			end
 
 			local selected = index == self.selected_slot_idx
-			local row = KView:new(V.v(slot_row_w, slot_row_h))
+			local ratio = total_stars > 0 and math.min(1, stars / total_stars) or 0
+			local name = slot and slot.display_name or string.format(_("LAUNCHER_SLOT_FMT"), index)
+			local card = PluginActionButton:new("", V.v(card_w, card_h))
 
-			row.colors.background = selected and colors.accent or colors.surface
-			row.shape = {
-				name = "rectangle",
-				args = {"fill", 0, 0, slot_row_w, slot_row_h, 0, 0}
-			}
-			row.propagate_on_down = true
-			row.propagate_on_up = true
-			row.on_click = function()
-				self.selected_slot_idx = index
-				self._slot_delete_confirm = nil
-
-				rebuild_slots()
+			card.pos.x = x
+			card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
+			card.default_background = selected and {32, 49, 66, 255} or colors.surface
+			card.border_color = selected and {80, 155, 218, 255} or table.clone(colors.border)
+			card.hover_background = selected and {37, 57, 77, 255} or {45, 47, 54, 255}
+			card:_refresh()
+			card.on_press = function()
+				if not selected then
+					self.selected_slot_idx = index
+					rebuild_slots()
+				end
 			end
-			row.draw = function(view)
-				KView.draw(view)
+			card._draw_self = function(view)
+				PluginActionButton._draw_self(view)
+				local _, _, _, alpha = G.getColor()
+				local bar_h = unit * 0.42
 
-				local r, g, b, a = G.getColor()
-
-				G.setColor(1, 1, 1, a * view.alpha)
+				G.setColor(0.08, 0.09, 0.11, alpha)
+				G.rectangle("fill", pad, unit * 4.98, content_w, bar_h, bar_h / 2)
+				G.rectangle("fill", pad, unit * 6.02, stat_w, unit * 3.25, radius)
+				G.rectangle("fill", pad + stat_w + row_gap, unit * 6.02, stat_w, unit * 3.25, radius)
+				G.setColor(0.95, 0.68, 0.22, alpha)
+				G.rectangle("fill", pad, unit * 4.98, content_w * ratio, bar_h, math.min(bar_h, content_w * ratio) / 2)
+				G.setColor(1, 1, 1, alpha * 0.14)
+				G.rectangle("fill", pad, unit * 9.8, content_w, unit * 0.05)
+				G.setColor(1, 1, 1, alpha)
 
 				for i, mesh in ipairs(badge_meshes) do
-					G.draw(mesh, badge_columns[i], slot_row_h / 2, 0, badge_scale, badge_scale)
-				end
-
-				G.setColor(r, g, b, a)
-			end
-
-			slot_list:add_row(row)
-
-			local name_label = label(row, gap, 0, col_star - gap * 2, slot_row_h, string.format(_("LAUNCHER_SLOT_FMT"), index), unit * 0.8)
-
-			name_label.propagate_on_click = true
-
-			local star_label = label(row, col_star + stat_offset, 0, col_heroic - col_star - stat_offset - stat_gap, slot_row_h, string.format("%d/%d", stars, total_stars), unit * 0.72)
-
-			star_label.propagate_on_click = true
-
-			local heroic_label = label(row, col_heroic + stat_offset, 0, col_iron - col_heroic - stat_offset - stat_gap, slot_row_h, tostring(heroic), unit * 0.72)
-
-			heroic_label.propagate_on_click = true
-
-			local iron_label = label(row, col_iron + stat_offset, 0, delete_x - col_iron - stat_offset - stat_gap, slot_row_h, tostring(iron), unit * 0.72)
-
-			iron_label.propagate_on_click = true
-
-			local deleting = self._slot_delete_confirm == index
-			local delete_btn = PluginActionButton:new(deleting and _("LAUNCHER_SLOT_DELETE_CONFIRM") or _("LAUNCHER_SLOT_DELETE"), V.v(delete_w, slot_row_h - gap))
-
-			delete_btn.pos = V.v(delete_x, gap / 2)
-			delete_btn.shape.args = {"fill", 0, 0, delete_w, slot_row_h - gap, 0, 0}
-			delete_btn.default_background = deleting and {170, 52, 48, 255} or colors.border
-
-			delete_btn:_refresh()
-
-			delete_btn.on_press = function()
-				if self._slot_delete_confirm == index then
-					local deleted = storage:delete_slot(index)
-
-					self._slot_delete_confirm = nil
-
-					if deleted then
-						self.map_dirty = self.map_dirty or index == storage.active_slot_idx
-
-						if self.selected_slot_idx == index then
-							self.selected_slot_idx = nil
-						end
-					end
-
-					rebuild_slots()
-
-					if deleted and self.saved_slot_idx == index then
-						self.saved_slot_idx = indices[1] or 1
-					end
-				else
-					self._slot_delete_confirm = index
-
-					rebuild_slots()
+					G.draw(mesh, badge_columns[i] + unit / 2, badge_rows[i], 0, badge_scale, badge_scale)
 				end
 			end
 
-			row:add_child(delete_btn)
-			slot_list:add_row(KVirtualView:new(V.v(slot_row_w, 2)))
-		end
+			local menu_size = unit * 1.9
+			local name_label = label(card, pad, pad, content_w - menu_size - row_gap, menu_size, name, unit * 1.12, true)
+			local star_label = label(card, pad + unit * 1.3, unit * 3.2, content_w * 0.6, unit * 1.65, string.format("%d / %d", stars, total_stars), unit * 0.92, true)
+			local percent = label(card, pad + content_w * 0.72, unit * 3.2, content_w * 0.28, unit * 1.65, string.format("%d%%", math.floor(ratio * 100 + 0.5)), unit * 0.85, true)
+			local footer = label(card, pad, unit * 10, content_w, unit * 1.65, _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT"), unit * 0.72)
 
-		local new_index = indices[#indices] and indices[#indices] + 1 or 1
-		local new_row = PluginActionButton:new(_("LAUNCHER_SLOT_NEW"), V.v(slot_row_w, slot_row_h))
+			star_label.colors.text = {249, 191, 76, 255}
+			name_label.fit_size = true
+			percent.text_align = "right"
+			footer.font_name = "sans"
+			footer.colors.text = selected and {156, 210, 255, 255} or colors.text
+			local labels = {name_label, star_label, percent, footer}
 
-		new_row.shape.args = {"fill", 0, 0, slot_row_w, slot_row_h, 0, 0}
-		new_row.default_background = colors.surface
-		new_row.border_color = colors.border
-
-		new_row:_refresh()
-
-		new_row.on_press = function()
-			if storage:create_slot(new_index) then
-				self.selected_slot_idx = new_index
+			for i, key in ipairs({"LEVEL_MODE_HEROIC", "LEVEL_MODE_IRON"}) do
+				local stat_x = badge_columns[i + 1]
+				local stat_label = label(card, stat_x, unit * 6.23, stat_w - unit * 0.9, unit * 1.28, _(key), unit * 0.7)
+				stat_label.font_name = "sans"
+				labels[#labels + 1] = stat_label
+				labels[#labels + 1] = label(card, stat_x + unit * 1.3, unit * 7.43, stat_w - unit * 1.75, unit * 1.48, tostring(i == 1 and heroic or iron), unit * 0.9, true)
 			end
 
-			rebuild_slots()
-		end
+			for _, child in ipairs(labels) do
+				child.propagate_on_click = true
+				child.propagate_on_down = true
+				child.propagate_on_up = true
+			end
 
-		slot_list:add_row(new_row)
+			button(card, card_w - pad - menu_size, pad, menu_size, menu_size, "", action_icons.more, menu_size / 4, function()
+				local layer = KView:new(window.size)
+				local menu_w, item_h = unit * 9, unit * 2.2
+				local menu_gap = gap * 0.35
+				local menu_h = (item_h + menu_gap) * 2 + menu_gap
+				local y = slot_list.pos.y + card.parent.pos.y + slot_list.scroll_origin_y + pad
+				local menu_x = root.pos.x + slot_list.pos.x + card.pos.x + card_w - pad - menu_w
+				local menu_y = y + menu_size + gap * 0.25
+				if menu_y + menu_h > sh - gap then
+					menu_y = y - menu_h - gap * 0.25
+				end
+
+				layer.id = "slot_actions"
+				layer.on_click = close_overlay
+				layer.propagate_on_enter = false
+				layer.propagate_on_scroll = false
+				window:add_child(layer)
+				components.clear_hover(window)
+				window:focus_view(nil)
+				self._slot_overlay = layer
+
+				local function rename_slot()
+					close_overlay()
+					local dialog = components.confirm_dialog(window, window, {
+						title = _("LAUNCHER_SLOT_RENAME"),
+						input_text = name,
+						lines = {""},
+						buttons = {{
+							text = _("PLUGIN_MGR_BTN_SAVE"),
+							on_press = function(dialog)
+								local display_name = string.trim(dialog._input:get_text())
+								if display_name == "" then
+									dialog._message.text = _("LAUNCHER_SLOT_RENAME_REQUIRED")
+									dialog._input:set_focused(true)
+									return
+								end
+
+								local path = storage:get_slot_dir(index) .. "/" .. storage.SLOT_META_FILE
+								local meta = storage:load_lua(path, true)
+								if meta then
+									local updated = table.clone(meta)
+									updated.display_name = display_name
+
+									if storage:write_lua(path, updated) then
+										if self.runtime and index == storage.active_slot_idx then
+											self.map.user_data.display_name = display_name
+										end
+
+										close_overlay()
+										rebuild_slots()
+										return
+									end
+								end
+
+								dialog._message.text = _("LAUNCHER_WRITE_FAILED")
+							end
+						}}
+					}, close_overlay)
+					dialog._input.on_change = function()
+						dialog._message.text = ""
+					end
+					self._slot_overlay = dialog
+				end
+
+				local function delete_slot()
+					close_overlay()
+					self._slot_overlay = components.confirm_dialog(window, window, {
+						title = _("LAUNCHER_SLOT_DELETE"),
+						lines = {name, string.format(_("LAUNCHER_SLOT_DELETE_PROMPT"), stars, total_stars)},
+						buttons = {{
+							text = _("LAUNCHER_SLOT_DELETE_CONFIRM"),
+							on_press = function(dialog)
+								if not storage:delete_slot(index) then
+									dialog._message.text = string.format(_("LAUNCHER_SLOT_DELETE_FAILED"), name)
+									return
+								end
+
+								close_overlay()
+								self.map_dirty = self.map_dirty or index == storage.active_slot_idx
+								if self.selected_slot_idx == index then
+									self.selected_slot_idx = nil
+								end
+
+								rebuild_slots()
+								if self.saved_slot_idx == index then
+									self.saved_slot_idx = indices[1] or 1
+								end
+							end
+						}}
+					}, close_overlay)
+				end
+
+				local menu = components.create_dropdown(layer, {
+					width = menu_w,
+					height = menu_h,
+					x = menu_x,
+					y = math.max(gap, menu_y),
+					pad = menu_gap,
+					gap = menu_gap,
+					btn_h = item_h,
+					options = {{
+						label = "LAUNCHER_SLOT_RENAME",
+						on_select = rename_slot
+					}, {
+						label = "LAUNCHER_SLOT_DELETE",
+						on_select = delete_slot,
+						foreground = {255, 154, 156, 255}
+					}}
+				})
+				menu.hidden = false
+			end)
+			grid_row:add_child(card)
+		end
 
 		slot_list.scroll_origin_y = math.max(scroll, math.min(0, slot_list.size.y - slot_list._bottom_y))
 	end
 
-	rebuild_slots()
+	self._resize_slots = function()
+		local next_columns = slot_row_w * window.scale.x >= unit * 36 and 2 or 1
+
+		if columns ~= next_columns then
+			if self._slot_overlay and self._slot_overlay.id == "slot_actions" then
+				close_overlay()
+			end
+			columns = next_columns
+			rebuild_slots()
+		end
+	end
+	self._resize_slots()
 end
 
 function screen:init(params, recovery, done_callback, map, page)
@@ -1672,7 +1809,6 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.discard_settings = false
 	self.changed_locale = false
 	self.map_dirty = false
-	self._slot_delete_confirm = nil
 	self.old_font_scale = GGLabel.static.font_scale
 	self.old_ref_h = GGLabel.static.ref_h
 
@@ -1755,6 +1891,7 @@ function screen:destroy()
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
 	self.action_status, self.launch_button, self.quit_button, self.page = nil, nil, nil, nil
 	self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
+	self._slot_overlay, self._resize_slots = nil, nil
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
 end
@@ -1892,7 +2029,7 @@ function screen:update(dt)
 	self.window.timer:update(dt)
 
 	local view = self.overlays[self.page]
-	local blocked = (self._config_confirm and not self._config_confirm.hidden) or (self.numeric_keyboard and not self.numeric_keyboard.hidden) or (view and view.has_secondary_view and view:has_secondary_view()) or (self.page == "plugins" and self.plugin_manager:task_running())
+	local blocked = self._slot_overlay or (self._config_confirm and not self._config_confirm.hidden) or (self.numeric_keyboard and not self.numeric_keyboard.hidden) or (view and view.has_secondary_view and view:has_secondary_view()) or (self.page == "plugins" and self.plugin_manager:task_running())
 	local enabled = not blocked
 
 	if self.launch_button.enabled ~= enabled then
@@ -1950,6 +2087,15 @@ function screen:draw()
 end
 
 function screen:keypressed(key, isrepeat)
+	if self._slot_overlay then
+		if key == "escape" and not isrepeat then
+			self:close_slot_overlay()
+		elseif key ~= "tab" and self.window.responder then
+			self.window:keypressed(key, isrepeat)
+		end
+		return
+	end
+
 	if self._config_confirm and not self._config_confirm.hidden then
 		if key == "escape" and not isrepeat then
 			self._config_confirm.hidden = true

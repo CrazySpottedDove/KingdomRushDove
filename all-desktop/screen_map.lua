@@ -17,7 +17,6 @@ local HEROES = require("heroes.registry")
 local SPELLS = require("spell_system")
 local GENS = require("generations.registry")
 local LU = require("level_utils")
-local WAVE_DB = require("wave_db")
 local V = require("lib.klua.vector")
 local v = V.v
 local km = require("lib.klua.macros")
@@ -3476,24 +3475,6 @@ local function add_level_rules(parent, level_data, y)
 	parent:add_child(hero_label)
 end
 
---- 判定某关卡模式是否有独立的波次文件（.lua 或 .tsv）。
---- 后缀统一取自 wave_db，新增模式只需在 wave_db.mode_suffixes 注册即可。
-local function has_mode_wave_file(gen, gen_id, level_num, mode)
-	local suffix = WAVE_DB:mode_suffix(mode)
-
-	if not suffix then
-		return false
-	end
-
-	local base = "data/waves/" .. GENS:level_file(gen_id, level_num) .. "_waves_" .. suffix
-	local store = {
-		gen_id = gen_id,
-		level_root = gen and gen.resource_root
-	}
-
-	return LU.find_level_path(store, base .. ".lua") ~= nil or LU.find_level_path(store, base .. ".tsv") ~= nil
-end
-
 local function add_level_tab(parent, mode, tab_cfg, y, stars, available)
 	local x = 1105
 	local fmt = "levelSelect_Mode_notxt_00%02i"
@@ -3877,7 +3858,10 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 		local available = true
 
 		if cfg.requires_wave_file then
-			available = has_mode_wave_file(self.gen, gen_id, level_num, mode)
+			available = LU.has_mode_wave_file({
+				gen_id = gen_id,
+				level_root = self.gen.resource_root
+			}, GENS:level_file(gen_id, level_num), mode)
 		end
 		local page = KView:new()
 
