@@ -496,28 +496,63 @@ function ButtonStrip:update(dt)
 	end
 end
 
-local BooleanSwitch = class("BooleanSwitch", KView)
+local SWITCH_ASPECT = 1.85
+local SWITCH_TEXTURE_SIZE = 64
+local SWITCH_TEXTURE_HEIGHT = SWITCH_TEXTURE_SIZE * 7 / 8
+local switch_images = {}
 
-function BooleanSwitch:initialize(height, value)
-	local scaled_height = height * 1.2
-	KView.initialize(self, V.v(scaled_height * 1.85, scaled_height))
+for state, color in ipairs({{0.12, 0.52, 0.37}, {185 / 255, 50 / 255, 45 / 255}}) do
+	local width = SWITCH_TEXTURE_SIZE * 2
+	local radius = SWITCH_TEXTURE_HEIGHT / 2
+	local end_center = radius * (SWITCH_ASPECT - 1)
+	local data = love.image.newImageData(width, SWITCH_TEXTURE_SIZE)
+	data:mapPixel(function(x, y)
+		local dx = x + 0.5 - width / 2
+		local dy = y + 0.5 - SWITCH_TEXTURE_SIZE / 2
+		local track_x = math.max(0, math.abs(dx) - end_center)
+		local track_alpha = km.clamp(0, 1, radius + 0.5 - math.sqrt(track_x * track_x + dy * dy))
+		local dot_x = dx - end_center
+		local dot_alpha = km.clamp(0, 1, radius * 0.72 + 0.5 - math.sqrt(dot_x * dot_x + dy * dy))
+		return color[1] + (0.95 - color[1]) * dot_alpha, color[2] + (0.97 - color[2]) * dot_alpha, color[3] + (0.99 - color[3]) * dot_alpha, track_alpha
+	end)
+	local img = G.newImage(data, {
+		mipmaps = true
+	})
+	img:setFilter("linear", "linear")
+	img:setMipmapFilter("linear")
+	switch_images[state] = img
+end
+
+local BooleanSwitch = class("BooleanSwitch", KView)
+BooleanSwitch.static.height_scale = 1.2
+
+function BooleanSwitch:initialize(height, value, on_change)
+	local scaled_height = height * BooleanSwitch.height_scale
+	KView.initialize(self, V.v(scaled_height * SWITCH_ASPECT, scaled_height))
 	self.value = value
 	self.propagate_on_click = true
 	self.propagate_on_down = true
 	self.propagate_on_up = true
+	if on_change then
+		self.colors.focused_outline = {116, 192, 252, 255}
+		self.on_click = function(view, button, x, y, istouch, moved)
+			if moved then
+				return
+			end
+			S:queue("GUIButtonCommon")
+			view.value = not view.value
+			on_change(view.value)
+		end
+		self.on_keypressed = PluginActionButton.on_keypressed
+	end
 end
 
 function BooleanSwitch:_draw_self()
 	local r, g, b, a = G.getColor()
-	local radius = self.size.y / 2
-	if self.value then
-		G.setColor(0.12, 0.52, 0.37, a)
-	else
-		G.setColor(185 / 255, 50 / 255, 45 / 255, a)
-	end
-	G.rectangle("fill", 0, 0, self.size.x, self.size.y, radius, radius)
-	G.setColor(0.95, 0.97, 0.99, a)
-	G.circle("fill", self.value and self.size.x - radius or radius, radius, radius * 0.72)
+	local scale = self.size.y / SWITCH_TEXTURE_HEIGHT
+	local draw_scale_x = self.value and scale or -scale
+	G.setColor(1, 1, 1, a)
+	G.draw(switch_images[self.value and 1 or 2], self.size.x / 2, self.size.y / 2, 0, draw_scale_x, scale, SWITCH_TEXTURE_SIZE, SWITCH_TEXTURE_SIZE / 2)
 	G.setColor(r, g, b, a)
 end
 
@@ -648,7 +683,6 @@ function PluginToggleButton:initialize(initial_value, size, label_font)
 		args = {"fill", 0, 0, w, h, 9, 9}
 	}
 	self.value = initial_value ~= false
-	self.status_colors = false
 	self._hover = false
 	self.colors.focused_outline = {116, 192, 252, 255}
 	self.propagate_on_down = true
@@ -676,14 +710,7 @@ function PluginToggleButton:set_value(v)
 end
 
 function PluginToggleButton:_refresh()
-	if self.status_colors then
-		if self.value then
-			self.colors.background = self._hover and {58, 194, 102, 255} or {35, 148, 68, 255}
-		else
-			self.colors.background = self._hover and {214, 82, 74, 255} or {158, 46, 42, 255}
-		end
-		self._label.colors.text = {255, 255, 255, 255}
-	elseif self.value then
+	if self.value then
 		self.colors.background = self._hover and {48, 105, 151, 255} or {34, 75, 112, 255}
 		self._label.colors.text = {215, 238, 255, 255}
 	else
@@ -723,10 +750,11 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 -- PluginCard：插件管理器 / 商店的卡片视图
 -- ─────────────────────────────────────────────
 local CARD_PAD = 12
+local CARD_CONTENT_H = 112
 PluginCard = class("PluginCard", KView)
 
-function PluginCard.get_body_h()
-	return 148
+function PluginCard.get_body_h(wide)
+	return wide and CARD_CONTENT_H or CARD_CONTENT_H + 3 * CARD_PAD
 end
 
 local function open_plugin_config(opts)
@@ -838,11 +866,30 @@ local function fit_card_text(label, text, line_count)
 	label.text = table.concat(lines, "\n", 1, math.min(line_count, #lines))
 end
 
-function PluginCard:initialize(opts, w)
+function PluginCard:initialize(opts, w, wide)
 	local rs = GGLabel.static.ref_h / REF_H
-	local cover_h = opts.cover_h or 0
-	local h = PluginCard.get_body_h() * rs + cover_h
+	local body_y = opts.cover_h
+	local h = PluginCard.get_body_h(wide) * rs + body_y
 	local pad = CARD_PAD * rs
+	local cover_h = opts.side_cover and h - 2 * pad or body_y
+	local cover_w = opts.side_cover and math.min(cover_h * 16 / 9, w / 4) or w
+	local text_x = opts.side_cover and cover_w + 2 * pad or pad
+	local actions = {}
+	if opts.show_toggle and opts.plugin_data.has_plugin_config then
+		actions[#actions + 1] = {
+			text = _("PLUGIN_MGR_BTN_CONFIGURE"),
+			on_press = function()
+				open_plugin_config(opts)
+			end
+		}
+	end
+	for _, action in ipairs(opts.actions or {}) do
+		actions[#actions + 1] = action
+	end
+	local has_controls = opts.show_toggle or #actions > 0
+	local side_controls = wide and has_controls
+	local controls_x = w * 2 / 3
+	local text_right = (side_controls and controls_x or w) - pad
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
 	self._base_bg = opts.bg_color or {37, 38, 43, 255}
@@ -866,7 +913,10 @@ function PluginCard:initialize(opts, w)
 	end
 
 	if cover_h > 0 then
-		local cover = KView:new(V.v(w, cover_h))
+		local cover = KView:new(V.v(cover_w, cover_h))
+		if opts.side_cover then
+			cover.pos = V.v(pad, pad)
+		end
 		cover.propagate_on_click = true
 		cover.propagate_on_down = true
 		cover.propagate_on_up = true
@@ -877,34 +927,43 @@ function PluginCard:initialize(opts, w)
 			local image = local_image or ((not opts.cover_key or local_image == false) and opts.cover_cache[opts.cover_remote_key])
 			if image then
 				local iw, ih = image:getDimensions()
-				local scale = math.max(w / iw, cover_h / ih)
-				local crop_w, crop_h = w / scale, cover_h / scale
-				view.quad:setViewport((iw - crop_w) / 2, (ih - crop_h) / 2, crop_w, crop_h, iw, ih)
 				G.setColor(1, 1, 1)
-				G.draw(image, view.quad, 0, 0, 0, scale)
+				if opts.side_cover then
+					local scale = math.min(cover_w / iw, cover_h / ih)
+					G.draw(image, (cover_w - iw * scale) / 2, (cover_h - ih * scale) / 2, 0, scale)
+				else
+					local scale = math.max(cover_w / iw, cover_h / ih)
+					local crop_w, crop_h = cover_w / scale, cover_h / scale
+					view.quad:setViewport((iw - crop_w) / 2, (ih - crop_h) / 2, crop_w, crop_h, iw, ih)
+					G.draw(image, view.quad, 0, 0, 0, scale)
+				end
 			else
-				local x, y = w / 2, cover_h / 2
-				local d = math.min(w, cover_h) / 11
+				local x, y = cover_w / 2, cover_h / 2
+				local d = math.min(cover_w, cover_h) / 11
 				G.setColor_old({104, 110, 121, 255})
 				G.rectangle("line", x - d, y - d * 0.72, d * 2, d * 1.44, d / 5)
 				G.line(x - d * 0.75, y + d * 0.39, x - d * 0.28, y - d * 0.14, x + d * 0.08, y + d * 0.21, x + d * 0.41, y - d * 0.11, x + d * 0.75, y + d * 0.39)
 				G.circle("fill", x + d * 0.45, y - d * 0.38, d / 10)
 			end
-			local radius = 10 * rs
-			G.setColor_old({26, 27, 30, 255})
-			for side = 1, -1, -2 do
-				local edge = side == 1 and 0 or w
-				local corner = side * radius
-				G.polygon("fill", edge, 0, edge, radius, edge + corner * 0.134, radius / 2, edge + corner * 0.293, radius * 0.293, edge + corner / 2, radius * 0.134, edge + corner, 0)
+			if not opts.side_cover then
+				local radius = 10 * rs
+				G.setColor_old({26, 27, 30, 255})
+				for side = 1, -1, -2 do
+					local edge = side == 1 and 0 or cover_w
+					local corner = side * radius
+					G.polygon("fill", edge, 0, edge, radius, edge + corner * 0.134, radius / 2, edge + corner * 0.293, radius * 0.293, edge + corner / 2, radius * 0.134, edge + corner, 0)
+				end
 			end
 		end
-		cover.quad = G.newQuad(0, 0, 1, 1, 1, 1)
+		if not opts.side_cover then
+			cover.quad = G.newQuad(0, 0, 1, 1, 1, 1)
+		end
 		self.cover = cover
 		self:add_child(cover)
 	end
 
 	local accent = KView:new(V.v(3 * rs, 15 * rs))
-	accent.pos = V.v(pad, cover_h + 92 * rs)
+	accent.pos = V.v(text_x, body_y + 92 * rs)
 	accent.hidden = not opts.accent_state
 	if opts.accent_state == "on" then
 		accent.colors.background = {55, 185, 80, 235}
@@ -918,15 +977,16 @@ function PluginCard:initialize(opts, w)
 
 	local small_font = F:f("sans", 12 * GGLabel.static.font_scale * rs)
 	local right = table.concat({opts.version or "", opts.package_size or ""}, "  "):match("^%s*(.-)%s*$")
-	local right_w = math.min((w - 2 * pad) * 0.45, small_font:getWidth(right) / GGLabel.static.font_scale + pad / 2)
-	local name_lbl = PluginLabel:new(V.v(w - 2 * pad - (right ~= "" and right_w or 0), 23 * rs))
+	local text_w = text_right - text_x
+	local right_w = math.min(text_w * 0.45, small_font:getWidth(right) / GGLabel.static.font_scale + pad / 2)
+	local name_lbl = PluginLabel:new(V.v(text_w - (right ~= "" and right_w or 0), 23 * rs))
 	name_lbl.font_name = "sans_bold"
 	name_lbl.font_size = 16 * rs
 	name_lbl.text_align = "left"
 	name_lbl.vertical_align = "middle"
 	name_lbl.colors.text = {242, 247, 252, 255}
 	fit_card_text(name_lbl, utf8_util.sanitize(opts.title or "?"), 1)
-	name_lbl.pos = V.v(pad, cover_h + 8 * rs)
+	name_lbl.pos = V.v(text_x, body_y + 8 * rs)
 	name_lbl.propagate_on_click = true
 	self:add_child(name_lbl)
 
@@ -937,14 +997,14 @@ function PluginCard:initialize(opts, w)
 		detail_lbl.text_align = "right"
 		detail_lbl.vertical_align = "middle"
 		detail_lbl.colors.text = {144, 146, 150, 255}
-		detail_lbl.pos = V.v(w - pad - right_w, cover_h + 8 * rs)
+		detail_lbl.pos = V.v(text_right - right_w, body_y + 8 * rs)
 		detail_lbl.propagate_on_click = true
 		fit_card_text(detail_lbl, right, 1)
 		self:add_child(detail_lbl)
 	end
 
 	local meta_h = 17 * rs
-	local meta_x, meta_y = pad, cover_h + 32 * rs
+	local meta_x, meta_y = text_x, body_y + 32 * rs
 
 	if opts.category then
 		local category = opts.category
@@ -952,7 +1012,7 @@ function PluginCard:initialize(opts, w)
 		local radius = meta_h / 4
 		local icon_inset = meta_h / 10
 
-		chip.pos = V.v(pad, meta_y)
+		chip.pos = V.v(text_x, meta_y)
 		chip.colors.background = category.badge_color
 		chip.shape = {
 			name = "rectangle",
@@ -967,10 +1027,10 @@ function PluginCard:initialize(opts, w)
 		end
 
 		self:add_child(chip)
-		meta_x = pad + meta_h + pad / 3
+		meta_x = text_x + meta_h + pad / 3
 	end
 
-	local meta_lbl = PluginLabel:new(V.v(w - meta_x - pad, meta_h))
+	local meta_lbl = PluginLabel:new(V.v(text_right - meta_x, meta_h))
 	meta_lbl.font_name = "sans"
 	meta_lbl.font_size = 12 * rs
 	meta_lbl.text_align = "left"
@@ -981,7 +1041,7 @@ function PluginCard:initialize(opts, w)
 	meta_lbl.propagate_on_click = true
 	self:add_child(meta_lbl)
 
-	local desc_lbl = PluginLabel:new(V.v(w - 2 * pad, 36 * rs))
+	local desc_lbl = PluginLabel:new(V.v(text_w, 36 * rs))
 	desc_lbl.font_name = "sans"
 	desc_lbl.font_size = 13 * rs
 	desc_lbl.text_align = "left"
@@ -989,12 +1049,12 @@ function PluginCard:initialize(opts, w)
 	desc_lbl.colors.text = {193, 194, 197, 255}
 	desc_lbl.line_height = 1.2
 	fit_card_text(desc_lbl, utf8_util.safe_label_desc(opts.desc or ""), 2)
-	desc_lbl.pos = V.v(pad, cover_h + 50 * rs)
+	desc_lbl.pos = V.v(text_x, body_y + 50 * rs)
 	desc_lbl.propagate_on_click = true
 	self:add_child(desc_lbl)
 
-	local status_indent = accent.hidden and pad or pad + 6 * rs
-	local status_lbl = PluginLabel:new(V.v(w - pad - status_indent, 16 * rs))
+	local status_indent = accent.hidden and text_x or text_x + 6 * rs
+	local status_lbl = PluginLabel:new(V.v(text_right - status_indent, 16 * rs))
 	status_lbl.font_name = "sans"
 	status_lbl.font_size = 12 * rs
 	status_lbl.text_align = "left"
@@ -1002,76 +1062,59 @@ function PluginCard:initialize(opts, w)
 	status_lbl.colors.text = {144, 146, 150, 255}
 	local status = opts.status and opts.status ~= "" and opts.status or opts.activity or ""
 	fit_card_text(status_lbl, utf8_util.sanitize(status), 1)
-	status_lbl.pos = V.v(status_indent, cover_h + 91 * rs)
+	status_lbl.pos = V.v(status_indent, body_y + 91 * rs)
 	status_lbl.propagate_on_click = true
 	self:add_child(status_lbl)
 
-	local actions = {}
-	if opts.show_toggle and opts.plugin_data.has_plugin_config then
-		actions[#actions + 1] = {
-			text = _("PLUGIN_MGR_BTN_CONFIGURE"),
-			on_press = function()
-				open_plugin_config(opts)
+	local footer_y = body_y + CARD_CONTENT_H * rs
+	if not wide then
+		local width = w - 2 * rs
+		local controls_h = has_controls and h - footer_y - rs or rs
+		local controls = KView:new(V.v(width, controls_h))
+		controls.pos = V.v(rs, footer_y)
+		controls.colors.background = {55, 58, 64, 255}
+		controls.propagate_on_click = true
+		controls.propagate_on_down = true
+		controls.propagate_on_up = true
+		if has_controls then
+			local radius = self.shape.args[6] - rs
+			local vertices = {0, 0, width, 0}
+			for side = 0, 1 do
+				local center_x = side == 0 and width - radius or radius
+				for segment = 0, 6 do
+					local angle = (side + segment / 6) * math.pi / 2
+					vertices[#vertices + 1] = center_x + math.cos(angle) * radius
+					vertices[#vertices + 1] = controls_h - radius + math.sin(angle) * radius
+				end
 			end
-		}
-	end
-	for _, action in ipairs(opts.actions or {}) do
-		actions[#actions + 1] = action
-	end
-
-	local has_controls = opts.show_toggle or #actions > 0
-	local footer_y = cover_h + 112 * rs
-	local footer_h = has_controls and h - footer_y - rs or rs
-	local footer = KView:new(V.v(w - 2 * rs, footer_h))
-	footer.pos = V.v(rs, footer_y)
-	footer.colors.background = {55, 58, 64, 255}
-	footer.propagate_on_click = true
-	footer.propagate_on_down = true
-	footer.propagate_on_up = true
-	if has_controls then
-		local width = footer.size.x
-		local radius = self.shape.args[6] - rs
-		local vertices = {0, 0, width, 0}
-		for side = 0, 1 do
-			local center_x = side == 0 and width - radius or radius
-			for segment = 0, 6 do
-				local angle = (side + segment / 6) * math.pi / 2
-				vertices[#vertices + 1] = center_x + math.cos(angle) * radius
-				vertices[#vertices + 1] = footer_h - radius + math.sin(angle) * radius
-			end
+			controls.shape = {
+				name = "polygon",
+				args = {"fill", vertices}
+			}
 		end
-		footer.shape = {
-			name = "polygon",
-			args = {"fill", vertices}
-		}
+		self:add_child(controls)
 	end
-	self:add_child(footer)
 
-	local action_h = 21 * rs
-	local action_y = cover_h + 119 * rs
-	local action_right = w - pad
 	local action_gap = pad / 3
+	local action_h = side_controls and pad * 3 or 21 * rs
+	local action_left = side_controls and controls_x + pad / 2 or pad
+	local action_right = w - pad
+	local action_y = side_controls and h - action_h - pad - action_gap or footer_y + 7 * rs
+	local track_h = side_controls and pad / 2 or h - action_y - action_h - action_gap / 2 - rs
 	if opts.show_toggle then
-		local toggle = BooleanSwitch:new(action_h, opts.enabled ~= false)
-		toggle.colors.focused_outline = {116, 192, 252, 255}
+		local toggle = BooleanSwitch:new(side_controls and action_h * 0.75 or action_h, opts.enabled ~= false, opts.on_toggle)
 		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
-		toggle.pos = V.v(action_right - toggle.size.x, action_y + (action_h - toggle.size.y) / 2)
-		action_right = toggle.pos.x - action_gap
-		toggle.on_click = function(view, button, x, y, istouch, moved)
-			if moved then
-				return
-			end
-			S:queue("GUIButtonCommon")
-			view.value = not view.value
-			opts.on_toggle(view.value)
+		if side_controls then
+			toggle.pos = V.v(action_right - toggle.size.x, pad)
+		else
+			toggle.pos = V.v(action_right - toggle.size.x, action_y + (action_h - toggle.size.y) / 2)
+			action_right = toggle.pos.x - action_gap
 		end
-		toggle.on_keypressed = PluginActionButton.on_keypressed
 		self:add_child(toggle)
 	end
 
 	if #actions > 0 then
-		local track_h = h - action_y - action_h - action_gap / 2 - rs
-		local strip = ButtonStrip:new(action_right - pad, action_h, action_gap, actions, "text", track_h, function(btn, action)
+		local strip = ButtonStrip:new(action_right - action_left, action_h, action_gap, actions, "text", track_h, function(btn, action)
 			btn.default_background = {37, 38, 43, 255}
 			btn.hover_background = {44, 58, 75, 255}
 			btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
@@ -1080,7 +1123,7 @@ function PluginCard:initialize(opts, w)
 			btn:set_enabled(action.enabled ~= false)
 			btn.on_press = action.on_press
 		end)
-		strip.pos = V.v(pad, action_y)
+		strip.pos = V.v(action_left, action_y)
 		self:add_child(strip)
 	end
 

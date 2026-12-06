@@ -79,5 +79,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 优化插件卡片的下栏绘制"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 调整插件卡片为左右布局"
 	}
 }

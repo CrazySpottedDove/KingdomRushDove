@@ -231,7 +231,6 @@ function screen:resize()
 		self.window.origin = V.v(x + (safe_w - size.x * scale) / 2, y + (safe_h - size.y * scale) / 2)
 	else
 		self.window = KWindow:new(V.v(safe_w / scale, safe_h / scale))
-		self.window.launcher_wide_layout = safe_w * 9 > safe_h * 16
 		self.window.scale = V.v(scale, scale)
 		self.window.origin = V.v(x, y)
 		self.window.timer = timer()

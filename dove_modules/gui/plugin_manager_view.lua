@@ -661,18 +661,20 @@ local function add_card_grid(view, opts_list, with_covers)
 	local rs = GGLabel.static.ref_h / REF_H
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local card_gap = unit * 0.75
-	local min_w = unit * 13.5 / math.min(1, GGLabel.static.font_scale)
-	local card_h = PluginCard.get_body_h() * rs
 	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
+	local wide_min_w = unit * 27
+	local wide = list_w >= 2 * wide_min_w + card_gap
+	local min_w = wide and wide_min_w or unit * 13.5 / math.min(1, GGLabel.static.font_scale)
+	local card_h = PluginCard.get_body_h(wide) * rs
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
 
 	local card_w = (list_w - (cols - 1) * card_gap) / cols
-	local cover_h = with_covers and card_w * 9 / 16 or 0
+	local cover_h = with_covers and not wide and card_w * 9 / 16 or 0
 
 	for first = 1, #opts_list, cols do
 		local row = KView:new(V.v(list_w, card_h + cover_h))
 
-		row.cover_h = cover_h
+		row.cover_bottom = wide and with_covers and card_h or cover_h
 		row.propagate_on_down = true
 		row.propagate_on_up = true
 		row.propagate_on_touch_down = true
@@ -686,13 +688,14 @@ local function add_card_grid(view, opts_list, with_covers)
 				local opts = opts_list[index]
 
 				opts.cover_h = cover_h
+				opts.side_cover = wide and with_covers
 				opts.cover_cache = view._cover_cache
 
 				if opts.cover_url then
 					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
 				end
 
-				local card = PluginCard:new(opts, card_w)
+				local card = PluginCard:new(opts, card_w, wide)
 
 				card.pos = V.v((index - first) * (card_w + card_gap), 0)
 
@@ -884,7 +887,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local pager_page_w = unit * 4
 	local hint_h = unit * 1.3
 	local header_h = header_btn_h
-	local global_toggle_h = header_btn_h
 	local row1_y = inset
 	local row2_y = row1_y + header_h + gap
 	local status_y = row2_y + header_btn_h + gap
@@ -896,15 +898,18 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local category_pad = gap
 	local sidebar_w = km.clamp(unit * 7, unit * 11, panel_w * 0.15)
 
-	sidebar_w = (sidebar_w - 2 * category_pad) * 0.8 + 2 * category_pad
+	sidebar_w = ((sidebar_w - 2 * category_pad) * 0.8 + 2 * category_pad) * 0.9
 
 	local sidebar_x = gap
 	local search_x = sidebar_x + sidebar_w + gap
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
 	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
-	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - gap * 7) / (5 + 11 + 10 + 7 + 8 + 10 + 9))
-	local global_toggle_w = toolbar_unit * 5
+	self.global_toggle = components.BooleanSwitch:new(header_btn_h / components.BooleanSwitch.height_scale, false, function()
+		self._unsaved_changes = self:_check_unsaved()
+		self:_render_current_list()
+	end)
+	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - self.global_toggle.size.x - gap * 7) / (11 + 10 + 7 + 8 + 10 + 9))
 	local mode_btn_w = toolbar_unit * 11
 	local scope_btn_w = toolbar_unit * 10
 	local w_refresh = toolbar_unit * 7
@@ -914,7 +919,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local dl_x = panel_w - inset - dl_w
 	local cover_btn_x = dl_x - gap - cover_btn_w
 	local toggle_x = title_x + title_w + gap
-	local mode_x = toggle_x + global_toggle_w + gap
+	local mode_x = toggle_x + self.global_toggle.size.x + gap
 	local scope_x = mode_x + mode_btn_w + gap
 	local w_my_plugins = unit * 8
 	local w_uninstalled = unit * 9
@@ -1068,15 +1073,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.back:add_child(header)
 
 	self.header_title = header
-	self.global_toggle = PluginToggleButton:new(false, V.v(global_toggle_w, global_toggle_h), 13)
-	self.global_toggle.status_colors = true
 	self.global_toggle.pos = V.v(toggle_x, row1_y)
 	self.global_toggle.hint = _("LAUNCHER_HINT_PLUGIN_MASTER")
-	self.global_toggle.on_change = function(_, v)
-		self._unsaved_changes = self:_check_unsaved()
-
-		self:_render_current_list()
-	end
 
 	self.back:add_child(self.global_toggle)
 
@@ -3911,14 +3909,7 @@ function PluginManagerView:show()
 	-- 从磁盘读取初始状态，但仅在此处（后续 _reload_local_plugins 不会覆盖用户未保存的修改）
 	self:_reload_local_plugins()
 
-	local cfg = plugin_paths.load_main_config()
-	local saved_cb = self.global_toggle.on_change
-
-	self.global_toggle.on_change = nil
-
-	self.global_toggle:set_value(cfg.enabled)
-
-	self.global_toggle.on_change = saved_cb
+	self.global_toggle.value = plugin_paths.load_main_config().enabled
 
 	-- 本地分组：从磁盘读取（只刷新分组数据，不覆盖未保存的插件开关）
 	self:_reload_local_packs()
@@ -4365,7 +4356,7 @@ function PluginManagerView:_update_covers()
 			break
 		end
 
-		if row.cover_h and row.cover_h > 0 and y + row.cover_h > top then
+		if row.cover_bottom and row.cover_bottom > 0 and y + row.cover_bottom > top then
 			for _, card in ipairs(row.children) do
 				local opts = card.opts
 				local key, remote_key = opts.cover_key, opts.cover_remote_key
