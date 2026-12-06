@@ -109,5 +109,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 在存档界面显示防御塔和敌人图鉴的解锁进度"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 优化更新日志UI"
 	}
 }
