@@ -69,5 +69,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "refactor: 移除IS_TOUCH_UI"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "feat: 调整EditablePanelView的默认大小"
 	}
 }

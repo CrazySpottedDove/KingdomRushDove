@@ -3,7 +3,6 @@ local class = require("middleclass")
 local V = require("lib.klua.vector")
 local S = require("sound_db")
 local storage = require("all.storage")
-local editable_panel_view = require("dove_modules.gui.editable_panel_view")
 local plugin_paths = require("plugin_paths")
 local km = require("lib.klua.macros")
 local F = require("lib.klove.font_db")
@@ -242,6 +241,10 @@ end
 -- ─────────────────────────────────────────────
 PluginActionButton = class("PluginActionButton", KButtonNoText)
 
+function PluginActionButton.static.footer_size(unit, wide_layout)
+	return V.v(unit * 10, unit * (wide_layout and 2.9 or 2.25))
+end
+
 function PluginActionButton:initialize(text, size)
 	local rs = GGLabel.static.ref_h / REF_H
 	local w = size and size.x or 110
@@ -335,6 +338,62 @@ function PluginActionButton:on_keypressed(key, isrepeat)
 		self:on_click()
 		return true
 	end
+end
+
+local function add_panel_header(owner, panel, title, wide_layout, closable)
+	local rs = GGLabel.static.ref_h / REF_H
+	local width = panel.size.x
+	local base_height = (wide_layout and 58 or 44) * rs
+	local size_scale = 1.2
+	local height = base_height * size_scale
+	local close_h = wide_layout and 44 * rs or base_height * 0.7
+	local close_w = close_h * 1.6 * size_scale
+	local close_x = width - (wide_layout and 48 or 24) * rs - (close_w - close_h) / 2
+	local title_x = 20 * rs
+	local title_right = closable and close_x - close_w / 2 - base_height / 4 or width - title_x
+	local surface = {37, 38, 43, 255}
+	local border = {55, 58, 64, 255}
+	local header = KView:new(V.v(width, height))
+	local divider = KView:new(V.v(width, rs))
+	local label = PluginLabel:new(V.v(title_right - title_x, height))
+
+	header.colors.background = surface
+	divider.colors.background = border
+	divider.pos.y = height - rs
+	header:add_child(divider)
+
+	label.pos.x = title_x
+	label.font_name = "sans_bold"
+	label.font_size = 18 * rs
+	label.text_align = "left"
+	label.vertical_align = "middle"
+	label.colors.text = {242, 247, 252, 255}
+	label.text = title
+	label.fit_lines = 1
+	label.fit_size = true
+	header:add_child(label)
+
+	if closable then
+		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale))
+
+		close._label.font_size = (wide_layout and 20 or 13) * rs
+		close.hint = _("LAUNCHER_CLOSE")
+		close.default_background = {43, 47, 54, 255}
+		close.hover_background = {58, 77, 98, 255}
+		close.foreground = {193, 194, 197, 255}
+		close.border_color = border
+		close:_refresh()
+		close.pos = V.v(close_x, height / 2)
+		close:set_anchor_to_center()
+		close.on_press = function()
+			owner:hide()
+		end
+		header:add_child(close)
+	end
+
+	panel:add_child(header)
+
+	return header
 end
 
 PluginSegmentedButton = class("PluginSegmentedButton", KView)
@@ -530,7 +589,8 @@ local function open_plugin_config(opts)
 		controller:add_child(keyboard)
 		manager._keyboard = keyboard
 	end
-	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil)
+	local editable_panel_view = require("dove_modules.gui.editable_panel_view")
+	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil, true)
 	config_view._config_path = config_path
 	function config_view:load()
 		local data = table.clone(read_current_config() or config)
@@ -1085,5 +1145,6 @@ function PluginSearchBox:update(dt)
 end
 
 return {
+	add_panel_header = add_panel_header,
 	draw_category_icon = draw_category_icon
 }
