@@ -225,7 +225,7 @@ function PluginActionButton.static.footer_size(unit)
 	return V.v(unit * 10, unit * 2.25)
 end
 
-function PluginActionButton:initialize(text, size)
+function PluginActionButton:initialize(text, size, theme)
 	local rs = GGLabel.static.ref_h / REF_H
 	local w = size and size.x or 110
 	local h = size and size.y or 34
@@ -234,7 +234,13 @@ function PluginActionButton:initialize(text, size)
 	self._text = utf8_util.sanitize(text or "")
 	self.enabled = true
 	self._hover = false
-	self.colors.focused_outline = {116, 192, 252, 255}
+	self.theme = theme
+	self.colors.focused_outline = theme and theme.focus or {116, 192, 252, 255}
+	if theme then
+		self.default_background = theme.surface
+		self.hover_background = theme.nav_hover
+		self.foreground = theme.text
+	end
 	self.propagate_on_down = true
 	self.propagate_on_up = true
 	self.shape = {
@@ -268,15 +274,16 @@ end
 function PluginActionButton:_draw_self()
 	KButtonNoText._draw_self(self)
 	if self.border_color then
-		G.setColor_old(self.border_color)
+		G.setColor_old(unpack(self.border_color))
 		G.rectangle("line", 0.5, 0.5, self.size.x - 1, self.size.y - 1, self.shape.args[6], self.shape.args[7])
 	end
 end
 
 function PluginActionButton:_refresh()
 	if not self.enabled then
-		self.colors.background = {45, 58, 72, 180}
-		self._label.colors.text = {151, 165, 180, 220}
+		local theme = self.theme
+		self.colors.background = theme and theme.surface or {45, 58, 72, 180}
+		self._label.colors.text = theme and theme.disabled_text or {151, 165, 180, 220}
 	elseif self._hover then
 		self.colors.background = self.hover_background or {43, 87, 127, 255}
 		self._label.colors.text = self.foreground or {244, 249, 255, 255}
@@ -322,7 +329,7 @@ end
 
 local ButtonStrip = class("ButtonStrip", KView)
 
-function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h, configure_button, font_size)
+function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h, configure_button, font_size, theme)
 	KView.initialize(self, V.v(width, button_h))
 	self.clip = true
 	self.content = KView:new(V.v(0, button_h))
@@ -362,7 +369,7 @@ function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h,
 	local x = 0
 	for i, item in ipairs(items) do
 		local button_w = math.max(widths[i], shared_width)
-		local button = PluginActionButton:new(item[label_key], V.v(button_w, button_h))
+		local button = PluginActionButton:new(item[label_key], V.v(button_w, button_h), theme)
 		button.pos.x = x
 		button.on_focus = function(view)
 			self:reveal(view)
@@ -387,9 +394,11 @@ function ButtonStrip:initialize(width, button_h, gap, items, label_key, track_h,
 			local r, g, b, a = G.getColor()
 			local y = (view.size.y - bar_h) * 0.5
 			local radius = bar_h * 0.5
-			G.setColor(0.15, 0.17, 0.20, a)
+			local bg = theme and theme.well or {38, 43, 51}
+			local fg = theme and theme.muted or {92, 125, 163}
+			G.setColor(bg[1] / 255, bg[2] / 255, bg[3] / 255, a)
 			G.rectangle("fill", 0, y, view.size.x, bar_h, radius, radius)
-			G.setColor(0.36, 0.49, 0.64, a)
+			G.setColor(fg[1] / 255, fg[2] / 255, fg[3] / 255, a)
 			G.rectangle("fill", -self.content.pos.x * ratio, y, thumb_w, bar_h, radius, radius)
 			G.setColor(r, g, b, a)
 		end
@@ -513,7 +522,7 @@ end
 local BooleanSwitch = class("BooleanSwitch", KView)
 BooleanSwitch.static.height_scale = 1.2
 
-function BooleanSwitch:initialize(height, value, on_change)
+function BooleanSwitch:initialize(height, value, on_change, theme)
 	local scaled_height = height * BooleanSwitch.height_scale
 	KView.initialize(self, V.v(scaled_height * SWITCH_ASPECT, scaled_height))
 	self.value = value
@@ -521,7 +530,7 @@ function BooleanSwitch:initialize(height, value, on_change)
 	self.propagate_on_down = true
 	self.propagate_on_up = true
 	if on_change then
-		self.colors.focused_outline = {116, 192, 252, 255}
+		self.colors.focused_outline = theme and theme.focus or {116, 192, 252, 255}
 		self.on_click = function(view, button, x, y, istouch, moved)
 			if moved then
 				return
@@ -543,7 +552,7 @@ function BooleanSwitch:_draw_self()
 	G.setColor(r, g, b, a)
 end
 
-local function add_panel_header(panel, title, on_close)
+local function add_panel_header(panel, title, on_close, theme)
 	local rs = GGLabel.static.ref_h / REF_H
 	local width = panel.size.x
 	local base_height = 44 * rs
@@ -554,8 +563,8 @@ local function add_panel_header(panel, title, on_close)
 	local close_x = width - 24 * rs - (close_w - close_h) / 2
 	local title_x = 20 * rs
 	local title_right = on_close and close_x - close_w / 2 - base_height / 4 or width - title_x
-	local surface = {37, 38, 43, 255}
-	local border = {55, 58, 64, 255}
+	local surface = theme and theme.surface or {37, 38, 43, 255}
+	local border = theme and theme.border or {55, 58, 64, 255}
 	local header = KView:new(V.v(width, height))
 	local divider = KView:new(V.v(width, rs))
 	local label = PluginLabel:new(V.v(title_right - title_x, height))
@@ -570,20 +579,20 @@ local function add_panel_header(panel, title, on_close)
 	label.font_size = 18 * rs
 	label.text_align = "left"
 	label.vertical_align = "middle"
-	label.colors.text = {242, 247, 252, 255}
+	label.colors.text = theme and theme.title or {242, 247, 252, 255}
 	label.text = title
 	label.fit_lines = 1
 	label.fit_size = true
 	header:add_child(label)
 
 	if on_close then
-		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale))
+		local close = PluginActionButton:new("×", V.v(close_w, close_h * size_scale), theme)
 
 		close._label.font_size = 13 * rs
 		close.hint = _("LAUNCHER_CLOSE")
-		close.default_background = {43, 47, 54, 255}
-		close.hover_background = {58, 77, 98, 255}
-		close.foreground = {193, 194, 197, 255}
+		close.default_background = theme and theme.surface or {43, 47, 54, 255}
+		close.hover_background = theme and theme.nav_hover or {58, 77, 98, 255}
+		close.foreground = theme and theme.text or {193, 194, 197, 255}
 		close.border_color = border
 		close:_refresh()
 		close.pos = V.v(close_x, height / 2)
@@ -599,7 +608,7 @@ end
 
 PluginSegmentedButton = class("PluginSegmentedButton", KView)
 
-function PluginSegmentedButton:initialize(labels, size, on_select)
+function PluginSegmentedButton:initialize(labels, size, on_select, theme)
 	KView.initialize(self, size)
 
 	local inset = size.y / 9
@@ -607,7 +616,8 @@ function PluginSegmentedButton:initialize(labels, size, on_select)
 	local segment_h = size.y - 2 * inset
 	local segment_w = (size.x - 3 * inset) / 2
 
-	self.colors.background = {43, 47, 54, 255}
+	self.theme = theme
+	self.colors.background = theme and theme.well or {43, 47, 54, 255}
 	self.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, size.x, size.y, radius, radius}
@@ -615,7 +625,7 @@ function PluginSegmentedButton:initialize(labels, size, on_select)
 	self.segments = {}
 
 	for index, text in ipairs(labels) do
-		local segment = PluginActionButton:new(text, V.v(segment_w, segment_h))
+		local segment = PluginActionButton:new(text, V.v(segment_w, segment_h), theme)
 		segment.pos = V.v(inset + (index - 1) * (segment_w + inset), inset)
 		segment._label.font_name = "sans_bold"
 		segment._label.text_offset.x = inset / 2
@@ -645,9 +655,11 @@ function PluginSegmentedButton:set_selection(selected)
 	for index, segment in ipairs(self.segments) do
 		local active = index == selected
 
-		segment.default_background = active and {34, 105, 177, 255} or {0, 0, 0, 0}
-		segment.hover_background = active and {39, 111, 184, 255} or {62, 69, 81, 255}
-		segment.foreground = active and {250, 252, 255, 255} or {205, 211, 220, 255}
+		local theme = self.theme
+		segment.default_background = active and (theme and theme.selected or {34, 105, 177, 255}) or {0, 0, 0, 0}
+		segment.hover_background = active and (theme and theme.selected_hover or {39, 111, 184, 255}) or (theme and theme.nav_hover or {62, 69, 81, 255})
+		segment.foreground = active and (theme and theme.accent_text or {250, 252, 255, 255}) or (theme and theme.text or {205, 211, 220, 255})
+		segment.border_color = active and theme and theme.selected_border or nil
 		segment:_refresh()
 	end
 end
@@ -657,7 +669,7 @@ end
 -- ─────────────────────────────────────────────
 PluginToggleButton = class("PluginToggleButton", KButtonNoText)
 
-function PluginToggleButton:initialize(initial_value, size, label_font)
+function PluginToggleButton:initialize(initial_value, size, label_font, theme)
 	local rs = GGLabel.static.ref_h / REF_H
 	local w = size and size.x or 84
 	local h = size and size.y or 36
@@ -669,7 +681,8 @@ function PluginToggleButton:initialize(initial_value, size, label_font)
 	}
 	self.value = initial_value ~= false
 	self._hover = false
-	self.colors.focused_outline = {116, 192, 252, 255}
+	self.theme = theme
+	self.colors.focused_outline = theme and theme.focus or {116, 192, 252, 255}
 	self.propagate_on_down = true
 	self.propagate_on_up = true
 	self._label = PluginLabel:new(self.size)
@@ -695,7 +708,11 @@ function PluginToggleButton:set_value(v)
 end
 
 function PluginToggleButton:_refresh()
-	if self.value then
+	local theme = self.theme
+	if theme then
+		self.colors.background = self._hover and theme.nav_hover or theme.surface
+		self._label.colors.text = self.value and theme.accent_text or theme.text
+	elseif self.value then
 		self.colors.background = self._hover and {48, 105, 151, 255} or {34, 75, 112, 255}
 		self._label.colors.text = {215, 238, 255, 255}
 	else
@@ -770,7 +787,7 @@ local function open_plugin_config(opts)
 		manager._keyboard = keyboard
 	end
 	local editable_panel_view = require("dove_modules.gui.editable_panel_view")
-	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil, true)
+	local config_view = editable_panel_view:new(opts._sw, opts._sh, utf8_util.sanitize(opts.title), manager._keyboard, controller, nil, true, opts.theme)
 	config_view._config_path = config_path
 	function config_view:load()
 		local data = table.clone(read_current_config() or config)
@@ -852,6 +869,7 @@ local function fit_card_text(label, text, line_count)
 end
 
 function PluginCard:initialize(opts, w, wide)
+	local theme = opts.theme
 	local rs = GGLabel.static.ref_h / REF_H
 	local body_y = opts.cover_h
 	local h = PluginCard.get_body_h(wide) * rs + body_y
@@ -877,8 +895,8 @@ function PluginCard:initialize(opts, w, wide)
 	local text_right = (side_controls and controls_x or w) - pad
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
-	self._base_bg = opts.bg_color or {37, 38, 43, 255}
-	self._hover_bg = opts.hover_bg_color or {42, 43, 49, 255}
+	self._base_bg = theme and theme.surface or opts.bg_color or {37, 38, 43, 255}
+	self._hover_bg = theme and theme.card_hover or opts.hover_bg_color or {42, 43, 49, 255}
 	self._default_hover_bg = self._hover_bg
 	self.colors.background = {self._base_bg[1], self._base_bg[2], self._base_bg[3], self._base_bg[4]}
 	self.propagate_on_down = true
@@ -905,7 +923,7 @@ function PluginCard:initialize(opts, w, wide)
 		cover.propagate_on_click = true
 		cover.propagate_on_down = true
 		cover.propagate_on_up = true
-		cover.colors.background = {26, 27, 32, 255}
+		cover.colors.background = theme and theme.well or {26, 27, 32, 255}
 		cover._draw_self = function(view)
 			KView._draw_self(view)
 			local local_image = opts.cover_cache[opts.cover_key]
@@ -925,14 +943,14 @@ function PluginCard:initialize(opts, w, wide)
 			else
 				local x, y = cover_w / 2, cover_h / 2
 				local d = math.min(cover_w, cover_h) / 11
-				G.setColor_old({104, 110, 121, 255})
+				G.setColor_old(unpack(theme and theme.muted or {104, 110, 121, 255}))
 				G.rectangle("line", x - d, y - d * 0.72, d * 2, d * 1.44, d / 5)
 				G.line(x - d * 0.75, y + d * 0.39, x - d * 0.28, y - d * 0.14, x + d * 0.08, y + d * 0.21, x + d * 0.41, y - d * 0.11, x + d * 0.75, y + d * 0.39)
 				G.circle("fill", x + d * 0.45, y - d * 0.38, d / 10)
 			end
 			if not opts.side_cover then
 				local radius = 10 * rs
-				G.setColor_old({26, 27, 30, 255})
+				G.setColor_old(unpack(theme and theme.panel or {26, 27, 30, 255}))
 				for side = 1, -1, -2 do
 					local edge = side == 1 and 0 or cover_w
 					local corner = side * radius
@@ -969,7 +987,7 @@ function PluginCard:initialize(opts, w, wide)
 	name_lbl.font_size = 16 * rs
 	name_lbl.text_align = "left"
 	name_lbl.vertical_align = "middle"
-	name_lbl.colors.text = {242, 247, 252, 255}
+	name_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
 	fit_card_text(name_lbl, utf8_util.sanitize(opts.title or "?"), 1)
 	name_lbl.pos = V.v(text_x, body_y + 8 * rs)
 	name_lbl.propagate_on_click = true
@@ -981,7 +999,7 @@ function PluginCard:initialize(opts, w, wide)
 		detail_lbl.font_size = 12 * rs
 		detail_lbl.text_align = "right"
 		detail_lbl.vertical_align = "middle"
-		detail_lbl.colors.text = {144, 146, 150, 255}
+		detail_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 		detail_lbl.pos = V.v(text_right - right_w, body_y + 8 * rs)
 		detail_lbl.propagate_on_click = true
 		fit_card_text(detail_lbl, right, 1)
@@ -1020,7 +1038,7 @@ function PluginCard:initialize(opts, w, wide)
 	meta_lbl.font_size = 12 * rs
 	meta_lbl.text_align = "left"
 	meta_lbl.vertical_align = "middle"
-	meta_lbl.colors.text = {154, 204, 163, 255}
+	meta_lbl.colors.text = theme and theme.text or {154, 204, 163, 255}
 	fit_card_text(meta_lbl, utf8_util.sanitize(opts.meta or ""), 1)
 	meta_lbl.pos = V.v(meta_x, meta_y)
 	meta_lbl.propagate_on_click = true
@@ -1031,7 +1049,7 @@ function PluginCard:initialize(opts, w, wide)
 	desc_lbl.font_size = 13 * rs
 	desc_lbl.text_align = "left"
 	desc_lbl.vertical_align = "top"
-	desc_lbl.colors.text = {193, 194, 197, 255}
+	desc_lbl.colors.text = theme and theme.text or {193, 194, 197, 255}
 	desc_lbl.line_height = 1.2
 	fit_card_text(desc_lbl, utf8_util.safe_label_desc(opts.desc or ""), 2)
 	desc_lbl.pos = V.v(text_x, body_y + 50 * rs)
@@ -1044,7 +1062,7 @@ function PluginCard:initialize(opts, w, wide)
 	status_lbl.font_size = 12 * rs
 	status_lbl.text_align = "left"
 	status_lbl.vertical_align = "middle"
-	status_lbl.colors.text = {144, 146, 150, 255}
+	status_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 	local status = opts.status and opts.status ~= "" and opts.status or opts.activity or ""
 	fit_card_text(status_lbl, utf8_util.sanitize(status), 1)
 	status_lbl.pos = V.v(status_indent, body_y + 91 * rs)
@@ -1057,7 +1075,7 @@ function PluginCard:initialize(opts, w, wide)
 		local controls_h = has_controls and h - footer_y - rs or rs
 		local controls = KView:new(V.v(width, controls_h))
 		controls.pos = V.v(rs, footer_y)
-		controls.colors.background = {55, 58, 64, 255}
+		controls.colors.background = theme and theme.panel or {55, 58, 64, 255}
 		controls.propagate_on_click = true
 		controls.propagate_on_down = true
 		controls.propagate_on_up = true
@@ -1087,7 +1105,7 @@ function PluginCard:initialize(opts, w, wide)
 	local action_y = side_controls and h - action_h - pad - action_gap or footer_y + 7 * rs
 	local track_h = side_controls and pad / 2 or h - action_y - action_h - action_gap / 2 - rs
 	if opts.show_toggle then
-		local toggle = BooleanSwitch:new(side_controls and action_h * 0.75 or action_h, opts.enabled ~= false, opts.on_toggle)
+		local toggle = BooleanSwitch:new(side_controls and action_h * 0.75 or action_h, opts.enabled ~= false, opts.on_toggle, theme)
 		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
 		if side_controls then
 			toggle.pos = V.v(action_right - toggle.size.x, pad)
@@ -1100,14 +1118,14 @@ function PluginCard:initialize(opts, w, wide)
 
 	if #actions > 0 then
 		local strip = ButtonStrip:new(action_right - action_left, action_h, action_gap, actions, "text", track_h, function(btn, action)
-			btn.default_background = {37, 38, 43, 255}
-			btn.hover_background = {44, 58, 75, 255}
-			btn.foreground = action.primary and {116, 192, 252, 255} or {193, 194, 197, 255}
-			btn.border_color = {55, 58, 64, 255}
+			btn.default_background = theme and (action.primary and theme.accent or theme.surface) or {37, 38, 43, 255}
+			btn.hover_background = theme and theme.nav_hover or {44, 58, 75, 255}
+			btn.foreground = action.primary and (theme and theme.title or {116, 192, 252, 255}) or (theme and theme.text or {193, 194, 197, 255})
+			btn.border_color = theme and theme.border or {55, 58, 64, 255}
 			btn.hint = action.hint
 			btn:set_enabled(action.enabled ~= false)
 			btn.on_press = action.on_press
-		end)
+		end, nil, theme)
 		strip.pos = V.v(action_left, action_y)
 		self:add_child(strip)
 	end
@@ -1133,19 +1151,21 @@ end
 function PluginCard:_draw_children()
 	KView._draw_children(self)
 	local rs = GGLabel.static.ref_h / REF_H
-	local color = self._hovered and {77, 131, 177, 255} or {62, 64, 72, 255}
-	G.setColor_old(color)
+	local theme = self.opts.theme
+	local color = self._hovered and (theme and theme.selected_border or {77, 131, 177, 255}) or (theme and theme.border or {62, 64, 72, 255})
+	G.setColor_old(unpack(color))
 	G.rectangle("line", rs / 2, rs / 2, self.size.x - rs, self.size.y - rs, 10 * rs, 10 * rs)
 end
 
 function PluginCard:set_dimmed(dimmed)
+	local theme = self.opts.theme
 	if dimmed then
 		self._accent.colors.background = {80, 72, 58, 200}
-		self.colors.background = {22, 32, 45, 255}
+		self.colors.background = theme and theme.well or {22, 32, 45, 255}
 	else
 		self.colors.background = {self._base_bg[1], self._base_bg[2], self._base_bg[3], self._base_bg[4]}
 	end
-	self._hover_bg = dimmed and {18, 14, 10, 200} or self._default_hover_bg
+	self._hover_bg = dimmed and (theme and theme.nav_hover or {18, 14, 10, 200}) or self._default_hover_bg
 end
 
 function PluginCard:on_enter()
@@ -1172,11 +1192,13 @@ end
 PluginSearchBox = class("PluginSearchBox", KView)
 
 function PluginSearchBox:initialize(opts)
+	local theme = opts.theme
+	self.theme = theme
 	local rs = GGLabel.static.ref_h / REF_H
 	local w = opts.width or 320
 	local h = opts.height or 32
 	KView.initialize(self, V.v(w, h))
-	self.colors.background = {26, 27, 30, 255}
+	self.colors.background = theme and theme.well or {26, 27, 30, 255}
 	self.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, w, h, 6, 6}
@@ -1197,7 +1219,7 @@ function PluginSearchBox:initialize(opts)
 	self._label.text_align = "left"
 	self._label.vertical_align = "middle"
 	self._label.fit_lines = nil
-	self._label.colors.text = {241, 247, 253, 255}
+	self._label.colors.text = theme and theme.title or {241, 247, 253, 255}
 	self._label.pos = V.v(10, 0)
 	self._label.propagate_on_click = true
 	self:add_child(self._label)
@@ -1217,29 +1239,31 @@ function PluginSearchBox:set_text(text)
 end
 
 function PluginSearchBox:_refresh()
+	local theme = self.theme
 	if self._text ~= "" then
-		self._label.colors.text = {241, 242, 245, 255}
+		self._label.colors.text = theme and theme.title or {241, 242, 245, 255}
 		local text = self._masked and string.rep("•", utf8.len(self._text)) or self._text
 		fit_card_text(self._label, text .. (self._focused and self._cursor_visible and "|" or ""), 1)
 	elseif self._focused then
-		self._label.colors.text = {193, 194, 197, 255}
+		self._label.colors.text = theme and theme.text or {193, 194, 197, 255}
 		self._label.text = self._cursor_visible and "|" or ""
 	else
-		self._label.colors.text = {144, 146, 150, 255}
+		self._label.colors.text = theme and theme.muted or {144, 146, 150, 255}
 		self._label.text = self._placeholder
 	end
 end
 
 function PluginSearchBox:set_focused(focused)
+	local theme = self.theme
 	self._focused = focused
 	self:_refresh()
 	if focused then
-		self.colors.background = {28, 49, 80, 255}
+		self.colors.background = theme and theme.well or {28, 49, 80, 255}
 		if self._controller and self._controller.set_responder then
 			self._controller:set_responder(self)
 		end
 	else
-		self.colors.background = {26, 27, 30, 255}
+		self.colors.background = theme and theme.well or {26, 27, 30, 255}
 		-- 归还 IME 焦点（关闭系统输入法，避免拦截游戏快捷键）
 		if self._controller and self._controller.responder == self then
 			self._controller:set_responder()
@@ -1249,7 +1273,9 @@ end
 
 function PluginSearchBox:_draw_self()
 	KView._draw_self(self)
-	G.setColor_old(self._focused and {77, 171, 247, 255} or {55, 58, 64, 255})
+	local theme = self.theme
+	local color = self._focused and (theme and theme.selected_border or {77, 171, 247, 255}) or (theme and theme.border or {55, 58, 64, 255})
+	G.setColor_old(unpack(color))
 	G.rectangle("line", 0.5, 0.5, self.size.x - 1, self.size.y - 1, 6, 6)
 end
 
@@ -1327,9 +1353,10 @@ local function clear_hover(window)
 end
 
 local function create_dropdown(parent, cfg)
+	local theme = cfg.theme
 	local panel = KView:new(V.v(cfg.width, cfg.height))
 
-	panel.colors.background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
+	panel.colors.background = theme and (cfg.persistent and theme.panel or theme.surface) or (cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255})
 	panel.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, cfg.width, cfg.height, 10, 10}
@@ -1363,8 +1390,8 @@ local function create_dropdown(parent, cfg)
 
 		list:set_scroller_size(math.max(6, gap), math.max(2, gap / 2))
 
-		list.colors.scroller_background = cfg.persistent and {26, 27, 30, 255} or {37, 38, 43, 255}
-		list.colors.scroller_foreground = {68, 94, 121, 255}
+		list.colors.scroller_background = panel.colors.background
+		list.colors.scroller_foreground = theme and theme.muted or {68, 94, 121, 255}
 		content_w = list_w - list.scroller_width - 2 * list.scroller_margin - 4
 
 		panel:add_child(list)
@@ -1385,7 +1412,7 @@ local function create_dropdown(parent, cfg)
 		local row = math.floor((i - 1) / cols)
 		local bx = pad + col * (btn_w + gap)
 		local by = pad + row * (btn_h + gap)
-		local btn = PluginActionButton:new(_(opt.label), V.v(btn_w, btn_h))
+		local btn = PluginActionButton:new(_(opt.label), V.v(btn_w, btn_h), theme)
 
 		btn._label.font_name = "sans"
 		btn.pos = V.v(bx, by)
@@ -1394,8 +1421,8 @@ local function create_dropdown(parent, cfg)
 			local icon_size = math.min(btn._label.font_size, btn_h / 2)
 			local label_x = pad + icon_size + gap
 
-			btn.default_background = {26, 27, 30, 255}
-			btn.hover_background = {42, 43, 49, 255}
+			btn.default_background = theme and theme.panel or {26, 27, 30, 255}
+			btn.hover_background = theme and theme.card_hover or {42, 43, 49, 255}
 			btn._label.text_align = "left"
 			btn._label.pos.x = label_x
 			btn._label.text_size = V.v(btn_w - label_x - pad, btn_h)
@@ -1405,7 +1432,7 @@ local function create_dropdown(parent, cfg)
 
 				if view._is_selected then
 					local r, g, b, a = G.getColor()
-					G.setColor_old({77, 171, 247, 255})
+					G.setColor_old(unpack(theme and theme.selected_border or {77, 171, 247, 255}))
 					G.rectangle("line", 0.5, 0.5, btn_w - 1, btn_h - 1, gap, gap)
 					G.setColor(r, g, b, a)
 				end
@@ -1450,7 +1477,7 @@ end
 ---@param opts table 标题、正文、可选输入文本和操作按钮
 ---@param close function 关闭回调
 ---@return table
-local function confirm_dialog(parent, controller, opts, close)
+local function confirm_dialog(parent, controller, opts, close, theme)
 	local unit = F:f("body", 13):getHeight()
 	local gap = unit * 0.6
 	local w, h = parent.size.x, parent.size.y
@@ -1474,7 +1501,7 @@ local function confirm_dialog(parent, controller, opts, close)
 	local panel = KView:new(V.v(panel_w, panel_h))
 
 	panel.pos = V.v((w - panel_w) / 2, (h - panel_h) / 2)
-	panel.colors.background = {37, 38, 43, 250}
+	panel.colors.background = theme and theme.panel or {37, 38, 43, 250}
 	panel.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, panel_w, panel_h, radius, radius}
@@ -1488,14 +1515,14 @@ local function confirm_dialog(parent, controller, opts, close)
 	title.font_size = unit * 0.9
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {242, 247, 252, 255}
+	title.colors.text = theme and theme.title or {242, 247, 252, 255}
 	title.text = utf8_util.sanitize(opts.title)
 	title.fit_lines = 1
 	title.fit_size = true
 	panel:add_child(title)
 
 	local close_size = unit * 1.65
-	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
+	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size), theme)
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(panel_w - gap - close_size, (title_h - close_size) / 2)
 	close_btn.on_press = close
@@ -1509,6 +1536,7 @@ local function confirm_dialog(parent, controller, opts, close)
 			width = content_w,
 			height = button_h,
 			controller = controller,
+			theme = theme,
 			placeholder = "",
 			on_submit = function()
 				opts.buttons[1].on_press(layer)
@@ -1528,7 +1556,7 @@ local function confirm_dialog(parent, controller, opts, close)
 		line.font_size = unit * 0.72
 		line.text_align = "left"
 		line.vertical_align = "middle"
-		line.colors.text = {193, 194, 197, 255}
+		line.colors.text = theme and theme.text or {193, 194, 197, 255}
 		line.text = utf8_util.sanitize(lines[i] or string.format(_("PLUGIN_MGR_CONFIRM_MORE_LINES"), #lines))
 		line.fit_lines = 1
 		line.fit_size = true
@@ -1546,9 +1574,9 @@ local function confirm_dialog(parent, controller, opts, close)
 	local button_x = panel_w - content_x - #buttons * button_w - (#buttons - 1) * gap
 
 	for _, action in ipairs(buttons) do
-		local btn = PluginActionButton:new(action.text, V.v(button_w, button_h))
+		local btn = PluginActionButton:new(action.text, V.v(button_w, button_h), theme)
 		btn.pos = V.v(button_x, panel_h - button_h - gap)
-		btn.border_color = {55, 58, 64, 255}
+		btn.border_color = theme and theme.border or {55, 58, 64, 255}
 		btn:set_enabled(action.enabled ~= false)
 		btn.on_press = function()
 			action.on_press(layer)

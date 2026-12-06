@@ -664,6 +664,7 @@ local function add_card_grid(view, opts_list, with_covers)
 				opts.cover_h = cover_h
 				opts.side_cover = wide and with_covers
 				opts.cover_cache = view._cover_cache
+				opts.theme = view.theme
 
 				if opts.cover_url then
 					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
@@ -695,7 +696,7 @@ end
 -- ─────────────────────────────────────────────
 -- 下拉选择面板公共辅助函数
 -- ─────────────────────────────────────────────
-local function refresh_dropdown(buttons, get_idx)
+local function refresh_dropdown(buttons, get_idx, theme)
 	if not buttons then
 		return
 	end
@@ -704,9 +705,9 @@ local function refresh_dropdown(buttons, get_idx)
 		local selected = i == get_idx()
 
 		btn._is_selected = selected
-		btn.default_background = selected and {28, 49, 80, 255} or btn._normal_bg
-		btn.hover_background = selected and {35, 61, 95, 255} or btn._normal_hover
-		btn.foreground = selected and {116, 192, 252, 255} or {193, 194, 197, 255}
+		btn.default_background = selected and (theme and theme.selected or {28, 49, 80, 255}) or btn._normal_bg
+		btn.hover_background = selected and (theme and theme.selected_hover or {35, 61, 95, 255}) or btn._normal_hover
+		btn.foreground = selected and (theme and theme.accent_text or {116, 192, 252, 255}) or (theme and theme.text or {193, 194, 197, 255})
 
 		btn:_refresh()
 	end
@@ -714,7 +715,7 @@ end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
 
-function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart)
+function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart, theme)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self._controller = controller
@@ -724,6 +725,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.on_closed = on_closed
 	self.runtime = runtime
 	self.on_restart = on_restart
+	self.theme = theme
 	self._restart_required = false
 
 	local rs = GGLabel.static.ref_h / REF_H
@@ -765,7 +767,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.global_toggle = components.BooleanSwitch:new(header_btn_h / components.BooleanSwitch.height_scale, false, function()
 		self._unsaved_changes = self:_check_unsaved()
 		self:_render_current_list()
-	end)
+	end, theme)
 	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - self.global_toggle.size.x - gap * 7) / (11 + 10 + 7 + 8 + 10 + 9))
 	local mode_btn_w = toolbar_unit * 11
 	local scope_btn_w = toolbar_unit * 10
@@ -897,14 +899,14 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	end
 
 	self.back = KView:new(V.v(panel_w, panel_h))
-	self.back.colors.background = {26, 27, 30, 255}
+	self.back.colors.background = theme and theme.panel or {26, 27, 30, 255}
 
 	self:add_child(self.back)
 
 	local divider = KView:new(V.v(rs, footer_y - row2_y))
 
 	divider.pos = V.v(search_x - gap, row2_y)
-	divider.colors.background = {55, 58, 64, 255}
+	divider.colors.background = theme and theme.border or {55, 58, 64, 255}
 
 	self.back:add_child(divider)
 
@@ -924,7 +926,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	header.vertical_align = "middle"
 	header.fit_lines = 1
 	header.fit_size = true
-	header.colors.text = {242, 247, 252, 255}
+	header.colors.text = theme and theme.title or {242, 247, 252, 255}
 	header.text = _("PLUGIN_MGR_TITLE")
 
 	self.back:add_child(header)
@@ -940,14 +942,14 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		w = w or header_btn_w
 		h = h or header_btn_h
 
-		local btn = PluginActionButton:new(text, V.v(w, h))
+		local btn = PluginActionButton:new(text, V.v(w, h), theme)
 
 		btn.pos = V.v(x, y)
 		btn._label.font_name = "sans"
-		btn.default_background = {37, 38, 43, 255}
-		btn.hover_background = {58, 77, 98, 255}
-		btn.foreground = {193, 194, 197, 255}
-		btn.border_color = {55, 58, 64, 255}
+		btn.default_background = theme and theme.surface or {37, 38, 43, 255}
+		btn.hover_background = theme and theme.nav_hover or {58, 77, 98, 255}
+		btn.foreground = theme and theme.text or {193, 194, 197, 255}
+		btn.border_color = theme and theme.border or {55, 58, 64, 255}
 
 		btn:_refresh()
 		self.back:add_child(btn)
@@ -956,7 +958,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	end
 
 	local function header_segments(labels, x, y, w, on_select)
-		local control = PluginSegmentedButton:new(labels, V.v(w, header_btn_h), on_select)
+		local control = PluginSegmentedButton:new(labels, V.v(w, header_btn_h), on_select, theme)
 
 		control.pos = V.v(x, y)
 		self.back:add_child(control)
@@ -992,6 +994,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local sort_panel_x = math.min(sort_btn_x, panel_w - inset - sort_panel_w)
 
 	self._sort_panel, self._sort_buttons = components.create_dropdown(self.back, {
+		theme = theme,
 		options = SORT_OPTIONS,
 		width = sort_panel_w,
 		height = #SORT_OPTIONS * (header_btn_h + gap) + gap,
@@ -1024,6 +1027,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local local_filter_panel_x = math.max(inset, local_filter_x + w_local_filter - local_filter_panel_w)
 
 	self._local_filter_panel, self._local_filter_buttons = components.create_dropdown(self.back, {
+		theme = theme,
 		options = LOCAL_FILTER_OPTIONS,
 		width = local_filter_panel_w,
 		height = #LOCAL_FILTER_OPTIONS * (header_btn_h + gap) + gap,
@@ -1045,6 +1049,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local sidebar_h = footer_y - gap - row2_y
 
 	self._category_panel, self._category_buttons = components.create_dropdown(self.back, {
+		theme = theme,
 		options = CATEGORY_OPTIONS,
 		width = sidebar_w,
 		height = sidebar_h,
@@ -1173,6 +1178,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local search_box_w = search_w
 
 	self.search_box = PluginSearchBox:new({
+		theme = theme,
 		width = search_box_w,
 		height = header_btn_h,
 		controller = self._controller,
@@ -1199,7 +1205,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.hint_lbl.font_name = "sans"
 	self.hint_lbl.font_size = 12 * rs
 	self.hint_lbl.text_align = "left"
-	self.hint_lbl.colors.text = {144, 146, 150, 255}
+	self.hint_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 	self.hint_lbl.vertical_align = "middle"
 	self.hint_lbl.fit_lines = 1
 	self.hint_lbl.pos = V.v(search_x, status_y)
@@ -1214,7 +1220,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.page_lbl.vertical_align = "middle"
 	self.page_lbl.fit_lines = 1
 	self.page_lbl.fit_size = true
-	self.page_lbl.colors.text = {116, 192, 252, 255}
+	self.page_lbl.colors.text = theme and theme.accent_text or {116, 192, 252, 255}
 	self.page_lbl.pos = V.v(pager_page_x, footer_controls_y)
 
 	self.back:add_child(self.page_lbl)
@@ -1245,7 +1251,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.task_dialog = KView:new(V.v(math.min(560, panel_w - 80), 150))
 	self.task_dialog.anchor = V.v(self.task_dialog.size.x / 2, self.task_dialog.size.y / 2)
 	self.task_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self.task_dialog.colors.background = {22, 34, 49, 250}
+	self.task_dialog.colors.background = theme and theme.panel or {22, 34, 49, 250}
 	self.task_dialog.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, self.task_dialog.size.x, self.task_dialog.size.y, 12, 12}
@@ -1259,7 +1265,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.task_title_lbl.font_size = 15 * rs
 	self.task_title_lbl.text_align = "left"
 	self.task_title_lbl.vertical_align = "middle"
-	self.task_title_lbl.colors.text = {242, 247, 252, 255}
+	self.task_title_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
 	self.task_title_lbl.text = _("PLUGIN_MGR_TASK_NETWORK_RUNNING")
 	self.task_title_lbl.pos = V.v(12, 10)
 
@@ -1273,14 +1279,14 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.task_status_lbl.fit_lines = 2
 	self.task_status_lbl.fit_size = true
 	self.task_status_lbl.line_height = 1.2
-	self.task_status_lbl.colors.text = {182, 198, 215, 255}
+	self.task_status_lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 	self.task_status_lbl.text = self._status_text
 	self.task_status_lbl.pos = V.v(12, 36)
 
 	self.task_dialog:add_child(self.task_status_lbl)
 
 	self.progress_bg = KView:new(V.v(self.task_dialog.size.x - 24, 10))
-	self.progress_bg.colors.background = {42, 62, 82, 255}
+	self.progress_bg.colors.background = theme and theme.well or {42, 62, 82, 255}
 	self.progress_bg.pos = V.v(12, 90)
 	self.progress_bg.shape = {
 		name = "rectangle",
@@ -1290,7 +1296,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.task_dialog:add_child(self.progress_bg)
 
 	self.progress_fill = KView:new(V.v(0, 10))
-	self.progress_fill.colors.background = {82, 165, 226, 255}
+	self.progress_fill.colors.background = theme and theme.selected_border or {82, 165, 226, 255}
 	self.progress_fill.pos = V.v(0, 0)
 	self.progress_fill.shape = {
 		name = "rectangle",
@@ -1303,7 +1309,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local task_btn_h = km.clamp(math.floor(28 * touch_scale + 0.5), 28, 34)
 
 	self._confirm_btn_h = task_btn_h
-	self.task_cancel_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_ABORT_REQUEST"), V.v(task_btn_w, task_btn_h))
+	self.task_cancel_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_ABORT_REQUEST"), V.v(task_btn_w, task_btn_h), theme)
 	self.task_cancel_btn.pos = V.v(self.task_dialog.size.x - task_btn_w - 12, self.task_dialog.size.y - task_btn_h - 12)
 	self.task_cancel_btn.on_press = function()
 		self._cancel_requested = true
@@ -1320,7 +1326,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local cover_btn_w = math.floor(task_btn_w * 0.8)
 
 	self._confirm_btn_w = cover_btn_w
-	self._cover_yes_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_UPLOAD_COVER"), V.v(cover_btn_w, task_btn_h))
+	self._cover_yes_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_UPLOAD_COVER"), V.v(cover_btn_w, task_btn_h), theme)
 	self._cover_yes_btn.on_press = function()
 		S:queue("GUIButtonCommon")
 
@@ -1348,7 +1354,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self.task_dialog:add_child(self._cover_yes_btn)
 
-	self._cover_no_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SKIP_COVER"), V.v(cover_btn_w, task_btn_h))
+	self._cover_no_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SKIP_COVER"), V.v(cover_btn_w, task_btn_h), theme)
 	self._cover_no_btn.on_press = function()
 		S:queue("GUIButtonCommon")
 
@@ -1366,7 +1372,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self.task_dialog:add_child(self._cover_no_btn)
 
-	self._confirm_cancel_btn = PluginActionButton:new(_("Cancel"), V.v(cover_btn_w, task_btn_h))
+	self._confirm_cancel_btn = PluginActionButton:new(_("Cancel"), V.v(cover_btn_w, task_btn_h), theme)
 	self._confirm_cancel_btn.on_press = function()
 		S:queue("GUIButtonCommon")
 		self:_reset_cover_prompt()
@@ -1383,7 +1389,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.plugin_list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 	self.plugin_list.scroll_amount = ROW_H
 	self.plugin_list.colors.scroller_background = self.back.colors.background
-	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
+	self.plugin_list.colors.scroller_foreground = theme and theme.muted or {104, 110, 121, 255}
 
 	self.plugin_list:set_scroller_size(gap, gap / 2)
 	self.back:add_child(self.plugin_list)
@@ -1401,7 +1407,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._confirm_dialog = KView:new(V.v(math.min(620, panel_w - 120), 180))
 	self._confirm_dialog.anchor = V.v(self._confirm_dialog.size.x / 2, self._confirm_dialog.size.y / 2)
 	self._confirm_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self._confirm_dialog.colors.background = {37, 38, 43, 245}
+	self._confirm_dialog.colors.background = theme and theme.panel or {37, 38, 43, 245}
 	self._confirm_dialog.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, self._confirm_dialog.size.x, self._confirm_dialog.size.y, 12, 12}
@@ -1416,7 +1422,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	confirm_title.font_size = 15 * rs
 	confirm_title.text_align = "left"
 	confirm_title.vertical_align = "middle"
-	confirm_title.colors.text = {242, 247, 252, 255}
+	confirm_title.colors.text = theme and theme.title or {242, 247, 252, 255}
 	confirm_title.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE")
 	confirm_title.pos = V.v(12, 10)
 
@@ -1428,7 +1434,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	confirm_hint.font_size = 12 * rs
 	confirm_hint.text_align = "left"
 	confirm_hint.vertical_align = "middle"
-	confirm_hint.colors.text = {193, 194, 197, 255}
+	confirm_hint.colors.text = theme and theme.text or {193, 194, 197, 255}
 	confirm_hint.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
 	-- 提示文案会在 hide() 里按场景替换，长度随语言变化；fit_lines=1 保证任何译文都保持单行
 	-- （文本变化时 GGLabel:_fit_text 会按 _fitted_text 自动重新收缩字号）
@@ -1450,7 +1456,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		local x = (self._confirm_dialog.size.x - total_w) / 2
 
 		for _, b in ipairs(buttons) do
-			local btn = PluginActionButton:new(b.text, V.v(bw, bh))
+			local btn = PluginActionButton:new(b.text, V.v(bw, bh), theme)
 
 			btn.pos = V.v(x, b.y)
 			btn.on_press = function()
@@ -1537,20 +1543,21 @@ function PluginManagerView:_has_pending_changes()
 end
 
 function PluginManagerView:_refresh_apply_buttons()
+	local theme = self.theme
 	local pending = not self:task_running() and self:_has_pending_changes()
 
 	if pending then
-		self._apply_btn.default_background = {166, 108, 28, 255}
-		self._apply_btn.hover_background = {208, 146, 46, 255}
-		self._apply_btn.foreground = {255, 248, 232, 255}
-		self._apply_btn.border_color = {232, 178, 82, 255}
+		self._apply_btn.default_background = theme and theme.accent or {166, 108, 28, 255}
+		self._apply_btn.hover_background = theme and theme.selected_hover or {208, 146, 46, 255}
+		self._apply_btn.foreground = theme and theme.title or {255, 248, 232, 255}
+		self._apply_btn.border_color = theme and theme.selected_border or {232, 178, 82, 255}
 
 		self._apply_btn:set_text(_("PLUGIN_MGR_BTN_APPLY_DIRTY"))
 	else
-		self._apply_btn.default_background = {37, 38, 43, 255}
-		self._apply_btn.hover_background = {58, 77, 98, 255}
-		self._apply_btn.foreground = {193, 194, 197, 255}
-		self._apply_btn.border_color = {55, 58, 64, 255}
+		self._apply_btn.default_background = theme and theme.surface or {37, 38, 43, 255}
+		self._apply_btn.hover_background = theme and theme.nav_hover or {58, 77, 98, 255}
+		self._apply_btn.foreground = theme and theme.text or {193, 194, 197, 255}
+		self._apply_btn.border_color = theme and theme.border or {55, 58, 64, 255}
 
 		self._apply_btn:set_text(_("PLUGIN_MGR_BTN_APPLY"))
 	end
@@ -1576,7 +1583,7 @@ function PluginManagerView:_refresh_header_buttons()
 	self.local_filter_btn:set_text(string.format(_("PLUGIN_MGR_BTN_FILTER_FMT"), _(LOCAL_FILTER_OPTIONS[self.local_filter_idx].label)))
 	refresh_dropdown(self._local_filter_buttons, function()
 		return self.local_filter_idx
-	end)
+	end, self.theme)
 	self:_refresh_category_buttons_highlight()
 
 	self.header_title.text = _("PLUGIN_MGR_TITLE")
@@ -1652,7 +1659,7 @@ function PluginManagerView:_toggle_sort_panel()
 		self._sort_panel.shape.args[5] = height
 		refresh_dropdown(self._sort_buttons, function()
 			return in_packs and self.pack_sort_idx or self.sort_idx
-		end)
+		end, self.theme)
 		self._sort_panel:order_to_front()
 		components.clear_hover(self._controller)
 	end
@@ -1666,7 +1673,7 @@ function PluginManagerView:_toggle_local_filter_panel()
 
 		refresh_dropdown(self._local_filter_buttons, function()
 			return self.local_filter_idx
-		end)
+		end, self.theme)
 		self._local_filter_panel:order_to_front()
 		components.clear_hover(self._controller)
 	end
@@ -1675,16 +1682,17 @@ end
 function PluginManagerView:_refresh_category_buttons_highlight()
 	refresh_dropdown(self._category_buttons, function()
 		return self.category_idx
-	end)
+	end, self.theme)
 end
 
 function PluginManagerView:_set_status(text, progress)
+	local theme = self.theme
 	self._status_text = utf8_util.sanitize(text or "")
 
 	local warning = not self.global_toggle.value and self._status_text == ""
 
 	self.hint_lbl.text = warning and _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF") or self._status_text
-	self.hint_lbl.colors.text = warning and {255, 96, 96, 255} or {144, 146, 150, 255}
+	self.hint_lbl.colors.text = warning and (theme and theme.error or {255, 96, 96, 255}) or (theme and theme.muted or {144, 146, 150, 255})
 
 	if self.task_status_lbl then
 		self.task_status_lbl.text = self._status_text
@@ -2961,6 +2969,7 @@ end
 --- 弹出「本体版本不足」汇总弹窗（KScrollList 承载，条目多时可滚动）
 ---@param items table 商店条目数组
 function PluginManagerView:_show_min_version_blocked_dialog(items)
+	local theme = self.theme
 	self:_hide_pack_confirm()
 
 	local rs = GGLabel.static.ref_h / REF_H
@@ -2990,7 +2999,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	local ph = header_h + list_h + 16 + btn_h + 10
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {40, 29, 10, 250}
+	panel.colors.background = theme and theme.panel or {40, 29, 10, 250}
 	panel.anchor = V.v(pw / 2, ph / 2)
 	panel.pos = V.v(bw / 2, bh / 2)
 	panel.shape = {
@@ -3006,7 +3015,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	title.font_size = 15 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {242, 247, 252, 255}
+	title.colors.text = theme and theme.title or {242, 247, 252, 255}
 	title.text = _("PLUGIN_MGR_MIN_VERSION_TITLE")
 	title.fit_lines = 1
 	title.fit_size = true
@@ -3019,8 +3028,8 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	enable_row_culling(list)
 
 	list.pos = V.v(16, header_h)
-	list.colors.scroller_background = {28, 40, 54, 200}
-	list.colors.scroller_foreground = {68, 94, 121, 255}
+	list.colors.scroller_background = theme and theme.panel or {28, 40, 54, 200}
+	list.colors.scroller_foreground = theme and theme.muted or {68, 94, 121, 255}
 	list.scroller_width = 10
 	list.scroller_margin = 4
 	list.scroll_amount = 60
@@ -3033,7 +3042,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 	for _i, item in ipairs(items) do
 		local row = KView:new(V.v(card_w, row_h + row_gap))
 
-		row.colors.background = {62, 48, 22, 220}
+		row.colors.background = theme and theme.surface or {62, 48, 22, 220}
 		row.shape = {
 			name = "rectangle",
 			args = {"fill", 0, 0, card_w, row_h, 8, 8}
@@ -3048,7 +3057,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 		-- 句子较长：固定一行，超宽时自动缩小字号，不截断插件名
 		lbl.fit_lines = 1
 		lbl.fit_size = true
-		lbl.colors.text = {235, 220, 185, 255}
+		lbl.colors.text = theme and theme.text or {235, 220, 185, 255}
 		lbl.text = string.format(_("PLUGIN_MGR_MIN_VERSION_BLOCKED"), utf8_util.sanitize(item.name or item.entry or "?"), utf8_util.sanitize(item.entry or "?"), utf8_util.sanitize(item.min_version or "?"))
 		lbl.pos = V.v(12, 0)
 
@@ -3056,7 +3065,7 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 		list:add_row(row)
 	end
 
-	local ok_btn = PluginActionButton:new(_("BUTTON_CONFIRM"), V.v(112, btn_h))
+	local ok_btn = PluginActionButton:new(_("BUTTON_CONFIRM"), V.v(112, btn_h), theme)
 
 	ok_btn.pos = V.v(pw - 16 - 112, ph - btn_h - 8)
 	ok_btn.on_press = function()
@@ -5624,6 +5633,7 @@ local DL_STATE_TEXT = {
 }
 
 function PluginManagerView:_build_dl_view()
+	local theme = self.theme
 	if self._dl_view then
 		return
 	end
@@ -5641,7 +5651,7 @@ function PluginManagerView:_build_dl_view()
 	local us = self._dl_touch_scale or 1
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {37, 38, 43, 245}
+	panel.colors.background = theme and theme.panel or {37, 38, 43, 245}
 	panel.anchor = V.v(pw / 2, ph / 2)
 	panel.pos = V.v(vw / 2, vh / 2)
 	panel.shape = {
@@ -5653,7 +5663,7 @@ function PluginManagerView:_build_dl_view()
 
 	local header = components.add_panel_header(panel, _("PLUGIN_MGR_DL_MANAGER_TITLE"), function()
 		self:_toggle_dl_view()
-	end)
+	end, theme)
 	local hint_font_size = 12 * rs
 	local pad = F:f("body", hint_font_size):getHeight()
 	local gap = pad / 2
@@ -5664,7 +5674,7 @@ function PluginManagerView:_build_dl_view()
 	hint.font_name = "body"
 	hint.text_align = "left"
 	hint.vertical_align = "middle"
-	hint.colors.text = {144, 146, 150, 255}
+	hint.colors.text = theme and theme.muted or {144, 146, 150, 255}
 	hint.text = _("PLUGIN_MGR_DL_MANAGER_HINT")
 	hint.pos = V.v(pad, header.size.y + gap)
 
@@ -5676,8 +5686,8 @@ function PluginManagerView:_build_dl_view()
 	enable_row_culling(self._dl_list)
 
 	self._dl_list.pos = V.v(pad, list_top)
-	self._dl_list.colors.scroller_background = {26, 27, 30, 255}
-	self._dl_list.colors.scroller_foreground = {104, 110, 121, 255}
+	self._dl_list.colors.scroller_background = theme and theme.panel or {26, 27, 30, 255}
+	self._dl_list.colors.scroller_foreground = theme and theme.muted or {104, 110, 121, 255}
 	self._dl_list.scroller_width = math.max(10, math.floor(14 * us + 0.5))
 	self._dl_list.scroll_amount = math.floor(66 * us + 0.5)
 
@@ -5699,6 +5709,7 @@ function PluginManagerView:_toggle_dl_view()
 end
 
 function PluginManagerView:_render_dl_task_view()
+	local theme = self.theme
 	if not self._dl_view or not self._dl_list then
 		return
 	end
@@ -5719,7 +5730,7 @@ function PluginManagerView:_render_dl_task_view()
 
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.font_name = "body"
 		lbl.text = _("PLUGIN_MGR_DL_MANAGER_EMPTY")
 
@@ -5734,7 +5745,7 @@ function PluginManagerView:_render_dl_task_view()
 	for _i, task in ipairs(self._dl_queue) do
 		local row = KView:new(V.v(list_w, row_h))
 
-		row.colors.background = {26, 27, 30, 255}
+		row.colors.background = theme and theme.panel or {26, 27, 30, 255}
 		row.shape = {
 			name = "rectangle",
 			args = {"fill", 0, 0, list_w, row_h, 8, 8}
@@ -5747,7 +5758,7 @@ function PluginManagerView:_render_dl_task_view()
 		name_lbl.text_align = "left"
 		name_lbl.vertical_align = "middle"
 		name_lbl.font_name = "body"
-		name_lbl.colors.text = {242, 247, 252, 255}
+		name_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
 		name_lbl.text = utf8_util.sub(task.item.name or task.item.entry or ("#" .. tostring(task.id)), 22)
 		name_lbl.pos = V.v(12, math.floor(6 * us + 0.5))
 
@@ -5773,7 +5784,7 @@ function PluginManagerView:_render_dl_task_view()
 		state_lbl.text_align = "right"
 		state_lbl.vertical_align = "middle"
 		state_lbl.fit_lines = 1
-		state_lbl.colors.text = {144, 146, 150, 255}
+		state_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 		state_lbl.text = state_text
 		state_lbl.pos = V.v(list_w - state_lbl_w - math.floor(12 * us + 0.5), math.floor(6 * us + 0.5))
 		state_lbl.font_name = "body"
@@ -5788,7 +5799,7 @@ function PluginManagerView:_render_dl_task_view()
 		local bar_h = math.max(4, math.floor(8 * us + 0.5))
 		local bar_bg = KView:new(V.v(bar_w, bar_h))
 
-		bar_bg.colors.background = {42, 62, 82, 255}
+		bar_bg.colors.background = theme and theme.well or {42, 62, 82, 255}
 		bar_bg.pos = V.v(12, math.floor(34 * us + 0.5))
 		bar_bg.shape = {
 			name = "rectangle",
@@ -5799,7 +5810,7 @@ function PluginManagerView:_render_dl_task_view()
 
 		local bar_fill = KView:new(V.v(0, bar_h))
 
-		bar_fill.colors.background = {82, 165, 226, 255}
+		bar_fill.colors.background = theme and theme.selected_border or {82, 165, 226, 255}
 		bar_fill.pos = V.v(0, 0)
 		bar_fill.shape = {
 			name = "rectangle",
@@ -5822,7 +5833,7 @@ function PluginManagerView:_render_dl_task_view()
 		progress_lbl.font_size = 12 * rs
 		progress_lbl.text_align = "left"
 		progress_lbl.vertical_align = "middle"
-		progress_lbl.colors.text = {116, 192, 252, 255}
+		progress_lbl.colors.text = theme and theme.accent_text or {116, 192, 252, 255}
 		progress_lbl.text = (task.state == "done" and "100%" or tostring(math.floor(task.progress + 0.5)) .. "%")
 		progress_lbl.pos = V.v(12 + bar_w + math.floor(10 * us + 0.5), math.floor(28 * us + 0.5))
 		progress_lbl.font_name = "body"
@@ -5836,7 +5847,7 @@ function PluginManagerView:_render_dl_task_view()
 
 			err_lbl.font_size = 11 * rs
 			err_lbl.text_align = "left"
-			err_lbl.colors.text = {255, 150, 130, 255}
+			err_lbl.colors.text = theme and theme.error or {255, 150, 130, 255}
 			err_lbl.text = utf8_util.sub(utf8_util.sanitize(task.error), 30)
 			err_lbl.pos = V.v(12, math.floor(44 * us + 0.5))
 			err_lbl.font_name = "body"
@@ -5849,12 +5860,12 @@ function PluginManagerView:_render_dl_task_view()
 		local btn
 
 		if task.state == "queued" or task.state == "running" or task.state == "cancelling" then
-			btn = PluginActionButton:new(_("Cancel"), V.v(math.floor(64 * us + 0.5), math.floor(28 * us + 0.5)))
+			btn = PluginActionButton:new(_("Cancel"), V.v(math.floor(64 * us + 0.5), math.floor(28 * us + 0.5)), theme)
 			btn.on_press = function()
 				self:_cancel_dl_task(task)
 			end
 		else
-			btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_CLEAR_RECORDS"), V.v(math.floor(76 * us + 0.5), math.floor(28 * us + 0.5)))
+			btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_CLEAR_RECORDS"), V.v(math.floor(76 * us + 0.5), math.floor(28 * us + 0.5)), theme)
 			btn.on_press = function()
 				self:_remove_dl_task(task)
 			end
@@ -6007,6 +6018,7 @@ function PluginManagerView:_build_group_status(cfg, agg)
 end
 
 function PluginManagerView:_render_local_groups_list()
+	local theme = self.theme
 	self.plugin_list:clear_rows()
 
 	local card_opts = {}
@@ -6022,7 +6034,7 @@ function PluginManagerView:_render_local_groups_list()
 		lbl.font_name = "body"
 		lbl.font_size = 14 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_LIST_EMPTY")
 
 		self.plugin_list:add_row(lbl)
@@ -6311,6 +6323,7 @@ function PluginManagerView:_fetch_pack_store_list()
 end
 
 function PluginManagerView:_render_store_packs_list()
+	local theme = self.theme
 	self.plugin_list:clear_rows()
 
 	local card_opts = {}
@@ -6324,7 +6337,7 @@ function PluginManagerView:_render_store_packs_list()
 		lbl.font_name = "body"
 		lbl.font_size = 14 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_PACK_LIST_EMPTY")
 
 		self.plugin_list:add_row(lbl)
@@ -6803,7 +6816,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 	self:_hide_pack_confirm()
 	self._pack_confirm_layer = components.confirm_dialog(self.back, self._controller, opts, function()
 		self:_hide_pack_confirm()
-	end)
+	end, self.theme)
 end
 
 function PluginManagerView:_hide_pack_confirm()
@@ -6829,6 +6842,7 @@ end
 -- ─────────────────────────────────────────────
 --- 打开分组编辑器（pack_cfg=nil 表示新建本地分组）
 function PluginManagerView:_open_group_editor(pack_cfg)
+	local theme = self.theme
 	self:_hide_group_editor()
 
 	local rs = GGLabel.static.ref_h / REF_H
@@ -6890,7 +6904,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local list_h = math.max(160, ph - list_top - bar_h)
 	local panel = KView:new(V.v(pw, ph))
 
-	panel.colors.background = {26, 27, 30, 255}
+	panel.colors.background = theme and theme.panel or {26, 27, 30, 255}
 	panel.anchor = V.v(0, 0)
 	panel.pos = V.v(0, 0)
 	panel.shape = {
@@ -6909,7 +6923,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	title.font_size = 15 * rs
 	title.text_align = "left"
 	title.vertical_align = "middle"
-	title.colors.text = {242, 247, 252, 255}
+	title.colors.text = theme and theme.title or {242, 247, 252, 255}
 	title.text = is_new and _("PLUGIN_MGR_GROUP_EDITOR_NEW_TITLE") or _("PLUGIN_MGR_GROUP_EDITOR_EDIT_TITLE")
 	title.pos = V.v(pad, title_y)
 
@@ -6918,11 +6932,11 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local header_rule = KView:new(V.v(pw - pad * 2, 1))
 
 	header_rule.pos = V.v(pad, title_y + title_h + 2)
-	header_rule.colors.background = {55, 58, 64, 255}
+	header_rule.colors.background = theme and theme.border or {55, 58, 64, 255}
 
 	panel:add_child(header_rule)
 
-	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y))
+	local close_btn = PluginActionButton:new("×", V.v(title.size.y, title.size.y), theme)
 
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - pad - title_h / 2, title_y + title_h / 2)
@@ -6937,6 +6951,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	-- 分组名称输入框（responder 归还规范与 PluginSearchBox 一致）
 	self._group_name_box = PluginSearchBox:new({
+		theme = theme,
 		width = pw - pad * 2,
 		height = name_h,
 		controller = self._controller,
@@ -6960,8 +6975,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		btn._chip_selected = sel
 
 		if sel then
-			btn.colors.background = btn._hover and {52, 124, 182, 255} or {36, 96, 149, 255}
-			btn._label.colors.text = {244, 249, 255, 255}
+			btn.colors.background = btn._hover and (theme and theme.selected_hover or {52, 124, 182, 255}) or (theme and theme.accent or {36, 96, 149, 255})
+			btn._label.colors.text = theme and theme.title or {244, 249, 255, 255}
 		else
 			btn:_refresh()
 		end
@@ -6992,7 +7007,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	gcat_lbl.vertical_align = "middle"
 	gcat_lbl.fit_lines = 1
 	gcat_lbl.fit_size = true
-	gcat_lbl.colors.text = {182, 198, 215, 255}
+	gcat_lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 	gcat_lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_CATEGORY_LABEL")
 	-- 分类标签按文本实测宽度留位（KLabel 里 text_size 与 size 是同一张量，
 	-- 与 all/gg_views.lua:800 的 `l.size.x = l:get_text_width(l.text)` 做法一致）
@@ -7024,7 +7039,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		local gx = pad + gcat_lbl_w
 
 		for _index, o in ipairs(gcat_opts) do
-			local b = PluginActionButton:new(_(o.label), V.v(gcat_btn_w, gcat_h))
+			local b = PluginActionButton:new(_(o.label), V.v(gcat_btn_w, gcat_h), theme)
 
 			b.pos = V.v(gx, gcat_y)
 			b._gcat_value = o.value
@@ -7056,7 +7071,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	self._group_editor_error.font_size = 12 * rs
 	self._group_editor_error.text_align = "left"
 	self._group_editor_error.vertical_align = "middle"
-	self._group_editor_error.colors.text = {255, 150, 130, 255}
+	self._group_editor_error.colors.text = theme and theme.error or {255, 150, 130, 255}
 	self._group_editor_error.text = ""
 	self._group_editor_error.pos = V.v(pad, err_y)
 
@@ -7064,6 +7079,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	-- 候选过滤搜索框（过滤左栏候选，口径与本地插件列表一致：名称/简介/作者/entry）
 	self._group_search_box = PluginSearchBox:new({
+		theme = theme,
 		width = pw - pad * 2,
 		height = search_h,
 		controller = self._controller,
@@ -7114,7 +7130,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		local cx = pad
 
 		for _index, opt in ipairs(CATEGORY_OPTIONS) do
-			local b = PluginActionButton:new(_(opt.label), V.v(cat_btn_w, cat_h))
+			local b = PluginActionButton:new(_(opt.label), V.v(cat_btn_w, cat_h), theme)
 
 			b.pos = V.v(cx, cat_y)
 			b._cat_value = opt.value
@@ -7155,7 +7171,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		lbl.font_size = 12 * rs
 		lbl.text_align = "left"
 		lbl.vertical_align = "middle"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = text
 		lbl.pos = V.v(x, header_y)
 
@@ -7173,8 +7189,8 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		list.pos = V.v(x, list_top)
 		list.drag_scroll_threshold = IS_ANDROID and 20 or 6
 		list.scroll_amount = 50
-		list.colors.scroller_background = {26, 27, 30, 255}
-		list.colors.scroller_foreground = {104, 110, 121, 255}
+		list.colors.scroller_background = theme and theme.panel or {26, 27, 30, 255}
+		list.colors.scroller_foreground = theme and theme.muted or {104, 110, 121, 255}
 
 		list:set_scroller_size(16, 4)
 
@@ -7191,12 +7207,12 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	local footer_rule = KView:new(V.v(pw - pad * 2, 1))
 
 	footer_rule.pos = V.v(pad, bottom_y - 10)
-	footer_rule.colors.background = {55, 58, 64, 255}
+	footer_rule.colors.background = theme and theme.border or {55, 58, 64, 255}
 
 	panel:add_child(footer_rule)
 
 	local btn_w = 112
-	local cancel_btn = PluginActionButton:new(_("Cancel"), V.v(btn_w, btn_h))
+	local cancel_btn = PluginActionButton:new(_("Cancel"), V.v(btn_w, btn_h), theme)
 
 	cancel_btn.pos = V.v(pad, bottom_y)
 	cancel_btn.on_press = function()
@@ -7206,12 +7222,12 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	panel:add_child(cancel_btn)
 
-	local save_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SAVE"), V.v(btn_w, btn_h))
+	local save_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SAVE"), V.v(btn_w, btn_h), theme)
 
 	save_btn.pos = V.v(pw - pad - btn_w, bottom_y)
-	save_btn.default_background = {36, 96, 149, 255}
-	save_btn.hover_background = {52, 124, 182, 255}
-	save_btn.foreground = {255, 255, 255, 255}
+	save_btn.default_background = theme and theme.accent or {36, 96, 149, 255}
+	save_btn.hover_background = theme and theme.selected_hover or {52, 124, 182, 255}
+	save_btn.foreground = theme and theme.title or {255, 255, 255, 255}
 	save_btn:_refresh()
 	save_btn.on_press = function()
 		S:queue("GUIButtonCommon")
@@ -7254,6 +7270,7 @@ end
 
 --- 构建单行成员/候选行（两栏共用：显示名 + entry + 右侧动作按钮）
 function PluginManagerView:_make_group_pick_row(opts)
+	local theme = self.theme
 	local rs = GGLabel.static.ref_h / REF_H
 	local row_h = opts.row_h or 46
 	local is_member = opts.member == true
@@ -7261,7 +7278,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	local right_zone = is_member and 172 or (opts.btn_w + 24)
 	local row = KView:new(V.v(opts.list_w, row_h))
 
-	row.colors.background = {37, 38, 43, 255}
+	row.colors.background = theme and theme.surface or {37, 38, 43, 255}
 	row.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, opts.list_w, row_h, 8, 8}
@@ -7280,7 +7297,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	name_lbl.font_size = 13 * rs
 	name_lbl.text_align = "left"
 	name_lbl.vertical_align = "middle"
-	name_lbl.colors.text = {242, 247, 252, 255}
+	name_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
 	name_lbl.text = utf8_util.sanitize(opts.name)
 	name_lbl.fit_lines = 1
 	name_lbl.fit_size = true
@@ -7295,7 +7312,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 	entry_lbl.font_size = 10 * rs
 	entry_lbl.text_align = "left"
 	entry_lbl.vertical_align = "middle"
-	entry_lbl.colors.text = {144, 146, 150, 255}
+	entry_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 	entry_lbl.text = utf8_util.sanitize(opts.entry)
 	entry_lbl.fit_lines = 1
 	entry_lbl.fit_size = true
@@ -7305,7 +7322,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 
 	if is_member then
 		-- 成员行：顶部为启用/停用开关（同时展示插件当前开关状态），底部为移除
-		local state_toggle = PluginToggleButton:new(opts.member_enabled ~= false, V.v(92, 26), 14)
+		local state_toggle = PluginToggleButton:new(opts.member_enabled ~= false, V.v(92, 26), 14, theme)
 
 		state_toggle.pos = V.v(opts.list_w - 12 - 92, 4)
 		state_toggle.anchor = V.v(0, 0)
@@ -7317,7 +7334,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 
 		row:add_child(state_toggle)
 
-		local remove_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_REMOVE"), V.v(72, 26))
+		local remove_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_REMOVE"), V.v(72, 26), theme)
 
 		remove_btn.pos = V.v(opts.list_w - 12 - 72, row_h - 26 - 4)
 		remove_btn.on_press = function()
@@ -7328,7 +7345,7 @@ function PluginManagerView:_make_group_pick_row(opts)
 
 		row:add_child(remove_btn)
 	else
-		local btn = PluginActionButton:new(opts.btn_text, V.v(opts.btn_w, 30))
+		local btn = PluginActionButton:new(opts.btn_text, V.v(opts.btn_w, 30), theme)
 
 		btn.pos = V.v(opts.list_w - opts.btn_w - 12, (row_h - 30) / 2)
 		btn.on_press = function()
@@ -7345,6 +7362,7 @@ end
 
 --- 重建左栏候选（搜索过滤 + 排他：已在其它分组的本地插件不出现；本组已有成员不出现）
 function PluginManagerView:_render_group_candidates()
+	local theme = self.theme
 	local list = self._group_editor_list_l
 
 	if not list or not self._group_editor_layer then
@@ -7372,7 +7390,7 @@ function PluginManagerView:_render_group_candidates()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_NO_LOCAL_PLUGINS")
 
 		list:add_row(lbl)
@@ -7438,7 +7456,7 @@ function PluginManagerView:_render_group_candidates()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = q and _("PLUGIN_MGR_GROUP_EDITOR_NO_MATCH") or _("PLUGIN_MGR_GROUP_EDITOR_NO_AVAILABLE")
 
 		list:add_row(lbl)
@@ -7481,6 +7499,7 @@ end
 
 --- 重建右栏成员（按 _group_editor_order 即加入顺序展示）
 function PluginManagerView:_render_group_members()
+	local theme = self.theme
 	local list = self._group_editor_list_r
 
 	if not list or not self._group_editor_layer then
@@ -7509,7 +7528,7 @@ function PluginManagerView:_render_group_members()
 		lbl.font_name = "body"
 		lbl.font_size = 13 * rs
 		lbl.text_align = "center"
-		lbl.colors.text = {182, 198, 215, 255}
+		lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
 		lbl.text = _("PLUGIN_MGR_GROUP_EDITOR_NO_MEMBERS")
 
 		list:add_row(lbl)

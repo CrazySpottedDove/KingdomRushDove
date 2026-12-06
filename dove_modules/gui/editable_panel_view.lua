@@ -35,7 +35,7 @@ local function localized_text(text)
 	return text[language]
 end
 
-local function add_description(parent, text, x, y, width, font_size)
+local function add_description(parent, text, x, y, width, font_size, theme)
 	local description = GGLabel:new(v(width, 0))
 	description.pos = v(x, y)
 	description.font_name = "body"
@@ -44,7 +44,7 @@ local function add_description(parent, text, x, y, width, font_size)
 	description.text_align = "left"
 	description.vertical_align = "top"
 	description.line_height = 1
-	description.colors.text = {171, 180, 193, 255}
+	description.colors.text = theme and theme.text or {171, 180, 193, 255}
 	description.propagate_on_click = true
 	description.propagate_on_down = true
 	description.propagate_on_up = true
@@ -81,14 +81,20 @@ end
 
 local ChoiceStrip = class("ChoiceStrip", components.ButtonStrip)
 
-function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change, font_size)
-	local active_background = {36, 96, 149, 255}
+function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change, font_size, theme)
+	local active_background = theme and theme.accent or {36, 96, 149, 255}
+	local idle_background = theme and theme.surface or nil
 	local choice_font_size = font_size * 0.9
 	components.ButtonStrip.initialize(self, width, button_h, gap, choices, "label", gap * 4, function(button, choice)
 		button._label.font_size = choice_font_size
+		if theme then
+			button.default_background = idle_background
+			button.foreground = theme.title
+			button:_refresh()
+		end
 		button.on_press = function(view)
 			if self.active ~= view then
-				self.active.default_background = nil
+				self.active.default_background = idle_background
 				self.active:_refresh()
 				self.active = view
 				view.default_background = active_background
@@ -102,7 +108,7 @@ function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change,
 			button.default_background = active_background
 			button:_refresh()
 		end
-	end, choice_font_size)
+	end, choice_font_size, theme)
 	self:reveal(self.active)
 end
 
@@ -203,6 +209,16 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	self.cursor.colors.background = {255, 255, 255, 255}
 	self.cursor.hidden = true
 	self.cursor.propagate_on_click = true
+	local theme = editable_group.theme
+	if theme then
+		self.key_label.colors.text = theme.text
+		self.key_label.colors.text_default = theme.text
+		self.key_label.colors.text_hover = theme.title
+		self.value_label.colors.text_default = theme.text
+		self.input_border.colors.border_focused = theme.selected_border
+		self.input_border.colors.border_normal = theme.border
+		self.cursor.colors.background = theme.title
+	end
 
 	self:add_child(self.cursor)
 
@@ -213,7 +229,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 
 	if self._type == "boolean" then
 		self.value_label.hidden = true
-		self.colors.focused_outline = {116, 192, 252, 255}
+		self.colors.focused_outline = theme and theme.focus or {116, 192, 252, 255}
 		local toggle = components.BooleanSwitch:new(self.size.y * 0.42, self.value)
 		toggle.pos = v(value_x + (value_w - toggle.size.x) / 2, (self.size.y - toggle.size.y) / 2)
 		description_width = math.max(1, self.size.x - key_x - ITEM_PAD_X)
@@ -223,7 +239,7 @@ function EditableItem:initialize(key_text, initial_value, size, keyboard, contro
 	end
 
 	if description then
-		self.size.y = math.max(self.size.y, add_description(self, description, key_x, description_y, description_width, self.key_label.font_size * 0.78))
+		self.size.y = math.max(self.size.y, add_description(self, description, key_x, description_y, description_width, self.key_label.font_size * 0.78, theme))
 	end
 
 	-- 设置初始状态
@@ -293,7 +309,8 @@ end
 function EditableItem:on_enter()
 	-- 悬浮高亮效果
 	if not self.is_focused then
-		self.colors.background = {50, 50, 50, 100}
+		local theme = self.editable_group.theme
+		self.colors.background = theme and theme.nav_hover or {50, 50, 50, 100}
 	end
 
 	self.key_label.colors.text = self.is_focused and self.key_label.colors.text_focused or self.key_label.colors.text_hover
@@ -696,6 +713,7 @@ end
 function EditableGroup:_render_list(sections)
 	self:_clear_items()
 
+	local theme = self.theme
 	local pad_x = self.padding.x
 	local reserved = self.list.scroller_width + 2 * self.list.scroller_margin + 4
 	local content_w = math.max(1, self.list.size.x - reserved - pad_x * 2)
@@ -753,7 +771,7 @@ function EditableGroup:_render_list(sections)
 		if section.group then
 			parent = KView:new(v(content_w + pad_x, 0))
 			parent.pos = v(pad_x / 2, height)
-			parent.colors.background = {34, 37, 43, 255}
+			parent.colors.background = theme and theme.well or {34, 37, 43, 255}
 			parent.propagate_on_down = true
 			parent.propagate_on_up = true
 			parent.propagate_on_click = true
@@ -772,7 +790,7 @@ function EditableGroup:_render_list(sections)
 				if restore_focus then
 					self.controller:focus_view(self.group_strips[section.group].active)
 				end
-			end, font_size)
+			end, font_size, theme)
 			strip.pos = v(section_x + key_x, section_y)
 			self.group_strips[section.group] = strip
 			parent:add_child(strip)
@@ -797,10 +815,10 @@ function EditableGroup:_render_list(sections)
 
 			if type(value) == "table" and table.isarray(value) then
 				local header = add_row(parent, x, y)
-				header.colors.background = {37, 42, 51, 255}
-				add_heading(header, field.label, key_x, item_y, key_w, item_h, font_size, {200, 220, 220, 255})
+				header.colors.background = theme and theme.surface or {37, 42, 51, 255}
+				add_heading(header, field.label, key_x, item_y, key_w, item_h, font_size, theme and theme.title or {200, 220, 220, 255})
 				if field.description then
-					header.size.y = add_description(header, field.description, key_x, item_h * 0.8, col_w - 2 * key_x, font_size * 0.78) + item_y
+					header.size.y = add_description(header, field.description, key_x, item_h * 0.8, col_w - 2 * key_x, font_size * 0.78, theme) + item_y
 				end
 				y = y + header.size.y
 				local rendered = 0
@@ -808,11 +826,13 @@ function EditableGroup:_render_list(sections)
 					if type(element) ~= "table" then
 						rendered = rendered + 1
 						local row = add_row(parent, x, y)
-						row.colors.background = rendered % 2 == 1 and {30, 34, 41, 255} or {27, 30, 35, 255}
+						row.colors.background = rendered % 2 == 1 and (theme and theme.well or {30, 34, 41, 255}) or (theme and theme.panel or {27, 30, 35, 255})
 						local item = add_item(row, nil, index, element, "[" .. index .. "]")
-						item.key_label.colors.text = {180, 180, 180, 255}
-						item.key_label.colors.text_default = {180, 180, 180, 255}
-						item.key_label.colors.text_hover = {220, 220, 220, 255}
+						if not theme then
+							item.key_label.colors.text = {180, 180, 180, 255}
+							item.key_label.colors.text_default = {180, 180, 180, 255}
+							item.key_label.colors.text_hover = {220, 220, 220, 255}
+						end
 						item.on_change_callback = function(_, new_value)
 							self.data[key][index] = new_value
 							self:_notify_change(key)
@@ -857,14 +877,15 @@ function EditableGroup:_render_list(sections)
 end
 
 function EditableGroup:_render_choices(row, field, value, pad, item_h, font_size)
+	local theme = self.theme
 	local width = row.size.x - 2 * pad
 	local gap = item_h * 0.12
 	local label_h = item_h * 0.74
 	local y = label_h
 
-	add_heading(row, field.label, pad, 0, width, label_h, font_size, {200, 200, 200, 255})
+	add_heading(row, field.label, pad, 0, width, label_h, font_size, theme and theme.text or {200, 200, 200, 255})
 	if field.description then
-		y = add_description(row, field.description, pad, y, width, font_size * 0.78)
+		y = add_description(row, field.description, pad, y, width, font_size * 0.78, theme)
 	end
 	y = y + gap
 
@@ -895,7 +916,7 @@ function EditableGroup:_render_choices(row, field, value, pad, item_h, font_size
 		self.controller:set_responder()
 		self.data[field.key] = choice_value
 		self:_notify_change(field.key)
-	end, font_size)
+	end, font_size, theme)
 	strip.pos = v(pad, y)
 	row:add_child(strip)
 	self.choice_strips[field.key] = strip
@@ -951,7 +972,7 @@ end
 local EditablePanelView = class("EditablePanelView", PopUpView)
 EditablePanelView.static.panel_background = {26, 27, 30, 255}
 
-function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data, modal)
+function EditablePanelView:initialize(sw, sh, title, keyboard, controller, default_data, modal, theme)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self.controller = controller
@@ -966,13 +987,13 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 
 	self.back = panel
 	self.colors.background = {0, 0, 0, 0}
-	panel.colors.background = self.class.static.panel_background
+	panel.colors.background = theme and theme.panel or self.class.static.panel_background
 
 	self:add_child(panel)
 
 	local header = components.add_panel_header(panel, title, modal and function()
 		self:hide()
-	end)
+	end, theme)
 
 	local footer_size = PluginActionButton.footer_size(unit)
 	local button_h = footer_size.y
@@ -982,21 +1003,22 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	local divider = KView:new(V.v(w - 2 * pad, rs))
 
 	divider.pos = V.v(pad, footer_rule_y)
-	divider.colors.background = {55, 58, 64, 255}
+	divider.colors.background = theme and theme.border or {55, 58, 64, 255}
 	panel:add_child(divider)
 
 	local content_top = header.size.y + gap
 	local content_h = math.max(1, footer_rule_y - content_top - gap)
 
 	self.data_group = EditableGroup:new(V.v(w - 2 * pad, content_h), keyboard, controller, unit)
+	self.data_group.theme = theme
 	self.data_group.pos = V.v(pad, content_top)
-	self.data_group.focus_background = {44, 58, 75, 255}
-	self.data_group.focus_text = {116, 192, 252, 255}
+	self.data_group.focus_background = theme and theme.selected_hover or {44, 58, 75, 255}
+	self.data_group.focus_text = theme and theme.accent_text or {116, 192, 252, 255}
 
 	self.data_group.list:set_scroller_size(unit * 0.8, 0)
 
-	self.data_group.list.colors.scroller_background = {37, 38, 43, 255}
-	self.data_group.list.colors.scroller_foreground = {68, 94, 121, 255}
+	self.data_group.list.colors.scroller_background = theme and theme.surface or {37, 38, 43, 255}
+	self.data_group.list.colors.scroller_foreground = theme and theme.selected_border or {68, 94, 121, 255}
 
 	panel:add_child(self.data_group)
 
@@ -1008,15 +1030,18 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	end}, {"reset_button", _("Reset"), function()
 		self:reset()
 	end}}) do
-		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h))
+		local btn = PluginActionButton:new(action[2], V.v(button_w, button_h), theme)
 
 		btn.pos = V.v(button_right - button_w, footer_y)
 		button_right = btn.pos.x - gap
 		btn._label.font_name = "sans"
 		btn._label.font_size = unit * 0.84 * FONT_SIZE_SCALE
-		btn.default_background = i == 1 and {36, 96, 149, 255} or {37, 38, 43, 255}
-		btn.hover_background = {44, 58, 75, 255}
-		btn.border_color = {55, 58, 64, 255}
+		btn.default_background = i == 1 and (theme and theme.accent or {36, 96, 149, 255}) or (theme and theme.surface or {37, 38, 43, 255})
+		btn.hover_background = theme and theme.nav_hover or {44, 58, 75, 255}
+		btn.border_color = theme and theme.border or {55, 58, 64, 255}
+		if theme then
+			btn.foreground = theme.title
+		end
 
 		btn:_refresh()
 

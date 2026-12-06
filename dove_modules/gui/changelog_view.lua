@@ -10,7 +10,7 @@ require("gg_views_custom")
 
 local changelog_index = require("dove_modules.data.changelog_data")
 
-local colors = {
+local default_colors = {
 	page = {26, 27, 30, 255},
 	card = {37, 38, 43, 255},
 	well = {30, 31, 35, 255},
@@ -25,10 +25,10 @@ local colors = {
 
 local badges = {
 	feat = {{35, 65, 55, 255}, {142, 219, 180, 255}},
-	fix = {{32, 58, 81, 255}, colors.accent},
+	fix = {{32, 58, 81, 255}, default_colors.accent},
 	balance = {{66, 53, 36, 255}, {234, 195, 133, 255}},
 	perf = {{56, 45, 72, 255}, {202, 174, 232, 255}},
-	chore = {colors.border, colors.meta}
+	chore = {default_colors.border, default_colors.meta}
 }
 
 local function label(parent, x, y, w, h, value, size, color, bold)
@@ -63,7 +63,7 @@ local function card(w, h, radius, background)
 	return view
 end
 
-local function list(parent, x, y, w, h, unit)
+local function list(parent, x, y, w, h, unit, colors)
 	local view = KScrollList:new(V.v(w, h))
 
 	view.pos = V.v(x, y)
@@ -99,12 +99,26 @@ end
 
 ChangelogView = class("ChangelogView", PopUpView)
 
-function ChangelogView:initialize(sw, sh)
+function ChangelogView:initialize(sw, sh, theme)
 	PopUpView.initialize(self, V.v(sw, sh))
+
+	local colors = theme and {
+		page = theme.panel,
+		card = theme.surface,
+		well = theme.well,
+		border = theme.border,
+		text = theme.title,
+		meta = theme.text,
+		accent = theme.accent_text,
+		selected = theme.selected,
+		hover = theme.card_hover,
+		scroller = theme.selected_border
+	} or default_colors
+	self.palette = colors
 
 	local unit = F:f("body", 13):getHeight()
 	local inset = unit * 1.35
-	local header = components.add_panel_header(self, _("CHANGELOG_UI_TITLE"))
+	local header = components.add_panel_header(self, _("CHANGELOG_UI_TITLE"), nil, theme)
 	local top = header.size.y + inset
 	local height = sh - top - inset
 	local sidebar_w = math.min((sw - 2 * inset) * 0.3, unit * 20)
@@ -147,7 +161,7 @@ function ChangelogView:initialize(sw, sh)
 		return a.date > b.date
 	end)
 
-	local sidebar = list(self, inset, top, sidebar_w, height, unit)
+	local sidebar = list(self, inset, top, sidebar_w, height, unit, colors)
 	local detail_x = inset + sidebar_w + unit
 	local detail_w = sw - detail_x - inset
 	local detail = card(detail_w, height, unit * 0.75, colors.card)
@@ -169,7 +183,7 @@ function ChangelogView:initialize(sw, sh)
 	divider.colors.background = colors.border
 	detail:add_child(divider)
 
-	self.scroll_list = list(detail, pad, header_h, header_w, height - header_h - pad, unit)
+	self.scroll_list = list(detail, pad, header_h, header_w, height - header_h - pad, unit, colors)
 
 	local row_w = sidebar.scroller_rect.pos.x - unit * 0.25
 	local row_h = unit * 3.25
@@ -191,7 +205,7 @@ function ChangelogView:initialize(sw, sh)
 		count.fit_lines = 1
 
 		if newest then
-			local latest = label(row, row_pad + title_w, unit * 0.4, text_w - title_w, unit * 1.15, _("CHANGELOG_UI_LATEST"), unit * 0.68, badges.feat[2], true)
+			local latest = label(row, row_pad + title_w, unit * 0.4, text_w - title_w, unit * 1.15, _("CHANGELOG_UI_LATEST"), unit * 0.68, theme and colors.accent or badges.feat[2], true)
 
 			latest.text_align = "right"
 			latest.fit_lines = 1
@@ -224,6 +238,7 @@ function ChangelogView:initialize(sw, sh)
 end
 
 function ChangelogView:_render_version(version)
+	local colors = self.palette
 	self.selected = version
 	version.row.colors.background = colors.selected
 	version.title.colors.text = colors.accent

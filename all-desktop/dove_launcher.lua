@@ -21,16 +21,35 @@ local G = love.graphics
 local screen = {}
 local BACKGROUND_DIR = "launcher_backgrounds"
 local BACKGROUND_UI_OPACITY = 0.9
-local colors = {
+local default_colors = {
 	background = {18, 19, 22, 255},
+	panel = {26, 27, 30, 255},
 	surface = {37, 38, 43, 255},
 	border = {55, 58, 64, 255},
 	title = {242, 247, 252, 255},
 	text = {193, 194, 197, 255},
 	accent = {36, 96, 149, 255},
 	nav = {37, 38, 43, 255},
-	nav_hover = {58, 77, 98, 255}
+	nav_hover = {58, 77, 98, 255},
+	card_hover = {45, 47, 54, 255},
+	selected = {32, 49, 66, 255},
+	selected_hover = {37, 57, 77, 255},
+	selected_border = {80, 155, 218, 255},
+	accent_text = {156, 210, 255, 255},
+	well = {20, 23, 28, 255},
+	divider = {255, 255, 255, 36},
+	star_text = {249, 191, 76, 255},
+	progress = {242, 173, 56, 255}
 }
+local colors = default_colors
+
+local function gray(value)
+	return {value, value, value, 255}
+end
+
+local function mix_color(tint, base, amount)
+	return {math.floor(base + (tint[1] * 255 - base) * amount + 0.5), math.floor(base + (tint[2] * 255 - base) * amount + 0.5), math.floor(base + (tint[3] * 255 - base) * amount + 0.5), 255}
+end
 local CONFIG_PAGES = {
 	ui_settings = true,
 	config = true,
@@ -186,12 +205,16 @@ local function label(parent, x, y, w, h, text, size, title)
 end
 
 local function button(parent, x, y, w, h, text, icon, pad, action)
-	local view = PluginActionButton:new(text, V.v(w, h))
+	local theme = colors ~= default_colors and colors or nil
+	local view = PluginActionButton:new(text, V.v(w, h), theme)
 	local icon_size = pad * 2
 	local text_x = icon_size + pad * 2
 
 	view.pos = V.v(x, y)
 	view.default_background = colors.surface
+	if theme then
+		view.foreground = colors.title
+	end
 	view._label.pos.x = text_x
 	view._label.size.x = w - text_x - pad
 	view._label.text_size = view._label.size
@@ -282,13 +305,14 @@ function screen:ensure_overlay(page)
 	local window = self.window
 	local sw, sh = self.sw, self.sh
 	local view
+	local theme = colors ~= default_colors and colors or nil
 
 	if page == "plugins" then
 		view = PluginManager:new(sw, sh, window, self.params, function()
 			self:show_page(self.next_page)
 		end, self.runtime, function()
 			self.starting = "restart"
-		end)
+		end, theme)
 
 		view.on_applied = function()
 			self.map_dirty = true
@@ -296,13 +320,13 @@ function screen:ensure_overlay(page)
 
 		self.plugin_manager = view
 	elseif page == "changelog" then
-		view = ChangelogView:new(sw, sh)
+		view = ChangelogView:new(sw, sh, theme)
 	elseif page == "config" then
-		view = ConfigViews.ConfigPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
+		view = ConfigViews.ConfigPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window, theme)
 	elseif page == "keyset" then
-		view = ConfigViews.KeysetPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
+		view = ConfigViews.KeysetPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window, theme)
 	elseif page == "ui_settings" then
-		view = ConfigViews.UISettingsPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window)
+		view = ConfigViews.UISettingsPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window, theme)
 	end
 
 	view.pos.x = self.sidebar_w
@@ -370,8 +394,11 @@ function screen:show_page(page)
 	end
 
 	for key, item in pairs(self.navigation) do
-		item.default_background = key == page and colors.accent or colors.nav
-		item.hover_background = key == page and colors.accent or colors.nav_hover
+		local selected = key == page
+		local themed = colors ~= default_colors
+		item.default_background = selected and (themed and colors.selected or colors.accent) or colors.nav
+		item.hover_background = selected and (themed and colors.selected_hover or colors.accent) or colors.nav_hover
+		item.border_color = themed and selected and colors.selected_border or nil
 
 		item:_refresh()
 	end
@@ -447,7 +474,7 @@ function screen:show_config_confirm()
 
 		panel.anchor = V.v(panel_w / 2, panel_h / 2)
 		panel.pos = V.v(sw / 2, self.sh / 2)
-		panel.colors.background = {26, 27, 30, 255}
+		panel.colors.background = colors.panel
 		panel.shape = {
 			name = "rectangle",
 			args = {"fill", 0, 0, panel_w, panel_h, 10, 10}
@@ -482,13 +509,17 @@ function screen:show_config_confirm()
 		local button_x = panel_w - gap - button_w
 
 		local function confirm_button(text, x, primary)
-			local btn = PluginActionButton:new(text, V.v(button_w, button_h))
+			local theme = colors ~= default_colors and colors or nil
+			local btn = PluginActionButton:new(text, V.v(button_w, button_h), theme)
 
 			btn.pos = V.v(x, button_y)
 			btn._label.font_name = "sans"
 			btn.default_background = primary and colors.accent or colors.surface
 			btn.hover_background = colors.nav_hover
 			btn.border_color = colors.border
+			if theme then
+				btn.foreground = colors.title
+			end
 			btn:_refresh()
 			panel:add_child(btn)
 
@@ -603,6 +634,9 @@ function screen:set_background(image)
 	end
 
 	self.background = image
+	if not image then
+		colors = default_colors
+	end
 end
 
 function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
@@ -626,6 +660,11 @@ function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
 	self.launch_button = button(sidebar, inset, y - h - gap, w, h, launch_text, launch_icon, pad, function()
 		self:request_exit("play")
 	end)
+	if colors ~= default_colors then
+		self.launch_button.default_background = colors.accent
+		self.launch_button.border_color = colors.selected_border
+		self.launch_button:_refresh()
+	end
 
 	self.quit_button = button(sidebar, inset, y, w, h, _("QUIT"), action_icons.quit, pad, function()
 		self:request_exit("quit")
@@ -689,9 +728,7 @@ function screen:build()
 	self:build_slots()
 
 	if self.background then
-		local panel_background = ConfigViews.UISettingsPanelView.static.panel_background
-
-		self.pages.slots.colors.background = panel_background
+		self.pages.slots.colors.background = colors.panel
 	end
 end
 
@@ -1675,7 +1712,7 @@ function screen:build_settings()
 		}
 	end
 
-	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), self:ensure_numeric_keyboard(), self.window, settings_data(defaults))
+	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), self:ensure_numeric_keyboard(), self.window, settings_data(defaults), nil, colors ~= default_colors and colors or nil)
 	view.pos.x = self.sidebar_w
 	view:set_config_ui({
 		fields = {
@@ -1807,7 +1844,7 @@ function screen:build_slots()
 		return sorted
 	end
 
-	local header = components.add_panel_header(root, _("LAUNCHER_SLOTS"))
+	local header = components.add_panel_header(root, _("LAUNCHER_SLOTS"), nil, colors ~= default_colors and colors or nil)
 	local slot_list_y = header.size.y + gap
 	local stat_top, stat_h = unit * 6.02, unit * 3.25
 	local stat_stride = stat_h + unit * 0.55
@@ -1826,7 +1863,7 @@ function screen:build_slots()
 	slot_list:set_scroller_size(gap / 2)
 
 	slot_list.colors.scroller_background = colors.surface
-	slot_list.colors.scroller_foreground = colors.border
+	slot_list.colors.scroller_foreground = colors ~= default_colors and colors.selected_border or colors.border
 
 	root:add_child(slot_list)
 
@@ -1909,13 +1946,17 @@ function screen:build_slots()
 
 			if position > #indices then
 				local new_index = (indices[#indices] or 0) + 1
-				local new_card = PluginActionButton:new("+  " .. _("LAUNCHER_SLOT_NEW"), V.v(card_w, card_h))
+				local new_card = PluginActionButton:new("+  " .. _("LAUNCHER_SLOT_NEW"), V.v(card_w, card_h), colors ~= default_colors and colors or nil)
 
 				new_card.pos.x = x
 				new_card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
 				new_card._label.font_name = "sans"
 				new_card.default_background = colors.surface
 				new_card.border_color = table.clone(colors.border)
+				if colors ~= default_colors then
+					new_card.hover_background = colors.card_hover
+					new_card.foreground = colors.title
+				end
 				new_card:_refresh()
 				new_card.on_press = function()
 					if storage:create_slot(new_index) then
@@ -1954,13 +1995,13 @@ function screen:build_slots()
 			local selected = index == self.selected_slot_idx
 			local ratio = total_stars > 0 and math.min(1, stars / total_stars) or 0
 			local name = slot and slot.display_name or string.format(_("LAUNCHER_SLOT_FMT"), index)
-			local card = PluginActionButton:new("", V.v(card_w, card_h))
+			local card = PluginActionButton:new("", V.v(card_w, card_h), colors ~= default_colors and colors or nil)
 
 			card.pos.x = x
 			card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
-			card.default_background = selected and {32, 49, 66, 255} or colors.surface
-			card.border_color = selected and {80, 155, 218, 255} or table.clone(colors.border)
-			card.hover_background = selected and {37, 57, 77, 255} or {45, 47, 54, 255}
+			card.default_background = selected and colors.selected or colors.surface
+			card.border_color = selected and colors.selected_border or table.clone(colors.border)
+			card.hover_background = selected and colors.selected_hover or colors.card_hover
 			card:_refresh()
 			card.on_press = function()
 				if not selected then
@@ -1973,14 +2014,15 @@ function screen:build_slots()
 				local _, _, _, alpha = G.getColor()
 				local bar_h = unit * 0.42
 
-				G.setColor(0.08, 0.09, 0.11, alpha)
+				local well, divider, progress = colors.well, colors.divider, colors.progress
+				G.setColor(well[1] / 255, well[2] / 255, well[3] / 255, alpha)
 				G.rectangle("fill", pad, unit * 4.98, content_w, bar_h, bar_h / 2)
 				for _, stat in ipairs(stats) do
 					G.rectangle("fill", stat.x, stat.y, stat_w, stat_h, radius)
 				end
-				G.setColor(0.95, 0.68, 0.22, alpha)
+				G.setColor(progress[1] / 255, progress[2] / 255, progress[3] / 255, alpha)
 				G.rectangle("fill", pad, unit * 4.98, content_w * ratio, bar_h, math.min(bar_h, content_w * ratio) / 2)
-				G.setColor(1, 1, 1, alpha * 0.14)
+				G.setColor(divider[1] / 255, divider[2] / 255, divider[3] / 255, alpha * divider[4] / 255)
 				G.rectangle("fill", pad, footer_y - unit * 0.2, content_w, unit * 0.05)
 				G.setColor(1, 1, 1, alpha)
 
@@ -1996,11 +2038,11 @@ function screen:build_slots()
 			local percent = label(card, pad + content_w * 0.72, unit * 3.2, content_w * 0.28, unit * 1.65, string.format("%d%%", math.floor(ratio * 100 + 0.5)), unit * 0.85, true)
 			local footer = label(card, pad, footer_y, content_w, unit * 1.65, _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT"), unit * 0.72)
 
-			star_label.colors.text = {249, 191, 76, 255}
+			star_label.colors.text = colors.star_text
 			name_label.fit_size = true
 			percent.text_align = "right"
 			footer.font_name = "sans"
-			footer.colors.text = selected and {156, 210, 255, 255} or colors.text
+			footer.colors.text = selected and colors.accent_text or colors.text
 			local labels = {name_label, star_label, percent, footer}
 			local values = {tostring(heroic), tostring(iron), string.format("%d / %d", towers, #tower_catalog), string.format("%d / %d", enemies, #enemy_catalog)}
 
@@ -2020,6 +2062,7 @@ function screen:build_slots()
 
 			button(card, card_w - pad - menu_size, pad, menu_size, menu_size, "", action_icons.more, menu_size / 4, function()
 				local layer = KView:new(window.size)
+				local theme = colors ~= default_colors and colors or nil
 				local menu_w, item_h = unit * 9, unit * 2.2
 				local menu_gap = gap * 0.35
 				local menu_h = (item_h + menu_gap) * 2 + menu_gap
@@ -2075,7 +2118,7 @@ function screen:build_slots()
 								dialog._message.text = _("LAUNCHER_WRITE_FAILED")
 							end
 						}}
-					}, close_overlay)
+					}, close_overlay, theme)
 					dialog._input.on_change = function()
 						dialog._message.text = ""
 					end
@@ -2107,10 +2150,11 @@ function screen:build_slots()
 								end
 							end
 						}}
-					}, close_overlay)
+					}, close_overlay, theme)
 				end
 
 				local menu = components.create_dropdown(layer, {
+					theme = theme,
 					width = menu_w,
 					height = menu_h,
 					x = menu_x,
@@ -2124,7 +2168,7 @@ function screen:build_slots()
 					}, {
 						label = "LAUNCHER_SLOT_DELETE",
 						on_select = delete_slot,
-						foreground = {255, 154, 156, 255}
+						foreground = theme and theme.error or {255, 154, 156, 255}
 					}}
 				})
 				menu.hidden = false
@@ -2181,12 +2225,96 @@ function screen:init(params, recovery, done_callback, map, page)
 
 	while #backgrounds > 0 do
 		local path = table.remove(backgrounds, love.math.random(#backgrounds))
-		local ok, image = pcall(G.newImage, path)
+		local decoded, data = pcall(love.image.newImageData, path)
 
-		if ok then
-			self:set_background(image)
+		if decoded then
+			local uploaded, image = pcall(G.newImage, data)
 
-			break
+			if uploaded then
+				self:set_background(image)
+				local width, height = data:getDimensions()
+				local window_w, window_h = G.getDimensions()
+				local scale = math.max(window_w / width, window_h / height)
+				local visible_w, visible_h = window_w / scale, window_h / scale
+				local left, top = (width - visible_w) / 2, (height - visible_h) / 2
+				local columns = math.min(32, math.ceil(visible_w))
+				local rows = math.min(32, math.ceil(visible_h))
+				local brightness, weight = 0, 0
+				local hues = {}
+				local dominant
+				local strongest = 0
+
+				for row = 1, rows do
+					local y = math.floor(top + (row - 0.5) * visible_h / rows)
+
+					for col = 1, columns do
+						local x = math.floor(left + (col - 0.5) * visible_w / columns)
+						local r, g, b, a = data:getPixel(x, y)
+						local high, low = math.max(r, g, b), math.min(r, g, b)
+						local chroma = high - low
+
+						brightness = brightness + (0.2126 * r + 0.7152 * g + 0.0722 * b) * a
+						weight = weight + a
+						if chroma >= 0.08 and a > 0 then
+							local hue = math.atan2(math.sqrt(3) * (g - b), 2 * r - g - b)
+							local key = math.floor(hue * 6 / math.pi + 0.5) % 12
+							local bucket = hues[key] or {
+								r = 0,
+								g = 0,
+								b = 0,
+								weight = 0
+							}
+							local score = chroma * a
+
+							bucket.r = bucket.r + (r - low) * a
+							bucket.g = bucket.g + (g - low) * a
+							bucket.b = bucket.b + (b - low) * a
+							bucket.weight = bucket.weight + score
+							hues[key] = bucket
+							if bucket.weight > strongest then
+								strongest = bucket.weight
+								dominant = bucket
+							end
+						end
+					end
+				end
+
+				if weight > 0 then
+					local light = brightness / weight >= 0.66
+					local tint = strongest / weight >= 0.03 and {dominant.r / strongest, dominant.g / strongest, dominant.b / strongest} or {0.5, 0.5, 0.5}
+
+					colors = {
+						background = gray(light and 240 or 12),
+						panel = gray(light and 250 or 23),
+						surface = gray(light and 239 or 34),
+						title = gray(light and 22 or 245),
+						text = gray(light and 62 or 203),
+						border = gray(light and 199 or 78),
+						accent = mix_color(tint, light and 226 or 49, 0.23),
+						nav_hover = gray(light and 228 or 48),
+						card_hover = gray(light and 229 or 44),
+						selected = gray(light and 234 or 45),
+						selected_hover = gray(light and 223 or 54),
+						selected_border = mix_color(tint, light and 89 or 155, 0.36),
+						accent_text = mix_color(tint, light and 37 or 232, 0.17),
+						well = gray(light and 232 or 17),
+						muted = gray(light and 93 or 165),
+						disabled_text = gray(light and 108 or 150),
+						error = light and {150, 39, 32, 255} or {255, 150, 130, 255},
+						star_text = light and {104, 65, 5, 255} or default_colors.star_text,
+						progress = light and {146, 90, 12, 255} or default_colors.progress
+					}
+					colors.nav = colors.surface
+					colors.divider = colors.border
+					local outline = colors.selected_border
+					colors.focus = {outline[1] / 255, outline[2] / 255, outline[3] / 255, 1}
+				end
+			end
+
+			data:release()
+			if uploaded then
+				break
+			end
 		end
 	end
 
