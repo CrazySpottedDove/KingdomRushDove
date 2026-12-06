@@ -428,26 +428,24 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 -- PluginCard：插件管理器 / 商店的卡片视图
 -- ─────────────────────────────────────────────
 local CARD_PAD = 12
-local CARD_TOGGLE_W = IS_TOUCH_UI and 120 or 63
-local CARD_MIN_ACTION_W = IS_TOUCH_UI and 112 or 0
 PluginCard = class("PluginCard", KView)
 
 local TOUCH_ACTION_PX = 72
 
-function PluginCard.get_action_h()
-	if not IS_TOUCH_UI then
+function PluginCard.get_action_h(wide_layout)
+	if not wide_layout then
 		return 21
 	end
 
 	return math.max(46, TOUCH_ACTION_PX / GGLabel.static.font_scale)
 end
 
-function PluginCard.get_body_h()
-	if not IS_TOUCH_UI then
+function PluginCard.get_body_h(wide_layout)
+	if not wide_layout then
 		return 148
 	end
 
-	return 112 + PluginCard.get_action_h() + 24
+	return 112 + PluginCard.get_action_h(wide_layout) + 24
 end
 
 local function open_plugin_config(opts)
@@ -535,10 +533,10 @@ local function fit_card_text(label, text, line_count)
 	label.text = table.concat(lines, "\n", 1, math.min(line_count, #lines))
 end
 
-function PluginCard:initialize(opts, w)
+function PluginCard:initialize(opts, w, wide_layout)
 	local rs = GGLabel.static.ref_h / REF_H
 	local cover_h = opts.cover_h or 0
-	local h = PluginCard.get_body_h() * rs + cover_h
+	local h = PluginCard.get_body_h(wide_layout) * rs + cover_h
 	local pad = CARD_PAD * rs
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
@@ -718,13 +716,13 @@ function PluginCard:initialize(opts, w)
 	end
 	self:add_child(footer)
 
-	local action_h = PluginCard.get_action_h() * rs
+	local action_h = PluginCard.get_action_h(wide_layout) * rs
 	local action_y = cover_h + 119 * rs
 	local action_right = w - pad
 	local action_gap = pad / 3
 	if opts.show_toggle then
-		local toggle_w = CARD_TOGGLE_W * rs
-		local toggle = PluginToggleButton:new(opts.enabled ~= false, V.v(toggle_w, action_h), IS_TOUCH_UI and 15 or 12)
+		local toggle_w = (wide_layout and 120 or 63) * rs
+		local toggle = PluginToggleButton:new(opts.enabled ~= false, V.v(toggle_w, action_h), wide_layout and 15 or 12)
 		toggle._label.font_name = "sans"
 		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
 		toggle.pos = V.v(action_right - toggle_w, action_y)
@@ -752,12 +750,12 @@ function PluginCard:initialize(opts, w)
 		actions[#actions + 1] = action
 	end
 
-	local action_font_size = IS_TOUCH_UI and 16 or 13
+	local action_font_size = wide_layout and 16 or 13
 	local action_font = F:f("sans", action_font_size * rs)
 	local total_width = 0
 	local widths = {}
 	for index, action in ipairs(actions) do
-		local width = math.max(action_font:getWidth(action.text) + pad, CARD_MIN_ACTION_W * rs)
+		local width = math.max(action_font:getWidth(action.text) + pad, (wide_layout and 112 or 0) * rs)
 		widths[index] = width
 		total_width = total_width + width + action_gap
 	end

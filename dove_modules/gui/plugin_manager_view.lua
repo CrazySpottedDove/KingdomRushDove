@@ -486,11 +486,12 @@ local function add_card_grid(view, opts_list, with_covers)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local card_gap = unit * 0.75
 	local min_w = unit * 13.5 / math.min(1, GGLabel.static.font_scale)
-	local card_h = PluginCard.get_body_h() * rs
+	local wide_layout = view._controller.launcher_wide_layout
+	local card_h = PluginCard.get_body_h(wide_layout) * rs
 	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
 
-	if IS_TOUCH_UI then
+	if wide_layout then
 		cols = math.min(cols, 3)
 	end
 
@@ -520,7 +521,7 @@ local function add_card_grid(view, opts_list, with_covers)
 					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
 				end
 
-				local card = PluginCard:new(opts, card_w)
+				local card = PluginCard:new(opts, card_w, wide_layout)
 
 				card.pos = V.v((index - first) * (card_w + card_gap), 0)
 
@@ -677,7 +678,7 @@ end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
 
-function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart, on_play)
+function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart)
 	PopUpView.initialize(self, V.v(sw, sh))
 
 	self._controller = controller
@@ -687,12 +688,12 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.on_closed = on_closed
 	self.runtime = runtime
 	self.on_restart = on_restart
-	self.on_play = on_play
 	self._restart_required = false
 
 	local rs = GGLabel.static.ref_h / REF_H
 	local panel_w, panel_h = sw, sh
-	local touch_scale = km.clamp(sw / REF_W, 1, IS_TOUCH_UI and 1.4 or 1.3)
+	local wide_layout = controller.launcher_wide_layout
+	local touch_scale = km.clamp(sw / REF_W, 1, wide_layout and 1.4 or 1.3)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local gap = unit / 2
 	local inset = unit
@@ -701,14 +702,13 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._panel_h = panel_h
 	self._dl_touch_scale = touch_scale
 
-	local header_btn_h = unit * (IS_TOUCH_UI and 2.6 or 1.85)
+	local header_btn_h = unit * (wide_layout and 2.6 or 1.85)
 	local header_btn_w = unit * 6
 	local pager_btn_w = unit * 5
 	local pager_btn_h = header_btn_h
 	local pager_page_w = unit * 4
 	local hint_h = unit * 1.3
 	local header_h = header_btn_h
-	local global_toggle_w = unit * 5
 	local global_toggle_h = header_btn_h
 	local row1_y = inset
 	local row2_y = row1_y + header_h + gap
@@ -723,15 +723,19 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	local sidebar_x = gap
 	local search_x = sidebar_x + sidebar_w + gap
-	local mode_btn_w = unit * 8
-	local scope_btn_w = unit * 8
-	local dl_w = unit * 9
-	local dl_x = panel_w - inset - dl_w
-	local cover_btn_w = unit * 7
-	local cover_btn_x = dl_x - gap - cover_btn_w
 	local title_x = inset
 	local title_font = F:f("sans_bold", unit * 1.12)
 	local title_w = title_font:getWidth(_("PLUGIN_MGR_TITLE")) + gap * 2
+	local toolbar_unit = math.min(unit, (panel_w - 2 * inset - title_w - gap * 7) / (5 + 8 + 8 + 7 + 8 + 7 + 9))
+	local global_toggle_w = toolbar_unit * 5
+	local mode_btn_w = toolbar_unit * 8
+	local scope_btn_w = toolbar_unit * 8
+	local w_refresh = toolbar_unit * 7
+	local w_update_all = toolbar_unit * 8
+	local cover_btn_w = toolbar_unit * 7
+	local dl_w = toolbar_unit * 9
+	local dl_x = panel_w - inset - dl_w
+	local cover_btn_x = dl_x - gap - cover_btn_w
 	local toggle_x = title_x + title_w + gap
 	local mode_x = toggle_x + global_toggle_w + gap
 	local scope_x = mode_x + mode_btn_w + gap
@@ -739,8 +743,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local w_uninstalled = unit * 8
 	local w_sort = unit * 7
 	local w_local_filter = unit * 8
-	local w_refresh = unit * 7
-	local w_update_all = unit * 8
 	local uninstalled_x = panel_w - inset - w_uninstalled
 	local sort_x = uninstalled_x - gap - w_sort
 	local local_filter_x = uninstalled_x
@@ -750,8 +752,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local search_w = my_plugins_x - gap - search_x
 	local apply_w = unit * 8
 	local apply_x = panel_w - inset - apply_w
-	local launch_w = unit * 10
-	local launch_x = apply_x - gap - launch_w
 	local pager_w = pager_btn_w * 2 + pager_page_w + 2 * gap
 	local prev_x = (panel_w - pager_w) / 2
 	local page_x = prev_x + pager_btn_w + gap
@@ -1354,7 +1354,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.plugin_list.colors.scroller_background = self.back.colors.background
 	self.plugin_list.colors.scroller_foreground = {104, 110, 121, 255}
 
-	if IS_TOUCH_UI then
+	if wide_layout then
 		self.plugin_list:set_scroller_size(math.floor(unit * 1.1), math.floor(unit * 0.35))
 	else
 		self.plugin_list:set_scroller_size(gap, gap / 2)
@@ -1367,21 +1367,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		self:apply()
 	end
 
-	local launch_text = self.runtime and _("PLUGIN_MGR_BTN_APPLY_AND_RESUME") or _("PLUGIN_MGR_BTN_APPLY_AND_PLAY")
-
-	self._launch_btn = header_btn(launch_text, launch_x, footer_y, launch_w)
-	self._launch_btn.default_background = {36, 96, 149, 255}
-	self._launch_btn.hover_background = {52, 124, 182, 255}
-	self._launch_btn.foreground = {255, 255, 255, 255}
-
-	self._launch_btn:_refresh()
-
-	self._launch_btn.hint = self.runtime and _("LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME") or _("LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY")
-	self._launch_btn.on_press = function()
-		if self:apply() then
-			self.on_play()
-		end
-	end
 	-- 未保存修改确认对话框
 	-- 宽度 480 是给中文量的（提示行「已卸载或更新正在运行的插件，退出必须重启游戏：」约 466 单位），
 	-- 英文同义句约 673 单位会折行，这里放宽到 620（与删除分组确认弹层一致）再配合 fit_lines 兜底。
@@ -1426,8 +1411,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self._confirm_hint = confirm_hint
 
-	local bw = IS_TOUCH_UI and 132 or 120
-	local bh = IS_TOUCH_UI and 44 or 30
+	local bw = wide_layout and 132 or 120
+	local bh = wide_layout and 44 or 30
 	local gap = 16
 	local row_y1 = self._confirm_dialog.size.y - bh * 2 - 16
 	local row_y2 = self._confirm_dialog.size.y - bh - 8
@@ -1543,7 +1528,6 @@ function PluginManagerView:_refresh_apply_buttons()
 	end
 
 	self._apply_btn:set_enabled(pending)
-	self._launch_btn:set_enabled(not self:task_running())
 end
 
 function PluginManagerView:_refresh_header_buttons()
@@ -3802,6 +3786,10 @@ function PluginManagerView:show()
 end
 
 function PluginManagerView:has_secondary_view()
+	if not self.task_dialog.hidden then
+		return true
+	end
+
 	if not self._sort_panel.hidden or not self._local_filter_panel.hidden then
 		return true
 	end
@@ -3830,7 +3818,7 @@ function PluginManagerView:has_secondary_view()
 		end
 	end
 
-	return self:task_running() or self:_has_pending_changes()
+	return false
 end
 
 function PluginManagerView:keypressed(key, isrepeat)
@@ -4377,7 +4365,7 @@ function PluginManagerView:_show_local_plugin_detail(plugin_data)
 		content = nil
 	end
 
-	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback)
+	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback, self._controller.launcher_wide_layout)
 
 	self:add_child(detail)
 	detail:show()
@@ -4415,7 +4403,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 			-- 可能没有 README，使用 item.desc 作为备选
 			self:_set_status(_("PLUGIN_MGR_STATUS_NO_README"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
 
 			self:add_child(detail)
 			detail:show()
@@ -4431,7 +4419,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
 
 		self:add_child(detail)
 		detail:show()
@@ -6798,7 +6786,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 		if tonumber(resp.code) ~= 200 then
 			self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_UNAVAILABLE"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
 
 			self:add_child(detail)
 			detail:show()
@@ -6847,7 +6835,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self._controller.launcher_wide_layout)
 
 		self:add_child(detail)
 		detail:show()
@@ -6973,9 +6961,10 @@ function PluginManagerView:_show_pack_confirm(opts)
 		shown_lines = shown_lines + 1 -- 追加“…等 N 行”汇总行
 	end
 
-	local line_h = IS_TOUCH_UI and 28 or 23
-	local header_h = IS_TOUCH_UI and 50 or 42
-	local btn_h = IS_TOUCH_UI and 44 or 36
+	local wide_layout = self._controller.launcher_wide_layout
+	local line_h = wide_layout and 28 or 23
+	local header_h = wide_layout and 50 or 42
+	local btn_h = wide_layout and 44 or 36
 	local ph = header_h + 10 + shown_lines * line_h + 10 + btn_h + 10
 
 	ph = math.max(170, math.min(ph, bh - 80))
@@ -7006,10 +6995,10 @@ function PluginManagerView:_show_pack_confirm(opts)
 
 	panel:add_child(title)
 
-	local close_size = IS_TOUCH_UI and 40 or title.size.y
+	local close_size = wide_layout and 40 or title.size.y
 	local close_btn = PluginActionButton:new("×", V.v(close_size, close_size))
 
-	close_btn._label.font_size = IS_TOUCH_UI and 20 or 13
+	close_btn._label.font_size = wide_layout and 20 or 13
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(pw - 12 - close_size / 2, header_h / 2)
 
@@ -7061,7 +7050,7 @@ function PluginManagerView:_show_pack_confirm(opts)
 		end
 	}
 
-	local btn_w = IS_TOUCH_UI and 132 or 112
+	local btn_w = wide_layout and 132 or 112
 	local btn_gap = 10
 	local total_w = #buttons * btn_w + (#buttons - 1) * btn_gap
 	local x = pw - 16 - total_w
@@ -7455,7 +7444,7 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 		list.colors.scroller_background = {26, 27, 30, 255}
 		list.colors.scroller_foreground = {104, 110, 121, 255}
 
-		if IS_TOUCH_UI then
+		if self._controller.launcher_wide_layout then
 			list:set_scroller_size(20, 6)
 		else
 			list:set_scroller_size(16, 4)
