@@ -64,5 +64,10 @@ return {
 		date = "2026-12-06",
 		author = "CrazySpottedDove",
 		message = "feat: 优化插件管理器的UI提示"
+	},
+	{
+		date = "2026-12-06",
+		author = "CrazySpottedDove",
+		message = "refactor: 移除IS_TOUCH_UI"
 	}
 }

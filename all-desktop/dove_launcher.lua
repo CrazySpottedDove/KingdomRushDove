@@ -648,7 +648,7 @@ function screen:build()
 	sidebar.colors.background = colors.surface
 	self.window:add_child(sidebar)
 
-	local nav_h = unit * (IS_TOUCH_UI and 2.15 or 1.9)
+	local nav_h = unit * (self.window.launcher_wide_layout and 2.15 or 1.9)
 	local nav_gap = unit * 0.18
 	local nav_w = sidebar_w - nav_inset * 2
 	local version_h = unit * 1.25
@@ -665,7 +665,7 @@ function screen:build()
 		y = y + nav_h + nav_gap
 	end
 
-	self:add_action_buttons(sidebar, nav_inset, nav_w, unit * (IS_TOUCH_UI and 2.65 or 2.4), nav_gap, nav_pad)
+	self:add_action_buttons(sidebar, nav_inset, nav_w, unit * (self.window.launcher_wide_layout and 2.65 or 2.4), nav_gap, nav_pad)
 	self:build_settings()
 	self:build_slots()
 
