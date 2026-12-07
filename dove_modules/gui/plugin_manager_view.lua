@@ -739,20 +739,22 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self._panel_h = panel_h
 	self._dl_touch_scale = touch_scale
 
-	local header_btn_h = unit * 1.85
+	local control_h = unit * 1.85
+	local header_btn_h = control_h * 1.1
 	local header_btn_w = unit * 6
-	local pager_btn_w = unit * 5
-	local pager_btn_h = header_btn_h
+	local pager_scale = 0.9
 	local pager_page_w = unit * 4
-	local hint_h = unit * 1.3
+	local hint_h = unit * 1.3 * 1.1
 	local header_h = header_btn_h
 	local row1_y = inset
 	local row2_y = row1_y + header_h + gap
 	local status_y = row2_y + header_btn_h + gap
 	local list_top_y = status_y + hint_h + gap
 	local apply_size = PluginActionButton.footer_size(unit)
+	local apply_font_size = unit * 0.84
 	local footer_y = panel_h - inset - apply_size.y
-	local footer_controls_y = footer_y + (apply_size.y - header_btn_h) / 2
+	local pager_btn_h = apply_size.y * pager_scale
+	local pager_y = footer_y + (apply_size.y - pager_btn_h) / 2
 	local scroll_h = footer_y - list_top_y - gap
 	local category_pad = gap
 	local sidebar_w = km.clamp(unit * 7, unit * 11, panel_w * 0.15)
@@ -791,11 +793,12 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	local refresh_x = scope_x + scope_btn_w + gap
 	local update_all_x = refresh_x + w_refresh + gap
 	local search_w = my_plugins_x - gap - search_x
+	local apply_w = math.min(apply_size.x, (panel_w / 2 - inset - pager_page_w / 2 - 2 * gap) / (1 + pager_scale))
+	local pager_btn_w = apply_w * pager_scale
 	local pager_w = pager_btn_w * 2 + pager_page_w + 2 * gap
 	local prev_x = (panel_w - pager_w) / 2
 	local page_x = prev_x + pager_btn_w + gap
 	local next_x = page_x + pager_page_w + gap
-	local apply_w = math.min(apply_size.x, panel_w - inset - next_x - pager_btn_w - gap)
 	local apply_x = panel_w - inset - apply_w
 
 	-- 视图状态
@@ -1091,7 +1094,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 			end)
 		end
 	end
-	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), inset, footer_controls_y)
+	self.new_group_btn = header_btn(_("PLUGIN_MGR_BTN_NEW_GROUP"), inset, footer_y + (apply_size.y - control_h) / 2, header_btn_w, control_h)
 	self.new_group_btn.hidden = true
 	self.new_group_btn.on_press = function()
 		self:_open_group_editor(nil)
@@ -1147,11 +1150,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	end)
 
 	-- 分页控件与状态提示
-	local pager_next_x = next_x
-	local pager_page_x = page_x
-	local pager_prev_x = prev_x
-
-	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), pager_prev_x, footer_controls_y, pager_btn_w, pager_btn_h)
+	self.prev_page_btn = header_btn(_("PLUGIN_MGR_BTN_PREV_PAGE"), prev_x, pager_y, pager_btn_w, pager_btn_h)
+	self.prev_page_btn._label.font_size = apply_font_size * pager_scale
 	self.prev_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -1221,11 +1221,12 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.page_lbl.fit_lines = 1
 	self.page_lbl.fit_size = true
 	self.page_lbl.colors.text = theme and theme.accent_text or {116, 192, 252, 255}
-	self.page_lbl.pos = V.v(pager_page_x, footer_controls_y)
+	self.page_lbl.pos = V.v(page_x, pager_y)
 
 	self.back:add_child(self.page_lbl)
 
-	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), pager_next_x, footer_controls_y, pager_btn_w, pager_btn_h)
+	self.next_page_btn = header_btn(_("PLUGIN_MGR_BTN_NEXT_PAGE"), next_x, pager_y, pager_btn_w, pager_btn_h)
+	self.next_page_btn._label.font_size = apply_font_size * pager_scale
 	self.next_page_btn.on_press = function()
 		if self.mode ~= "store" then
 			return
@@ -1395,7 +1396,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.back:add_child(self.plugin_list)
 
 	self._apply_btn = header_btn(_("PLUGIN_MGR_BTN_APPLY"), apply_x, footer_y, apply_w, apply_size.y)
-	self._apply_btn._label.font_size = unit * 0.84
+	self._apply_btn._label.font_size = apply_font_size
 	self._apply_btn.hint = _("LAUNCHER_HINT_PLUGIN_APPLY")
 	self._apply_btn.on_press = function()
 		self:apply()
@@ -3647,7 +3648,7 @@ function PluginManagerView:_render_store_list()
 			status = ""
 		end
 
-		local action_text = _("PLUGIN_MGR_BTN_DOWNLOAD")
+		local action_text
 
 		if own_installed then
 			action_text = _("PLUGIN_MGR_BTN_OWN_PLUGIN")
@@ -3657,11 +3658,20 @@ function PluginManagerView:_render_store_list()
 			action_text = _("PLUGIN_MGR_BTN_LOCAL_AHEAD")
 		elseif installed then
 			action_text = needs_update and _("UPDATE_POPUP") or _("PLUGIN_MGR_BTN_REINSTALL")
+		else
+			local downloads = tonumber(item.downloads) or 0
+			local rounded = tonumber(string.format("%.3g", downloads))
+			local count = tostring(rounded)
+			if rounded >= 1e6 then
+				count = tostring(rounded / 1e6) .. "M"
+			elseif rounded >= 1e3 then
+				count = tostring(rounded / 1e3) .. "k"
+			end
+			action_text = _("PLUGIN_MGR_BTN_DOWNLOAD") .. " " .. count
 		end
 
 		local actions = {{
 			text = action_text,
-			hint = string.format(_("PLUGIN_MGR_META_DOWNLOADS"), tostring(item.downloads or 0)),
 			enabled = not own_installed and not deprecated and not local_ahead and not dl_task,
 			on_press = function()
 				self:_enqueue_download(item, needs_update)
