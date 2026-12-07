@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-07",
 	author = "CrazySpottedDove",
 	message = "feat: 优化启动器跟随背景图片配色方案的效果"
+}, {
+	date = "2026-12-07",
+	author = "CrazySpottedDove",
+	message = "feat: 恢复插件商店视图插件卡片显示总下载量"
 }}
