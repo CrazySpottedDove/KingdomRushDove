@@ -2590,7 +2590,7 @@ function screen:keypressed(key, isrepeat)
 	if self._slot_overlay then
 		if key == "escape" and not isrepeat then
 			self:close_slot_overlay()
-		elseif key ~= "tab" and self.window.responder then
+		elseif self.window.responder then
 			self.window:keypressed(key, isrepeat)
 		end
 		return
@@ -2602,35 +2602,34 @@ function screen:keypressed(key, isrepeat)
 			self._pending_exit = nil
 			self._pending_page = nil
 			self.window:focus_view(nil)
-		elseif not self.window:keypressed(key, isrepeat) and (key == "tab" or key == "left" or key == "right") then
+		elseif not self.window:keypressed(key, isrepeat) and (key == "left" or key == "right") then
 			local window = self.window
 
-			window:focus_view(window:find_next_focus(self._config_confirm._panel, window.focused, key, love.keyboard.isDown("lshift", "rshift")))
+			window:focus_view(window:find_next_focus(self._config_confirm._panel, window.focused, key))
 		end
 
 		return
 	end
 
-	if self.page == "plugins" then
-		local view = self.plugin_manager
+	local view = self.overlays[self.page]
+	local nav_item = not isrepeat and not self.window.responder and nav_items[tonumber(key)]
+	if nav_item and not (view and view.has_secondary_view and view:has_secondary_view()) then
+		self:request_page(nav_item[1])
+		return
+	end
 
+	if self.page == "plugins" then
 		if key == "escape" and not isrepeat then
 			if view:has_secondary_view() or view:task_running() or self.window.responder then
 				view:keypressed(key, isrepeat)
 			else
 				self:request_exit(self.runtime and "play" or "quit")
 			end
-		elseif key == "f3" and not isrepeat and self.runtime then
-			if self.launch_button.enabled then
-				self:request_exit("play")
-			end
 		else
 			view:keypressed(key, isrepeat)
 		end
-	elseif self.overlays[self.page] then
+	elseif view then
 		if key == "escape" and not isrepeat then
-			local view = self.overlays[self.page]
-
 			if view.has_secondary_view and view:has_secondary_view() then
 				view:keypressed(key, isrepeat)
 			elseif self.window.responder then
@@ -2645,15 +2644,13 @@ function screen:keypressed(key, isrepeat)
 		self.window:keypressed(key, isrepeat)
 	elseif not isrepeat and key == "escape" then
 		self:request_exit(self.runtime and "play" or "quit")
-	elseif not isrepeat and key == "f3" and self.runtime then
-		self:request_exit("play")
 	elseif not self.window:keypressed(key, isrepeat) then
 		if key == "return" and not isrepeat and self.page == "settings" then
 			self:request_exit("play")
-		elseif key == "tab" or key == "left" or key == "right" or key == "up" or key == "down" then
+		elseif key == "left" or key == "right" or key == "up" or key == "down" then
 			local window = self.window
 
-			window:focus_view(window:find_next_focus(window, window.focused, key, love.keyboard.isDown("lshift", "rshift")))
+			window:focus_view(window:find_next_focus(window, window.focused, key))
 		end
 	end
 end

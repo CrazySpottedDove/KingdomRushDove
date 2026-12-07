@@ -31,4 +31,8 @@ return {{
 	date = "2026-12-07",
 	author = "CrazySpottedDove",
 	message = "fix: 修复添加了主题之后，启动器内的插件卡片的特殊背景色被覆盖的问题"
+}, {
+	date = "2026-12-07",
+	author = "CrazySpottedDove",
+	message = "feat: 添加启动器中的1-7快捷键，并修复一个插件商店的版本号比较bug"
 }}
