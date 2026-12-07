@@ -323,9 +323,17 @@ local function version_lt(v1, v2)
 	local a = version_parts(v1)
 	local b = version_parts(v2)
 
-	for i = 1, math.max(#a, #b) do
-		local x = a[i] or 0
-		local y = b[i] or 0
+	if #a < #b then
+		return true
+	end
+
+	if #a > #b then
+		return false
+	end
+
+	for i = 1, #a do
+		local x = a[i]
+		local y = b[i]
 
 		if x ~= y then
 			return x < y
@@ -3873,7 +3881,7 @@ function PluginManagerView:keypressed(key, isrepeat)
 		window:focus_view(nil)
 	elseif root == self._pack_confirm_layer and root._panel then
 		return
-	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "tab" or key == "up" or key == "down" or key == "left" or key == "right") then
+	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "up" or key == "down" or key == "left" or key == "right") then
 		if not self._confirm_dialog.hidden then
 			root = self._confirm_dialog
 		end
@@ -3882,7 +3890,7 @@ function PluginManagerView:keypressed(key, isrepeat)
 			self:_build_pending_card_rows(math.huge)
 		end
 
-		local view = window:find_next_focus(root, window.focused, key, love.keyboard.isDown("lshift", "rshift"))
+		local view = window:find_next_focus(root, window.focused, key)
 
 		window:focus_view(view)
 
