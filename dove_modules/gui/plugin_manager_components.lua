@@ -868,6 +868,14 @@ local function fit_card_text(label, text, line_count)
 	label.text = table.concat(lines, "\n", 1, math.min(line_count, #lines))
 end
 
+local function blend_card_color(base, status, weight)
+	local color = {}
+	for channel = 1, 4 do
+		color[channel] = base[channel] + (status[channel] - base[channel]) * weight
+	end
+	return color
+end
+
 function PluginCard:initialize(opts, w, wide)
 	local theme = opts.theme
 	local rs = GGLabel.static.ref_h / REF_H
@@ -895,8 +903,13 @@ function PluginCard:initialize(opts, w, wide)
 	local text_right = (side_controls and controls_x or w) - pad
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
-	self._base_bg = theme and theme.surface or opts.bg_color or {37, 38, 43, 255}
-	self._hover_bg = theme and theme.card_hover or opts.hover_bg_color or {42, 43, 49, 255}
+	self._base_bg = opts.bg_color or {37, 38, 43, 255}
+	self._hover_bg = opts.hover_bg_color or {42, 43, 49, 255}
+	if theme then
+		local weight = theme.title[1] < theme.surface[1] and 0.25 or 0.65
+		self._base_bg = opts.bg_color and blend_card_color(theme.surface, opts.bg_color, weight) or theme.surface
+		self._hover_bg = opts.hover_bg_color and blend_card_color(theme.card_hover, opts.hover_bg_color, weight) or theme.card_hover
+	end
 	self._default_hover_bg = self._hover_bg
 	self.colors.background = {self._base_bg[1], self._base_bg[2], self._base_bg[3], self._base_bg[4]}
 	self.propagate_on_down = true
