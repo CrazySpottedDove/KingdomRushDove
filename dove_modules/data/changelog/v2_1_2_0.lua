@@ -35,4 +35,8 @@ return {{
 	date = "2026-12-07",
 	author = "CrazySpottedDove",
 	message = "feat: 添加启动器中的1-7快捷键，并修复一个插件商店的版本号比较bug"
+}, {
+	date = "2026-12-08",
+	author = "CrazySpottedDove",
+	message = "fix: 修复木龙的一个可能导致崩溃的bug(author: Optimus Primal)"
 }}

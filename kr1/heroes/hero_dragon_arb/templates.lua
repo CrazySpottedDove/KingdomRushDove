@@ -1697,7 +1697,7 @@ local function hero_dragon_arb_update(this, store)
 						b.pos = V.v(bullet_from_pos.x + math.random(-5, 5), bullet_from_pos.y + math.random(-5, 5))
 
 						b.bullet.from:copy(b.pos)
-
+						b.cached_controller_dragon_arb_passive_id = passive_controller.id
 						b.fliers_damage_pos = V.vclone(fliers_bullet_damage_pos)
 						b.bullet.to = V.v(bullet_dest_pos.x + math.random(-20, 20), bullet_dest_pos.y + math.random(-20, 20))
 
@@ -2947,10 +2947,9 @@ tt.bullet.damage_type = DAMAGE_NONE
 tt.bullet.ignore_hit_offset = true
 tt.main_script.update = scripts.ray_simple.update
 tt.passive_mark_mod = "mod_hero_dragon_arb_passive_mark"
+
 tt = E:register_t("bullet_hero_dragon_arb_breath_splint", "bolt")
-
 E:add_comps(tt, "tween")
-
 tt.render.sprites[1].name = "hero_dragon_arborean_splinter_projectile"
 tt.render.sprites[1].animated = false
 tt.size_variation = 0.3
@@ -2974,10 +2973,9 @@ tt.tween.props[1].name = "alpha"
 tt.tween.props[1].keys = {{0, 0}, {fts(2), 255}}
 tt.tween.remove = false
 tt.sound_events.insert = nil
+
 tt = E:register_t("bullet_hero_dragon_arb_breath_spikes", "bolt")
-
 E:add_comps(tt, "tween")
-
 tt.render.sprites[1].name = "hero_dragon_arborean_spikes_projectile"
 tt.render.sprites[1].animated = false
 tt.bullet.align_with_trajectory = true
@@ -2988,16 +2986,17 @@ tt.bullet.damage_flags = F_AREA
 tt.bullet.hit_fx = nil
 tt.bullet.pop = nil
 tt.bullet.pop_conds = nil
+tt.bullet.mods = {}
+tt.passive_mark_mod = "mod_hero_dragon_arb_passive_mark"
 tt.bullet.particles_name = "ps_bullet_hero_dragon_arb_breath_spikes"
 tt.main_script.update = bullet_hero_dragon_arb_breath_splint_update
 tt.tween.props[1].name = "alpha"
 tt.tween.props[1].keys = {{0, 0}, {fts(2), 255}}
 tt.tween.remove = false
 tt.sound_events.insert = nil
+
 tt = E:register_t("bullet_hero_dragon_arb_arborean_spawn", "bolt")
-
 E:add_comps(tt, "force_motion")
-
 tt.bullet.damage_type = DAMAGE_NONE
 tt.bullet.hit_fx = "fx_bullet_hero_dragon_arb_arboreans_hit"
 tt.bullet.ignore_hit_offset = true
