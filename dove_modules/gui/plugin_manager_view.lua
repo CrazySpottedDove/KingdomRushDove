@@ -4308,7 +4308,7 @@ function PluginManagerView:_show_local_plugin_detail(plugin_data)
 		content = nil
 	end
 
-	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback)
+	local detail = markdown_view:new(self._sw, self._sh, plugin_data.config.name, content, fallback, self.theme)
 
 	self:add_child(detail)
 	detail:show()
@@ -4346,7 +4346,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 			-- 可能没有 README，使用 item.desc 作为备选
 			self:_set_status(_("PLUGIN_MGR_STATUS_NO_README"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+			local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self.theme)
 
 			self:add_child(detail)
 			detail:show()
@@ -4362,7 +4362,7 @@ function PluginManagerView:_show_store_plugin_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+		local detail = markdown_view:new(self._sw, self._sh, item.name or item.entry, content, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self.theme)
 
 		self:add_child(detail)
 		detail:show()
@@ -6688,7 +6688,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 		if tonumber(resp.code) ~= 200 then
 			self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_UNAVAILABLE"), 100)
 
-			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+			local detail = markdown_view:new(self._sw, self._sh, item.name or entry, nil, item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self.theme)
 
 			self:add_child(detail)
 			detail:show()
@@ -6737,7 +6737,7 @@ function PluginManagerView:_show_store_pack_detail(item)
 
 		self:_set_status(_("PLUGIN_MGR_STATUS_PACK_DETAILS_FETCHED"), 100)
 
-		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"))
+		local detail = markdown_view:new(self._sw, self._sh, (pack and (pack.name or entry)) or (item.name or entry), content, (desc ~= "" and desc) or item.desc or _("PLUGIN_MGR_NO_DESCRIPTION"), self.theme)
 
 		self:add_child(detail)
 		detail:show()

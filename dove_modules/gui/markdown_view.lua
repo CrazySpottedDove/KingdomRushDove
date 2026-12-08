@@ -13,16 +13,38 @@ local RS = GGLabel.static.ref_h / REF_H
 -- ─────────────────────────────────────────────
 -- 颜色常量（与插件管理器保持一致）
 -- ─────────────────────────────────────────────
-local C_BG = {26, 27, 30, 255}
-local C_SURFACE = {37, 38, 43, 255}
-local C_BORDER = {55, 58, 64, 255}
-local C_ACCENT = {77, 171, 247, 255}
-local C_TEXT_TITLE = {242, 247, 252, 255}
-local C_TEXT_BODY = {193, 194, 197, 255}
-local C_TEXT_TABLE = {193, 194, 197, 255}
-local C_TEXT_QUOTE = {151, 165, 180, 255}
-local C_TEXT_CODE = {134, 179, 214, 255}
-local C_TEXT_EMPTY = {151, 165, 180, 255}
+local DEFAULT_COLORS = {
+	bg = {26, 27, 30, 255},
+	surface = {37, 38, 43, 255},
+	border = {55, 58, 64, 255},
+	accent = {77, 171, 247, 255},
+	title = {242, 247, 252, 255},
+	body = {193, 194, 197, 255},
+	table = {193, 194, 197, 255},
+	quote = {151, 165, 180, 255},
+	code = {134, 179, 214, 255},
+	empty = {151, 165, 180, 255}
+}
+
+--- 详情弹窗配色取自启动器主题；无主题时保留原深色默认值
+local function theme_colors(theme)
+	if not theme then
+		return DEFAULT_COLORS
+	end
+
+	return {
+		bg = theme.panel,
+		surface = theme.surface,
+		border = theme.border,
+		accent = theme.accent_text,
+		title = theme.title,
+		body = theme.text,
+		table = theme.text,
+		quote = theme.muted,
+		code = theme.accent_text,
+		empty = theme.muted
+	}
+end
 
 -- ─────────────────────────────────────────────
 -- 字号常量
@@ -326,25 +348,26 @@ end
 -- ─────────────────────────────────────────────
 MarkdownView = class("MarkdownView", KView)
 
-function MarkdownView:initialize(sw, sh, title, content, fallback_text)
+function MarkdownView:initialize(sw, sh, title, content, fallback_text, theme)
 	KView.initialize(self, V.v(sw, sh))
 	self._content = content or ""
 	self._fallback_text = fallback_text or _("MARKDOWN_UI_NO_DOC")
 	self._title = utf8_util.sanitize(title or _("MARKDOWN_UI_DETAILS"))
+	self._colors = theme_colors(theme)
 
 	local panel_w, panel_h = sw, sh
 
-	self.colors.background = C_BG
+	self.colors.background = self._colors.bg
 
 	self._panel = KView:new(V.v(panel_w, panel_h))
-	self._panel.colors.background = C_BG
+	self._panel.colors.background = self._colors.bg
 	self._panel.anchor = V.v(panel_w / 2, panel_h / 2)
 	self._panel.pos = V.v(sw / 2, sh / 2)
 	self:add_child(self._panel)
 
 	local header = components.add_panel_header(self._panel, self._title .. " - " .. _("MARKDOWN_UI_DETAILS"), function()
 		self:hide()
-	end)
+	end, theme)
 	local scroll_top = header.size.y + 16
 	local scroll_bottom = 20
 	local scroll_w = panel_w - 80
@@ -354,8 +377,8 @@ function MarkdownView:initialize(sw, sh, title, content, fallback_text)
 	self._scroll.pos = V.v(40, scroll_top)
 	self._scroll.drag_scroll_threshold = 8
 	self._scroll.scroll_amount = 60
-	self._scroll.colors.scroller_background = C_BG
-	self._scroll.colors.scroller_foreground = {104, 110, 121, 255}
+	self._scroll.colors.scroller_background = self._colors.bg
+	self._scroll.colors.scroller_foreground = self._colors.quote
 	self._scroll.scroller_width = 18
 
 	local orig_add_row = self._scroll.add_row
@@ -424,7 +447,7 @@ function MarkdownView:_add_empty_row(message)
 	lbl.font_size = FS_EMPTY * RS
 	lbl.text_align = "center"
 	lbl.vertical_align = "middle"
-	lbl.colors.text = C_TEXT_EMPTY
+	lbl.colors.text = self._colors.empty
 	lbl.text = utf8_util.sanitize(message or _("MARKDOWN_UI_NO_CONTENT"))
 	lbl.fit_lines = 2
 	lbl.fit_size = true
@@ -442,7 +465,7 @@ end
 function MarkdownView:_add_hr_row(scroll_w)
 	self:_add_spacer_row(6)
 	local hr = KView:new(V.v(scroll_w, 3))
-	hr.colors.background = C_BORDER
+	hr.colors.background = self._colors.border
 	hr.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, scroll_w, 3, 2, 2}
@@ -463,7 +486,7 @@ function MarkdownView:_add_heading_row(text, level, scroll_w)
 	lbl.font_size = fs * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "middle"
-	lbl.colors.text = C_TEXT_TITLE
+	lbl.colors.text = self._colors.title
 	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 2
 	lbl.fit_size = true
@@ -483,7 +506,7 @@ function MarkdownView:_add_paragraph_row(text, scroll_w)
 	lbl.font_size = FS_BODY * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
-	lbl.colors.text = C_TEXT_BODY
+	lbl.colors.text = self._colors.body
 	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.45
@@ -508,7 +531,7 @@ function MarkdownView:_add_code_row(text, scroll_w)
 	code_lbl.font_size = FS_CODE * RS
 	code_lbl.text_align = "left"
 	code_lbl.vertical_align = "top"
-	code_lbl.colors.text = C_TEXT_CODE
+	code_lbl.colors.text = self._colors.code
 	code_lbl.text = utf8_util.sanitize(text)
 	code_lbl.fit_lines = 9999
 	code_lbl.line_height = 1.35
@@ -520,14 +543,14 @@ function MarkdownView:_add_code_row(text, scroll_w)
 	code_lbl.size = V.v(scroll_w - padding_h - 8, h)
 
 	local row = KView:new(V.v(scroll_w, h))
-	row.colors.background = C_SURFACE
+	row.colors.background = self._colors.surface
 	row.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, scroll_w, h, 8, 8}
 	}
 
 	local accent_bar = KView:new(V.v(5, h))
-	accent_bar.colors.background = C_ACCENT
+	accent_bar.colors.background = self._colors.accent
 	accent_bar.shape = {
 		name = "rectangle",
 		args = {"fill", 0, 0, 5, h, 2, 2, 0, 0}
@@ -571,7 +594,7 @@ function MarkdownView:_add_table_block(block, scroll_w)
 		local row = KView:new(V.v(scroll_w, row_h))
 
 		local bottom_line = KView:new(V.v(scroll_w, 1))
-		bottom_line.colors.background = C_BORDER
+		bottom_line.colors.background = self._colors.border
 		bottom_line.pos = V.v(0, row_h - 2)
 		row:add_child(bottom_line)
 
@@ -582,11 +605,11 @@ function MarkdownView:_add_table_block(block, scroll_w)
 			if is_header then
 				lbl.font_name = "h"
 				lbl.font_size = font_size
-				lbl.colors.text = C_TEXT_TITLE
+				lbl.colors.text = self._colors.title
 			else
 				lbl.font_name = "body"
 				lbl.font_size = font_size
-				lbl.colors.text = C_TEXT_TABLE
+				lbl.colors.text = self._colors.table
 			end
 			lbl.text_align = "left"
 			lbl.vertical_align = "middle"
@@ -607,7 +630,7 @@ function MarkdownView:_add_quote_row(text, scroll_w)
 	lbl.font_size = FS_QUOTE * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
-	lbl.colors.text = C_TEXT_QUOTE
+	lbl.colors.text = self._colors.quote
 	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.4
@@ -621,7 +644,7 @@ function MarkdownView:_add_quote_row(text, scroll_w)
 	lbl.size = V.v(scroll_w - 20, h)
 
 	local quote_bar = KView:new(V.v(4, h))
-	quote_bar.colors.background = C_ACCENT
+	quote_bar.colors.background = self._colors.accent
 	quote_bar.pos = V.v(0, 0)
 	row:add_child(quote_bar)
 
@@ -636,7 +659,7 @@ function MarkdownView:_add_list_item_row(text, indent, scroll_w)
 	lbl.font_size = FS_BODY * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
-	lbl.colors.text = C_TEXT_BODY
+	lbl.colors.text = self._colors.body
 	lbl.text = utf8_util.sanitize("• " .. text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.4
