@@ -71,15 +71,14 @@ image_db.persistent_textures = table.to_map({
 	"go_stage128",
 	"tower_holders",
 	-- game_gui
+	-- Reload ballon and view_options at each scene's reference scale.
 	"gui_common",
 	"gui_ico",
 	"gui_portraits",
 	-- "achievements",
 	"encyclopedia_creeps",
 	"gui_notifications",
-	"gui_notifications_bg",
-	"ballon"
--- TODO: view_options 不可加入该缓存列表，因为两个scene的scale不一样，目前暂未处理
+	"gui_notifications_bg"
 })
 -- 已加载的图片名称（无拓展名），为 map<string, {userdata(Image), number(width), number(height)}>
 image_db.db_images = {}
