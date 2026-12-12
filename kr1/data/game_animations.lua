@@ -47977,5 +47977,565 @@ return {
 		prefix = "chompbot",
 		from = 120,
 		to = 142
+	},
+	twilight_avenger_hit_run = {
+		prefix = "twilight_avenger_hit",
+		to = 10,
+		from = 1
+	},
+	twilight_avenger_decal_skill_run = {
+		prefix = "twilight_avenger_decal_skill",
+		to = 24,
+		from = 1
+	},
+	twilight_avenger_creep_idle = {
+		prefix = "twilight_avenger_creep",
+		to = 1,
+		from = 1
+	},
+	twilight_avenger_creep_walking = {
+		prefix = "twilight_avenger_creep",
+		to = 32,
+		from = 2
+	},
+	twilight_avenger_creep_walkingEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 33,
+		from = 33
+	},
+	twilight_avenger_creep_walkingDown = {
+		prefix = "twilight_avenger_creep",
+		to = 64,
+		from = 34
+	},
+	twilight_avenger_creep_walkingDownEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 65,
+		from = 65
+	},
+	twilight_avenger_creep_walkingUp = {
+		prefix = "twilight_avenger_creep",
+		to = 96,
+		from = 66
+	},
+	twilight_avenger_creep_walkingUpEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 97,
+		from = 97
+	},
+	twilight_avenger_creep_fighting = {
+		prefix = "twilight_avenger_creep",
+		to = 128,
+		from = 98
+	},
+	twilight_avenger_creep_fightingEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 129,
+		from = 129
+	},
+	twilight_avenger_creep_cast = {
+		prefix = "twilight_avenger_creep",
+		to = 164,
+		from = 130
+	},
+	twilight_avenger_creep_castEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 165,
+		from = 165
+	},
+	twilight_avenger_creep_dead = {
+		prefix = "twilight_avenger_creep",
+		to = 220,
+		from = 166
+	},
+	twilight_avenger_creep_deadEnd = {
+		prefix = "twilight_avenger_creep",
+		to = 221,
+		from = 221
+	},
+	twilight_avenger_modifier_big_run = {
+		prefix = "twilight_avenger_modifier_big",
+		to = 20,
+		from = 1
+	},
+	twilight_avenger_modifier_small_run = {
+		prefix = "twilight_avenger_modifier_small",
+		to = 20,
+		from = 1
+	},
+	twilight_avenger_explosion_small_run = {
+		prefix = "twilight_avenger_explosion_small",
+		to = 18,
+		from = 1
+	},
+	twilight_avenger_explosion_big_run = {
+		prefix = "twilight_avenger_explosion_big",
+		to = 18,
+		from = 1
+	},
+	darkwing_hit_run = {
+		from = 1,
+		prefix = "darkwing_hit",
+		to = 6
+	},
+	darkwing_proyectil_miss_run = {
+		from = 1,
+		prefix = "darkwing_proyectil_miss",
+		to = 8
+	},
+	darkwing_shadow_run = {
+		from = 1,
+		prefix = "darkwing_shadow",
+		to = 1
+	},
+	darkwing_polvo_loop = {
+		from = 1,
+		prefix = "darkwing_polvo",
+		to = 24
+	},
+	darkwing_polvo_out = {
+		from = 25,
+		prefix = "darkwing_polvo",
+		to = 38
+	},
+	darkwing_creep_walk_in = {
+		from = 45,
+		prefix = "darkwing_creep",
+		to = 46
+	},
+	darkwing_creep_walk = {
+		from = 3,
+		prefix = "darkwing_creep",
+		to = 44
+	},
+	darkwing_creep_idle = {
+		from = 3,
+		prefix = "darkwing_creep",
+		to = 44
+	},
+	darkwing_creep_walk_down_in = {
+		from = 47,
+		prefix = "darkwing_creep",
+		to = 48
+	},
+	darkwing_creep_walk_down = {
+		from = 49,
+		prefix = "darkwing_creep",
+		to = 91
+	},
+	darkwing_creep_walk_down_out = {
+		from = 92,
+		prefix = "darkwing_creep",
+		to = 93
+	},
+	darkwing_creep_walk_up_in = {
+		from = 94,
+		prefix = "darkwing_creep",
+		to = 95
+	},
+	darkwing_creep_walk_up = {
+		from = 96,
+		prefix = "darkwing_creep",
+		to = 138
+	},
+	darkwing_creep_walk_up_out = {
+		from = 139,
+		prefix = "darkwing_creep",
+		to = 140
+	},
+	darkwing_creep_attack = {
+		from = 141,
+		prefix = "darkwing_creep",
+		to = 180
+	},
+	darkwing_creep_attack_start = {
+		from = 141,
+		prefix = "darkwing_creep",
+		to = 141
+	},
+	darkwing_creep_attack_loop = {
+		from = 142,
+		prefix = "darkwing_creep",
+		to = 179
+	},
+	darkwing_creep_attack_end = {
+		from = 180,
+		prefix = "darkwing_creep",
+		to = 180
+	},
+	darkwing_creep_death = {
+		from = 181,
+		prefix = "darkwing_creep",
+		to = 204
+	},
+	darkwing_creep_death_instakill = {
+		from = 205,
+		prefix = "darkwing_creep",
+		to = 220
+	},
+	dasher_hit_attack_2_run = {
+		to = 10,
+		from = 1,
+		prefix = "dasher_hit_attack_2"
+	},
+	dasher_hit_attack_1_run = {
+		to = 6,
+		from = 1,
+		prefix = "dasher_hit_attack_1"
+	},
+	dasher_hit_spin_evasion_run = {
+		to = 10,
+		from = 1,
+		prefix = "dasher_hit_spin_evasion"
+	},
+	dasher_creep_idle = {
+		to = 1,
+		from = 1,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_walk = {
+		to = 19,
+		from = 2,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_walk_down = {
+		to = 37,
+		from = 20,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_walk_up = {
+		to = 55,
+		from = 38,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_spin_evasion = {
+		to = 75,
+		from = 56,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_attack_1 = {
+		to = 101,
+		from = 76,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_attack_2 = {
+		to = 127,
+		from = 102,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_death_standing = {
+		to = 153,
+		from = 128,
+		prefix = "dasher_creep"
+	},
+	dasher_creep_death_sliding = {
+		to = 179,
+		from = 154,
+		prefix = "dasher_creep"
+	},
+	elf_harraser_proyectil_miss_run = {
+		prefix = "elf_harraser_proyectil_miss",
+		to = 8,
+		from = 1
+	},
+	elf_harraser_hit_run = {
+		prefix = "elf_harraser_hit",
+		to = 6,
+		from = 1
+	},
+	elf_harraser_creep_idle = {
+		prefix = "elf_harraser_creep",
+		to = 1,
+		from = 1
+	},
+	elf_harraser_creep_walkingRightLeft = {
+		prefix = "elf_harraser_creep",
+		to = 21,
+		from = 2
+	},
+	elf_harraser_creep_attack = {
+		prefix = "elf_harraser_creep",
+		to = 57,
+		from = 22
+	},
+	elf_harraser_creep_shootStart = {
+		prefix = "elf_harraser_creep",
+		to = 67,
+		from = 58
+	},
+	elf_harraser_creep_shootLoop = {
+		prefix = "elf_harraser_creep",
+		to = 73,
+		from = 68
+	},
+	elf_harraser_creep_shootEnd = {
+		prefix = "elf_harraser_creep",
+		to = 80,
+		from = 74
+	},
+	elf_harraser_creep_jumpOut = {
+		prefix = "elf_harraser_creep",
+		to = 96,
+		from = 81
+	},
+	elf_harraser_creep_jumpIn = {
+		prefix = "elf_harraser_creep",
+		to = 108,
+		from = 97
+	},
+	elf_harraser_creep_death = {
+		prefix = "elf_harraser_creep",
+		to = 133,
+		from = 109
+	},
+	elf_harraser_creep_walkingUp = {
+		prefix = "elf_harraser_creep",
+		to = 155,
+		from = 134
+	},
+	elf_harraser_creep_walkingDown = {
+		prefix = "elf_harraser_creep",
+		to = 177,
+		from = 156
+	},
+	twilight_scourger_creep_idle = {
+		from = 1,
+		prefix = "twilight_scourger_creep",
+		to = 1
+	},
+	twilight_scourger_creep_walkingrightleft = {
+		from = 2,
+		prefix = "twilight_scourger_creep",
+		to = 20
+	},
+	twilight_scourger_creep_walkingdown = {
+		from = 21,
+		prefix = "twilight_scourger_creep",
+		to = 40
+	},
+	twilight_scourger_creep_walkingup = {
+		from = 41,
+		prefix = "twilight_scourger_creep",
+		to = 60
+	},
+	twilight_scourger_creep_attack = {
+		from = 61,
+		prefix = "twilight_scourger_creep",
+		to = 88
+	},
+	twilight_scourger_creep_special = {
+		from = 89,
+		prefix = "twilight_scourger_creep",
+		to = 131
+	},
+	twilight_scourger_creep_death = {
+		from = 132,
+		prefix = "twilight_scourger_creep",
+		to = 191
+	},
+	twilight_scourger_creep_insta_death = {
+		from = 192,
+		prefix = "twilight_scourger_creep",
+		to = 251
+	},
+	twilight_scourger_banshee_spawn_in = {
+		from = 1,
+		prefix = "twilight_scourger_banshee",
+		to = 32
+	},
+	twilight_scourger_banshee_walkingrightleft = {
+		from = 33,
+		prefix = "twilight_scourger_banshee",
+		to = 50
+	},
+	twilight_scourger_banshee_walkingdown = {
+		from = 51,
+		prefix = "twilight_scourger_banshee",
+		to = 67
+	},
+	twilight_scourger_banshee_walkingup = {
+		from = 68,
+		prefix = "twilight_scourger_banshee",
+		to = 84
+	},
+	twilight_scourger_banshee_death = {
+		from = 85,
+		prefix = "twilight_scourger_banshee",
+		to = 98
+	},
+	twilight_scourger_special_run = {
+		from = 1,
+		prefix = "twilight_scourger_special",
+		to = 38
+	},
+	twilight_scourger_stun_torre_in = {
+		from = 1,
+		prefix = "twilight_scourger_stun_torre",
+		to = 4
+	},
+	twilight_scourger_stun_torre_idle = {
+		from = 5,
+		prefix = "twilight_scourger_stun_torre",
+		to = 13
+	},
+	twilight_scourger_stun_torre_out = {
+		from = 14,
+		prefix = "twilight_scourger_stun_torre",
+		to = 29
+	},
+	twilight_scourger_special_decal_run = {
+		from = 1,
+		prefix = "twilight_scourger_special_decal",
+		to = 19
+	},
+	twilight_scourger_banshee_particle_run = {
+		from = 1,
+		prefix = "twilight_scourger_banshee_particle",
+		to = 20
+	},
+	twilight_scourger_modifier_buff_run = {
+		from = 1,
+		prefix = "twilight_scourger_modifier_buff",
+		to = 8
+	},
+	twilight_shredder_hit_in = {
+		to = 7,
+		from = 1,
+		prefix = "twilight_shredder_hit"
+	},
+	twilight_shredder_creep_idle = {
+		to = 1,
+		from = 1,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_walk = {
+		to = 10,
+		from = 2,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_walk_front = {
+		to = 19,
+		from = 11,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_walk_back = {
+		to = 28,
+		from = 20,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_jump_in = {
+		to = 36,
+		from = 29,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_jump_loop = {
+		to = 43,
+		from = 37,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_jump_out = {
+		to = 53,
+		from = 44,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_attack = {
+		to = 73,
+		from = 54,
+		prefix = "twilight_shredder_creep"
+	},
+	twilight_shredder_creep_death = {
+		to = 119,
+		from = 74,
+		prefix = "twilight_shredder_creep"
+	},
+	elf_stage222_unit_idle = {
+		prefix = "elf_stage222_unit",
+		to = 1,
+		from = 1
+	},
+	elf_stage222_unit_walk = {
+		prefix = "elf_stage222_unit",
+		to = 21,
+		from = 2
+	},
+	elf_stage222_unit_in = {
+		prefix = "elf_stage222_unit",
+		to = 41,
+		from = 22
+	},
+	elf_stage222_unit_attack = {
+		prefix = "elf_stage222_unit",
+		to = 66,
+		from = 42
+	},
+	elf_stage222_unit_attack_melee = {
+		prefix = "elf_stage222_unit",
+		to = 98,
+		from = 67
+	},
+	elf_stage222_unit_jump_in = {
+		prefix = "elf_stage222_unit",
+		to = 106,
+		from = 99
+	},
+	elf_stage222_unit_air_up = {
+		prefix = "elf_stage222_unit",
+		to = 112,
+		from = 107
+	},
+	elf_stage222_unit_air_down = {
+		prefix = "elf_stage222_unit",
+		to = 118,
+		from = 113
+	},
+	elf_stage222_unit_jump_out = {
+		prefix = "elf_stage222_unit",
+		to = 126,
+		from = 119
+	},
+	elf_stage222_unit_death = {
+		prefix = "elf_stage222_unit",
+		to = 148,
+		from = 127
+	},
+	elf_stage222_unit_harraser_in = {
+		prefix = "elf_stage222_unit",
+		to = 159,
+		from = 149
+	},
+	elf_stage222_unit_harraser_fight = {
+		prefix = "elf_stage222_unit",
+		to = 196,
+		from = 160
+	},
+	elf_stage222_unit_elf_win = {
+		prefix = "elf_stage222_unit",
+		to = 240,
+		from = 197
+	},
+	elf_stage222_unit_harraser_win = {
+		prefix = "elf_stage222_unit",
+		to = 283,
+		from = 241
+	},
+	elf_stage222_arrow_floor_anim_run = {
+		prefix = "elf_stage222_arrow_floor_anim",
+		to = 11,
+		from = 1
+	},
+	elf_stage222_arrow_particle_run = {
+		prefix = "elf_stage222_arrow_particle",
+		to = 13,
+		from = 1
+	},
+	elf_stage222_ranged_hit_run = {
+		prefix = "elf_stage222_ranged_hit",
+		to = 7,
+		from = 1
+	},
+	elf_stage222_melee_hit_run = {
+		prefix = "elf_stage222_melee_hit",
+		to = 7,
+		from = 1
 	}
 }

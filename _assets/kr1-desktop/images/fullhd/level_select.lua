@@ -1321,5 +1321,26 @@ return {
 		f_quad = {366, 1203, 342, 246},
 		size = {342, 246},
 		trim = {0, 0, 0, 0}
+	},
+	stage_thumbs_0222 = {
+		a_name = "level_select_kr6_update2.dds",
+		a_size = {1088, 252},
+		f_quad = {5, 2, 357, 246},
+		size = {357, 246},
+		trim = {0, 0, 0, 0}
+	},
+	stage_thumbs_0223 = {
+		a_name = "level_select_kr6_update2.dds",
+		a_size = {1088, 252},
+		f_quad = {366, 2, 357, 246},
+		size = {357, 246},
+		trim = {0, 0, 0, 0}
+	},
+	stage_thumbs_0224 = {
+		a_name = "level_select_kr6_update2.dds",
+		a_size = {1088, 252},
+		f_quad = {727, 2, 357, 246},
+		size = {357, 246},
+		trim = {0, 0, 0, 0}
 	}
 }

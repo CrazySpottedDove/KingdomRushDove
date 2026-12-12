@@ -54,5 +54,10 @@ return {
 		date = "2026-12-08",
 		author = "CrazySpottedDove",
 		message = "fix: 修复启动器的markdownview未跟随背景图片风格的问题"
+	},
+	{
+		date = "2026-12-12",
+		author = "CrazySpottedDove",
+		message = "feat: 移植kr6第22关"
 	}
 }

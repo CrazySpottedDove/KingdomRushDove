@@ -4221,5 +4221,75 @@ return {
 		f_quad = {5, 0, 406, 437},
 		size = {406, 437},
 		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0065 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {4, 2, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0066 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {4, 256, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0067 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {268, 256, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0068 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {268, 2, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0069 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {4, 510, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0070 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {4, 764, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0071 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {268, 764, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0072 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {268, 510, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0073 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {4, 1018, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creeps_0074 = {
+		a_name = "encyclopedia_creeps_kr6_update2.dds",
+		a_size = {532, 1272},
+		f_quad = {268, 1018, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
 	}
 }

@@ -3202,5 +3202,68 @@ return {
 		trim = {24, 0, 18, 0},
 		alias = {},
 		ref_scale = 768 / 1080
+	},
+	kr6_alert_creep_notxt_0060 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {5, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0061 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {933, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0062 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {701, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0063 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {817, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0064 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {585, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0065 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {121, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0066 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {237, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0067 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {353, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_alert_creep_notxt_0068 = {
+		a_name = "gui_notifications_kr6_update2.dds",
+		a_size = {1048, 96},
+		f_quad = {469, 2, 112, 92},
+		size = {112, 92},
+		trim = {0, 0, 0, 0}
 	}
 }

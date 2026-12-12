@@ -4584,5 +4584,75 @@ return {
 		f_quad = {1512, 588, 102, 102},
 		size = {102, 102},
 		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0065 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {4, 2, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0066 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {72, 2, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0067 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {4, 68, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0068 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {140, 2, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0069 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {208, 2, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0070 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {72, 68, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0071 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {140, 68, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0072 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {276, 2, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0073 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {208, 68, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_encyclopedia_creep_thumbs_0074 = {
+		a_name = "encyclopedia_kr6_update2.dds",
+		a_size = {344, 132},
+		f_quad = {276, 68, 64, 62},
+		size = {64, 62},
+		trim = {0, 0, 0, 0}
 	}
 }

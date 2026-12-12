@@ -1,0 +1,458 @@
+#	COMANDOS					1 - Izquierda hacia Derecha Abajo					2 -  Izquierda hacia Derecha Arriba					3 - Arriba hacia Derecha Arriba					4 - Abajo hacia Derecha Abajo					5 - Abajo Izquierda hacia Derecha Abajo
+	column_names				inc	1:*	1:2	1:1	1:3		2:*	2:2	2:1	2:3		3:*	3:2	3:1	3:3		4:*	4:2	4:1	4:3		5:*	5:2	5:1	5:3
+#	level properties
+	description	main Rodri
+	lives	20
+	gold	830
+	gems	150
+	enemy_prefix	enemy_
+	default_increment	1
+	default_interval	20
+#	expected gold
+#	stage total gold	9421
+#	stage gold curve
+#	WAVE 1
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					7	0	0	0		0	0
+#	gold	196				196	0	0	0		0	0
+	wave		1		-1
+					1			twilight_harasser
+					5		twilight_harasser
+					3				twilight_harasser
+					7			twilight_harasser
+					3				twilight_harasser
+					4		twilight_harasser
+					3			twilight_harasser
+#	26
+#	WAVE 2
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	0	0	0		0	29
+#	gold	232				0	0	0	0		0	232
+	wave		2		16
+					0								twilight_shredder
+					3							twilight_shredder		twilight_shredder
+					1								twilight_shredder
+					1							twilight_shredder
+					1									twilight_shredder
+					4								twilight_shredder
+					0.8									twilight_shredder
+					0.3							twilight_shredder
+					2								twilight_shredder
+					0.8									twilight_shredder
+					1							twilight_shredder		twilight_shredder
+					0.4							twilight_shredder
+					4								twilight_shredder
+					1							twilight_shredder
+					0.8								twilight_shredder	twilight_shredder
+					1							twilight_shredder
+					0.6								twilight_shredder	twilight_shredder
+					1								twilight_shredder
+					3							twilight_shredder
+					0.5								twilight_shredder
+					0.4							twilight_shredder		twilight_shredder
+					0.7							twilight_shredder
+					0.7								twilight_shredder
+					0.5									twilight_shredder
+#	29.5
+#	WAVE 3
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	1	0	0		0	36
+#	gold	376				0	88	0	0		0	288
+	wave		3		13
+					0			twilight_avenger_kr6
+					5		twilight_shredder		twilight_shredder
+					3			twilight_shredder
+					1		twilight_shredder		twilight_shredder
+					0.8		twilight_shredder
+					0.5				twilight_shredder
+					0.8				twilight_shredder
+					0.5			twilight_shredder
+					0.8			twilight_shredder
+					6		twilight_shredder
+					0.3				twilight_shredder
+					0.5		twilight_shredder
+					0.4			twilight_shredder
+					0.5		twilight_shredder		twilight_shredder
+					3																		twilight_shredder
+					2																	twilight_shredder
+					1																			twilight_shredder
+					6		twilight_shredder
+					0.3				twilight_shredder
+					0.5		twilight_shredder
+					0.4			twilight_shredder
+					0.5		twilight_shredder		twilight_shredder
+					3																		twilight_shredder
+					0.8			twilight_shredder														twilight_shredder
+					1		twilight_shredder																	twilight_shredder
+					2				twilight_shredder														twilight_shredder
+					1			twilight_shredder														twilight_shredder
+					0.7																			twilight_shredder
+					0.7																		twilight_shredder
+	wait_signal	all_enemies_died			-1
+	wait_signal	stage_222_path_open			-1
+#	42
+#	WAVE 4
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					7	2	0	0		0	17
+#	gold	508				196	176	0	0		0	136
+	flags															n	n	n	n
+	wave		4		5
+					0												twilight_harasser
+					2														twilight_harasser
+					2			twilight_avenger_kr6
+					5							twilight_shredder		twilight_shredder
+					0.5								twilight_shredder
+					1							twilight_shredder	twilight_shredder
+					0.8									twilight_shredder
+					1							twilight_shredder	twilight_shredder
+					0.7									twilight_shredder
+					0.8								twilight_shredder
+					6													twilight_harasser
+					2														twilight_harasser
+					2												twilight_harasser
+					8				twilight_avenger_kr6									twilight_harasser
+					3														twilight_harasser
+					2							twilight_shredder	twilight_shredder
+					0.5									twilight_shredder
+					1							twilight_shredder		twilight_shredder
+					1								twilight_shredder
+					0.8							twilight_shredder
+#	38.1
+#	WAVE 5
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	0	0	0		17	0
+#	gold	374				0	0	0	0		374	0
+	flags
+	wave		5		30
+					0			twilight_dasher
+					5				twilight_dasher
+					2		twilight_dasher
+					6							twilight_dasher
+					2								twilight_dasher
+					2									twilight_dasher
+					5									twilight_dasher
+					2								twilight_dasher
+					2							twilight_dasher
+					4		twilight_dasher
+					2			twilight_dasher
+					2				twilight_dasher
+					4							twilight_dasher		twilight_dasher
+					2							twilight_dasher		twilight_dasher
+					2								twilight_dasher
+#	42
+#	WAVE 6
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					9	0	0	0		16	0
+#	gold	604				252	0	0	0		352	0
+	wave		6		21
+					0									twilight_dasher
+					1.7								twilight_dasher
+					1.7							twilight_dasher
+					1.7								twilight_dasher
+					1.7									twilight_dasher
+					5																		twilight_harasser
+					1.5																	twilight_harasser		twilight_harasser
+					8												twilight_dasher					twilight_harasser
+					1.7													twilight_dasher						twilight_harasser
+					1.7														twilight_dasher				twilight_harasser
+					6														twilight_dasher
+					1.7													twilight_dasher
+					1.7												twilight_dasher
+					6							twilight_dasher											twilight_harasser
+					1.7								twilight_dasher									twilight_harasser
+					1.7									twilight_dasher										twilight_harasser
+					1.7								twilight_dasher
+					1.7							twilight_dasher
+#	46.9
+#	WAVE 7
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	0	0	18		0	0
+#	gold	198				0	0	0	198		0	0
+	wave		7		27
+					0								twilight_darkwing
+					5				twilight_darkwing
+					2							twilight_darkwing
+					8			twilight_darkwing
+					2				twilight_darkwing			twilight_darkwing
+					2								twilight_darkwing
+					5													twilight_darkwing
+					3												twilight_darkwing
+					3														twilight_darkwing
+					9								twilight_darkwing
+					2									twilight_darkwing
+					3							twilight_darkwing
+					2				twilight_darkwing
+					4		twilight_darkwing										twilight_darkwing
+					3			twilight_darkwing											twilight_darkwing
+#	53
+#	WAVE 8
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	4	0	0		0	56
+#	gold	800				0	352	0	0		0	448
+	wave		8		28
+					0			twilight_avenger_kr6
+					4.5							twilight_shredder		twilight_shredder
+					0.6				twilight_shredder				twilight_shredder
+					1							twilight_shredder	twilight_shredder
+					0.6			twilight_shredder						twilight_shredder
+					1							twilight_shredder	twilight_shredder
+					0.5			twilight_shredder						twilight_shredder
+					0.6				twilight_shredder				twilight_shredder
+					0.4			twilight_shredder
+					0.8							twilight_shredder		twilight_shredder
+					3				twilight_avenger_kr6
+					4			twilight_shredder
+					0.5		twilight_shredder
+					0.7			twilight_shredder	twilight_shredder
+					0.5		twilight_shredder
+					0.4			twilight_shredder
+					8													twilight_avenger_kr6					twilight_avenger_kr6
+					4				twilight_shredder			twilight_shredder
+					0.5		twilight_shredder						twilight_shredder
+					0.9			twilight_shredder				twilight_shredder
+					0.6		twilight_shredder	twilight_shredder
+					0.8				twilight_shredder				twilight_shredder
+					0.5		twilight_shredder						twilight_shredder
+					0.6		twilight_shredder		twilight_shredder
+					0.8			twilight_shredder				twilight_shredder
+					4							twilight_shredder	twilight_shredder
+					0.6			twilight_shredder				twilight_shredder
+					0.8		twilight_shredder		twilight_shredder
+					0.5				twilight_shredder				twilight_shredder
+					0.6		twilight_shredder		twilight_shredder
+					0.8			twilight_shredder				twilight_shredder
+					0.7				twilight_shredder				twilight_shredder
+					0.6			twilight_shredder	twilight_shredder			twilight_shredder
+	wait_signal	all_enemies_died			-1
+	wait_signal	stage_222_path_open			-1
+#	44.4
+#	WAVE 9
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	4	0	11		10	0
+#	gold	693				0	352	0	121		220	0
+	flags																									n	n	n	n
+	wave		9		5
+					0																						twilight_avenger_kr6
+					1																								twilight_avenger_kr6
+					6		twilight_darkwing
+					2			twilight_darkwing
+					2.5				twilight_darkwing
+					2		twilight_darkwing
+					2.5				twilight_darkwing
+					7.5							twilight_dasher
+					1								twilight_dasher
+					1									twilight_dasher
+					1								twilight_dasher
+					1							twilight_dasher
+					3													twilight_avenger_kr6
+					6									twilight_dasher														twilight_avenger_kr6
+					1								twilight_dasher
+					1							twilight_dasher
+					1								twilight_dasher
+					1									twilight_dasher
+					6			twilight_darkwing
+					2		twilight_darkwing
+					1.5				twilight_darkwing
+					3			twilight_darkwing
+					1		twilight_darkwing
+					1.5				twilight_darkwing
+#	55.5
+#	WAVE 10
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	0	4	0		0	62
+#	gold	784				0	0	288	0		0	496
+	flags
+	wave		10		35
+					0								twilight_scourger_kr6
+					4.5							twilight_shredder		twilight_shredder
+					0.5								twilight_shredder
+					1							twilight_shredder
+					0.5							twilight_shredder		twilight_shredder
+					0.8								twilight_shredder	twilight_shredder
+					0.6							twilight_shredder		twilight_shredder
+					5																						twilight_scourger_kr6
+					1.5																								twilight_scourger_kr6
+					4.5																							twilight_shredder
+					0.5																						twilight_shredder		twilight_shredder
+					0.6																							twilight_shredder	twilight_shredder
+					1.5																						twilight_shredder
+					0.6																						twilight_shredder	twilight_shredder
+					0.8																								twilight_shredder
+					0.6																						twilight_shredder	twilight_shredder
+					7								twilight_scourger_kr6
+					4			twilight_shredder				twilight_shredder
+					0.5		twilight_shredder
+					0.8			twilight_shredder	twilight_shredder
+					0.6		twilight_shredder						twilight_shredder
+					3			twilight_shredder				twilight_shredder
+					0.8				twilight_shredder			twilight_shredder
+					0.6		twilight_shredder		twilight_shredder
+					0.9							twilight_shredder	twilight_shredder
+					0.6		twilight_shredder	twilight_shredder
+					0.8				twilight_shredder				twilight_shredder
+					0.5		twilight_shredder						twilight_shredder
+					0.6		twilight_shredder		twilight_shredder
+					0.8			twilight_shredder				twilight_shredder
+					4							twilight_shredder	twilight_shredder
+					0.6			twilight_shredder				twilight_shredder
+					0.8		twilight_shredder		twilight_shredder
+					0.5							twilight_shredder	twilight_shredder
+					0.6		twilight_shredder		twilight_shredder
+					0.8							twilight_shredder	twilight_shredder
+					0.7				twilight_shredder			twilight_shredder
+					0.6				twilight_shredder				twilight_shredder
+#	53.6
+#	WAVE 11
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					20	0	4	0		12	0
+#	gold	1112				560	0	288	0		264	0
+	wave		11		15
+					0																								twilight_scourger_kr6
+					1																						twilight_scourger_kr6
+					3.5		twilight_harasser		twilight_harasser
+					1.25			twilight_harasser
+					2		twilight_harasser		twilight_harasser
+					1.25			twilight_harasser
+					2		twilight_harasser		twilight_harasser
+					6.5							twilight_dasher
+					0.8								twilight_dasher
+					0.8									twilight_dasher
+					0.8								twilight_dasher
+					0.8							twilight_dasher
+					0.8								twilight_dasher
+					0.8									twilight_dasher
+					6.5		twilight_harasser		twilight_harasser
+					1.5			twilight_harasser
+					1.5		twilight_harasser		twilight_harasser																			twilight_scourger_kr6
+					6													twilight_scourger_kr6
+					1.5												twilight_harasser		twilight_harasser
+					1.5												twilight_harasser		twilight_harasser
+					6		twilight_harasser		twilight_harasser
+					1.5			twilight_harasser
+					3							twilight_dasher
+					0.8								twilight_dasher
+					0.8									twilight_dasher
+					0.8								twilight_dasher
+					0.8							twilight_dasher
+#	54.5
+#	WAVE 12
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	2	0	13		0	24
+#	gold	511				0	176	0	143		0	192
+	wave		12		21
+					0							twilight_avenger_kr6
+					1.5									twilight_avenger_kr6
+					3													twilight_darkwing
+					2												twilight_darkwing		twilight_darkwing
+					2								twilight_darkwing
+					1.5												twilight_darkwing
+					1.5									twilight_darkwing
+					5									twilight_darkwing
+					1.5							twilight_darkwing
+					2								twilight_darkwing
+					10									twilight_darkwing				twilight_shredder
+					0.5												twilight_shredder		twilight_shredder
+					0.5												twilight_shredder
+					0.4							twilight_darkwing						twilight_shredder	twilight_shredder
+					5								twilight_shredder	twilight_darkwing
+					0.5							twilight_shredder		twilight_shredder
+					0.5								twilight_shredder
+					0.4							twilight_shredder	twilight_darkwing	twilight_shredder
+					5								twilight_shredder						twilight_shredder
+					0.5							twilight_shredder		twilight_shredder
+					0.5									twilight_shredder			twilight_shredder
+					0.4								twilight_shredder						twilight_shredder
+					0.3									twilight_shredder				twilight_shredder
+					0.5							twilight_shredder	twilight_shredder
+#	45
+#	WAVE 13
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					0	2	0	17		10	0
+#	gold	583				0	176	0	187		220	0
+	wave		13		20
+					0																		twilight_avenger_kr6
+					4																	twilight_darkwing		twilight_darkwing
+					3																		twilight_darkwing
+					2.2																	twilight_darkwing
+					5													twilight_darkwing
+					2												twilight_darkwing
+					5													twilight_darkwing
+					1.5												twilight_darkwing
+					2														twilight_darkwing
+					4																	twilight_avenger_kr6
+					5				twilight_dasher									twilight_darkwing					twilight_darkwing	twilight_darkwing
+					0.7			twilight_dasher
+					0.7		twilight_dasher												twilight_darkwing
+					0.7			twilight_dasher
+					0.7				twilight_dasher								twilight_darkwing
+					3				twilight_dasher										twilight_darkwing
+					0.7			twilight_dasher
+					0.7		twilight_dasher											twilight_darkwing
+					0.7			twilight_dasher
+					0.7				twilight_dasher								twilight_darkwing
+#	42.3
+#	WAVE 14
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					10	4	4	0		0	34
+#	gold	1192				280	352	288	0		0	272
+	wave		14		25
+					1								twilight_scourger_kr6
+					2							twilight_avenger_kr6		twilight_avenger_kr6
+					2									twilight_scourger_kr6														twilight_scourger_kr6
+					2																						twilight_avenger_kr6		twilight_avenger_kr6
+					5																		twilight_scourger_kr6
+					4		twilight_shredder		twilight_shredder								twilight_shredder					twilight_harasser		twilight_harasser
+					0.8		twilight_shredder											twilight_shredder
+					0.7			twilight_shredder	twilight_shredder								twilight_shredder		twilight_shredder			twilight_harasser		twilight_harasser
+					0.6		twilight_shredder		twilight_shredder									twilight_shredder
+					0.6			twilight_shredder										twilight_shredder
+					0.7				twilight_shredder								twilight_shredder		twilight_shredder
+					10																	twilight_harasser		twilight_harasser
+					2																	twilight_harasser		twilight_harasser
+					2																	twilight_harasser		twilight_harasser
+					8													twilight_shredder
+					0.3												twilight_shredder		twilight_shredder
+					0.6													twilight_shredder
+					0.7												twilight_shredder
+					0.6			twilight_shredder											twilight_shredder
+					0.4		twilight_shredder		twilight_shredder
+					0.5			twilight_shredder											twilight_shredder
+					0.7			twilight_shredder	twilight_shredder									twilight_shredder
+					0.6		twilight_shredder
+					0.4			twilight_shredder
+					0.5			twilight_shredder
+#	46.7
+#	WAVE 15
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder
+#	cant.					4	2	4	10		26	0
+#	gold	1258				112	176	288	110		572	0
+	wave		15		25
+					0								twilight_scourger_kr6
+					3							twilight_dasher		twilight_dasher
+					1								twilight_dasher
+					1.25							twilight_dasher		twilight_dasher
+					3													twilight_darkwing
+					2												twilight_darkwing
+					3			twilight_scourger_kr6											twilight_darkwing
+					3		twilight_harasser										twilight_darkwing
+					1				twilight_harasser
+					1		twilight_harasser											twilight_darkwing
+					1				twilight_harasser										twilight_darkwing
+					8								twilight_scourger_kr6				twilight_darkwing
+					3														twilight_darkwing										twilight_dasher
+					1																							twilight_dasher
+					1												twilight_darkwing						twilight_scourger_kr6				twilight_dasher
+					1																							twilight_dasher
+					1													twilight_darkwing				twilight_avenger_kr6		twilight_avenger_kr6					twilight_dasher
+					8									twilight_dasher
+					0.7								twilight_dasher																twilight_dasher
+					0.7							twilight_dasher																twilight_dasher
+					0.7								twilight_dasher														twilight_dasher
+					0.7									twilight_dasher
+					8							twilight_dasher
+					0.7								twilight_dasher														twilight_dasher
+					0.7									twilight_dasher														twilight_dasher
+					0.7								twilight_dasher																twilight_dasher
+					0.7							twilight_dasher
+#	55.85
+#	TOTAL DURATION (min):	11.26

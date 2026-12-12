@@ -16162,5 +16162,190 @@ return {
 		loop = true,
 		source_group = "MUSIC",
 		stream = true
+	},
+	EnemyTwilightElfSmallDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightElf_small_death_var1_v1.ogg", "kr6_sfx_enemy_twilightElf_small_death_var2_v1.ogg", "kr6_sfx_enemy_twilightElf_small_death_var3_v1.ogg", "kr6_sfx_enemy_twilightElf_small_death_var4_v1.ogg", "kr6_sfx_enemy_twilightElf_small_death_var5_v1.ogg"}
+	},
+	EnemyTwilightEliteDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightElite_death_var1_v1.ogg", "kr6_sfx_enemy_twilightElite_death_var2_v1.ogg", "kr6_sfx_enemy_twilightElite_death_var3_v1.ogg", "kr6_sfx_enemy_twilightElite_death_var4_v1.ogg", "kr6_sfx_enemy_twilightElite_death_var5_v1.ogg"}
+	},
+	EnemyTwilightEliteTransformationCast = {
+		loop = false,
+		gain = 0.6,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightElite_transformation_cast_v1.ogg"}
+	},
+	EnemyTwilightDarkwingDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightDarkwing_death_var1_v1.ogg", "kr6_sfx_enemy_twilightDarkwing_death_var2_v1.ogg", "kr6_sfx_enemy_twilightDarkwing_death_var3_v1.ogg"}
+	},
+	EnemyTwilightAvengerDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightAvenger_death_var1_v1.ogg", "kr6_sfx_enemy_twilightAvenger_death_var3_v1.ogg", "kr6_sfx_enemy_twilightAvenger_death_var5_v1.ogg"}
+	},
+	EnemyTwilightAvengerExplosiveBuffCast = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightAvenger_explosiveBuff_cast_op2_v1.ogg"}
+	},
+	EnemyTwilightAvengerExplosiveBuffExplosion = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightAvenger_explosiveBuff_explosion_var1_v1.ogg", "kr6_sfx_enemy_twilightAvenger_explosiveBuff_explosion_var2_v1.ogg", "kr6_sfx_enemy_twilightAvenger_explosiveBuff_explosion_var3_v1.ogg"}
+	},
+	EnemyTwilightShredderDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightShredder_death_var1_v1.ogg", "kr6_sfx_enemy_twilightShredder_death_var2_v1.ogg", "kr6_sfx_enemy_twilightShredder_death_var3_v1.ogg", "kr6_sfx_enemy_twilightShredder_death_var4_v1.ogg", "kr6_sfx_enemy_twilightShredder_death_var5_v1.ogg"}
+	},
+	EnemyTwilightStormcallerDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightStormcaller_death_var1_v1.ogg", "kr6_sfx_enemy_twilightStormcaller_death_var2_v1.ogg", "kr6_sfx_enemy_twilightStormcaller_death_var3_v1.ogg"}
+	},
+	EnemyTwilightStormcallerBasicAttackCast = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightStormcaller_basicAttack_cast_v1.ogg"}
+	},
+	EnemyTwilightStormcallerBasicAttackImpact = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightStormcaller_basicAttack_impact_v1.ogg"}
+	},
+	EnemyTwilightStormcallerStormSummonCast = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightStormcaller_stormSummon_cast_v1.ogg"}
+	},
+	EnemyTwilightStormcallerTeleport = {
+		loop = false,
+		gain = 0.9,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightStormcaller_teleportIn_v2.ogg"}
+	},
+	EnemyTwilightScourgerDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightScourger_death_var1_v1.ogg", "kr6_sfx_enemy_twilightScourger_death_var2_v1.ogg", "kr6_sfx_enemy_twilightScourger_death_var3_v1.ogg"}
+	},
+	EnemyTwilightScourgerDeathSpiritSpawn = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.9,
+		files = {"kr6_sfx_enemy_twilightScourger_death_spiritSpawn_var1_v1.ogg", "kr6_sfx_enemy_twilightScourger_death_spiritSpawn_var2_v1.ogg", "kr6_sfx_enemy_twilightScourger_death_spiritSpawn_var3_v1.ogg"}
+	},
+	EnemyTwilightScourgerDeathTowerBlock = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_enemy_twilightScourger_death_towerBlock_v1.ogg"}
+	},
+	EnemyTwilightScourgerWhipCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.5,
+		files = {"kr6_sfx_enemy_twilightScourger_whip_cast_var1_v1.ogg", "kr6_sfx_enemy_twilightScourger_whip_cast_var2_v1.ogg", "kr6_sfx_enemy_twilightScourger_whip_cast_var3_v1.ogg"}
+	},
+	EnemyTwilightDasherDashCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightDasher_dash_cast_var1_v1.ogg", "kr6_sfx_enemy_twilightDasher_dash_cast_var2_v1.ogg", "kr6_sfx_enemy_twilightDasher_dash_cast_var3_v1.ogg"}
+	},
+	EnemyTwilightHarasserTeleportCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_twilightHarasser_teleport_var1_v1.ogg", "kr6_sfx_enemy_twilightHarasser_teleport_var2_v1.ogg", "kr6_sfx_enemy_twilightHarasser_teleport_var3_v1.ogg"}
+	},
+	Stage22PathAboveBurn = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage22_pathAbove_burn_v1.ogg"}
+	},
+	Stage22PathBelowBurn = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage22_pathBelow_burn_v1.ogg"}
+	},
+	Stage22ElfReinforcementsEnter = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.4,
+		files = {"kr6_sfx_stage22_elfReinforcements_enter_var1_v1.ogg", "kr6_sfx_stage22_elfReinforcements_enter_var2_v1.ogg", "kr6_sfx_stage22_elfReinforcements_enter_var3_v1.ogg", "kr6_sfx_stage22_elfReinforcements_enter_var4_v1.ogg"}
+	},
+	Stage22ElfReinforcementsDoorOpen = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage22_elfReinforcements_door_open_v1.ogg"}
+	},
+	Stage22ElfReinforcementsHornCast = {
+		loop = false,
+		gain = 1,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage22_elfReinforcements_horn_cast_v1.ogg"}
+	},
+	Stage22ElfReinforcementsWarcry = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage22_elfReinforcements_warcry_v1.ogg"}
+	},
+	Stage22AlleriaSwiftwindTaunt = {
+		ignore = 1,
+		mode = "sequence",
+		source_group = "TAUNTS",
+		loop = false,
+		gain = 0.7,
+		files = {"kr_voice_alleriaswiftwind_taunt02_a.ogg", "KRB_Voice_Alleria_Taunt1.ogg", "KRB_Voice_Alleria_Taunt2.ogg", "KRB_Voice_Alleria_Taunt4.ogg"}
+	},
+	MusicBattlePrep_222 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_preparation1_v3.ogg"}
+	},
+	MusicBattle_222 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_battle1_v2.ogg"}
 	}
 }

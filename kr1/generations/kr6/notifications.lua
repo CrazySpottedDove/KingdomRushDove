@@ -271,6 +271,30 @@ return {
 		icon = "kr6_alert_creep_notxt_0034",
 		layout = N_ENEMY
 	},
+	enemy_twilight_darkwing = {
+		icon = "kr6_alert_creep_notxt_0060",
+		layout = N_ENEMY
+	},
+	enemy_twilight_harasser = {
+		icon = "kr6_alert_creep_notxt_0061",
+		layout = N_ENEMY
+	},
+	enemy_twilight_shredder = {
+		icon = "kr6_alert_creep_notxt_0064",
+		layout = N_ENEMY
+	},
+	enemy_twilight_avenger_kr6 = {
+		icon = "kr6_alert_creep_notxt_0065",
+		layout = N_ENEMY
+	},
+	enemy_twilight_dasher = {
+		icon = "kr6_alert_creep_notxt_0066",
+		layout = N_ENEMY
+	},
+	enemy_twilight_scourger_kr6 = {
+		icon = "kr6_alert_creep_notxt_0067",
+		layout = N_ENEMY
+	},
 	TOWER_GENERATION6_FOUNDAMENTALS = {
 		always = true,
 		prefixes = {"TOWER_ARCHERS", "TOWER_KNIGHTS"},
