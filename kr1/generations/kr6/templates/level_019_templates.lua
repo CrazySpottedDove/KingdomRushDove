@@ -32,21 +32,21 @@ local function bandit_princess_blackguard_update(this, store, script)
 	this.render.sprites[2].hidden = true
 end
 
-local tt = E:register_t("bandit_princess_trickster", "fx", true)
+local tt = E:register_t("bandit_princess_trickster", "fx")
 AC(tt, "editor")
 tt.render.sprites[1].name = "bandit_princess_trickster_run"
 tt.render.sprites[1].loop = true
 tt.render.sprites[1].z = Z_OBJECTS
 tt.timed.runs = INT_32_MAX
 
-tt = E:register_t("bandit_princess_bandit", "fx", true)
+tt = E:register_t("bandit_princess_bandit", "fx")
 AC(tt, "editor")
 tt.render.sprites[1].name = "bandit_princess_bandit_run"
 tt.render.sprites[1].loop = true
 tt.render.sprites[1].z = Z_OBJECTS
 tt.timed.runs = INT_32_MAX
 
-tt = E:register_t("bandit_princess_blackguard", "fx", true)
+tt = E:register_t("bandit_princess_blackguard", "fx")
 AC(tt, "main_script", "editor")
 tt.render.sprites[1].name = "bandit_princess_blackguard_run"
 tt.render.sprites[1].loop = true
@@ -65,21 +65,21 @@ tt.main_script.update = bandit_princess_blackguard_update
 -- =====================================================================
 
 for i = 1, 5 do
-	tt = E:register_t("decal_stage_219_mask_" .. i, "decal", true)
+	tt = E:register_t("decal_stage_219_mask_" .. i, "decal")
 	tt.render.sprites[1].name = string.format("bandits_stage_mask_%02d", i)
 	tt.render.sprites[1].animated = false
 	tt.render.sprites[1].z = Z_OBJECTS
 	tt.render.sprites[1].sort_y_offset = ({200, 110, 0, 300, -115})[i]
 end
 
-tt = E:register_t("stage_219_water_1", "decal", true)
+tt = E:register_t("stage_219_water_1", "decal")
 tt.render.sprites[1].prefix = "stage_1_water_1Def"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].animated = true
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 
-tt = E:register_t("stage_219_water_2", "decal", true)
+tt = E:register_t("stage_219_water_2", "decal")
 tt.render.sprites[1].prefix = "stage_1_water_2Def"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].animated = true
@@ -111,7 +111,7 @@ local function decal_stage_219_owl_update(this, store, script)
 	end
 end
 
-tt = E:register_t("decal_stage_219_owl", "decal_scripted", true)
+tt = E:register_t("decal_stage_219_owl", "decal_scripted")
 AC(tt, "ui", "editor", "sound_events")
 tt.render.sprites[1].prefix = "easter_egg_owl_stage_1Def"
 tt.render.sprites[1].name = "idle"
@@ -247,7 +247,7 @@ local function tower_barracks_stage_219_update(this, store, script)
 	end
 end
 
-tt = E:register_t("tower_barracks_stage_219", "tower", true)
+tt = E:register_t("tower_barracks_stage_219", "tower")
 AC(tt, "barrack", "user_selection", "powers")
 tt.tower.type = "barracks_stage_19"
 tt.tower.kind = TOWER_KIND_BARRACK
@@ -307,7 +307,7 @@ local function soldier_black_knight_update(this, store, script)
 	return scripts.soldier_barrack.update(this, store, script)
 end
 
-tt = E:register_t("soldier_black_knight_barracks_stage_219", "soldier_militia", true)
+tt = E:register_t("soldier_black_knight_barracks_stage_219", "soldier_militia")
 AC(tt, "nav_grid", "ranged")
 tt.info.portrait = "kr6_info_portraits_soldiers_0021"
 tt.regen.cooldown = 1
@@ -657,7 +657,7 @@ local function bullet_black_knight_bounce_update(this, store)
 	simulation:queue_remove_entity(this)
 end
 
-tt = E:register_t("bullet_soldier_black_knight_stage_219", "bolt", true)
+tt = E:register_t("bullet_soldier_black_knight_stage_219", "bolt")
 tt.bullet.damage_min = 40
 tt.bullet.damage_max = 80
 tt.bullet.damage_type = DAMAGE_PHYSICAL
@@ -679,7 +679,7 @@ tt.main_script.update = bullet_black_knight_update
 tt.sound_events.insert = "Stage19SirNoytRicochetShieldCast"
 tt.sound_hit = "Stage19SirNoytRicochetShieldBounce"
 
-tt = E:register_t("bullet_soldier_black_knight_stage_219_bounce_clone", "bullet", true)
+tt = E:register_t("bullet_soldier_black_knight_stage_219_bounce_clone", "bullet")
 tt.bullet.damage_min = 40
 tt.bullet.damage_max = 80
 tt.bullet.damage_type = DAMAGE_PHYSICAL
@@ -699,20 +699,20 @@ tt.max_bounces = 1
 tt.bounce_range = 100
 tt.bounce_damage_mult = 1.1
 
-tt = E:register_t("fx_stage_219_black_knight_hit", "fx", true)
+tt = E:register_t("fx_stage_219_black_knight_hit", "fx")
 tt.render.sprites[1].prefix = "castle_warrior_hit"
 tt.render.sprites[1].name = "run"
 
-tt = E:register_t("decal_stage_219_castle_warrior_area_decal", "decal_timed", true)
+tt = E:register_t("decal_stage_219_castle_warrior_area_decal", "decal_timed")
 tt.render.sprites[1].name = "castle_warrior_area_decal_run"
 tt.render.sprites[1].animated = true
 tt.timed.runs = 1
 
-tt = E:register_t("fx_bullet_black_knight_shield_hit", "fx", true)
+tt = E:register_t("fx_bullet_black_knight_shield_hit", "fx")
 tt.render.sprites[1].prefix = "castle_warrior_shield_projectile_hit"
 tt.render.sprites[1].name = "run"
 
-tt = E:register_t("ps_bullet_black_knight_shield_trail", "particle_system", true)
+tt = E:register_t("ps_bullet_black_knight_shield_trail", "particle_system")
 AC(tt, "main_script")
 tt.particle_system.animated = true
 tt.particle_system.loop = false

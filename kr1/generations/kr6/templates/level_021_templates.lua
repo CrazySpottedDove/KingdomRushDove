@@ -70,7 +70,7 @@ local STATIC_DECALS = {
 }
 
 for _, def in ipairs(STATIC_DECALS) do
-	tt = E:register_t(def[1], "decal", true)
+	tt = E:register_t(def[1], "decal")
 	tt.render.sprites[1].name = def[2]
 	tt.render.sprites[1].animated = false
 	tt.render.sprites[1].z = def[3]
@@ -121,7 +121,7 @@ local EXO_DECALS = {
 }
 
 for _, def in ipairs(EXO_DECALS) do
-	tt = E:register_t(def[1], "decal", true)
+	tt = E:register_t(def[1], "decal")
 
 	AC(tt, "main_script")
 
@@ -158,7 +158,7 @@ local function decal_stage_221_esclavos_update(this, store, script)
 	U.animation_start(this, d.idle_animation, nil, store.tick_ts, true)
 end
 
-tt = E:register_t("decal_stage_221_esclavos", "decal", true)
+tt = E:register_t("decal_stage_221_esclavos", "decal")
 AC(tt, "main_script", "delayed_play")
 tt.main_script.update = decal_stage_221_esclavos_update
 tt.render.sprites[1].prefix = "stage_3_esclavosDef"
@@ -473,7 +473,7 @@ local BARREL = {
 	}}
 }
 
-tt = E:register_t("decal_stage_221_boss_throne", "decal", true)
+tt = E:register_t("decal_stage_221_boss_throne", "decal")
 AC(tt, "main_script", "delayed_play", "events")
 tt.main_script.update = decal_stage_221_boss_throne_update
 tt.events.list[1].name = "throw_barrel"
@@ -548,7 +548,7 @@ local function decal_stage_221_kingpin_bomb_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("decal_stage_221_kingpin_bomb", "decal_scripted", true)
+tt = E:register_t("decal_stage_221_kingpin_bomb", "decal_scripted")
 tt.main_script.update = decal_stage_221_kingpin_bomb_update
 tt.flight_time = 0.8
 tt.arc_height = 150
@@ -578,7 +578,7 @@ local function fx_stage_221_destroy_camp_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("fx_stage_221_destroy_camp", "decal_scripted", true)
+tt = E:register_t("fx_stage_221_destroy_camp", "decal_scripted")
 tt.main_script.update = fx_stage_221_destroy_camp_update
 tt.hold = 1.5
 tt.fade_out = 1
@@ -633,7 +633,7 @@ local function fx_stage_221_cine_explosion_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("fx_stage_221_cine_explosion", "decal_scripted", true)
+tt = E:register_t("fx_stage_221_cine_explosion", "decal_scripted")
 tt.main_script.update = fx_stage_221_cine_explosion_update
 tt.pos = v(512, 384)
 tt.fade_out = 0.5
@@ -702,7 +702,7 @@ local function fx_stage_221_cine_pip_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("fx_stage_221_cine_pip", "decal_scripted", true)
+tt = E:register_t("fx_stage_221_cine_pip", "decal_scripted")
 tt.main_script.update = fx_stage_221_cine_pip_update
 tt.screen_offset = v(90, 30)
 tt.over_curtains = true
@@ -714,11 +714,11 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_SCREEN_FIXED
 tt.render.sprites[1].pos = v(0, 0)
 
-tt = E:register_t("fx_stage_221_sentinels", "fx", true)
+tt = E:register_t("fx_stage_221_sentinels", "fx")
 tt.render.sprites[1].name = "fx_sentinels_run"
 tt.render.sprites[1].sort_y_offset = -105
 
-tt = E:register_t("fx_stage_221_kingpin_cart_explosion", "fx", true)
+tt = E:register_t("fx_stage_221_kingpin_cart_explosion", "fx")
 tt.render.sprites[1].prefix = "kingpin_explosion_polvoDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
@@ -726,12 +726,12 @@ tt.render.sprites[1].offset = v(-6, -12)
 tt.render.sprites[1].scale = vv(1.1)
 tt.render.sprites[1].sort_y_offset = -2
 
-tt = E:register_t("fx_stage_221_barrel_explosion", "fx", true)
+tt = E:register_t("fx_stage_221_barrel_explosion", "fx")
 tt.render.sprites[1].prefix = "kingpin_barril_bossDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 
-tt = E:register_t("decal_stage_221_barrel_area_crack", "fx", true)
+tt = E:register_t("decal_stage_221_barrel_area_crack", "fx")
 tt.render.sprites[1].prefix = "kingpin_decal_rotura_piso_barrilDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
@@ -743,7 +743,7 @@ local function decal_stage_221_barrel_sign_update(this, store)
 	U.animation_start(this, "idle", nil, store.tick_ts, true)
 end
 
-tt = E:register_t("decal_stage_221_barrel_sign", "decal", true)
+tt = E:register_t("decal_stage_221_barrel_sign", "decal")
 AC(tt, "main_script")
 tt.main_script.update = decal_stage_221_barrel_sign_update
 tt.render.sprites[1].prefix = "kingpin_barril_markerDef"
@@ -810,7 +810,7 @@ local function fx_stage_221_dust_traps_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("fx_stage_221_dust_traps", "decal_scripted", true)
+tt = E:register_t("fx_stage_221_dust_traps", "decal_scripted")
 tt.main_script.update = fx_stage_221_dust_traps_update
 tt.fade_in = 0.3
 tt.hold = 1.8
@@ -886,7 +886,7 @@ local function fx_stage_221_trapdoor_update(this, store)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("fx_stage_221_trapdoor", "fx", true)
+tt = E:register_t("fx_stage_221_trapdoor", "fx")
 AC(tt, "main_script")
 tt.main_script.update = fx_stage_221_trapdoor_update
 tt.timed = nil
@@ -986,7 +986,7 @@ local function decal_stage_221_princess_captives_update(this, store)
 	end
 end
 
-tt = E:register_t("decal_stage_221_princess_captives", "decal", true)
+tt = E:register_t("decal_stage_221_princess_captives", "decal")
 AC(tt, "main_script")
 tt.main_script.update = decal_stage_221_princess_captives_update
 
@@ -1128,7 +1128,7 @@ local function bullet_stage_221_barrel_update(this, store, script)
 	queue_remove(store, this)
 end
 
-tt = E:register_t("bullet_stage_221_barrel", "bomb", true)
+tt = E:register_t("bullet_stage_221_barrel", "bomb")
 tt.bullet.from = BARREL.from
 tt.render.sprites[1].name = "kingpin_boss_throne_asst_barril"
 tt.render.sprites[1].animated = false
@@ -1351,10 +1351,10 @@ tt.events.list[1].on_event = controller_stage_221_on_spawn_on_path
 -- =====================================================================
 -- 剧情兵 / 士兵 / buff mod
 -- =====================================================================
-tt = E:register_t("bandit_princess_blackguard_stage_221", "bandit_princess_bandit", true)
+tt = E:register_t("bandit_princess_blackguard_stage_221", "bandit_princess_bandit")
 tt.render.sprites[1].name = "bandit_princess_blackguard_run"
 
-tt = E:register_t("soldier_stage_21_hunter_reinforcement", "soldier_tower_update1_hunter_outpost", true)
+tt = E:register_t("soldier_stage_21_hunter_reinforcement", "soldier_tower_update1_hunter_outpost")
 AC(tt, "reinforcement")
 tt.health.armor = 0
 tt.health.hp_max = 150
@@ -1385,11 +1385,11 @@ tt.unit.fade_time_after_death = nil
 tt.sound_events.insert = nil
 tt.sound_events.change_rally_point = "Stage20HuntersOutpostMove"
 
-tt = E:register_t("mod_stage_21_buff_slaves_damage", "mod_boss_bandit_ally_buff_damage", true)
+tt = E:register_t("mod_stage_21_buff_slaves_damage", "mod_boss_bandit_ally_buff_damage")
 tt.inflicted_damage_factor = 1.5
 tt.modifier.duration = 5
 
-tt = E:register_t("mod_stage_21_buff_slaves_speed", "mod_boss_bandit_ally_buff_speed", true)
+tt = E:register_t("mod_stage_21_buff_slaves_speed", "mod_boss_bandit_ally_buff_speed")
 tt.slow.factor = 1.5
 tt.modifier.duration = 5
 

@@ -481,13 +481,13 @@ tt = E:register_t("mod_arrow_soldier_elf_stage_08", "mod_stun")
 tt.modifier.duration = fts(24)
 tt.modifier.vis_flags = bor(F_MOD, F_STUN)
 
-tt = E:register_t("decal_stage_08_fire", "decal", true)
+tt = E:register_t("decal_stage_08_fire", "decal")
 tt.render.sprites[1].prefix = "fire_stage_8Def"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
 
-tt = E:register_t("decal_stage_08_gem_basket_big_clickable", "decal_scripted", true)
+tt = E:register_t("decal_stage_08_gem_basket_big_clickable", "decal_scripted")
 E:add_comps(tt, "editor", "ui")
 tt.render.sprites[1].prefix = "stage_8_gems_basket_bigDef"
 tt.render.sprites[1].name = "idle"
@@ -498,16 +498,16 @@ tt.ui.click_rect = r(-525, 200, 50, 50)
 tt.gold_pos_offset = v(0, -30)
 tt.gold_amount = 30
 
-tt = E:register_t("decal_stage_08_gem_basket_small_clickable", "decal_stage_08_gem_basket_big_clickable", true)
+tt = E:register_t("decal_stage_08_gem_basket_small_clickable", "decal_stage_08_gem_basket_big_clickable")
 tt.render.sprites[1].prefix = "stage_8_gems_basket_smallDef"
 tt.ui.click_rect = r(138, 248, 40, 40)
 
-tt = E:register_t("decal_stage_08_gem_basket_third_clickable", "decal_stage_08_gem_basket_big_clickable", true)
+tt = E:register_t("decal_stage_08_gem_basket_third_clickable", "decal_stage_08_gem_basket_big_clickable")
 tt.render.sprites[1].prefix = "stage_8_gems_basket_thirdDef"
 tt.ui.click_rect = r(477, -260, 50, 50)
 tt.gold_pos_offset = nil
 
-tt = E:register_t("controller_stage_08_elf_rescue", nil, true)
+tt = E:register_t("controller_stage_08_elf_rescue")
 E:add_comps(tt, "editor", "pos", "main_script")
 tt.main_script.update = controller_stage_08_elf_rescue.update
 tt.entity_elf = "soldier_elf_stage_08"
@@ -520,27 +520,27 @@ tt.pos_chain = v(448, 541)
 tt.pos_elf_slave = v(428, 540)
 tt.spawn_cooldown = 90
 
-tt = E:register_t("stage_08_mask_1", "decal", true)
+tt = E:register_t("stage_08_mask_1", "decal")
 tt.render.sprites[1].name = "T2_Stage_8_mask_1"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].offset.y = -235
 
-tt = E:register_t("stage_08_mask_2", "decal", true)
+tt = E:register_t("stage_08_mask_2", "decal")
 tt.render.sprites[1].name = "T2_Stage_8_mask_2"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].offset.y = -235
 
-tt = E:register_t("stage_08_mask_3", "decal", true)
+tt = E:register_t("stage_08_mask_3", "decal")
 tt.render.sprites[1].name = "T2_Stage_8_mask_3"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].offset.y = -185
 
-tt = E:register_t("stage_08_mask_4", "decal", true)
+tt = E:register_t("stage_08_mask_4", "decal")
 tt.render.sprites[1].name = "T2_Stage_8_mask_4"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].offset.y = -250
 
-tt = E:register_t("controller_stage_08_gem_baskets", nil, true)
+tt = E:register_t("controller_stage_08_gem_baskets")
 E:add_comps(tt, "main_script")
 tt.main_script.update = controller_stage_08_gem_baskets.update
 
