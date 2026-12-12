@@ -303,5 +303,35 @@ return {
 		template_name = 'enemy_boss_bandit_spawn',
 		thumbnail = 'kr6_encyclopedia_creep_thumbs_0064',
 		portrait = 'kr6_encyclopedia_creeps_0064'
+	},
+	{
+		template_name = 'enemy_twilight_darkwing',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0065',
+		portrait = 'kr6_encyclopedia_creeps_0065'
+	},
+	{
+		template_name = 'enemy_twilight_harasser',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0066',
+		portrait = 'kr6_encyclopedia_creeps_0066'
+	},
+	{
+		template_name = 'enemy_twilight_shredder',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0069',
+		portrait = 'kr6_encyclopedia_creeps_0069'
+	},
+	{
+		template_name = 'enemy_twilight_avenger_kr6',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0070',
+		portrait = 'kr6_encyclopedia_creeps_0070'
+	},
+	{
+		template_name = 'enemy_twilight_dasher',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0071',
+		portrait = 'kr6_encyclopedia_creeps_0071'
+	},
+	{
+		template_name = 'enemy_twilight_scourger_kr6',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0072',
+		portrait = 'kr6_encyclopedia_creeps_0072'
 	}
 }
