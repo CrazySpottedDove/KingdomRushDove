@@ -343,5 +343,15 @@ return {
 		template_name = 'enemy_twilight_scourger_kr6',
 		thumbnail = 'kr6_encyclopedia_creep_thumbs_0072',
 		portrait = 'kr6_encyclopedia_creeps_0072'
+	},
+	{
+		template_name = 'enemy_twilight_tideshifter',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0073',
+		portrait = 'kr6_encyclopedia_creeps_0073'
+	},
+	{
+		template_name = 'enemy_boss_stage_224',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0074',
+		portrait = 'kr6_encyclopedia_creeps_0074'
 	}
 }

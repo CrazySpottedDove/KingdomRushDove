@@ -1472,7 +1472,6 @@ tt.tower.bullets_min_dist = 50
 tt.tower.menu_offset = v(2, 28)
 tt.tower.can_be_sold = false
 tt.tower.can_be_mod = false
-tt.tower.disable_spend_highlight = true
 tt.info.fn = towers_portrait_get_info
 tt.info.portrait = "kr6_info_portraits_towers_0006"
 tt.main_script.update = treant_killer_update

@@ -1192,7 +1192,6 @@ tt.tower.type = "stage_208_catapult"
 tt.tower.menu_offset = v(0, 0)
 tt.tower.can_be_sold = false
 tt.tower.can_be_mod = false
-tt.tower.disable_spend_highlight = true
 tt.render.sprites[1].prefix = "stage_208_catapultDef"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true

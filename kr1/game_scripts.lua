@@ -51280,4 +51280,145 @@ function scripts.enemy_twilight_shredder.update(this, store, script)
 	end
 end
 
+scripts.enemy_twilight_tideshifter = {}
+
+function scripts.enemy_twilight_tideshifter.update(this, store, script)
+	local sa = this.timed_attacks.list[1]
+
+	sa.ts = store.tick_ts - sa.cooldown + sa.first_cooldown
+
+	local function ready_storm()
+		return store.tick_ts - sa.ts > sa.cooldown and this.enemy.can_do_magic and #this.enemy.blockers == 0 and P:is_node_valid(this.nav_path.pi, this.nav_path.ni)
+	end
+
+	local function break_ranged()
+		return ready_storm() or not this.enemy.can_do_magic
+	end
+
+	::next_action::
+
+	while true do
+		if this.health.dead then
+			SU.y_enemy_death(store, this)
+
+			return
+		end
+
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			if ready_storm() then
+				local pi = this.nav_path.pi
+				local ni = this.nav_path.ni + math.random(sa.node_random_min, sa.node_random_max)
+
+				if not P:is_node_valid(pi, ni) or ni + sa.nodes_limit >= P:get_end_node(pi) then
+					SU.delay_attack(store, sa, 0.5)
+				else
+					local npos = P:node_pos(pi, 1, ni)
+
+					sa.ts = store.tick_ts
+
+					S:queue(sa.sound)
+					U.animation_start(this, sa.animation, nil, store.tick_ts, false)
+
+					if SU.y_enemy_wait(store, this, sa.cast_time) then
+						goto next_action
+					end
+
+					local s = E:create_entity(sa.storm)
+
+					s.pos.x = npos.x + U.frandom(-sa.pos_offset_x, sa.pos_offset_x)
+					s.pos.y = npos.y + U.frandom(-sa.pos_offset_y, sa.pos_offset_y)
+					s.aura.source_id = this.id
+
+					simulation:queue_insert_entity(s)
+					SU.y_enemy_animation_wait(this)
+
+					goto next_action
+				end
+			end
+
+			if SU.y_enemy_mixed_walk_melee_ranged(store, this, false, ready_storm, ready_storm, break_ranged) then
+				coroutine.yield()
+			end
+		end
+	end
+end
+
+scripts.decal_twilight_tideshifter_storm = {}
+
+function scripts.decal_twilight_tideshifter_storm.update(this, store, script)
+	local function dissipated()
+		return this._dissipate_ts and store.tick_ts >= this._dissipate_ts
+	end
+
+	U.animation_start(this, this.animation_in, nil, store.tick_ts, false, 1, true)
+
+	while not U.animation_finished(this) and not dissipated() do
+		coroutine.yield()
+	end
+
+	if not dissipated() then
+		U.animation_start(this, this.animation_loop, nil, store.tick_ts, true, 1, true)
+		U.y_wait(store, this.loop_time, dissipated)
+	end
+
+	U.y_animation_play(this, this.animation_end, nil, store.tick_ts, 1, 1)
+	simulation:queue_remove_entity(this)
+end
+
+scripts.aura_twilight_tideshifter_storm = {}
+
+function scripts.aura_twilight_tideshifter_storm.update(this, store, script)
+	local points = {V.vclone(this.pos)}
+	local ang = U.frandom(math.pi / 3, 2 * math.pi / 3)
+	local dist = U.frandom(this.clouds_min_radius, this.clouds_max_radius)
+
+	for i = 2, SU.get_difficulty_field_value(store, this.clouds_count) do
+		local ox, oy = V.rotate(ang, dist, 0)
+
+		points[i] = V.v(this.pos.x + ox, this.pos.y + oy * ASPECT)
+		ang = ang + U.frandom(math.pi / 3, 2 * math.pi / 3)
+
+		if ang > 2 * math.pi then
+			ang = 0
+			dist = dist + U.frandom(this.clouds_ring_step_min, this.clouds_ring_step_max)
+		end
+	end
+
+	for _, p in ipairs(points) do
+		for _, name in ipairs(this.auras) do
+			local a = E:create_entity(name)
+
+			a.pos.x, a.pos.y = p.x, p.y
+			a.aura.source_id = this.aura.source_id
+
+			simulation:queue_insert_entity(a)
+		end
+	end
+
+	local by_dist = {}
+
+	for i = 1, #points do
+		by_dist[i] = i
+	end
+
+	table.sort(by_dist, function(a, b)
+		return V.dist2(points[a].x, points[a].y, this.pos.x, this.pos.y) > V.dist2(points[b].x, points[b].y, this.pos.x, this.pos.y)
+	end)
+
+	local outer = {}
+
+	for k = 1, math.min(this.outer_count, #points) do
+		outer[by_dist[k]] = true
+	end
+
+	for i, p in ipairs(points) do
+		U.y_wait(store, this.cloud_delay)
+		SU.insert_sprite(store, outer[i] and this.outer_decal or this.decal, p)
+	end
+
+	simulation:queue_remove_entity(this)
+end
+
 return scripts

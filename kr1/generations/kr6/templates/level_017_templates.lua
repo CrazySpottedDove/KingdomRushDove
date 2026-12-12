@@ -560,7 +560,6 @@ tt.tower.menu_offset = v(45, 55)
 tt.tower.range_offset = vv(0)
 tt.tower.can_be_sold = false
 tt.tower.can_be_mod = false
-tt.tower.disable_spend_highlight = true
 tt.tower.can_hover = false
 tt.render.sprites[1].prefix = "justa_stage_217Def"
 tt.render.sprites[1].name = "startidle"

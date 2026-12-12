@@ -619,7 +619,6 @@ end
 
 tt = E:register_t("tower_update1_hunter_outpost", "tower")
 AC(tt, "vis", "barrack", "user_selection", "powers")
-tt.tower.disable_spend_highlight = true
 tt.tower.type = "update_1_hunter_outpost"
 tt.tower.kind = TOWER_KIND_BARRACK
 tt.tower.can_be_sold = false

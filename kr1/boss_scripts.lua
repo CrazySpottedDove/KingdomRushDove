@@ -15533,4 +15533,233 @@ function scripts.enemy_boss_bandit_spawn.update(this, store, script)
 	end
 end
 
+scripts.enemy_boss_stage_224 = {}
+
+function scripts.enemy_boss_stage_224.update(this, store, script)
+	local aw = this.timed_attacks.list[1]
+	local ap = this.timed_attacks.list[2]
+	local ab = this.timed_attacks.list[3]
+	local predator_heal = SU.get_difficulty_field_value(store, ap.heal)
+	local np = this.nav_path
+	local segments = this.path_segments
+	local segment_id = 1
+	local brood_check_ts = store.tick_ts
+	local trigger_brood = false
+	U.bans_add(this.vis, F_ALL)
+	this.health_bar.hidden = true
+	this.ui.can_click = false
+
+	while this.render.sprites[1].hidden do
+		coroutine.yield()
+	end
+	U.y_animation_play(this, this.landing_animation, true, store.tick_ts, 1)
+	U.animation_start(this, "idle", true, store.tick_ts, true)
+
+	while this._hold do
+		coroutine.yield()
+	end
+	U.bans_remove(this.vis, F_ALL)
+	this.health_bar.hidden = false
+	this.ui.can_click = true
+	aw.ts, ap.ts, ab.ts = store.tick_ts, store.tick_ts, store.tick_ts
+
+	local function can_jump()
+		local end_node = segments[segment_id].end_node
+
+		return end_node and end_node <= np.ni
+	end
+
+	local function can_brood()
+		if trigger_brood then
+			return true
+		end
+
+		if store.tick_ts - brood_check_ts < 0.25 then
+			return false
+		end
+
+		brood_check_ts = store.tick_ts
+
+		if store.tick_ts - ab.ts < ab.cooldown then
+			return false
+		end
+
+		trigger_brood = P:nodes_to_goal(np.pi, np.spi, np.ni) >= ab.max_nodes_to_exit
+
+		return trigger_brood
+	end
+
+	local function attack_blocker(a)
+		if store.tick_ts - a.ts < a.cooldown then
+			return nil
+		end
+
+		local blocker = store.entities[this.enemy.blockers[1]]
+
+		if not blocker or blocker.health.dead or band(a.vis_flags, blocker.vis.bans) ~= 0 or band(a.vis_bans, blocker.vis.flags) ~= 0 then
+			return nil
+		end
+
+		return blocker
+	end
+
+	local function walk_break_fn()
+		return can_jump() or can_brood()
+	end
+
+	local function melee_break_fn()
+		return can_jump() or attack_blocker(ap) ~= nil or attack_blocker(aw) ~= nil or can_brood()
+	end
+
+	local function insert_hit_fx(name, target)
+		local fx = E:create_entity(name)
+		fx.pos = V.v(target.pos.x + target.unit.hit_offset.x, target.pos.y + target.unit.hit_offset.y)
+		fx.render.sprites[1].ts = store.tick_ts
+
+		simulation:queue_insert_entity(fx)
+	end
+
+	local function y_blocker_attack_hit(a, blocker)
+		if not SU.y_wait_for_blocker(store, this, blocker) then
+			return nil
+		end
+		a.ts = store.tick_ts
+
+		local an, af = U.animation_name_facing_point(this, a.animation, blocker.pos)
+		U.animation_start(this, an, af, store.tick_ts, false)
+		S:queue(a.sound, a.sound_args)
+
+		if SU.y_enemy_wait(store, this, a.hit_time) then
+			return nil
+		end
+
+		return af, true
+	end
+
+	::next_action::
+
+	while true do
+		if this.health.dead then
+			signal.emit("boss-killed", this)
+			SU.y_enemy_death(store, this)
+
+			return
+		end
+
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif can_jump() then
+			U.unblock_all(store, this)
+			SU.remove_modifiers(store, this)
+			U.bans_add(this.vis, F_ALL)
+			this.health.ignore_damage = true
+			this.health_bar.hidden = true
+			this.ui.can_click = false
+			this.ui.can_hover = false
+
+			S:queue(this.sound_jump_out)
+			U.y_animation_play(this, this.jump_out_animation, true, store.tick_ts, 1)
+			this.render.sprites[1].hidden = true
+			U.y_wait(store, this.jump_hidden_time)
+
+			segment_id = segment_id + 1
+
+			local seg = segments[segment_id]
+			local dest = P:node_pos(seg.path, 1, seg.start_node)
+			this.pos.x, this.pos.y = dest.x, dest.y
+			np.pi, np.spi, np.ni = seg.path, 1, seg.start_node
+
+			local next_pos = P:node_pos(np.pi, np.spi, np.ni + 1)
+			U.set_destination(this, next_pos)
+			U.set_heading(this, next_pos)
+			this.render.sprites[1].hidden = false
+
+			local an, af = U.animation_name_facing_point(this, this.jump_in_animation, next_pos)
+
+			S:queue(this.sound_jump_in)
+			U.y_animation_play(this, an, af, store.tick_ts, 1)
+			U.bans_remove(this.vis, F_ALL)
+			this.health.ignore_damage = false
+			this.health_bar.hidden = false
+			this.ui.can_click = true
+			this.ui.can_hover = true
+		else
+			local predator_target = attack_blocker(ap)
+
+			if predator_target then
+				local af, hit = y_blocker_attack_hit(ap, predator_target)
+				if hit then
+					local hit_pos = V.v(this.pos.x + (af and -1 or 1) * ap.hit_offset.x, this.pos.y + ap.hit_offset.y)
+					local targets = U.find_soldiers_in_range(store.soldiers, hit_pos, 0, ap.damage_radius, ap.vis_flags, ap.vis_bans)
+					local hits = {}
+					for i, target in ipairs(targets or {}) do
+						local damage = E.assign_damage(ap.damage_type, 0, this.id, target.id)
+						store.damage_queue[#store.damage_queue + 1] = damage
+						hits[i] = damage
+					end
+					coroutine.yield()
+					for i, damage in ipairs(hits) do
+						if band(damage.damage_result, DR_KILL) ~= 0 then
+							insert_hit_fx(ap.hit_fx, targets[i])
+							local mod = E:create_entity(ap.self_mod)
+							mod.modifier.target_id = this.id
+							mod.modifier.source_id = this.id
+							mod.hps.heal_min, mod.hps.heal_max = predator_heal, predator_heal
+							simulation:queue_insert_entity(mod)
+						end
+					end
+					SU.y_enemy_animation_wait(this)
+				end
+			else
+				local whiplash_target = attack_blocker(aw)
+
+				if whiplash_target then
+					local _, hit = y_blocker_attack_hit(aw, whiplash_target)
+					if hit and not whiplash_target.health.dead and table.contains(this.enemy.blockers, whiplash_target.id) then
+						local target = whiplash_target
+						store.damage_queue[#store.damage_queue + 1] = SU.create_attack_damage(aw, target.id, this)
+						for _, m in ipairs(aw.mods) do
+							local mod = E:create_entity(m)
+							mod.modifier.target_id = target.id
+							mod.modifier.source_id = this.id
+							simulation:queue_insert_entity(mod)
+						end
+
+						insert_hit_fx(aw.hit_fx, target)
+						SU.y_enemy_animation_wait(this)
+					end
+
+					goto next_action
+				end
+
+				if trigger_brood then
+					trigger_brood = false
+					ab.ts = store.tick_ts
+					U.animation_start(this, ab.animation, nil, store.tick_ts, false)
+					S:queue(ab.sound, ab.sound_args)
+
+					if SU.y_enemy_wait(store, this, ab.cast_time) then
+						goto next_action
+					end
+
+					local af = this.render.sprites[1].flip_x
+					local egg = E:create_entity(ab.entity)
+					egg.pos.x, egg.pos.y = this.pos.x + ab.spawn_offset.x * (af and -1 or 1), this.pos.y + ab.spawn_offset.y
+					egg.path_id = np.pi
+					egg.render.sprites[1].ts = store.tick_ts
+
+					simulation:queue_insert_entity(egg)
+					SU.y_enemy_animation_wait(this)
+
+					goto next_action
+				end
+
+				if SU.y_enemy_mixed_walk_melee_ranged(store, this, false, walk_break_fn, melee_break_fn) then
+					coroutine.yield()
+				end
+			end
+		end
+	end
+end
+
 return scripts

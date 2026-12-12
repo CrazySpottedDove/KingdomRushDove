@@ -5257,3 +5257,121 @@ tt.timed_attacks.list[2].sound_hit = "Stage21BossKingpinPhase1EndBodySlam"
 tt.timed_attacks.list[2].vis_flags = bor(F_AREA)
 tt.timed_attacks.list[2].vis_bans = bor(F_FLYING)
 tt.ui.click_rect = r(-29, -8, 58, 75)
+
+tt = RT("enemy_boss_stage_224", "boss")
+
+AC(tt, "melee", "timed_attacks")
+
+tt.enemy.gold = 250
+tt.enemy.lives_cost = 20
+tt.enemy.melee_slot = v(60, 0)
+tt.health.armor = 0
+tt.health.magic_armor = 0
+tt.health.dead_lifetime = 1000
+tt.health.hp_max = {11900, 14000, 18200, 21000}
+tt.health_bar.offset = v(0, 95)
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM_LARGE
+tt.info.portrait = "kr6_info_portraits_enemies_0083"
+tt.info.portrait_boss = "kr6_boss_health_bar_icon_0009"
+tt.ignore_seen_tracker = true
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_boss_stage_224.update
+tt.motion.max_speed = 16.8
+tt.path_segments = {{
+	path = 5,
+	end_node = 62
+}, {
+	end_node = 127,
+	start_node = 90,
+	path = 1
+}, {
+	path = 5,
+	start_node = 88
+}}
+tt.landing_animation = "cinematic_landing"
+tt.jump_out_animation = "jump_out"
+tt.jump_in_animation = "jump_in"
+tt.jump_hidden_time = 2
+tt.sound_jump_out = "Stage24BossNerezzaJumpCast"
+tt.sound_jump_in = "Stage24BossNerezzaJumpLand"
+tt.sound_events.death = "Stage24BossNerezzaDeath"
+tt.sound_events.death_args = {
+	delay = fts(23)
+}
+tt.render.sprites[1].prefix = "mantisBossDef"
+tt.render.sprites[1].name = "idle"
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walk_up", "walk_down"}
+}
+tt.render.sprites[1].angles_stickiness = {
+	walk = 15
+}
+tt.render.sprites[1].draw_order = DO_ENEMY_BIG
+tt.melee.cooldown = 1.5
+tt.melee.attacks[1].animation = "attack_1"
+tt.melee.attacks[1].damage_min = {115, 138, 173, 207}
+tt.melee.attacks[1].damage_max = {184, 207, 253, 288}
+tt.melee.attacks[1].damage_type = DAMAGE_PHYSICAL
+tt.melee.attacks[1].hit_time = fts(15)
+tt.melee.attacks[1].hit_offset = v(50, 15)
+tt.melee.attacks[1].hit_fx = "fx_boss_stage_224_hit"
+tt.melee.attacks[1].chance = 0.5
+tt.melee.attacks[1].shared_cooldown = true
+tt.melee.attacks[1].sound = "Stage24BossNerezzaMantisAttackCast"
+tt.melee.attacks[1].sound_args = {
+	delay = fts(15)
+}
+tt.melee.attacks[2] = table.deepclone(tt.melee.attacks[1])
+tt.melee.attacks[2].animation = "attack_2"
+tt.melee.attacks[2].chance = 1
+tt.timed_attacks.list[1] = E:clone_c("custom_attack")
+tt.timed_attacks.list[1].animation = "whiplash"
+tt.timed_attacks.list[1].cooldown = 4
+tt.timed_attacks.list[1].hit_time = fts(25)
+tt.timed_attacks.list[1].damage_min = 138
+tt.timed_attacks.list[1].damage_max = 173
+tt.timed_attacks.list[1].damage_type = DAMAGE_PHYSICAL
+tt.timed_attacks.list[1].mods = {"mod_boss_stage_224_whiplash_stun", "mod_boss_stage_224_whiplash_bleed"}
+tt.timed_attacks.list[1].hit_fx = "fx_boss_stage_224_whiplash_hit"
+tt.timed_attacks.list[1].sound = "Stage24BossNerezzaWhipAttack"
+tt.timed_attacks.list[1].sound_args = {
+	delay = fts(24)
+}
+tt.timed_attacks.list[1].vis_flags = F_STUN
+tt.timed_attacks.list[1].vis_bans = F_FLYING
+tt.timed_attacks.list[2] = E:clone_c("custom_attack")
+tt.timed_attacks.list[2].animation = "predator"
+tt.timed_attacks.list[2].cooldown = {13, 12, 11, 10}
+tt.timed_attacks.list[2].hit_time = fts(23)
+tt.timed_attacks.list[2].hit_offset = v(50, 0)
+tt.timed_attacks.list[2].damage_radius = 60
+tt.timed_attacks.list[2].damage_type = bor(DAMAGE_INSTAKILL, DAMAGE_EAT)
+tt.timed_attacks.list[2].self_mod = "mod_boss_stage_224_predator_heal"
+tt.timed_attacks.list[2].heal = {250, 300, 330, 380}
+tt.timed_attacks.list[2].hit_fx = "fx_boss_stage_224_predator_instakill"
+tt.timed_attacks.list[2].sound = "Stage24BossNerezzaInstakill"
+tt.timed_attacks.list[2].vis_flags = F_INSTAKILL
+tt.timed_attacks.list[2].vis_bans = F_FLYING
+tt.timed_attacks.list[3] = E:clone_c("spawn_attack")
+tt.timed_attacks.list[3].animation = "brood"
+tt.timed_attacks.list[3].cooldown = {10, 9, 8, 7}
+tt.timed_attacks.list[3].cast_time = fts(23)
+tt.timed_attacks.list[3].entity = "decal_boss_stage_224_egg"
+tt.timed_attacks.list[3].spawn_offset = v(-40, 0)
+tt.timed_attacks.list[3].max_nodes_to_exit = 70
+tt.timed_attacks.list[3].sound = "Stage24BossNerezzaEggLayCast"
+tt.timed_attacks.list[3].sound_args = {
+	delay = fts(23)
+}
+tt.ui.click_rect = r(-40, 0, 80, 90)
+tt.unit.blood_color = BLOOD_VIOLET
+tt.unit.can_explode = false
+tt.unit.hit_offset = v(0, 40)
+tt.unit.head_offset = v(0, 80)
+tt.unit.marker_offset = v(0, 0)
+tt.unit.mod_offset = v(0, 40)
+tt.unit.show_blood_pool = false
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.flags = bor(F_ENEMY, F_BOSS)
+tt.vis.bans = bor(F_STUN, F_INSTAKILL)
