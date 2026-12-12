@@ -2276,6 +2276,7 @@ return {
 	ENEMY_SAVAGE_BIRD_RIDER_EXTRA = "- FLYING\n- RANGED ATTACK\n- RELEASES POUKAI ON DEATH",
 	ENEMY_SAVAGE_BIRD_RIDER_NAME = "Poukai Rider",
 	ENEMY_SAVAGE_BIRD_RIDER_SPECIAL = "Flying, Ranged attack, Releases mount",
+	ENEMY_SAVAGE_BIRD_SPECIAL = "Flying",
 	ENEMY_SAVANT_DESCRIPTION = "Powerful spellcasters, they can summon entire Saurian armies to the battlefield!",
 	ENEMY_SAVANT_EXTRA = "- RANGED ATTACK\n- SLOW SPEED\n- SUMMONS SAURIANS",
 	ENEMY_SAVANT_NAME = "Saurian Savant",

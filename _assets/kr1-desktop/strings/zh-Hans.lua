@@ -2279,6 +2279,7 @@ return {
 	ENEMY_SAVAGE_BIRD_RIDER_EXTRA = "- 飞行\n- 远程攻击\n- 死亡后放开巨鸟",
 	ENEMY_SAVAGE_BIRD_RIDER_NAME = "巨鸟骑士",
 	ENEMY_SAVAGE_BIRD_RIDER_SPECIAL = "飞行、远程攻击、放开坐骑",
+	ENEMY_SAVAGE_BIRD_SPECIAL = "飞行",
 	ENEMY_SAVANT_DESCRIPTION = "强大的施法者，能够将一整支蜥蜴人大军召唤至战场！",
 	ENEMY_SAVANT_EXTRA = "- 远程攻击\n- 速度慢\n- 召唤蜥蜴人",
 	ENEMY_SAVANT_NAME = "蜥蜴学者",
