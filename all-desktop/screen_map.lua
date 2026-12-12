@@ -6363,12 +6363,7 @@ function EncyclopediaView:detail_creep(index)
 		end
 	end
 
-	local special_key = string.upper(creep_name) .. "_SPECIAL"
-	local special = _(special_key)
-
-	if special == special_key then
-		special = ""
-	end
+	local special = _(name_prefix .. "_SPECIAL", "")
 
 	local special_frame = KImageView:new("encyclopedia_rightPages_0004")
 
@@ -6378,7 +6373,7 @@ function EncyclopediaView:detail_creep(index)
 
 	self.right_panel:add_child(special_frame)
 
-	if string.len(special) == 0 then
+	if special == "" then
 		special_frame.hidden = true
 	end
 

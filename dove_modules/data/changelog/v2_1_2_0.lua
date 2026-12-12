@@ -79,5 +79,10 @@ return {
 		date = "2026-12-12",
 		author = "CrazySpottedDove",
 		message = "feat: 移植kr6第24关"
+	},
+	{
+		date = "2026-12-12",
+		author = "CrazySpottedDove",
+		message = "fix: 修复部分敌人图鉴特殊词缀丢失的问题"
 	}
 }
