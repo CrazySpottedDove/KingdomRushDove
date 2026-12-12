@@ -197,6 +197,7 @@ TERRAIN_STYLE_KR6_TERRAIN_3_7 = "tower_holder_terrain_3_7"
 TERRAIN_STYLE_KR6_TERRAIN_3_8 = "tower_holder_terrain_3_8"
 TERRAIN_STYLE_KR6_TERRAIN_3_9 = "tower_holder_terrain_3_9"
 TERRAIN_STYLE_KR6_TERRAIN_3_10 = "tower_holder_terrain_3_10"
+TERRAIN_STYLE_KR6_TERRAIN_3_11 = "tower_holder_terrain_3_11"
 TERRAIN_STYLE_SPRITE_DICT = {
 	[TERRAIN_STYLE_GRASS] = "build_terrain_0001",
 	[TERRAIN_STYLE_SNOW] = "build_terrain_0002",
@@ -259,7 +260,8 @@ TERRAIN_STYLE_SPRITE_DICT = {
 	[TERRAIN_STYLE_KR6_TERRAIN_3_7] = "kr6_build_terrain_0016",
 	[TERRAIN_STYLE_KR6_TERRAIN_3_8] = "kr6_build_terrain_0017",
 	[TERRAIN_STYLE_KR6_TERRAIN_3_9] = "kr6_build_terrain_0018",
-	[TERRAIN_STYLE_KR6_TERRAIN_3_10] = "kr6_build_terrain_0019"
+	[TERRAIN_STYLE_KR6_TERRAIN_3_10] = "kr6_build_terrain_0019",
+	[TERRAIN_STYLE_KR6_TERRAIN_3_11] = "kr6_build_terrain_0020"
 }
 TERRAIN_STYLES = {
 	kr4_wasteland = TERRAIN_STYLE_KR4_WASTELAND,

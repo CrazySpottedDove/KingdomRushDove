@@ -315,6 +315,16 @@ return {
 		portrait = 'kr6_encyclopedia_creeps_0066'
 	},
 	{
+		template_name = 'enemy_twilight_elite',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0067',
+		portrait = 'kr6_encyclopedia_creeps_0067'
+	},
+	{
+		template_name = 'enemy_assassin_mantis',
+		thumbnail = 'kr6_encyclopedia_creep_thumbs_0068',
+		portrait = 'kr6_encyclopedia_creeps_0068'
+	},
+	{
 		template_name = 'enemy_twilight_shredder',
 		thumbnail = 'kr6_encyclopedia_creep_thumbs_0069',
 		portrait = 'kr6_encyclopedia_creeps_0069'

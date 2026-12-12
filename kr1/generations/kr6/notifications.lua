@@ -279,6 +279,14 @@ return {
 		icon = "kr6_alert_creep_notxt_0061",
 		layout = N_ENEMY
 	},
+	enemy_twilight_elite = {
+		icon = "kr6_alert_creep_notxt_0062",
+		layout = N_ENEMY
+	},
+	enemy_assassin_mantis = {
+		icon = "kr6_alert_creep_notxt_0063",
+		layout = N_ENEMY
+	},
 	enemy_twilight_shredder = {
 		icon = "kr6_alert_creep_notxt_0064",
 		layout = N_ENEMY

@@ -121,7 +121,8 @@ local holder_template_names = {
 	tower_holder_terrain_3_7 = TERRAIN_STYLE_KR6_TERRAIN_3_7,
 	tower_holder_terrain_3_8 = TERRAIN_STYLE_KR6_TERRAIN_3_8,
 	tower_holder_terrain_3_9 = TERRAIN_STYLE_KR6_TERRAIN_3_9,
-	tower_holder_terrain_3_10 = TERRAIN_STYLE_KR6_TERRAIN_3_10
+	tower_holder_terrain_3_10 = TERRAIN_STYLE_KR6_TERRAIN_3_10,
+	tower_holder_terrain_3_11 = TERRAIN_STYLE_KR6_TERRAIN_3_11
 }
 
 -- 注册所有模板

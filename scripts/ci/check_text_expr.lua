@@ -25,6 +25,7 @@ package.path = './?.lua;./?/init.lua;./kr1/?.lua;./kr1/?/init.lua;./all/?.lua;./
 
 -- ── 加载实体库（love 打桩见 scripts/ci/love_stub.lua）──
 local E = require('scripts.ci.love_stub').load_entity_db()
+require('kr1.generations.kr6.templates.level_023_templates')
 
 -- 模块化英雄是懒加载的：文案里会引用它们的模板，这里统一注册一遍
 local HEROES = require('heroes.registry')

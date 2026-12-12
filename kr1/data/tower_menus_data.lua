@@ -3356,6 +3356,33 @@ return {
 		tt_desc = _("TOWER_STAGE_213_SUNRAY_OBELISK_UPGRADE_DESCRIPTION")
 	})}},
 	stage_213_sunray_obelisk = {},
+	stage_223_druid = {{M(tpl.upgrade_power, {
+		action_arg = "skill_a",
+		image = "kr6_quickmenu_special_icons_druida_elfos_0001",
+		place = 1,
+		sounds = {"Stage23ArchdruidBuyHengeBuff"},
+		tt_phrase = _("TOWER_STAGE_223_DRUID_SKILL_A_NOTE"),
+		tt_list = {{
+			tt_title = _("TOWER_STAGE_223_DRUID_SKILL_A_NAME"),
+			tt_desc = _("TOWER_STAGE_223_DRUID_SKILL_A_1_DESCRIPTION")
+		}, {
+			tt_title = _("TOWER_STAGE_223_DRUID_SKILL_A_NAME"),
+			tt_desc = _("TOWER_STAGE_223_DRUID_SKILL_A_2_DESCRIPTION")
+		}}
+	}), M(tpl.upgrade_power, {
+		action_arg = "skill_b",
+		image = "kr6_quickmenu_special_icons_druida_elfos_0002",
+		place = 2,
+		sounds = {"Stage23ArchdruidBuyBearBuff"},
+		tt_phrase = _("TOWER_STAGE_223_DRUID_SKILL_B_NOTE"),
+		tt_list = {{
+			tt_title = _("TOWER_STAGE_223_DRUID_SKILL_B_NAME"),
+			tt_desc = _("TOWER_STAGE_223_DRUID_SKILL_B_1_DESCRIPTION")
+		}, {
+			tt_title = _("TOWER_STAGE_223_DRUID_SKILL_B_NAME"),
+			tt_desc = _("TOWER_STAGE_223_DRUID_SKILL_B_2_DESCRIPTION")
+		}}
+	}), tpl.rally}},
 	stage_214_blacksmith = {{M(tpl.upgrade_power, {
 		action_arg = "skill_a",
 		image = "kr6_quickmenu_special_icons_st14_0003",
