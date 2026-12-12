@@ -1112,5 +1112,19 @@ return {
 		trim = {0, 0, 0, 0},
 		alias = {"terrains_holders_0045_over"},
 		ref_scale = 768 / 1080
+	},
+	kr6_build_terrain_0020 = {
+		a_name = "tower_holders_kr6_update2.dds",
+		a_size = {264, 99},
+		f_quad = {0, 0, 132, 99},
+		size = {132, 99},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_build_terrain_0020_over = {
+		a_name = "tower_holders_kr6_update2.dds",
+		a_size = {264, 99},
+		f_quad = {132, 0, 132, 99},
+		size = {132, 99},
+		trim = {0, 0, 0, 0}
 	}
 }

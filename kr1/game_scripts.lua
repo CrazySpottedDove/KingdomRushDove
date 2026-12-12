@@ -50996,6 +50996,50 @@ function scripts.mod_twilight_scourger_banshee_kr6.update(this, store)
 	simulation:queue_remove_entity(this)
 end
 
+scripts.enemy_twilight_elite = {}
+
+function scripts.enemy_twilight_elite.split_hit(this, store, damage)
+	damage.value = math.ceil(damage.value * 0.5)
+end
+
+function scripts.enemy_twilight_elite.update(this, store)
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif SU.y_enemy_mixed_walk_melee_ranged(store, this) then
+			coroutine.yield()
+		end
+	end
+	if band(this.health.last_damage_types, bor(DAMAGE_EAT, DAMAGE_NO_SPAWNS)) == 0 then
+		SU.do_death_spawns(store, this)
+		coroutine.yield()
+		U.sprites_hide(this, nil, nil, true)
+		this.sound_events.death = nil
+		this.death_spawns = nil
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_twilight_elite_fury = {}
+
+function scripts.enemy_twilight_elite_fury.update(this, store)
+	if not U.is_seen(store, this.template_name) then
+		signal.emit("wave-notification", "icon", this.template_name)
+		U.mark_seen(store, this.template_name)
+	end
+	if this.render.sprites[1].name == "spawn" then
+		U.bans_add(this.vis, F_ALL)
+		this.health.ignore_damage = true
+		this.health_bar.hidden = true
+		S:queue(this.sound_events.transformation, this.sound_events.transformation_args)
+		U.y_animation_play(this, "spawn", this.render.sprites[1].flip_x, store.tick_ts, 1)
+		U.bans_remove(this.vis, F_ALL)
+		this.health.ignore_damage = false
+		this.health_bar.hidden = nil
+	end
+	scripts.enemy_mixed.update(this, store)
+end
+
 scripts.enemy_twilight_shredder = {}
 
 function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
@@ -51011,10 +51055,15 @@ function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
 		dest.x = target.pos.x - this.enemy.melee_slot.x * dir
 	end
 	local af = dest.x < this.pos.x
+	local dust_ts = aj.jump_in_fx_time and store.tick_ts + aj.jump_in_fx_time
 	U.animation_start(this, aj.animations[1], af, store.tick_ts, false)
 	while not U.animation_finished(this) do
 		if this.health.dead or this.unit.is_stunned then
 			return
+		end
+		if dust_ts and store.tick_ts >= dust_ts then
+			SU.insert_sprite(store, aj.jump_in_fx_by_level[store.level_idx], this.pos, af)
+			dust_ts = nil
 		end
 		coroutine.yield()
 	end
@@ -51027,6 +51076,9 @@ function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
 	local shadow = this.render.sprites[2]
 	local shadow_sx, shadow_sy = shadow.scale.x, shadow.scale.y
 	shadow.hidden = false
+	if aj.sound then
+		S:queue(aj.sound)
+	end
 	U.animation_start(this, aj.animations[2], af, store.tick_ts, true)
 	s.z = Z_BULLETS
 	while t < 1 do
@@ -51060,6 +51112,10 @@ function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
 		end
 		coroutine.yield()
 	end
+	if aj.sound_hit then
+		SU.insert_sprite(store, aj.jump_out_fx_by_level[store.level_idx], this.pos, land_af)
+		S:queue(aj.sound_hit)
+	end
 	if store.entities[target.id] and not target.health.dead and U.is_inside_ellipse(target.pos, this.pos, aj.hit_radius) then
 		if aj.hit_fx then
 			local fx = E:create_entity(aj.hit_fx)
@@ -51070,10 +51126,15 @@ function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
 		local d = E:create_entity("damage")
 		d.source_id = this.id
 		d.target_id = target.id
-		d.damage_type = aj.damage_type
-		d.value = math.ceil(this.unit.damage_factor * math.random(aj.damage_min, aj.damage_max))
+		local kill = aj.instakill and not target.hero and band(target.vis.bans, F_INSTAKILL) == 0
+		if kill then
+			d.damage_type = DAMAGE_INSTAKILL
+		else
+			d.damage_type = aj.damage_type
+			d.value = math.ceil(this.unit.damage_factor * math.random(aj.damage_min, aj.damage_max))
+		end
 		queue_damage(store, d)
-		if not target.soldier.target_id then
+		if not kill and not target.soldier.target_id then
 			U.block_enemy(store, target, this)
 		end
 	end
@@ -51084,6 +51145,46 @@ function scripts.enemy_twilight_shredder.jump(this, store, target, target_pi)
 		coroutine.yield()
 	end
 end
+
+scripts.enemy_assassin_mantis = {}
+function scripts.enemy_assassin_mantis.strike(this, store, ma, as)
+	local blocker = store.entities[this.enemy.blockers[1]]
+	if not blocker or not SU.y_wait_for_blocker(store, this, blocker) then
+		return
+	end
+	as.ts = store.tick_ts
+	ma.ts = store.tick_ts
+	local af = blocker.pos.x < this.pos.x
+	S:queue(as.sound)
+	U.animation_start(this, as.animation, af, store.tick_ts, false)
+	local hit_pos = V.v(this.pos.x + (af and -1 or 1) * as.hit_offset.x, this.pos.y + as.hit_offset.y)
+	for _, hit_time in ipairs(as.hit_times) do
+		while hit_time > store.tick_ts - as.ts do
+			if this.health.dead or this.unit.is_stunned then
+				return
+			end
+			coroutine.yield()
+		end
+		local targets = U.find_soldiers_in_range(store.soldiers, hit_pos, 0, as.damage_radius, as.vis_flags, as.vis_bans)
+		if targets then
+			for _, e in ipairs(targets) do
+				local d = E:create_entity("damage")
+				d.source_id = this.id
+				d.target_id = e.id
+				d.damage_type = as.damage_type
+				d.value = math.ceil(this.unit.damage_factor * math.random(as.damage_min, as.damage_max))
+				queue_damage(store, d)
+			end
+		end
+	end
+	while not U.animation_finished(this) do
+		if this.health.dead or this.unit.is_stunned then
+			return
+		end
+		coroutine.yield()
+	end
+end
+
 function scripts.enemy_twilight_shredder.update(this, store, script)
 	local aj = this.timed_attacks.list[1]
 	local np = this.nav_path
@@ -51141,6 +51242,19 @@ function scripts.enemy_twilight_shredder.update(this, store, script)
 			return true
 		end
 	end
+	local strike = this.timed_attacks.list[2]
+	local ma = this.melee.attacks[1]
+	local roll_ts, pending
+	local function can_strike()
+		if #this.enemy.blockers == 0 or store.tick_ts - ma.ts < ma.cooldown then
+			return false
+		end
+		if roll_ts ~= ma.ts then
+			roll_ts = ma.ts
+			pending = math.random() < strike.chance
+		end
+		return pending
+	end
 	::label_2105_0::
 	while true do
 		if this.health.dead then
@@ -51156,7 +51270,10 @@ function scripts.enemy_twilight_shredder.update(this, store, script)
 				scripts.enemy_twilight_shredder.jump(this, store, target, jump_pi)
 				goto label_2105_0
 			end
-			if SU.y_enemy_mixed_walk_melee_ranged(store, this, false, can_jump) then
+			if strike and can_strike() then
+				scripts.enemy_assassin_mantis.strike(this, store, ma, strike)
+				coroutine.yield()
+			elseif SU.y_enemy_mixed_walk_melee_ranged(store, this, false, can_jump, strike and can_strike) then
 				coroutine.yield()
 			end
 		end

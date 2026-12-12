@@ -16377,5 +16377,124 @@ return {
 		loop = true,
 		gain = 0.6,
 		files = {"kr6_bgmusic_elves_battle1_v2.ogg"}
+	},
+	EnemyAssassinMantisDeath = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_assassinMantis_death_var1_v1.ogg", "kr6_sfx_enemy_assassinMantis_death_var2_v1.ogg", "kr6_sfx_enemy_assassinMantis_death_var3_v1.ogg"}
+	},
+	EnemyAssassinMantisJumpCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_assassinMantis_jump_cast_var1_v1.ogg", "kr6_sfx_enemy_assassinMantis_jump_cast_var2_v1.ogg", "kr6_sfx_enemy_assassinMantis_jump_cast_var3_v1.ogg"}
+	},
+	EnemyAssassinMantisJumpImpact = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_enemy_assassinMantis_jump_impact_var1_v1.ogg", "kr6_sfx_enemy_assassinMantis_jump_impact_var2_v1.ogg", "kr6_sfx_enemy_assassinMantis_jump_impact_var3_v1.ogg"}
+	},
+	Stage23ArchdruidBuyHengeBuff = {
+		loop = false,
+		gain = 0.9,
+		source_group = "TAUNTS",
+		files = {"kr_archdruid_taunt-01_c.ogg"}
+	},
+	Stage23ArchdruidBuyBearBuff = {
+		loop = false,
+		gain = 0.9,
+		source_group = "TAUNTS",
+		files = {"kr_archdruid_taunt-02_a.ogg"}
+	},
+	Stage23ArchdruidStoneThrowBuildUp = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var1_v1.ogg", "kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var2_v1.ogg", "kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var3_v1.ogg"}
+	},
+	Stage23ArchdruidStoneThrowImpact = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.6,
+		files = {"kr6_sfx_stage23_archDruid_stoneThrow_impact_var1_v1.ogg", "kr6_sfx_stage23_archDruid_stoneThrow_impact_var2_v1.ogg", "kr6_sfx_stage23_archDruid_stoneThrow_impact_var3_v1.ogg"}
+	},
+	Stage23ArchdruidHealingCast = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage23_archDruid_healing_cast_v1.ogg"}
+	},
+	Stage23ArchdruidRuneBearSummonCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 1,
+		files = {"kr6_sfx_stage23_archDruid_runeBear_summon_cast_var1_op2_v1.ogg", "kr6_sfx_stage23_archDruid_runeBear_summon_cast_var2_op2_v1.ogg", "kr6_sfx_stage23_archDruid_runeBear_summon_cast_var3_op2_v1.ogg"}
+	},
+	Stage23ArchdruidRuneBearBasicAttackCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.8,
+		files = {"kr6_sfx_stage23_archDruid_runeBear_attack_var1_v1.ogg", "kr6_sfx_stage23_archDruid_runeBear_attack_var2_v1.ogg", "kr6_sfx_stage23_archDruid_runeBear_attack_var3_v1.ogg"}
+	},
+	Stage23RuneGlow = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_stage23_rune_glow_var1_v1.ogg", "kr6_sfx_stage23_rune_glow_var2_v1.ogg", "kr6_sfx_stage23_rune_glow_var3_v1.ogg"}
+	},
+	Stage23EasterEggGetYourFixShroomPickup = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_easterEgg_getYourFix_shroomPickup_1_v1.ogg", "kr6_sfx_easterEgg_getYourFix_shroomPickup_2_v1.ogg", "kr6_sfx_easterEgg_getYourFix_shroomPickup_3_v1.ogg"}
+	},
+	Stage23EasterEggGetYourFixCauldronBoil = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_easterEgg_getYourFix_cauldronBoil_v1.ogg"}
+	},
+	Stage23EasterEggGetYourFixPotionFling = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_easterEgg_getYourFix_potionFling_v1.ogg"}
+	},
+	Stage23EasterEggGetYourFixPotionDruidBuff = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_easterEgg_getYourFix_potionDruidBuff_op1_v1.ogg"}
+	},
+	Stage23EasterEggGetYourFixCauldronExplosionFail = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_easterEgg_getYourFix_cauldronExplosionFail_v1.ogg"}
+	},
+	MusicBattlePrep_223 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_preparation1_v3.ogg"}
+	},
+	MusicBattle_223 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_battle1_v2.ogg"}
 	}
 }

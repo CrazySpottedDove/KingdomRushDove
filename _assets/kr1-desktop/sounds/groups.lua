@@ -4378,6 +4378,7 @@ return {
 	},
 	enemies_UPDATE2 = {
 		files = {
+			"kr6_sfx_enemy_headhunter_instakill_v1.ogg",
 			"kr6_sfx_enemy_bandit_death_var1_v1.ogg",
 			"kr6_sfx_enemy_bandit_death_var2_v1.ogg",
 			"kr6_sfx_enemy_bandit_death_var3_v1.ogg",
@@ -4468,6 +4469,38 @@ return {
 			"kr6_sfx_lamp_break_var1_v1.ogg",
 			"kr6_sfx_lamp_break_var2_v1.ogg",
 			"kr6_sfx_lamp_break_var3_v1.ogg"
+		}
+	},
+	music_stage223 = {
+		sounds = {"MusicBattlePrep_223", "MusicBattle_223"}
+	},
+	stage_223 = {
+		files = {
+			"kr_archdruid_taunt-01_c.ogg",
+			"kr_archdruid_taunt-02_a.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var1_v1.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_buildUpCast_var3_v1.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_impact_var1_v1.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_impact_var2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_stoneThrow_impact_var3_v1.ogg",
+			"kr6_sfx_stage23_archDruid_healing_cast_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_summon_cast_var1_op2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_summon_cast_var2_op2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_summon_cast_var3_op2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_attack_var1_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_attack_var2_v1.ogg",
+			"kr6_sfx_stage23_archDruid_runeBear_attack_var3_v1.ogg",
+			"kr6_sfx_stage23_rune_glow_var1_v1.ogg",
+			"kr6_sfx_stage23_rune_glow_var2_v1.ogg",
+			"kr6_sfx_stage23_rune_glow_var3_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_shroomPickup_1_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_shroomPickup_2_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_shroomPickup_3_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_cauldronBoil_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_potionFling_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_potionDruidBuff_op1_v1.ogg",
+			"kr6_sfx_easterEgg_getYourFix_cauldronExplosionFail_v1.ogg"
 		}
 	}
 }

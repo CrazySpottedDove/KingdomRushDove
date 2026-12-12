@@ -5313,5 +5313,19 @@ return {
 		trim = {3, 15, 3, 11},
 		a_size = {2772, 2772},
 		f_quad = {1351, 1921, 18, 18}
+	},
+	kr6_quickmenu_special_icons_druida_elfos_0001 = {
+		a_name = "gui_common_kr6_update2.dds",
+		a_size = {112, 56},
+		f_quad = {2, 2, 50, 50},
+		size = {50, 50},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_quickmenu_special_icons_druida_elfos_0002 = {
+		a_name = "gui_common_kr6_update2.dds",
+		a_size = {112, 56},
+		f_quad = {58, 2, 50, 50},
+		size = {50, 50},
+		trim = {0, 0, 0, 0}
 	}
 }

@@ -1,6 +1,6 @@
 local V = require("lib.klua.vector")
 local v = V.v
-return {
+local balloons = {
 	TB_BUILD = {
 		flags = "yellow_text centered",
 		hide_cond = "tap_twice",
@@ -2725,3 +2725,13 @@ return {
 		line_color = {0, 0, 0, 255}
 	}
 }
+
+for i = 0, 3 do
+	local balloon = table.clone(balloons.S15_MID_01)
+	balloon.flags = "callout-bottom bg_shadow-black centered dialog"
+	balloon.time = 2
+	balloon.text = i == 0 and "TAUNT_STAGE_223_ARCHDRUID_INTRO_0001" or "TAUNT_STAGE_223_ARCHDRUID_000" .. i
+	balloons["S223_DRUID_" .. i] = balloon
+end
+
+return balloons

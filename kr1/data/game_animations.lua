@@ -48537,5 +48537,475 @@ return {
 		prefix = "elf_stage222_melee_hit",
 		to = 7,
 		from = 1
+	},
+	panoramix_panoramix_idle = {
+		prefix = "panoramix_panoramix",
+		to = 1,
+		from = 1
+	},
+	panoramix_panoramix_hongo_azul = {
+		prefix = "panoramix_panoramix",
+		to = 41,
+		from = 2
+	},
+	panoramix_panoramix_back_to_idle = {
+		prefix = "panoramix_panoramix",
+		to = 47,
+		from = 42
+	},
+	panoramix_panoramix_hongo_amarillo = {
+		prefix = "panoramix_panoramix",
+		to = 87,
+		from = 48
+	},
+	panoramix_panoramix_hongo_rojo = {
+		prefix = "panoramix_panoramix",
+		to = 127,
+		from = 88
+	},
+	panoramix_panoramix_sale_mal = {
+		prefix = "panoramix_panoramix",
+		to = 255,
+		from = 128
+	},
+	panoramix_panoramix_sale_bien = {
+		prefix = "panoramix_panoramix",
+		to = 359,
+		from = 256
+	},
+	panoramix_caldera_idle_normal = {
+		prefix = "panoramix_caldera",
+		to = 14,
+		from = 1
+	},
+	panoramix_caldera_to_purple = {
+		prefix = "panoramix_caldera",
+		to = 42,
+		from = 15
+	},
+	panoramix_caldera_purple_loop = {
+		prefix = "panoramix_caldera",
+		to = 56,
+		from = 43
+	},
+	panoramix_caldera_purple_splash = {
+		prefix = "panoramix_caldera",
+		to = 70,
+		from = 57
+	},
+	panoramix_caldera_to_dorado = {
+		prefix = "panoramix_caldera",
+		to = 88,
+		from = 71
+	},
+	panoramix_caldera_dorado_explota = {
+		prefix = "panoramix_caldera",
+		to = 140,
+		from = 89
+	},
+	panoramix_caldera_dorado_bien = {
+		prefix = "panoramix_caldera",
+		to = 220,
+		from = 141
+	},
+	panoramix_potion_projectil = {
+		prefix = "panoramix_potion",
+		to = 14,
+		from = 1
+	},
+	panoramix_potion_explota = {
+		prefix = "panoramix_potion",
+		to = 38,
+		from = 15
+	},
+	panoramix_hongo_amarillo_idle = {
+		prefix = "panoramix_hongo_amarillo",
+		to = 1,
+		from = 1
+	},
+	panoramix_hongo_amarillo_idle_2 = {
+		prefix = "panoramix_hongo_amarillo",
+		to = 9,
+		from = 2
+	},
+	panoramix_hongo_amarillo_cut = {
+		prefix = "panoramix_hongo_amarillo",
+		to = 21,
+		from = 10
+	},
+	panoramix_hongo_amarillo_grow = {
+		prefix = "panoramix_hongo_amarillo",
+		to = 33,
+		from = 22
+	},
+	panoramix_hongo_rojo_idle = {
+		prefix = "panoramix_hongo_rojo",
+		to = 1,
+		from = 1
+	},
+	panoramix_hongo_rojo_idle_2 = {
+		prefix = "panoramix_hongo_rojo",
+		to = 9,
+		from = 2
+	},
+	panoramix_hongo_rojo_cut = {
+		prefix = "panoramix_hongo_rojo",
+		to = 21,
+		from = 10
+	},
+	panoramix_hongo_rojo_grow = {
+		prefix = "panoramix_hongo_rojo",
+		to = 33,
+		from = 22
+	},
+	panoramix_hongo_azul_idle = {
+		prefix = "panoramix_hongo_azul",
+		to = 1,
+		from = 1
+	},
+	panoramix_hongo_azul_idle_2 = {
+		prefix = "panoramix_hongo_azul",
+		to = 9,
+		from = 2
+	},
+	panoramix_hongo_azul_cut = {
+		prefix = "panoramix_hongo_azul",
+		to = 21,
+		from = 10
+	},
+	panoramix_hongo_azul_grow = {
+		prefix = "panoramix_hongo_azul",
+		to = 33,
+		from = 22
+	},
+	panoramix_trail_run = {
+		prefix = "panoramix_trail",
+		to = 19,
+		from = 1
+	},
+	panoramix_buff_run = {
+		prefix = "panoramix_buff",
+		to = 51,
+		from = 1
+	},
+	mecanica_druida_druida_idle = {
+		from = 1,
+		prefix = "mecanica_druida_druida",
+		to = 1
+	},
+	mecanica_druida_druida_attack_down = {
+		from = 2,
+		prefix = "mecanica_druida_druida",
+		to = 77
+	},
+	mecanica_druida_druida_idle_up = {
+		from = 78,
+		prefix = "mecanica_druida_druida",
+		to = 78
+	},
+	mecanica_druida_druida_attack_up = {
+		from = 78,
+		prefix = "mecanica_druida_druida",
+		to = 153
+	},
+	mecanica_druida_druida_healing_in = {
+		from = 154,
+		prefix = "mecanica_druida_druida",
+		to = 192
+	},
+	mecanica_druida_druida_healing_loop = {
+		from = 193,
+		prefix = "mecanica_druida_druida",
+		to = 210
+	},
+	mecanica_druida_druida_healing_out = {
+		from = 211,
+		prefix = "mecanica_druida_druida",
+		to = 220
+	},
+	mecanica_druida_projectil_explosion_in = {
+		from = 1,
+		prefix = "mecanica_druida_projectil_explosion",
+		to = 23
+	},
+	mecanica_druida_projectil_explosion_loop = {
+		from = 24,
+		prefix = "mecanica_druida_projectil_explosion",
+		to = 24
+	},
+	mecanica_druida_projectil_decal_in = {
+		from = 1,
+		prefix = "mecanica_druida_projectil_decal",
+		to = 30
+	},
+	mecanica_druida_projectil_decal_loop = {
+		from = 31,
+		prefix = "mecanica_druida_projectil_decal",
+		to = 31
+	},
+	mecanica_druida_projectil_in = {
+		from = 1,
+		prefix = "mecanica_druida_projectil",
+		to = 1
+	},
+	mecanica_druida_decal_healing_loop = {
+		from = 1,
+		prefix = "mecanica_druida_decal_healing",
+		to = 42
+	},
+	mecanica_druida_decal_path_loop = {
+		from = 1,
+		prefix = "mecanica_druida_decal_path",
+		to = 54
+	},
+	mecanica_druida_modifier_healing_loop = {
+		from = 1,
+		prefix = "mecanica_druida_modifier_healing",
+		to = 60
+	},
+	mecanica_druida_in = {
+		from = 1,
+		prefix = "mecanica_druida",
+		to = 35
+	},
+	mecanica_druida_fx_healing_loop = {
+		from = 1,
+		prefix = "mecanica_druida_fx_healing",
+		to = 37
+	},
+	fx_stage_223_druid_menhir_unlock = {
+		from = 1,
+		prefix = "mecanica_druida__unlock_menhir",
+		to = 29
+	},
+	fx_stage_223_druida_piedra1 = {
+		from = 1,
+		prefix = "mecanica_druida_piedra1",
+		to = 17
+	},
+	fx_stage_223_druida_piedra2 = {
+		from = 1,
+		prefix = "mecanica_druida_piedra2",
+		to = 17
+	},
+	fx_stage_223_druida_piedra3 = {
+		from = 1,
+		prefix = "mecanica_druida_piedra3",
+		to = 17
+	},
+	mecanica_druida_bear_idle = {
+		from = 1,
+		prefix = "mecanica_druida_bear",
+		to = 39
+	},
+	mecanica_druida_bear_spawn = {
+		from = 40,
+		prefix = "mecanica_druida_bear",
+		to = 69
+	},
+	mecanica_druida_bear_in = {
+		from = 40,
+		prefix = "mecanica_druida_bear",
+		to = 69
+	},
+	mecanica_druida_bear_walk = {
+		from = 70,
+		prefix = "mecanica_druida_bear",
+		to = 93
+	},
+	mecanica_druida_bear_attack = {
+		from = 94,
+		prefix = "mecanica_druida_bear",
+		to = 125
+	},
+	mecanica_druida_bear_death = {
+		from = 126,
+		prefix = "mecanica_druida_bear",
+		to = 168
+	},
+	mecanica_druida_bear_run_side = {
+		from = 169,
+		prefix = "mecanica_druida_bear",
+		to = 180
+	},
+	mecanica_druida_bear_lvl_up = {
+		from = 181,
+		prefix = "mecanica_druida_bear",
+		to = 194
+	},
+	mecanica_druida_bear_idle_2 = {
+		from = 195,
+		prefix = "mecanica_druida_bear",
+		to = 234
+	},
+	assassin_mantis_polvo_jump_in_st_3_run = {
+		from = 1,
+		prefix = "assassin_mantis_polvo_jump_in_st_3",
+		to = 25
+	},
+	assassin_mantis_polvo_jump_in_st_2_run = {
+		from = 1,
+		prefix = "assassin_mantis_polvo_jump_in_st_2",
+		to = 25
+	},
+	assassin_mantis_polvo_jump_out_st_3_run = {
+		from = 1,
+		prefix = "assassin_mantis_polvo_jump_out_st_3",
+		to = 25
+	},
+	assassin_mantis_polvo_jump_out_st_2_run = {
+		from = 1,
+		prefix = "assassin_mantis_polvo_jump_out_st_2",
+		to = 25
+	},
+	assassin_mantis_creep_idle = {
+		from = 1,
+		prefix = "assassin_mantis_creep",
+		to = 16
+	},
+	assassin_mantis_creep_walk = {
+		from = 17,
+		prefix = "assassin_mantis_creep",
+		to = 40
+	},
+	assassin_mantis_creep_walk_down = {
+		from = 41,
+		prefix = "assassin_mantis_creep",
+		to = 64
+	},
+	assassin_mantis_creep_walk_up = {
+		from = 65,
+		prefix = "assassin_mantis_creep",
+		to = 88
+	},
+	assassin_mantis_creep_jump_in = {
+		from = 89,
+		prefix = "assassin_mantis_creep",
+		to = 104
+	},
+	assassin_mantis_creep_jump_air_up = {
+		from = 105,
+		prefix = "assassin_mantis_creep",
+		to = 108
+	},
+	assassin_mantis_creep_jump_air_down = {
+		from = 109,
+		prefix = "assassin_mantis_creep",
+		to = 112
+	},
+	assassin_mantis_creep_jump_out = {
+		from = 113,
+		prefix = "assassin_mantis_creep",
+		to = 128
+	},
+	assassin_mantis_creep_attack = {
+		from = 129,
+		prefix = "assassin_mantis_creep",
+		to = 166
+	},
+	assassin_mantis_creep_instakill = {
+		from = 167,
+		prefix = "assassin_mantis_creep",
+		to = 204
+	},
+	assassin_mantis_creep_death = {
+		from = 205,
+		prefix = "assassin_mantis_creep",
+		to = 223
+	},
+	twilight_elite_creep_idle = {
+		to = 12,
+		from = 1,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_walkingRightLeft = {
+		to = 39,
+		from = 16,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_walkingDown = {
+		to = 63,
+		from = 40,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_walkingUp = {
+		to = 87,
+		from = 64,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_attack = {
+		to = 127,
+		from = 88,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_inshoot = {
+		to = 135,
+		from = 128,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_multishoot = {
+		to = 145,
+		from = 136,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_outshoot = {
+		to = 159,
+		from = 146,
+		prefix = "elite_creep"
+	},
+	twilight_elite_creep_death = {
+		to = 187,
+		from = 160,
+		prefix = "elite_creep"
+	},
+	twilight_elite_fury_idle = {
+		to = 12,
+		from = 1,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_walkingRightLeft = {
+		to = 32,
+		from = 13,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_walkingDown = {
+		to = 52,
+		from = 33,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_walkingUp = {
+		to = 72,
+		from = 53,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_attack = {
+		to = 120,
+		from = 73,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_death = {
+		to = 166,
+		from = 121,
+		prefix = "elite_creep_fase2"
+	},
+	twilight_elite_fury_spawn = {
+		to = 241,
+		from = 188,
+		prefix = "elite_creep"
+	},
+	twilight_elite_hit_run = {
+		to = 10,
+		from = 1,
+		prefix = "elite_hit_fase1"
+	},
+	twilight_elite_fury_hit_run = {
+		to = 10,
+		from = 1,
+		prefix = "elite_hit_fase2"
+	},
+	twilight_elite_arrow_decal_run = {
+		to = 7,
+		from = 1,
+		prefix = "elite_projectil_miss"
 	}
 }

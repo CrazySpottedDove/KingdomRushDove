@@ -19,7 +19,7 @@ return common.standard({
 	level_data = require("kr1.generations.kr6.data.level_data"),
 	encyclopedia_entries = require("kr1.generations.kr6.encyclopedia_entries"),
 	notifications = require("kr1.generations.kr6.notifications"),
-	ranges = {{1, 18}, {19, 21}, {22}},
+	ranges = {{1, 18}, {19, 21}, {22, 23}},
 	thumb_key = function(local_idx)
 		return string.format("stage_thumbs_%04d", asset_id(local_idx))
 	end,

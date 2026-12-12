@@ -69,5 +69,10 @@ return {
 		date = "2026-12-12",
 		author = "CrazySpottedDove",
 		message = "clean: 清理项目中过时的E:register_t调用方式"
+	},
+	{
+		date = "2026-12-12",
+		author = "CrazySpottedDove",
+		message = "feat: 移植kr6第23关"
 	}
 }
