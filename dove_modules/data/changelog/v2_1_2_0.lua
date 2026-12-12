@@ -59,5 +59,10 @@ return {
 		date = "2026-12-12",
 		author = "CrazySpottedDove",
 		message = "feat: 移植kr6第22关"
+	},
+	{
+		date = "2026-12-12",
+		author = "CrazySpottedDove",
+		message = "feat: 更新六代地图背景与地图动画"
 	}
 }

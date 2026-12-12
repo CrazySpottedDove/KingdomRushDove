@@ -2,14 +2,6 @@ local V = require("lib.klua.vector")
 local v = V.v
 return {
 	{
-		id = "kr6_map_elfos_faro",
-		layer = 2,
-		pos = v(1242, 696),
-		exo_name = "elfos_faro_mapDef",
-		exo_animation = "run",
-		loop = true
-	},
-	{
 		id = "kr6_map_firetown",
 		layer = 2,
 		pos = v(1242, 696),
@@ -110,22 +102,6 @@ return {
 		layer = 2,
 		pos = v(1242, 696),
 		exo_name = "fishing_mapDef",
-		exo_animation = "run",
-		loop = true
-	},
-	{
-		id = "kr6_map_elfos_ship_2",
-		layer = 2,
-		pos = v(1242, 696),
-		exo_name = "elfos_ships2_mapDef",
-		exo_animation = "run",
-		loop = true
-	},
-	{
-		id = "kr6_map_elfos_ship_3",
-		layer = 2,
-		pos = v(1242, 696),
-		exo_name = "elfos_ships3_mapDef",
 		exo_animation = "run",
 		loop = true
 	},
@@ -262,6 +238,30 @@ return {
 		layer = 2,
 		pos = v(1242, 696),
 		exo_name = "bandits_crowsDef",
+		exo_animation = "run",
+		loop = true
+	},
+	{
+		id = "kr6_map_elf_mask",
+		layer = 2,
+		pos = v(1242, 696),
+		exo_name = "elf_maskDef",
+		exo_animation = "run",
+		loop = true
+	},
+	{
+		id = "kr6_map_twilights_st1",
+		layer = 2,
+		pos = v(1242, 696),
+		exo_name = "map_twiligts_st1Def",
+		exo_animation = "run",
+		loop = true
+	},
+	{
+		id = "kr6_map_twilights_st2",
+		layer = 2,
+		pos = v(1242, 696),
+		exo_name = "map_twiligts_st2Def",
 		exo_animation = "run",
 		loop = true
 	},
@@ -406,6 +406,22 @@ return {
 		pos = v(1242, 696),
 		exo_name = "map_stage18Def",
 		exo_animation = "idle_1",
+		loop = true
+	},
+	{
+		id = "kr6_map_stage274_twilights",
+		layer = 2,
+		pos = v(1242, 696),
+		exo_name = "map_twiligts_st3Def",
+		exo_animation = "idle_1",
+		loop = true
+	},
+	{
+		id = "kr6_map_twilights_faro",
+		layer = 2,
+		pos = v(1242, 696),
+		exo_name = "map_twiligts_faroDef",
+		exo_animation = "run",
 		loop = true
 	}
 }

@@ -4240,6 +4240,36 @@ return {
 		loop = false,
 		source_group = "GUI"
 	},
+	GUIMapStage4WallBreak = {
+		files = {"kr6_sfx_map_stage4_wallBreak_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "GUI"
+	},
+	GUIMapStage5ForestBurn = {
+		files = {"kr6_sfx_map_stage5_forestBurn_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "GUI"
+	},
+	GUIMapStage8FortressBreak = {
+		files = {"kr6_sfx_map_stage8_fortressBreak_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "GUI"
+	},
+	GUIMapStage11RockBreak = {
+		files = {"kr6_sfx_map_stage11_rockBreak_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "GUI"
+	},
+	GUIMapStage18TowerReveal = {
+		files = {"kr6_sfx_map_stage18_veznanTowerTransform_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "GUI"
+	},
 	GUIMapCultistBridgeAppear = {
 		delay = 0.7,
 		files = {"kra_sfx_uiMap_cultistBridge_op2_v1.ogg"},
