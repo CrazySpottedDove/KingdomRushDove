@@ -2584,7 +2584,8 @@ function MapView:apply_map_progress()
 	local progress = self.gen.map.progress
 
 	if progress then
-		progress(self)
+		local ud = screen_map.unlock_data
+		progress(self, ud.star_count_before == 0 and ud.show_stars_level)
 	end
 end
 
