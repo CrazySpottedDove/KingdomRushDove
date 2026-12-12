@@ -557,7 +557,7 @@ for lyr_nmbr = 1, 7 do
 	end
 end
 
-tt = E:register_t("decal_stage_31_easter_egg_oogway", "decal_scripted", true)
+tt = E:register_t("decal_stage_31_easter_egg_oogway", "decal_scripted")
 E:add_comps(tt, "ui", "editor")
 tt.main_script.update = decal_stage_31_easter_egg_oogway_update
 tt.render.sprites[1].prefix = "stage_31_oogwayDef"
@@ -567,14 +567,14 @@ tt.idle_cooldown_max = 20
 tt.idle_cooldown_min = 5
 tt.ui.click_rect = r(-30, -20, 60, 60)
 
-tt = E:register_t("fx_stage_31_fireball_b", "fx", true)
+tt = E:register_t("fx_stage_31_fireball_b", "fx")
 tt.render.sprites[1].prefix = "stage_31_fireball_BDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_SKY
 tt.kill_area_id = 2
 
-tt = E:register_t("decal_stage_31_easter_egg_littledragon", "decal_scripted", true)
+tt = E:register_t("decal_stage_31_easter_egg_littledragon", "decal_scripted")
 E:add_comps(tt, "ui", "editor")
 tt.main_script.update = decal_stage_31_easter_egg_littledragon_update
 tt.render.sprites[1].prefix = "littledragon_easteregg_stage1_easteregg"
@@ -592,27 +592,27 @@ tt.render.sprites[3].anchor = v(0, 0)
 tt.render.sprites[3].offset = v(-69, -23)
 tt.ui.click_rect = r(-30, -20, 60, 60)
 
-tt = E:register_t("stage_31_mask_shadow_top", "decal", true)
+tt = E:register_t("stage_31_mask_shadow_top", "decal")
 tt.render.sprites[1].prefix = "stage_31_shadowDef"
 tt.render.sprites[1].name = "loop"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_SKY
 
-tt = E:register_t("fx_stage_31_fireball_a", "fx", true)
+tt = E:register_t("fx_stage_31_fireball_a", "fx")
 tt.render.sprites[1].prefix = "stage_31_fireball_ADef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_SKY
 tt.kill_area_id = 1
 
-tt = E:register_t("fx_stage_31_fireball_c", "fx", true)
+tt = E:register_t("fx_stage_31_fireball_c", "fx")
 tt.render.sprites[1].prefix = "stage_31_fireball_CDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_SKY
 tt.kill_area_id = 3
 
-tt = E:register_t("stage_31_mask_burned_01", "decal", true)
+tt = E:register_t("stage_31_mask_burned_01", "decal")
 E:add_comps(tt, "editor", "editor_script")
 tt.render.sprites[1].name = "stage_31_mask_burned_01"
 tt.render.sprites[1].animated = false
@@ -622,15 +622,15 @@ tt.render.sprites[1].hidden = true
 tt.show_in_editor = true
 tt.editor_script.insert = scripts.editor_mask.insert
 
-tt = E:register_t("stage_31_mask_burned_02", "stage_31_mask_burned_01", true)
+tt = E:register_t("stage_31_mask_burned_02", "stage_31_mask_burned_01")
 tt.render.sprites[1].name = "stage_31_mask_burned_02"
 tt.render.sprites[1].sort_y_offset = -112
 
-tt = E:register_t("stage_31_mask_burned_03", "stage_31_mask_burned_01", true)
+tt = E:register_t("stage_31_mask_burned_03", "stage_31_mask_burned_01")
 tt.render.sprites[1].name = "stage_31_mask_burned_03"
 tt.render.sprites[1].sort_y_offset = -80
 
-tt = E:register_t("stage_31_exo_fire_a", "decal", true)
+tt = E:register_t("stage_31_exo_fire_a", "decal")
 E:add_comps(tt, "editor", "editor_script")
 tt.render.sprites[1].prefix = "stage_31_fire_ADef"
 tt.render.sprites[1].name = "loop"
@@ -642,8 +642,8 @@ tt.render.sprites[1].hidden = true
 tt.show_in_editor = true
 tt.editor_script.insert = scripts.editor_mask.insert
 
-tt = E:register_t("stage_31_exo_fire_c", "stage_31_exo_fire_a", true)
+tt = E:register_t("stage_31_exo_fire_c", "stage_31_exo_fire_a")
 tt.render.sprites[1].prefix = "stage_31_fire_CDef"
 
-tt = E:register_t("stage_31_exo_fire_b", "stage_31_exo_fire_a", true)
+tt = E:register_t("stage_31_exo_fire_b", "stage_31_exo_fire_a")
 tt.render.sprites[1].prefix = "stage_31_fire_BDef"

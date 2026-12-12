@@ -1230,7 +1230,7 @@ tt.particle_system.particle_lifetime = {fts(6), fts(6)}
 tt.particle_system.scales_x = {0.9, 1.1}
 tt.particle_system.scales_y = {0.9, 1.1}
 
-tt = E:register_t("decal_stage_27_modes_decos", "decal_scripted", true)
+tt = E:register_t("decal_stage_27_modes_decos", "decal_scripted")
 E:add_comps(tt, "editor", "ui")
 tt.render.sprites[1].prefix = "DLCstage5_deco_modosDef"
 tt.render.sprites[1].name = "idle"
@@ -1239,19 +1239,19 @@ tt.render.sprites[1].z = Z_DECALS
 tt.main_script.update = decal_stage_27_modes_decos_update
 tt.ui.click_rect = r(-33, 60, 20, 20)
 
-tt = E:register_t("decal_stage_27_platform_bars", "decal", true)
+tt = E:register_t("decal_stage_27_platform_bars", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_platform_barsDef"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
 
-tt = E:register_t("decal_stage_27_mask_3", "decal", true)
+tt = E:register_t("decal_stage_27_mask_3", "decal")
 tt.render.sprites[1].name = "stage27_mask3"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].hidden = true
 
-tt = E:register_t("decal_stage_27_beam", "decal_scripted", true)
+tt = E:register_t("decal_stage_27_beam", "decal_scripted")
 E:add_comps(tt, "ui", "editor")
 tt.render.sprites[1].prefix = "DLCstage5_enanos_vigaDef"
 tt.render.sprites[1].name = "idle"
@@ -1261,25 +1261,25 @@ tt.main_script.update = decal_stage_27_beam_update
 tt.ui.click_rect = r(-470, 200, 150, 60)
 tt.sound_prefix = "Stage27BeamWorkersTap"
 
-tt = E:register_t("decal_stage_27_mask_2", "decal", true)
+tt = E:register_t("decal_stage_27_mask_2", "decal")
 tt.render.sprites[1].name = "stage27_mask2"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 
-tt = E:register_t("decal_stage_27_platform", "decal", true)
+tt = E:register_t("decal_stage_27_platform", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_platformDef"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 
-tt = E:register_t("decal_stage_27_snow", "decal", true)
+tt = E:register_t("decal_stage_27_snow", "decal")
 tt.render.sprites[1].prefix = "dclenanos_stage05_snowfallDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_EFFECTS
 
-tt = E:register_t("controller_stage_27_platform", nil, true)
+tt = E:register_t("controller_stage_27_platform")
 E:add_comps(tt, "main_script", "events", "taunts", "editor")
 tt.main_script.insert = scripts.taunts_controller.insert
 tt.main_script.update = controller_stage_27_platform_update
@@ -1320,25 +1320,25 @@ tt.sound_platform_destroy_chains = "Stage27PlatformDestroyChains"
 tt.sound_platform_destroy_impacts = "Stage27PlatformDestroyHeadImpacts"
 tt.sound_cannon_alarm = "Stage27CloneCannonAlarm"
 
-tt = E:register_t("decal_stage_27_mask_5", "decal", true)
+tt = E:register_t("decal_stage_27_mask_5", "decal")
 tt.render.sprites[1].name = "stage27_mask5"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 tt.render.sprites[1].draw_order = 2
 
-tt = E:register_t("decal_stage_27_mask_4", "decal", true)
+tt = E:register_t("decal_stage_27_mask_4", "decal")
 tt.render.sprites[1].name = "stage27_mask4"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 tt.render.sprites[1].draw_order = 2
 
-tt = E:register_t("decal_stage_27_mask_1", "decal", true)
+tt = E:register_t("decal_stage_27_mask_1", "decal")
 tt.render.sprites[1].name = "stage27_mask1"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 tt.render.sprites[1].draw_order = 3
 
-tt = E:register_t("decal_stage_27_cannon_right", "decal", true)
+tt = E:register_t("decal_stage_27_cannon_right", "decal")
 tt.render.sprites[1].prefix = "dlcenanos_stage05_cannonDef"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true
@@ -1347,7 +1347,7 @@ tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
 tt.shot_pos = v(924, 509)
 tt.shot_target_pos = v(815, 364)
 
-tt = E:register_t("decal_stage_27_cannon_left", "decal", true)
+tt = E:register_t("decal_stage_27_cannon_left", "decal")
 tt.render.sprites[1].prefix = "dlcenanos_stage05_cannonDef"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].exo = true
@@ -1357,7 +1357,7 @@ tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
 tt.shot_pos = v(238, 532)
 tt.shot_target_pos = v(361, 345)
 
-tt = E:register_t("decal_stage_27_head", "decal", true)
+tt = E:register_t("decal_stage_27_head", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_headDef"
 tt.render.sprites[1].name = "headdeathsmokeidle"
@@ -1365,21 +1365,21 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 tt.render.sprites[1].draw_order = 1
 
-tt = E:register_t("decal_stage_27_smoke_back", "decal", true)
+tt = E:register_t("decal_stage_27_smoke_back", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_HeadSmokeBackDef"
 tt.render.sprites[1].name = "loop"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
 
-tt = E:register_t("decal_stage_27_smoke_front", "decal", true)
+tt = E:register_t("decal_stage_27_smoke_front", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_HeadSmokeFrontDef"
 tt.render.sprites[1].name = "loop"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS + 1
 
-tt = E:register_t("decal_stage_27_sparks", "decal", true)
+tt = E:register_t("decal_stage_27_sparks", "decal")
 E:add_comps(tt, "editor")
 tt.render.sprites[1].prefix = "dclenanos_stage05_HeadSparksDef"
 tt.render.sprites[1].name = "loop"
@@ -1391,19 +1391,19 @@ local function controller_stage_27_cannon_on_cannons_event(this, store, action, 
 	this.clones_count = clones_count
 end
 
-tt = E:register_t("controller_stage_27_cannon_L", "controller_stage_27_cannon", true)
+tt = E:register_t("controller_stage_27_cannon_L", "controller_stage_27_cannon")
 E:add_comps(tt, "events")
 tt.events.list[1].name = "shoot-cannons-L"
 tt._decal = "decal_stage_27_cannon_left"
 tt.events.list[1].on_event = controller_stage_27_cannon_on_cannons_event
 
-tt = E:register_t("controller_stage_27_cannon_R", "controller_stage_27_cannon", true)
+tt = E:register_t("controller_stage_27_cannon_R", "controller_stage_27_cannon")
 E:add_comps(tt, "events")
 tt.events.list[1].name = "shoot-cannons-R"
 tt._decal = "decal_stage_27_cannon_right"
 tt.events.list[1].on_event = controller_stage_27_cannon_on_cannons_event
 
-tt = E:register_t("controller_stage_27_head", nil, true)
+tt = E:register_t("controller_stage_27_head")
 E:add_comps(tt, "main_script", "events", "ui", "editor")
 tt.main_script.update = controller_stage_27_head.update
 tt.head_t = "decal_stage_27_head"

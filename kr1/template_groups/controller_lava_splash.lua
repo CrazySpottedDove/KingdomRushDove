@@ -188,7 +188,7 @@ tt.paths_x_big = {
 tt.fx = "fx_stage_35_water_splash"
 tt.fx_big = "fx_stage_35_water_splash_big"
 
-tt = E:register_t("controller_stage_32_lava_splash", nil, true)
+tt = E:register_t("controller_stage_32_lava_splash")
 E:add_comps(tt, "main_script")
 tt.main_script.update = function(this, store)
 	while true do
@@ -251,7 +251,7 @@ tt.paths_y = {
 tt.vis_flags = 0
 tt.vis_bans = 0
 
-tt = E:register_t("controller_stage_35_lava_splash", "controller_stage_32_lava_splash", true)
+tt = E:register_t("controller_stage_35_lava_splash", "controller_stage_32_lava_splash")
 tt.main_script.update = function(this, store)
 	while true do
 		local enemies = table.filter(store.entities, function(k, v)
@@ -321,7 +321,7 @@ tt.paths_x = {
 	[7] = 0
 }
 
-tt = E:register_t("controller_stage_35_water_splash", "controller_stage_35_lava_splash", true)
+tt = E:register_t("controller_stage_35_water_splash", "controller_stage_35_lava_splash")
 tt.apply_if_enemy_is_to_right = true
 tt.mod = "mod_stage_35_water_splash"
 tt.paths_x = {

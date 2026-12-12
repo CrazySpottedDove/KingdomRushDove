@@ -10,21 +10,21 @@ local log = require("lib.klua.log"):new("level_022")
 local v, r = V.v, V.r
 local fts = U.fts
 local tt
-tt = E:register_t("ps_bullet_stage_222_elf", "particle_system", true)
+tt = E:register_t("ps_bullet_stage_222_elf", "particle_system")
 tt.particle_system.animated = true
 tt.particle_system.loop = false
 tt.particle_system.name = "elf_stage222_arrow_particle_run"
 tt.particle_system.particle_lifetime = {fts(13), fts(13)}
 tt.particle_system.emission_rate = 150
-tt = E:register_t("fx_stage_222_elf_ranged_hit", "fx", true)
+tt = E:register_t("fx_stage_222_elf_ranged_hit", "fx")
 tt.render.sprites[1].prefix = "elf_stage222_ranged_hit"
 tt.render.sprites[1].name = "run"
-tt = E:register_t("fx_stage_222_elf_melee_hit", "fx", true)
+tt = E:register_t("fx_stage_222_elf_melee_hit", "fx")
 tt.render.sprites[1].prefix = "elf_stage222_melee_hit"
 tt.render.sprites[1].name = "run"
-tt = E:register_t("decal_stage_222_elf_arrow_miss", "decal_twilight_harasser_arrow_miss", true)
+tt = E:register_t("decal_stage_222_elf_arrow_miss", "decal_twilight_harasser_arrow_miss")
 tt.render.sprites[1].prefix = "elf_stage222_arrow_floor_anim"
-tt = E:register_t("soldier_alleria_cat_stage_222", "soldier_alleria_cat", true)
+tt = E:register_t("soldier_alleria_cat_stage_222", "soldier_alleria_cat")
 tt.info.fn = scripts.soldier_barrack.get_info
 tt.health.hp_max = 140
 tt.health.armor = 0
@@ -37,7 +37,7 @@ tt.melee.attacks[1].damage_min = 10
 tt.melee.attacks[1].damage_max = 16
 tt.melee.attacks[1].damage_type = DAMAGE_PHYSICAL
 tt.reinforcement.duration = 15
-tt = E:register_t("hero_stage_222_alleria", "hero_stage_205_alleria", true)
+tt = E:register_t("hero_stage_222_alleria", "hero_stage_205_alleria")
 tt.info.i18n_key = "HERO_STAGE_222_ALLERIA"
 tt.health.armor = 0
 tt.health.dead_lifetime = 20
@@ -84,7 +84,7 @@ local mask_offsets = {
 }
 for index, layer in ipairs(mask_layers) do
 	local fade = index <= 3 or index == 6
-	tt = E:register_t("decal_stage_222_mask_" .. index, fade and "decal_tween" or "decal", true)
+	tt = E:register_t("decal_stage_222_mask_" .. index, fade and "decal_tween" or "decal")
 	local sprite = tt.render.sprites[1]
 	sprite.name = "Stage222_MASK_twilight" .. index
 	sprite.animated = false
@@ -96,7 +96,7 @@ for index, layer in ipairs(mask_layers) do
 	end
 end
 
-tt = E:register_t("fx_stage_222_path_explosion_top", "fx", true)
+tt = E:register_t("fx_stage_222_path_explosion_top", "fx")
 tt.render.sprites[1].prefix = "stage222_path_explosion_topDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
@@ -113,31 +113,31 @@ tt.render.sprites[3].name = "run"
 tt.render.sprites[3].exo = true
 tt.render.sprites[3].loop = false
 tt.render.sprites[3].z = Z_EFFECTS
-tt = E:register_t("fx_stage_222_path_explosion_down", "fx", true)
+tt = E:register_t("fx_stage_222_path_explosion_down", "fx")
 tt.render.sprites[1].prefix = "stage222_path_explosion_downDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
-tt = E:register_t("decal_stage_222_path_fire_top", "decal", true)
+tt = E:register_t("decal_stage_222_path_fire_top", "decal")
 tt.render.sprites[1].prefix = "stage222_path_fire_topDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
-tt = E:register_t("decal_stage_222_path_fire_down", "decal", true)
+tt = E:register_t("decal_stage_222_path_fire_down", "decal")
 tt.render.sprites[1].prefix = "stage222_path_fire_downDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_BACKGROUND_BETWEEN
-tt = E:register_t("decal_stage_222_path_fire_top_up", "decal", true)
+tt = E:register_t("decal_stage_222_path_fire_top_up", "decal")
 tt.render.sprites[1].prefix = "stage222_path_fire_top_upDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
-tt = E:register_t("decal_stage_222_path_fire_down_up", "decal", true)
+tt = E:register_t("decal_stage_222_path_fire_down_up", "decal")
 tt.render.sprites[1].prefix = "stage222_path_fire_down_upDef"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
-tt = E:register_t("decal_stage_222_lamp", "decal_scripted", true)
+tt = E:register_t("decal_stage_222_lamp", "decal_scripted")
 E:add_comps(tt, "ui")
 tt.ui.can_click = true
 tt.ui.click_rect = r(-20, 25, 30, 40)
@@ -153,10 +153,10 @@ tt.main_script.update = function(this, store)
 	U.animation_start(this, "idlebreak", nil, store.tick_ts, true)
 end
 tt.render.sprites[1].prefix = "lampDef"
-tt = E:register_t("decal_stage_222_lamp_f", "decal_stage_222_lamp", true)
+tt = E:register_t("decal_stage_222_lamp_f", "decal_stage_222_lamp")
 tt.render.sprites[1].flip_x = true
 tt.ui.click_rect = r(-10, 27, 30, 40)
-tt = E:register_t("decal_stage_222_elf_archer", "decal_scripted", true)
+tt = E:register_t("decal_stage_222_elf_archer", "decal_scripted")
 E:add_comps(tt, "editor", "ui")
 tt.render.sprites[1].prefix = "elf_stage222_unit"
 tt.render.sprites[1].name = "idle"
@@ -336,7 +336,7 @@ tt.main_script.update = function(this, store)
 		coroutine.yield()
 	end
 end
-tt = E:register_t("decal_stage_222_elf_trigger", "decal_scripted", true)
+tt = E:register_t("decal_stage_222_elf_trigger", "decal_scripted")
 E:add_comps(tt, "editor", "ui")
 tt.render.sprites[1].prefix = "elfosstage222hornDef"
 tt.render.sprites[1].name = "closed"
@@ -418,7 +418,7 @@ tt.main_script.update = function(this, store)
 		U.animation_start(this, "closed", nil, store.tick_ts, false, 1)
 	end
 end
-tt = E:register_t("soldier_stage_222_elf_walker", "soldier_militia", true)
+tt = E:register_t("soldier_stage_222_elf_walker", "soldier_militia")
 E:add_comps(tt, "nav_path", "ranged", "tween")
 tt.health.hp_max = 130
 tt.health.hp = 130
@@ -524,7 +524,7 @@ tt.tween.props[1].loop = false
 tt.tween.props[1].name = "alpha"
 tt.unit.hit_offset = v(0, 16)
 tt.unit.mod_offset = v(0, 15)
-tt = E:register_t("controller_stage_222_elves", nil, true)
+tt = E:register_t("controller_stage_222_elves")
 E:add_comps(tt, "main_script")
 tt.main_script.update = function(this, store)
 	local archers, trigger = {}
@@ -666,15 +666,15 @@ tt.trigger_cooldown = 55
 tt.sound_warcry = "Stage22ElfReinforcementsWarcry"
 tt.sound_warcry_delay = 0.5
 tt.signal_all_saved = "tower-defense-stage222"
-tt = E:register_t("bullet_alleria_stage_222", "bullet_alleria", true)
+tt = E:register_t("bullet_alleria_stage_222", "bullet_alleria")
 tt.bullet.damage_min = 18
 tt.bullet.damage_max = 28
 tt.bullet.damage_type = DAMAGE_PHYSICAL
-tt = E:register_t("bullet_alleria_multishot_stage_222", "bullet_alleria_multishot", true)
+tt = E:register_t("bullet_alleria_multishot_stage_222", "bullet_alleria_multishot")
 tt.bullet.damage_min = 18
 tt.bullet.damage_max = 28
 tt.bullet.damage_type = DAMAGE_PHYSICAL
-tt = E:register_t("bullet_stage_222_elf", "arrow5_fixed_height", true)
+tt = E:register_t("bullet_stage_222_elf", "arrow5_fixed_height")
 tt.render.sprites[1].name = "elf_stage222_arrow"
 tt.bullet.fixed_height = 30
 tt.bullet.g = -1000
@@ -689,7 +689,7 @@ tt.bullet.particles_name = "ps_bullet_stage_222_elf"
 tt.bullet.damage_min = 17
 tt.bullet.damage_max = 25
 tt.bullet.damage_type = DAMAGE_PHYSICAL
-tt = E:register_t("bullet_stage_222_elf_jump", "bomb", true)
+tt = E:register_t("bullet_stage_222_elf_jump", "bomb")
 tt.bullet.g = -1500
 tt.bullet.rotation_speed = nil
 tt.bullet.hide_radius = nil

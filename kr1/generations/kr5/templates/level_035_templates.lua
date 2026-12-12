@@ -1293,30 +1293,30 @@ tt.events.list[2].on_event = function(this, store, action, nmbr)
 end
 tt.sound_open = "Stage35Spawners"
 
-tt = E:register_t("decal_stage_35_mask_boss_bull_left", "decal", true)
+tt = E:register_t("decal_stage_35_mask_boss_bull_left", "decal")
 tt.render.sprites[1].name = "stage35_mask_shadow_creeps"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 
-tt = E:register_t("decal_stage_35_fume_entradas", "decal_scripted", true)
+tt = E:register_t("decal_stage_35_fume_entradas", "decal_scripted")
 tt.main_script.update = decal_stage_35_fume_entradas_update
 tt.render.sprites[1].prefix = "stage_35_fumeDef"
 tt.render.sprites[1].name = "loop"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 
-tt = E:register_t("decal_stage_35_mask_boss_bull_right", "decal_stage_35_mask_boss_bull_left", true)
+tt = E:register_t("decal_stage_35_mask_boss_bull_right", "decal_stage_35_mask_boss_bull_left")
 tt.render.sprites[1].flip_x = true
 
-tt = E:register_t("decal_stage_35_mask_redboy_bottom", "decal", true)
+tt = E:register_t("decal_stage_35_mask_redboy_bottom", "decal")
 tt.render.sprites[1].name = "stage35_mask_mask_creeps"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].sort_y_offset = -30
 
-tt = E:register_t("decal_stage_35_mask_princess_bottom", "decal_stage_35_mask_redboy_bottom", true)
+tt = E:register_t("decal_stage_35_mask_princess_bottom", "decal_stage_35_mask_redboy_bottom")
 tt.render.sprites[1].flip_x = true
 
-tt = E:register_t("controller_stage_35", "decal_scripted", true)
+tt = E:register_t("controller_stage_35", "decal_scripted")
 E:add_comps(tt, "editor", "ui", "events")
 tt.main_script.update = controller_stage_35_update
 tt.render.sprites[1].prefix = "stage_5_cinematicaDef"
@@ -1329,27 +1329,27 @@ tt.events.list[1].name = "barrage"
 tt.events.list[1].on_event = controller_stage_35_on_event
 tt.fixed_screen_offset = v(40, 40)
 
-tt = E:register_t("decal_stage_35_mask_boss_bull", "decal", true)
+tt = E:register_t("decal_stage_35_mask_boss_bull", "decal")
 tt.render.sprites[1].name = "stage35_mask_boss"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].sort_y_offset = 200
 
-tt = E:register_t("decal_stage_35_mask_path_open", "decal", true)
+tt = E:register_t("decal_stage_35_mask_path_open", "decal")
 tt.render.sprites[1].name = "stage35_mask_path_open"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].z = Z_BACKGROUND_COVERS
 tt.render.sprites[1].hidden = true
 
-tt = E:register_t("decal_stage_35_mask_redboy_top", "decal", true)
+tt = E:register_t("decal_stage_35_mask_redboy_top", "decal")
 tt.render.sprites[1].name = "stage35_mask_bosses"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].sort_y_offset = 0
 tt.render.sprites[1].sort_y_offset = -86
 
-tt = E:register_t("decal_stage_35_mask_princess_top", "decal_stage_35_mask_redboy_top", true)
+tt = E:register_t("decal_stage_35_mask_princess_top", "decal_stage_35_mask_redboy_top")
 tt.render.sprites[1].flip_x = true
 
-tt = E:register_t("controller_stage_35_redboy_powers", "decal_scripted", true)
+tt = E:register_t("controller_stage_35_redboy_powers", "decal_scripted")
 E:add_comps(tt, "events")
 tt.main_script.update = controller_stage_35_redboy_powers.update
 tt.render.sprites[1].prefix = "redboy_stage5Def"
@@ -1365,7 +1365,7 @@ tt.events.list[3] = E:clone_c("event")
 tt.events.list[3].name = "portal_left"
 tt.events.list[3].on_event = controller_stage_35_redboy_powers.on_portal_left
 
-tt = E:register_t("controller_stage_35_princess_powers", "decal_scripted", true)
+tt = E:register_t("controller_stage_35_princess_powers", "decal_scripted")
 E:add_comps(tt, "events")
 tt.main_script.update = controller_stage_35_princess_powers.update
 tt.render.sid_unit = 1
@@ -1408,7 +1408,7 @@ tt.events.list[3] = E:clone_c("event")
 tt.events.list[3].name = "portal_right"
 tt.events.list[3].on_event = controller_stage_35_princess_powers.on_portal_right
 
-tt = E:register_t("controller_stage_35_portal_left", "decal_scripted", true)
+tt = E:register_t("controller_stage_35_portal_left", "decal_scripted")
 E:add_comps(tt, "events")
 tt.main_script.update = controller_stage_35_portal_door_bosses.update
 tt.render.sprites[1].prefix = "stage_5_puerta_redboyDef"
@@ -1420,14 +1420,14 @@ tt.events.list[2] = E:clone_c("event")
 tt.events.list[2].name = "portal_left_close"
 tt.events.list[2].on_event = controller_stage_35_portal_door_bosses.on_portal_close
 
-tt = E:register_t("controller_stage_35_portal_right", "controller_stage_35_portal_left", true)
+tt = E:register_t("controller_stage_35_portal_right", "controller_stage_35_portal_left")
 tt.render.sprites[1].prefix = "stage_5_puerta_princessDef"
 tt.render.sprites[1].flip_x = true
 tt.events.list[1].name = "portal_right"
 tt.events.list[2].name = "portal_right_close"
 tt.sound_open = "Stage35PortalWater"
 
-tt = E:register_t("controller_stage_35_bull_king", "decal_scripted", true)
+tt = E:register_t("controller_stage_35_bull_king", "decal_scripted")
 E:add_comps(tt, "events", "editor")
 tt.main_script.update = controller_stage_35_bull_king.update
 tt.render.sprites[1].prefix = "stage_35_boss_bull_1Def"
@@ -1455,7 +1455,7 @@ tt.events.list[7] = E:clone_c("event")
 tt.events.list[7].name = "portal_right"
 tt.events.list[7].on_event = controller_stage_35_bull_king.on_portal_right
 
-tt = E:register_t("controller_stage_35_golden_eyed_left", "decal_scripted", true)
+tt = E:register_t("controller_stage_35_golden_eyed_left", "decal_scripted")
 E:add_comps(tt, "events")
 tt.main_script.update = controller_stage_35_golden_beast.update
 tt.render.sprites[1].prefix = "spawner_golden_beastDef"
@@ -1468,7 +1468,7 @@ tt.empty_wait = 2
 tt.golden_eyed_entity = "enemy_golden_eyed"
 tt.summon_sound = "EnemyGoldenEyedSummon"
 
-tt = E:register_t("controller_stage_35_golden_eyed_right", "controller_stage_35_golden_eyed_left", true)
+tt = E:register_t("controller_stage_35_golden_eyed_right", "controller_stage_35_golden_eyed_left")
 tt.render.sprites[1].prefix = "spawner_golden_beastDef"
 tt.events.list[1].name = "golden_beast_right"
 tt.path_id = 6

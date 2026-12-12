@@ -25,7 +25,7 @@ local km = require("lib.klua.macros")
 local tt
 
 for _, def in ipairs({{1, "bandits_stage_2_mask_01", -200}, {2, "bandits_stage_2_mask_02", -1080}, {3, "bandits_stage_2_mask_03", -1080}, {4, "bandits_stage_2_mask_04", -800}, {6, "bandits_stage_2_mask_06", 150}, {7, "bandits_stage_2_mask_07", -1080}, {8, "bandits_stage_2_mask_08", 0}}) do
-	tt = E:register_t("decal_stage_220_mask_" .. def[1], "decal", true)
+	tt = E:register_t("decal_stage_220_mask_" .. def[1], "decal")
 	tt.render.sprites[1].name = def[2]
 	tt.render.sprites[1].animated = false
 	tt.render.sprites[1].z = Z_OBJECTS
@@ -66,7 +66,7 @@ local function stage_220_monkey_update(this, store, script)
 	end
 end
 
-tt = E:register_t("decal_stage_220_monkey", "decal_scripted", true)
+tt = E:register_t("decal_stage_220_monkey", "decal_scripted")
 
 AC(tt, "ui", "editor", "sound_events")
 
@@ -97,9 +97,9 @@ local function fx_celtic_tower_projectile_hit_floor_insert(this, store, script)
 	return true
 end
 
-tt = E:register_t("fx_celtic_tower_projectile_hit", "fx", true)
+tt = E:register_t("fx_celtic_tower_projectile_hit", "fx")
 tt.render.sprites[1].name = "celtic_tower_projectile_hit_run"
-tt = E:register_t("fx_celtic_tower_projectile_hit_floor", "decal", true)
+tt = E:register_t("fx_celtic_tower_projectile_hit_floor", "decal")
 
 AC(tt, "main_script")
 
@@ -139,7 +139,7 @@ local function celtic_tower_projectile_insert(this, store, script)
 	return scripts.arrow5_fixed_height.insert(this, store, script)
 end
 
-tt = E:register_t("celtic_tower_projectile", "arrow5_fixed_height", true)
+tt = E:register_t("celtic_tower_projectile", "arrow5_fixed_height")
 tt.main_script.insert = celtic_tower_projectile_insert
 tt.render.sprites[1].name = "celtic_tower_projectile_0001"
 tt.render.sprites[1].animated = false
@@ -189,7 +189,7 @@ local function soldier_tower_update1_hunter_outpost_insert(this, store, script)
 	return scripts.soldier_barrack.insert(this, store, script)
 end
 
-tt = E:register_t("soldier_tower_update1_hunter_outpost", "soldier_militia", true)
+tt = E:register_t("soldier_tower_update1_hunter_outpost", "soldier_militia")
 AC(tt, "powers", "nav_grid", "ranged")
 tt.controable = true
 tt.controable_other = true
@@ -617,7 +617,7 @@ local function tower_update1_hunter_outpost_update(this, store, script)
 	end
 end
 
-tt = E:register_t("tower_update1_hunter_outpost", "tower", true)
+tt = E:register_t("tower_update1_hunter_outpost", "tower")
 AC(tt, "vis", "barrack", "user_selection", "powers")
 tt.tower.disable_spend_highlight = true
 tt.tower.type = "update_1_hunter_outpost"

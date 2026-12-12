@@ -30,7 +30,7 @@ local function decal_scrat_update(this, store)
 	U.animation_start(this, "end", nil, store.tick_ts, false, 2)
 end
 local tt
-tt = E:register_t("decal_scrat", "decal_scripted", true)
+tt = E:register_t("decal_scrat", "decal_scripted")
 AC(tt, "ui")
 tt.render.sprites[1].prefix = "decal_scrat"
 tt.render.sprites[1].name = "idle"
