@@ -279,6 +279,10 @@ return {
 		icon = "kr6_alert_creep_notxt_0061",
 		layout = N_ENEMY
 	},
+	enemy_twilight_tideshifter = {
+		icon = "kr6_alert_creep_notxt_0068",
+		layout = N_ENEMY
+	},
 	enemy_twilight_elite = {
 		icon = "kr6_alert_creep_notxt_0062",
 		layout = N_ENEMY

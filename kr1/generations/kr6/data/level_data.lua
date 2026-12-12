@@ -159,5 +159,12 @@ return {
 			["heroe"] = true,
 			["level"] = 6
 		}
+	},
+	[24] = {
+		["iron"] = {},
+		["upgrades"] = {
+			["heroe"] = true,
+			["level"] = 6
+		}
 	}
 }

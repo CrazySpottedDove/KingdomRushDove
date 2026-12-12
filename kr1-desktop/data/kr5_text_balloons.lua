@@ -2734,4 +2734,9 @@ for i = 0, 3 do
 	balloons["S223_DRUID_" .. i] = balloon
 end
 
+balloons.S24_BOSS_01 = table.clone(balloons.S21_BOSS_01)
+balloons.S24_BOSS_01.flags = "callout-bottom-right bg_shadow-black centered dialog"
+balloons.S24_BOSS_01.text = "TAUNT_STAGE_224_BOSS_0001"
+balloons.S24_BOSS_01.time = 3
+
 return balloons

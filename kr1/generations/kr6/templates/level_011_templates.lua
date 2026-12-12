@@ -1575,7 +1575,6 @@ tt.tower.price = 0
 tt.tower.menu_offset = v(0, 0)
 tt.tower.can_be_sold = false
 tt.tower.can_be_mod = false
-tt.tower.disable_spend_highlight = true
 tt.tower.can_hover = false
 tt.render.sprites[1].prefix = "MainTentDef"
 tt.render.sprites[1].name = "idle1"

@@ -507,11 +507,9 @@ E:add_comps(tt, "vis", "powers", "attacks", "barrack")
 tt.tower.kind = nil
 tt.tower.type = "stage_223_druid"
 tt.tower.range_offset = v(0, -50)
-tt.tower.menu_offset = v(0, -10)
+tt.tower.menu_offset = v(0, 70)
 tt.tower.can_be_sold = false
 tt.tower.can_be_mod = false
-tt.tower.disable_spend_highlight = true
-tt.tower.hide_range = true
 tt.info.fn = function(this)
 	local pow_a = this.powers.skill_a
 	local b = E:get_template(this.bullet).bullet

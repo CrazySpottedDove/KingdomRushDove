@@ -1,0 +1,702 @@
+#	COMANDOS					1 - Arriba derecha a Arriba					2 -  Derecha a Izquierda por Arriba					3 -  Derecha a Izquierda por Abajo					4 - Abajo Derecha a Arriba por Faro					5 - Abajo Derecha a Izquierda					6 - Abajo Izquierda a Arriba					7 - Abajo Izquierda a Izquierda					8 - 
+	column_names				inc	1:*	1:2	1:1	1:3		2:*	2:2	2:1	2:3		3:*	3:2	3:1	3:3		4:*	4:2	4:1	4:3		5:*	5:2	5:1	5:3		6:*	6:2	6:1	6:3		7:*	7:2	7:1	7:3		8:*	8:2	8:1	8:3
+#	level properties
+	description	main Rodri
+	lives	20
+	gold	990
+	gems	150
+	enemy_prefix	enemy_
+	default_increment	1
+	default_interval	20
+#	expected gold
+#	stage total gold	8754
+#	stage gold curve
+#	WAVE 1
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					6	1	0	0		0	11	0	0		0
+#	gold	344				168	88	0	0		0	88	0	0		0
+	wave		1		-1
+					0		twilight_harasser
+					1.25				twilight_harasser
+					1.5			twilight_harasser
+					5							twilight_shredder
+					0.7									twilight_shredder
+					0.8							twilight_shredder
+					0.7								twilight_shredder
+					0.5									twilight_shredder
+					7								twilight_avenger_kr6
+					4		twilight_harasser		twilight_harasser
+					2			twilight_harasser
+					8							twilight_shredder
+					0.7								twilight_shredder
+					0.8								twilight_shredder
+					1.2									twilight_shredder
+					0.5							twilight_shredder
+					0.7									twilight_shredder
+
+
+
+
+
+
+
+
+#	35.35
+
+
+#	WAVE 2
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	2	0	4		0	13	0	0		0
+#	gold	324				0	176	0	44		0	104	0	0		0
+	wave		2		17
+					0								twilight_avenger_kr6
+					4														twilight_darkwing
+					1.25												twilight_darkwing
+					6		twilight_shredder		twilight_shredder
+					0.7			twilight_shredder
+					0.8		twilight_shredder
+					0.7				twilight_shredder
+					0.5		twilight_shredder
+					7									twilight_avenger_kr6
+					4														twilight_darkwing
+	event	ship_arrive	1		0
+					1.25												twilight_darkwing
+					6		twilight_shredder
+					0.6			twilight_shredder
+					0.8			twilight_shredder
+					0.7				twilight_shredder
+					0.8			twilight_shredder
+					0.6		twilight_shredder
+					0.5				twilight_shredder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	36.2
+
+
+
+#	WAVE 3
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					7	0	1	0		0	0	0	3		0
+#	gold	367				196	0	72	0		0	0	0	99		0
+	flags																				n	n	n	n		n	n	n	n		n	n	n	n		n	n	n	n
+	wave		3		30
+					0																							twilight_elite
+					2								twilight_scourger_kr6
+					3							twilight_harasser		twilight_harasser
+					2								twilight_harasser
+					6									twilight_harasser
+					2							twilight_harasser
+					6																								twilight_elite
+					1.5																						twilight_elite
+					3.5									twilight_harasser
+	event	ship_leave	1		0
+					1.5							twilight_harasser
+	event	ship_arrive	2		5
+
+
+
+
+
+
+
+
+
+
+
+
+#	32.5
+
+
+
+
+
+
+
+
+
+
+
+
+#	WAVE 4
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	1	5		12	0	0	0		0
+#	gold	391				0	0	72	55		264	0	0	0		0
+	wave		4		20
+					0			twilight_scourger_kr6
+					4		twilight_dasher
+					1.5			twilight_dasher
+					1.5				twilight_dasher
+					6																												twilight_darkwing
+					5				twilight_dasher																									twilight_darkwing
+					1.5			twilight_dasher
+					1.5		twilight_dasher																														twilight_darkwing
+					8																																	twilight_darkwing
+					5																													twilight_darkwing
+					10				twilight_dasher
+					1.5			twilight_dasher
+					1.5		twilight_dasher
+					7		twilight_dasher
+					1.5			twilight_dasher
+					1.5				twilight_dasher
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	57
+
+
+#	WAVE 5
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					9	0	0	0		0	16	0	0		2
+#	gold	512				252	0	0	0		0	128	0	0		132
+	wave		5		30
+	event	flagship_arrive			0
+	event	flagship_tideshifters	5	35	5	40
+					9																																twilight_harasser
+					2																																		twilight_harasser
+					2																																	twilight_harasser
+					6												twilight_shredder
+					0.3														twilight_shredder
+					0.6													twilight_shredder
+					0.4														twilight_shredder
+					0.3												twilight_shredder
+					0.5													twilight_shredder
+	event	flagship_tideshifters	5	35	10	40
+					5																																	twilight_harasser
+					2																																twilight_harasser		twilight_harasser
+					5																																twilight_harasser		twilight_harasser
+					2																																	twilight_harasser
+	event	ship_leave	2		5
+					0												twilight_shredder		twilight_shredder
+					0.3												twilight_shredder
+					0.6													twilight_shredder
+					0.4														twilight_shredder
+					1													twilight_shredder
+					0.5												twilight_shredder		twilight_shredder
+					0.3												twilight_shredder
+					0.3														twilight_shredder
+
+
+#	58.5
+
+
+
+
+
+
+
+
+
+#	WAVE 6
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	10		0	0	1	0		0
+#	gold	275				0	0	0	110		0	0	165	0		0
+	wave		6		20
+					0								assassin_mantis
+	event	flagship_airstrike			5
+					2			twilight_darkwing									twilight_darkwing
+					4				twilight_darkwing										twilight_darkwing
+	event	flagship_airstrike			8
+					5													twilight_darkwing
+					4				twilight_darkwing
+	event	flagship_leave			0
+					3.5		twilight_darkwing										twilight_darkwing
+					8												twilight_darkwing
+	event	ship_arrive	2		0
+					3														twilight_darkwing
+	wait				5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	47.5
+
+
+
+#	WAVE 7
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	2	2	0		15	0	0	0		0
+#	gold	650				0	176	144	0		330	0	0	0		0
+	wave		7		14
+					0																											twilight_avenger_kr6
+					2																													twilight_avenger_kr6
+					3		twilight_dasher
+					1.25			twilight_dasher
+					1.25				twilight_dasher
+					1.25			twilight_dasher
+					1.25		twilight_dasher
+					8		twilight_dasher
+					1.25			twilight_dasher
+					1.25				twilight_dasher
+					3													twilight_dasher
+					1.25												twilight_dasher
+					1.25													twilight_dasher
+					1.25														twilight_dasher																		twilight_scourger_kr6
+					1.25													twilight_dasher																					twilight_scourger_kr6
+					1.25												twilight_dasher
+					1.25													twilight_dasher
+	event	ship_leave	2		3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	34
+
+
+#	WAVE 8
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	0		0	32	0	5		2
+#	gold	553				0	0	0	0		0	256	0	165		132
+	wave		8		26
+	event	flagship_arrive			0
+					0			twilight_shredder
+					0.3		twilight_shredder		twilight_shredder
+					0.6			twilight_shredder
+					0.4				twilight_shredder
+					0.3		twilight_shredder
+					0.5				twilight_shredder
+					3			twilight_shredder
+	event	flagship_airstrike			0
+					0.3		twilight_shredder
+					0.6				twilight_shredder				twilight_tideshifter
+					0.4			twilight_shredder
+					0.3		twilight_shredder
+					0.5		twilight_shredder		twilight_shredder
+
+					2												twilight_elite
+	event	flagship_airstrike			0
+					2														twilight_elite
+					8			twilight_shredder
+					0.3		twilight_shredder		twilight_shredder
+					0.6			twilight_shredder
+					0.4				twilight_shredder
+					0.6			twilight_shredder
+					0.3		twilight_shredder
+					0.6				twilight_shredder
+					0.4		twilight_shredder
+					0.6			twilight_shredder
+					4.5			twilight_shredder
+	event	flagship_tideshifters	5	38	0	43
+					0.6		twilight_shredder		twilight_shredder									twilight_elite
+					0.4			twilight_shredder
+					0.6			twilight_shredder
+					0.3		twilight_shredder
+					0.6				twilight_shredder								twilight_elite		twilight_elite
+					0.4			twilight_shredder
+	event	flagship_leave			0
+	wait				5
+
+
+
+#	35.4
+
+#	WAVE 9
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					6	4	2	5		0	0	0	0		0
+#	gold	719				168	352	144	55		0	0	0	0		0
+	wave		9		33
+					0			twilight_scourger_kr6
+	event	ship_arrive	2		0
+					2		twilight_avenger_kr6		twilight_avenger_kr6
+					8																													twilight_darkwing
+					2																											twilight_darkwing
+					4													twilight_scourger_kr6
+					2												twilight_avenger_kr6		twilight_avenger_kr6
+					5																													twilight_darkwing
+					4																											twilight_darkwing
+					5																												twilight_darkwing
+					13																																	twilight_harasser
+					2.5																																twilight_harasser		twilight_harasser
+					2.5																																twilight_harasser		twilight_harasser
+					2.5																																	twilight_harasser
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	52.5
+
+
+
+
+#	WAVE 10
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	0		0	0	1	10		1
+#	gold	561				0	0	0	0		0	0	165	330		66
+	wave		10		35
+
+					0													twilight_elite
+					2												twilight_elite		twilight_elite
+	event	flagship_arrive			0
+					5				twilight_elite
+					2		twilight_elite
+					3																												assassin_mantis
+	event	flagship_tideshifters	5	45	5	50
+	event	flagship_airstrike			5
+					11													twilight_elite
+					2												twilight_elite		twilight_elite
+	event	flagship_airstrike			5
+					8				twilight_elite
+					2		twilight_elite
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	50
+
+#	WAVE 11
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	6		16	0	0	0		0
+#	gold	418				0	0	0	66		352	0	0	0		0
+	wave		11		15
+					0																																	twilight_darkwing
+					3																																twilight_darkwing		twilight_darkwing
+	event	flagship_airstrike			4
+					0		twilight_dasher					twilight_dasher
+					1			twilight_dasher					twilight_dasher
+					1				twilight_dasher					twilight_dasher
+					6																																	twilight_darkwing
+	event	flagship_airstrike			0
+					4																																twilight_darkwing		twilight_darkwing
+	event	ship_leave	2		5
+					7		twilight_dasher					twilight_dasher
+	event	flagship_airstrike			0
+					1			twilight_dasher					twilight_dasher
+					1				twilight_dasher					twilight_dasher
+					1			twilight_dasher					twilight_dasher
+					1		twilight_dasher					twilight_dasher
+	event	flagship_leave			0
+	wait				7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	42
+
+
+#	WAVE 12
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	3	3	6		0	23	0	0		0
+#	gold	730				0	264	216	66		0	184	0	0		0
+	wave		12		18
+	event	ship_arrive	1		0
+					1			twilight_scourger_kr6										twilight_scourger_kr6
+					4		twilight_shredder		twilight_shredder								twilight_darkwing
+					0.3			twilight_shredder
+					0.5			twilight_shredder
+					0.3				twilight_shredder
+					0.4		twilight_shredder												twilight_darkwing
+					3													twilight_darkwing										twilight_avenger_kr6
+	event	ship_arrive	2		0
+					4												twilight_darkwing
+					2														twilight_darkwing
+					3													twilight_darkwing
+					5																											twilight_avenger_kr6
+					2																													twilight_avenger_kr6
+					5			twilight_scourger_kr6
+	event	ship_leave	2		0
+					4		twilight_shredder		twilight_shredder
+					0.3			twilight_shredder
+					0.4		twilight_shredder
+					0.5		twilight_shredder		twilight_shredder
+					0.6			twilight_shredder
+					0.4		twilight_shredder
+					0.3				twilight_shredder
+					4		twilight_shredder	twilight_shredder
+					0.3			twilight_shredder
+					0.4				twilight_shredder
+					0.5		twilight_shredder
+					0.6			twilight_shredder
+					0.4		twilight_shredder
+					0.3				twilight_shredder
+
+
+
+
+
+
+
+
+
+
+
+#	43.5
+
+#	WAVE 13
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	7		0	0	0	10		2
+#	gold	539				0	0	0	77		0	0	0	330		132
+	wave		13		28
+					0													twilight_darkwing											twilight_elite
+					2																						twilight_elite
+					1														twilight_darkwing
+					2												twilight_darkwing
+					3								twilight_tideshifter
+					3							twilight_elite
+					1									twilight_elite
+					3												twilight_darkwing
+					3														twilight_darkwing
+					10																							twilight_tideshifter
+					3																						twilight_elite
+					2												twilight_darkwing												twilight_elite
+					4														twilight_darkwing
+					8									twilight_elite
+					1							twilight_elite
+					8																						twilight_elite
+					2																								twilight_elite
+	event	ship_leave	1		5
+	wait				5
+
+
+
+
+
+
+
+
+
+
+
+
+#	56
+
+
+#	WAVE 14
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	0	0		34	0	2	0		3
+#	gold	1276				0	0	0	0		748	0	330	0		198
+	wave		14		33
+	event	flagship_arrive			0
+					1			assassin_mantis
+					5		twilight_dasher
+					0.85				twilight_dasher
+					0.85		twilight_dasher
+					0.85				twilight_dasher
+					0.85		twilight_dasher
+					0.85				twilight_dasher
+	event	flagship_tideshifters	4	53	3	58
+					6													assassin_mantis
+					5		twilight_dasher										twilight_dasher
+					0.85			twilight_dasher											twilight_dasher
+					0.85				twilight_dasher								twilight_dasher
+					0.85			twilight_dasher											twilight_dasher
+					0.85		twilight_dasher										twilight_dasher
+					0.85														twilight_dasher
+					13		twilight_dasher
+	event	ship_arrive	2		0
+					0.85			twilight_dasher											twilight_dasher
+					0.85				twilight_dasher									twilight_dasher
+	event	flagship_tideshifters	4	53	0	58
+					0.85			twilight_dasher									twilight_dasher
+					0.85		twilight_dasher											twilight_dasher
+					0.85														twilight_dasher
+																																						twilight_tideshifter
+					7												twilight_dasher
+					0.85													twilight_dasher
+					0.85														twilight_dasher
+					0.85													twilight_dasher
+					0.85												twilight_dasher
+					0.85													twilight_dasher
+					0.85														twilight_dasher
+
+
+
+
+#	57.85
+
+#	WAVE 15
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					0	0	1	6		0	0	3	10		2
+#	gold	1095				0	0	72	66		0	0	495	330		132
+	wave		15		26
+					0				twilight_elite			twilight_elite																										twilight_scourger_kr6
+					2		twilight_elite							twilight_elite
+					4																																		assassin_mantis
+					2																																assassin_mantis
+	event	flagship_tideshifters	5	55	5	60
+					2													twilight_darkwing
+					3												twilight_darkwing		twilight_darkwing
+	event	flagship_airstrike			0
+					5												twilight_darkwing
+					2														twilight_darkwing
+					2													twilight_darkwing
+	event	flagship_tideshifters	5	45	5	50
+					5																																	assassin_mantis
+	event	flagship_airstrike			7
+					1			twilight_elite						twilight_elite
+					2				twilight_elite			twilight_elite
+					2		twilight_elite						twilight_elite
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#	49
+
+
+
+#	TOTAL DURATION (min):	11.46
+
+
+
+#	BOSS WAVE
+#	enemies					twilight_harasser	twilight_avenger_kr6	twilight_scourger_kr6	twilight_darkwing		twilight_dasher	twilight_shredder	assassin_mantis	twilight_elite		twilight_tideshifter
+#	cant.					4	2	1	6		9	15	2	8		3
+#	gold	1536				112	176	72	66		198	120	330	264		198
+	manual_wave	BOSS_1			0
+					4																																twilight_elite		twilight_elite
+					3																																	twilight_tideshifter
+					8.5												assassin_mantis
+					5														assassin_mantis
+					5													twilight_darkwing
+					3												twilight_darkwing
+					3														twilight_darkwing
+					12																																twilight_avenger_kr6
+					2																																		twilight_avenger_kr6
+					8		twilight_shredder		twilight_shredder
+					0.5			twilight_shredder
+					0.8			twilight_shredder
+					0.7		twilight_shredder		twilight_shredder
+					0.5			twilight_shredder
+					2		twilight_shredder		twilight_shredder
+					0.5		twilight_shredder	twilight_shredder
+					0.8				twilight_shredder
+					0.7		twilight_shredder
+					0.6			twilight_shredder	twilight_shredder
+					12		twilight_darkwing						twilight_scourger_kr6																									twilight_tideshifter
+					4				twilight_darkwing			twilight_elite		twilight_elite																							twilight_harasser		twilight_harasser
+					4			twilight_darkwing																													twilight_harasser		twilight_harasser
+					10														twilight_dasher
+					1													twilight_dasher
+					1												twilight_dasher
+					4												twilight_dasher
+					1													twilight_dasher
+					1														twilight_dasher
+					4														twilight_dasher
+					1													twilight_dasher
+					1												twilight_dasher
+					10			twilight_tideshifter
+					5		twilight_elite		twilight_elite
+					5							twilight_elite		twilight_elite
+
+
+
+	manual_wave_repeat	-1
+
+
+
+
+#	124.6

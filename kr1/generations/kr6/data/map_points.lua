@@ -95,6 +95,10 @@ local flags = {
 	{
 		number = "223",
 		pos = v(856.95, 923.65)
+	},
+	{
+		number = "224",
+		pos = v(772.95, 995.7)
 	}
 }
 local raw_paths = {

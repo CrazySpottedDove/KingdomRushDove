@@ -16496,5 +16496,156 @@ return {
 		loop = true,
 		gain = 0.6,
 		files = {"kr6_bgmusic_elves_battle1_v2.ogg"}
+	},
+	Stage24IntroCinematicShipArrive = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_introCinematic_shipArrive_op1_v1.ogg"}
+	},
+	Stage24IntroCinematicShipDoorSlam = {
+		loop = false,
+		gain = 0.6,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_introCinematic_shipDoor_slam_single_v1.ogg"}
+	},
+	Stage24BossFightCinematicNerezzaEnter = {
+		loop = false,
+		gain = 0.6,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_bossFightCinematic_nerezzaEnter_v1.ogg"}
+	},
+	Stage24TwilightShipDockArrive = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_stage24_twilightShip_dock_arrive_var1_v1.ogg", "kr6_sfx_stage24_twilightShip_dock_arrive_var2_v1.ogg", "kr6_sfx_stage24_twilightShip_dock_arrive_var3_v1.ogg"}
+	},
+	Stage24TwilightShipSetSailRampUp = {
+		loop = false,
+		gain = 0.6,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_twilightShip_setSail_rampUp_v1.ogg"}
+	},
+	Stage24TwilightShipSetSailDepart = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_stage24_twilightShip_setSail_depart_var1_v1.ogg", "kr6_sfx_stage24_twilightShip_setSail_depart_var2_v1.ogg", "kr6_sfx_stage24_twilightShip_setSail_depart_var3_v1.ogg"}
+	},
+	Stage24LighthouseBlastCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_lighthouseBlast_cast_v2.ogg"}
+	},
+	Stage24LighthouseRechargeCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_lighthouseRecharge_cast_v1.ogg"}
+	},
+	Stage24NerezzaShipDockArrive = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_nerezzaShip_dock_arrive_var1_v1.ogg"}
+	},
+	Stage24NerezzaShipWhipCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_nerezzaShip_whip_v1.ogg"}
+	},
+	Stage24NerezzaShipVolleySignal = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_nerezzaShip_volley_signal_v1.ogg"}
+	},
+	Stage24NerezzaShipVolleyCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_nerezzaShip_volley_cast_v1.ogg"}
+	},
+	Stage24NerezzaShipVolleyImpact = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_nerezzaShip_volley_impact_v1.ogg"}
+	},
+	Stage24BossNerezzaEggLayCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_eggLay_cast_v1.ogg"}
+	},
+	Stage24BossNerezzaEggLayHatchCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_eggHatch_cast_v1.ogg"}
+	},
+	Stage24BossNerezzaMantisAttackCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var1_v1.ogg", "kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var2_v1.ogg", "kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var3_v1.ogg"}
+	},
+	Stage24BossNerezzaJumpCast = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_jump_cast_v1.ogg"}
+	},
+	Stage24BossNerezzaJumpLand = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_jump_land_v1.ogg"}
+	},
+	Stage24BossNerezzaDeath = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_death_v1.ogg"}
+	},
+	Stage24BossNerezzaWhipAttack = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.8,
+		files = {"kr6_sfx_stage24_boss_nerezza_whip_cast_var1_v1.ogg", "kr6_sfx_stage24_boss_nerezza_whip_cast_var2_v1.ogg", "kr6_sfx_stage24_boss_nerezza_whip_cast_var3_v1.ogg"}
+	},
+	Stage24BossNerezzaInstakill = {
+		loop = false,
+		gain = 0.8,
+		source_group = "SFX",
+		files = {"kr6_sfx_stage24_boss_nerezza_instakill_op1_v1.ogg"}
+	},
+	MusicBattlePrep_224 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_preparation1_v3.ogg"}
+	},
+	MusicBattle_224 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.6,
+		files = {"kr6_bgmusic_elves_battle1_v2.ogg"}
+	},
+	MusicBossFight_224 = {
+		stream = true,
+		source_group = "MUSIC",
+		loop = true,
+		gain = 0.8,
+		files = {"kr6_bgmusic_elves_bossfight1_v5.ogg"}
 	}
 }

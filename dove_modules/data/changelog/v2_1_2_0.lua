@@ -74,5 +74,10 @@ return {
 		date = "2026-12-12",
 		author = "CrazySpottedDove",
 		message = "feat: 移植kr6第23关"
+	},
+	{
+		date = "2026-12-12",
+		author = "CrazySpottedDove",
+		message = "feat: 移植kr6第24关"
 	}
 }

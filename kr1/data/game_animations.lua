@@ -49007,5 +49007,179 @@ return {
 		to = 7,
 		from = 1,
 		prefix = "elite_projectil_miss"
+	},
+
+	boss_mantis_fx_hit_fx_run = {
+		prefix = "boss_mantis_fx_hit_fx",
+		to = 7,
+		from = 1
+	},
+	boss_mantis_fx_whiplash_hit_fx_run = {
+		prefix = "boss_mantis_fx_whiplash_hit_fx",
+		to = 7,
+		from = 1
+	},
+	boss_mantis_fx_whiplash_blood_hit_fx_run = {
+		prefix = "boss_mantis_fx_whiplash_blood_hit_fx",
+		to = 10,
+		from = 1
+	},
+	boss_mantis_fx_predator_instakill_fx_run = {
+		prefix = "boss_mantis_fx_predator_instakill_fx",
+		to = 11,
+		from = 1
+	},
+	boss_mantis_fx_mantis_egg_spawn = {
+		prefix = "boss_mantis_fx_mantis_egg",
+		to = 18,
+		from = 1
+	},
+	boss_mantis_fx_mantis_egg_idle = {
+		prefix = "boss_mantis_fx_mantis_egg",
+		to = 19,
+		from = 19
+	},
+	boss_mantis_fx_mantis_egg_hatch = {
+		prefix = "boss_mantis_fx_mantis_egg",
+		to = 57,
+		from = 20
+	},
+
+	airstrike_laser_run = {
+		from = 1,
+		prefix = "airstrike_laser",
+		to = 1
+	},
+	airstrike_floor_run = {
+		from = 1,
+		prefix = "airstrike_floor",
+		to = 11
+	},
+
+	stage224_ship_archer_creep_idle = {
+		prefix = "stage224_ship_archer_creep",
+		to = 3,
+		from = 1
+	},
+	stage224_ship_archer_creep_shootStart = {
+		prefix = "stage224_ship_archer_creep",
+		to = 11,
+		from = 4
+	},
+	stage224_ship_archer_creep_shootLoop = {
+		prefix = "stage224_ship_archer_creep",
+		to = 19,
+		from = 12
+	},
+	stage224_ship_archer_creep_shootEnd = {
+		prefix = "stage224_ship_archer_creep",
+		to = 24,
+		from = 20
+	},
+	stage224_ship_archer_hit_run = {
+		prefix = "stage224_ship_archer_hit",
+		to = 6,
+		from = 1
+	},
+	stage224_ship_archer_proyectil_miss_run = {
+		prefix = "stage224_ship_archer_proyectil_miss",
+		to = 8,
+		from = 1
+	},
+
+	twilight_tideshifter_creep_idle = {
+		prefix = "twilight_tideshifter_creep",
+		to = 1,
+		from = 1
+	},
+	twilight_tideshifter_creep_walkingrightleft = {
+		prefix = "twilight_tideshifter_creep",
+		to = 34,
+		from = 2
+	},
+	twilight_tideshifter_creep_walkingdown = {
+		prefix = "twilight_tideshifter_creep",
+		to = 65,
+		from = 35
+	},
+	twilight_tideshifter_creep_walkingup = {
+		prefix = "twilight_tideshifter_creep",
+		to = 97,
+		from = 66
+	},
+	twilight_tideshifter_creep_attack = {
+		prefix = "twilight_tideshifter_creep",
+		to = 123,
+		from = 98
+	},
+	twilight_tideshifter_creep_storm = {
+		prefix = "twilight_tideshifter_creep",
+		to = 193,
+		from = 124
+	},
+	twilight_tideshifter_creep_blast = {
+		prefix = "twilight_tideshifter_creep",
+		to = 227,
+		from = 194
+	},
+	twilight_tideshifter_creep_death = {
+		prefix = "twilight_tideshifter_creep",
+		to = 248,
+		from = 228
+	},
+	twilight_tideshifter_cloud_in = {
+		prefix = "twilight_tideshifter_cloud",
+		to = 6,
+		from = 1
+	},
+	twilight_tideshifter_cloud_loop = {
+		prefix = "twilight_tideshifter_cloud",
+		to = 46,
+		from = 7
+	},
+	twilight_tideshifter_cloud_out = {
+		prefix = "twilight_tideshifter_cloud",
+		to = 53,
+		from = 47
+	},
+	twilight_tideshifter_cloud_transparente_in = {
+		prefix = "twilight_tideshifter_cloud_transparente",
+		to = 6,
+		from = 1
+	},
+	twilight_tideshifter_cloud_transparente_loop = {
+		prefix = "twilight_tideshifter_cloud_transparente",
+		to = 46,
+		from = 7
+	},
+	twilight_tideshifter_cloud_transparente_out = {
+		prefix = "twilight_tideshifter_cloud_transparente",
+		to = 53,
+		from = 47
+	},
+	twilight_tideshifter_bullet_run = {
+		prefix = "twilight_tideshifter_bullet",
+		to = 6,
+		from = 1
+	},
+	twilight_tideshifter_bullet_trail_run = {
+		prefix = "twilight_tideshifter_bullet_trail",
+		to = 11,
+		from = 1
+	},
+	twilight_tideshifter_blast_explosion_run = {
+		prefix = "twilight_tideshifter_blast_explosion",
+		to = 18,
+		from = 1
+	},
+	twilight_tideshifter_blast_decal_run = {
+		prefix = "twilight_tideshifter_blast_decal",
+		to = 11,
+		from = 1
+	},
+	twilight_tideshifter_hit_run = {
+		prefix = "twilight_tideshifter_hit",
+		to = 4,
+		from = 1
 	}
 }

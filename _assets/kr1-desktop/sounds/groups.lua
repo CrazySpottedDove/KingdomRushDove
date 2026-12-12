@@ -4502,5 +4502,45 @@ return {
 			"kr6_sfx_easterEgg_getYourFix_potionDruidBuff_op1_v1.ogg",
 			"kr6_sfx_easterEgg_getYourFix_cauldronExplosionFail_v1.ogg"
 		}
+	},
+	music_stage224 = {
+		sounds = {"MusicBattlePrep_224", "MusicBattle_224", "MusicBossFight_224"}
+	},
+	stage_224 = {
+		files = {
+			"kr6_sfx_stage24_introCinematic_shipArrive_op1_v1.ogg",
+			"kr6_sfx_stage24_introCinematic_shipDoor_slam_single_v1.ogg",
+			"kr6_sfx_stage24_bossFightCinematic_nerezzaEnter_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_dock_arrive_var1_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_dock_arrive_var2_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_dock_arrive_var3_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_setSail_rampUp_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_setSail_depart_var1_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_setSail_depart_var2_v1.ogg",
+			"kr6_sfx_stage24_twilightShip_setSail_depart_var3_v1.ogg",
+			"kr6_sfx_stage24_lighthouseBlast_cast_v2.ogg",
+			"kr6_sfx_stage24_lighthouseRecharge_cast_v1.ogg",
+			"kr6_sfx_stage24_nerezzaShip_dock_arrive_var1_v1.ogg",
+			"kr6_sfx_stage24_nerezzaShip_whip_v1.ogg",
+			"kr6_sfx_stage24_nerezzaShip_volley_signal_v1.ogg",
+			"kr6_sfx_stage24_nerezzaShip_volley_cast_v1.ogg",
+			"kr6_sfx_stage24_nerezzaShip_volley_impact_v1.ogg",
+			"KRB_Voice_Alleria_Taunt1.ogg",
+			"KRB_Voice_Alleria_Taunt2.ogg",
+			"KRB_Voice_Alleria_Taunt4.ogg",
+			"kr6_sfx_stage24_boss_nerezza_eggLay_cast_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_eggHatch_cast_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var1_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var2_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_mantisAttack_cast_var3_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_jump_cast_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_jump_land_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_death_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_whip_op2_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_instakill_op1_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_whip_cast_var1_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_whip_cast_var2_v1.ogg",
+			"kr6_sfx_stage24_boss_nerezza_whip_cast_var3_v1.ogg"
+		}
 	}
 }
