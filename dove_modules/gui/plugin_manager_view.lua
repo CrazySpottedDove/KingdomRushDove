@@ -4746,9 +4746,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 					["Content-Type"] = "application/octet-stream"
 				},
 				data = chunk
-			}, UPLOAD_CHUNK_TIMEOUT, is_cancelled, function(elapsed)
-				self:_set_transfer("", transfer_phase, sent, total, speed_bps, 40 + 20 * sent / total, false)
-			end, function(received)
+			}, UPLOAD_CHUNK_TIMEOUT, is_cancelled, nil, function(received)
 				local elapsed = love.timer.getTime() - chunk_t0
 				local current = sent + received
 				local current_speed = elapsed > 0.02 and received / elapsed or speed_bps
@@ -4795,7 +4793,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 			speed_bps = speed_bps > 0 and speed_bps * 0.7 + chunk_speed * 0.3 or chunk_speed
 		end
 
-		self:_set_transfer("", transfer_phase, sent, total, speed_bps, 40 + 20 * (i + 1) / total_chunks, false)
+		self:_set_transfer("", transfer_phase, sent, total, speed_bps, 40 + 20 * sent / total, false)
 		coroutine.yield()
 	end
 
