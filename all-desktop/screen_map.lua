@@ -4770,7 +4770,7 @@ function EncyclopediaTabLabel:initialize(text, selected, rotation)
 end
 
 local encyclopedia_view_size_map = {
-	tower_detail = v(260, 250),
+	detail_portrait = v(260, 250),
 	tower_special_icon = v(58, 57)
 }
 
@@ -5683,7 +5683,7 @@ function EncyclopediaView:detail_tower(index)
 		image_name = U.splicing_from_kr(t.from_kr, image_name)
 	end
 	local ss = I:s(image_name)
-	local target_size = encyclopedia_view_size_map["tower_detail"]
+	local target_size = encyclopedia_view_size_map.detail_portrait
 	local image_scale = 1
 	if target_size then
 		local scale_x = target_size.x / ss.ref_scale / ss.size[0]
@@ -6298,13 +6298,13 @@ function EncyclopediaView:detail_creep(index)
 
 	self.right_panel:add_child(right_decoration)
 
-	local enemy_fmt = entry.portrait
+	local portrait = KImageView:new(entry.portrait)
+	local target_size = encyclopedia_view_size_map.detail_portrait
+	local scale = math.min(target_size.x / portrait.size.x, target_size.y / portrait.size.y)
 
-	local portrait = KImageView:new(enemy_fmt)
-
-	portrait.anchor = v(portrait.size.x / 2, portrait.size.y / 2)
+	portrait:set_anchor_to_center()
 	portrait.pos = v(300, 175)
-	portrait.scale = v(0.7, 0.708)
+	portrait.scale = v(0.7 * scale, 0.708 * scale)
 
 	self.right_panel:add_child(portrait)
 
