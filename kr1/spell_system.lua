@@ -25,7 +25,8 @@ local SPELLS = Registry.new({
 		"kr1.spells.teleportation_sigil",
 		"kr1.spells.thunder_zapper",
 		"kr1.spells.reinforcements_kr6",
-		"kr1.spells.soaring_shop"
+		"kr1.spells.soaring_shop",
+		"kr1.spells.regson"
 	},
 	lazy = true
 })
