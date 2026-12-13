@@ -532,7 +532,6 @@ return {
 			}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 4,
 			spawns = {
 				{

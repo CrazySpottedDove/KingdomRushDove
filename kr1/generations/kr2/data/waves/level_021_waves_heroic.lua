@@ -1179,7 +1179,6 @@ return {
 		interval = 1400,
 		waves = {{
 			delay = 0,
-			some_flying = true,
 			path_index = 2,
 			spawns = {{
 				interval = 20,

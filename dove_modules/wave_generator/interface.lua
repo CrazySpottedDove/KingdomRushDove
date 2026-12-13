@@ -2,7 +2,6 @@ local interface = {}
 
 -- friend class
 local E = require("entity_db")
-local band = require("bit").band
 require("lib.klua.table")
 
 --- 提供默认配置
@@ -149,8 +148,6 @@ end
 --- @param counts table 每个敌人类型的数量（与 enemies 下标一一对应）
 --- @param interval number 波长，单位帧
 local function generate_formation_wave(config_wave, enemies, counts, interval)
-	local some_flying = false
-
 	local pool = {}
 	for i, name in ipairs(enemies) do
 		if counts[i] > 0 then
@@ -195,10 +192,6 @@ local function generate_formation_wave(config_wave, enemies, counts, interval)
 			interval = 0,
 			interval_next = 0
 		}
-		local tpl = E:get_template(creep)
-		if tpl and tpl.vis and band(tpl.vis.flags, F_FLYING) ~= 0 then
-			some_flying = true
-		end
 	end
 
 	--- 尝试构建一个 size 路的阵型小组，成功则消耗池并返回 true
@@ -305,15 +298,13 @@ local function generate_formation_wave(config_wave, enemies, counts, interval)
 	return {
 		delay = config_wave.delay * 30,
 		path_index = config_wave.path_index,
-		spawns = spawns,
-		some_flying = some_flying
+		spawns = spawns
 	}
 end
 
 --- 生成单子波
 --- @param config_wave table 该子波的配置数据
 local function generate_wave(config_wave)
-	local some_flying = false
 	-- 1. 根据金币总量，随机地生成一个数量列表，每个数量对应一个敌人类型
 	local gold = config_wave.gold
 	local enemies = {}
@@ -408,9 +399,6 @@ local function generate_wave(config_wave)
 				interval = 0,
 				interval_next = 0
 			}
-			if spawn_count > 0 and band(E:get_template(enemies[i]).vis.flags, F_FLYING) ~= 0 then
-				some_flying = true
-			end
 		end
 	end
 
@@ -440,8 +428,7 @@ local function generate_wave(config_wave)
 	return {
 		delay = config_wave.delay * 30,
 		path_index = config_wave.path_index,
-		spawns = table.random_order(spawns),
-		some_flying = some_flying
+		spawns = table.random_order(spawns)
 	}
 end
 

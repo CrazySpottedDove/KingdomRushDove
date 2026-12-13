@@ -5,7 +5,6 @@ return {
 		waves = {{
 			delay = 10,
 			path_index = 1,
-			some_flying = true,
 			notification = "TOWER_GHOST",
 			spawns = {{
 				interval = 1e+99,
@@ -131,7 +130,6 @@ return {
 		}, {
 			delay = 10,
 			path_index = 4,
-			some_flying = true,
 			spawns = {{
 				interval = 1e+99,
 				max_same = 0,

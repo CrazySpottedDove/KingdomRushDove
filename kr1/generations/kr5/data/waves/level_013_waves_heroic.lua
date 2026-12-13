@@ -61,7 +61,6 @@ return {
 		}, {
 			delay = 300,
 			path_index = 5,
-			some_flying = true,
 			spawns = {{
 				interval = 0,
 				max_same = 0,
@@ -279,7 +278,6 @@ return {
 		}, {
 			delay = 300,
 			path_index = 6,
-			some_flying = true,
 			spawns = {{
 				interval = 0,
 				max_same = 0,

@@ -378,7 +378,6 @@ return {
 			interval = 2000,
 			waves = {{
 				delay = 0,
-				some_flying = true,
 				path_index = 3,
 				spawns = {{
 					interval = 40,
@@ -423,7 +422,6 @@ return {
 				}}
 			}, {
 				delay = 0,
-				some_flying = true,
 				path_index = 4,
 				spawns = {{
 					interval = 0,
@@ -460,7 +458,6 @@ return {
 				}}
 			}, {
 				delay = 0,
-				some_flying = true,
 				path_index = 3,
 				spawns = {{
 					interval = 15,
@@ -845,7 +842,6 @@ return {
 				}}
 			}, {
 				delay = 0,
-				some_flying = true,
 				path_index = 3,
 				spawns = {{
 					interval = 13,
@@ -1122,7 +1118,6 @@ return {
 				}}
 			}, {
 				delay = 0,
-				some_flying = true,
 				path_index = 3,
 				spawns = {{
 					interval = 15,
@@ -1159,7 +1154,6 @@ return {
 				}}
 			}, {
 				delay = 0,
-				some_flying = true,
 				path_index = 4,
 				spawns = {{
 					interval = 0,

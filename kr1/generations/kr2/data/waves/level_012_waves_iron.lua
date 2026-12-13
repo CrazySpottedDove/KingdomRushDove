@@ -790,7 +790,6 @@ return {
 		}, {
 			delay = 0,
 			path_index = 5,
-			some_flying = true,
 			spawns = {{
 				interval = 64,
 				path = 1,

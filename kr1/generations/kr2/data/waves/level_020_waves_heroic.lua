@@ -127,7 +127,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 4,
 			spawns = {{
 				interval = 200,
@@ -156,7 +155,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 5,
 			spawns = {{
 				interval = 200,
@@ -375,7 +373,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 4,
 			spawns = {{
 				interval = 80,
@@ -396,7 +393,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 5,
 			spawns = {{
 				interval = 40,
@@ -948,7 +944,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 4,
 			spawns = {{
 				interval = 50,
@@ -969,7 +964,6 @@ return {
 			}}
 		}, {
 			delay = 0,
-			some_flying = true,
 			path_index = 5,
 			spawns = {{
 				interval = 0,

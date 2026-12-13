@@ -81,7 +81,6 @@ return {
 		}, {
 			delay = 600,
 			path_index = 2,
-			some_flying = true,
 			spawns = {
 				{
 					interval = 45,
