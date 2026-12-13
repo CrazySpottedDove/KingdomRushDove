@@ -5,7 +5,6 @@ local tsv = require("lib.klua.tsv")
 require("lib.klua.string")
 require("lib.klua.table")
 local E = require("entity_db")
-local bit = require("bit")
 require("all.constants")
 
 local file_utils = require("all.file_utils")
@@ -408,7 +407,6 @@ function wave_db:create_wave_group_from_tsv(wave_cmd)
 	}
 	local w
 	local delay = 0
-	local has_flying = false
 	local wave_idx = self:get_cmd_idx(wave_cmd)
 
 	for i = wave_idx + 1, #self.db_cmds do
@@ -424,12 +422,10 @@ function wave_db:create_wave_group_from_tsv(wave_cmd)
 			for _, es in pairs(cmd.spawns) do
 				if w and w.path_index ~= es.pi then
 					w.delay = delay * FPS
-					w.some_flying = has_flying
 
 					table.insert(group.waves, w)
 
 					w = nil
-					has_flying = false
 				end
 
 				w = w or {
@@ -446,22 +442,14 @@ function wave_db:create_wave_group_from_tsv(wave_cmd)
 					interval = interval * FPS,
 					path = es.spi == "*" and 1 or es.spi
 				})
-
-				local tpl = E:get_template(es.enemy)
-
-				if tpl and bit.band(tpl.vis.flags, F_FLYING) ~= 0 then
-					has_flying = true
-				end
 			end
 
 			if w then
 				w.delay = delay * FPS
-				w.some_flying = has_flying
 
 				table.insert(group.waves, w)
 
 				w = nil
-				has_flying = false
 			end
 		end
 	end
@@ -1044,12 +1032,6 @@ function wave_db:randomize_creeps()
 						end
 						new_spawn.creep = table.random(this_path)
 						new_spawn.max = 1
-						local tpl = E:get_template(new_spawn.creep)
-						if tpl.vis then
-							if bit.band(tpl.vis.flags, F_FLYING) ~= 0 then
-								new_wave.some_flying = true
-							end
-						end
 						table.insert(new_spawns, new_spawn)
 					end
 				else

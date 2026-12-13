@@ -1,6 +1,7 @@
 -- chunkname: @./all/gui_utils.lua
 local GU = {}
 local E = require("entity_db")
+local band = require("bit").band
 local I = require("lib.klove.image_db")
 local V = require("lib.klua.vector")
 local v = V.v
@@ -292,13 +293,11 @@ function GU.incoming_wave_report(group, path_index, game_mode)
 	for _, wave in pairs(group.waves) do
 		if wave.path_index == path_index then
 			for _, spawn in pairs(wave.spawns) do
-				local ce, cc = nil, 0
+				local ce, cc = spawn.creep, 0
 
 				if spawn.creep_aux and spawn.max_same > 0 then
 					for j = 1, spawn.max do
-						if not ce then
-							ce = spawn.creep
-						elseif cc >= spawn.max_same then
+						if cc >= spawn.max_same then
 							if not creep_count[ce] then
 								creep_count[ce] = 0
 							end
@@ -311,7 +310,6 @@ function GU.incoming_wave_report(group, path_index, game_mode)
 						cc = cc + 1
 					end
 				else
-					ce = spawn.creep
 					cc = spawn.max
 				end
 
@@ -325,12 +323,14 @@ function GU.incoming_wave_report(group, path_index, game_mode)
 	end
 
 	local count = {}
+	local has_flying = false
 
 	for k, v in pairs(creep_count) do
 		if v > 0 then
 			local tpl = E:get_template(k)
 			local i18n_key = (tpl.info.i18n_key or string.upper(k)) .. "_NAME"
 
+			has_flying = has_flying or band(tpl.vis.flags, F_FLYING) ~= 0
 			count[i18n_key] = (count[i18n_key] or 0) + v
 		end
 	end
@@ -345,7 +345,7 @@ function GU.incoming_wave_report(group, path_index, game_mode)
 		end
 	end
 
-	return table.concat(out, "\n")
+	return table.concat(out, "\n"), has_flying
 end
 
 local V = require("lib.klua.vector")

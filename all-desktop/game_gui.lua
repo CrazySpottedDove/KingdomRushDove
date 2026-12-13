@@ -1342,31 +1342,18 @@ function game_gui:show_wave_flags(group)
 		return
 	end
 
-	local path_flags = {}
-	local ordered_path_indices = {}
+	local seen_paths = {}
 
 	for _, w in ipairs(group.waves) do
 		local path_index = w.path_index
-		local flag_data = path_flags[path_index]
-
-		if flag_data then
-			flag_data.some_flying = flag_data.some_flying or w.some_flying
-		else
-			path_flags[path_index] = {
-				some_flying = w.some_flying
-			}
-			table.insert(ordered_path_indices, path_index)
-		end
-	end
-
-	for _, path_index in ipairs(ordered_path_indices) do
 		local item = flags_positions[path_index]
 
-		if item and P:is_path_active(path_index) then
-			local incoming_report = GU.incoming_wave_report(group, path_index, self.game.store.level_mode)
+		if not seen_paths[path_index] and item and P:is_path_active(path_index) then
+			seen_paths[path_index] = true
+			local incoming_report, has_flying = GU.incoming_wave_report(group, path_index, store.level_mode)
 
-			if incoming_report and #incoming_report > 0 then
-				local wf = WaveFlag:new(path_flags[path_index].some_flying, duration, incoming_report, path_index, item.pos)
+			if #incoming_report > 0 then
+				local wf = WaveFlag:new(has_flying, duration, incoming_report, path_index, item.pos)
 
 				wf.pointer.r = item.r - math.pi * 0.5
 				wf.hidden = false

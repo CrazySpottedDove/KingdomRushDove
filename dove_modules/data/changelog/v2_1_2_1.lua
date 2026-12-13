@@ -1,1 +1,1 @@
-return {{date="2026-12-13",author="CrazySpottedDove",message="fix: 修复对局返回局内后敌人图鉴详情缩放错误"}}
+return {{date="2026-12-13",author="CrazySpottedDove",message="fix: 修复对局返回局内后敌人图鉴详情缩放错误"},{date="2026-12-13",author="CrazySpottedDove",message="feat: 移交飞行敌人检查逻辑给gui，使编写出怪数据时无需注意标明some_flying字段"}}
