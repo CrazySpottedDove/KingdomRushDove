@@ -11,4 +11,8 @@ return {{
 	date = "2026-12-13",
 	author = "CrazySpottedDove",
 	message = "fix: 修复插件上传进度的显示错误问题"
+}, {
+	date = "2026-12-13",
+	author = "CrazySpottedDove",
+	message = "feat: 新增雷格森法术"
 }}

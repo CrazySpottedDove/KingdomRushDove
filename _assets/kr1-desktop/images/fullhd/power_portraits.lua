@@ -2,7 +2,7 @@ return {
 	power_portraits_big_aspect_of_sol = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {598, 1692, 590, 560},
+		f_quad = {4, 0, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
@@ -16,21 +16,28 @@ return {
 	power_portraits_big_rain_of_fire = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {1192, 1128, 590, 560},
+		f_quad = {598, 1692, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_regeneration_circle = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {4, 1128, 590, 560},
+		f_quad = {1192, 1692, 590, 560},
+		size = {590, 560},
+		trim = {0, 0, 0, 0}
+	},
+	power_portraits_big_regson = {
+		a_name = "power_portraits.dds",
+		a_size = {2252, 2252},
+		f_quad = {1192, 564, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_reinforcements = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {1192, 564, 590, 560},
+		f_quad = {1192, 1128, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
@@ -44,42 +51,42 @@ return {
 	power_portraits_big_sheepmorph = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {4, 0, 590, 560},
+		f_quad = {1192, 0, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_soaring_shop = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {598, 564, 590, 560},
+		f_quad = {598, 0, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_teleportation_sigil = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {1192, 0, 590, 560},
+		f_quad = {4, 564, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_thunder_zapper = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {598, 0, 590, 560},
+		f_quad = {4, 1128, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_big_wintersongs_wrath = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {4, 564, 590, 560},
+		f_quad = {598, 564, 590, 560},
 		size = {590, 560},
 		trim = {0, 0, 0, 0}
 	},
 	power_portraits_small_aspect_of_sol = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {1786, 564, 122, 143},
+		f_quad = {1786, 703, 122, 143},
 		size = {142, 146},
 		trim = {10, 3, 10, 0}
 	},
@@ -103,6 +110,13 @@ return {
 		f_quad = {1924, 150, 136, 141},
 		size = {142, 146},
 		trim = {2, 5, 4, 0}
+	},
+	power_portraits_small_regson = {
+		a_name = "power_portraits.dds",
+		a_size = {2252, 2252},
+		f_quad = {1786, 564, 131, 135},
+		size = {142, 146},
+		trim = {11, 11, 0, 0}
 	},
 	power_portraits_small_reinforcements = {
 		a_name = "power_portraits.dds",
@@ -128,7 +142,7 @@ return {
 	power_portraits_small_soaring_shop = {
 		a_name = "power_portraits.dds",
 		a_size = {2252, 2252},
-		f_quad = {1912, 564, 124, 140},
+		f_quad = {1912, 703, 124, 140},
 		size = {142, 146},
 		trim = {11, 6, 7, 0}
 	},

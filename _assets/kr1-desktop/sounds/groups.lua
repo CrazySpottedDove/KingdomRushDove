@@ -1,4 +1,7 @@
 return {
+	spell_regson = {
+		files = {"kr_reg_son_taunt-01_a.ogg", "kr_reg_son_taunt-02_b.ogg", "kr_reg_son_taunt-01_b.ogg", "kr6_sfx_spells_deadlySentence_base_cast_v1.ogg", "kr6_sfx_spells_deadlySentence_base_hits_v1.ogg", "kr6_sfx_spells_deadlySentence_spinningBlades_cast_v1.ogg", "kr6_sfx_spells_deadlySentence_base_hits_lvl1_v1.ogg", "kr6_sfx_spells_deadlySentence_base_hits_lvl3_v1.ogg", "kr6_sfx_spells_deadlySentence_base_aerialHits_v1.ogg", "kr6_sfx_spells_deadlySentence_base_noEnemies_op1_v1.ogg"}
+	},
 	sounds_stage_kr4_004 = {
 		sounds = {
 			"mole_hit_kr4_004",

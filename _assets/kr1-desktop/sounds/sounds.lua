@@ -1,4 +1,64 @@
 return {
+	PowersDeadlySentenceTauntSummon = {
+		loop = false,
+		gain = 0.7,
+		source_group = "TAUNTS",
+		files = {"kr_reg_son_taunt-01_a.ogg"}
+	},
+	PowersDeadlySentenceTauntRecast = {
+		loop = false,
+		gain = 0.7,
+		source_group = "TAUNTS",
+		files = {"kr_reg_son_taunt-02_b.ogg"}
+	},
+	PowersDeadlySentenceTauntSummonLvl6 = {
+		loop = false,
+		gain = 0.7,
+		source_group = "TAUNTS",
+		files = {"kr_reg_son_taunt-01_b.ogg"}
+	},
+	PowersDeadlySentenceBaseCastLvl3 = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_cast_v1.ogg"}
+	},
+	PowersDeadlySentenceBaseHitsLvl3 = {
+		loop = false,
+		gain = 0.5,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_hits_v1.ogg"}
+	},
+	PowersDeadlySentenceSpinningBladesCast = {
+		loop = false,
+		gain = 0.6,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_spinningBlades_cast_v1.ogg"}
+	},
+	PowersDeadlySentenceBaseHitsLvl1 = {
+		loop = false,
+		gain = 0.5,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_hits_lvl1_v1.ogg"}
+	},
+	PowersDeadlySentenceBaseHitsLvl2 = {
+		loop = false,
+		gain = 0.5,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_hits_lvl3_v1.ogg"}
+	},
+	PowersDeadlySentenceBaseAerialHits = {
+		loop = false,
+		gain = 0.5,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_aerialHits_v1.ogg"}
+	},
+	PowersDeadlySentenceBaseNoEnemies = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_spells_deadlySentence_base_noEnemies_op1_v1.ogg"}
+	},
 	mole_hit_kr4_004 = {
 		files = {"kr4_level3_beavers_touchandfall.ogg"},
 		gain = 1,
