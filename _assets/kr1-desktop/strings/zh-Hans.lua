@@ -4151,6 +4151,8 @@ return {
 	LAUNCHER_RECOVERY = "上次启动未进入地图。你可以先检查插件设置，再开始游戏。",
 	LAUNCHER_RETURN = "返回",
 	LAUNCHER_SETTINGS = "设置",
+	LAUNCHER_SETTINGS_AUTO_SAVE = "关闭时自动保存",
+	LAUNCHER_SETTINGS_AUTO_SAVE_DESC = "开始游戏、返回地图或退出游戏时自动保存修改，不再询问。",
 	LAUNCHER_SETTINGS_CUSTOM_NETWORK = "自定义",
 	LAUNCHER_SETTINGS_SKIP_DESC = "下次直接进入游戏，仍可从游戏内打开启动器。",
 	LAUNCHER_SETTINGS_SKIP_NOTE_DESC = "进入游戏时跳过作者的话。",

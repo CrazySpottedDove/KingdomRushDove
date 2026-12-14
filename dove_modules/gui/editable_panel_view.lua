@@ -375,49 +375,31 @@ function EditableItem:set_value_lable(new_value)
 	end
 end
 
+function EditableItem:on_click_outside()
+	self.editable_group:clear_focus()
+end
+
 function EditableItem:on_click(button, vx, vy)
 	S:queue("GUIButtonCommon")
 
+	if self.controller.responder == self then
+		return
+	end
+
+	self.editable_group:clear_focus()
+
 	if self._type == "boolean" then
 		self.value = not self.value
-
-		if self.editable_group then
-			self.editable_group:clear_focus()
-		end
-	elseif self._type == "number" then
-		if IS_ANDROID or FORCE_NUMERIC_KEYBOARD then
-			-- 安卓端：弹出数字键盘让用户精确输入
-			local item = self
-
-			if self.editable_group then
-				self.editable_group:clear_focus()
+	elseif self._type == "number" and (IS_ANDROID or FORCE_NUMERIC_KEYBOARD) then
+		self.keyboard:order_to_front()
+		self.keyboard:open(self.value, function(new_val)
+			if new_val ~= nil then
+				self:set_value_lable(tostring(new_val))
 			end
-
-			self.keyboard:order_to_front()
-			self.keyboard:open(self.value, function(new_val)
-				if new_val ~= nil then
-					item:set_value_lable(tostring(new_val))
-				end
-			end)
-		else
-			-- 电脑端：直接键盘录入
-			-- screen_map.window:set_responder(self)
-			self.controller:set_responder(self)
-
-			if self.editable_group then
-				self.editable_group:clear_focus()
-			end
-
-			self:set_focused(true)
-		end
-	elseif self._type == "string" then
-		-- screen_map.window:set_responder(self)
+		end)
+	else
 		self.controller:set_responder(self)
-
-		if self.editable_group then
-			self.editable_group:clear_focus()
-		end
-
+		self.editable_group.focused_item = self
 		self:set_focused(true)
 	end
 
@@ -444,7 +426,7 @@ function EditableItem:on_keypressed(key)
 			self:on_click()
 			return true
 		end
-	elseif self._type == "number" or self._type == "string" then
+	elseif self.is_focused then
 		if key == "backspace" then
 			local text = self.value_label.text
 			local byteoffset = utf8.offset(text, -1)
@@ -464,10 +446,7 @@ function EditableItem:on_keypressed(key)
 			return true
 		elseif key == "return" then
 			S:queue("GUIButtonCommon")
-			-- 按回车或ESC确认输入并取消焦点
-			self:set_focused(false)
-			-- screen_map.window:set_responder()
-			self.controller:set_responder()
+			self.editable_group:clear_focus()
 
 			return true
 		end
@@ -511,8 +490,15 @@ function EditableGroup:initialize(size, keyboard, controller, unit)
 end
 
 function EditableGroup:clear_focus()
-	for _, item in pairs(self.items) do
+	local item = self.focused_item
+
+	if item then
+		self.focused_item = nil
 		item:set_focused(false)
+
+		if self.controller.responder == item then
+			self.controller:set_responder()
+		end
 	end
 end
 

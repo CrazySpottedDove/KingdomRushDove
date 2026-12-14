@@ -1712,7 +1712,7 @@ function PluginManagerView:_set_status(text, progress)
 	end
 end
 
-function PluginManagerView:_set_transfer(name, phase, current, total, speed, progress, indeterminate, task)
+function PluginManagerView:_set_transfer(name, phase, current, total, speed, progress, indeterminate, task, show_speed)
 	local transfer = self._transfer
 
 	transfer.name = name or ""
@@ -1725,6 +1725,10 @@ function PluginManagerView:_set_transfer(name, phase, current, total, speed, pro
 
 	local metrics = format_transfer_metrics(transfer.current, transfer.total, transfer.speed)
 	local text = transfer.phase
+
+	if show_speed and speed == 0 then
+		metrics = metrics .. "  0 B/s"
+	end
 
 	if transfer.name ~= "" then
 		text = text .. ": " .. utf8_util.sanitize(transfer.name)
@@ -4643,6 +4647,47 @@ function PluginManagerView:_convert_plugin_branch_to_master(plugin_data)
 	return true, nil
 end
 
+local function new_upload_request(view, phase, total)
+	local current = 0
+	local speed = 0
+	local sample_bytes = 0
+	local sample_time = love.timer.getTime()
+
+	return function(url, options, timeout, sent)
+		local transferred = 0
+
+		local function refresh()
+			local now = love.timer.getTime()
+			local elapsed = now - sample_time
+
+			if elapsed >= 0.5 then
+				speed = sample_bytes / elapsed
+				sample_bytes = 0
+				sample_time = now
+			elseif speed == 0 and elapsed > 0.02 then
+				speed = sample_bytes / elapsed
+			end
+
+			view:_set_transfer("", phase, current, total, speed, 40 + 20 * current / total, false, nil, true)
+		end
+
+		local function update(received)
+			sample_bytes = sample_bytes + received - transferred
+			transferred = received
+			current = math.max(current, sent + received)
+			refresh()
+		end
+
+		local resp, err = view:_request(url, options, timeout, nil, refresh, update)
+
+		if transferred < #options.data and not err and resp and (tonumber(resp.code) == 200 or tonumber(resp.code) == 202) then
+			update(#options.data)
+		end
+
+		return resp, err
+	end
+end
+
 --- 分块上传完整插件包。
 --- 返回 resp, err；服务端不支持分块接口时 err == "unsupported"，由调用方回落旧接口。
 ---@param base string 已拼接好的 /plugins 地址
@@ -4656,7 +4701,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 	local version = opts.version or ""
 	local target_branch = opts.branch or "master"
 	local async_upload = opts.async_upload and true or false
-	local transfer_phase = opts.phase or string.format(_("PLUGIN_MGR_STATUS_UPLOADING_PLUGIN"), entry)
+	local transfer_phase = opts.phase
 	local total_chunks = math.max(1, math.ceil(#data / UPLOAD_CHUNK_SIZE))
 	local auth_headers = {
 		["Authorization"] = "Bearer " .. self._developer_token
@@ -4715,7 +4760,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 
 	local sent = 0
 	local total = #data
-	local speed_bps = 0
+	local upload = new_upload_request(self, transfer_phase, total)
 
 	self:_set_transfer("", transfer_phase, 0, total, 0, 40, false)
 
@@ -4730,7 +4775,6 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 		local last = math.min(first + UPLOAD_CHUNK_SIZE - 1, total)
 		local chunk = string.sub(data, first, last)
 		local chunk_resp, chunk_err
-		local chunk_t0 = love.timer.getTime()
 
 		for attempt = 1, UPLOAD_CHUNK_MAX_RETRIES do
 			if is_cancelled() then
@@ -4739,20 +4783,14 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 				return nil, "cancelled"
 			end
 
-			chunk_resp, chunk_err = self:_request(base .. "/upload/chunked/" .. upload_id .. "/" .. i, {
+			chunk_resp, chunk_err = upload(base .. "/upload/chunked/" .. upload_id .. "/" .. i, {
 				method = "PUT",
 				headers = {
 					["Authorization"] = "Bearer " .. self._developer_token,
 					["Content-Type"] = "application/octet-stream"
 				},
 				data = chunk
-			}, UPLOAD_CHUNK_TIMEOUT, is_cancelled, nil, function(received)
-				local elapsed = love.timer.getTime() - chunk_t0
-				local current = sent + received
-				local current_speed = elapsed > 0.02 and received / elapsed or speed_bps
-
-				self:_set_transfer("", transfer_phase, current, total, current_speed, 40 + 20 * current / total, false)
-			end)
+			}, UPLOAD_CHUNK_TIMEOUT, sent)
 
 			if not chunk_err and chunk_resp and tonumber(chunk_resp.code) == 200 then
 				break
@@ -4783,27 +4821,17 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 			return nil, string.format("HTTP %s %s", tostring(chunk_resp.code), tostring(chunk_resp.body))
 		end
 
-		sent = sent + #chunk
-
-		local chunk_elapsed = love.timer.getTime() - chunk_t0
-
-		if chunk_elapsed > 0.02 then
-			local chunk_speed = #chunk / chunk_elapsed
-
-			speed_bps = speed_bps > 0 and speed_bps * 0.7 + chunk_speed * 0.3 or chunk_speed
-		end
-
-		self:_set_transfer("", transfer_phase, sent, total, speed_bps, 40 + 20 * sent / total, false)
+		sent = last
 		coroutine.yield()
 	end
 
-	self:_set_transfer("", transfer_phase, total, total, speed_bps, 65, false)
+	self:_set_transfer("", transfer_phase, total, total, 0, 65, false)
 
 	local resp, err = self:_request(base .. "/upload/chunked/" .. upload_id .. "/complete", {
 		method = "POST",
 		headers = auth_headers
 	}, 600, is_cancelled, function(elapsed)
-		self:_set_transfer("", transfer_phase, total, total, speed_bps, 70, false)
+		self:_set_transfer("", transfer_phase, total, total, 0, 70, false)
 	end)
 
 	return resp, err
@@ -4889,7 +4917,9 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
 	end
 
-	self:_set_transfer("", string.format(_("PLUGIN_MGR_STATUS_UPLOADING_DELTA"), entry), 0, #patch_data, 0, 40, true)
+	local transfer_phase = string.format(_("PLUGIN_MGR_STATUS_UPLOADING_DELTA"), entry)
+
+	self:_set_transfer("", transfer_phase, 0, #patch_data, 0, 40, true)
 
 	local resp, err
 	local use_legacy_upload = #patch_data < UPLOAD_CHUNK_THRESHOLD
@@ -4901,7 +4931,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 			version = version,
 			branch = plugin_data.config.branch or "master",
 			async_upload = true,
-			phase = string.format(_("PLUGIN_MGR_STATUS_UPLOADING_DELTA"), entry)
+			phase = transfer_phase
 		})
 
 		if err == "unsupported" then
@@ -4913,7 +4943,9 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 	end
 
 	if use_legacy_upload then
-		resp, err = self:_request(base .. "/upload", {
+		local upload = new_upload_request(self, transfer_phase, #patch_data)
+
+		resp, err = upload(base .. "/upload", {
 			method = "POST",
 			headers = {
 				["Authorization"] = "Bearer " .. self._developer_token,
@@ -4925,9 +4957,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 				["X-Upload-Async"] = "1"
 			},
 			data = patch_data
-		}, 600, nil, function(elapsed)
-			self:_set_transfer("", string.format(_("PLUGIN_MGR_STATUS_UPLOADING_DELTA"), entry), 0, #patch_data, 0, 40, true)
-		end)
+		}, 600, 0)
 	end
 
 	if err then
@@ -5201,7 +5231,9 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 		upload_headers["X-Upload-Async"] = "1"
 	end
 
-	self:_set_transfer("", string.format(_("PLUGIN_MGR_STATUS_UPLOADING_PLUGIN"), entry), 0, #zip_data, 0, 40, true)
+	local transfer_phase = string.format(_("PLUGIN_MGR_STATUS_UPLOADING_PLUGIN"), entry)
+
+	self:_set_transfer("", transfer_phase, 0, #zip_data, 0, 40, true)
 
 	local resp, err
 	local use_legacy_upload = #zip_data < UPLOAD_CHUNK_THRESHOLD
@@ -5212,7 +5244,8 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 			entry = entry,
 			version = version,
 			branch = target_branch,
-			async_upload = async_upload
+			async_upload = async_upload,
+			phase = transfer_phase
 		})
 
 		if err == "unsupported" then
@@ -5225,13 +5258,13 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 	end
 
 	if use_legacy_upload then
-		resp, err = self:_request(base .. "/upload", {
+		local upload = new_upload_request(self, transfer_phase, #zip_data)
+
+		resp, err = upload(base .. "/upload", {
 			method = "POST",
 			headers = upload_headers,
 			data = zip_data
-		}, 600, nil, function(elapsed)
-			self:_set_transfer("", string.format(_("PLUGIN_MGR_STATUS_UPLOADING_PLUGIN"), entry), 0, #zip_data, 0, 40, true)
-		end)
+		}, 600, 0)
 	end
 
 	if err then

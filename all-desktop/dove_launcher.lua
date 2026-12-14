@@ -464,11 +464,63 @@ function screen:request_exit(action)
 		self._pending_exit = action
 		self._pending_page = nil
 
-		self:show_config_confirm()
+		local auto_save = self.params.launch_options.auto_save_on_close
+
+		if self.page == "settings" then
+			auto_save = config_view.data_group:get_value("auto_save_on_close")
+		end
+
+		if auto_save then
+			self:finish_pending(true, false)
+		else
+			self:show_config_confirm()
+		end
 	elseif action == "quit" then
 		self:quit_game(true)
 	elseif self.page ~= "plugins" or self.plugin_manager:apply() then
 		self.starting = "play"
+	end
+end
+
+function screen:finish_pending(should_save, from_dialog)
+	local action = self._pending_exit
+	local plugin = self.page == "plugins" and self.plugin_manager
+
+	if should_save then
+		if plugin then
+			if action == "quit" and not plugin:save() then
+				return
+			elseif action == "play" and not plugin:apply() and self.starting ~= "restart" then
+				return
+			end
+		else
+			local view = self:current_config_view()
+
+			if view and not view:apply() then
+				return
+			end
+		end
+	end
+
+	if from_dialog then
+		self._config_confirm.hidden = true
+	end
+
+	self._pending_exit = nil
+	self.window:focus_view(nil)
+
+	if action == "quit" then
+		self:quit_game(should_save)
+	elseif action == "play" then
+		self.discard_settings = not should_save
+
+		if not should_save and plugin and (plugin._restart_required or plugin:_needs_restart()) then
+			self.starting = "restart"
+		else
+			self.starting = self.starting or "play"
+		end
+	else
+		self:show_page(self._pending_page)
 	end
 end
 
@@ -538,55 +590,16 @@ function screen:show_config_confirm()
 			return btn
 		end
 
-		local function finish_pending(should_save)
-			local action = self._pending_exit
-			local plugin = self.page == "plugins" and self.plugin_manager
-
-			if should_save then
-				if plugin then
-					if action == "quit" and not plugin:save() then
-						return
-					elseif action == "play" and not plugin:apply() and self.starting ~= "restart" then
-						return
-					end
-				else
-					local view = self:current_config_view()
-
-					if view and not view:apply() then
-						return
-					end
-				end
-			end
-
-			self._config_confirm.hidden = true
-			self._pending_exit = nil
-			self.window:focus_view(nil)
-
-			if action == "quit" then
-				self:quit_game(should_save)
-			elseif action == "play" then
-				self.discard_settings = not should_save
-
-				if not should_save and plugin and (plugin._restart_required or plugin:_needs_restart()) then
-					self.starting = "restart"
-				else
-					self.starting = self.starting or "play"
-				end
-			else
-				self:show_page(self._pending_page)
-			end
-		end
-
 		local save_btn = confirm_button(_("PLUGIN_MGR_BTN_SAVE"), button_x, true)
 
 		save_btn.on_press = function()
-			finish_pending(true)
+			self:finish_pending(true, true)
 		end
 
 		local discard_btn = confirm_button(_("PLUGIN_MGR_BTN_EXIT_DIRECTLY"), button_x - button_w - gap, false)
 
 		discard_btn.on_press = function()
-			finish_pending(false)
+			self:finish_pending(false, true)
 		end
 
 		local cancel_btn = confirm_button(_("UPDATER_UI_CANCEL_BTN"), button_x - (button_w + gap) * 2, false)
@@ -1704,7 +1717,8 @@ function screen:build_settings()
 			fps = source.fps,
 			update_last_site = source.update_last_site,
 			skip_must_read = source.launch_options.skip_must_read,
-			skip_settings = source.launch_options.skip_settings
+			skip_settings = source.launch_options.skip_settings,
+			auto_save_on_close = source.launch_options.auto_save_on_close
 		}
 		if not IS_ANDROID then
 			data.resolution = source.width .. " × " .. source.height
@@ -1763,11 +1777,27 @@ function screen:build_settings()
 				label = _("LAUNCHER_SKIP"),
 				description = _("LAUNCHER_SETTINGS_SKIP_DESC")
 			},
+			auto_save_on_close = {
+				label = _("LAUNCHER_SETTINGS_AUTO_SAVE"),
+				description = _("LAUNCHER_SETTINGS_AUTO_SAVE_DESC")
+			},
 			large_pointer = {
 				label = _("SETTINGS_LARGE_MOUSE_POINTER")
 			}
 		},
-		order = {"locale", "fps", "resolution", "fullscreen", "vsync", "update_last_site", "update_enabled", "skip_must_read", "skip_settings", "large_pointer"}
+		order = {
+			"locale",
+			"fps",
+			"resolution",
+			"fullscreen",
+			"vsync",
+			"update_last_site",
+			"update_enabled",
+			"skip_must_read",
+			"skip_settings",
+			"auto_save_on_close",
+			"large_pointer"
+		}
 	})
 	function view:load()
 		self.data_group:set_all_data(settings_data(params))
@@ -1782,6 +1812,7 @@ function screen:build_settings()
 		edited.fps = data.fps
 		edited.launch_options.skip_must_read = data.skip_must_read
 		edited.launch_options.skip_settings = data.skip_settings
+		edited.launch_options.auto_save_on_close = data.auto_save_on_close
 		if not IS_ANDROID then
 			local width, height = data.resolution:match("^(%d+) × (%d+)$")
 
