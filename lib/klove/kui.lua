@@ -1226,6 +1226,12 @@ function KWindow:mousepressed(x, y, button, istouch)
 		end
 	end
 
+	local responder = self.responder
+
+	if event_name == "on_down" and responder and responder.on_click_outside and self._click_start_view ~= responder then
+		responder:on_click_outside()
+	end
+
 	for _, v in pairs(hl) do
 		log.paranoid(" checking event %s in view %s[%s]", event_name, tostring(v), v.id)
 

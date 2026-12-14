@@ -4148,6 +4148,8 @@ return {
 	LAUNCHER_RECOVERY = "The previous startup stopped before the map opened. Check your plugin settings, then start the game.",
 	LAUNCHER_RETURN = "Return",
 	LAUNCHER_SETTINGS = "Settings",
+	LAUNCHER_SETTINGS_AUTO_SAVE = "Save on close",
+	LAUNCHER_SETTINGS_AUTO_SAVE_DESC = "Save changes without asking when you start the game, return to the map or quit.",
 	LAUNCHER_SETTINGS_CUSTOM_NETWORK = "Custom",
 	LAUNCHER_SETTINGS_SKIP_DESC = "Open the game directly next time. You can reopen the launcher from the game.",
 	LAUNCHER_SETTINGS_SKIP_NOTE_DESC = "Skip the author's note when entering the game.",

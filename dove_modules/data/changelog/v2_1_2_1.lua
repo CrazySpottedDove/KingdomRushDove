@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-13",
 	author = "CrazySpottedDove",
 	message = "feat: 新增雷格森法术"
+}, {
+	date = "2026-12-14",
+	author = "CrazySpottedDove",
+	message = "feat: 添加关闭启动器时自动保存更改设置项"
 }}
