@@ -713,12 +713,11 @@ tt.sound_events.insert = "DwarfTaunt"
 tt.sound_events.change_rally_point = "DwarfTaunt"
 tt.tower.price = 185
 tt.tower.type = "barrack_dwarf"
+
 tt = RT("soldier_dwarf", "soldier_militia")
 image_y = 42
 anchor_y = 0.21428571428571427
-
 AC(tt, "powers")
-
 tt.beer = {}
 tt.beer.animation = "beer"
 tt.beer.cooldown = 12
@@ -2464,7 +2463,7 @@ tt.melee.attacks[1].damage_max = 26
 tt.ranged.attacks[1].animation = "attack"
 tt.ranged.attacks[1].bullet = "bullet_soldier_tower_dwarf"
 tt.ranged.attacks[1].cooldown = 1.5
-tt.ranged.attacks[1].max_range = 180
+tt.ranged.attacks[1].max_range = 190
 tt.ranged.attacks[1].min_range = 0
 tt.ranged.attacks[1].shoot_time = fts(20)
 tt.ranged.attacks[1].check_target_before_shot = true

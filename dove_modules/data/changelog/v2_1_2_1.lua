@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-14",
 	author = "CrazySpottedDove",
 	message = "feat: 添加关闭启动器时自动保存更改设置项"
+}, {
+	date = "2026-12-15",
+	author = "CrazySpottedDove",
+	message = "balance: 提高5代矮人的射程"
 }}
