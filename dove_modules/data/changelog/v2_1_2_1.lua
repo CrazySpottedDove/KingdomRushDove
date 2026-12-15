@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-15",
 	author = "CrazySpottedDove",
 	message = "feat: 新增防御塔：六代精灵游侠兵营"
+}, {
+	date = "2026-12-15",
+	author = "CrazySpottedDove",
+	message = "balance: 下调哨兵二技能的流血伤害"
 }}
