@@ -944,6 +944,13 @@ return {
 			tt_desc = _("TOWER_KNIGHTS_DESCRIPTION")
 		}),
 		M(tpl.upgrade, {
+			action_arg = "tower_elven_barrack",
+			type = "elven_barrack",
+			image = "kr6_quickmenu_main_icon_elven_barrack",
+			tt_title = _("TOWER_ELVEN_BARRACK_NAME"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_DESCRIPTION")
+		}),
+		M(tpl.upgrade, {
 			action_arg = "tower_wildcat",
 			type = "wildcat",
 			image = "kr6_quickmenu_main_icon_wildcat",
@@ -4362,6 +4369,49 @@ return {
 		}, {
 			tt_title = _("TOWER_KNIGHTS_SKILL_C_NAME_3"),
 			tt_desc = _("TOWER_KNIGHTS_SKILL_C_DESCRIPTION_3")
+		}}
+	}), tpl.rally, tpl.sell}},
+	elven_barrack = {{M(tpl.upgrade_power, {
+		action_arg = "skill_a",
+		image = "kr6_quickmenu_special_icons_elven_barrack_0001",
+		sounds = {"TowerSylvanElfHallSkillATaunt"},
+		place = 6,
+		tt_phrase = _("TOWER_ELVEN_BARRACK_SKILL_A_NOTE"),
+		tt_list = {{
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_A_NAME_1"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_A_DESCRIPTION_1")
+		}, {
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_A_NAME_2"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_A_DESCRIPTION_2")
+		}, {
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_A_NAME_3"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_A_DESCRIPTION_3")
+		}}
+	}), M(tpl.upgrade_power, {
+		action_arg = "skill_b",
+		image = "kr6_quickmenu_special_icons_elven_barrack_0002",
+		sounds = {"TowerSylvanElfHallSkillBTaunt"},
+		place = 5,
+		tt_phrase = _("TOWER_ELVEN_BARRACK_SKILL_B_NOTE"),
+		tt_list = {{
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_B_NAME_1"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_B_DESCRIPTION_1")
+		}, {
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_B_NAME_2"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_B_DESCRIPTION_2")
+		}, {
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_B_NAME_3"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_B_DESCRIPTION_3")
+		}}
+	}), M(tpl.upgrade_power, {
+		action_arg = "skill_c",
+		image = "kr6_quickmenu_special_icons_elven_barrack_0003",
+		sounds = {"TowerSylvanElfHallSkillCTaunt"},
+		place = 7,
+		tt_phrase = _("TOWER_ELVEN_BARRACK_SKILL_C_NOTE"),
+		tt_list = {{
+			tt_title = _("TOWER_ELVEN_BARRACK_SKILL_C_NAME_1"),
+			tt_desc = _("TOWER_ELVEN_BARRACK_SKILL_C_DESCRIPTION_1")
 		}}
 	}), tpl.rally, tpl.sell}},
 	tree = {{M(tpl.upgrade_power, {

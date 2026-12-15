@@ -329,6 +329,13 @@ return {
 		image = "kr6_encyclopedia_towers_0048",
 		layout = N_TOWER
 	},
+	TOWER_ELVEN_BARRACK = {
+		prefix = "TOWER_ELVEN_BARRACK",
+		always = true,
+		sub = "TOWER_BARRACKS_SUBTITLE",
+		image = "kr6_encyclopedia_towers_0088",
+		layout = N_TOWER
+	},
 	TOWER_OWL = {
 		prefix = "TOWER_OWL",
 		always = true,

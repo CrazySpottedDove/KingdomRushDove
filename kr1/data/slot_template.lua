@@ -153,6 +153,7 @@ return {
 			"tower_dragons_lvl4",
 			"tower_stage_28_priests_barrack",
 			"tower_knights",
+			"tower_elven_barrack",
 			"tower_archers",
 			"tower_wizard",
 			"tower_catapult",

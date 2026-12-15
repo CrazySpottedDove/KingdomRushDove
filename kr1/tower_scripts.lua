@@ -42010,4 +42010,239 @@ function scripts.aura_owl_tornado.update(this, store)
 	simulation:queue_remove_entity(this)
 end
 
+scripts.tower_elven_barrack = {}
+
+function scripts.tower_elven_barrack.upgrade_soldiers(this, power_name, power, store)
+	for _, soldier in ipairs(this.barrack.soldiers) do
+		soldier.powers[power_name].level = power.level
+		SU.soldier_power_upgrade(soldier, power_name)
+	end
+end
+
+function scripts.tower_elven_barrack.upgrade_hall(this, power_name, power, store)
+	local extra = power.level * power.extra_soldiers
+	this.barrack.max_soldiers = this.barrack.max_soldiers + extra - power.applied_soldiers
+	power.applied_soldiers = extra
+	this.barrack.rally_new = true
+	this.render.sprites[4].hidden = power.level == 0
+end
+
+scripts.bullet_elven_barrack = {}
+
+function scripts.bullet_elven_barrack.insert(this, store)
+	local b = this.bullet
+	local power = T("tower_elven_barrack").powers.skill_b
+	b.damage_min = b.damage_min + power.damage_min[b.level]
+	b.damage_max = b.damage_max + power.damage_max[b.level]
+	return scripts.arrow5_fixed_height.insert(this, store)
+end
+
+scripts.soldier_elven_barrack = {}
+
+function scripts.soldier_elven_barrack.get_info(this)
+	local info = scripts.soldier_barrack.get_info(this)
+	local level = this.powers.skill_b.level
+	if level > 0 then
+		local power = T("tower_elven_barrack").powers.skill_b
+		info.ranged_damage_min = info.ranged_damage_min + power.damage_min[level] * this.unit.damage_factor
+		info.ranged_damage_max = info.ranged_damage_max + power.damage_max[level] * this.unit.damage_factor
+	end
+	return info
+end
+
+function scripts.soldier_elven_barrack.can_dodge(store, this)
+	local power = this.powers.skill_a
+	if power.spinning then
+		return false
+	end
+	if power.level > 0 and random() < T("tower_elven_barrack").powers.skill_a.chance[power.level] then
+		power.counter = true
+	end
+	return true
+end
+
+function scripts.soldier_elven_barrack.update(this, store)
+	if this.vis._bans_added then
+		U.bans_remove(this.vis, F_ALL)
+		this.vis._bans_added = nil
+	end
+
+	local power = this.powers.skill_a
+	local spin = T("tower_elven_barrack").powers.skill_a
+	local melee = this.melee.attacks[1]
+	local combo = table.deepclone(melee)
+	combo.animation = "melee2"
+	combo.hit_time = fts(7)
+	local ult = this.timed_attacks.list[1]
+	local bullet = T(ult.bullet).bullet
+	local damage = E:create_entity("damage")
+	damage.damage_type = bullet.damage_type
+	local marks = {"mod_elven_barrack_ult_mark"}
+	local wait_ts
+	local combat_ts = 0
+
+	local function needs_shot(enemy)
+		local marked = 0
+		for _, mark in ipairs(U.get_modifiers(store, enemy, marks)) do
+			marked = marked + mark.pred_damage
+		end
+		return marked < enemy.health.hp
+	end
+
+	local function enter_combat()
+		this.idle_flip.last_animation = "combatidle"
+		combat_ts = store.tick_ts
+	end
+
+	local function y_spin()
+		local level = power.level
+		S:queue("TowerSylvanElfHallSpinningGlaiveCast")
+		local previous = this.health.ignore_damage
+		this.health.ignore_damage = true
+		power.spinning = true
+		U.animation_start_default(this, "spinstart", nil, store.tick_ts, false)
+		if not SU.y_soldier_animation_wait(this) then
+			local start = store.tick_ts
+			local next_hit = start
+			U.animation_start_default(this, "spinloop", nil, start, true)
+			while store.tick_ts - start < spin.duration[level] and not SU.soldier_interrupted(this) do
+				if store.tick_ts >= next_hit then
+					next_hit = next_hit + spin.damage_every
+					local targets = U.find_enemies_in_range_filter_off(this.pos, spin.damage_radius, F_AREA, bor(F_FLYING, F_CLIFF))
+					if targets then
+						for _, enemy in ipairs(targets) do
+							local value = math.ceil(this.unit.damage_factor * random(spin.damage_min[level], spin.damage_max[level]))
+							queue_damage(store, E.assign_damage(bor(DAMAGE_PHYSICAL, DAMAGE_NO_DODGE), value, this.id, enemy.id))
+							local fx = E:create_entity("fx_elven_barrack_spin_hit")
+							fx.pos:set(enemy.pos.x + enemy.unit.hit_offset.x, enemy.pos.y + enemy.unit.hit_offset.y)
+							fx.render.sprites[1].ts = store.tick_ts
+							simulation:queue_insert_entity(fx)
+						end
+					end
+				end
+				coroutine.yield()
+			end
+		end
+		power.spinning = false
+		this.health.ignore_damage = previous
+		if not SU.soldier_interrupted(this) then
+			U.animation_start_default(this, "spinend", nil, store.tick_ts, false)
+			SU.y_soldier_animation_wait(this)
+		end
+		melee.ts = store.tick_ts
+	end
+
+	while true do
+		local target, brk, sta
+		if this.health.dead then
+			this.ui.can_click = false
+			SU.y_soldier_death(store, this)
+			return
+		end
+		if this.unit.is_stunned then
+			SU.soldier_idle(store, this)
+			goto continue
+		end
+		if this.dodge.active then
+			this.dodge.active = false
+			signal.emit("soldier-dodge", this)
+			if not power.counter and store.tick_ts - this.dodge.last_doge_ts < 0.1 then
+				enter_combat()
+				U.animation_start_default(this, this.dodge.animation, nil, store.tick_ts, false)
+				while not power.counter and not U.animation_finished_default(this) and not SU.soldier_interrupted(this) do
+					coroutine.yield()
+				end
+				this.dodge.active = false
+				if SU.soldier_interrupted(this) then
+					power.counter = false
+					goto continue
+				end
+			end
+		end
+		if power.counter then
+			power.counter = false
+			if not SU.soldier_interrupted(this) then
+				enter_combat()
+				y_spin()
+			end
+			goto continue
+		end
+		while this.nav_rally.new do
+			if SU.y_soldier_new_rally(store, this) then
+				goto continue
+			end
+		end
+
+		if ready_to_attack(ult, store, this.unit.cooldown_factor) and (not wait_ts or store.tick_ts >= wait_ts) then
+			local target, _, pred_pos = U.find_foremost_enemy_in_range_filter_on(this.pos, ult.max_range, ult.shoot_time, ult.vis_flags, ult.vis_bans, needs_shot)
+			if not target then
+				wait_ts = nil
+				ult.ts = ult.ts + fts(10)
+			elseif not wait_ts then
+				wait_ts = store.tick_ts + random() * ult.random_delay
+			else
+				wait_ts = nil
+				local mark = E:create_entity(marks[1])
+				mark.modifier.target_id = target.id
+				mark.modifier.source_id = this.id
+				damage.value = math.ceil(bullet.damage_min * this.unit.damage_factor)
+				mark.pred_damage = U.predict_damage(target, damage)
+				simulation:queue_insert_entity(mark)
+				local start_ts = store.tick_ts
+				if SU.y_soldier_do_ranged_attack(store, this, target, ult, pred_pos) then
+					ult.ts = start_ts
+				end
+				mark.modifier.duration = 0
+				enter_combat()
+				goto continue
+			end
+		end
+
+		brk, sta = SU.y_soldier_ranged_attacks(store, this)
+		if brk or sta == A_DONE then
+			enter_combat()
+			goto continue
+		end
+
+		target = SU.soldier_pick_melee_target(store, this)
+		if target then
+			if SU.soldier_move_to_slot_step(store, this, target) or not SU.soldier_pick_melee_attack(store, this, target) then
+				goto continue
+			end
+			enter_combat()
+			if power.level > 0 and random() < spin.chance[power.level] then
+				y_spin()
+			elseif SU.y_soldier_do_single_melee_attack(store, this, target, melee) then
+				if target.health.dead or not store.entities[target.id] then
+					U.animation_start_default(this, "stopatfirsthitifenemydead", nil, store.tick_ts, false)
+					SU.y_soldier_animation_wait(this)
+				else
+					SU.y_soldier_do_single_melee_attack(store, this, target, combo)
+				end
+			end
+			goto continue
+		end
+
+		if SU.soldier_go_back_step(store, this) then
+			goto continue
+		end
+		if this.idle_flip.last_animation == "combatidle" and store.tick_ts - combat_ts > 1.5 then
+			if U.find_first_enemy_in_range_filter_off(this.nav_rally.center, 150, 0, 0) then
+				combat_ts = store.tick_ts
+			else
+				this.idle_flip.last_animation = "idle"
+				U.animation_start_default(this, "backtoidle", nil, store.tick_ts, false)
+				if SU.y_soldier_animation_wait(this) then
+					goto continue
+				end
+			end
+		end
+		SU.soldier_idle(store, this)
+		SU.soldier_regen(store, this)
+
+		::continue::
+		coroutine.yield()
+	end
+end
+
 return scripts
