@@ -8151,14 +8151,14 @@ return {
 	},
 	kr6_boss_health_bar_icon_0009 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {985, 136, 142, 108},
 		size = {142, 108},
 		trim = {0, 0, 0, 0}
 	},
 	kr6_info_portraits_enemies_0072 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {285, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8166,7 +8166,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0073 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {565, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8174,7 +8174,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0074 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {845, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8182,7 +8182,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0075 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {705, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8190,7 +8190,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0076 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {145, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8198,7 +8198,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0077 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {425, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8206,7 +8206,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0078 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {5, 136, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8214,7 +8214,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0079 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {425, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8222,7 +8222,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0080 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {285, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8230,7 +8230,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0081 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {145, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8238,7 +8238,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0082 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {565, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8246,7 +8246,7 @@ return {
 	},
 	kr6_info_portraits_enemies_0083 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {845, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
@@ -8254,24 +8254,40 @@ return {
 	},
 	kr6_info_portraits_soldiers_0076 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {705, 2, 136, 130},
 		size = {136, 130},
 		trim = {0, 0, 0, 0}
 	},
 	kr6_info_portraits_soldiers_0077 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {985, 2, 136, 130},
 		size = {136, 130},
 		trim = {0, 0, 0, 0}
 	},
 	kr6_info_portraits_towers_0040 = {
 		a_name = "gui_portraits_kr6_update2.dds",
-		a_size = {1132, 268},
+		a_size = {1132, 400},
 		f_quad = {5, 2, 136, 130},
 		ref_scale = 0.703125,
 		size = {136, 130},
 		trim = {0, 0, 0, 0}
+	},
+	kr6_info_portraits_towers_0039 = {
+		a_name = "gui_portraits_kr6_update2.dds",
+		a_size = {1132, 400},
+		f_quad = {988, 248, 120, 130},
+		ref_scale = 0.703125,
+		size = {136, 130},
+		trim = {0, 0, 16, 0}
+	},
+	kr6_info_portraits_soldiers_0081 = {
+		a_name = "gui_portraits_kr6_update2.dds",
+		a_size = {1132, 400},
+		f_quad = {0, 272, 120, 126},
+		ref_scale = 0.703125,
+		size = {136, 130},
+		trim = {0, 4, 16, 0}
 	}
 }

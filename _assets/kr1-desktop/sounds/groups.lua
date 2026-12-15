@@ -3895,6 +3895,27 @@ return {
 		},
 		keep = true
 	},
+	tower_elven_barrack = {
+		files = {
+			"kr6_sfx_towers_archerGarrison_basicAttack_cast_var2_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_livingBow_cast_var1_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_livingBow_cast_var2_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_livingBow_cast_var3_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var1_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var2_v1.ogg",
+			"kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var3_v1.ogg",
+			"kr_sylvanelfhall_skill-a_a.ogg",
+			"kr_sylvanelfhall_skill-b_b.ogg",
+			"kr_sylvanelfhall_skill-c_a.ogg",
+			"kr_sylvanelfhall_taunt-01_c.ogg",
+			"kr_sylvanelfhall_taunt-02_b.ogg",
+			"kr_sylvanelfhall_taunt-03_c.ogg",
+			"kr_sylvanelfhall_taunt-04_a.ogg",
+			"kra_sfx_tower_paladinCovenant_unitDeath_var1_v1.ogg",
+			"kra_sfx_tower_paladinCovenant_unitDeath_var2_v1.ogg",
+			"kra_sfx_tower_paladinCovenant_unitDeath_var3_v1.ogg"
+		}
+	},
 	tower_knights = {
 		files = {
 			"kr_voice_knightsorder_taunt01_a.ogg",

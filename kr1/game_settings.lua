@@ -117,6 +117,7 @@ GS.barrack_towers = {
 	"tower_twilight_elves_barrack",
 	"tower_stage_28_priests_barrack",
 	"tower_knights",
+	"tower_elven_barrack",
 	"tower_wildcat",
 	"tower_miners"
 }

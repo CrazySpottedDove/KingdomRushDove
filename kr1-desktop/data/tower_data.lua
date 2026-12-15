@@ -576,5 +576,11 @@ return {
 		icon = 84,
 		detail_icon = 84,
 		from_kr = 6
+	},
+	{
+		name = "tower_elven_barrack",
+		icon = 88,
+		detail_icon = 88,
+		from_kr = 6
 	}
 }

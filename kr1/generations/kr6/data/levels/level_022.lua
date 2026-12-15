@@ -60,6 +60,7 @@ function level:update(store)
 	end
 	if campaign then
 		LU.insert_hero(store, "hero_stage_222_alleria", v(240, 450))
+		signal.emit("wave-notification", "view", "TOWER_ELVEN_BARRACK")
 		U.sprites_hide(masks[7])
 		enable_holders(holders, false)
 		for _, phase in ipairs(phases) do

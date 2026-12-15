@@ -662,6 +662,7 @@ return {
 		"elfosstage222horn_bubbleDef",
 		"lampDef"
 	},
+	unlock_towers = {"tower_elven_barrack"},
 	required_sounds = {"music_stage222", "enemies_UPDATE2", "tower_sunray_master", "stage_222", "terrain_1_common", "terrain_1_common_kr6"},
 	required_textures = {"go_stage222_bg", "go_enemies_UPDATE2", "go_stage222", "go_towers_sunray_master"}
 }

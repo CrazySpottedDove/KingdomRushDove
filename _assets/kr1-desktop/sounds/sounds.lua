@@ -12960,6 +12960,74 @@ return {
 		mode = "random",
 		source_group = "SFX"
 	},
+	TowerElvenBarrackBowMasteryShoot = {
+		loop = false,
+		gain = 0.7,
+		source_group = "SFX",
+		files = {"kr6_sfx_towers_archerGarrison_basicAttack_cast_var2_v1.ogg"}
+	},
+	TowerElvenBarrackUnitDeath = {
+		mode = "sequence",
+		source_group = "SFX",
+		loop = false,
+		gain = 1.5,
+		files = {"kra_sfx_tower_paladinCovenant_unitDeath_var1_v1.ogg", "kra_sfx_tower_paladinCovenant_unitDeath_var2_v1.ogg", "kra_sfx_tower_paladinCovenant_unitDeath_var3_v1.ogg"}
+	},
+	TowerSylvanElfHallTaunt = {
+		ignore = 1,
+		mode = "sequence",
+		source_group = "TAUNTS",
+		loop = false,
+		gain = 0.7,
+		files = {"kr_sylvanelfhall_taunt-02_b.ogg", "kr_sylvanelfhall_taunt-03_c.ogg", "kr_sylvanelfhall_taunt-04_a.ogg"}
+	},
+	TowerSylvanElfHallTauntSelect = {
+		interruptible = true,
+		mode = "sequence",
+		source_group = "TAUNTS",
+		loop = false,
+		gain = 0.9,
+		files = {"kr_sylvanelfhall_taunt-01_c.ogg"}
+	},
+	TowerSylvanElfHallTauntLevel4 = {
+		mode = "sequence",
+		source_group = "TAUNTS",
+		loop = false,
+		gain = 0.9,
+		files = {"kr_sylvanelfhall_taunt-01_c.ogg"}
+	},
+	TowerSylvanElfHallSkillATaunt = {
+		loop = false,
+		gain = 0.8,
+		source_group = "TAUNTS",
+		files = {"kr_sylvanelfhall_skill-a_a.ogg"}
+	},
+	TowerSylvanElfHallSkillBTaunt = {
+		loop = false,
+		gain = 0.8,
+		source_group = "TAUNTS",
+		files = {"kr_sylvanelfhall_skill-b_b.ogg"}
+	},
+	TowerSylvanElfHallSkillCTaunt = {
+		loop = false,
+		gain = 0.8,
+		source_group = "TAUNTS",
+		files = {"kr_sylvanelfhall_skill-c_a.ogg"}
+	},
+	TowerSylvanElfHallSpinningGlaiveCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var1_v1.ogg", "kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var2_v1.ogg", "kr6_sfx_towers_sylvanElfHall_spinningGlaive_cast_var3_v1.ogg"}
+	},
+	TowerSylvanElfHallLivingBowCast = {
+		mode = "random",
+		source_group = "SFX",
+		loop = false,
+		gain = 0.7,
+		files = {"kr6_sfx_towers_sylvanElfHall_livingBow_cast_var1_v1.ogg", "kr6_sfx_towers_sylvanElfHall_livingBow_cast_var2_v1.ogg", "kr6_sfx_towers_sylvanElfHall_livingBow_cast_var3_v1.ogg"}
+	},
 	TowerKnightsOrderTaunt = {
 		files = {"kr_voice_knightsorder_taunt02_c.ogg", "kr_voice_knightsorder_taunt03_a.ogg", "kr_voice_knightsorder_taunt04_a.ogg"},
 		gain = 0.9,

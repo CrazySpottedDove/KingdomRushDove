@@ -49181,5 +49181,40 @@ return {
 		prefix = "twilight_tideshifter_hit",
 		to = 4,
 		from = 1
+	},
+	elves_door4_open = {
+		prefix = "elves_door4",
+		to = 8,
+		from = 1
+	},
+	elves_door4_close = {
+		prefix = "elves_door4",
+		to = 15,
+		from = 9
+	},
+	elves_arrow_miss_run = {
+		prefix = "elves_arrow",
+		to = 11,
+		from = 2
+	},
+	elves_arrow_miss_idle = {
+		prefix = "elves_arrow",
+		to = 11,
+		from = 11
+	},
+	elves_spin_hit_run = {
+		prefix = "spin_hit",
+		to = 7,
+		from = 1
+	},
+	elves_ult_hit_run = {
+		prefix = "elves_ult_hit",
+		to = 25,
+		from = 1
+	},
+	elves_ult_trail_run = {
+		prefix = "elves_ult_trail",
+		to = 23,
+		from = 1
 	}
 }
