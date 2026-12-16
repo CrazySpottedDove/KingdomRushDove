@@ -5600,9 +5600,8 @@ local function enemy_mocked_logic(this, store)
 				U.animation_start_default(this, "idle", flip_x, store.tick_ts, true)
 				-- 让敌人只会傻乎乎地近战普攻
 				SU.y_enemy_melee_attacks(store, this, source)
+				coroutine.yield()
 			end
-
-			coroutine.yield()
 		else
 			SU.y_enemy_stun(store, this)
 		end

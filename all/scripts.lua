@@ -3613,7 +3613,7 @@ function scripts.bolt_enemy.update(this, store)
 		coroutine.yield()
 	end
 
-	if target and not target.health.dead then
+	if target and not target.health.dead and not SU.unit_dodges(store, target, true) then
 		local d = SU.create_bullet_damage(b, target.id, this.id)
 
 		queue_damage(store, d)

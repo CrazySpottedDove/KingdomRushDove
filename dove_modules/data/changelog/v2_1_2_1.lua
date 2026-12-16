@@ -31,4 +31,8 @@ return {{
 	date = "2026-12-15",
 	author = "CrazySpottedDove",
 	message = "balance: 下调哨兵二技能的流血伤害"
+}, {
+	date = "2026-12-16",
+	author = "CrazySpottedDove",
+	message = "fix: 修复敌人的法球无法被闪避的问题；修复敌人被嘲讽时移速减半的问题；优化六代精灵兵营的索敌逻辑"
 }}
