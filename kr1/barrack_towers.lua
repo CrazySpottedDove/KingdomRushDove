@@ -4705,6 +4705,7 @@ tt.timed_attacks.list[1].animation = "ult"
 tt.timed_attacks.list[1].bullet = "bullet_elven_barrack_ultimate"
 tt.timed_attacks.list[1].shoot_time = fts(23)
 tt.timed_attacks.list[1].cooldown = 35
+tt.timed_attacks.list[1].min_range = 0
 tt.timed_attacks.list[1].max_range = 200
 tt.timed_attacks.list[1].bullet_start_offset = {v(6, 18)}
 tt.timed_attacks.list[1].random_delay = 1
