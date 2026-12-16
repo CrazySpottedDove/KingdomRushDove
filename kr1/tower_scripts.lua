@@ -42050,9 +42050,12 @@ function scripts.soldier_elven_barrack.get_info(this)
 	return info
 end
 
-function scripts.soldier_elven_barrack.can_dodge(store, this)
+function scripts.soldier_elven_barrack.can_dodge(store, this, ranged_attack)
 	local power = this.powers.skill_a
 	if power.spinning then
+		return false
+	end
+	if random() * (ranged_attack and 0.6 or 1) > this.dodge.exact_chance then
 		return false
 	end
 	if power.level > 0 and random() < T("tower_elven_barrack").powers.skill_a.chance[power.level] then
