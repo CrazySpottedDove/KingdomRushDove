@@ -1331,6 +1331,7 @@ return {
 			"kr_illiana_taunt01_a.ogg",
 			"kr_osnir_taunt01_b.ogg",
 			"kr_dalia_taunt01_b.ogg",
+			"kr_faustus_taunt-01_c.ogg",
 			"kr4_hero_murglun_taunt_1.ogg",
 			"kr_voice_lucerna_select01_a.ogg"
 		},

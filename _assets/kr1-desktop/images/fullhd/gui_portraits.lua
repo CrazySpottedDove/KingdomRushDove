@@ -8289,5 +8289,36 @@ return {
 		ref_scale = 0.703125,
 		size = {136, 130},
 		trim = {0, 4, 16, 0}
+	},
+	kr6_hero_portraits_0020 = {
+		a_name = "gui_portraits.dds",
+		a_size = {3052, 3200},
+		f_quad = {4, 1812, 144, 142},
+		size = {144, 142},
+		trim = {0, 0, 0, 0}
+	},
+	kr6_info_portraits_heroes_0021 = {
+		a_name = "gui_portraits.dds",
+		a_size = {3052, 3200},
+		f_quad = {4, 1960, 124, 124},
+		ref_scale = 0.703125,
+		size = {136, 130},
+		trim = {0, 6, 12, 0}
+	},
+	kr6_info_portraits_soldiers_0082 = {
+		a_name = "gui_portraits.dds",
+		a_size = {3052, 3200},
+		f_quad = {4, 2088, 110, 128},
+		ref_scale = 0.703125,
+		size = {136, 130},
+		trim = {0, 2, 26, 0}
+	},
+	kr6_info_portraits_soldiers_0083 = {
+		a_name = "gui_portraits.dds",
+		a_size = {3052, 3200},
+		f_quad = {4, 2220, 111, 128},
+		ref_scale = 0.703125,
+		size = {136, 130},
+		trim = {0, 2, 25, 0}
 	}
 }

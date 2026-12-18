@@ -2175,5 +2175,26 @@ return {
 		f_quad = {283, 1496, 265, 376},
 		size = {274, 386},
 		trim = {5, 3, 4, 7}
+	},
+	hero_faustus_kr6_portrait = {
+		a_name = "hero_room-1.dds",
+		a_size = {3844, 3840},
+		f_quad = {2356, 2600, 274, 386},
+		size = {274, 386},
+		trim = {0, 0, 0, 0}
+	},
+	hero_faustus_kr6_thumb = {
+		a_name = "hero_room-1.dds",
+		a_size = {3844, 3840},
+		f_quad = {2352, 3720, 84, 84},
+		size = {84, 84},
+		trim = {0, 0, 0, 0}
+	},
+	hero_faustus_kr6_icon = {
+		a_name = "hero_room-1.dds",
+		a_size = {3844, 3840},
+		f_quad = {2356, 2992, 226, 184},
+		size = {226, 184},
+		trim = {0, 0, 0, 0}
 	}
 }
