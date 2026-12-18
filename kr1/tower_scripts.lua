@@ -42064,6 +42064,88 @@ function scripts.soldier_elven_barrack.can_dodge(store, this, ranged_attack)
 	return true
 end
 
+local function y_elven_spin(this, store)
+	local power = this.powers.skill_a
+	local spin = T("tower_elven_barrack").powers.skill_a
+	local forced = power.spinning
+	local level = power.level
+	S:queue("TowerSylvanElfHallSpinningGlaiveCast")
+	local previous = not forced and this.health.ignore_damage
+	this.health.ignore_damage = true
+	power.spinning = true
+	U.animation_start_default(this, "spinstart", nil, store.tick_ts, false)
+	if forced then
+		U.y_animation_wait_default(this)
+	end
+	if forced or not SU.y_soldier_animation_wait(this) then
+		local start = store.tick_ts
+		local next_hit = start
+		U.animation_start_default(this, "spinloop", nil, start, true)
+		while store.tick_ts - start < spin.duration[level] and (forced or not SU.soldier_interrupted(this)) do
+			if store.tick_ts >= next_hit then
+				next_hit = next_hit + spin.damage_every
+				local targets = U.find_enemies_in_range_filter_off(this.pos, spin.damage_radius, F_AREA, bor(F_FLYING, F_CLIFF))
+				if targets then
+					for _, enemy in ipairs(targets) do
+						local value = math.ceil(this.unit.damage_factor * random(spin.damage_min[level], spin.damage_max[level]))
+						queue_damage(store, E.assign_damage(bor(DAMAGE_PHYSICAL, DAMAGE_NO_DODGE), value, this.id, enemy.id))
+						local fx = E:create_entity("fx_elven_barrack_spin_hit")
+						fx.pos:set(enemy.pos.x + enemy.unit.hit_offset.x, enemy.pos.y + enemy.unit.hit_offset.y)
+						fx.render.sprites[1].ts = store.tick_ts
+						simulation:queue_insert_entity(fx)
+					end
+				end
+			end
+			coroutine.yield()
+		end
+	end
+	power.spinning = false
+	this.health.ignore_damage = previous
+	if not SU.soldier_interrupted(this) then
+		U.animation_start_default(this, "spinend", nil, store.tick_ts, false)
+		SU.y_soldier_animation_wait(this)
+	end
+	this.melee.attacks[1].ts = store.tick_ts
+end
+
+function scripts.soldier_elven_barrack.on_damage(this, store, damage)
+	local power = this.powers.skill_a
+	local h = this.health
+	if power.level == 0 or power.spinning or store.tick_ts < power.lethal_ready_ts or h.hp <= 0 then
+		return true
+	end
+	if band(damage.damage_type, bor(DAMAGE_INSTAKILL, DAMAGE_EAT, DAMAGE_ARMOR, DAMAGE_MAGICAL_ARMOR)) ~= 0 or U.predict_damage(this, damage) < h.hp then
+		return true
+	end
+	if not U.overwrite_main_script(this, y_elven_spin) then
+		return true
+	end
+
+	power.lethal_ready_ts = store.tick_ts + power.lethal_cooldown
+	power.counter = false
+	power.spinning = true
+	this.dodge.active = false
+	h.hp = 1
+	h.ignore_damage = true
+	this.regen.last_hit_ts = store.tick_ts
+
+	if power.rally_immune then
+		U.bans_remove(this.vis, F_ALL)
+		h.immune_to = power.rally_immune
+		power.rally_immune = nil
+		this.nav_rally.new = true
+	end
+	local ult = this.timed_attacks.list[1]
+	if ult.mark then
+		ult.mark.modifier.duration = 0
+		ult.mark = nil
+		if store.tick_ts - ult.cast_ts >= ult.shoot_time then
+			ult.ts = ult.cast_ts
+		end
+	end
+	return false
+end
+
 function scripts.soldier_elven_barrack.update(this, store)
 	if this.vis._bans_added then
 		U.bans_remove(this.vis, F_ALL)
@@ -42097,44 +42179,6 @@ function scripts.soldier_elven_barrack.update(this, store)
 		combat_ts = store.tick_ts
 	end
 
-	local function y_spin()
-		local level = power.level
-		S:queue("TowerSylvanElfHallSpinningGlaiveCast")
-		local previous = this.health.ignore_damage
-		this.health.ignore_damage = true
-		power.spinning = true
-		U.animation_start_default(this, "spinstart", nil, store.tick_ts, false)
-		if not SU.y_soldier_animation_wait(this) then
-			local start = store.tick_ts
-			local next_hit = start
-			U.animation_start_default(this, "spinloop", nil, start, true)
-			while store.tick_ts - start < spin.duration[level] and not SU.soldier_interrupted(this) do
-				if store.tick_ts >= next_hit then
-					next_hit = next_hit + spin.damage_every
-					local targets = U.find_enemies_in_range_filter_off(this.pos, spin.damage_radius, F_AREA, bor(F_FLYING, F_CLIFF))
-					if targets then
-						for _, enemy in ipairs(targets) do
-							local value = math.ceil(this.unit.damage_factor * random(spin.damage_min[level], spin.damage_max[level]))
-							queue_damage(store, E.assign_damage(bor(DAMAGE_PHYSICAL, DAMAGE_NO_DODGE), value, this.id, enemy.id))
-							local fx = E:create_entity("fx_elven_barrack_spin_hit")
-							fx.pos:set(enemy.pos.x + enemy.unit.hit_offset.x, enemy.pos.y + enemy.unit.hit_offset.y)
-							fx.render.sprites[1].ts = store.tick_ts
-							simulation:queue_insert_entity(fx)
-						end
-					end
-				end
-				coroutine.yield()
-			end
-		end
-		power.spinning = false
-		this.health.ignore_damage = previous
-		if not SU.soldier_interrupted(this) then
-			U.animation_start_default(this, "spinend", nil, store.tick_ts, false)
-			SU.y_soldier_animation_wait(this)
-		end
-		melee.ts = store.tick_ts
-	end
-
 	while true do
 		local target, brk, sta
 		if this.health.dead then
@@ -42166,12 +42210,15 @@ function scripts.soldier_elven_barrack.update(this, store)
 			power.counter = false
 			if not SU.soldier_interrupted(this) then
 				enter_combat()
-				y_spin()
+				y_elven_spin(this, store)
 			end
 			goto continue
 		end
 		while this.nav_rally.new do
-			if SU.y_soldier_new_rally(store, this) then
+			power.rally_immune = this.health.immune_to
+			local interrupted = SU.y_soldier_new_rally(store, this)
+			power.rally_immune = nil
+			if interrupted then
 				goto continue
 			end
 		end
@@ -42191,11 +42238,13 @@ function scripts.soldier_elven_barrack.update(this, store)
 				damage.value = math.ceil(bullet.damage_min * this.unit.damage_factor)
 				mark.pred_damage = U.predict_damage(target, damage)
 				simulation:queue_insert_entity(mark)
-				local start_ts = store.tick_ts
+				ult.mark = mark
+				ult.cast_ts = store.tick_ts
 				if SU.y_soldier_do_ranged_attack(store, this, target, ult, pred_pos) then
-					ult.ts = start_ts
+					ult.ts = ult.cast_ts
 				end
 				mark.modifier.duration = 0
+				ult.mark = nil
 				enter_combat()
 				goto continue
 			end
@@ -42214,7 +42263,7 @@ function scripts.soldier_elven_barrack.update(this, store)
 			end
 			enter_combat()
 			if power.level > 0 and random() < spin.chance[power.level] then
-				y_spin()
+				y_elven_spin(this, store)
 			elseif SU.y_soldier_do_single_melee_attack(store, this, target, melee) then
 				if target.health.dead or not store.entities[target.id] then
 					U.animation_start_default(this, "stopatfirsthitifenemydead", nil, store.tick_ts, false)

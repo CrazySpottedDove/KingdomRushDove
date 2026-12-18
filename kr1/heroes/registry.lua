@@ -110,7 +110,8 @@ HEROES.module_names = {
 	"heroes.hero_oni_kr6",
 	"heroes.hero_illiana",
 	"heroes.hero_osnir",
-	"heroes.hero_princess"
+	"heroes.hero_princess",
+	"heroes.hero_faustus_kr6"
 }
 
 --- 资源字段统一为 require 路径数组；plugin_* 字段为映射
