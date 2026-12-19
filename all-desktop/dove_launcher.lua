@@ -111,7 +111,22 @@ local nav_items = {{"settings", "LAUNCHER_SETTINGS", {{
 	11,
 	1,
 	1
-}, {4, 1, 4, 4, 8, 4, 8, 1}, {3, 11, 3, 7, 9, 7, 9, 11}}}, {"ui_settings", "LAUNCHER_UI_SETTINGS", {{1, 2, 11, 2, 11, 10, 1, 10, 1, 2}, {1, 5, 11, 5}, {4, 5, 4, 10}}}, {"config", "LAUNCHER_CONFIG", {{2, 1, 2, 11}, {1, 4, 3, 4}, {6, 1, 6, 11}, {5, 8, 7, 8}, {10, 1, 10, 11}, {9, 5, 11, 5}}}, {"keyset", "LAUNCHER_KEYSET", {{1, 3, 11, 3, 11, 9, 1, 9, 1, 3}, {3, 5, 4, 5}, {5.5, 5, 6.5, 5}, {8, 5, 9, 5}, {3.5, 7, 8.5, 7}}}, {"changelog", "LAUNCHER_CHANGELOG", {{
+}, {4, 1, 4, 4, 8, 4, 8, 1}, {3, 11, 3, 7, 9, 7, 9, 11}}}, {"ui_settings", "LAUNCHER_UI_SETTINGS", {{1, 2, 11, 2, 11, 10, 1, 10, 1, 2}, {1, 5, 11, 5}, {4, 5, 4, 10}}}, {"config", "LAUNCHER_CONFIG", {{2, 1, 2, 11}, {1, 4, 3, 4}, {6, 1, 6, 11}, {5, 8, 7, 8}, {10, 1, 10, 11}, {9, 5, 11, 5}}}, {"keyset", "LAUNCHER_KEYSET", {{1, 3, 11, 3, 11, 9, 1, 9, 1, 3}, {3, 5, 4, 5}, {5.5, 5, 6.5, 5}, {8, 5, 9, 5}, {3.5, 7, 8.5, 7}}}, {"author", "MUST_READ_TITLE", {{
+	1,
+	2,
+	6,
+	3,
+	11,
+	2,
+	11,
+	10,
+	6,
+	11,
+	1,
+	10,
+	1,
+	2
+}, {6, 3, 6, 11}}}, {"changelog", "LAUNCHER_CHANGELOG", {{
 	2,
 	1,
 	7,
@@ -139,6 +154,7 @@ local nav_items = {{"settings", "LAUNCHER_SETTINGS", {{
 	1
 }, {3.5, 2.5, 4.5, 3.5, 3.5, 4.5, 2.5, 3.5, 3.5, 2.5}}}}
 local action_icons = {
+	lock = {{2, 5, 10, 5, 10, 11, 2, 11, 2, 5}, {4, 5, 4, 2, 6, 1, 8, 2, 8, 5}, {6, 7, 6, 9}},
 	website = {{
 		6,
 		1,
@@ -230,8 +246,9 @@ local function button(parent, x, y, w, h, text, icon, pad, action)
 		G.scale(icon_size / 12)
 		G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, color[4] / 255 * alpha)
 		G.setLineWidth(1)
-		for i = 1, #icon do
-			G.line(icon[i])
+		local strokes = btn.icon or icon
+		for i = 1, #strokes do
+			G.line(strokes[i])
 		end
 		G.pop()
 	end
@@ -331,6 +348,8 @@ function screen:ensure_overlay(page)
 		end
 
 		self.plugin_manager = view
+	elseif page == "author" then
+		view = self:build_author(theme)
 	elseif page == "changelog" then
 		view = ChangelogView:new(sw, sh, theme)
 	elseif page == "config" then
@@ -418,7 +437,7 @@ function screen:show_page(page)
 	if self.overlay_pages[page] then
 		local view = self:ensure_overlay(page)
 
-		if page == "changelog" then
+		if page == "changelog" or page == "author" then
 			view.hidden = false
 		elseif CONFIG_PAGES[page] then
 			view:show(true)
@@ -434,7 +453,7 @@ function screen:show_page(page)
 
 	local apply = page == "settings" or page == "plugins" or CONFIG_PAGES[page]
 
-	self.launch_button.hint = apply and _(self.runtime and "LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME" or "LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY") or nil
+	self.launch_button.hint = self.quiz and _("MUST_READ_LOCKED") or apply and _(self.runtime and "LAUNCHER_HINT_PLUGIN_APPLY_AND_RESUME" or "LAUNCHER_HINT_PLUGIN_APPLY_AND_PLAY") or nil
 end
 
 function screen:request_page(page)
@@ -457,6 +476,11 @@ function screen:request_page(page)
 end
 
 function screen:request_exit(action)
+	if action == "play" and self.quiz then
+		self:request_page("author")
+		return
+	end
+
 	local config_view = self:current_config_view()
 	local dirty = self.selected_slot_idx ~= self.saved_slot_idx
 
@@ -666,12 +690,15 @@ end
 
 function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
 	local y = self.sh - inset - h
-	local status_h = self.unit * 5
+	local status_h = self.unit * 4
 	local status = label(sidebar, inset, y - (h + gap) * 2 - status_h - gap, w, status_h, self.recovery and _("LAUNCHER_RECOVERY") or "", self.unit * 0.75)
 
 	status.fit_lines = 4
 	status.fit_size = true
 	self.action_status = status
+	if self.quiz then
+		status.text = _("MUST_READ_LOCKED")
+	end
 
 	local website = button(sidebar, inset, y - (h + gap) * 2, w, h, _("LAUNCHER_WEBSITE"), action_icons.website, pad, function()
 		if not love.system.openURL(self.params.update_last_site) then
@@ -685,6 +712,10 @@ function screen:add_action_buttons(sidebar, inset, w, h, gap, pad)
 	self.launch_button = button(sidebar, inset, y - h - gap, w, h, launch_text, launch_icon, pad, function()
 		self:request_exit("play")
 	end)
+	if self.quiz then
+		self.launch_button.icon = action_icons.lock
+		self.launch_button:set_enabled(false)
+	end
 	if colors ~= default_colors then
 		self.launch_button.default_background = colors.accent
 		self.launch_button.border_color = colors.selected_border
@@ -720,6 +751,7 @@ function screen:build()
 	self.overlays = {}
 	self.overlay_pages = {
 		plugins = true,
+		author = true,
 		changelog = true,
 		ui_settings = true,
 		config = true,
@@ -731,7 +763,7 @@ function screen:build()
 	sidebar.colors.background = colors.surface
 	self.window:add_child(sidebar)
 
-	local nav_h = unit * 1.9
+	local nav_h = math.min(unit * 1.9, (sh - unit * 15) / #nav_items - unit * 0.18)
 	local nav_gap = unit * 0.18
 	local nav_w = sidebar_w - nav_inset * 2
 	local version_h = unit * 1.25
@@ -767,6 +799,175 @@ local function keep_scroll_list_state(list)
 		G.setColor(r, g, b, a)
 		G.setStencilTest()
 	end
+end
+
+function screen:build_author(theme)
+	local w, h, u = self.sw, self.sh, self.unit
+	local root = KView:new(V.v(w, h))
+	root.colors.background = colors.panel
+	local content = w - u * 2
+	local footer = h - u * 3.4
+	local quiz = self.quiz
+	local title = label(root, u, u * 0.5, content * 0.6, u * 2, _("MUST_READ_TITLE"), u * 1.2, true)
+	local state = label(root, u + content * 0.6, title.pos.y, content * 0.4, title.size.y, _("MUST_READ_PASSED"), u * 0.85)
+	state.font_name = "sans"
+	state.text_align = "right"
+	state.colors.text = colors.accent_text
+
+	local list = KScrollList:new(V.v(content, footer - u * 3.5))
+	list.pos = V.v(u, u * 3)
+	list:set_scroller_size(u * 0.25, u * 0.15)
+	list.drag_scroll_threshold = u * (IS_ANDROID and 0.85 or 0.3)
+	list.scroll_amount = u * 3
+	list.colors.scroller_background = colors.border
+	list.colors.scroller_foreground = colors.selected_border
+	keep_scroll_list_state(list)
+	root:add_child(list)
+
+	local sections = {
+		["1"] = "PLAY",
+		["13"] = "SUPPORT",
+		["22"] = "DAMAGE",
+		["28"] = "MORE"
+	}
+	local width = content - u
+	for line in _("AUTHOR_WORDS"):gmatch("[^\n]+") do
+		local number, text = line:match("^(%d+)%.%s*(.*)")
+		local section = sections[number]
+		if section then
+			local header = KView:new(V.v(width, u * 2.4))
+			local heading = label(header, 0, 0, width, header.size.y, _("MUST_READ_" .. section), u, true)
+			heading.colors.text = colors.accent_text
+			heading.propagate_on_down = true
+			header.propagate_on_down = true
+			list:add_row(header)
+		end
+		local row = KView:new(V.v(width, 0))
+		row.propagate_on_down = true
+		row.propagate_on_up = true
+		local x = number and u * 2.8 or u
+		if number then
+			local index = label(row, u * 0.65, u * 0.6, u * 2, u * 1.25, number, u * 0.85, true)
+			index.colors.text = colors.accent_text
+			index.propagate_on_down = true
+			index.propagate_on_up = true
+		end
+		local body = label(row, x, u * 0.6, width - x - u, 0, text or line, u * 0.88)
+		body.font_name = "sans"
+		body.fit_lines = nil
+		body.line_height = 1.25
+		body.propagate_on_down = true
+		body.propagate_on_up = true
+		local _, lines = body:get_wrap_lines()
+		body.size.y = (1 + (lines - 1) * body.line_height) * body:get_font_height()
+		row.size.y = body.size.y + u * 1.55
+		row.colors.background = colors.surface
+		row.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, width, row.size.y - u * 0.35, u * 0.4, u * 0.4}
+		}
+		list:add_row(row)
+	end
+
+	local action = PluginActionButton:new(_("MUST_READ_GO_QUIZ"), V.v(math.min(content, u * 15), u * 2.4), theme)
+	action.pos = V.v((w - action.size.x) / 2, footer)
+	action.default_background = colors.accent
+	action._label.font_name = "sans"
+	action._label.font_size = u * 0.9
+	root:add_child(action)
+	if not quiz then
+		action:set_text(_("MUST_READ_PASSED"))
+		action:set_enabled(false)
+		return root
+	end
+
+	local card = KView:new(list.size)
+	card.pos = list.pos
+	card.colors.background = colors.surface
+	root:add_child(card)
+	local step = card.size.y / 7
+	local question = label(card, u, step * 0.25, content - u * 2, step * 2, "", u * 1.1, true)
+	question.fit_lines = 4
+	question.fit_size = true
+	local hint = label(card, u, step * 6, content - u * 2, step, "", u * 0.8)
+	hint.font_name = "sans"
+	hint.colors.text = colors.accent_text
+	local choices = {}
+	local function refresh()
+		local item = quiz[quiz.index]
+		state.text = string.format(_("MUST_READ_PROGRESS"), quiz.index, #quiz)
+		question.text = _(item.key)
+		hint.text = _("MUST_READ_SUBMIT_HINT")
+		for i, choice in ipairs(choices) do
+			choice:set_text(string.char(64 + i) .. "    " .. _("MUST_READ_QUIZ_" .. item.options[i]))
+		end
+	end
+
+	for i = 1, 3 do
+		local choice = PluginActionButton:new("", V.v(content - u * 2, step), theme)
+		choice.pos = V.v(u, step * (2.5 + (i - 1) * 1.2))
+		choice._label.font_name = "sans"
+		choice._label.font_size = u * 0.9
+		choice._label.fit_lines = 3
+		choice.default_background = colors.well
+		choice.foreground = colors.title
+		choice.on_press = function()
+			local now = love.timer.getTime()
+			if now < quiz.retry_at then
+				return
+			end
+			local item = quiz[quiz.index]
+			if item.options[i] ~= item.answer then
+				quiz.retry_at = now + 5
+			elseif quiz.index < #quiz then
+				quiz.index = quiz.index + 1
+				refresh()
+			elseif storage:write_lua("must_read.lua", {
+				completed = true
+			}) then
+				self.quiz = nil
+				self.launch_button.icon = nil
+				self.launch_button.hint = nil
+				self.action_status.text = self.recovery and _("LAUNCHER_RECOVERY") or ""
+				card.hidden = true
+				list.hidden = false
+				state.text = _("MUST_READ_PASSED")
+				action:set_text(state.text)
+				action:set_enabled(false)
+			else
+				storage:load_lua("must_read.lua", true)
+				hint.text = _("LAUNCHER_WRITE_FAILED")
+			end
+		end
+		card:add_child(choice)
+		choices[i] = choice
+	end
+
+	function card:update(dt)
+		KView.update(self, dt)
+		if quiz.retry_at > 0 then
+			local remaining = quiz.retry_at - love.timer.getTime()
+			if remaining > 0 then
+				hint.text = string.format(_("MUST_READ_COOLDOWN"), remaining)
+			else
+				quiz.retry_at = 0
+				hint.text = _("MUST_READ_SUBMIT_HINT")
+			end
+		end
+	end
+
+	local function show_quiz(active)
+		quiz.active = active
+		card.hidden = not quiz.active
+		list.hidden = quiz.active
+		action:set_text(_(quiz.active and "MUST_READ_BACK_TO_READING" or "MUST_READ_GO_QUIZ"))
+	end
+	action.on_press = function()
+		show_quiz(not quiz.active)
+	end
+	show_quiz(quiz.active or false)
+	refresh()
+	return root
 end
 
 local bookmark_layers = {{20, 40, 60, {
@@ -1716,7 +1917,6 @@ function screen:build_settings()
 			locale = source.locale,
 			fps = source.fps,
 			update_last_site = source.update_last_site,
-			skip_must_read = source.launch_options.skip_must_read,
 			skip_settings = source.launch_options.skip_settings,
 			auto_save_on_close = source.launch_options.auto_save_on_close
 		}
@@ -1769,10 +1969,6 @@ function screen:build_settings()
 				label = _("SETTINGS_UI_CHECK_UPDATE_ON_START"),
 				description = _("LAUNCHER_SETTINGS_UPDATE_DESC")
 			},
-			skip_must_read = {
-				label = _("MAP_UI_LAUNCH_SKIP_MUST_READ"),
-				description = _("LAUNCHER_SETTINGS_SKIP_NOTE_DESC")
-			},
 			skip_settings = {
 				label = _("LAUNCHER_SKIP"),
 				description = _("LAUNCHER_SETTINGS_SKIP_DESC")
@@ -1785,19 +1981,7 @@ function screen:build_settings()
 				label = _("SETTINGS_LARGE_MOUSE_POINTER")
 			}
 		},
-		order = {
-			"locale",
-			"fps",
-			"resolution",
-			"fullscreen",
-			"vsync",
-			"update_last_site",
-			"update_enabled",
-			"skip_must_read",
-			"skip_settings",
-			"auto_save_on_close",
-			"large_pointer"
-		}
+		order = {"locale", "fps", "resolution", "fullscreen", "vsync", "update_last_site", "update_enabled", "skip_settings", "auto_save_on_close", "large_pointer"}
 	})
 	function view:load()
 		self.data_group:set_all_data(settings_data(params))
@@ -1810,7 +1994,6 @@ function screen:build_settings()
 		edited.locale = data.locale
 		edited.update_last_site = data.update_last_site
 		edited.fps = data.fps
-		edited.launch_options.skip_must_read = data.skip_must_read
 		edited.launch_options.skip_settings = data.skip_settings
 		edited.launch_options.auto_save_on_close = data.auto_save_on_close
 		if not IS_ANDROID then
@@ -2240,6 +2423,11 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.params = table.deepclone(params)
 	self.saved_settings = table.deepclone(params)
 	self.runtime = map ~= nil
+	self.quiz = nil
+	if not self.runtime and not storage:load_lua("must_read.lua", true) then
+		self.quiz = require("dove_modules.notice.must_read")()
+		page = "author"
+	end
 	self.map = map
 	self.recovery = recovery
 	self.done_callback = done_callback
@@ -2553,11 +2741,13 @@ function screen:update(dt)
 
 	local view = self.overlays[self.page]
 	local blocked = self._slot_overlay or (self._config_confirm and not self._config_confirm.hidden) or (self.numeric_keyboard and not self.numeric_keyboard.hidden) or (view and view.has_secondary_view and view:has_secondary_view()) or (self.page == "plugins" and self.plugin_manager:task_running())
-	local enabled = not blocked
+	local enabled = not blocked and not self.quiz
 
 	if self.launch_button.enabled ~= enabled then
 		self.launch_button:set_enabled(enabled)
-		self.quit_button:set_enabled(enabled)
+	end
+	if self.quit_button.enabled ~= (not blocked) then
+		self.quit_button:set_enabled(not blocked)
 	end
 
 	return true

@@ -143,11 +143,6 @@ function mu.parse_args(arg, params)
 		params.launch_options = params.launch_options or {}
 		params.launch_options.skip_settings = true
 	end
-
-	if has_arg("skip_must_read") then
-		params.launch_options = params.launch_options or {}
-		params.launch_options.skip_must_read = true
-	end
 end
 
 function mu.default_params(params, game_name, game_target, game_platform)
