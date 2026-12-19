@@ -107,6 +107,7 @@ function KeysetPanelView:initialize(sw, sh, keyboard, controller, theme)
 		healthy = _("MAP_UI_KEY_HEALTHY"),
 		fps = _("MAP_UI_KEY_FPS"),
 		restart = _("MAP_UI_KEY_RESTART"),
+		time_rewind_toggle = _("INGAME_UI_TIME_REWIND"),
 		random_towers = _("MAP_UI_KEY_RANDOM_TOWERS")
 	})
 end

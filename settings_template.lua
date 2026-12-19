@@ -14,7 +14,6 @@ return {
 	update_enabled = true,
 	update_last_site = "https://krdovedownload6.crazyspotteddove.top:52000/",
 	launch_options = {
-		skip_must_read = false,
 		skip_settings = false,
 		auto_save_on_close = false
 	},
