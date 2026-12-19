@@ -527,6 +527,12 @@ function love.textinput(t)
 	end
 end
 
+function love.filedropped(file)
+	if main.handler.filedropped then
+		main.handler:filedropped(file)
+	end
+end
+
 function love.mousepressed(x, y, button, istouch)
 	main.handler:mousepressed(x, y, button, istouch)
 end

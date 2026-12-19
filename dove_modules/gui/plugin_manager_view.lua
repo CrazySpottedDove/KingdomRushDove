@@ -14,6 +14,7 @@ local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
 local markdown_view = require("dove_modules.gui.markdown_view")
 local zip = require("lib.zip")
+local plugin_file = require("dove_modules.plugin_file")
 local gitignore = require("dove_modules.gitignore")
 local plugin_packs = require("dove_modules.gui.plugin_manager_packs")
 local network = require("dove_modules.network")
@@ -367,7 +368,7 @@ local function remove_dir_recursive(path)
 		return true
 	end
 
-	if info.type == "file" then
+	if info.type ~= "directory" then
 		return FS.remove(path)
 	end
 
@@ -378,34 +379,6 @@ local function remove_dir_recursive(path)
 	end
 
 	return FS.remove(path)
-end
-
-local function copy_dir_recursive(src_dir, dst_dir)
-	if not FS.getInfo(dst_dir, "directory") then
-		FS.createDirectory(dst_dir)
-	end
-
-	local items = FS.getDirectoryItems(src_dir) or {}
-
-	for _, name in ipairs(items) do
-		local src_path = src_dir .. "/" .. name
-		local dst_path = dst_dir .. "/" .. name
-		local info = FS.getInfo(src_path)
-
-		if info then
-			if info.type == "directory" then
-				copy_dir_recursive(src_path, dst_path)
-			else
-				FS.write(dst_path, FS.read(src_path) or "")
-			end
-		end
-	end
-
-	return true
-end
-
-local function basename(path)
-	return (path:match("([^/]+)$") or path)
 end
 
 local function merge_missing_or_mismatch_fields(local_cfg, remote_cfg)
@@ -1107,6 +1080,11 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.new_group_btn.on_press = function()
 		self:_open_group_editor(nil)
 	end
+	self.manual_install_btn = header_btn(_("PLUGIN_MGR_BTN_MANUAL_INSTALL"), inset, footer_y, apply_w, apply_size.y)
+	self.manual_install_btn._label.font_size = apply_font_size
+	self.manual_install_btn.on_press = function()
+		self:manual_install()
+	end
 	self.update_all_btn = header_btn(_("PLUGIN_MGR_BTN_UPDATE_ALL"), update_all_x, row1_y, w_update_all)
 	self.update_all_btn.on_press = function()
 		self:_update_all_plugins()
@@ -1641,6 +1619,8 @@ function PluginManagerView:_refresh_header_buttons()
 	self.update_all_btn.hidden = in_packs
 	self.my_plugins_btn.hidden = not self._developer_mode or in_store or in_packs
 	self.new_group_btn.hidden = not (not in_store and in_packs)
+	self.manual_install_btn.hidden = in_packs
+	self.manual_install_btn:set_enabled(not self:task_running())
 
 	self.update_all_btn:set_enabled(not task_running)
 end
@@ -2532,41 +2512,323 @@ function PluginManagerView:_download_zip(item, task)
 	})
 end
 
-function PluginManagerView:_collect_plugin_root_candidates(base_dir)
-	local candidates = {}
-	local visited = {}
+local function read_install_config(path)
+	local source = FS.read(path)
+	local chunk = source and load(source, "@" .. path, "t", {
+		_ = _
+	})
 
-	local function walk(dir, depth)
-		if depth > 4 or visited[dir] then
-			return
+	if not chunk then
+		return nil
+	end
+
+	local ok, cfg = pcall(chunk)
+
+	if ok and type(cfg) == "table" then
+		return cfg
+	end
+end
+
+---@param lines string[]
+---@param action string
+---@param on_drop function|nil
+---@return boolean
+function PluginManagerView:_confirm_install(lines, action, on_drop)
+	local confirmed = false
+
+	self.task_dialog.hidden = true
+
+	self:_show_pack_confirm({
+		title = _("PLUGIN_MGR_BTN_MANUAL_INSTALL"),
+		lines = lines,
+		buttons = {{
+			text = action,
+			on_press = function()
+				confirmed = true
+
+				self:_hide_pack_confirm()
+			end
+		}}
+	})
+	self._pack_confirm_layer.accept_zip = on_drop
+
+	while self._pack_confirm_layer do
+		coroutine.yield()
+	end
+
+	self.task_dialog.hidden = false
+
+	return confirmed
+end
+
+---从商店或手动解压的临时目录安装一个插件。
+---@param stage string
+---@param item table|nil
+---@return boolean, string|nil
+function PluginManagerView:_install_package(stage, item)
+	local dir, entry
+	local dirs = {stage}
+	local first = 1
+
+	for depth = 1, item and 4 or 1 do
+		local last = #dirs
+
+		for i = first, last do
+			for _, name in ipairs(FS.getDirectoryItems(dirs[i])) do
+				local child = dirs[i] .. "/" .. name
+
+				if name ~= "__MACOSX" and FS.getInfo(child, "directory") then
+					dirs[#dirs + 1] = child
+				end
+			end
 		end
 
-		visited[dir] = true
+		first = last + 1
+	end
 
-		if FS.getInfo(dir .. "/config.lua", "file") then
-			candidates[#candidates + 1] = dir
-		end
+	for _i, candidate in ipairs(dirs) do
+		local metadata = candidate .. "/config.lua"
 
-		for _, name in ipairs(FS.getDirectoryItems(dir) or {}) do
-			local child = dir .. "/" .. name
+		if FS.getInfo(metadata, "file") then
+			local id = item and item.entry
 
-			if FS.getInfo(child, "directory") then
-				walk(child, depth + 1)
+			if not item then
+				local source = FS.read(metadata) or ""
+
+				id = source:match([=[%f[%w_]entry%s*=%s*["']([^"']+)["']]=]) or source:match([=[%[%s*["']entry["']%s*%]%s*=%s*["']([^"']+)["']]=])
+			end
+
+			local safe = id and id:lower() ~= "config" and not id:find('[<>:"/\\|?*%c]') and not id:find("^[. ]") and not id:find("[. ]$")
+
+			if safe and FS.getInfo(candidate .. "/" .. id .. ".lua", "file") then
+				if entry then
+					return false, _("PLUGIN_MGR_ERR_MULTIPLE_PLUGINS")
+				end
+
+				dir, entry = candidate, id
 			end
 		end
 	end
 
-	walk(base_dir, 0)
+	if not entry then
+		return false, _("PLUGIN_MGR_ERR_PACKAGE_STRUCTURE")
+	end
 
-	return candidates
+	local main_path = dir .. "/" .. entry .. ".lua"
+	local main_source = FS.read(main_path)
+
+	if not main_source or not load(main_source, "@" .. main_path, "t") then
+		return false, _("PLUGIN_MGR_ERR_PACKAGE_STRUCTURE")
+	end
+
+	local target = plugin_paths.plugin_dir(entry)
+	local current = self.local_by_entry[entry]
+	local replacing = FS.getInfo(target) ~= nil
+	local backup = "tmp/plugin_backup_" .. entry
+
+	if (replacing and not (current or self._broken_entries[entry])) or FS.getInfo(backup) then
+		return false, _("PLUGIN_MGR_ERR_INSTALL_CONFLICT")
+	end
+
+	if not item then
+		local message = _(replacing and "PLUGIN_MGR_CONFIRM_REPLACE_PLUGIN" or "PLUGIN_MGR_CONFIRM_INSTALL_PLUGIN")
+		local action = _(replacing and "PLUGIN_MGR_BTN_REINSTALL" or "PLUGIN_MGR_BTN_INSTALL")
+		local confirmed = self:_confirm_install({string.format(message, entry), _("PLUGIN_MGR_CONFIRM_TRUST_PLUGIN")}, action)
+
+		if not confirmed then
+			return false, "cancelled"
+		end
+	end
+
+	local cfg = read_install_config(dir .. "/config.lua")
+
+	if not cfg or cfg.entry ~= entry then
+		return false, string.format(_("PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE"), entry)
+	end
+
+	local name = type(cfg.name) == "string" and cfg.name or entry
+
+	if is_deprecated(cfg) then
+		return false, _("PLUGIN_MGR_STATUS_DEPRECATED_BLOCKED")
+	end
+
+	if min_version_blocked(cfg) then
+		return false, string.format(_("PLUGIN_MGR_MIN_VERSION_BLOCKED"), name, entry, cfg.min_version)
+	end
+
+	if current then
+		cfg.enabled = current.config.enabled
+	end
+
+	cfg.last_used_at = os.time()
+
+	if not plugin_paths.write_lua_table(dir .. "/config.lua", cfg) then
+		return false, string.format(_("PLUGIN_MGR_ERR_WRITE_CONFIG_AFTER_UPDATE"), target)
+	end
+
+	local config_path = plugin_paths.plugin_config_path(entry)
+	local staged_path = dir .. "/" .. entry .. "_config.lua"
+	local preserved, pending
+
+	if replacing and FS.getInfo(config_path, "file") then
+		preserved = read_install_config(config_path)
+
+		if not preserved then
+			return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), config_path)
+		end
+	end
+
+	if FS.getInfo(staged_path, "file") then
+		local defaults = read_install_config(staged_path)
+
+		if not defaults then
+			return false, string.format(_("PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG"), entry)
+		end
+
+		local edits = self:_get_pending_config(entry)
+
+		if edits then
+			pending = merge_plugin_config_with_defaults(edits, defaults)
+		end
+
+		if preserved then
+			preserved = merge_plugin_config_with_defaults(preserved, defaults)
+		else
+			preserved = defaults
+			preserved.__default_config = preserved.__default_config or extract_default_config(defaults)
+		end
+	end
+
+	if preserved and not plugin_paths.write_lua_table(staged_path, preserved) then
+		return false, string.format(_("PLUGIN_MGR_ERR_WRITE_LOCAL_CONFIG"), config_path)
+	end
+
+	if replacing and not plugin_file.move(target, backup) then
+		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
+	end
+
+	if not plugin_file.move(dir, target) then
+		if replacing and not plugin_file.move(backup, target) then
+			return false, string.format(_("PLUGIN_MGR_ERR_INSTALL_RESTORE"), backup)
+		end
+
+		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
+	end
+
+	if replacing then
+		self._pending.updated[entry] = true
+
+		remove_dir_recursive(backup)
+	end
+
+	if pending then
+		self:_set_pending_config(entry, pending)
+	end
+
+	self:_refresh_local_view(string.format(_(replacing and "PLUGIN_MGR_STATUS_PLUGIN_UPDATED" or "PLUGIN_MGR_STATUS_PLUGIN_INSTALLED"), name), entry)
+
+	return true
+end
+
+---@param path string|nil
+function PluginManagerView:manual_install(path)
+	if self._pack_confirm_layer and self._pack_confirm_layer.accept_zip then
+		self._pack_confirm_layer.accept_zip(path)
+
+		return
+	end
+
+	if self.scope ~= "plugins" or self:task_running() or self:has_secondary_view() then
+		return
+	end
+
+	self.search_box:set_focused(false)
+	self:_start_task(_("PLUGIN_MGR_BTN_MANUAL_INSTALL"), function()
+		local selected = path
+
+		if not selected then
+			local ok, filename, failed = pcall(plugin_file.pick, function()
+				return self._cancel_requested
+			end)
+
+			if ok and not failed then
+				selected = filename
+			elseif IS_ANDROID then
+				return false, _("PLUGIN_MGR_ERR_FILE_PICKER")
+			else
+				local paste = self:_confirm_install({_("PLUGIN_MGR_HINT_DROP_ZIP")}, _("PLUGIN_MGR_BTN_PASTE_PATH"), function(dropped)
+					selected = dropped
+
+					self:_hide_pack_confirm()
+				end)
+
+				if paste then
+					selected = love.system.getClipboardText()
+				end
+
+				if selected then
+					selected = selected:trim():gsub('^"(.*)"$', "%1")
+				end
+			end
+		end
+
+		if not selected or self._cancel_requested then
+			self._cancel_requested = false
+			self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLED"), 0)
+
+			return true
+		end
+
+		local stage = "tmp/plugin_manual_stage"
+
+		if not remove_dir_recursive(stage) then
+			return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
+		end
+
+		local status = _("PLUGIN_MGR_STATUS_CHECKING_ZIP")
+		local last_yield = love.timer.getTime()
+
+		self:_set_status(status, 0)
+
+		local ok, err = plugin_file.extract(selected, stage, {
+			ignore_case = love.system.getOS() == "Windows",
+			on_progress = function(done, total)
+				if love.timer.getTime() - last_yield > 1 / 60 then
+					self:_set_status(status, 100 * done / total)
+					coroutine.yield()
+
+					last_yield = love.timer.getTime()
+				end
+
+				return not self._cancel_requested
+			end
+		})
+
+		if ok then
+			ok, err = self:_install_package(stage)
+		elseif err == "write" then
+			err = _("PLUGIN_MGR_ERR_INSTALL_MOVE")
+		elseif err ~= "cancelled" then
+			err = _(err == "open" and "PLUGIN_MGR_ERR_OPEN_ZIP" or "PLUGIN_MGR_ERR_INVALID_ZIP")
+		end
+
+		remove_dir_recursive(stage)
+
+		if err == "cancelled" then
+			self._cancel_requested = false
+			self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLED"), 0)
+
+			return true
+		end
+
+		return ok, err
+	end, _("Cancel"))
 end
 
 function PluginManagerView:_install_plugin(item, is_update, task)
 	if is_deprecated(item) then
 		return false, _("PLUGIN_MGR_STATUS_DEPRECATED_BLOCKED")
 	end
-
-	local entry = item.entry
 
 	self:_set_status(string.format(is_update and _("PLUGIN_MGR_STATUS_UPDATING_PLUGIN") or _("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), item.name), 0)
 
@@ -2580,146 +2842,33 @@ function PluginManagerView:_install_plugin(item, is_update, task)
 		return false, "cancelled"
 	end
 
-	local stage_root = "tmp/plugin_store_stage/" .. entry
+	local stage = "tmp/plugin_store_stage"
 
-	remove_dir_recursive("tmp/plugin_store_stage")
-	FS.createDirectory("tmp")
-	FS.createDirectory("tmp/plugin_store_stage")
-	FS.createDirectory(stage_root)
-	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN"), item.name or entry), 92)
+	if not remove_dir_recursive(stage) then
+		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
+	end
+
+	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN"), item.name or item.entry), 92)
 
 	if task then
 		task.progress = 92
 	end
 
-	local ok, unzip_err = zip.unzip_to_dir(zip_data, stage_root)
+	local ok, install_err = zip.unzip_to_dir(zip_data, stage)
 
-	if not ok then
-		return false, unzip_err
+	if ok then
+		ok, install_err = self:_install_package(stage, item)
 	end
 
-	-- 解压后定位插件根目录：优先 config.lua 里 entry 匹配的目录，其次目录名匹配 entry 的
-	local candidates = self:_collect_plugin_root_candidates(stage_root)
-	local selected_dir = nil
-
-	for _, c in ipairs(candidates) do
-		local cfg = plugin_paths.load_lua_table(c .. "/config.lua")
-		local c_entry = cfg and utf8_util.sanitize(cfg.entry or "")
-
-		if c_entry == entry or basename(c) == entry then
-			selected_dir = c
-
-			break
-		end
-	end
-
-	if not selected_dir and #candidates == 1 then
-		selected_dir = candidates[1]
-	end
-
-	if not selected_dir and FS.getInfo(stage_root .. "/" .. entry, "directory") then
-		selected_dir = stage_root .. "/" .. entry
-	end
-
-	if not selected_dir then
-		return false, _("PLUGIN_MGR_ERR_PACKAGE_STRUCTURE")
-	end
-
-	-- 安装目录名 = entry（插件唯一标识），不再回退到解压目录名
-	local target_dir = plugin_paths.plugin_dir(entry)
-	local local_plugin = nil
-	local preserved_enabled = nil
-	local preserved_local_config = nil
-
-	if is_update then
-		-- 记忆更新：应用时若该插件正在运行（文件已替换），无法安全热应用，直接重启
-		self._pending.updated[entry] = true
-		local_plugin = self.local_by_entry[entry]
-
-		if local_plugin and local_plugin.config then
-			preserved_enabled = local_plugin.config.enabled
-		else
-			local existing_cfg = plugin_paths.load_lua_table(plugin_paths.metadata_path(entry))
-
-			if existing_cfg then
-				preserved_enabled = existing_cfg.enabled
-			end
-		end
-
-		local local_cfg_path = local_plugin and plugin_paths.plugin_config_path(local_plugin.config.entry) or plugin_paths.plugin_config_path(entry)
-
-		if FS.getInfo(local_cfg_path, "file") then
-			local local_cfg, read_err = plugin_paths.load_lua_table(local_cfg_path)
-
-			if not local_cfg then
-				return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), local_cfg_path, tostring(read_err))
-			end
-
-			preserved_local_config = local_cfg
-		end
-	end
-
-	remove_dir_recursive(target_dir)
-	copy_dir_recursive(selected_dir, target_dir)
-
-	if preserved_enabled ~= nil then
-		local installed_cfg = plugin_paths.load_lua_table(plugin_paths.metadata_path(entry))
-
-		if not installed_cfg then
-			return false, string.format(_("PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE"), target_dir)
-		end
-
-		installed_cfg.enabled = preserved_enabled
-
-		local wok = storage:write_lua(plugin_paths.metadata_path(entry), installed_cfg)
-
-		if not wok then
-			return false, string.format(_("PLUGIN_MGR_ERR_WRITE_CONFIG_AFTER_UPDATE"), target_dir)
-		end
-	end
-
-	if preserved_local_config then
-		local installed_local_cfg_path = plugin_paths.plugin_config_path(entry)
-
-		if FS.getInfo(installed_local_cfg_path, "file") then
-			local remote_local_cfg, read_err = plugin_paths.load_lua_table(installed_local_cfg_path)
-
-			if not remote_local_cfg then
-				return false, string.format(_("PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG"), installed_local_cfg_path, tostring(read_err))
-			end
-
-			preserved_local_config = merge_plugin_config_with_defaults(preserved_local_config, remote_local_cfg)
-		end
-
-		local wok = storage:write_lua(installed_local_cfg_path, preserved_local_config)
-
-		if not wok then
-			return false, string.format(_("PLUGIN_MGR_ERR_WRITE_LOCAL_CONFIG"), installed_local_cfg_path)
-		end
-	else
-		-- 本地不存在配置（或旧配置），为新版本配置记录默认配置数据
-		ensure_default_config_recorded(plugin_paths.plugin_config_path(entry))
-	end
-
-	remove_dir_recursive("tmp/plugin_store_stage")
-
-	local new_cfg = plugin_paths.load_lua_table(plugin_paths.metadata_path(entry))
-
-	if new_cfg then
-		new_cfg.last_used_at = os.time()
-
-		storage:write_lua(plugin_paths.metadata_path(entry), new_cfg)
-	end
-
-	self:_refresh_local_view(string.format(is_update and _("PLUGIN_MGR_STATUS_PLUGIN_UPDATED") or _("PLUGIN_MGR_STATUS_PLUGIN_INSTALLED"), item.name or entry), entry)
+	remove_dir_recursive(stage)
 
 	self._active_download_name = ""
 
-	if task then
+	if task and ok then
 		task.progress = 100
 	end
 
-	return true, nil
+	return ok, install_err
 end
 
 function PluginManagerView:_apply_patch_to_dir(target_dir, patch_data)
@@ -3413,7 +3562,7 @@ function PluginManagerView:_update_all_plugins()
 	return true, nil
 end
 
-function PluginManagerView:_start_task(name, fn)
+function PluginManagerView:_start_task(name, fn, cancel_label)
 	if self._active_task then
 		return
 	end
@@ -3421,6 +3570,7 @@ function PluginManagerView:_start_task(name, fn)
 	self._cancel_requested = false
 	self._task_result = nil
 
+	self.task_cancel_btn:set_text(cancel_label or _("PLUGIN_MGR_BTN_ABORT_REQUEST"))
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PROCESSING"), name), 0)
 	self.task_dialog:order_to_front()
 
@@ -3884,6 +4034,10 @@ function PluginManagerView:keypressed(key, isrepeat)
 
 		window:focus_view(nil)
 	elseif root == self._pack_confirm_layer and root._panel then
+		if root.accept_zip and key == "v" and love.keyboard.isDown("lctrl", "rctrl", "lgui", "rgui") then
+			root.accept_zip(love.system.getClipboardText())
+		end
+
 		return
 	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "up" or key == "down" or key == "left" or key == "right") then
 		if not self._confirm_dialog.hidden then

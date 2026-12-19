@@ -2617,6 +2617,12 @@ function screen:draw()
 	G.pop()
 end
 
+function screen:filedropped(file)
+	if self.page == "plugins" and not self._slot_overlay and not (self._config_confirm and not self._config_confirm.hidden) then
+		self.plugin_manager:manual_install(file:getFilename())
+	end
+end
+
 function screen:keypressed(key, isrepeat)
 	if self._slot_overlay then
 		if key == "escape" and not isrepeat then

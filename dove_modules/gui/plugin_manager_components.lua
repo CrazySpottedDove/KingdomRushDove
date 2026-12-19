@@ -842,19 +842,27 @@ local function draw_category_icon(paths, x, y, size, color)
 	G.pop()
 end
 
-local function fit_card_text(label, text, line_count)
+local function fit_card_text(label, text, line_count, suffix)
 	local scale = GGLabel.static.font_scale
 	local font = F:f(label.font_name, label.font_size * scale)
 	local width = label.text_size.x * scale
 	if line_count == 1 then
+		if suffix then
+			width = width - font:getWidth("  " .. suffix)
+		end
 		local line = text:match("^[^\n]*")
 		if line ~= text or font:getWidth(line) > width then
 			while line ~= "" and font:getWidth(line .. "…") > width do
 				line = line:sub(1, utf8.offset(line, -1) - 1)
 			end
+			if suffix and line == "" then
+				label.fit_lines = 1
+				label.text = suffix
+				return
+			end
 			line = line .. "…"
 		end
-		label.text = line
+		label.text = suffix and line .. "  " .. suffix or line
 		return
 	end
 	local _, lines = font:getWrap(text, width)
@@ -994,8 +1002,12 @@ function PluginCard:initialize(opts, w, wide)
 	local small_font = F:f("sans", 12 * GGLabel.static.font_scale * rs)
 	local right = table.concat({opts.version or "", opts.package_size or ""}, "  "):match("^%s*(.-)%s*$")
 	local text_w = text_right - text_x
-	local right_w = math.min(text_w * 0.45, small_font:getWidth(right) / GGLabel.static.font_scale + pad / 2)
-	local name_lbl = PluginLabel:new(V.v(text_w - (right ~= "" and right_w or 0), 23 * rs))
+	local store_card = opts.version and not opts.show_toggle
+	local title_right = store_card and w - pad or text_right
+	local title_w = title_right - text_x
+	local right_w = right ~= "" and math.min(title_w * 0.45, small_font:getWidth(right) / GGLabel.static.font_scale + pad / 2) or 0
+	local name_w = title_w - right_w - (store_card and pad / 2 or 0)
+	local name_lbl = PluginLabel:new(V.v(name_w, 23 * rs))
 	name_lbl.font_name = "sans_bold"
 	name_lbl.font_size = 16 * rs
 	name_lbl.text_align = "left"
@@ -1013,9 +1025,9 @@ function PluginCard:initialize(opts, w, wide)
 		detail_lbl.text_align = "right"
 		detail_lbl.vertical_align = "middle"
 		detail_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
-		detail_lbl.pos = V.v(text_right - right_w, body_y + 8 * rs)
+		detail_lbl.pos = V.v(title_right - right_w, body_y + 8 * rs)
 		detail_lbl.propagate_on_click = true
-		fit_card_text(detail_lbl, right, 1)
+		fit_card_text(detail_lbl, store_card and opts.version or right, 1, store_card and opts.package_size)
 		self:add_child(detail_lbl)
 	end
 
