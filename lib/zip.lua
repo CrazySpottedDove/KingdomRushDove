@@ -31,25 +31,25 @@ local function encode_u32(n)
 end
 
 local function sanitize_zip_path(path)
-	if not path or path == "" then
+	local name = path:gsub("\\", "/"):gsub("^%./", "")
+	if name:find("^/") or name:find("[:%c]") or name:find("//", 1, true) then
 		return nil
 	end
-	path = path:gsub("\\", "/")
-	path = path:gsub("^/+", "")
-	if path:find("^%.%./") or path:find("/%.%./") or path:find("%.%.%z") then
-		return nil
+	local depth = 0
+	for part in name:gmatch("[^/]+") do
+		depth = depth + 1
+		if depth > 128 or part:find("[. ]$") then
+			return nil
+		end
 	end
-	if path:find("^%a:[/\\]") then
-		return nil
-	end
-	return path
+	return name
 end
 
 local function find_eocd(zip_data)
 	local sig = string.char(0x50, 0x4b, 0x05, 0x06)
 	local start = math.max(1, #zip_data - 65557)
-	for i = #zip_data - 3, start, -1 do
-		if zip_data:sub(i, i + 3) == sig then
+	for i = #zip_data - 21, start, -1 do
+		if zip_data:sub(i, i + 3) == sig and i + 21 + le_u16(zip_data, i + 20) == #zip_data then
 			return i
 		end
 	end
@@ -95,49 +95,78 @@ local function crc32(data, on_progress)
 	return bxor(crc, 0xFFFFFFFF)
 end
 
-function zip.unzip_to_dir(zip_data, output_dir)
-	local eocd_pos = find_eocd(zip_data)
+---从可随机读取的 ZIP 解压，每次只加载一个文件。
+---@param size number
+---@param read_at function
+---@param output_dir string
+---@param opts table
+---@return boolean, string|nil, string|nil
+function zip.unzip_reader(size, read_at, output_dir, opts)
+	if size < 22 then
+		return false, "zip 缺少 EOCD 结构"
+	end
+	local tail_size = math.min(65557, size)
+	local tail = read_at(size - tail_size, tail_size)
+	local eocd_pos = tail and find_eocd(tail)
 	if not eocd_pos then
 		return false, "zip 缺少 EOCD 结构"
 	end
-	local cd_count = le_u16(zip_data, eocd_pos + 10)
-	local cd_offset = le_u32(zip_data, eocd_pos + 16)
-	if not cd_count or not cd_offset then
+	local cd_count = le_u16(tail, eocd_pos + 10)
+	local cd_size = le_u32(tail, eocd_pos + 12)
+	local cd_offset = le_u32(tail, eocd_pos + 16)
+	if le_u32(tail, eocd_pos + 4) ~= 0 or le_u16(tail, eocd_pos + 8) ~= cd_count or cd_offset + cd_size ~= size - tail_size + eocd_pos - 1 then
 		return false, "zip EOCD 字段非法"
 	end
-
-	local pos = cd_offset + 1
-	for _ = 1, cd_count do
-		if zip_data:sub(pos, pos + 3) ~= string.char(0x50, 0x4b, 0x01, 0x02) then
+	local cd = read_at(cd_offset, cd_size)
+	if not cd or #cd ~= cd_size then
+		return false, "zip 中央目录读取失败"
+	end
+	local pos = 1
+	local seen = {}
+	for index = 1, cd_count do
+		if opts.on_progress and opts.on_progress(index - 1, cd_count) == false then
+			return false, "cancelled"
+		end
+		if pos + 45 > cd_size or cd:sub(pos, pos + 3) ~= "PK\1\2" then
 			return false, "zip 中央目录头非法"
 		end
-		local method = le_u16(zip_data, pos + 10)
-		local comp_size = le_u32(zip_data, pos + 20)
-		local uncomp_size = le_u32(zip_data, pos + 24)
-		local name_len = le_u16(zip_data, pos + 28)
-		local extra_len = le_u16(zip_data, pos + 30)
-		local comment_len = le_u16(zip_data, pos + 32)
-		local local_offset = le_u32(zip_data, pos + 42)
-		if not method or not comp_size or not uncomp_size or not name_len or not extra_len or not comment_len or not local_offset then
-			return false, "zip 中央目录字段非法"
+		if band(le_u16(cd, pos + 8), 1) ~= 0 then
+			return false, "zip 不支持加密文件"
 		end
+		local method = le_u16(cd, pos + 10)
+		local checksum = le_u32(cd, pos + 16)
+		local comp_size = le_u32(cd, pos + 20)
+		local uncomp_size = le_u32(cd, pos + 24)
+		local name_len = le_u16(cd, pos + 28)
+		local extra_len = le_u16(cd, pos + 30)
+		local comment_len = le_u16(cd, pos + 32)
+		local local_offset = le_u32(cd, pos + 42)
 		local name_start = pos + 46
-		local name = zip_data:sub(name_start, name_start + name_len - 1)
+		local name = cd:sub(name_start, name_start + name_len - 1)
 		local safe_name = sanitize_zip_path(name)
 		pos = name_start + name_len + extra_len + comment_len
-
-		if safe_name and not safe_name:match("/$") then
-			local local_pos = local_offset + 1
-			if zip_data:sub(local_pos, local_pos + 3) ~= string.char(0x50, 0x4b, 0x03, 0x04) then
+		if pos > cd_size + 1 or name_len == 0 or not safe_name then
+			return false, "zip 文件路径非法"
+		end
+		if safe_name ~= "" and not safe_name:match("/$") then
+			local key = opts.ignore_case and safe_name:lower() or safe_name
+			if seen[key] then
+				return false, "zip 文件重复: " .. safe_name
+			end
+			seen[key] = true
+			local header = read_at(local_offset, 30)
+			if not header or #header ~= 30 or header:sub(1, 4) ~= "PK\3\4" or band(le_u16(header, 7), 1) ~= 0 or le_u16(header, 9) ~= method then
 				return false, "zip 本地头非法"
 			end
-			local local_name_len = le_u16(zip_data, local_pos + 26)
-			local local_extra_len = le_u16(zip_data, local_pos + 28)
-			if not local_name_len or not local_extra_len then
+			local local_name_len = le_u16(header, 27)
+			local data_start = local_offset + 30 + local_name_len + le_u16(header, 29)
+			if data_start + comp_size > cd_offset or local_name_len ~= name_len or read_at(local_offset + 30, name_len) ~= name then
 				return false, "zip 本地头字段非法"
 			end
-			local data_start = local_pos + 30 + local_name_len + local_extra_len
-			local comp_data = zip_data:sub(data_start, data_start + comp_size - 1)
+			local comp_data = comp_size == 0 and "" or read_at(data_start, comp_size)
+			if not comp_data or #comp_data ~= comp_size then
+				return false, "zip 文件读取失败: " .. safe_name
+			end
 			local out_data
 			if method == 0 then
 				out_data = comp_data
@@ -150,32 +179,36 @@ function zip.unzip_to_dir(zip_data, output_dir)
 			else
 				return false, "zip 不支持的压缩方式: " .. tostring(method)
 			end
-			if uncomp_size and #out_data ~= uncomp_size then
+			if #out_data ~= uncomp_size then
 				return false, "zip 文件大小校验失败: " .. safe_name
+			end
+			local crc = crc32(out_data, opts.on_progress and function(done, total)
+				return opts.on_progress(index - 1 + done / total, cd_count)
+			end)
+			if not crc then
+				return false, "cancelled"
+			end
+			if crc ~= bit.tobit(checksum) then
+				return false, "zip 文件校验失败: " .. safe_name
 			end
 
 			local out_path = output_dir .. "/" .. safe_name
-			local parts = {}
-			for seg in out_path:gmatch("[^/]+") do
-				parts[#parts + 1] = seg
-			end
-			if #parts > 1 then
-				local current = parts[1]
-				for i = 2, #parts - 1 do
-					current = current .. "/" .. parts[i]
-					if not FS.getInfo(current, "directory") then
-						FS.createDirectory(current)
-					end
-				end
-			end
-			local ok = FS.write(out_path, out_data)
-			if not ok then
-				return false, "写入失败: " .. out_path
+			local dir = out_path:match("^(.*)/")
+			if not (FS.getInfo(dir, "directory") or FS.createDirectory(dir)) or not FS.write(out_path, out_data) then
+				return false, "写入失败: " .. out_path, "write"
 			end
 		end
 	end
-
+	if pos ~= cd_size + 1 then
+		return false, "zip 中央目录长度非法"
+	end
 	return true, nil
+end
+
+function zip.unzip_to_dir(zip_data, output_dir, opts)
+	return zip.unzip_reader(#zip_data, function(offset, length)
+		return zip_data:sub(offset + 1, offset + length)
+	end, output_dir, opts or {})
 end
 
 function zip.create_from_dir(source_dir, opts)
