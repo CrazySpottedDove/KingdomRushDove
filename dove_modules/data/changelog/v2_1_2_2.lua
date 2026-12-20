@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-20",
 	author = "CrazySpottedDove",
 	message = "feat: 支持外部修改科技2人海战术的特殊士兵清单"
+}, {
+	date = "2026-12-20",
+	author = "CrazySpottedDove",
+	message = "perf: 减少士兵拦截时创建的filter闭包"
 }}

@@ -2751,15 +2751,20 @@ function SU.y_soldier_do_single_melee_attack(store, this, target, attack)
 	return attack_done
 end
 
+local function default_melee_target_filter(e)
+	return (not e.enemy.max_blockers or #e.enemy.blockers == 0) and band(GR:cell_type(e.pos.x, e.pos.y), TERRAIN_NOWALK) == 0
+end
+
 ---士兵选择近战目标
 ---@param store table game.store
 ---@param this table 士兵实体
 ---@return table 目标实体
 function SU.soldier_pick_melee_target(store, this)
 	local target
+	local rank = U.blocker_rank(store, this)
 
 	-- 选择 soldier.target_id 作为目标 id
-	if U.blocker_rank(store, this) ~= nil then
+	if rank ~= nil then
 		if not U.is_blocked_valid(store, this) then
 			U.unblock_target(store, this)
 		else
@@ -2771,16 +2776,19 @@ function SU.soldier_pick_melee_target(store, this)
 
 	if not target then
 		-- 如果当前还没有 target_id，就索一下敌
-		if this.hero then
-			target = U.find_nearest_enemy(store, center, 0, this.melee.range, F_BLOCK, bor(F_CLIFF), function(e)
-				return (not e.enemy.max_blockers or #e.enemy.blockers == 0) and band(GR:cell_type(e.pos.x, e.pos.y), TERRAIN_NOWALK) == 0 and (not this.melee.fn_can_pick or this.melee.fn_can_pick(this, e))
-			end)
-		else
-			target = U.detect_foremost_enemy_in_range_filter_on(center, this.melee.range, F_BLOCK, bor(F_CLIFF), function(e)
-				return (not e.enemy.max_blockers or #e.enemy.blockers == 0) and band(GR:cell_type(e.pos.x, e.pos.y), TERRAIN_NOWALK) == 0 and (not this.melee.fn_can_pick or this.melee.fn_can_pick(this, e))
-			end)
+		local filter = default_melee_target_filter
+		if this.melee.fn_can_pick then
+			filter = function(e)
+				return default_melee_target_filter(e) and (not this.melee.fn_can_pick or this.melee.fn_can_pick(this, e))
+			end
 		end
-	elseif U.blocker_rank(store, this) ~= 1 then
+
+		if this.hero then
+			target = U.find_nearest_enemy(store, center, 0, this.melee.range, F_BLOCK, bor(F_CLIFF), filter)
+		else
+			target = U.detect_foremost_enemy_in_range_filter_on(center, this.melee.range, F_BLOCK, bor(F_CLIFF), filter)
+		end
+	elseif rank ~= 1 then
 		-- 如果当前拦截的敌人被多个士兵拦截，就尝试寻找别的尚未被拦截的敌人作为目标
 		local alt_target = U.detect_foremost_enemy_in_range_filter_on(center, this.melee.range, F_BLOCK, bor(F_CLIFF), function(e)
 			return #e.enemy.blockers == 0 and band(GR:cell_type(e.pos.x, e.pos.y), TERRAIN_NOWALK) == 0
