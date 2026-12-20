@@ -24,6 +24,7 @@ local bit = require("bit")
 local storage = require("all.storage")
 local adaptive_fps = require("dove_modules.perf.adaptive_fps")
 local time_rewind = require("dove_modules.time_rewind")
+local configer = require("dove_modules.configer")
 
 require("all.constants")
 
@@ -241,7 +242,6 @@ game.simulation_systems = {
 
 local function game_init_impl(self, screen_w, screen_h, done_callback, on_step_done)
 	adaptive_fps:set_scene(self)
-	time_rewind:reset()
 	self.dash_start_offset = 0
 	self.screen_w = screen_w
 	self.screen_h = screen_h
@@ -388,6 +388,7 @@ local function game_init_impl(self, screen_w, screen_h, done_callback, on_step_d
 
 	self.store.ephemeral = {}
 
+	time_rewind:reset(configer.ui_settings().time_rewind_enabled)
 	simulation:init(self.store, self.simulation_systems)
 
 	self.simulation = simulation
@@ -451,6 +452,7 @@ function game:restart()
 	self.store.ephemeral = {}
 
 	self:flush_seen()
+	time_rewind:reset(configer.ui_settings().time_rewind_enabled)
 	self.simulation:init(self.store, self.simulation_systems)
 	self.game_gui:init(self.screen_w, self.screen_h, self)
 	S:clear_all()
@@ -466,6 +468,7 @@ function game:restart()
 end
 
 function game:destroy()
+	time_rewind:reset(false)
 	self:flush_seen()
 	self.game_gui:destroy()
 

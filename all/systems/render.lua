@@ -234,7 +234,7 @@ function render:on_insert_unconditional(entity, store)
 			s._draw_order = 100000 * (s.draw_order or i) + entity.id
 
 			if s.random_ts then
-				s.ts = U.frandom(-1 * s.random_ts, 0)
+				s.ts = (love.math.random() - 1) * s.random_ts
 			end
 
 			if not s.pos then

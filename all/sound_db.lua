@@ -696,7 +696,7 @@ function sound_db:play(request)
 	local last_play_ts = se.last_play_ts -- FFI float，零初始化，无需 or 0
 	local play_due = true
 
-	if options.chance and math.random() >= options.chance then
+	if options.chance and love.math.random() >= options.chance then
 		return
 	end
 
@@ -743,7 +743,7 @@ function sound_db:play(request)
 		end
 		se.sequence = se.sequence % #options.files + 1
 	elseif options.mode == "random" then
-		local src = self.sources[options.files[math.random(1, #options.files)]]
+		local src = self.sources[options.files[love.math.random(1, #options.files)]]
 		if src then
 			n_ps = 1
 			_ps[1] = src

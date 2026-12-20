@@ -43,6 +43,7 @@ local phase_interp = function(values, phase)
 end
 
 function particle_system:init(store)
+	random = require("dove_modules.configer").ui_settings().time_rewind_enabled and love.math.random or math.random
 	self.phase_interp = phase_interp
 	store.particle_systems = {}
 end

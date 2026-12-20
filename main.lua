@@ -22,6 +22,7 @@ KRDOVE_TEST_MODE = false
 for _, v in pairs(arg or {}) do
 	if v == "-test" then
 		KRDOVE_TEST_MODE = true
+		require("dove_modules.test.rewind_trace")
 
 		break
 	end

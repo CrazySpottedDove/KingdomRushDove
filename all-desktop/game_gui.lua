@@ -39,7 +39,6 @@ local text_diff = require("dove_modules.gui.text_utils")
 local EditablePanelView = require("dove_modules.gui.editable_panel_view")
 local time_rewind = require("dove_modules.time_rewind")
 local RK = require("dove_modules.time_rewind_kinds")
-local TimeRewindView = require("dove_modules.gui.time_rewind_view")
 
 local P = require("path_db")
 local GR = require("grid_db")
@@ -370,6 +369,11 @@ function game_gui:init(w, h, game)
 	self.sh = sh
 	self.gui_scale = scale
 	self.mode = GUI_MODE_IDLE
+	self.swap_entity = nil
+	self.last_tower_hover = nil
+	self.tower_ghost_hover_controller = nil
+	self.selected_entity = nil
+	self.selected_entity_marker = nil
 	self.manual_gui_hide = nil
 	self.keys_disabled = nil
 	self.to = 0
@@ -509,8 +513,6 @@ function game_gui:init(w, h, game)
 
 	overlay.hidden = true
 
-	local time_rewind_view = TimeRewindView:new(sw, sh, self, time_rewind)
-
 	local layer_gui = KVirtualView:new()
 	layer_gui.id = "layer_gui"
 	layer_gui.pos = v(0, 0)
@@ -578,7 +580,6 @@ function game_gui:init(w, h, game)
 	layer_gui_top:add_child(overlay)
 	layer_gui_top:add_child(notiview)
 	layer_gui_top:add_child(pauseview)
-	layer_gui_top:add_child(time_rewind_view)
 
 	if self.game.store.level.show_comic_idx then
 		local comic_transition = KView:new(V.v(sw, sh))
@@ -704,7 +705,7 @@ function game_gui:init(w, h, game)
 	self.pauseview = pauseview
 	self.notiview = notiview
 	self.incoming_tooltip = incoming_tooltip
-	self.time_rewind_view = time_rewind_view
+	self.time_rewind_view = nil
 	self.layer_gui = layer_gui
 	self.layer_gui_game = layer_gui_game
 	self.layer_gui_hud = layer_gui_hud
@@ -812,9 +813,7 @@ function game_gui:update(dt)
 		if game_gui.mode == GUI_MODE_SWAP_TOWER then
 			local st = game_gui.swap_entity
 			if st and st.tower and st.tower.blocked then
-				game_gui:hide_ghost_hover()
-
-				game_gui.swap_entity = nil
+				game_gui:set_mode()
 			end
 			local x, y = game_gui.window:get_mouse_position()
 			local lx, ly = game_gui._last_mouse_pos_x, game_gui._last_mouse_pos_y
@@ -871,28 +870,45 @@ function game_gui:wheelmoved(dx, dy)
 	end
 end
 
+function game_gui:get_time_rewind_view()
+	if not self.time_rewind_view then
+		local TimeRewindView = require("dove_modules.gui.time_rewind_view")
+		self.time_rewind_view = TimeRewindView:new(self.sw, self.sh, self, time_rewind)
+		self.layer_gui_top:add_child(self.time_rewind_view)
+	end
+	return self.time_rewind_view
+end
+
 function game_gui:build_random_towers(resolved)
-	-- 第一次调用（live）先把每个塔位的随机塔型定下来并记成决定；重演时带着记录好的表再进来
+	local towers = GS.advanced_towers
+	local choices, overwrite
 	if not resolved then
-		resolved = {}
-
-		for _, v in pairs(game_gui.game.store.towers) do
-			resolved[v.tower.holder_id] = table.random(GS.advanced_towers)
+		overwrite = love.keyboard.isDown("lctrl", "rctrl")
+		if time_rewind.enabled then
+			choices = {}
+			time_rewind:record_decision(RK.random_towers, game_gui.game.store.tick_ts, choices)
 		end
-
-		time_rewind:record_decision(RK.random_towers, game_gui.game.store.tick_ts, resolved)
 	end
 
-	local overwrite = love.keyboard.isDown("lctrl", "rctrl")
-
 	for k, v in pairs(game_gui.game.store.towers) do
-		local replace = v.ui and v.ui.can_click
-		if not overwrite then
-			replace = replace and v.tower and v.tower.type == "holder" or (v.tower_holder and v.tower_holder.blocked)
+		local name
+		if resolved then
+			name = resolved[v.tower.holder_id]
+		else
+			local replace = v.ui and v.ui.can_click
+			if not overwrite then
+				replace = replace and v.tower and v.tower.type == "holder" or (v.tower_holder and v.tower_holder.blocked)
+			end
+			if replace then
+				name = towers[love.math.random(#towers)]
+				if choices then
+					choices[v.tower.holder_id] = name
+				end
+			end
 		end
 
-		if replace then
-			local new_tower = E:create_entity(resolved[v.tower.holder_id] or table.random(GS.advanced_towers))
+		if name then
+			local new_tower = E:create_entity(name)
 			new_tower.pos = V.vclone(v.pos)
 			new_tower.tower.holder_id = v.tower.holder_id
 			new_tower.tower.flip_x = v.tower.flip_x
@@ -1214,6 +1230,14 @@ end
 function game_gui:set_mode(mode)
 	local new_mode = mode or GUI_MODE_IDLE
 
+	if self.mode == GUI_MODE_SWAP_TOWER and new_mode ~= GUI_MODE_SWAP_TOWER then
+		if self.swap_entity then
+			time_rewind:record_decision(RK.tower_swap_cancel, self.game.store.tick_ts)
+			self.swap_entity = nil
+		end
+		self.last_tower_hover = nil
+		self:hide_ghost_hover()
+	end
 	self.mode = new_mode
 
 	self.mouse_pointer:update_pointer(mode)
@@ -1469,7 +1493,11 @@ function game_gui:select_entity(e)
 	end
 
 	if game_gui.mode == GUI_MODE_SWAP_TOWER then
-		game_gui.swap_tower(e)
+		if e.tower and self.swap_entity then
+			game_gui.swap_tower(e)
+			return
+		end
+		self:set_mode()
 	end
 
 	if self.selected_entity and e ~= self.selected_entity then
@@ -1533,7 +1561,6 @@ function game_gui:deselect_entity()
 	self.selected_controables = {}
 
 	self:set_mode()
-	game_gui:hide_ghost_hover()
 end
 
 function game_gui:deselect_powers()
@@ -1774,84 +1801,35 @@ function game_gui:block_random_power(duration, style)
 	end
 end
 
-function game_gui.swap_tower(target_tower)
-	local e = target_tower or game_gui.last_tower_hover
-	local tower_selected = game_gui.swap_entity
+function game_gui.swap_tower(target_tower, source_tower)
+	local target = target_tower or game_gui.last_tower_hover
+	local source = source_tower or game_gui.swap_entity
+	local store = game_gui.game.store
 
-	if not e or not e.ui or not tower_selected then
-		goto lable_return
+	if store.towers[source.id] ~= source or store.towers[target.id] ~= target or source.pending_removal or target.pending_removal or not source.ui.can_click or not target.ui.can_click or not target.ui.can_select or target == game_gui.selected_entity or table.contains(source.cannot_be_swappeds, target.template_name) then
+		game_gui:set_mode()
+		return
 	end
 
-	if not game_gui.game.store.entities[e.id] then
-		log.debug("tower %s is not in entities", e.id)
-
-		goto lable_return
-	end
-
-	if e.ui and e.ui.click_proxies then
-		for _, cp in pairs(e.ui.click_proxies) do
-			if cp and cp.ui and cp.ui.can_click then
-				log.debug("click proxied from (%s)%s to (%s)%s", e.id, e.template_name, cp.id, cp.template_name)
-
-				cp.ui.clicked = true
+	if target.ui.click_proxies then
+		for _, proxy in pairs(target.ui.click_proxies) do
+			if proxy.ui and proxy.ui.can_click then
+				proxy.ui.clicked = true
 			end
 		end
 	end
+	target.ui.clicked = true
 
-	if not e.ui.can_click then
-		log.debug("cannot click tower %s: has ui.can_click == false", e.id)
-
-		goto lable_return
-	end
-
-	e.ui.clicked = true
-
-	if not e.ui.can_select then
-		log.debug("cannot select tower %s: has ui.can_select == false", e.id)
-
-		goto lable_return
-	end
-
-	if e == game_gui.selected_entity then
-		log.debug("cannot select tower %s: is already selected", e.id)
-
-		goto lable_return
-	end
-
-	-- if table.contains(tower_selected.cannot_be_swappeds, e.template_name) or e.cannot_be_swapped then
-	if table.contains(tower_selected.cannot_be_swappeds, e.template_name) then
-		log.debug("cannot be swap this tower", e.id)
-
-		goto lable_return
-	end
-
-	-- 记「交换到哪个塔位」：携带的 ghost 由 tw_change_mode 的决定在重演里复现，这里只需目标键。
-	-- 用 do 块圈住局部变量：函数后面的 goto lable_return 不能跳进它的作用域。
-	do
-		local holder_id = e.tower and e.tower.holder_id
-
-		if holder_id then
-			time_rewind:record_decision(RK.tower_swap, game_gui.game.store.tick_ts, holder_id)
-		end
-	end
-
-	game_gui:deselect_entity()
-
-	do
-		local controller = E:create_entity("controller_tower_swap")
-
-		controller.tower_1 = tower_selected
-		controller.tower_2 = e
-
-		game_gui.game.simulation:insert_entity(controller)
-	end
-
-	::lable_return::
-
+	time_rewind:record_decision(RK.tower_swap, store.tick_ts, source.tower.holder_id, target.tower.holder_id)
 	game_gui.swap_entity = nil
+	game_gui:deselect_entity()
+	source.ui.can_click = false
+	target.ui.can_click = false
 
-	game_gui:set_mode(GUI_MODE_IDLE)
-	game_gui:hide_ghost_hover()
+	local controller = E:create_entity("controller_tower_swap")
+	controller.tower_1 = source
+	controller.tower_2 = target
+	game_gui.game.simulation:insert_entity(controller)
 end
 
 function game_gui:set_boss(e)
@@ -3792,16 +3770,18 @@ function PauseView:initialize()
 			self:add_child(btn_damage_trace)
 		end
 
-		button_height = button_height + 100
-		local btn_time_rewind = GGOptionsButton:new(_("INGAME_UI_TIME_REWIND"))
-		btn_time_rewind:set_anchor_to_center()
-		btn_time_rewind.pos.x = right_x
-		btn_time_rewind.pos.y = button_height
-		function btn_time_rewind.on_click()
-			S:queue("GUIButtonCommon")
-			time_rewind:toggle(game_gui)
+		if time_rewind.enabled then
+			button_height = button_height + 100
+			local btn_time_rewind = GGOptionsButton:new(_("INGAME_UI_TIME_REWIND"))
+			btn_time_rewind:set_anchor_to_center()
+			btn_time_rewind.pos.x = right_x
+			btn_time_rewind.pos.y = button_height
+			function btn_time_rewind.on_click()
+				S:queue("GUIButtonCommon")
+				time_rewind:toggle(game_gui)
+			end
+			self:add_child(btn_time_rewind)
 		end
-		self:add_child(btn_time_rewind)
 
 		if configer.ui_settings().tower_menu_enabled then
 			button_height = button_height + 100
@@ -3990,7 +3970,7 @@ function DefeatView:initialize()
 	local l_tip = GGTextLabel:new(V.v(246, 90))
 
 	l_tip.anchor.x = l_tip.size.x * 0.5
-	l_tip.text = _(string.format("TIP_%i", math.random(1, GS.gameplay_tips_count)))
+	l_tip.text = _(string.format("TIP_%i", love.math.random(1, GS.gameplay_tips_count)))
 	l_tip.text_align = "center"
 	l_tip.font_name = "body"
 	l_tip.vertical_align = "middle"
@@ -4030,17 +4010,20 @@ function DefeatView:initialize()
 	-- 回溯与「伤害追踪」并排放在下面一行：那一行放得下两个，重开/退出那行放不下三个。
 	-- 伤害追踪没开时，回溯自己居中
 	local damage_on = configer.ui_settings().damage_trace_enabled
-	local b_rewind = GGOptionsButton(_("INGAME_UI_TIME_REWIND"))
-	local b_step = (b_rewind.size.x + 20) * 0.5
+	local b_step = 0
+	if time_rewind.enabled then
+		local b_rewind = GGOptionsButton(_("INGAME_UI_TIME_REWIND"))
+		b_step = (b_rewind.size.x + 20) * 0.5
 
-	b_rewind.pos.x, b_rewind.pos.y = V.csnap(damage_on and (self.size.x * 0.5 + b_step) or (self.size.x * 0.5), y + b_rewind.size.y + 35)
+		b_rewind.pos.x, b_rewind.pos.y = V.csnap(damage_on and (self.size.x * 0.5 + b_step) or (self.size.x * 0.5), y + b_rewind.size.y + 35)
 
-	function b_rewind.on_click()
-		S:queue("GUIButtonCommon")
-		time_rewind:toggle(game_gui)
+		function b_rewind.on_click()
+			S:queue("GUIButtonCommon")
+			time_rewind:toggle(game_gui)
+		end
+
+		self:add_child(b_rewind)
 	end
-
-	self:add_child(b_rewind)
 
 	if damage_on then
 		b = GGOptionsButton:new(_("INGAME_UI_DAMAGE_TRACE"))
@@ -4059,7 +4042,7 @@ function DefeatView:show()
 	game_gui.overlay:show()
 
 	self.hidden = false
-	self.l_tip.text = _(string.format("TIP_%i", math.random(1, GS.gameplay_tips_count)))
+	self.l_tip.text = _(string.format("TIP_%i", love.math.random(1, GS.gameplay_tips_count)))
 
 	S:stop_all()
 	S:queue("GUIQuestFailed")
@@ -4246,27 +4229,30 @@ function VictoryView:initialize(level_mode)
 	self.v_restart = v_r
 	self.v_continue = v_c
 
-	local b_rewind = GGOptionsButton:new(_("INGAME_UI_TIME_REWIND"))
-
-	b_rewind.anchor = V.v(b_rewind.size.x * 0.5, b_rewind.size.y * 0.5)
-	b_rewind._target_y = 540
-
-	-- 与「伤害追踪」并排居中：并排时各让开半个按钮加间隙，只有自己时就居中
-	local b_step = (b_rewind.size.x + 20) * 0.5
 	local damage_on = configer.ui_settings().damage_trace_enabled
+	local b_step = 0
+	if time_rewind.enabled then
+		local b_rewind = GGOptionsButton:new(_("INGAME_UI_TIME_REWIND"))
 
-	b_rewind.pos = V.v(damage_on and (vw * 0.5 + b_step) or (vw * 0.5), b_rewind._target_y)
-	b_rewind.hidden = true
-	b_rewind.alpha = 0
+		b_rewind.anchor = V.v(b_rewind.size.x * 0.5, b_rewind.size.y * 0.5)
+		b_rewind._target_y = 540
 
-	function b_rewind.on_click()
-		S:queue("GUIButtonCommon")
-		time_rewind:toggle(game_gui)
+		-- 与「伤害追踪」并排居中：并排时各让开半个按钮加间隙，只有自己时就居中
+		b_step = (b_rewind.size.x + 20) * 0.5
+
+		b_rewind.pos = V.v(damage_on and (vw * 0.5 + b_step) or (vw * 0.5), b_rewind._target_y)
+		b_rewind.hidden = true
+		b_rewind.alpha = 0
+
+		function b_rewind.on_click()
+			S:queue("GUIButtonCommon")
+			time_rewind:toggle(game_gui)
+		end
+
+		self:add_child(b_rewind)
+
+		self.b_rewind = b_rewind
 	end
-
-	self:add_child(b_rewind)
-
-	self.b_rewind = b_rewind
 
 	if damage_on then
 		local b_damage = GGOptionsButton:new(_("INGAME_UI_DAMAGE_TRACE"))
@@ -8821,15 +8807,15 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 		end
 
 		if item.action_arg == "tower_random_foundamental" then
-			upgrade_to = table.random({"tower_archer_1", "tower_mage_1", "tower_engineer_1", "tower_barrack_1"})
+			upgrade_to = ({"tower_archer_1", "tower_mage_1", "tower_engineer_1", "tower_barrack_1"})[love.math.random(4)]
 		elseif item.action_arg == "tower_random_advanced_archer" then
-			upgrade_to = GS.archer_towers[math.random(4, #GS.archer_towers)]
+			upgrade_to = GS.archer_towers[love.math.random(4, #GS.archer_towers)]
 		elseif item.action_arg == "tower_random_advanced_mage" then
-			upgrade_to = GS.mage_towers[math.random(4, #GS.mage_towers)]
+			upgrade_to = GS.mage_towers[love.math.random(4, #GS.mage_towers)]
 		elseif item.action_arg == "tower_random_advanced_engineer" then
-			upgrade_to = GS.engineer_towers[math.random(4, #GS.engineer_towers)]
+			upgrade_to = GS.engineer_towers[love.math.random(4, #GS.engineer_towers)]
 		elseif item.action_arg == "tower_random_advanced_barrack" then
-			upgrade_to = GS.barrack_towers[math.random(4, #GS.barrack_towers)]
+			upgrade_to = GS.barrack_towers[love.math.random(4, #GS.barrack_towers)]
 		end
 
 		-- 记「解析完的目标」：随机塔已经摇出来了，重演必须复现同一座（键 = 塔位，不是 entity.id）

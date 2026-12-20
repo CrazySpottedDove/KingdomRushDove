@@ -2897,7 +2897,7 @@ tt.downgrade_cooldown = {nil, nil, 60, 55, 45, 40}
 tt.downgrade_count = {nil, nil, 1, 2, 2, 2}
 tt.slow_cooldown = {nil, 50, 50, 45, 40, 35}
 tt.slow_count = {nil, 1, 2, 3, 3, 2}
-tt.holders_close = {"6", "7", "8", "9", "10"}
+tt.holders_close = {"6", "16", "7", "8", "9", "10"}
 tt.swap_delay = fts(60)
 tt.destroy_holder_cooldown = {nil, nil, nil, nil, nil, 20}
 tt.holders_to_destroy = {
@@ -2912,6 +2912,7 @@ tt.holders_to_destroy = {
 	"14",
 	"3",
 	"11",
+	"16",
 	"6",
 	"8",
 	"15",
@@ -2940,7 +2941,7 @@ tt.nav_mesh_patches = {
 	},
 	["4"] = {
 		[5] = {6, nil, nil, 3},
-		[6] = {7, nil, 5, 3}
+		[6] = {16, nil, 5, 3}
 	},
 	["9"] = {
 		[8] = {11, nil, 7, 15},
@@ -2948,7 +2949,7 @@ tt.nav_mesh_patches = {
 		[14] = {nil, 11, 15}
 	},
 	["5"] = {
-		[6] = {7, nil, nil, 3},
+		[6] = {16, nil, nil, 3},
 		[3] = {15, 6}
 	},
 	["14"] = {
@@ -2956,11 +2957,15 @@ tt.nav_mesh_patches = {
 		[15] = {nil, 8, 3}
 	},
 	["3"] = {
-		[6] = {7},
+		[6] = {16},
 		[15] = {nil, 8}
 	},
 	["11"] = {
 		[8] = {nil, nil, 7, 15}
+	},
+	["16"] = {
+		[6] = {7},
+		[7] = {8, nil, 6, 15}
 	},
 	["6"] = {
 		[7] = {8, nil, nil, 15}

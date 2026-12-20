@@ -9,6 +9,7 @@ return {
 	tower_menu_grid_background_hidden = false,
 	game_gui_minified = IS_ANDROID and true or false,
 	damage_trace_enabled = false,
+	time_rewind_enabled = true,
 	tower_menu_grid_rows = 4,
 	tower_menu_grid_cols = 7
 }

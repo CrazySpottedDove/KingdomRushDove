@@ -1,3 +1,13 @@
+local ffi = require("ffi")
+local step_array = ffi.typeof([[
+	struct {
+		double tick_ts;
+		double tick_length;
+		double fps;
+		double speed_factor;
+	}[?]
+]])
+
 local M = {
 	max_fps = 144,
 	min_fps = 30,
@@ -21,10 +31,38 @@ function M:destroy()
 	self.scene = nil
 end
 
+function M:reset_step_changes(enabled)
+	self.step_count = 0
+	self.step_capacity = 64
+	self.step_changes = enabled and step_array(self.step_capacity) or nil
+end
+
+--- 调整帧率，回溯开启时按游戏时间记录逻辑步长、画面步长和倍速。
 function M:set_fps(fps)
 	self.fps = fps
 	self.tick_length = 1 / self.fps
-	self.scene.simulation.store.tick_length = math.min(self.tick_length * math.max(self.scene.simulation.store.speed_factor, 1), 1 / self.min_fps)
+	local store = self.scene.simulation.store
+	local dt = math.min(self.tick_length * math.max(store.speed_factor, 1), 1 / self.min_fps)
+	local changes = self.step_changes
+	if changes then
+		local n = self.step_count
+		if n > 0 and changes[n - 1].tick_ts == store.tick_ts then
+			n = n - 1
+		elseif n == self.step_capacity then
+			self.step_capacity = n * 2
+			local expanded = step_array(self.step_capacity)
+			ffi.copy(expanded, changes, ffi.sizeof(changes))
+			self.step_changes = expanded
+			changes = expanded
+		end
+		local change = changes[n]
+		change.tick_ts = store.tick_ts
+		change.tick_length = dt
+		change.fps = fps
+		change.speed_factor = store.speed_factor
+		self.step_count = n + 1
+	end
+	store.tick_length = dt
 	self.scene.limit_fps = self.fps
 end
 

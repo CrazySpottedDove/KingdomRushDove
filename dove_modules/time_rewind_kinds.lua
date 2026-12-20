@@ -5,7 +5,6 @@
 -- game_gui 只负责「什么时候记」：time_rewind.decision(RK.xxx, ...)。
 local time_rewind = require("dove_modules.time_rewind")
 local signal = require("lib.hump.signal")
-local E = require("entity_db")
 local V = require("lib.klua.vector")
 local P = require("path_db")
 local GR = require("grid_db")
@@ -77,29 +76,21 @@ local function clickable_by_template(store, template_name)
 	return found, count
 end
 
--- 扝塔/交换：`tw_change_mode`（已接）让塔的 ghost 脚本把 swap_entity 指向携带的 ghost 并进
--- SWAP_TOWER，玩家再点目标时本体插一个 controller_tower_swap 去执行交换。重演里携带状态由
--- change_mode 的决定复现，所以这里只记目标键（holder_id），apply 直接读重演世界的 swap_entity。
 local KIND_TOWER_SWAP = time_rewind.register("tower_swap", {
-	apply = function(game, holder_id)
-		local carried = game.game_gui.swap_entity
-		local target = tower_by_holder_id(game.simulation.store, holder_id)
-
-		if not carried or not target then
-			return
+	apply = function(game, source_id, target_id)
+		local store = game.simulation.store
+		local source = tower_by_holder_id(store, source_id)
+		local target = tower_by_holder_id(store, target_id)
+		if source and source.cannot_be_swappeds and target then
+			game.game_gui.swap_tower(target, source)
+		else
+			game.game_gui:set_mode()
 		end
-
-		game.game_gui:deselect_entity()
-
-		local controller = E:create_entity("controller_tower_swap")
-
-		controller.tower_1 = carried
-		controller.tower_2 = target
-
-		game.simulation:insert_entity(controller)
-	end,
-	valid = function(game, holder_id)
-		return game.game_gui.swap_entity ~= nil and tower_by_holder_id(game.simulation.store, holder_id) ~= nil
+	end
+})
+local KIND_TOWER_SWAP_CANCEL = time_rewind.register("tower_swap_cancel", {
+	apply = function(game)
+		game.game_gui:set_mode()
 	end
 })
 -- 一键随机建塔（F8 热键与暂停菜单按钮都调它）：把每个塔位的随机塔型一次性解析出来、
@@ -396,6 +387,7 @@ local RK = {
 	tower_power_upgrade = KIND_POWER_UPGRADE,
 	tower_sell = KIND_TOWER_SELL,
 	tower_swap = KIND_TOWER_SWAP,
+	tower_swap_cancel = KIND_TOWER_SWAP_CANCEL,
 	tower_upgrade = KIND_TOWER_UPGRADE,
 	tower_user_point = KIND_USER_POINT,
 	unit_rally = KIND_UNIT_RALLY,

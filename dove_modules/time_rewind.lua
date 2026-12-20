@@ -23,7 +23,6 @@ local perf = require("dove_modules.perf.perf")
 local hook_utils = require("hook_utils")
 local PS = require("all.systems.particle_system")
 local render = require("all.systems.render")
-local tween = require("all.systems.tween")
 
 local time_rewind = {}
 
@@ -66,10 +65,22 @@ local pending_music
 -- true 表示当前这次调用是重演自己派发的：要放行，也不要记回日志。
 -- 玩家在回溯期间的操作与重演派发的操作走的是同一条路（game:mousepressed 等），只能这样区分。
 local replaying = false
--- 重演步长与帧率：固定用引擎标称帧率，每次 start 时从 TICK_LENGTH 取值
--- （设置里改帧率会重算这个全局）。放局部变量是因为重演热路径每步都要读它们。
-local fps
-local tick
+local step_cursor
+local render_gaps
+local render_cursor
+local last_render
+local original_render
+
+--- 只记录偏离每个逻辑步更新一次画面的区间，按上次与本次游戏时间成对存放。
+local function record_render(system, dt, ts, store)
+	if last_render + store.tick_length ~= ts then
+		local n = #render_gaps
+		render_gaps[n + 1] = last_render
+		render_gaps[n + 2] = ts
+	end
+	last_render = ts
+	return original_render(system, dt, ts, store)
+end
 
 -- 名字 -> 决定 id：本体与插件在载入时登记，调用点把 id 缓进局部变量（热路径不查字符串）
 time_rewind.kind = {}
@@ -243,11 +254,11 @@ local function rewind_update(game, dt)
 	local store = game.simulation.store
 	local deadline = love.timer.getTime() + BUDGET
 
-	repeat
+	while store.tick_ts < time_rewind.target_time and love.timer.getTime() < deadline do
 		time_rewind:replay_step(game)
 
-		time_rewind.progress = time_rewind.target_time > 0 and store.tick_ts / time_rewind.target_time or 1
-	until store.tick_ts >= time_rewind.target_time or love.timer.getTime() >= deadline
+		time_rewind.progress = min(1, store.tick_ts / time_rewind.target_time)
+	end
 
 	if store.tick_ts >= time_rewind.target_time then
 		-- 收尾再派发一次：用落点（而不是进入这一帧时）的游戏时钟，把最后一 tick 里到期的操作补上
@@ -266,7 +277,7 @@ end
 --- 回溯期间顶替 game.draw_game 的原函数：只画进度画面，半成品/快速重演中的世界不参与绘制。
 --- 同样只换链尾，插件叠加绘制的 handler 照常执行。
 local function rewind_draw(game)
-	game.game_gui.time_rewind_view:draw_progress()
+	time_rewind.progress_view:draw_progress()
 end
 
 local function rewind_particle_update(system, dt, ts, store)
@@ -494,61 +505,63 @@ local function rewind_render_update(self, dt, ts, store)
 	store.render_frames_start_idx = start_idx
 end
 
-local function rewind_tween_update(self, dt, ts, store)
-	local entities = store.entities_with_tween
+local clock_size = 1024
+local clock_block = ffi.typeof([[
+	struct {
+		double tick_ts[$];
+		double ts[$];
+		double to[$];
+		double to_gui[$];
+		int8_t counter[$];
+	}
+]], clock_size, clock_size, clock_size, clock_size, clock_size)
+local clocks, clock_count, original_update
 
-	for _, e in pairs(entities) do
-		if not e.tween.disabled then
-			local finished = true
-			local sprites = e.render.sprites
-			local tween = e.tween
-
-			for i = 1, #tween.props do
-				local tween_prop = tween.props[i]
-				if not tween_prop.disabled then
-					local s = sprites[tween_prop.sprite_id]
-					local keys = tween_prop.keys
-					local start_time = keys[1][1]
-					local end_time = keys[#keys][1]
-					local duration = end_time - start_time
-					local time = ts - (tween_prop.ts or tween.ts or s.ts)
-
-					if tween_prop.time_offset then
-						time = time + tween_prop.time_offset
-					end
-
-					if tween_prop.loop then
-						time = time % duration
-					end
-
-					if tween.reverse and not tween_prop.ignore_reverse then
-						time = duration - time
-						if time > start_time then
-							finished = finished and tween_prop.loop
-						end
-					else
-						if time < end_time then
-							finished = finished and tween_prop.loop
-						end
-					end
-				end
-			end
-
-			if finished then
-				if tween.remove then
-					simulation:queue_remove_entity(e)
-				end
-
-				if tween.run_once then
-					tween.disabled = true
-				end
-			end
+local function record_update(game, dt)
+	local store = game.simulation.store
+	local before = store.tick_ts
+	local updated = original_update(game, dt)
+	if store.tick_ts > before then
+		local slot = clock_count % clock_size
+		local block = floor(clock_count / clock_size) + 1
+		if slot == 0 then
+			clocks[block] = clock_block()
 		end
+		local clock = clocks[block]
+		clock.tick_ts[slot] = store.tick_ts
+		clock.ts[slot] = store.ts
+		clock.to[slot] = store.to
+		clock.to_gui[slot] = store.to_gui
+		clock.counter[slot] = adaptive_fps.counter
+		clock_count = clock_count + 1
 	end
+	return updated
 end
 
---- 关卡开始：忘掉上一条时间线。重演按引擎标称帧率推进，所以不需要记录每帧节奏。
-function time_rewind:reset()
+local record_decision = time_rewind.record_decision
+local wave_started = time_rewind.wave_started
+
+function time_rewind:reset(enabled)
+	if original_render then
+		hook_utils.SET_ORIGINAL(render, "on_render_update", original_render)
+		original_render = nil
+		hook_utils.SET_ORIGINAL(adaptive_fps.scene, "update", original_update)
+		original_update = nil
+	end
+	self.enabled = enabled
+	clocks = enabled and {} or nil
+	clock_count = 0
+	render_gaps = self.enabled and {} or nil
+	last_render = 0
+	adaptive_fps:reset_step_changes(self.enabled)
+	self.record_decision = self.enabled and record_decision or noop
+	self.wave_started = self.enabled and wave_started or noop
+	if self.enabled then
+		original_update = hook_utils.SET_ORIGINAL(adaptive_fps.scene, "update", record_update)
+		original_render = hook_utils.SET_ORIGINAL(render, "on_render_update", record_render)
+		self.seed = love.math.random(1, 2147483646)
+		math.randomseed(self.seed)
+	end
 	events = {}
 	n_events = 0
 	cursor = 1
@@ -584,19 +597,11 @@ function time_rewind:restore_defs()
 	self.swapped = nil
 end
 
---- 记录一次玩家操作：参数按位置写进定长数组，第 1 格是发生时的游戏时钟。
---- 返回 true 表示这次输入到此为止：回溯期间世界不接受玩家的输入，否则重演中一个误触就会
---- 改掉刚重建好的关卡或帧率。面板打开期间本函数已被顶成 noop，输入照常往下走。
---- 重演派发进来的操作（replaying）只是借道，既不记录也不拦。
-
---- 每帧只做一件事：波次变化时插一条刻度。逐帧数据一条不留。
---- 回溯期间 game.update 链尾已被换掉；面板打开期间本函数被顶成 noop。
-
 --- 处理回溯面板的热键；返回 true 表示这一下按键已经被吞掉
 function time_rewind:keypressed(game, key, isrepeat)
 	-- 重演派发进来的按键走正常逻辑；玩家在回溯期间的按键则全部吞掉
 	-- （否则重演期间一个 t 就会把面板盖在进度画面上）
-	if replaying then
+	if not self.enabled or replaying then
 		return false
 	end
 
@@ -637,7 +642,7 @@ function time_rewind:toggle(game_gui)
 	-- 只有空闲时才允许开面板。面板自己也要顶一批函数，而换回信息只有一份槽位（swap_defs），
 	-- 重演途中再开一次会把 game.update 那批的还原信息冲掉：game.update 会永远顶着 rewind_update，
 	-- 于是收尾后的下一帧状态已是 IDLE 却再跑一遍重演，二次 finish 撞上已消费的快照。
-	if self.state ~= STATE_IDLE then
+	if not self.enabled or self.state ~= STATE_IDLE then
 		return
 	end
 
@@ -648,7 +653,7 @@ function time_rewind:toggle(game_gui)
 		return
 	end
 
-	local view = game_gui.time_rewind_view
+	local view = game_gui:get_time_rewind_view()
 
 	self.panel_open = true
 	-- 面板打开期间记录入口被顶成 noop，时间线不再增长，这里镜像一次当前时间给面板读
@@ -724,8 +729,7 @@ end
 function time_rewind:start(game, target_time)
 	local store = game.simulation.store
 
-	-- 轴最右端就是当前时刻，也允许选：那等于把录下的操作从头重演一遍（重演一遍的随机流
-	-- 与原来不同，往往正好用来重开一次结果）。所以这里只做钳制，不拦「到当前时刻」。
+	self.progress_view = game.game_gui.time_rewind_view
 	target_time = km.clamp(0, store.tick_ts, target_time)
 
 	self:close(game.game_gui, true)
@@ -738,9 +742,27 @@ function time_rewind:start(game, target_time)
 		pauseview:hide()
 	end
 
-	tick = TICK_LENGTH
-	fps = 1 / tick
+	step_cursor = 0
+	render_cursor = 1
+	self.render_end = last_render
+	last_render = 0
+	adaptive_fps.fps = 1 / TICK_LENGTH
+	adaptive_fps.tick_length = TICK_LENGTH
 
+	local lo, hi = 0, clock_count
+	while lo < hi do
+		local mid = floor((lo + hi) / 2)
+		local clock = clocks[floor(mid / clock_size) + 1]
+		if clock.tick_ts[mid % clock_size] < target_time then
+			lo = mid + 1
+		else
+			hi = mid
+		end
+	end
+	if target_time > 0 and lo < clock_count then
+		target_time = clocks[floor(lo / clock_size) + 1].tick_ts[lo % clock_size]
+	end
+	self.clock_cursor = lo
 	self.target_time = target_time
 	self.progress = 0
 	self.phase = PHASE_REBUILD
@@ -765,13 +787,9 @@ function time_rewind:start(game, target_time)
 		{S, "stop_group", noop},
 		{S, "stop", noop},
 		{S, "stop_all", noop},
-		{adaptive_fps, "fps", fps},
-		{adaptive_fps, "tick_length", tick},
-		{adaptive_fps.scene, "limit_fps", fps},
 		{PS, "on_render_update", rewind_particle_update},
 		{render, "on_render_update", rewind_render_update},
 		{game.game_gui, "change_speed_factor", noop},
-		{tween, "on_render_update", rewind_tween_update},
 		{perf, "set_enabled", noop}
 	}
 
@@ -780,9 +798,9 @@ function time_rewind:start(game, target_time)
 	store.paused = false
 
 	self.rebuild_co = coroutine.create(function()
-		store.restarted = true
 		store.ephemeral = {}
 
+		math.randomseed(self.seed)
 		simulation:init(store, game.simulation_systems)
 
 		-- 关卡加载协程会停在 0.8，这里补回“关卡已就绪”
@@ -792,15 +810,19 @@ function time_rewind:start(game, target_time)
 	end)
 end
 
---- 重演一个标称帧：推进时钟 → 派发到时间的操作 → 跑一次 tick 与 GUI 更新。
+--- 按原局逻辑步长推进一次，再按记录的画面更新时间推进动画。
 function time_rewind:replay_step(game)
 	local store = game.simulation.store
-	local dt = tick
-
-	store.dt = dt * store.speed_factor
-	store.ts = store.ts + store.dt
-	store.to = store.to + store.dt
-	store.to_gui = store.to_gui + dt
+	local changes = adaptive_fps.step_changes
+	if step_cursor < adaptive_fps.step_count and changes[step_cursor].tick_ts <= store.tick_ts then
+		local change = changes[step_cursor]
+		store.tick_length = change.tick_length
+		adaptive_fps.fps = change.fps
+		adaptive_fps.tick_length = 1 / change.fps
+		store.speed_factor = change.speed_factor
+		step_cursor = step_cursor + 1
+	end
+	local dt = store.tick_length
 
 	replaying = true
 
@@ -812,21 +834,30 @@ function time_rewind:replay_step(game)
 	-- 这里再兜一道底（脚本或插件也可能置 paused），否则 tick_ts 不再前进，进度条永远走不完
 	store.paused = false
 
-	while store.to > store.tick_length do
-		store.to = store.to - store.tick_length
-		simulation:update(store.tick_length)
-		store.step = false
+	store.dt = dt
+	store.ts = store.ts + dt
+	simulation:update(dt)
+	store.step = false
+	local ts = store.tick_ts
+	if ts > self.render_end then
+		return
 	end
-
-	while store.to_gui > adaptive_fps.tick_length do
-		store.to_gui = store.to_gui - adaptive_fps.tick_length
+	repeat
+		if render_gaps[render_cursor] == last_render then
+			if render_gaps[render_cursor + 1] > ts then
+				return
+			end
+			render_cursor = render_cursor + 2
+		end
 		simulation:render_update(adaptive_fps.tick_length)
 		game.game_gui:update(adaptive_fps.tick_length)
-		store.step = false
-	end
+		store.step_render = false
+		last_render = ts
+	until render_gaps[render_cursor + 1] ~= ts
 end
 
 function time_rewind:finish(game)
+	self.progress_view = nil
 	-- 只在重建/重演里收尾。收尾会把状态置回空闲并消费掉成就快照，重入一次就会撞上已消费的快照，
 	-- 所以这里必须挡住：顶替漏还原（见 toggle 的注释）时那一帧会再走到收尾，挡下也只是空操作。
 	if self.state == STATE_IDLE then
@@ -840,10 +871,29 @@ function time_rewind:finish(game)
 	end
 
 	n_events = cursor - 1
+	for i = #render_gaps, render_cursor, -1 do
+		render_gaps[i] = nil
+	end
+	adaptive_fps.step_count = step_cursor
+	local slot = self.clock_cursor % clock_size
+	local block = floor(self.clock_cursor / clock_size) + 1
+	local clock = clocks[block]
+	local store = game.simulation.store
+	adaptive_fps.counter = 0
+	if self.clock_cursor < clock_count and clock.tick_ts[slot] == store.tick_ts then
+		store.ts = clock.ts[slot]
+		store.to = clock.to[slot]
+		store.to_gui = clock.to_gui[slot]
+		adaptive_fps.counter = clock.counter[slot]
+		clock_count = self.clock_cursor + 1
+	else
+		clock_count = self.clock_cursor
+	end
+	for i = #clocks, ceil(clock_count / clock_size) + 1, -1 do
+		clocks[i] = nil
+	end
 
 	-- 刻度由重演重建（见 REPLAY 入口），这里不再按目标时间截断
-	local store = game.simulation.store
-
 	last_wave = store.wave_group_number
 
 	-- 回溯结束一律回到「进行中」：重演期间若真被谁按下了暂停，不能留到回溯之后

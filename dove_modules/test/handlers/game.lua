@@ -47,6 +47,339 @@ function game.configure(harness, args)
 	}
 end
 
+local function rewind_to(g, rewind, ts)
+	rewind:toggle(g.game_gui)
+	assert(rewind.panel_open)
+	rewind:start(g, ts)
+	local deadline = love.timer.getTime() + 60
+	while rewind.state ~= rewind.STATE_IDLE do
+		assert(love.timer.getTime() < deadline, "rewind timeout")
+		g:update(TICK_LENGTH)
+	end
+end
+
+local function swap_layout(d, positions)
+	local slots = {}
+	for id, e in pairs(d.entities) do
+		if e.tower and e.tower.holder_id then
+			local key = e.tower.holder_id
+			assert(not slots[key], "stacked towers at " .. key)
+			assert(d.towers[id] == e, "tower index mismatch at " .. key)
+			local pos = positions[key]
+			assert(e.pos.x == pos.x and e.pos.y == pos.y, "tower position mismatch at " .. key)
+			slots[key] = e.template_name
+		end
+	end
+	for key in pairs(positions) do
+		assert(slots[key], "empty slot at " .. key)
+	end
+	return slots
+end
+
+function game.check_swap(harness)
+	local g = util.require_game(harness)
+	local gui, d = g.game_gui, g.store
+	local rewind = require("dove_modules.time_rewind")
+	harness:tick(1)
+	harness.autoplay.send_next_wave = false
+	harness:tick(160)
+	local ids = util.tower_holder_ids(d)
+	local a, b = ids[1], ids[2]
+	local positions = {}
+	for _, e in pairs(d.towers) do
+		if e.tower.holder_id then
+			positions[e.tower.holder_id] = {
+				x = e.pos.x,
+				y = e.pos.y
+			}
+		end
+	end
+	local function click(e, action, arg)
+		gui:select_entity(e)
+		local menu = gui.towermenu
+		menu:button_callback(menu.buttons[1], {
+			action = action,
+			action_arg = arg
+		}, e)
+	end
+	local function place(target)
+		gui:select_entity(target)
+		harness:tick(24)
+		assert(not gui.selected_entity and gui.towermenu.hidden, "swap opened the target menu")
+		assert(not gui.swap_entity and not target.ui.can_click)
+	end
+	click(util.find_holder(d, a), "tw_upgrade", "tower_ghost_lvl4")
+	harness:tick(60)
+	local before = d.tick_ts
+	harness:tick(5)
+	click(util.find_tower_by_holder(d, a), "tw_change_mode")
+	harness:tick(10)
+	rewind_to(g, rewind, before)
+	assert(not gui.swap_entity and not gui.tower_ghost_hover_controller)
+	click(util.find_tower_by_holder(d, a), "tw_change_mode")
+	harness:tick(10)
+	local picked = d.tick_ts
+	harness:tick(5)
+	gui:deselect_all()
+	harness:tick(10)
+	rewind_to(g, rewind, d.tick_ts)
+	assert(not gui.swap_entity and not gui.tower_ghost_hover_controller, "cancelled swap restored")
+	rewind_to(g, rewind, picked)
+	assert(gui.swap_entity == util.find_tower_by_holder(d, a) and gui.mode == GUI_MODE_SWAP_TOWER)
+	place(util.find_holder(d, b))
+	harness:tick(40)
+	local mid = d.tick_ts
+	assert(not util.find_tower_by_holder(d, a) and not util.find_holder(d, b))
+	harness:tick(180)
+	local first = swap_layout(d, positions)
+	assert(first[b] == "tower_ghost_lvl4")
+	rewind_to(g, rewind, mid)
+	assert(not gui.swap_entity and not gui.tower_ghost_hover_controller)
+	harness:tick(180)
+	local restored = swap_layout(d, positions)
+	assert(restored[a] == first[a] and restored[b] == first[b])
+	click(util.find_holder(d, a), "tw_upgrade", "tower_archer_1")
+	harness:tick(60)
+	click(util.find_tower_by_holder(d, b), "tw_change_mode")
+	harness:tick(10)
+	place(util.find_tower_by_holder(d, a))
+	harness:tick(200)
+	local second = swap_layout(d, positions)
+	assert(second[a] == "tower_ghost_lvl4" and second[b] == "tower_archer_1")
+	click(util.find_tower_by_holder(d, b), "tw_upgrade", "tower_archer_2")
+	harness:tick(60)
+	click(util.find_tower_by_holder(d, b), "tw_sell")
+	harness:tick(60)
+	local final = swap_layout(d, positions)
+	assert(final[a] == "tower_ghost_lvl4" and util.find_holder(d, b))
+	local ts, gold = d.tick_ts, d.player_gold
+	for _ = 1, 2 do
+		rewind_to(g, rewind, ts)
+		local result = swap_layout(d, positions)
+		assert(result[a] == final[a] and result[b] == final[b] and d.player_gold == gold)
+		assert(not gui.swap_entity and not gui.tower_ghost_hover_controller)
+	end
+	return {
+		slots = #ids,
+		events = rewind.event_count(),
+		gold = gold
+	}
+end
+
+function game.check_cinematic(harness, args)
+	local g = util.require_game(harness)
+	local d = g.store
+	local rewind = require("dove_modules.time_rewind")
+	local signal = require("lib.hump.signal")
+	if args.restart then
+		local restart = coroutine.create(g.restart)
+		while coroutine.status(restart) ~= "dead" do
+			local ok, err = coroutine.resume(restart, g)
+			assert(ok, err)
+		end
+		assert(d.restarted)
+	end
+	local restarted = d.restarted
+	local skip = args.skip or args.restart
+	local check = require("dove_modules.test.rewind_trace").start(g.simulation, {
+		camera = g.camera,
+		paths = require("path_db")
+	})
+	local previous = main.params.skip_cutscenes
+	main.params.skip_cutscenes = args.skip or false
+	local starts, ends, handlers = {}, {}, {}
+	for _, name in ipairs({"start-cinematic", "end-cinematic", "pan-zoom-camera", "hide-gui", "show-gui", "show-curtains", "hide-curtains"}) do
+		handlers[name] = signal.register(name, function(...)
+			if name == "start-cinematic" then
+				starts[#starts + 1] = check.ticks + 1
+			elseif name == "end-cinematic" then
+				ends[#ends + 1] = check.ticks + 1
+			end
+			check:signal(name, ...)
+		end)
+	end
+	local episode = args.episode or 1
+	local dt = args.dt or TICK_LENGTH
+	local times, frames, sent = {
+		[0] = 0
+	}, {
+		[0] = 0
+	}, {}
+	local total = 0
+	local completed
+	local function advance(i)
+		if episode > 1 and i == 60 then
+			love.math.setRandomSeed(args.tower_seed or 1)
+			g.game_gui:build_random_towers()
+		end
+		d.paused = false
+		if not check.phase and (skip or ends[1]) and d.next_wave_group_ready and not d.send_next_wave and g.game_gui.wave_flags[1] then
+			sent[i] = true
+		end
+		if sent[i] then
+			g.game_gui.wave_flags[1]:on_click()
+		end
+		g:update(dt)
+	end
+	for i = 1, args.limit or 6000 do
+		advance(i)
+		total = i
+		if check.ticks > 0 then
+			times[check.ticks] = d.tick_ts
+			frames[check.ticks] = i
+		end
+		completed = skip and check.ticks >= 600 or ends[episode] and check.ticks >= ends[episode] + 300
+		if completed then
+			break
+		end
+	end
+	assert(completed and (not skip or #starts == 0), "cinematic not completed, starts=" .. #starts .. " ends=" .. #ends .. " wave=" .. d.wave_group_number)
+	local first, last = starts[episode], ends[episode]
+	local target = skip and 300 or math.floor((first + last) / 2)
+	if args.at == "before" then
+		target = first - 1
+	elseif args.at == "after" then
+		target = last + 30
+	end
+	while target > 0 and not times[target] do
+		target = target - 1
+	end
+	assert(target > 0 or args.at == "before", "missing target frame")
+	check:checkpoint()
+	starts, ends = {}, {}
+	check:replay()
+	rewind_to(g, rewind, times[target])
+	assert(d.restarted == restarted, "rewind changed restart state")
+	check:verify(target)
+	check.phase = "continuation"
+	for i = frames[target] + 1, total do
+		advance(i)
+	end
+	check:checkpoint(check.ticks)
+	check:verify(check.ticks)
+	for name, callback in pairs(handlers) do
+		signal.remove(name, callback)
+	end
+	main.params.skip_cutscenes = previous
+	check:stop()
+	return {
+		restarted = restarted or false,
+		first = first,
+		last = last,
+		target = target,
+		wave = d.wave_group_number,
+		ticks = check.ticks,
+		starts = #starts,
+		ends = #ends,
+		fields = check.fields,
+		nan_fields = check.nan_fields,
+		first_nan = check.first_nan
+	}
+end
+
+function game.check_rewind(harness, args)
+	local g = util.require_game(harness)
+	local d = g.store
+	local rewind = require("dove_modules.time_rewind")
+	assert(not g.game_gui.time_rewind_view)
+	local check = rewind.enabled and require("dove_modules.test.rewind_trace").start(g.simulation)
+	harness:tick(1)
+	harness.autoplay.send_next_wave = false
+	harness.autoplay.force_boss = false
+	for _ = 1, 2000 do
+		if g.game_gui.wave_flags and g.game_gui.wave_flags[1] then
+			break
+		end
+		harness:step_once()
+	end
+	assert(g.game_gui.wave_flags and g.game_gui.wave_flags[1], "first wave unavailable")
+	if args.towers then
+		g.game_gui:build_random_towers()
+	end
+	g.game_gui.wave_flags[1]:on_click()
+	assert(d.send_next_wave, "wave not sent")
+	local function frame_dt(i)
+		return args.deltas and args.deltas[(i - 1) % #args.deltas + 1] or args.dt or TICK_LENGTH
+	end
+	local started = love.timer.getTime()
+	for i = 1, args.ticks do
+		if i == 100 then
+			g.game_gui:change_speed_factor(args.speed or 1)
+		end
+		if args.stress then
+			if i % 240 == 0 then
+				g.game_gui:change_speed_factor(({1, 2, 4, 8})[i / 240 % 4 + 1])
+			end
+			if d.next_wave_group_ready and g.game_gui.wave_flags[1] and not d.send_next_wave then
+				g.game_gui.wave_flags[1]:on_click()
+			end
+		end
+		d.paused = args.stress and i % 360 >= 350 or false
+		g:update(i <= 120 and TICK_LENGTH or frame_dt(i))
+	end
+	assert(d.wave_group_number > 0, "no wave")
+	local elapsed = love.timer.getTime() - started
+	if not rewind.enabled then
+		assert(not require("dove_modules.perf.adaptive_fps").step_changes)
+		assert(rewind.event_count() == 0 and #rewind.waves == 0 and not g.game_gui.time_rewind_view)
+		return {
+			disabled = true,
+			wave = d.wave_group_number,
+			elapsed = elapsed
+		}
+	end
+	d.paused = false
+	local ts, target = d.tick_ts, check.ticks
+	local fps = require("dove_modules.perf.adaptive_fps")
+	local function schedule()
+		return string.format("fps=%.17g counter=%d to=%.17g to_gui=%.17g", fps.fps, fps.counter, d.to, d.to_gui)
+	end
+	local original = schedule()
+	local to, to_gui, clock, rate, counter = d.to, d.to_gui, d.ts, fps.fps, fps.counter
+	check:checkpoint()
+	local function advance()
+		g.game_gui:change_speed_factor(1)
+		for i = 1, args.future or 300 do
+			g:update(frame_dt(i))
+		end
+		check:checkpoint(check.ticks)
+	end
+	advance()
+	for _ = 1, args.repeats or 1 do
+		check:replay()
+		rewind_to(g, rewind, ts - (args.target_offset or 0))
+		check:checkpoint(target)
+		check:verify(target)
+		assert(ts == d.tick_ts, "rewind time mismatch")
+		assert(not g.game_gui.time_rewind_view)
+		check.phase = "continuation [" .. original .. "] vs [" .. schedule() .. "]"
+		if args.control_clock then
+			d.to, d.to_gui, d.ts = to, to_gui, clock
+			fps.counter = counter
+			fps:set_fps(rate)
+			check.phase = "controlled continuation"
+		else
+			assert(d.to == to and d.to_gui == to_gui and d.ts == clock and fps.counter == counter and fps.fps == rate, check.phase .. string.format(" ts=%.17g vs %.17g", clock, d.ts))
+		end
+		advance()
+		check:verify(check.ticks)
+	end
+	check:stop()
+	return {
+		wave = d.wave_group_number,
+		time = ts,
+		elapsed = elapsed,
+		events = rewind.event_count(),
+		ticks = target,
+		future_ticks = check.ticks - target,
+		fields = check.fields,
+		random_calls = check.random_calls,
+		nan_fields = check.nan_fields,
+		first_nan = check.first_nan,
+		controlled = args.control_clock or false
+	}
+end
+
 function game.click_next_wave(harness)
 	store(harness).send_next_wave = true
 

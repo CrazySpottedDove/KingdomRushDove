@@ -142,6 +142,7 @@ function UISettingsPanelView:initialize(sw, sh, keyboard, controller, theme)
 		tower_menu_grid_rows = _("MAP_UI_UISET_TOWER_MENU_GRID_ROWS"),
 		tower_menu_grid_cols = _("MAP_UI_UISET_TOWER_MENU_GRID_COLS"),
 		game_gui_minified = _("MAP_UI_UISET_GAME_GUI_MINIFIED"),
+		time_rewind_enabled = _("INGAME_UI_TIME_REWIND"),
 		damage_trace_enabled = _("MAP_UI_UISET_DAMAGE_TRACE")
 	})
 	self:set_config_ui({
@@ -151,7 +152,7 @@ function UISettingsPanelView:initialize(sw, sh, keyboard, controller, theme)
 		groups = {
 			ui_settings = {{
 				title = _("MAP_UI_UISET_GROUP_FEATURES"),
-				keys = {"hero_menu_enabled", "tower_menu_enabled", "damage_numbers_enabled", "heal_numbers_enabled", "damage_trace_enabled"}
+				keys = {"hero_menu_enabled", "tower_menu_enabled", "damage_numbers_enabled", "heal_numbers_enabled", "damage_trace_enabled", "time_rewind_enabled"}
 			}, {
 				title = _("MAP_UI_UISET_GROUP_TOWER_UPGRADE_MENU"),
 				keys = {"tower_menu_grid_rows", "tower_menu_grid_cols", "tower_menu_grid_background_hidden"}
