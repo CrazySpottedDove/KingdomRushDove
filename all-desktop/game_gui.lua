@@ -868,6 +868,17 @@ function game_gui:wheelmoved(dx, dy)
 	if not IS_ANDROID and not self.towermenu.hidden and self.towermenu:scroll_grid(dy) then
 		return true
 	end
+
+	if not IS_ANDROID and dy ~= 0 then
+		local menu = self.heromenu
+		if not menu or menu.hidden then
+			menu = self.criketmenu
+		end
+		if menu and not menu.hidden and menu.grid_list then
+			local list = menu.grid_list
+			return list:scroll_by(dy > 0 and list.scroll_amount or -list.scroll_amount)
+		end
+	end
 end
 
 function game_gui:get_time_rewind_view()
@@ -7662,35 +7673,103 @@ end
 
 CriketMenu = class("CriketMenu", KVirtualView)
 
-local function calculate_menu_button_position(item_index)
-	local padding_x = 30
-	local padding_y = 10 + game_gui.hud_counters.size.y * game_gui.hud_counters.scale.y + game_gui.hud_counters.pos.y
-	local padding_button = 8
-	local button_size = 55
+local function add_page_button(self, grid_config, image, page_pos, amount)
+	local size = grid_config.page_button_size
+	local holder = KView:new(V.vclone(size))
 
-	local sw = game_gui.sw
-	local columns = math.floor((sw - 2 * padding_x) / (button_size + padding_button))
-	local row_id, column_id = math.floor((item_index - 1) / columns) + 1, (item_index - 1) % columns + 1
+	holder.pos = v(page_pos.x - size.x * 0.5, page_pos.y - size.y * 0.5)
+	holder.propagate_on_click = true
 
-	-- 重新计算 padding_x 以使按钮居中
-	padding_x = (sw - (columns * button_size + (columns - 1) * padding_button)) / 2
+	local ss = I:s(image)
+	local arrow = KImageView:new(image, nil, 36 / (ss.size[0] * ss.ref_scale))
 
-	return V.v((column_id - 1) * (button_size + padding_button) + padding_x, (row_id - 1) * (button_size + padding_button) + padding_y)
+	arrow.pos = v((size.x - arrow.size.x) * 0.5, (size.y - arrow.size.y) * 0.5)
+	holder.arrow = arrow
+	holder:add_child(arrow)
+
+	holder.on_click = function(this, button, x, y)
+		if not self.tweening and not this.click_disabled then
+			game_gui.towertooltip:hide()
+			self.grid_list:scroll_by(amount)
+		end
+	end
+
+	self:add_child(holder)
+
+	return holder
 end
 
-local function calculate_hero_menu_button_position(item_index)
-	local padding_x = 30
-	local padding_y = 10 + game_gui.hud_counters.size.y * game_gui.hud_counters.scale.y + game_gui.hud_counters.pos.y
-	local cell_size = 96
+local function update_grid_page_buttons(self)
+	local list = self.grid_list
+	local prev_button, next_button = self.grid_prev_button, self.grid_next_button
+
+	local offset = list._target_y ~= nil and list._target_y or list.scroll_origin_y
+	local max_offset = -(list._bottom_y - list.size.y)
+	local at_top = offset >= -0.5
+	local at_bottom = offset <= max_offset + 0.5
+
+	prev_button.click_disabled = at_top
+	prev_button.arrow.alpha = at_top and 0.35 or 1
+	next_button.click_disabled = at_bottom
+	next_button.arrow.alpha = at_bottom and 0.35 or 1
+end
+
+local function layout_quick_menu(self, buttons)
+	local grid = data.tower_menu_grid(configer.ui_settings())
+	local counters = game_gui.hud_counters
+	local powers = game_gui.hud_bottom.powers
+	local top = counters.pos.y + counters.size.y * counters.scale.y + 10
+	local height = game_gui.sh - powers.size.y * powers.scale.y - top
+	local width = game_gui.sw
 	local step = 55 + 8
+	local cell = buttons[1].size
+	local cols = math.max(1, math.floor((width - grid.page_button_size.x - cell.x) / step) + 1)
+	local left = (width - (cols - 1) * step - cell.x) * 0.5
+	local content_height = (math.ceil(#buttons / cols) - 1) * step + cell.y
+	local container = self
+	self.grid_list = nil
+	self.grid_prev_button = nil
+	self.grid_next_button = nil
 
-	local sw = game_gui.sw
-	local columns = math.max(1, math.floor((sw - 2 * padding_x - cell_size) / step) + 1)
-	local row_id, column_id = math.floor((item_index - 1) / columns) + 1, (item_index - 1) % columns + 1
+	if content_height > height then
+		local size = grid.page_button_size
+		local rows = math.max(1, math.floor((height - size.y - cell.y) / step) + 1)
+		local page = rows * step
+		local list = KScrollList:new(v(width, page - step + cell.y))
+		list.pos = v(0, top)
+		list.scroller_hidden = true
+		list.scroll_amount = step
+		list.drag_scroll_threshold = game_gui.window.drag_threshold
+		self:add_child(list)
+		self.grid_list = list
 
-	padding_x = (sw - ((columns - 1) * step + cell_size)) / 2
+		container = KView:new(v(width, content_height))
+		container.propagate_on_down = true
+		container.propagate_on_up = true
+		list:add_row(container)
 
-	return V.v((column_id - 1) * step + padding_x, (row_id - 1) * step + padding_y)
+		local y = top + list.size.y + size.y * 0.5
+		self.grid_prev_button = add_page_button(self, grid, grid.page_prev_image, v(left + size.x * 0.5, y), page)
+		self.grid_next_button = add_page_button(self, grid, grid.page_next_image, v(width - left - size.x * 0.5, y), -page)
+		update_grid_page_buttons(self)
+		top = 0
+	end
+
+	for i, button in ipairs(buttons) do
+		button.pos = v(left + (i - 1) % cols * step, top + math.floor((i - 1) / cols) * step)
+		if self.grid_list then
+			button.propagate_on_down = true
+			button.propagate_on_up = true
+		end
+		container:add_child(button)
+	end
+end
+
+local function update_quick_menu(self, dt)
+	if not self.hidden and self.grid_list then
+		self.grid_list:update(dt)
+		update_grid_page_buttons(self)
+	end
 end
 
 function CriketMenu:initialize()
@@ -7704,11 +7783,12 @@ end
 
 function CriketMenu:show()
 	self:remove_children()
+	local buttons = {}
 	local criket_menu = require("kr1.data.criket_menu_data")
 	for index, item in ipairs(criket_menu) do
 		local b = CriketMenuButton:new(item)
 
-		b.pos = calculate_menu_button_position(index)
+		buttons[index] = b
 		b.item_props = item
 
 		local stm = self
@@ -7716,10 +7796,10 @@ function CriketMenu:show()
 		if item.action == "tw_none" then
 			b:disable()
 		else
-			function b.on_click(this, button, x, y)
+			function b.on_click(this, button, x, y, istouch, moved)
 				log.debug("CLICK")
 
-				if not self.tweening and not this.click_disabled then
+				if not self.tweening and not this.click_disabled and not (self.grid_list and moved) then
 					-- 辅助输入：按住 Ctrl 点 = “不覆盖造塔”，只填空塔位
 					local no_overwrite = not love.keyboard.isDown("lctrl", "rctrl")
 
@@ -7737,10 +7817,13 @@ function CriketMenu:show()
 				stm:button_exit(this)
 			end
 		end
-
-		self:add_child(b)
 	end
 
+	if #buttons == 0 then
+		return
+	end
+
+	layout_quick_menu(self, buttons)
 	self.scale = v(0.6, 0.6)
 	self.alpha = 0
 	self.hidden = false
@@ -7778,7 +7861,7 @@ function CriketMenu:hide()
 	end)}
 end
 
-CriketMenu.update = KF.update_empty
+CriketMenu.update = update_quick_menu
 
 function CriketMenu:button_enter(button)
 	if button.halo then
@@ -7929,6 +8012,7 @@ end
 
 function HeroMenu:show()
 	self:remove_children()
+	local buttons = {}
 
 	for index, module in ipairs(HEROES:all()) do
 		local name = module.name
@@ -7943,13 +8027,13 @@ function HeroMenu:show()
 		}
 		local b = HeroMenuButton:new(item)
 
-		b.pos = calculate_hero_menu_button_position(index)
+		buttons[index] = b
 		b.item_props = item
 
 		local stm = self
 
-		function b.on_click(this, button, x, y)
-			if not self.tweening and not this.click_disabled then
+		function b.on_click(this, button, x, y, istouch, moved)
+			if not self.tweening and not this.click_disabled and not (self.grid_list and moved) then
 				stm:button_callback(this, item)
 			end
 		end
@@ -7963,10 +8047,13 @@ function HeroMenu:show()
 		function b.on_exit(this, drag_view)
 			stm:button_exit(this)
 		end
-
-		self:add_child(b)
 	end
 
+	if #buttons == 0 then
+		return
+	end
+
+	layout_quick_menu(self, buttons)
 	self.scale = v(0.6, 0.6)
 	self.alpha = 0
 	self.hidden = false
@@ -8010,7 +8097,7 @@ function HeroMenu:button_enter(button)
 	end
 end
 
-HeroMenu.update = KF.update_empty
+HeroMenu.update = update_quick_menu
 
 function HeroMenu:button_exit(button)
 	if button.halo then
@@ -8028,6 +8115,8 @@ function HeroMenu:button_callback(button, item, entity, mouse_button, x, y)
 end
 
 TowerMenu = class("TowerMenu", KImageView)
+
+TowerMenu.update_grid_page_buttons = update_grid_page_buttons
 
 function TowerMenu:initialize()
 	TowerMenu.super.initialize(self, "gui_ring")
@@ -8236,34 +8325,9 @@ function TowerMenu:show(tower_menu)
 
 		list:add_row(KView:new(v(grid_config.view_size.x, grid_config.view_bottom_padding)))
 
-		local function add_page_button(image, page_pos, amount)
-			local size = grid_config.page_button_size
-			local holder = KView:new(V.vclone(size))
-
-			holder.pos = v(page_pos.x - size.x * 0.5, page_pos.y - size.y * 0.5)
-			holder.propagate_on_click = true
-
-			local ss = I:s(image)
-			local arrow = KImageView:new(image, nil, 36 / (ss.size[0] * ss.ref_scale))
-
-			arrow.pos = v((size.x - arrow.size.x) * 0.5, (size.y - arrow.size.y) * 0.5)
-			holder.arrow = arrow
-			holder:add_child(arrow)
-
-			holder.on_click = function(this, button, x, y)
-				if not self.tweening and not this.click_disabled then
-					game_gui.towertooltip:hide()
-					list:scroll_by(amount * grid_config.rows * grid_config.y_unit)
-				end
-			end
-
-			self:add_child(holder)
-
-			return holder
-		end
-
-		self.grid_prev_button = add_page_button(grid_config.page_prev_image, grid_config.page_prev_pos, 1)
-		self.grid_next_button = add_page_button(grid_config.page_next_image, grid_config.page_next_pos, -1)
+		local page = grid_config.rows * grid_config.y_unit
+		self.grid_prev_button = add_page_button(self, grid_config, grid_config.page_prev_image, grid_config.page_prev_pos, page)
+		self.grid_next_button = add_page_button(self, grid_config, grid_config.page_next_image, grid_config.page_next_pos, -page)
 	end
 
 	if self.tweeners then
@@ -8615,25 +8679,6 @@ function TowerMenu:get_tooltip_bounds(zoom)
 	include(self.grid_next_button)
 
 	return self.pos.x + (x1 - self.anchor.x) * zoom, self.pos.y + (y1 - self.anchor.y) * zoom, self.pos.x + (x2 - self.anchor.x) * zoom, self.pos.y + (y2 - self.anchor.y) * zoom
-end
-
-function TowerMenu:update_grid_page_buttons()
-	local list = self.grid_list
-	local prev_button, next_button = self.grid_prev_button, self.grid_next_button
-
-	if not list or not prev_button or not next_button then
-		return
-	end
-
-	local offset = list._target_y ~= nil and list._target_y or list.scroll_origin_y
-	local max_offset = -(list._bottom_y - list.size.y)
-	local at_top = offset >= -0.5
-	local at_bottom = offset <= max_offset + 0.5
-
-	prev_button.click_disabled = at_top
-	prev_button.arrow.alpha = at_top and 0.35 or 1
-	next_button.click_disabled = at_bottom
-	next_button.arrow.alpha = at_bottom and 0.35 or 1
 end
 
 function TowerMenu:scroll_grid(dy)
