@@ -8,6 +8,10 @@ local function _nothing_()
 end
 
 function Timer:update(dt)
+	if not next(self.functions) then
+		return
+	end
+
 	local to_remove = {}
 
 	-- 快照所有 handle，避免回调中插入新 handle 导致 "invalid key to 'next'"

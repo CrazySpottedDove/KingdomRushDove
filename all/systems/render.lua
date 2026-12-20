@@ -468,7 +468,9 @@ function render:on_render_update(dt, ts, store)
 							apply_exo(s, EXO:f(fn))
 						else
 							s.sync_flag = last_runs ~= s.runs
-							s.ss = I:s(fn)
+							if not s.ss or s.ss.id ~= I.db_atlas[fn] then
+								s.ss = I:s(fn)
+							end
 						end
 					end
 				end
