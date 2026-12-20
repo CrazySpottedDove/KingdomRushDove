@@ -160,6 +160,39 @@ function M.create_diff_text(text1, text2, color_old, color_new)
 	return result
 end
 
+---按技能描述中的相同表达式比较相邻等级，新增数值只高亮。
+function M.create_skill_diff(previous, current, level, entity, color_old, color_new)
+	local U = require("utils")
+	local pattern = "%%%$.-%%%$%%?"
+	local fields = {}
+	for expr in previous:gmatch(pattern) do
+		fields[expr] = true
+	end
+
+	local before = {
+		level = level - 1,
+		ent = entity
+	}
+	local after = {
+		level = level,
+		ent = entity
+	}
+	local parts = {}
+	local pos = 1
+	for first, expr, last in current:gmatch("()(" .. pattern .. ")()") do
+		parts[#parts + 1] = M.mark_number(current:sub(pos, first - 1), color_new)
+		local value = U.format_text_expr(expr, after)
+		if fields[expr] then
+			parts[#parts + 1] = M.create_diff_text(U.format_text_expr(expr, before), value, color_old, color_new)
+		else
+			parts[#parts + 1] = M.mark_number(value, color_new)
+		end
+		pos = last
+	end
+	parts[#parts + 1] = M.mark_number(current:sub(pos), color_new)
+	return table.concat(parts)
+end
+
 -- 简化版本：直接拼接两段文本，用箭头分隔
 -- 适用于文本结构完全不同的情况
 function M.create_simple_comparison(text1, text2)

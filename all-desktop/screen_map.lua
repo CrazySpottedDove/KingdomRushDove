@@ -6091,42 +6091,17 @@ function EncyclopediaView:show_skill_detail(prefix, power_name, power, from_kr, 
 		desc_label.text_align = "left"
 		desc_label.default_color = {0, 0, 0}
 
+		local key = prefix .. "_" .. string.upper(power_name)
+		local suffix = from_kr == 5 and "_%d_DESCRIPTION" or "_DESCRIPTION_%d"
+		local current = _(key .. string.format(suffix, i))
 		if i == 1 then
-			if from_kr == 5 then
-				desc_label:set_text(text_diff.mark_number(U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_" .. i .. "_DESCRIPTION")), {
-					level = i,
-					ent = ent
-				}), color_new))
-			else
-				desc_label:set_text(text_diff.mark_number(U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_DESCRIPTION_" .. i)), {
-					level = i,
-					ent = ent
-				}), color_new))
-			end
+			desc_label:set_text(text_diff.mark_number(U.format_text_expr(current, {
+				level = i,
+				ent = ent
+			}), color_new))
 		else
-			if from_kr == 5 then
-				local last_desc = U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_" .. (i - 1) .. "_DESCRIPTION")), {
-					level = i - 1,
-					ent = ent
-				})
-				local current_desc = U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_" .. i .. "_DESCRIPTION")), {
-					level = i,
-					ent = ent
-				})
-				local diff_text = text_diff.create_diff_text(last_desc, current_desc, color_old, color_new)
-				desc_label:set_text(diff_text)
-			else
-				local last_desc = U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_DESCRIPTION_" .. (i - 1))), {
-					level = i - 1,
-					ent = ent
-				})
-				local current_desc = U.format_text_expr(_(prefix .. "_" .. string.upper(power_name .. "_DESCRIPTION_" .. i)), {
-					level = i,
-					ent = ent
-				})
-				local diff_text = text_diff.create_diff_text(last_desc, current_desc, color_old, color_new)
-				desc_label:set_text(diff_text)
-			end
+			local previous = _(key .. string.format(suffix, i - 1))
+			desc_label:set_text(text_diff.create_skill_diff(previous, current, i, ent, color_old, color_new))
 		end
 
 		panel:add_child(desc_label)

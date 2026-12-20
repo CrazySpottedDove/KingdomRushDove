@@ -9218,18 +9218,7 @@ function TowerMenuTooltip:show(entity, item)
 
 			self.title.text = next_texts.tt_title
 
-			-- 使用智能对比生成富文本
-			local current_desc = U.format_text_expr(current_texts.tt_desc, {
-				level = current_level,
-				ent = entity
-			})
-			local next_desc = U.format_text_expr(next_texts.tt_desc, {
-				level = next_level,
-				ent = entity
-			})
-			local diff_text = text_diff.create_diff_text(current_desc, next_desc)
-
-			self.desc:set_text(diff_text)
+			self.desc:set_text(text_diff.create_skill_diff(current_texts.tt_desc, next_texts.tt_desc, next_level, entity))
 		end
 	elseif item.action == "tw_buy_soldier" or item.action == "tw_buy_attack" or item.action == "tw_unblock" or item.action == "tw_repair" or item.action == "tw_custom_no_close" or item.action == "tw_custom_close" then
 		if item.tt_title then
