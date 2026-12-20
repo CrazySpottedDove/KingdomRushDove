@@ -14069,9 +14069,9 @@ return {
 		to = 104
 	},
 	enemy_fallen_knight_idle = {
-		from = 26,
+		from = 1,
 		prefix = "CB_DeathKnight",
-		to = 26
+		to = 1
 	},
 	enemy_fallen_knight_raise = {
 		from = 105,

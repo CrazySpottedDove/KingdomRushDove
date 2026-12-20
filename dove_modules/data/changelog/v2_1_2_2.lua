@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-20",
 	author = "CrazySpottedDove",
 	message = "perf: 减少对象分配"
+}, {
+	date = "2026-12-20",
+	author = "CrazySpottedDove",
+	message = "fix: 修正堕落骑士的idle帧"
 }}

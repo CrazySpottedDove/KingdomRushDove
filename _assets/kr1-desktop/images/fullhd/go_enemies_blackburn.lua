@@ -745,7 +745,7 @@ return {
 	CB_DeathKnight_0025 = {
 		a_name = "go_enemies_blackburn.dds",
 		a_size = {4080, 4080},
-		alias = {"CB_DeathKnight_0026"},
+		alias = {},
 		f_quad = {1551, 3260, 126, 132},
 		ref_scale = 0.5,
 		size = {356, 260},
