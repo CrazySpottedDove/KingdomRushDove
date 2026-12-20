@@ -35,12 +35,6 @@ local fts = U.fts
 local queue_damage = U.queue_damage
 scripts.eb_juggernaut = {}
 
-function scripts.eb_juggernaut.insert(this, store)
-	this.melee.order = U.attack_order(this.melee.attacks)
-
-	return true
-end
-
 function scripts.eb_juggernaut.update(this, store)
 	local ma = this.timed_attacks.list[1]
 	local ba = this.timed_attacks.list[2]
@@ -3772,12 +3766,6 @@ function scripts.eb_saurian_king.get_info(this)
 		magic_armor = this.health.magic_armor,
 		lives = this.enemy.lives_cost
 	}
-end
-
-function scripts.eb_saurian_king.insert(this, store)
-	this.melee.order = U.attack_order(this.melee.attacks)
-
-	return true
 end
 
 function scripts.eb_saurian_king.update(this, store)

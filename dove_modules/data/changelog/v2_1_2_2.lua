@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-20",
 	author = "CrazySpottedDove",
 	message = "fix: 修正堕落骑士的idle帧"
+}, {
+	date = "2026-12-20",
+	author = "CrazySpottedDove",
+	message = "perf: 删除部分无引用实体脚本"
 }}
