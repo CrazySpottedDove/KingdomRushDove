@@ -381,6 +381,7 @@ unit.damage_buff = 0
 local tower = E:register_c("tower")
 tower.can_be_mod = true
 tower.can_be_sold = true
+tower.can_build = nil
 tower.can_do_magic = true
 tower.silence_cast_count = 0
 tower.damage_factor = 1
