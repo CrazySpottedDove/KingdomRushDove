@@ -35,4 +35,8 @@ return {{
 	date = "2026-12-20",
 	author = "CrazySpottedDove",
 	message = "feat: 支持通过注册tower.can_build(store)函数来要求防御塔只有在其返回值为true时才能建造"
+}, {
+	date = "2026-12-20",
+	author = "CrazySpottedDove",
+	message = "feat: 为一键造塔菜单和英雄召唤菜单预留翻页功能"
 }}
