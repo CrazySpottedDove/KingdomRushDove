@@ -28578,32 +28578,6 @@ end
 -- 少林
 scripts.tower_shaolin = {}
 
-function scripts.tower_shaolin.insert(this, store)
-	this.aura1 = nil
-
-	for _, a in ipairs(this.auras.list) do
-		local e = E:create_entity(a.name)
-
-		e.pos = V.vclone(this.pos)
-		e.aura.level = 1
-		e.aura.source_id = this.id
-		e.aura.damage_factor = this.tower.damage_factor
-		e.aura.ts = store.tick_ts
-
-		if this.powers.lion.level >= 1 then
-			this.aura1 = e
-
-			simulation:queue_insert_entity(e)
-		end
-	end
-
-	if not this.barrack.rally_pos and this.tower.default_rally_pos then
-		this.barrack.rally_pos = V.vclone(this.tower.default_rally_pos)
-	end
-
-	return true
-end
-
 function scripts.tower_shaolin.remove(this, store)
 	for i = #this.pixies, 1, -1 do
 		local p = this.pixies[i]
