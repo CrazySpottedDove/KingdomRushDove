@@ -8450,10 +8450,11 @@ function TowerMenu:update(dt)
 				end
 			elseif c.item_props.action == "tw_upgrade" then
 				local price = TU.get_upgrade_price(store, e, c.item_props.action_arg)
+				local can_build = E:get_template(c.item_props.action_arg).tower.can_build
 
 				c.price_tag.text = tostring(price)
 
-				if price > store.player_gold then
+				if price > store.player_gold or (can_build and can_build(store) ~= true) then
 					c:disable()
 				else
 					c:enable()
