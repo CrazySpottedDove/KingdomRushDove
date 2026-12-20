@@ -255,7 +255,7 @@ function particle_system:on_render_update(dt, ts, store)
 					end
 
 					f.ss = A:f(f.animation_name, to, ps.loop)
-				else
+				elseif not f.ss or f.ss.id ~= I.db_atlas[f.animation_name] then
 					f.ss = I:s(f.animation_name)
 				end
 			end

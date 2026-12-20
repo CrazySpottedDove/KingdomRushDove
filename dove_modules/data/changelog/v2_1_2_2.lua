@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-20",
 	author = "CrazySpottedDove",
 	message = "perf: 减少士兵拦截时创建的filter闭包"
+}, {
+	date = "2026-12-20",
+	author = "CrazySpottedDove",
+	message = "perf: 减少对象分配"
 }}
