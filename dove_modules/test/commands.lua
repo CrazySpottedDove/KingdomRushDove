@@ -40,6 +40,9 @@ local commands = {
 		-- 局内语义命令
 		configure = game.configure,
 		click_next_wave = game.click_next_wave,
+		check_rewind = game.check_rewind,
+		check_cinematic = game.check_cinematic,
+		check_swap = game.check_swap,
 		force_next_wave = game.force_next_wave,
 		set_lives = game.set_lives,
 		set_gold = game.set_gold,

@@ -183,7 +183,7 @@ function wave_spawn:init(store)
 					return spawner(store, wave, i)
 				end)
 
-				store.waves_active[sco] = sco
+				store.waves_active[#store.waves_active + 1] = sco
 			end
 
 			log.info("WAVE group %d about to wait for all its spawner threads to finish", i)
@@ -228,28 +228,21 @@ function wave_spawn:on_update(dt, ts, store)
 		end
 	end
 
-	local to_cleanup
-
-	for _, co in pairs(store.waves_active) do
+	local active = store.waves_active
+	local remaining = 0
+	for i = 1, #active do
+		local co = active[i]
 		local ok, done = coroutine.resume(co, store)
 
-		if ok and done then
-			log.debug("thread (%s) finished after resume()", tostring(co))
-			to_cleanup = to_cleanup or {}
-			to_cleanup[#to_cleanup + 1] = co
-		end
-
 		if not ok then
-			local err = done
-			log.error("Error resuming spawner thread (%s): %s", tostring(co), debug.traceback(co, err))
+			log.error("Error resuming spawner thread (%s): %s", tostring(co), debug.traceback(co, done))
+		elseif not done then
+			remaining = remaining + 1
+			active[remaining] = co
 		end
 	end
-
-	if to_cleanup then
-		for _, co in pairs(to_cleanup) do
-			log.debug("removing spawner thread (%s)", co)
-			store.waves_active[co] = nil
-		end
+	for i = #active, remaining + 1, -1 do
+		active[i] = nil
 	end
 
 	store.force_next_wave = false

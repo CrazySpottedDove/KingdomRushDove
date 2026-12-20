@@ -677,8 +677,8 @@ return {
 			["editor.game_mode"] = 0,
 			pos = v(403, 325),
 			["tower.default_rally_pos"] = v(369, 259),
-			["tower.holder_id"] = "7",
-			["ui.nav_mesh_id"] = "7"
+			["tower.holder_id"] = "16",
+			["ui.nav_mesh_id"] = "16"
 		},
 		{
 			template = "tower_holder_rotten",
@@ -733,8 +733,8 @@ return {
 		{15, 6, 2},
 		{6, 5, nil, 2},
 		{12, nil, nil, 4},
-		{7, nil, 4, 3},
-		{8, nil, 6, 15},
+		{16, nil, 4, 3},
+		{8, nil, 16, 15},
 		{9, nil, 7, 15},
 		{10, 10, 8, 14},
 		{11, nil, 9, 14},
@@ -745,7 +745,8 @@ return {
 		},
 		{nil, 11, 14},
 		{13, 10, 15},
-		{14, 8, 3}
+		{14, 8, 3},
+		{7, nil, 6}
 	},
 	required_exoskeletons = {
 		"overseer_backDef",

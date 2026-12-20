@@ -5655,17 +5655,18 @@ local function enemy_beat_back_logic(this, store)
 	this.nav_path.dir = -this.nav_path.dir
 
 	local a = -this.motion.real_speed / beat_back_duration
-	local dt = 0
 	local start_ts = store.tick_ts
-	local last_ts = store.tick_ts
+	local last_ts = start_ts
 
 	-- 使用 idle 动画作为击退过程的动画
 	local flip_x = this.motion and this.motion.dest.x < this.pos.x or nil
 	U.animation_start_default(this, "idle", flip_x, store.tick_ts, true)
+	this.motion.speed.x, this.motion.speed.y = 0, 0
+	coroutine.yield()
 
 	-- 在击退过程中，持续更新单位位置，直到达到预定的击退时间
 	while store.tick_ts - start_ts < beat_back_duration do
-		dt = store.tick_ts - last_ts
+		local dt = store.tick_ts - last_ts
 		last_ts = store.tick_ts
 		this.motion.real_speed = math.max(this.motion.real_speed + a * dt, 0)
 		local next_pos = P:next_entity_node(this, dt) or this.pos

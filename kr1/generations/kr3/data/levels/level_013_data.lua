@@ -374,7 +374,7 @@ return {
 			load_file = "level_013_spawner"
 		},
 		{
-			["tower.holder_id"] = "14",
+			["tower.holder_id"] = "11",
 			template = "tower_barrack_1",
 			["editor.game_mode"] = 0,
 			["barrack.rally_pos"] = v(565, 570),
@@ -501,15 +501,16 @@ return {
 	unlock_towers = {"tower_baby_ashbite"},
 	nav_mesh = {
 		{5, 12, nil, 10},
-		{25, nil, 7, 14},
+		{25, nil, 11, 14},
 		{4, 14, 8, 6},
 		{nil, 25, 3, 6},
 		{9, 12, 1, 10},
 		{4, 4, 3},
-		{2, nil, 12, 12},
+		{11, nil, 12, 12},
 		{3, 9, 13, 13},
 		{14, 12, 5, 8},
 		{9, 5, 1, 13},
+		[11] = {2, nil, 7, 14},
 		[12] = {14, 7, 1, 5},
 		[13] = {8, 10, 10},
 		[14] = {25, 2, 9, 3},

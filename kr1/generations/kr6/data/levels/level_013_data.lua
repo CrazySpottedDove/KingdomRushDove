@@ -305,8 +305,8 @@ return {
 			["tower.default_rally_pos"] = v(129, 226)
 		},
 		{
-			["tower.holder_id"] = "41",
-			["ui.nav_mesh_id"] = "41",
+			["tower.holder_id"] = "40",
+			["ui.nav_mesh_id"] = "40",
 			template = "tower_stage_213_broken_sunray_obelisk",
 			["editor.game_mode"] = 0,
 			pos = v(918, 280),
@@ -379,6 +379,7 @@ return {
 			[4] = 11
 		},
 		[39] = {},
+		[40] = {},
 		[41] = {}
 	},
 	required_exoskeletons = {

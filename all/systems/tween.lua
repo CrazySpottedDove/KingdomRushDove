@@ -260,7 +260,7 @@ function tween:on_insert_unconditional(entity, store)
 		end
 
 		if entity.tween.random_ts then
-			entity.tween.ts = U.frandom(-1 * entity.tween.random_ts, 0)
+			entity.tween.ts = (love.math.random() - 1) * entity.tween.random_ts
 		end
 	end
 end

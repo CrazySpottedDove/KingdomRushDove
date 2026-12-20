@@ -217,10 +217,10 @@ local function dnum_on_applied_enabled(store, d, target)
 	dnum_write_cur = (dnum_write_cur + 1) % MAX_DNUMS
 
 	local n = dnum_pool[slot]
-	n.x = target.pos.x + (random() - 0.5) * 20
+	n.x = target.pos.x + (love.math.random() - 0.5) * 20
 	n.y = REF_H - world_y - 20
-	n.vx = (random() - 0.5) * 8
-	n.vy = vy - random() * 8
+	n.vx = (love.math.random() - 0.5) * 8
+	n.vy = vy - love.math.random() * 8
 	n.color_idx = color_idx
 	n.font_scale = font_scale
 	n.duration = duration
@@ -394,10 +394,10 @@ local function hnum_on_applied_enabled(store, target, heal_amount)
 	hnum_write_cur = (hnum_write_cur + 1) % MAX_HNUMS
 
 	local n = hnum_pool[slot]
-	n.x = target.pos.x + (random() - 0.5) * 20
+	n.x = target.pos.x + (love.math.random() - 0.5) * 20
 	n.y = REF_H - world_y - 20
-	n.vx = (random() - 0.5) * 8
-	n.vy = vy - random() * 8
+	n.vx = (love.math.random() - 0.5) * 8
+	n.vy = vy - love.math.random() * 8
 	n.color_idx = HNUM_COLOR
 	n.font_scale = font_scale
 	n.duration = duration
