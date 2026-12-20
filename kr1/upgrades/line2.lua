@@ -121,11 +121,24 @@ local techs = {
 		icon = 6,
 		level = 1,
 		price = 1,
+		special_towers = {"tower_baby_ashbite", "tower_pandas_lvl4", "tower_miners"},
+		special_soldiers = {
+			"soldier_baby_ashbite",
+			"soldier_tower_pandas_green_lvl4",
+			"soldier_tower_pandas_red_lvl4",
+			"soldier_tower_pandas_blue_lvl4",
+			"soldier_ogre_shipwreck_cook",
+			"soldier_ogre_shipwreck_deckhand",
+			"soldier_ogre_shipwreck_red_goblin",
+			"soldier_ogre_shipwreck_red_goblin_elite",
+			"soldier_swamp_monster",
+			"soldier_miners",
+			"soldier_tree"
+		},
 		patch = function(UP, u)
 			local barrack_soldiers = UP.barrack_soldiers
-			local special_towers = {"tower_baby_ashbite", "tower_pandas_lvl4", "tower_miners"}
 			for _, n in ipairs(GS.barrack_towers) do
-				if not table.arraycontains(special_towers, n) then
+				if not table.arraycontains(u.special_towers, n) then
 					local t = T(n)
 
 					if t then
@@ -145,21 +158,8 @@ local techs = {
 					end
 				end
 			end
-			local special_soldiers = {
-				"soldier_baby_ashbite",
-				"soldier_tower_pandas_green_lvl4",
-				"soldier_tower_pandas_red_lvl4",
-				"soldier_tower_pandas_blue_lvl4",
-				"soldier_ogre_shipwreck_cook",
-				"soldier_ogre_shipwreck_deckhand",
-				"soldier_ogre_shipwreck_red_goblin",
-				"soldier_ogre_shipwreck_red_goblin_elite",
-				"soldier_swamp_monster",
-				"soldier_miners",
-				"soldier_tree"
-			}
 
-			for _, n in ipairs(special_soldiers) do
+			for _, n in ipairs(u.special_soldiers) do
 				local t = T(n)
 
 				if t then
@@ -170,7 +170,7 @@ local techs = {
 			for _, n in ipairs(barrack_soldiers) do
 				local t = T(n)
 
-				if t and t.health.hp_max and not table.arraycontains(special_soldiers, n) then
+				if t and t.health.hp_max and not table.arraycontains(u.special_soldiers, n) then
 					t.health.hp_max = t.health.hp_max * 0.8
 				end
 			end
