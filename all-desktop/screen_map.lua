@@ -29,6 +29,7 @@ local tower_data
 local configer = require("dove_modules.configer")
 local perf = require("dove_modules.perf.perf")
 local damage_icons = require("kr1-desktop.data.damage_icons")
+local bit = require("bit")
 require("klove.kui")
 
 local kui_db = require("klove.kui_db")
@@ -5624,6 +5625,10 @@ function EncyclopediaView:load_towers(index)
 	end
 end
 
+local function damage_icon_name(damage_type)
+	return damage_icons[bit.band(DAMAGE_BASE_TYPES + DAMAGE_MIXED, damage_type or 0)] or damage_icons.default
+end
+
 function EncyclopediaView:detail_tower(index)
 	self.detail_tower_level = 1
 
@@ -5750,12 +5755,11 @@ function EncyclopediaView:detail_tower(index)
 
 	local mx = 200
 	local my = 380
-	local band = require("bit").band
 
 	for i, v in pairs(stats_list) do
 		local image_name
 		if v == "dmg" then
-			image_name = damage_icons[band(DAMAGE_BASE_TYPES, di.damage_type or 0)] or damage_icons.default
+			image_name = damage_icon_name(di.damage_type)
 		else
 			image_name = "encyclopedia_icons_00" .. string.format("%02i", icons_list[v])
 		end
@@ -6317,6 +6321,14 @@ function EncyclopediaView:detail_creep(index)
 	local skill_table = {ci.hp_max, GU.damage_value_desc(ci.damage_min, ci.damage_max), string.format("%i", ci.armor * 100), string.format("%i", ci.magic_armor * 100), string.format("%i", ce.motion and ce.motion.max_speed or 0), (GU.lives_desc(ci.lives))}
 
 	for i = 1, 6 do
+		if i == 2 then
+			local icon = KImageView:new(damage_icon_name(ci.damage_type))
+
+			icon.pos = v(mx - 3, my + 3)
+			icon.anchor = v(icon.size.x / 2, icon.size.y / 2)
+			self.right_panel:add_child(icon)
+		end
+
 		local desc_label = GGLabel:new(V.v(90, 50))
 
 		desc_label.pos = v(mx + 20, my - 5)
