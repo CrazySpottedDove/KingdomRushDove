@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-21",
 	author = "CrazySpottedDove",
 	message = "feat: 使图鉴中敌人的伤害类型图标和实际类型对应"
+}, {
+	date = "2026-12-21",
+	author = "CrazySpottedDove",
+	message = "perf: 优化部分网络传输性能"
 }}
