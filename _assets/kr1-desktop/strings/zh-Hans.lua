@@ -1045,7 +1045,6 @@ return {
 	EB_VEZNAN_DESCRIPTION = "你将会遇到的最邪恶的生灵。小心他邪恶的烂玩笑！",
 	EB_VEZNAN_NAME = "维兹南",
 	EB_VEZNAN_SPECIAL = "*头目",
-	EDITABLE_PANEL_ALL_GROUPS = "全部",
 	EDITOR_TPL_BTN_CLIFF = "悬崖",
 	EDITOR_TPL_BTN_CREATE_PATH = "创建新路径",
 	EDITOR_TPL_BTN_DELETE_ENTITY = "删除实体",
