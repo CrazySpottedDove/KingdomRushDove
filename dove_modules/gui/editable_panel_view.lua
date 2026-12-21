@@ -84,28 +84,37 @@ local ChoiceStrip = class("ChoiceStrip", components.ButtonStrip)
 function ChoiceStrip:initialize(width, button_h, gap, choices, value, on_change, font_size, theme)
 	local active_background = theme and theme.accent or {36, 96, 149, 255}
 	local idle_background = theme and theme.surface or nil
+	local idle_hover = theme and theme.nav_hover
+	local title = theme and theme.title
+	local accent_hover = {}
+	for i = 1, 3 do
+		accent_hover[i] = math.floor(active_background[i] + ((title and title[i] or 255) - active_background[i]) * 0.12 + 0.5)
+	end
+	accent_hover[4] = active_background[4]
 	local choice_font_size = font_size * 0.9
+	local function select_button(button)
+		self.active = button
+		button.default_background = active_background
+		button.hover_background = accent_hover
+		button:_refresh()
+	end
+
 	components.ButtonStrip.initialize(self, width, button_h, gap, choices, "label", gap * 4, function(button, choice)
 		button._label.font_size = choice_font_size
-		if theme then
-			button.default_background = idle_background
-			button.foreground = theme.title
-			button:_refresh()
-		end
+		button.foreground = title
 		button.on_press = function(view)
 			if self.active ~= view then
 				self.active.default_background = idle_background
+				self.active.hover_background = idle_hover
 				self.active:_refresh()
-				self.active = view
-				view.default_background = active_background
-				view:_refresh()
+				select_button(view)
 				self:reveal(view)
 				on_change(choice.value, view)
 			end
 		end
 		if choice.value == value then
-			self.active = button
-			button.default_background = active_background
+			select_button(button)
+		elseif theme then
 			button:_refresh()
 		end
 	end, choice_font_size, theme)
@@ -572,72 +581,92 @@ function EditableGroup:_collect_sections()
 	table.sort(default_ids)
 	table.append(ordered_ids, default_ids)
 
-	local function append(keys, rows, explicit, category_keys)
-		local collected = category_keys or seen
+	local function append(keys, rows, explicit)
 		for _, key in ipairs(keys) do
 			local field = fields[key] or {}
 			local label = field.label or self.key_label_map[key]
 			if not label and (explicit or fields[key]) then
 				label = tostring(key)
 			end
-			if not seen[key] and not collected[key] and self.data[key] ~= nil and label then
+			if not seen[key] and self.data[key] ~= nil and label then
 				rows[#rows + 1] = {
 					key = key,
 					label = localized_text(label) or tostring(key),
 					description = field.description and localized_text(field.description),
 					choices = field.choices
 				}
-				collected[key] = true
+				seen[key] = true
 			end
 		end
 	end
 
-	local group_sections = {}
-	for _index, id in ipairs(ordered_ids) do
-		local choices, rows_by_group = {}, {
-			[0] = {}
-		}
-		local default_order = not ordered_groups[id]
-		for index, group in ipairs(groups[id]) do
-			local rows = {}
-			append(group.keys, rows, true, {})
-			if #rows > 0 then
-				if default_order then
-					table.sort(rows, by_label)
+	local function collect_groups(entries, id, default_order, grouped)
+		local choices, branches = {}, {}
+		for index, group in ipairs(entries) do
+			local has_keys = false
+			if group.keys then
+				for _, key in ipairs(group.keys) do
+					if not seen[key] and self.data[key] ~= nil then
+						grouped[key] = true
+						has_keys = true
+					end
 				end
+			end
+			local child = group.groups and collect_groups(group.groups, group, default_order, grouped)
+			if has_keys or child then
+				branches[index] = {
+					keys = group.keys,
+					child = child
+				}
 				choices[#choices + 1] = {
 					value = index,
 					label = localized_text(group.title)
 				}
-				rows_by_group[index] = rows
 			end
 		end
 		if #choices > 0 then
 			if default_order then
 				table.sort(choices, by_label)
 			end
-			for _, choice in ipairs(choices) do
-				for _, row in ipairs(rows_by_group[choice.value]) do
-					if not seen[row.key] then
-						rows_by_group[0][#rows_by_group[0] + 1] = row
-						seen[row.key] = true
-					end
-				end
+			local selected = self.group_filters[id]
+			if not branches[selected] then
+				selected = choices[1].value
 			end
-			table.insert(choices, 1, {
-				value = 0,
-				label = _("EDITABLE_PANEL_ALL_GROUPS")
-			})
-			local selected = self.group_filters[id] or 0
-			if not rows_by_group[selected] then
-				selected = 0
-			end
-			group_sections[id] = {
+			return {
 				group = id,
 				choices = choices,
 				selected = selected,
-				rows = rows_by_group[selected]
+				keys = branches[selected].keys,
+				child = branches[selected].child
 			}
+		end
+	end
+
+	local group_sections = {}
+	for _, id in ipairs(ordered_ids) do
+		local grouped = {}
+		local level = collect_groups(groups[id], id, not ordered_groups[id], grouped)
+		if level then
+			local section = {
+				filters = {},
+				rows = {}
+			}
+			while level do
+				section.filters[#section.filters + 1] = level
+				if level.keys then
+					local rows = {}
+					append(level.keys, rows, true)
+					if not ordered_groups[id] then
+						table.sort(rows, by_label)
+					end
+					table.append(section.rows, rows)
+				end
+				level = level.child
+			end
+			for key in pairs(grouped) do
+				seen[key] = true
+			end
+			group_sections[id] = section
 		end
 	end
 
@@ -754,7 +783,7 @@ function EditableGroup:_render_list(sections)
 
 	for _, section in ipairs(sections) do
 		local parent, section_x, section_y = container, pad_x, height
-		if section.group then
+		if section.filters then
 			parent = KView:new(v(content_w + pad_x, 0))
 			parent.pos = v(pad_x / 2, height)
 			parent.colors.background = theme and theme.well or {34, 37, 43, 255}
@@ -767,20 +796,22 @@ function EditableGroup:_render_list(sections)
 			container:add_child(parent)
 			section_x, section_y = pad_x / 2, pad_x
 
-			local strip = ChoiceStrip:new(content_w - 2 * key_x, item_h * 0.86, item_h * 0.12, section.choices, section.selected, function(value, button)
-				local restore_focus = self.controller.focused == button
-				self.group_filters[section.group] = value
-				self.controller:set_responder()
-				self.controller:focus_view(nil)
-				self:_rebuild_and_render(true)
-				if restore_focus then
-					self.controller:focus_view(self.group_strips[section.group].active)
-				end
-			end, font_size, theme)
-			strip.pos = v(section_x + key_x, section_y)
-			self.group_strips[section.group] = strip
-			parent:add_child(strip)
-			section_y = section_y + strip.size.y + item_y * 2
+			for _, filter in ipairs(section.filters) do
+				local strip = ChoiceStrip:new(content_w - 2 * key_x, item_h * 0.86, item_h * 0.12, filter.choices, filter.selected, function(value, button)
+					local restore_focus = self.controller.focused == button
+					self.group_filters[filter.group] = value
+					self.controller:set_responder()
+					self.controller:focus_view(nil)
+					self:_rebuild_and_render(true)
+					if restore_focus then
+						self.controller:focus_view(self.group_strips[filter.group].active)
+					end
+				end, font_size, theme)
+				strip.pos = v(section_x + key_x, section_y)
+				self.group_strips[filter.group] = strip
+				parent:add_child(strip)
+				section_y = section_y + strip.size.y + item_y * 2
+			end
 		end
 
 		local col_heights = {}
@@ -846,7 +877,7 @@ function EditableGroup:_render_list(sections)
 		end
 
 		local bottom = math.max(unpack(col_heights))
-		if section.group then
+		if section.filters then
 			parent.size.y = bottom + pad_x
 			local radius = pad_x
 			parent.shape = {

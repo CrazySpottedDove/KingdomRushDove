@@ -474,6 +474,7 @@ function entity_db:patch_config(config)
 	end
 
 	local barrack_towers = GS.barrack_towers
+	local special_towers = require("kr1.upgrades.line2").techs.barrack_bodies.special_towers
 	local SU = require("script_utils")
 	for _, t in pairs(self.entities) do
 		if t.enemy then
@@ -509,7 +510,7 @@ function entity_db:patch_config(config)
 					t.attacks._range_buff_base = t.attacks._range_buff_base * config.tower_range_multiplier
 				end
 			end
-			if t.template_name ~= "tower_baby_ashbite" and t.template_name ~= "tower_pandas_lvl4" and table.arraycontains(barrack_towers, t.template_name) then
+			if config.extra_soldiers ~= 0 and table.arraycontains(barrack_towers, t.template_name) and not table.arraycontains(special_towers, t.template_name) then
 				t.barrack.max_soldiers = t.barrack.max_soldiers + config.extra_soldiers
 			end
 		end

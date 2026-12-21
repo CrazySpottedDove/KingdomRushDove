@@ -1042,7 +1042,6 @@ return {
 	EB_VEZNAN_DESCRIPTION = "The most evil being you will encounter. Watch out for his evil bad jokes!",
 	EB_VEZNAN_NAME = "Vez'nan",
 	EB_VEZNAN_SPECIAL = "*Boss",
-	EDITABLE_PANEL_ALL_GROUPS = "All",
 	EDITOR_TPL_BTN_CLIFF = "Cliff",
 	EDITOR_TPL_BTN_CREATE_PATH = "Create New Path",
 	EDITOR_TPL_BTN_DELETE_ENTITY = "Delete Entity",
