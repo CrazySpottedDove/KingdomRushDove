@@ -15,6 +15,7 @@ local font_normal = require("lib.klove.font_db"):f("msyh", 18)
 local font_small = require("lib.klove.font_db"):f("msyh", 14)
 local FU = require("all.file_utils")
 local zip = require("lib.zip")
+local plugin_file = require("dove_modules.plugin_file")
 local utf8_util = require("lib.utf8_utils")
 local version = require("version")
 local assets_index_bin = require("dove_modules.updater.assets_index_bin")
@@ -327,15 +328,6 @@ local function url_encode(str)
 	return str
 end
 
--- 解析 Content-Range
-local function parse_content_range(content_range)
-	if content_range then
-		local range_start, range_end, total = content_range:match("bytes (%d+)%-(%d+)/(%d+)")
-		return tonumber(range_start), tonumber(range_end), tonumber(total)
-	end
-	return nil, nil, nil
-end
-
 -- 判断是否应该重试
 local function should_retry_error(code, retry_count)
 	if code == 0 then -- 网络错误
@@ -375,48 +367,140 @@ local function calculate_backoff(retry_count, error_type)
 	return math.floor(backoff)
 end
 
--- 校验分块响应；返回是否有效，以及下载后总长度（nil 表示不更新）
-local function validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, current_size)
-	if code == 206 then
-		local content_range = headers["content-range"]
-		local range_start, range_end, range_total = parse_content_range(content_range)
-		local expected_len = chunk_end - chunk_start + 1
-		if range_start ~= chunk_start or range_end ~= chunk_end or range_total ~= total_size or #body ~= expected_len then
-			network.log_failure("GET", url, string.format("HTTP 206 failed download validation | requested bytes %d-%d/%d, expected %d bytes, received %d bytes, Content-Range=%s", chunk_start, chunk_end, total_size, expected_len, #body, tostring(content_range)))
-			log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE"), chunk_start, chunk_end, tostring(content_range), #body), true)
-			return false, nil
-		end
-		return true, current_size + #body
+local function download_chunked(url, fs_path, bundle_size)
+	local part_path = fs_path .. ".part"
+	local parent = fs_path:match("(.+)/")
+	if parent then
+		FS.createDirectory(parent)
+	end
+	local part = FS.getInfo(part_path, "file")
+	local downloaded = part and part.size or 0
+	local total = bundle_size and bundle_size > 0 and bundle_size or nil
+	local speed_bps = 0
+	local retries = 0
+
+	if total and downloaded > total then
+		log_info(string.format(_("UPDATER_UI_LOG_ABNORMAL_RESUME_BUNDLE"), downloaded, total))
+		downloaded = 0
+	elseif total and downloaded > 0 then
+		log_info(string.format(_("UPDATER_UI_LOG_RESUME_BUNDLE"), downloaded / 1024, total / 1024))
 	end
 
-	if code == 200 then
-		-- 某些代理会忽略 Range 返回整文件；仅接受完整文件长度，且按覆盖处理。
-		if #body == total_size then
-			return true, total_size
+	while not total or downloaded < total do
+		local probe = downloaded > 0 and not total
+		local first = probe and 0 or downloaded
+		local last = first + current_chunk_size - 1
+		if probe then
+			last = 0
+		elseif total then
+			last = math.min(last, total - 1)
 		end
-		network.log_failure("GET", url, string.format("HTTP 200 failed download validation | requested bytes %d-%d, expected full response of %d bytes, received %d bytes", chunk_start, chunk_end, total_size, #body))
-		log_error(string.format(_("UPDATER_UI_ERR_CHUNK_RANGE_200"), #body, total_size), true)
-		return false, nil
+
+		local start_time = love.timer.getTime()
+		local code, body, headers = async_request(url, {
+			method = "GET",
+			headers = {
+				["Range"] = "bytes=" .. first .. "-" .. last
+			}
+		}, DOWNLOAD_CONFIG.chunk_timeout, function(received, size)
+			local current = first + received
+			local target = total or size
+			if not probe and target > 0 and current <= target then
+				update_progress(current * 100 / target, true, current, target)
+			end
+		end)
+
+		if code == 206 then
+			local size, range = network.range_size(headers, first, last, #body, total)
+			if size then
+				total = size
+			else
+				local detail = string.format(_("UPDATER_UI_ERR_CHUNK_RANGE"), first, last, tostring(range), #body)
+				network.log_failure("GET", url, detail)
+				log_error(detail, true)
+				code = 0
+			end
+		elseif code == 200 then
+			if total and #body ~= total then
+				local detail = string.format(_("UPDATER_UI_ERR_CHUNK_RANGE_200"), #body, total)
+				network.log_failure("GET", url, detail)
+				log_error(detail, true)
+				code = 0
+			elseif bundle_size and #body == 0 then
+				log_error(_("UPDATER_UI_ERR_BUNDLE_SIZE_INVALID"))
+				return false
+			else
+				total = #body
+				first = 0
+				probe = false
+			end
+		end
+
+		if code == 206 or code == 200 then
+			retries = 0
+			if probe then
+				if downloaded > total then
+					log_info(string.format(_("UPDATER_UI_LOG_ABNORMAL_RESUME_FILE"), downloaded, total))
+					downloaded = 0
+				else
+					log_info(string.format(_("UPDATER_UI_LOG_RESUME_FILE"), downloaded / 1024, total / 1024))
+				end
+			else
+				local write = first == 0 and FS.write or FS.append
+				if not write(part_path, body) then
+					log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. part_path)
+					return false
+				end
+				downloaded = first + #body
+				local elapsed = love.timer.getTime() - start_time
+				if elapsed > 0.02 and #body > 0 then
+					local speed = #body / elapsed
+					speed_bps = speed_bps > 0 and speed_bps * 0.7 + speed * 0.3 or speed
+					adjust_chunk_size(true, speed_bps)
+				end
+				update_progress(downloaded == total and 100 or downloaded * 100 / total, true, downloaded, total)
+			end
+		else
+			local retry, error_type = should_retry_error(code, retries)
+			if not retry then
+				log_error(string.format(_(bundle_size and "UPDATER_UI_ERR_BUNDLE_DOWNLOAD_HTTP" or "UPDATER_UI_ERR_DOWNLOAD_HTTP"), code))
+				return false
+			end
+			retries = retries + 1
+			if retries > DOWNLOAD_CONFIG.chunk_max_retries then
+				log_error(_(bundle_size and "UPDATER_UI_ERR_BUNDLE_DOWNLOAD_FAILED" or "UPDATER_UI_ERR_CHUNK_DOWNLOAD_FAILED"))
+				return false
+			end
+			adjust_chunk_size(false)
+			local backoff = calculate_backoff(retries, error_type)
+			log_info(string.format(_("UPDATER_UI_LOG_RETRYING"), retries, DOWNLOAD_CONFIG.chunk_max_retries, backoff, current_chunk_size / 1024))
+			async_sleep(backoff)
+		end
 	end
 
-	return false, nil
+	local info = FS.getInfo(part_path, "file")
+	if not info or info.size ~= total then
+		log_error(string.format(_(bundle_size and "UPDATER_UI_ERR_BUNDLE_SIZE_MISMATCH" or "UPDATER_UI_ERR_SIZE_MISMATCH"), info and info.size or 0, total))
+		return false
+	end
+	if not plugin_file.move(part_path, fs_path) then
+		local data = FS.read(part_path)
+		if not data or #data ~= total then
+			log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. part_path)
+			return false
+		end
+		if not FS.write(fs_path, data) then
+			FS.remove(fs_path)
+			log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. fs_path)
+			return false
+		end
+		FS.remove(part_path)
+	end
+	return true
 end
 
---- 【核心函数】分块下载到 LOVE 文件系统（使用自适应块大小）
----@param url_base string ipv4/ipv6 服务器基地址
----@param file_param string 游戏文件相对路径
----@param fs_path string 下载到的 lovefs 路径
----@param commit string|nil 指定目标 commit（/file 使用）
 local function download_to_lovefs_chunked(url_base, file_param, fs_path, commit)
-	local part_path = fs_path .. ".part"
-	-- 使用自适应块大小
-	local chunk_size = current_chunk_size
-	local speed_bps = 0
-
 	local encoded_file = url_encode(file_param)
-	-- 两种 URL 模式：
-	--   1) url_base 以 "/" 结尾 → 路径模式：{base}{file}（如 /_assets/ 静态资源下载）
-	--   2) 否则 → 查询参数模式：{base}?file={file}（如 /file、旧 /assets/download）
 	local url
 	if url_base:sub(-1) == "/" then
 		url = url_base .. encoded_file
@@ -426,267 +510,7 @@ local function download_to_lovefs_chunked(url_base, file_param, fs_path, commit)
 			url = url .. "&commit=" .. url_encode(commit)
 		end
 	end
-
-	-- 获取文件总大小
-	local code, body, headers = async_request(url, {
-		method = "GET",
-		headers = {
-			["Range"] = "bytes=0-0"
-		}
-	}, 30)
-
-	local total_size = nil
-	if code == 206 then
-		local _, _, size = parse_content_range(headers["content-range"])
-		total_size = size
-	elseif code == 200 then
-		total_size = #body
-		FS.write(fs_path, body)
-		FS.remove(part_path)
-		return true, body
-	else
-		log_error(string.format(_("UPDATER_UI_ERR_FILE_INFO"), code))
-		return false, nil
-	end
-
-	-- 检查已下载
-	local existing = FS.read(part_path) or ""
-	local downloaded_size = #existing
-	if downloaded_size > total_size then
-		log_info(string.format(_("UPDATER_UI_LOG_ABNORMAL_RESUME_FILE"), downloaded_size, total_size))
-		FS.remove(part_path)
-		existing = ""
-		downloaded_size = 0
-	end
-
-	if downloaded_size > 0 then
-		log_info(string.format(_("UPDATER_UI_LOG_RESUME_FILE"), downloaded_size / 1024, total_size / 1024))
-	end
-
-	-- 分块下载（移除文件级别重试，只保留块级别重试）
-	while downloaded_size < total_size do
-		local chunk_start = downloaded_size
-
-		local chunk_retries = 0
-		local chunk_success = false
-
-		while chunk_retries <= DOWNLOAD_CONFIG.chunk_max_retries do
-			local chunk_t0 = love.timer.getTime()
-			local chunk_end = math.min(chunk_start + chunk_size - 1, total_size - 1)
-			local code, body, headers = async_request(url, {
-				method = "GET",
-				headers = {
-					["Range"] = "bytes=" .. chunk_start .. "-" .. chunk_end
-				}
-			}, DOWNLOAD_CONFIG.chunk_timeout, function(received)
-				local current = downloaded_size + received
-				local current_total = total_size
-				update_progress(current * 100.0 / current_total, true, current, current_total)
-			end)
-
-			if code == 206 or code == 200 then
-				local ok_resp, new_size = validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
-				if ok_resp then
-					if code == 200 then
-						existing = body
-					else
-						existing = existing .. body
-					end
-					FS.write(part_path, existing)
-					downloaded_size = new_size
-					local chunk_elapsed = love.timer.getTime() - chunk_t0
-					if chunk_elapsed > 0.02 and #body > 0 then
-						local chunk_speed = #body / chunk_elapsed
-						speed_bps = speed_bps > 0 and speed_bps * 0.7 + chunk_speed * 0.3 or chunk_speed
-					end
-
-					-- 更新进度（传递字节信息用于 UI）
-					local percent = downloaded_size * 100.0 / total_size
-					update_progress(percent, true, downloaded_size, total_size)
-
-					chunk_success = true
-					break
-				end
-				code = 0 -- 响应内容非法，按可重试网络错误处理
-			end
-
-			if not chunk_success then
-				local should_retry_flag, error_type = should_retry_error(code, chunk_retries)
-
-				if not should_retry_flag then
-					log_error(string.format(_("UPDATER_UI_ERR_DOWNLOAD_HTTP"), code))
-					return false, nil
-				end
-
-				chunk_retries = chunk_retries + 1
-				if chunk_retries > DOWNLOAD_CONFIG.chunk_max_retries then
-					log_error(_("UPDATER_UI_ERR_CHUNK_DOWNLOAD_FAILED"))
-					return false, nil
-				end
-
-				-- 使用自适应块大小
-				adjust_chunk_size(false)
-				chunk_size = current_chunk_size
-
-				local backoff = calculate_backoff(chunk_retries, error_type)
-				log_info(string.format(_("UPDATER_UI_LOG_RETRYING"), chunk_retries, DOWNLOAD_CONFIG.chunk_max_retries, backoff, chunk_size / 1024))
-				async_sleep(backoff)
-			end
-		end
-
-		-- 成功下载块后，尝试恢复块大小
-		if chunk_success then
-			adjust_chunk_size(true, speed_bps)
-			chunk_size = current_chunk_size
-		end
-	end
-
-	if #existing ~= total_size then
-		log_error(string.format(_("UPDATER_UI_ERR_SIZE_MISMATCH"), #existing, total_size))
-		return false, nil
-	end
-
-	local parent = fs_path:match("(.+)/")
-	if parent then
-		FS.createDirectory(parent)
-	end
-	FS.write(fs_path, existing)
-	FS.remove(part_path)
-	return true, existing
-end
-
--- ============================================================
--- 打包下载: 给定完整 URL，分块下载 zip 到 lovefs
--- ============================================================
---- 下载 zip 到 lovefs
----@param url any
----@param fs_path any
-local function download_bundle_zip(url, fs_path)
-	local part_path = fs_path .. ".part"
-	local chunk_size = current_chunk_size
-	local speed_bps = 0
-
-	local parent = fs_path:match("(.+)/")
-	if parent then
-		FS.createDirectory(parent)
-	end
-
-	local code, body, headers = async_request(url, {
-		method = "GET",
-		headers = {
-			["Range"] = "bytes=0-0"
-		}
-	}, 30)
-
-	local total_size = nil
-	if code == 206 then
-		local _, _, size = parse_content_range(headers["content-range"])
-		total_size = size
-	elseif code == 200 then
-		total_size = #body
-		FS.remove(part_path)
-		FS.write(fs_path, body)
-		return true, total_size
-	else
-		log_error(string.format(_("UPDATER_UI_ERR_BUNDLE_SIZE_HTTP"), code))
-		return false, 0
-	end
-
-	if not total_size or total_size == 0 then
-		log_error(_("UPDATER_UI_ERR_BUNDLE_SIZE_INVALID"))
-		return false, 0
-	end
-
-	local existing = FS.read(part_path) or ""
-	local downloaded_size = #existing
-	if downloaded_size > total_size then
-		log_info(string.format(_("UPDATER_UI_LOG_ABNORMAL_RESUME_BUNDLE"), downloaded_size, total_size))
-		FS.remove(part_path)
-		existing = ""
-		downloaded_size = 0
-	end
-	if downloaded_size > 0 then
-		log_info(string.format(_("UPDATER_UI_LOG_RESUME_BUNDLE"), downloaded_size / 1024, total_size / 1024))
-	end
-
-	while downloaded_size < total_size do
-		local chunk_start = downloaded_size
-
-		local chunk_retries = 0
-		local chunk_success = false
-
-		while chunk_retries <= DOWNLOAD_CONFIG.chunk_max_retries do
-			local chunk_t0 = love.timer.getTime()
-			local chunk_end = math.min(chunk_start + chunk_size - 1, total_size - 1)
-			local code, body, headers = async_request(url, {
-				method = "GET",
-				headers = {
-					["Range"] = "bytes=" .. chunk_start .. "-" .. chunk_end
-				}
-			}, DOWNLOAD_CONFIG.chunk_timeout, function(received)
-				local current = downloaded_size + received
-				local current_total = total_size
-				update_progress(current * 100.0 / current_total, true, current, current_total)
-			end)
-
-			if code == 206 or code == 200 then
-				local ok_resp, new_size = validate_chunk_response(url, code, body, headers, chunk_start, chunk_end, total_size, downloaded_size)
-				if ok_resp then
-					if code == 200 then
-						existing = body
-					else
-						existing = existing .. body
-					end
-					FS.write(part_path, existing)
-					downloaded_size = new_size
-					local chunk_elapsed = love.timer.getTime() - chunk_t0
-					if chunk_elapsed > 0.02 and #body > 0 then
-						local chunk_speed = #body / chunk_elapsed
-						speed_bps = speed_bps > 0 and speed_bps * 0.7 + chunk_speed * 0.3 or chunk_speed
-					end
-					local percent = downloaded_size * 100.0 / total_size
-					update_progress(percent, true, downloaded_size, total_size)
-					chunk_success = true
-					break
-				end
-				code = 0
-			end
-
-			if not chunk_success then
-				local should_retry_flag, error_type = should_retry_error(code, chunk_retries)
-				if not should_retry_flag then
-					log_error(string.format(_("UPDATER_UI_ERR_BUNDLE_DOWNLOAD_HTTP"), code))
-					return false, 0
-				end
-
-				chunk_retries = chunk_retries + 1
-				if chunk_retries > DOWNLOAD_CONFIG.chunk_max_retries then
-					log_error(_("UPDATER_UI_ERR_BUNDLE_DOWNLOAD_FAILED"))
-					return false, 0
-				end
-
-				adjust_chunk_size(false)
-				chunk_size = current_chunk_size
-
-				local backoff = calculate_backoff(chunk_retries, error_type)
-				async_sleep(backoff)
-			end
-		end
-
-		if chunk_success then
-			adjust_chunk_size(true, speed_bps)
-			chunk_size = current_chunk_size
-		end
-	end
-
-	if #existing ~= total_size then
-		log_error(string.format(_("UPDATER_UI_ERR_BUNDLE_SIZE_MISMATCH"), #existing, total_size))
-		return false, 0
-	end
-
-	FS.write(fs_path, existing)
-	FS.remove(part_path)
-	return true, total_size
+	return download_chunked(url, fs_path)
 end
 
 -- 解压 zip 到目标目录（使用 lib/zip.lua），返回是否成功
@@ -724,7 +548,7 @@ local function diff_assets()
 
 	local tmp_file_path = tmp_dir .. "/assets_index.bin"
 	local target_commit = update_response and update_response.target_commit_hash
-	local ok, index_content = download_to_lovefs_chunked(url_base, "_assets/assets_index.bin", tmp_file_path, target_commit)
+	local ok = download_to_lovefs_chunked(url_base, "_assets/assets_index.bin", tmp_file_path, target_commit)
 
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_ASSET_INDEX_DOWNLOAD"))
@@ -734,6 +558,7 @@ local function diff_assets()
 
 	log_info(_("UPDATER_UI_LOG_ASSET_INDEX_DONE"))
 
+	local index_content = FS.read(tmp_file_path)
 	local ok_remote, remote_assets_index = pcall(assets_index_bin.parse, index_content)
 	if not ok_remote then
 		log_error("资源索引解析失败: " .. tostring(remote_assets_index))
@@ -792,7 +617,7 @@ local function sync_assets(added_or_modified)
 		if cached_info and cached_info.size and cached_info.size > 0 then
 			log_info(_("UPDATER_UI_LOG_ALREADY_CACHED"))
 		else
-			local ok, _ = download_to_lovefs_chunked(url_base, file_path, cached_path)
+			local ok = download_to_lovefs_chunked(url_base, file_path, cached_path)
 
 			if not ok then
 				log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. file_path)
@@ -840,7 +665,7 @@ local function sync_assets_batch(batch, bi, total_batches)
 	-- 2. GET 分块下载 zip
 	local zip_path = update_cache_dir .. "/bundle_assets_" .. bi .. ".zip"
 	local get_url = server_address .. "bundle/assets?id=" .. bundle_id
-	local ok = download_bundle_zip(get_url, zip_path)
+	local ok = download_chunked(get_url, zip_path, bundle_size)
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_ASSET_BUNDLE_DOWNLOAD_FALLBACK"))
 		FS.remove(zip_path)
@@ -949,7 +774,7 @@ local function upgrade_new_version(info)
 		if cached_info and cached_info.size and cached_info.size > 0 then
 			log_info(_("UPDATER_UI_LOG_ALREADY_CACHED"))
 		else
-			local ok, _unused = download_to_lovefs_chunked(url_base, file_path, cached_path, target_commit)
+			local ok = download_to_lovefs_chunked(url_base, file_path, cached_path, target_commit)
 
 			if not ok then
 				log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. file_path)
@@ -1005,7 +830,7 @@ local function upgrade_new_version_bundled(info)
 	-- 2. GET 分块下载 zip
 	local zip_path = update_cache_dir .. "/bundle_code.zip"
 	local get_url = server_address .. "bundle/code?id=" .. bundle_id
-	local ok = download_bundle_zip(get_url, zip_path)
+	local ok = download_chunked(get_url, zip_path, bundle_size)
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_DOWNLOAD_FALLBACK"))
 		FS.remove(zip_path)

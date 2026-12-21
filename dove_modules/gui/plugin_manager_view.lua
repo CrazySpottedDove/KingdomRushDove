@@ -492,16 +492,6 @@ local function get_package_size(sizes, platform)
 	return sizes.platforms[platform] or sizes.full
 end
 
-local function parse_content_range(h)
-	if not h then
-		return nil
-	end
-
-	local _, _, total = h:match("bytes%s+(%d+)%-(%d+)/(%d+)")
-
-	return tonumber(total)
-end
-
 local function normalize_headers(h)
 	local out = {}
 
@@ -1764,43 +1754,58 @@ function PluginManagerView:_request(url, options, timeout_sec, cancel_fn, on_tic
 	end)
 end
 
-function PluginManagerView:_select_store_base_url()
-	if self._selected_site == self.params.update_last_site and self._selected_site then
-		return self._selected_site:gsub("/+$", "") .. "/plugins"
+function PluginManagerView:_select_store_base_url(section, fetch_page)
+	local packs = section == "packs"
+	local suffix = packs and "/packs" or "/plugins"
+	local last_site = self.params.update_last_site or STORE_BACKUP_SITES[1]
+	if not fetch_page and self._selected_site == last_site then
+		return last_site:gsub("/+$", "") .. suffix
 	end
 
-	local last_site = self.params.update_last_site or STORE_BACKUP_SITES[1]
 	local candidates = {last_site}
-
 	for _, site in ipairs(STORE_BACKUP_SITES) do
 		if site ~= last_site then
 			candidates[#candidates + 1] = site
 		end
 	end
 
+	local last_error
 	for i, site in ipairs(candidates) do
-		self:_set_status(string.format(_("PLUGIN_MGR_STATUS_SELECTING_STORE_SITE"), i, #candidates, site), 0)
+		local base = site:gsub("/+$", "") .. suffix
+		local selected = self._selected_site == site
+		if not selected then
+			self:_set_status(string.format(_(packs and "PLUGIN_MGR_STATUS_SELECTING_PACK_SITE" or "PLUGIN_MGR_STATUS_SELECTING_STORE_SITE"), i, #candidates, site), 0)
+		end
 
-		local test_url = site:gsub("/+$", "") .. "/plugins/list?page=1&page_size=1&sort=hot&category=all"
-		local resp, err = self:_request(test_url, {
-			method = "GET"
-		}, 10)
-
-		if err then
-			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE"), site, err), 0)
-		elseif tonumber(resp.code) == 200 then
+		local ok, data
+		if fetch_page then
+			ok, data = fetch_page(base, selected and 20 or 10)
+		else
+			local url = base .. (packs and "/list?page=1&page_size=1&limit=1&sort=hot" or "/list?page=1&page_size=1&sort=hot&category=all")
+			local resp, err = self:_request(url, {
+				method = "GET"
+			}, 10)
+			ok = resp and tonumber(resp.code) == 200
+			if not ok then
+				data = err or "HTTP " .. tostring(resp.code)
+			end
+		end
+		if self._cancel_requested then
+			return nil, "cancelled"
+		end
+		if ok then
 			self._selected_site = site
 			self.params.update_last_site = site
-
-			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_STORE_SITE_SELECTED"), site), 0)
-
-			return site:gsub("/+$", "") .. "/plugins"
-		else
-			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE_HTTP"), site, tostring(resp.code)), 0)
+			if not selected then
+				self:_set_status(string.format(_(packs and "PLUGIN_MGR_STATUS_PACK_SITE_SELECTED" or "PLUGIN_MGR_STATUS_STORE_SITE_SELECTED"), site), 0)
+			end
+			return base, data
 		end
+		last_error = data
+		self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE"), site, data), 0)
 	end
 
-	return nil
+	return nil, last_error
 end
 
 function PluginManagerView:_decode_store_page(body, fallback_page)
@@ -1868,7 +1873,7 @@ function PluginManagerView:_build_exclude_param()
 	return "&exclude=" .. url_encode(table.concat(entries, ","))
 end
 
-function PluginManagerView:_get_store_page(base, sort_val, category_val, page, use_cache)
+function PluginManagerView:_get_store_page(base, sort_val, category_val, page, timeout)
 	local platform = get_platform()
 	local exclude_param = self:_build_exclude_param()
 	local q_param = ""
@@ -1879,14 +1884,14 @@ function PluginManagerView:_get_store_page(base, sort_val, category_val, page, u
 
 	local key = table.concat({base or "", sort_val or "", platform, category_val or "", tostring(page or 1), tostring(STORE_PAGE_SIZE), exclude_param, q_param}, "::")
 
-	if use_cache ~= false and self._store_page_cache[key] then
+	if self._store_page_cache[key] then
 		return true, self._store_page_cache[key], true
 	end
 
 	local url = string.format("%s/list?page=%d&page_size=%d&limit=%d&sort=%s&platform=%s&category=%s&branch=%s&core_version=%s%s%s", base, page, STORE_PAGE_SIZE, STORE_PAGE_SIZE, sort_val, platform, category_val, branch, url_encode(version.id or ""), exclude_param, q_param)
 	local resp, err = self:_request(url, {
 		method = "GET"
-	}, 20)
+	}, timeout)
 
 	if err then
 		return false, string.format(_("PLUGIN_MGR_ERR_FETCH_PLUGIN_LIST"), err), false
@@ -1927,25 +1932,18 @@ end
 function PluginManagerView:_fetch_store_list()
 	self._cancel_requested = false
 
-	local base = self:_select_store_base_url()
-
-	if not base then
-		return false, _("PLUGIN_MGR_ERR_NO_STORE_SITE")
-	end
-
 	local sort_val = SORT_OPTIONS[self.sort_idx].value
 	local category_val = CATEGORY_OPTIONS[self.category_idx].value
 	local page = math.max(1, self.store_page)
 
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_REFRESHING_STORE"), page), 5)
 
-	local ok, page_data_or_err = self:_get_store_page(base, sort_val, category_val, page, true)
-
-	if not ok then
-		return false, page_data_or_err
+	local base, page_data = self:_select_store_base_url("plugins", function(url, timeout)
+		return self:_get_store_page(url, sort_val, category_val, page, timeout)
+	end)
+	if not base then
+		return false, page_data
 	end
-
-	local page_data = page_data_or_err
 
 	self.store_page = page_data.page
 	self.store_total_pages = page_data.total_pages
@@ -1974,12 +1972,6 @@ function PluginManagerView:_fetch_remote_entries_for_local()
 		self:_render_current_list()
 
 		return true, nil
-	end
-
-	local base = self:_select_store_base_url()
-
-	if not base then
-		return false, _("PLUGIN_MGR_ERR_NO_STORE_SITE")
 	end
 
 	-- 收集需要查询的 entry（去重），已命中缓存的直接计入
@@ -2018,6 +2010,14 @@ function PluginManagerView:_fetch_remote_entries_for_local()
 	for entry, _ in pairs(target_entries) do
 		if self._remote_entry_cache[entry] then
 			found_count = found_count + 1
+		end
+	end
+
+	local base
+	if #pending > 0 then
+		base = self:_select_store_base_url()
+		if not base then
+			return false, _("PLUGIN_MGR_ERR_NO_STORE_SITE")
 		end
 	end
 
@@ -2397,12 +2397,19 @@ function PluginManagerView:_download_url_chunked(url, opts)
 			headers = resp and normalize_headers(resp.headers) or nil
 			body = resp and (resp.body or "") or ""
 
-			-- 网络错误、超时、429/408/5xx、空分块都按当前偏移重试（续传）。
-			local empty_chunk = code == 206 and body == ""
-			if empty_chunk then
-				network.log_failure(method, url, string.format("HTTP 206 returned an empty response for Range: bytes=%d-%d", downloaded, end_pos))
+			if code == 206 then
+				local size, range = network.range_size(headers, downloaded, end_pos, #body, total)
+				if size then
+					total = size
+				else
+					network.log_failure(method, url, string.format("invalid HTTP 206 for bytes=%d-%d, Content-Range=%s, received %d bytes", downloaded, end_pos, tostring(range), #body))
+					code = 0
+				end
+			elseif code == 200 and total and #body ~= total then
+				network.log_failure(method, url, string.format("expected %d bytes, received %d bytes", total, #body))
+				code = 0
 			end
-			local retryable = err ~= nil or code == 0 or code == 429 or code == 408 or (code ~= nil and code >= 500) or empty_chunk
+			local retryable = err ~= nil or code == 0 or code == 429 or code == 408 or (code ~= nil and code >= 500)
 
 			if not retryable or attempt >= max_retries then
 				break
@@ -2445,8 +2452,8 @@ function PluginManagerView:_download_url_chunked(url, opts)
 
 		if code == 200 then
 			total = #body
-		elseif not total then
-			total = parse_content_range(headers["content-range"])
+			downloaded = 0
+			chunks = {}
 		end
 
 		chunks[#chunks + 1] = body
@@ -2484,7 +2491,7 @@ function PluginManagerView:_download_url_chunked(url, opts)
 		return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_INCOMPLETE")
 	end
 
-	return table.concat(chunks), nil
+	return #chunks == 1 and chunks[1] or table.concat(chunks), nil
 end
 
 function PluginManagerView:_download_zip(item, task)
@@ -6422,48 +6429,8 @@ function PluginManagerView:_start_store_refresh()
 	end)
 end
 
---- 整合包商店站点基址（与插件商店同源，/packs 命名空间）
-function PluginManagerView:_select_packs_base_url()
-	if self._selected_site == self.params.update_last_site and self._selected_site then
-		return self._selected_site:gsub("/+$", "") .. "/packs"
-	end
-
-	local last_site = self.params.update_last_site or STORE_BACKUP_SITES[1]
-	local candidates = {last_site}
-
-	for _, site in ipairs(STORE_BACKUP_SITES) do
-		if site ~= last_site then
-			candidates[#candidates + 1] = site
-		end
-	end
-
-	for i, site in ipairs(candidates) do
-		self:_set_status(string.format(_("PLUGIN_MGR_STATUS_SELECTING_PACK_SITE"), i, #candidates, site), 0)
-
-		local test_url = site:gsub("/+$", "") .. "/packs/list?page=1&page_size=1&limit=1&sort=hot"
-		local resp, err = self:_request(test_url, {
-			method = "GET"
-		}, 10)
-
-		if err then
-			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE"), site, err), 0)
-		elseif tonumber(resp.code) == 200 then
-			self._selected_site = site
-			self.params.update_last_site = site
-
-			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PACK_SITE_SELECTED"), site), 0)
-
-			return site:gsub("/+$", "") .. "/packs"
-		else
-			self:_set_status(string.format(_("PLUGIN_MGR_ERR_ADDRESS_UNAVAILABLE_HTTP"), site, tostring(resp.code)), 0)
-		end
-	end
-
-	return nil
-end
-
 --- 拉取整合包商店分页（decode 复用 _decode_store_page）
-function PluginManagerView:_get_pack_store_page(base, sort_val, page, use_cache)
+function PluginManagerView:_get_pack_store_page(base, sort_val, page, timeout)
 	local q_param = ""
 
 	if self._search_query and self._search_query ~= "" then
@@ -6474,14 +6441,14 @@ function PluginManagerView:_get_pack_store_page(base, sort_val, page, use_cache)
 	local cat_param = (category_val and category_val ~= "all") and ("&category=" .. url_encode(category_val)) or ""
 	local key = table.concat({base or "", sort_val or "", category_val or "", tostring(page or 1), tostring(STORE_PAGE_SIZE), q_param}, "::")
 
-	if use_cache ~= false and self._pack_store_page_cache[key] then
+	if self._pack_store_page_cache[key] then
 		return true, self._pack_store_page_cache[key], true
 	end
 
 	local url = string.format("%s/list?page=%d&page_size=%d&limit=%d&sort=%s%s%s", base, page, STORE_PAGE_SIZE, STORE_PAGE_SIZE, sort_val, q_param, cat_param)
 	local resp, err = self:_request(url, {
 		method = "GET"
-	}, 20)
+	}, timeout)
 
 	if err then
 		return false, string.format(_("PLUGIN_MGR_ERR_FETCH_PACK_LIST"), err), false
@@ -6508,24 +6475,17 @@ end
 function PluginManagerView:_fetch_pack_store_list()
 	self._cancel_requested = false
 
-	local base = self:_select_packs_base_url()
-
-	if not base then
-		return false, _("PLUGIN_MGR_ERR_NO_PACK_STORE_SITE")
-	end
-
 	local sort_val = SORT_OPTIONS[self.pack_sort_idx].value
 	local page = math.max(1, self.pack_store_page)
 
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_REFRESHING_PACK_STORE"), page), 5)
 
-	local ok, page_data_or_err = self:_get_pack_store_page(base, sort_val, page, true)
-
-	if not ok then
-		return false, page_data_or_err
+	local base, page_data = self:_select_store_base_url("packs", function(url, timeout)
+		return self:_get_pack_store_page(url, sort_val, page, timeout)
+	end)
+	if not base then
+		return false, page_data
 	end
-
-	local page_data = page_data_or_err
 
 	self.pack_store_page = page_data.page
 	self.pack_store_total_pages = page_data.total_pages
@@ -6616,7 +6576,7 @@ end
 
 --- 下载并解析远端 pack.lua（zip 解压到临时目录即删；不缓存 README、不写任何本地包文件）
 function PluginManagerView:_download_pack_lua(item)
-	local base = self:_select_packs_base_url()
+	local base = self:_select_store_base_url("packs")
 
 	if not base then
 		return nil, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_PACK_SITE")
@@ -6860,7 +6820,7 @@ end
 --- 商店整合包详情：GET <site>/packs/{entry} → pack(readme) + members JOIN 信息
 function PluginManagerView:_show_store_pack_detail(item)
 	self:_start_task(_("PLUGIN_MGR_TASK_FETCH_PACK_DETAILS"), function()
-		local base = self:_select_packs_base_url()
+		local base = self:_select_store_base_url("packs")
 
 		if not base then
 			return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_PACK_SITE")
