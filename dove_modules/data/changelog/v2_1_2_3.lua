@@ -11,4 +11,8 @@ return {{
 	date = "2026-12-21",
 	author = "CrazySpottedDove",
 	message = "feat: 支持插件配置项分组的嵌套写法"
+}, {
+	date = "2026-12-21",
+	author = "CrazySpottedDove",
+	message = "feat: 使图鉴中敌人的伤害类型图标和实际类型对应"
 }}
