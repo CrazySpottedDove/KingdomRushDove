@@ -5911,6 +5911,14 @@ function PluginManagerView:_toggle_dl_view()
 	end
 end
 
+local function expand_dl_label(label)
+	local _, lines = label:get_wrap_lines()
+	local height = math.ceil(lines * label:get_font_height() * label.line_height)
+	local extra = math.max(0, height - label.size.y)
+	label.size.y = label.size.y + extra
+	return extra
+end
+
 function PluginManagerView:_render_dl_task_view()
 	local theme = self.theme
 	if not self._dl_view or not self._dl_list then
@@ -5942,19 +5950,18 @@ function PluginManagerView:_render_dl_task_view()
 		return
 	end
 
-	local row_h = math.floor(66 * us + 0.5)
+	local base_h = math.floor(66 * us + 0.5)
 	local row_gap = math.max(4, math.floor(8 * us + 0.5))
 
 	for _i, task in ipairs(self._dl_queue) do
-		local row = KView:new(V.v(list_w, row_h))
+		local row = KView:new(V.v(list_w, base_h))
 
 		row.colors.background = theme and theme.panel or {26, 27, 30, 255}
 		row.shape = {
 			name = "rectangle",
-			args = {"fill", 0, 0, list_w, row_h, 8, 8}
+			args = {"fill", 0, 0, list_w, base_h, 8, 8}
 		}
 
-		-- 名称：固定字号，超长按字符截断，避免 GGLabel fit_lines 自动缩放字体导致各任务字号不一致
 		local name_lbl = PluginLabel:new(V.v(list_w - 300 * us, math.floor(22 * us + 0.5)))
 
 		name_lbl.font_size = 13 * rs
@@ -5962,9 +5969,11 @@ function PluginManagerView:_render_dl_task_view()
 		name_lbl.vertical_align = "middle"
 		name_lbl.font_name = "body"
 		name_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
-		name_lbl.text = utf8_util.sub(task.item.name or task.item.entry or ("#" .. tostring(task.id)), 22)
+		name_lbl.text = utf8_util.sanitize(task.item.name or task.item.entry or ("#" .. tostring(task.id)))
+		local extra_h = expand_dl_label(name_lbl)
 		name_lbl.pos = V.v(12, math.floor(6 * us + 0.5))
 
+		row.size.y = base_h + extra_h
 		row:add_child(name_lbl)
 
 		local state_text = _(DL_STATE_TEXT[task.state] or task.state)
@@ -6003,7 +6012,7 @@ function PluginManagerView:_render_dl_task_view()
 		local bar_bg = KView:new(V.v(bar_w, bar_h))
 
 		bar_bg.colors.background = theme and theme.well or {42, 62, 82, 255}
-		bar_bg.pos = V.v(12, math.floor(34 * us + 0.5))
+		bar_bg.pos = V.v(12, extra_h + math.floor(34 * us + 0.5))
 		bar_bg.shape = {
 			name = "rectangle",
 			args = {"fill", 0, 0, bar_w, bar_h, 4, 4}
@@ -6038,7 +6047,7 @@ function PluginManagerView:_render_dl_task_view()
 		progress_lbl.vertical_align = "middle"
 		progress_lbl.colors.text = theme and theme.accent_text or {116, 192, 252, 255}
 		progress_lbl.text = (task.state == "done" and "100%" or tostring(math.floor(task.progress + 0.5)) .. "%")
-		progress_lbl.pos = V.v(12 + bar_w + math.floor(10 * us + 0.5), math.floor(28 * us + 0.5))
+		progress_lbl.pos = V.v(12 + bar_w + math.floor(10 * us + 0.5), extra_h + math.floor(28 * us + 0.5))
 		progress_lbl.font_name = "body"
 
 		row:add_child(progress_lbl)
@@ -6051,10 +6060,12 @@ function PluginManagerView:_render_dl_task_view()
 			err_lbl.font_size = 11 * rs
 			err_lbl.text_align = "left"
 			err_lbl.colors.text = theme and theme.error or {255, 150, 130, 255}
-			err_lbl.text = utf8_util.sub(utf8_util.sanitize(task.error), 30)
-			err_lbl.pos = V.v(12, math.floor(44 * us + 0.5))
+			err_lbl.text = utf8_util.sanitize(task.error)
+			err_lbl.pos = V.v(12, progress_lbl.pos.y + progress_lbl.size.y)
 			err_lbl.font_name = "body"
 
+			expand_dl_label(err_lbl)
+			row.size.y = err_lbl.pos.y + err_lbl.size.y + math.ceil(row_gap / 2)
 			row:add_child(err_lbl)
 
 			task._error_lbl = err_lbl
@@ -6074,8 +6085,9 @@ function PluginManagerView:_render_dl_task_view()
 			end
 		end
 
-		btn.pos = V.v(list_w - math.floor(84 * us + 0.5), math.floor(30 * us + 0.5))
+		btn.pos = V.v(list_w - math.floor(84 * us + 0.5), extra_h + math.floor(30 * us + 0.5))
 
+		row.shape.args[5] = row.size.y
 		row:add_child(btn)
 		self._dl_list:add_row(row)
 		self._dl_list:add_row(KView:new(V.v(list_w, row_gap)))
