@@ -35,7 +35,9 @@ fs.openNativeFile = function(uri, mode)
 end
 
 local checks = coroutine.create(function()
-	local view = require("dove_launcher").plugin_manager
+	local launcher = require("dove_launcher")
+	launcher:show_page("plugins")
+	local view = launcher.plugin_manager
 	local paths = require("plugin_paths")
 	local zip = require("lib.zip")
 	local manual, apply = view.manual_install_btn, view._apply_btn
@@ -63,18 +65,55 @@ local checks = coroutine.create(function()
 	assert(fs.write("unsafe.zip", unsafe))
 	assert(fs.write("invalid.zip", "not a zip"))
 
+	launcher:show_config_confirm()
+	assert(#launcher._config_confirm._buttons == 3)
+	launcher:keypressed("escape", false)
+	assert(launcher._config_confirm.hidden)
+
+	local items = {}
+	for i = 1, 60 do
+		items[i] = {
+			entry = "plugin" .. i,
+			min_version = "99.0"
+		}
+	end
+	view:_show_min_version_blocked_dialog(items)
+	local list = view._pack_confirm_layer._list
+	assert(#list.children == #items and not list:is_at_bottom())
+	list:scroll_to_bottom()
+	coroutine.yield()
+	assert(list:is_at_bottom())
+	view._pack_confirm_layer._buttons[1].on_press()
+	assert(not view:has_secondary_view())
+
+	local picker = love.window.showFileDialog
+	love.window.showFileDialog = function()
+	end
+	manual.on_press()
+	coroutine.yield()
+	local fill = view.task_dialog._progress
+	local x = fill.pos.x
+	coroutine.yield()
+	assert(fill.pos.x ~= x and fill.size.x == fill.parent.size.x / 4)
+	view:keypressed("escape", false)
+	coroutine.yield()
+	assert(not view.task_dialog and not view:task_running())
+	love.window.showFileDialog = picker
+
 	local function install(file, action)
 		local prompted = false
 		selected = file
 		assert(not manual.hidden and manual.enabled)
 		manual.on_press()
 		assert(view._active_task and not manual.enabled)
+		assert(view.task_dialog._panel.children[1].text == manual._text)
 
 		while view._active_task do
 			if view._pack_confirm_layer then
 				prompted = true
-				local buttons = view._pack_confirm_layer._panel.children
-				buttons[action == "install" and #buttons - 1 or #buttons].on_press()
+				assert(view.task_dialog.hidden)
+				local buttons = view._pack_confirm_layer._buttons
+				buttons[action == "install" and 1 or 2].on_press()
 			end
 			coroutine.yield()
 		end
@@ -87,6 +126,33 @@ local checks = coroutine.create(function()
 	assert(install(nil))
 	assert(install("root.bin", "install"))
 	assert(view.local_by_entry.demo and not view.local_by_entry.demo.config.enabled)
+
+	assert(fs.write("plugins/demo/cover.png", "cover"))
+	view:_handle_upload_plugin({
+		config = {
+			entry = "demo",
+			name = "Demo",
+			branch = "dev"
+		}
+	})
+	local prompt = view._pack_confirm_layer
+	assert(#prompt._buttons == 3 and not view.task_dialog)
+	prompt._buttons[2].on_press()
+	assert(prompt._message.text:find("cover.png", 1, true))
+	local upload = view._upload_plugin
+	view._upload_plugin = function(self, plugin, cover)
+		assert(plugin.config.entry == "demo" and not cover)
+		self:_set_status("Uploading", 50)
+		coroutine.yield()
+		return true
+	end
+	prompt._buttons[2].on_press()
+	coroutine.yield()
+	fill = view.task_dialog._progress
+	assert(fill.pos.x == 0 and fill.size.x > 0 and fill.size.x <= fill.parent.size.x / 2)
+	coroutine.yield()
+	assert(view._task_result.ok and not view:has_secondary_view())
+	view._upload_plugin = upload
 
 	local config = paths.load_plugin_config("demo")
 	config.value = 42
@@ -115,6 +181,10 @@ local checks = coroutine.create(function()
 	assert(fs.read("plugins/demo/demo.lua") == "return {version = 2}")
 	assert(fs.read("plugins/demo/marker.txt") == "marker")
 	assert(not fs.getInfo("tmp/plugin_backup_demo"))
+	view:hide()
+	assert(#view._pack_confirm_layer._buttons == 3)
+	view:keypressed("escape", false)
+	assert(not view.hidden and not view:has_secondary_view())
 	assert(fs.write("passed", "ok"))
 	love.event.quit(0)
 end)

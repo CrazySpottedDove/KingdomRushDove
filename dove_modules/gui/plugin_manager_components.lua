@@ -1522,7 +1522,10 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 	local shown = math.min(#lines, 13)
 	local line_h, title_h, button_h = unit * 1.35, unit * 2.4, unit * 2.1
 	local input_h = opts.input_text and button_h + gap or 0
-	local panel_h = math.max(unit * 10, title_h + input_h + (shown + (#lines > shown and 1 or 0)) * line_h + button_h + gap * 3)
+	local fixed_h = title_h + input_h + button_h + gap * 3
+	local row_h = line_h + gap
+	local list_h = opts.list_count and math.min(opts.list_count * row_h, h - fixed_h - gap * 4) or 0
+	local panel_h = math.max(unit * 10, fixed_h + list_h + (shown + (#lines > shown and 1 or 0)) * line_h)
 	local panel = KView:new(V.v(panel_w, panel_h))
 
 	panel.pos = V.v((w - panel_w) / 2, (h - panel_h) / 2)
@@ -1551,6 +1554,7 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 	close_btn.hint = _("LAUNCHER_CLOSE")
 	close_btn.pos = V.v(panel_w - gap - close_size, (title_h - close_size) / 2)
 	close_btn.on_press = close
+	layer._close = close
 	panel:add_child(close_btn)
 
 	local content_x = gap * 1.6
@@ -1575,7 +1579,7 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 	end
 
 	for i = 1, shown + (#lines > shown and 1 or 0) do
-		local line = PluginLabel:new(V.v(content_w, line_h))
+		local line = PluginLabel:new(V.v(content_w, opts.progress and line_h * 2 or line_h))
 		line.pos = V.v(content_x, line_y)
 		line.font_name = "body"
 		line.font_size = unit * 0.72
@@ -1583,22 +1587,52 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 		line.vertical_align = "middle"
 		line.colors.text = theme and theme.text or {193, 194, 197, 255}
 		line.text = utf8_util.sanitize(lines[i] or string.format(_("PLUGIN_MGR_CONFIRM_MORE_LINES"), #lines))
-		line.fit_lines = 1
+		line.fit_lines = opts.progress and 2 or 1
 		line.fit_size = true
 		panel:add_child(line)
 		layer._message = line
-		line_y = line_y + line_h
+		line_y = line_y + line.size.y
 	end
 
-	local button_w = unit * 6.5
+	if opts.list_count then
+		local list = KScrollList:new(V.v(content_w, list_h))
+		list.pos = V.v(content_x, line_y)
+		list:set_scroller_size(gap, gap / 2)
+		list.scroll_amount = row_h
+		list.colors.scroller_background = panel.colors.background
+		list.colors.scroller_foreground = theme and theme.muted or {104, 110, 121, 255}
+		panel:add_child(list)
+		layer._list = list
+	elseif opts.progress then
+		local track = KView:new(V.v(content_w, gap))
+		track.pos = V.v(content_x, line_y + gap)
+		track.colors.background = theme and theme.well or {55, 58, 64, 255}
+		track.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, content_w, gap, gap / 2, gap / 2}
+		}
+		panel:add_child(track)
+
+		local fill = KView:new(V.v(content_w / 4, gap))
+		fill.colors.background = theme and theme.selected_border or {82, 165, 226, 255}
+		fill.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, fill.size.x, gap, gap / 2, gap / 2}
+		}
+		track:add_child(fill)
+		layer._progress = fill
+	end
+
 	local buttons = table.clone(opts.buttons)
 	buttons[#buttons + 1] = {
-		text = _("Cancel"),
+		text = opts.close_text or _("Cancel"),
 		on_press = close
 	}
+	local button_w = math.min(unit * 6.5, (content_w - (#buttons - 1) * gap) / #buttons)
 	local button_x = panel_w - content_x - #buttons * button_w - (#buttons - 1) * gap
 
-	for _, action in ipairs(buttons) do
+	layer._buttons = {}
+	for i, action in ipairs(buttons) do
 		local btn = PluginActionButton:new(action.text, V.v(button_w, button_h), theme)
 		btn.pos = V.v(button_x, panel_h - button_h - gap)
 		btn.border_color = theme and theme.border or {55, 58, 64, 255}
@@ -1607,6 +1641,7 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 			action.on_press(layer)
 		end
 		panel:add_child(btn)
+		layer._buttons[i] = btn
 		button_x = button_x + button_w + gap
 	end
 
