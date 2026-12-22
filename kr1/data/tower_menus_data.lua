@@ -4738,7 +4738,7 @@ return {
 		image = "kr4_special_icons_0061",
 		place = 5,
 		halo = "glow_ico_special",
-		sounds = {"ShaolinSkillBTaunt"},
+		sounds = {"ShaolinSkillCTaunt"},
 		tt_phrase = _("TOWER_SHAOLIN_LION_NOTE"),
 		tt_list = {{
 			tt_title = _("TOWER_SHAOLIN_LION_NAME_1"),
@@ -4760,7 +4760,7 @@ return {
 		image = "kr4_special_icons_0063",
 		place = 7,
 		halo = "glow_ico_special",
-		sounds = {"ShaolinSkillCTaunt"},
+		sounds = {"ShaolinSkillBTaunt"},
 		tt_phrase = _("TOWER_SHAOLIN_TOTAL_NOTE"),
 		tt_list = {{
 			tt_title = _("TOWER_SHAOLIN_TOTAL_NAME_1"),

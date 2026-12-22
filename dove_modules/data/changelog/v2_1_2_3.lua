@@ -35,4 +35,8 @@ return {{
 	date = "2026-12-22",
 	author = "CrazySpottedDove",
 	message = "feat: 使手动安装插件时有进度提示，避免安装较大的插件时误以为游戏卡死"
+}, {
+	date = "2026-12-22",
+	author = "CrazySpottedDove",
+	message = "fix: 修复少林寺两技能语音颠倒的问题"
 }}
