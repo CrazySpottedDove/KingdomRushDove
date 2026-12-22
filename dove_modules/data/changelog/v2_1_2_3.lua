@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-22",
 	author = "CrazySpottedDove",
 	message = "feat: 优化时间回溯UI"
+}, {
+	date = "2026-12-22",
+	author = "CrazySpottedDove",
+	message = "fix: 使插件无更改也可以上传插件封面"
 }}

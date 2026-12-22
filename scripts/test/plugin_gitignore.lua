@@ -44,6 +44,7 @@ local files = {
 	["other/local.txt"] = "keep",
 	["other/keep.log"] = "ignored",
 	["cover.png"] = "cover",
+	["COVER.PNG"] = "uppercase cover",
 	[".backup/source.lua"] = "backup",
 	["sub/cover.png"] = "nested cover",
 	["sub/.backup/source.lua"] = "nested backup"
@@ -95,9 +96,10 @@ love = {
 
 -- Exercise the real walker without loading the game's GUI dependencies.
 local source = assert(io.open("dove_modules/gui/plugin_manager_view.lua")):read("*a")
+local cover = assert(source:match("(local function is_cover_file.-)\nfunction PluginManagerView:_handle_upload_plugin"))
 local method = assert(source:match("(function PluginManagerView:_compute_dir_hashes.-)\nfunction PluginManagerView:_hash_check"))
 local view = {}
-local chunk = assert(loadstring(method))
+local chunk = assert(loadstring(cover .. method))
 setfenv(chunk, setmetatable({
 	PluginManagerView = view,
 	FS = FS,
@@ -123,6 +125,7 @@ end
 local unfiltered = view:_compute_dir_hashes("plugin").hashes
 assert(unfiltered["debug.log"], "download hashes must remain unfiltered")
 assert(not unfiltered["cover.png"], "root cover must always be excluded")
+assert(not unfiltered["COVER.PNG"], "case variants of the root cover must also be excluded")
 assert(not unfiltered[".backup/source.lua"], "root .backup must always be excluded")
 assert(unfiltered["sub/cover.png"], "built-in exclusions must be root-only")
 assert(unfiltered["sub/.backup/source.lua"], "built-in exclusions must be root-only")

@@ -32,6 +32,7 @@ local ROW_H = REF_H / 5
 local STORE_PAGE_SIZE = 20
 local COVER_CACHE_TTL = 30 * 24 * 60 * 60
 local COVER_MAX_BODY = 1024 * 1024
+local COVER_UPLOAD_LIMIT = 100 * 1024 * 1024
 local cover_worker
 
 -- 大插件走分块上传：避免单次请求体撞到反向代理/CDN 的 100 MB 限制，
@@ -785,6 +786,7 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.store_items = {}
 	self._store_page_cache = {}
 	self._cover_cache = {}
+	self._cover_revisions = {}
 	self._remote_entry_cache = {}
 	self._remote_lookup_done = false
 	self.remote_by_entry = self._remote_entry_cache
@@ -852,9 +854,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	}
 	self._developer_token = nil
 	self._developer_mode = false
-	self._upload_pending_data = nil
-	self._upload_pending_cover = nil
-	self._upload_pending_convert_master = false
 	self._my_plugins_only = false
 	self._show_covers = configer.plugin_manager_settings().show_covers ~= false
 
@@ -1304,47 +1303,11 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 	self._confirm_btn_w = cover_btn_w
 	self._cover_yes_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_UPLOAD_COVER"), V.v(cover_btn_w, task_btn_h), theme)
-	self._cover_yes_btn.on_press = function()
-		S:queue("GUIButtonCommon")
-
-		local plugin_data = self._upload_pending_data
-		local has_cover = self._upload_pending_cover ~= nil
-		local convert_master = self._upload_pending_convert_master
-
-		self:_reset_cover_prompt()
-
-		if plugin_data then
-			self:_start_task(_("PLUGIN_MGR_TASK_UPLOAD_PLUGIN"), function()
-				if convert_master then
-					local ok, err = self:_convert_plugin_branch_to_master(plugin_data)
-
-					if not ok then
-						return false, err
-					end
-				end
-
-				return self:_upload_plugin(plugin_data, has_cover)
-			end)
-		end
-	end
 	self._cover_yes_btn.hidden = true
 
 	self.task_dialog:add_child(self._cover_yes_btn)
 
 	self._cover_no_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SKIP_COVER"), V.v(cover_btn_w, task_btn_h), theme)
-	self._cover_no_btn.on_press = function()
-		S:queue("GUIButtonCommon")
-
-		local plugin_data = self._upload_pending_data
-
-		self:_reset_cover_prompt()
-
-		if plugin_data then
-			self:_start_task(_("PLUGIN_MGR_TASK_UPLOAD_PLUGIN"), function()
-				return self:_upload_plugin(plugin_data, false)
-			end)
-		end
-	end
 	self._cover_no_btn.hidden = true
 
 	self.task_dialog:add_child(self._cover_no_btn)
@@ -3700,13 +3663,14 @@ function PluginManagerView:_render_local_list()
 				}
 			end
 
+			local cover_revision = self._cover_revisions[cfg.entry]
 			card_opts[#card_opts + 1] = {
 				plugin_data = plugin_data,
 				cover_key = "local:" .. cfg.entry .. ":" .. utf8_util.sanitize(cfg.version),
 				cover_entry = cfg.entry,
-				cover_url = (not remote or remote.has_cover) and self:_cover_url(cfg.entry) or nil,
-				cover_version = remote and remote.version,
-				cover_disk_only = not remote,
+				cover_url = (cover_revision or not remote or remote.has_cover) and self:_cover_url(cfg.entry) or nil,
+				cover_version = cover_revision or remote and remote.version,
+				cover_disk_only = not (remote or cover_revision),
 				title = cfg.name,
 				version = "v" .. utf8_util.sanitize(cfg.version),
 				package_size = package_size and format_bytes(package_size) or nil,
@@ -3861,8 +3825,8 @@ function PluginManagerView:_render_store_list()
 		local package_size = item.package_sizes and get_package_size(item.package_sizes, platform)
 		local row_opts = {
 			title = item.name or item.entry,
-			cover_url = item.has_cover and self:_cover_url(item.entry) or nil,
-			cover_version = item.version,
+			cover_url = (item.has_cover or self._cover_revisions[item.entry]) and self:_cover_url(item.entry) or nil,
+			cover_version = self._cover_revisions[item.entry] or item.version,
 			version = "v" .. utf8_util.sanitize(item.version),
 			package_size = package_size and format_bytes(package_size) or nil,
 			meta = utf8_util.sanitize(item.by) .. release_tag,
@@ -4447,16 +4411,12 @@ function PluginManagerView:update(dt)
 end
 
 function PluginManagerView:_reset_cover_prompt()
-	self._upload_pending_data = nil
-	self._upload_pending_cover = nil
-	self._upload_pending_convert_master = false
+	self._cover_yes_btn.on_press = nil
+	self._cover_no_btn.on_press = nil
 	self._cover_yes_btn.hidden = true
 	self._cover_no_btn.hidden = true
 	self._confirm_cancel_btn.hidden = true
 	self.task_cancel_btn.hidden = false
-
-	self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_COVER"))
-	self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_SKIP_COVER"))
 end
 
 function PluginManagerView:_show_local_plugin_detail(plugin_data)
@@ -4536,59 +4496,94 @@ function PluginManagerView:_show_store_plugin_detail(item)
 	end)
 end
 
+local function is_cover_file(name)
+	return name:lower():match("^cover%..+") ~= nil
+end
+
 function PluginManagerView:_handle_upload_plugin(plugin_data)
-	local is_dev = (plugin_data.config.branch or "master") == "dev"
-	local cover_name = nil
-	local items = FS.getDirectoryItems(plugin_paths.plugin_dir(plugin_data.config.entry)) or {}
+	local dir = plugin_paths.plugin_dir(plugin_data.config.entry)
+	local cover_rules = {}
 
-	for _, name in ipairs(items) do
-		if name:lower():match("^cover%.") then
+	if FS.getInfo(dir .. "/.gitignore", "file") then
+		gitignore.append(cover_rules, assert(FS.read(dir .. "/.gitignore")), "")
+	end
+
+	local cover_name, cover_size
+
+	for _, name in ipairs(FS.getDirectoryItems(dir)) do
+		local info = is_cover_file(name) and FS.getInfo(dir .. "/" .. name, "file")
+
+		if info and not gitignore.ignored(cover_rules, name, false) then
 			cover_name = name
-
+			cover_size = info.size
 			break
 		end
 	end
 
-	self._upload_pending_data = plugin_data
-	self._upload_pending_cover = cover_name
-	-- dev 插件默认走「转为 master 并上传」，用户也可选择继续以 dev 上传
-	self._upload_pending_convert_master = is_dev
+	local choosing_branch = plugin_data.config.branch == "dev"
+	local convert_master = false
+
+	local function prompt_cover()
+		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_COVER_FOUND"), utf8_util.sanitize(cover_name))
+		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_COVER"))
+		self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_SKIP_COVER"))
+	end
+
+	local function confirm(yes)
+		if choosing_branch then
+			convert_master = yes
+			choosing_branch = false
+
+			if cover_name then
+				prompt_cover()
+				return
+			end
+		elseif not yes then
+			cover_name = nil
+		end
+
+		self:_reset_cover_prompt()
+		self:_start_task(_("PLUGIN_MGR_TASK_UPLOAD_PLUGIN"), function()
+			if cover_name and cover_size > COVER_UPLOAD_LIMIT then
+				return false, _("PLUGIN_MGR_ERR_COVER_TOO_LARGE")
+			end
+
+			if convert_master then
+				local ok, err = self:_convert_plugin_branch_to_master(plugin_data)
+
+				if not ok then
+					return false, err
+				end
+			end
+
+			return self:_upload_plugin(plugin_data, cover_name)
+		end)
+	end
+
+	self._cover_yes_btn.on_press = function()
+		confirm(true)
+	end
+	self._cover_no_btn.on_press = function()
+		confirm(false)
+	end
 	self.task_dialog.hidden = false
 	self.task_cancel_btn.hidden = true
 	self._confirm_cancel_btn.hidden = false
+	self._cover_yes_btn.hidden = false
+	self._cover_no_btn.hidden = not choosing_branch and not cover_name
 	self.progress_fill.shape.args[4] = 0
 	self.progress_fill.size = V.v(0, self.progress_fill.size.y)
+	self.task_title_lbl.text = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN")
 
-	if is_dev then
-		self.task_title_lbl.text = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN")
+	if choosing_branch then
 		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_DEV"), utf8_util.sanitize(plugin_data.config.name))
-
 		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_AS_MASTER"))
-
-		self._cover_yes_btn.hidden = false
-
 		self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_AS_DEV"))
-
-		self._cover_no_btn.hidden = false
 	elseif cover_name then
-		self.task_title_lbl.text = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN")
-		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_COVER_FOUND"), utf8_util.sanitize(cover_name))
-
-		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_COVER"))
-
-		self._cover_yes_btn.hidden = false
-
-		self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_SKIP_COVER"))
-
-		self._cover_no_btn.hidden = false
+		prompt_cover()
 	else
-		self.task_title_lbl.text = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN")
 		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_PLUGIN"), utf8_util.sanitize(plugin_data.config.name))
-
 		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_CONFIRM_UPLOAD"))
-
-		self._cover_yes_btn.hidden = false
-		self._cover_no_btn.hidden = true
 	end
 
 	local visible = {}
@@ -4672,7 +4667,7 @@ function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitigno
 	local rules = {}
 
 	-- 插件根目录下始终排除的条目，与 .gitignore 共用同一套匹配逻辑
-	gitignore.append(rules, "/.git\n/.backup\n/.tmp\n/cover.*", "")
+	gitignore.append(rules, "/.git\n/.backup\n/.tmp", "")
 
 	local function walk(path, prefix)
 		local rule_count = #rules
@@ -4692,7 +4687,7 @@ function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitigno
 			local rel_path = (prefix ~= "" and prefix .. "/" .. name) or name
 			local info = FS.getInfo(full_path)
 
-			if info and not gitignore.ignored(rules, rel_path, info.type == "directory") then
+			if info and not (prefix == "" and is_cover_file(name)) and not gitignore.ignored(rules, rel_path, info.type == "directory") then
 				if info.type == "directory" then
 					walk(full_path, rel_path)
 				elseif info.type == "file" then
@@ -4998,7 +4993,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 	return resp, err
 end
 
-function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, deleted, upload_cover, changed_bytes)
+function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, deleted, changed_bytes)
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PATCH_PREPARING"), entry, #changed, (changed_bytes or 0) / 1048576), 25)
 
 	local tmp = "tmp/plugin_patch/" .. entry
@@ -5140,7 +5135,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 	return true, nil, false
 end
 
-function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
+function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 	if not self._developer_token then
 		local ok, err = self:_developer_login()
 
@@ -5153,37 +5148,38 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 	local version = plugin_data.config.version
 	local target_branch = plugin_data.config.branch or "master"
 
-	-- 上传成功后远端内容即与本地一致：同步刷新远端缓存版本，
-	-- 否则本行会继续命中「含未上传更新」的高亮与置顶。
-	local function mark_remote_synced()
+	local function finish_upload(status)
 		local cached = self._remote_entry_cache[entry]
 
 		if cached then
 			cached.version = version
 		end
-	end
 
-	local cover_data = nil
-	local cover_ext = nil
+		if cover_name then
+			local ok, err = self:_upload_cover(entry, cover_name)
 
-	if upload_cover then
-		local cover_rules = {}
-		local ignore_path = plugin_paths.plugin_dir(entry) .. "/.gitignore"
-
-		if FS.getInfo(ignore_path, "file") then
-			gitignore.append(cover_rules, assert(FS.read(ignore_path)), "")
-		end
-
-		local items = FS.getDirectoryItems(plugin_paths.plugin_dir(plugin_data.config.entry)) or {}
-
-		for _, name in ipairs(items) do
-			if name:lower():match("^cover%.") and not gitignore.ignored(cover_rules, name, false) then
-				cover_data = FS.read(plugin_paths.plugin_dir(plugin_data.config.entry) .. "/" .. name)
-				cover_ext = name:match("%.([^%.]+)$")
-
-				break
+			if not ok then
+				return false, err
 			end
+
+			if cached then
+				cached.has_cover = true
+			end
+
+			self._cover_revisions[entry] = love.timer.getTime()
+			local key = "local:" .. entry .. ":" .. utf8_util.sanitize(version)
+			local image = self._cover_cache[key]
+
+			if image then
+				image:release()
+			end
+
+			self._cover_cache[key] = nil
 		end
+
+		self:_refresh_local_view(string.format(_(status), entry), entry)
+
+		return true, nil
 	end
 
 	-- 计算本地文件哈希
@@ -5248,6 +5244,16 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 		end
 
 		local deleted = hash_resp.deleted
+
+		if #changed == 0 and #deleted == 0 then
+			if cover_name then
+				return finish_upload("PLUGIN_MGR_STATUS_COVER_UPLOADED")
+			end
+
+			print(_("PLUGIN_MGR_LOG_NO_CHANGES"))
+			return finish_upload("PLUGIN_MGR_STATUS_NO_CHANGES")
+		end
+
 		local changed_bytes = 0
 
 		for _, p in ipairs(changed) do
@@ -5262,31 +5268,11 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_DELTA_DECIDED"), #changed, #deleted, entry), 20)
 		end
 
-		if #changed == 0 and #deleted == 0 then
-			print(_("PLUGIN_MGR_LOG_NO_CHANGES"))
-			mark_remote_synced()
-			self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_NO_CHANGES"), entry), plugin_data.config.entry)
-
-			return true, nil
-		end
-
 		if not use_full and #changed > 0 then
-			local ok_patch, err_patch, accepted = self:_upload_patch(plugin_data, entry, version, changed, deleted, upload_cover, changed_bytes)
+			local ok_patch, err_patch, accepted = self:_upload_patch(plugin_data, entry, version, changed, deleted, changed_bytes)
 
 			if ok_patch then
-				if cover_data and cover_ext then
-					self:_upload_cover(entry, cover_data, cover_ext)
-				end
-
-				mark_remote_synced()
-
-				if accepted then
-					self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED"), entry), plugin_data.config.entry)
-				else
-					self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_DELTA_UPLOAD_SUCCESS"), entry), plugin_data.config.entry)
-				end
-
-				return true, nil
+				return finish_upload(accepted and "PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED" or "PLUGIN_MGR_STATUS_DELTA_UPLOAD_SUCCESS")
 			end
 
 			if err_patch == "cancelled" then
@@ -5311,14 +5297,7 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 				if verify_ok and verify_resp and type(verify_resp.changed) == "table" and #verify_resp.changed == 0 and type(verify_resp.deleted) == "table" and #verify_resp.deleted == 0 then
 					log.info(_("PLUGIN_MGR_LOG_DELTA_UPLOAD_CONFIRMED"), entry)
 
-					if cover_data and cover_ext then
-						self:_upload_cover(entry, cover_data, cover_ext)
-					end
-
-					mark_remote_synced()
-					self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_DELTA_UPLOAD_SUCCESS"), entry), plugin_data.config.entry)
-
-					return true, nil
+					return finish_upload("PLUGIN_MGR_STATUS_DELTA_UPLOAD_SUCCESS")
 				end
 
 				log.error(_("PLUGIN_MGR_LOG_DELTA_UPLOAD_FAILED"), err_text)
@@ -5381,7 +5360,7 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 	end
 
 	-- 新插件的封面接口要求插件记录已存在；带封面时先用同步模式，保证封面能随本次上传生效
-	local async_upload = hash_code ~= 404 or not (cover_data and cover_ext)
+	local async_upload = hash_code ~= 404 or not cover_name
 	local upload_headers = {
 		["Authorization"] = "Bearer " .. self._developer_token,
 		["Content-Type"] = "application/octet-stream",
@@ -5450,30 +5429,29 @@ function PluginManagerView:_upload_plugin(plugin_data, upload_cover)
 
 	self:_set_status(_(accepted and "PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED" or "PLUGIN_MGR_STATUS_PLUGIN_UPLOADED"), 80)
 
-	if cover_data and cover_ext then
-		self:_upload_cover(entry, cover_data, cover_ext)
-	end
-
-	mark_remote_synced()
-
-	if accepted then
-		self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED"), entry), plugin_data.config.entry)
-	else
-		self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_UPLOAD_SUCCESS"), entry), plugin_data.config.entry)
-	end
-
-	return true, nil
+	return finish_upload(accepted and "PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED" or "PLUGIN_MGR_STATUS_UPLOAD_SUCCESS")
 end
 
-function PluginManagerView:_upload_cover(entry, cover_data, cover_ext)
-	self:_set_transfer(entry, _("PLUGIN_MGR_STATUS_UPLOADING_COVER"), 0, #cover_data, 0, 90, true)
+function PluginManagerView:_upload_cover(entry, cover_name)
+	local cover_data, read_err = FS.read(plugin_paths.plugin_dir(entry) .. "/" .. cover_name, COVER_UPLOAD_LIMIT + 1)
+
+	if not cover_data then
+		return false, string.format(_("PLUGIN_MGR_ERR_COVER_UPLOAD"), read_err)
+	end
+
+	if #cover_data > COVER_UPLOAD_LIMIT then
+		return false, _("PLUGIN_MGR_ERR_COVER_TOO_LARGE")
+	end
 
 	local base = self:_select_store_base_url()
 
 	if not base then
-		return
+		return false, _("PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE")
 	end
 
+	self:_set_transfer(entry, _("PLUGIN_MGR_STATUS_UPLOADING_COVER"), 0, #cover_data, 0, 90, true)
+
+	local cover_ext = cover_name:lower():match("%.([^%.]+)$")
 	local mime = "application/octet-stream"
 
 	if cover_ext == "png" then
@@ -5493,13 +5471,21 @@ function PluginManagerView:_upload_cover(entry, cover_data, cover_ext)
 			["Content-Type"] = mime
 		},
 		data = cover_data
-	}, 30)
+	}, 600)
 
 	if err then
-		self:_refresh_local_view(string.format(_("PLUGIN_MGR_ERR_COVER_UPLOAD"), err), entry)
-	elseif tonumber(resp.code) ~= 200 then
-		self:_refresh_local_view(string.format(_("PLUGIN_MGR_ERR_COVER_UPLOAD_HTTP"), tostring(resp.code)), entry)
+		return false, string.format(_("PLUGIN_MGR_ERR_COVER_UPLOAD"), err)
 	end
+
+	if tonumber(resp.code) == 401 then
+		self._developer_token = nil
+	end
+
+	if tonumber(resp.code) ~= 200 then
+		return false, string.format(_("PLUGIN_MGR_ERR_COVER_UPLOAD_HTTP"), tostring(resp.code))
+	end
+
+	return true, nil
 end
 
 function PluginManagerView:_capture_state()
