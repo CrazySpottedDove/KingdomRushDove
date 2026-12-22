@@ -3126,6 +3126,7 @@ tt.main_script.insert = scripts.aura_apply_mod.insert
 tt.main_script.update = scripts.aura_apply_mod.update
 tt.aura.duration = -1
 tt.aura.mod = "mod_spider_sprint"
+tt.aura.vis_bans = F_FRIEND
 tt.aura.cycle_time = fts(10)
 tt.aura.allowed_templates = {"enemy_drider", "enemy_spider_tarantula", "enemy_spider_arachnomancer", "enemy_spider_son_of_mactans", "enemy_sword_spider", "enemy_webspitting_spider"}
 tt.editor.components = {"render"}

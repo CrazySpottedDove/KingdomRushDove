@@ -7555,7 +7555,7 @@ function PickView:on_down(button, x, y)
 				-- 点「可点的世界物件」（羊、特殊可点敌人…）：塔/英雄/可控单位那类点击只是选中，
 				-- 属于 UI，不进日志；只有这类物件的点击会被脚本消费、真的改变世界。
 				if not (e.tower or e.hero or e.controable or e.soldier) and e.template_name then
-					time_rewind:record_decision(RK.world_click, game_gui.game.store.tick_ts, e.template_name)
+					time_rewind:record_decision(RK.world_click, game_gui.game.store.tick_ts, e.id, e.template_name)
 				end
 
 				e.ui.clicked = true
