@@ -792,8 +792,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.remote_by_entry = self._remote_entry_cache
 	self.local_plugins = {}
 	self.local_by_entry = {}
-	self._progress_target = 0
-	self._progress_value = 0
 	self._status_text = _("PLUGIN_MGR_EMPTY_LOAD_HINT")
 	self._cancel_requested = false
 	self._active_task = nil
@@ -1223,103 +1221,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 
 		self:_start_store_refresh()
 	end
-	-- 任务进度对话框
-	self.task_dialog = KView:new(V.v(math.min(560, panel_w - 80), 150))
-	self.task_dialog.anchor = V.v(self.task_dialog.size.x / 2, self.task_dialog.size.y / 2)
-	self.task_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self.task_dialog.colors.background = theme and theme.panel or {22, 34, 49, 250}
-	self.task_dialog.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, self.task_dialog.size.x, self.task_dialog.size.y, 12, 12}
-	}
-	self.task_dialog.hidden = true
-
-	self.back:add_child(self.task_dialog)
-
-	self.task_title_lbl = PluginLabel:new(V.v(self.task_dialog.size.x - 24, 24))
-	self.task_title_lbl.font_name = "sans_bold"
-	self.task_title_lbl.font_size = 15 * rs
-	self.task_title_lbl.text_align = "left"
-	self.task_title_lbl.vertical_align = "middle"
-	self.task_title_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
-	self.task_title_lbl.text = _("PLUGIN_MGR_TASK_NETWORK_RUNNING")
-	self.task_title_lbl.pos = V.v(12, 10)
-
-	self.task_dialog:add_child(self.task_title_lbl)
-
-	self.task_status_lbl = PluginLabel:new(V.v(self.task_dialog.size.x - 24, 48))
-	self.task_status_lbl.font_name = "body"
-	self.task_status_lbl.font_size = 12 * rs
-	self.task_status_lbl.text_align = "left"
-	self.task_status_lbl.vertical_align = "top"
-	self.task_status_lbl.fit_lines = 2
-	self.task_status_lbl.fit_size = true
-	self.task_status_lbl.line_height = 1.2
-	self.task_status_lbl.colors.text = theme and theme.text or {182, 198, 215, 255}
-	self.task_status_lbl.text = self._status_text
-	self.task_status_lbl.pos = V.v(12, 36)
-
-	self.task_dialog:add_child(self.task_status_lbl)
-
-	self.progress_bg = KView:new(V.v(self.task_dialog.size.x - 24, 10))
-	self.progress_bg.colors.background = theme and theme.well or {42, 62, 82, 255}
-	self.progress_bg.pos = V.v(12, 90)
-	self.progress_bg.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, self.progress_bg.size.x, 10, 6, 6}
-	}
-
-	self.task_dialog:add_child(self.progress_bg)
-
-	self.progress_fill = KView:new(V.v(0, 10))
-	self.progress_fill.colors.background = theme and theme.selected_border or {82, 165, 226, 255}
-	self.progress_fill.pos = V.v(0, 0)
-	self.progress_fill.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, 0, 10, 6, 6}
-	}
-
-	self.progress_bg:add_child(self.progress_fill)
-
-	local task_btn_w = km.clamp(math.floor(110 * touch_scale + 0.5), 110, 150)
-	local task_btn_h = km.clamp(math.floor(28 * touch_scale + 0.5), 28, 34)
-
-	self._confirm_btn_h = task_btn_h
-	self.task_cancel_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_ABORT_REQUEST"), V.v(task_btn_w, task_btn_h), theme)
-	self.task_cancel_btn.pos = V.v(self.task_dialog.size.x - task_btn_w - 12, self.task_dialog.size.y - task_btn_h - 12)
-	self.task_cancel_btn.on_press = function()
-		self._cancel_requested = true
-
-		self:_set_status(_("PLUGIN_MGR_STATUS_ABORT_REQUESTED"), nil)
-	end
-
-	self.task_dialog:add_child(self.task_cancel_btn)
-
-	local cover_btn_gap = 10
-
-	self._confirm_btn_gap = cover_btn_gap
-
-	local cover_btn_w = math.floor(task_btn_w * 0.8)
-
-	self._confirm_btn_w = cover_btn_w
-	self._cover_yes_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_UPLOAD_COVER"), V.v(cover_btn_w, task_btn_h), theme)
-	self._cover_yes_btn.hidden = true
-
-	self.task_dialog:add_child(self._cover_yes_btn)
-
-	self._cover_no_btn = PluginActionButton:new(_("PLUGIN_MGR_BTN_SKIP_COVER"), V.v(cover_btn_w, task_btn_h), theme)
-	self._cover_no_btn.hidden = true
-
-	self.task_dialog:add_child(self._cover_no_btn)
-
-	self._confirm_cancel_btn = PluginActionButton:new(_("Cancel"), V.v(cover_btn_w, task_btn_h), theme)
-	self._confirm_cancel_btn.on_press = function()
-		S:queue("GUIButtonCommon")
-		self:_reset_cover_prompt()
-	end
-	self._confirm_cancel_btn.hidden = true
-
-	self.task_dialog:add_child(self._confirm_cancel_btn)
 
 	self.plugin_list = KScrollList:new(V.v(panel_w - search_x - inset, scroll_h))
 
@@ -1341,116 +1242,6 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 		self:apply()
 	end
 
-	-- 未保存修改确认对话框
-	-- 宽度 480 是给中文量的（提示行「已卸载或更新正在运行的插件，退出必须重启游戏：」约 466 单位），
-	-- 英文同义句约 673 单位会折行，这里放宽到 620（与删除分组确认弹层一致）再配合 fit_lines 兜底。
-	self._confirm_dialog = KView:new(V.v(math.min(620, panel_w - 120), 180))
-	self._confirm_dialog.anchor = V.v(self._confirm_dialog.size.x / 2, self._confirm_dialog.size.y / 2)
-	self._confirm_dialog.pos = V.v(panel_w / 2, panel_h / 2)
-	self._confirm_dialog.colors.background = theme and theme.panel or {37, 38, 43, 245}
-	self._confirm_dialog.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, self._confirm_dialog.size.x, self._confirm_dialog.size.y, 12, 12}
-	}
-	self._confirm_dialog.hidden = true
-
-	self.back:add_child(self._confirm_dialog)
-
-	local confirm_title = PluginLabel:new(V.v(self._confirm_dialog.size.x - 24, 28))
-
-	confirm_title.font_name = "h"
-	confirm_title.font_size = 15 * rs
-	confirm_title.text_align = "left"
-	confirm_title.vertical_align = "middle"
-	confirm_title.colors.text = theme and theme.title or {242, 247, 252, 255}
-	confirm_title.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE")
-	confirm_title.pos = V.v(12, 10)
-
-	self._confirm_dialog:add_child(confirm_title)
-
-	local confirm_hint = PluginLabel:new(V.v(self._confirm_dialog.size.x - 24, 28))
-
-	confirm_hint.font_name = "body"
-	confirm_hint.font_size = 12 * rs
-	confirm_hint.text_align = "left"
-	confirm_hint.vertical_align = "middle"
-	confirm_hint.colors.text = theme and theme.text or {193, 194, 197, 255}
-	confirm_hint.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
-	-- 提示文案会在 hide() 里按场景替换，长度随语言变化；fit_lines=1 保证任何译文都保持单行
-	-- （文本变化时 GGLabel:_fit_text 会按 _fitted_text 自动重新收缩字号）
-	confirm_hint.fit_lines = 1
-	confirm_hint.pos = V.v(12, 40)
-
-	self._confirm_dialog:add_child(confirm_hint)
-
-	self._confirm_hint = confirm_hint
-
-	local bw = 120
-	local bh = 30
-	local gap = 16
-	local row_y1 = self._confirm_dialog.size.y - bh * 2 - 16
-	local row_y2 = self._confirm_dialog.size.y - bh - 8
-
-	local function center_row(buttons)
-		local total_w = #buttons * bw + (#buttons - 1) * gap
-		local x = (self._confirm_dialog.size.x - total_w) / 2
-
-		for _, b in ipairs(buttons) do
-			local btn = PluginActionButton:new(b.text, V.v(bw, bh), theme)
-
-			btn.pos = V.v(x, b.y)
-			btn.on_press = function()
-				S:queue("GUIButtonCommon")
-				b.action()
-			end
-
-			self._confirm_dialog:add_child(btn)
-
-			x = x + bw + gap
-		end
-	end
-
-	center_row({{
-		text = _("PLUGIN_MGR_BTN_APPLY"),
-		y = row_y1,
-		action = function()
-			self._confirm_dialog.hidden = true
-
-			if self:apply() then
-				self:close()
-			end
-		end
-	}, {
-		text = _("PLUGIN_MGR_BTN_EXIT_DIRECTLY"),
-		y = row_y1,
-		action = function()
-			self._confirm_dialog.hidden = true
-
-			-- 卸载/更新了正在运行的插件：磁盘文件已改动，无论是否应用其余修改都必须重启
-			local needs_restart = self:_needs_restart()
-
-			-- 舍弃本次全部修改（含未应用的插件配置，配置不写盘）
-			self:_clear_pending_changes()
-
-			self._unsaved_changes = false
-
-			if needs_restart then
-				self._restart_required = true
-
-				self.on_restart()
-			else
-				self:close()
-			end
-		end
-	}})
-	center_row({{
-		text = _("Cancel"),
-		y = row_y2,
-		action = function()
-			self._confirm_dialog.hidden = true
-		end
-	}})
-	self.task_dialog:order_to_front()
 	self:_refresh_header_buttons()
 end
 
@@ -1566,8 +1357,6 @@ function PluginManagerView:_refresh_header_buttons()
 		self.page_lbl.text = string.format(_("PLUGIN_MGR_PAGE_X_OF_Y"), self.store_page, self.store_total_pages)
 	end
 
-	self.task_cancel_btn:set_enabled(task_running)
-
 	-- 整合包作用域隐藏单插件类按钮：一键更新全部 / 我的插件；本地分组视图显示“新建分组”
 	self.update_all_btn.hidden = in_packs
 	self.my_plugins_btn.hidden = not self._developer_mode or in_store or in_packs
@@ -1636,12 +1425,9 @@ function PluginManagerView:_set_status(text, progress)
 	self.hint_lbl.text = warning and _("PLUGIN_MGR_WARN_MASTER_SWITCH_OFF") or self._status_text
 	self.hint_lbl.colors.text = warning and (theme and theme.error or {255, 96, 96, 255}) or (theme and theme.muted or {144, 146, 150, 255})
 
-	if self.task_status_lbl then
-		self.task_status_lbl.text = self._status_text
-	end
-
-	if progress ~= nil then
-		self._progress_target = math.max(0, math.min(100, progress))
+	if self._active_task then
+		self.task_dialog._message.text = self._status_text
+		self._progress_target = math.max(0, math.min(100, progress or 0))
 	end
 end
 
@@ -1675,7 +1461,7 @@ function PluginManagerView:_set_transfer(name, phase, current, total, speed, pro
 		text = text .. "  …"
 	end
 
-	self:_set_status(text, transfer.indeterminate and nil or progress)
+	self:_set_status(text, transfer.indeterminate and 0 or progress)
 
 	if task then
 		task.transferred = transfer.current
@@ -1688,25 +1474,22 @@ function PluginManagerView:_set_transfer(name, phase, current, total, speed, pro
 end
 
 function PluginManagerView:_render_progress()
-	local value = self._progress_value
+	local fill = self.task_dialog._progress
+	local width = fill.parent.size.x
 	local target = self._progress_target
 
-	if value == target then
-		return
+	if target == 0 then
+		fill.size.x = width / 4
+		fill.pos.x = (width - fill.size.x) * (0.5 - 0.5 * math.cos(love.timer.getTime() * 4))
+		self._progress_value = 0
+	else
+		local value = self._progress_value + (target - self._progress_value) * 0.2
+		self._progress_value = math.abs(target - value) < 0.1 and target or value
+		fill.size.x = width * self._progress_value / 100
+		fill.pos.x = 0
 	end
 
-	value = value + (target - value) * 0.2
-
-	if math.abs(target - value) < 0.1 then
-		value = target
-	end
-
-	self._progress_value = value
-
-	local w = self.progress_bg.size.x * (value / 100)
-
-	self.progress_fill.shape.args[4] = w
-	self.progress_fill.size.x = w
+	fill.shape.args[4] = fill.size.x
 end
 
 function PluginManagerView:_request(url, options, timeout_sec, cancel_fn, on_tick, on_progress)
@@ -2234,7 +2017,7 @@ function PluginManagerView:_confirm_delete_plugin(entry, name)
 					end
 
 					return ok, err
-				end)
+				end, _("Cancel"))
 			end
 		}}
 	})
@@ -2608,6 +2391,13 @@ function PluginManagerView:_install_package(stage, item)
 		if not confirmed then
 			return false, "cancelled"
 		end
+
+		self:_set_status(string.format(_("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), entry), 0)
+		coroutine.yield()
+
+		if self._cancel_requested then
+			return false, "cancelled"
+		end
 	end
 
 	local cfg = read_install_config(dir .. "/config.lua")
@@ -2742,6 +2532,12 @@ function PluginManagerView:manual_install(path)
 			end
 		end
 
+		local status = _("PLUGIN_MGR_STATUS_CHECKING_ZIP")
+		if selected and not self._cancel_requested then
+			self:_set_status(status, 0)
+			coroutine.yield()
+		end
+
 		if not selected or self._cancel_requested then
 			self._cancel_requested = false
 			self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLED"), 0)
@@ -2750,20 +2546,15 @@ function PluginManagerView:manual_install(path)
 		end
 
 		local stage = "tmp/plugin_manual_stage"
-
 		if not remove_dir_recursive(stage) then
 			return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
 		end
 
-		local status = _("PLUGIN_MGR_STATUS_CHECKING_ZIP")
 		local last_yield = love.timer.getTime()
-
-		self:_set_status(status, 0)
-
 		local ok, err = plugin_file.extract(selected, stage, {
 			ignore_case = love.system.getOS() == "Windows",
 			on_progress = function(done, total)
-				if love.timer.getTime() - last_yield > 1 / 60 then
+				if not self._cancel_requested and love.timer.getTime() - last_yield > 1 / 60 then
 					self:_set_status(status, 100 * done / total)
 					coroutine.yield()
 
@@ -3102,88 +2893,34 @@ end
 ---@param items table 商店条目数组
 function PluginManagerView:_show_min_version_blocked_dialog(items)
 	local theme = self.theme
-	self:_hide_pack_confirm()
+	self:_show_pack_confirm({
+		title = _("PLUGIN_MGR_MIN_VERSION_TITLE"),
+		lines = {},
+		list_count = #items,
+		buttons = {},
+		close_text = _("BUTTON_CONFIRM")
+	})
 
-	local rs = GGLabel.static.ref_h / REF_H
-	local bw, bh = self.back.size.x, self.back.size.y
-	local layer = KView:new(V.v(bw, bh))
-
-	layer.colors.background = {0, 0, 0, 150}
-	-- 遮罩与插件管理器主面板同轮廓：圆角矩形，避免直角外露
-	layer.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, bw, bh, 20, 20}
-	}
-
-	self.back:add_child(layer)
-
-	self._pack_confirm_layer = layer
-
-	local pw = math.min(720, bw - 120)
-	local header_h = 46
-	local btn_h = 36
-	local row_h = 44
-	local row_gap = 6
-	local list_w = pw - 32
-	-- 列表高度随条目数增长，超过面板可用高度后交给 KScrollList 滚动
-	local max_list_h = math.max(row_h, bh - 80 - header_h - btn_h - 26)
-	local list_h = math.min(#items * (row_h + row_gap), max_list_h)
-	local ph = header_h + list_h + 16 + btn_h + 10
-	local panel = KView:new(V.v(pw, ph))
-
-	panel.colors.background = theme and theme.panel or {40, 29, 10, 250}
-	panel.anchor = V.v(pw / 2, ph / 2)
-	panel.pos = V.v(bw / 2, bh / 2)
-	panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, pw, ph, 14, 14}
-	}
-
-	layer:add_child(panel)
-
-	local title = PluginLabel:new(V.v(pw - 60, 30))
-
-	title.font_name = "h"
-	title.font_size = 15 * rs
-	title.text_align = "left"
-	title.vertical_align = "middle"
-	title.colors.text = theme and theme.title or {242, 247, 252, 255}
-	title.text = _("PLUGIN_MGR_MIN_VERSION_TITLE")
-	title.fit_lines = 1
-	title.fit_size = true
-	title.pos = V.v(16, 8)
-
-	panel:add_child(title)
-
-	local list = KScrollList:new(V.v(list_w, list_h))
-
+	local list = self._pack_confirm_layer._list
 	enable_row_culling(list)
 
-	list.pos = V.v(16, header_h)
-	list.colors.scroller_background = theme and theme.panel or {28, 40, 54, 200}
-	list.colors.scroller_foreground = theme and theme.muted or {68, 94, 121, 255}
-	list.scroller_width = 10
-	list.scroller_margin = 4
-	list.scroll_amount = 60
-
-	panel:add_child(list)
-
-	-- 行高比卡片高一个 row_gap：add_row 按 size.y 顺序堆叠，多出来的部分就是行间距
-	local card_w = list_w - list.scroller_width - 2 * list.scroller_margin
+	local gap = list.scroller_width
+	local row_h = list.scroll_amount - gap
+	local card_w = list.size.x - gap - 2 * list.scroller_margin
 
 	for _i, item in ipairs(items) do
-		local row = KView:new(V.v(card_w, row_h + row_gap))
+		local row = KView:new(V.v(card_w, list.scroll_amount))
 
 		row.colors.background = theme and theme.surface or {62, 48, 22, 220}
 		row.shape = {
 			name = "rectangle",
-			args = {"fill", 0, 0, card_w, row_h, 8, 8}
+			args = {"fill", 0, 0, card_w, row_h, gap / 2, gap / 2}
 		}
 
-		local lbl = PluginLabel:new(V.v(card_w - 24, row_h))
+		local lbl = PluginLabel:new(V.v(card_w - gap * 2, row_h))
 
 		lbl.font_name = "body"
-		lbl.font_size = 12 * rs
+		lbl.font_size = gap * 1.2
 		lbl.text_align = "left"
 		lbl.vertical_align = "middle"
 		-- 句子较长：固定一行，超宽时自动缩小字号，不截断插件名
@@ -3191,20 +2928,11 @@ function PluginManagerView:_show_min_version_blocked_dialog(items)
 		lbl.fit_size = true
 		lbl.colors.text = theme and theme.text or {235, 220, 185, 255}
 		lbl.text = string.format(_("PLUGIN_MGR_MIN_VERSION_BLOCKED"), utf8_util.sanitize(item.name or item.entry or "?"), utf8_util.sanitize(item.entry or "?"), utf8_util.sanitize(item.min_version or "?"))
-		lbl.pos = V.v(12, 0)
+		lbl.pos = V.v(gap, 0)
 
 		row:add_child(lbl)
 		list:add_row(row)
 	end
-
-	local ok_btn = PluginActionButton:new(_("BUTTON_CONFIRM"), V.v(112, btn_h), theme)
-
-	ok_btn.pos = V.v(pw - 16 - 112, ph - btn_h - 8)
-	ok_btn.on_press = function()
-		self:_hide_pack_confirm()
-	end
-
-	panel:add_child(ok_btn)
 end
 
 --- 把本帧收集到的被拒插件合成一个弹窗（由 update 每帧调用）
@@ -3540,11 +3268,20 @@ function PluginManagerView:_start_task(name, fn, cancel_label)
 	self._cancel_requested = false
 	self._task_result = nil
 
-	self.task_cancel_btn:set_text(cancel_label or _("PLUGIN_MGR_BTN_ABORT_REQUEST"))
+	self._progress_target = 0
+	self._progress_value = 0
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PROCESSING"), name), 0)
-	self.task_dialog:order_to_front()
+	self.task_dialog = components.confirm_dialog(self.back, self._controller, {
+		title = name,
+		lines = {self._status_text},
+		progress = true,
+		buttons = {},
+		close_text = cancel_label or _("PLUGIN_MGR_BTN_ABORT_REQUEST")
+	}, function()
+		self._cancel_requested = true
+		self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLING"), 0)
+	end, self.theme)
 
-	self.task_dialog.hidden = false
 	self._active_task = coroutine.create(function()
 		local ok, err = fn()
 
@@ -3922,7 +3659,6 @@ function PluginManagerView:show()
 	self:_capture_state()
 	self:_render_current_list()
 
-	self.task_dialog.hidden = true
 	self._sort_panel.hidden = true
 	self._local_filter_panel.hidden = true
 
@@ -3935,15 +3671,11 @@ function PluginManagerView:show()
 end
 
 function PluginManagerView:has_secondary_view()
-	if not self.task_dialog.hidden then
+	if self._active_task then
 		return true
 	end
 
 	if not self._sort_panel.hidden or not self._local_filter_panel.hidden then
-		return true
-	end
-
-	if self._confirm_dialog and not self._confirm_dialog.hidden then
 		return true
 	end
 
@@ -3972,7 +3704,7 @@ end
 
 function PluginManagerView:keypressed(key, isrepeat)
 	local window = self._controller
-	local root = self._pack_confirm_layer or window
+	local root = self._pack_confirm_layer or self.task_dialog or window
 
 	for i = #self.children, 1, -1 do
 		local child = self.children[i]
@@ -3985,16 +3717,14 @@ function PluginManagerView:keypressed(key, isrepeat)
 	end
 
 	if key == "escape" and not window.responder then
-		if self._confirm_dialog.hidden == false then
-			self._confirm_dialog.hidden = true
-		elseif not self._sort_panel.hidden then
+		if not self._sort_panel.hidden then
 			self._sort_panel.hidden = true
 		elseif not self._local_filter_panel.hidden then
 			self._local_filter_panel.hidden = true
 		elseif root == self._dl_view then
 			self:_toggle_dl_view()
-		elseif root == self._pack_confirm_layer then
-			self:_hide_pack_confirm()
+		elseif root == self._pack_confirm_layer or root == self.task_dialog then
+			root._close()
 		elseif root == self._group_editor_layer then
 			self:_hide_group_editor()
 		elseif root ~= window and root.hide then
@@ -4004,17 +3734,9 @@ function PluginManagerView:keypressed(key, isrepeat)
 		end
 
 		window:focus_view(nil)
-	elseif root == self._pack_confirm_layer and root._panel then
-		if root.accept_zip and key == "v" and love.keyboard.isDown("lctrl", "rctrl", "lgui", "rgui") then
-			root.accept_zip(love.system.getClipboardText())
-		end
-
-		return
+	elseif root == self._pack_confirm_layer and root.accept_zip and key == "v" and love.keyboard.isDown("lctrl", "rctrl", "lgui", "rgui") then
+		root.accept_zip(love.system.getClipboardText())
 	elseif not window:keypressed(key, isrepeat) and not window.responder and (key == "up" or key == "down" or key == "left" or key == "right") then
-		if not self._confirm_dialog.hidden then
-			root = self._confirm_dialog
-		end
-
 		if root == window then
 			self:_build_pending_card_rows(math.huge)
 		end
@@ -4092,10 +3814,6 @@ function PluginManagerView:close()
 		end
 	end
 
-	self:_reset_cover_prompt()
-
-	self._confirm_dialog.hidden = true
-
 	self:_clear_pending_changes()
 	self._controller:set_responder(nil)
 	self._controller:focus_view(nil)
@@ -4111,10 +3829,34 @@ function PluginManagerView:hide()
 	elseif self:_has_pending_changes() then
 		self:_blur_group_inputs()
 
-		self._confirm_hint.text = _(self:_needs_restart() and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "PLUGIN_MGR_CONFIRM_UNSAVED_HINT")
-		self._confirm_dialog.hidden = false
+		self:_show_pack_confirm({
+			title = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE"),
+			lines = {_(self:_needs_restart() and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "PLUGIN_MGR_CONFIRM_UNSAVED_HINT")},
+			buttons = {{
+				text = _("PLUGIN_MGR_BTN_APPLY"),
+				on_press = function()
+					self:_hide_pack_confirm()
+					if self:apply() then
+						self:close()
+					end
+				end
+			}, {
+				text = _("PLUGIN_MGR_BTN_EXIT_DIRECTLY"),
+				on_press = function()
+					self:_hide_pack_confirm()
+					local needs_restart = self:_needs_restart()
+					self:_clear_pending_changes()
+					self._unsaved_changes = false
 
-		self._confirm_dialog:order_to_front()
+					if needs_restart then
+						self._restart_required = true
+						self.on_restart()
+					else
+						self:close()
+					end
+				end
+			}}
+		})
 	elseif self._restart_required or self:_needs_restart() then
 		self.on_restart()
 	else
@@ -4359,39 +4101,32 @@ function PluginManagerView:update(dt)
 	self:_build_pending_card_rows(1)
 	-- 本帧被拒的插件统一汇总成一个弹窗（批量入口会在同一帧连续命中多个）
 	self:_flush_min_version_blocked()
-	self:_render_progress()
 	self:_update_dl_queue()
 
 	self._cover_scroll_moving = scroll_y ~= self.plugin_list.scroll_origin_y
 	self:_update_covers()
 
 	if not self._active_task then
-		if self._cover_yes_btn.hidden and self._cover_no_btn.hidden then
-			self.task_dialog.hidden = true
-		end
-
 		return
 	end
 
 	local ok, result = coroutine.resume(self._active_task)
 
-	if not ok then
-		self._active_task = nil
-		self._pack_op_entry = nil
-		self.task_dialog.hidden = true
-
-		self:_set_status(string.format(_("PLUGIN_MGR_ERR_OPERATION_FAILED"), tostring(result)), 0)
-		log.error("plugin manager task failed: %s", tostring(result))
-		self:_render_current_list()
-		self:_refresh_header_buttons()
-
+	if ok and coroutine.status(self._active_task) ~= "dead" then
+		self:_render_progress()
 		return
 	end
 
-	if coroutine.status(self._active_task) == "dead" then
-		self._active_task = nil
-		self._pack_op_entry = nil
-		self.task_dialog.hidden = true
+	self._active_task = nil
+	self._pack_op_entry = nil
+	self.task_dialog:remove_from_parent()
+	self.task_dialog = nil
+	self._controller:focus_view(nil)
+
+	if not ok then
+		self:_set_status(string.format(_("PLUGIN_MGR_ERR_OPERATION_FAILED"), tostring(result)), 0)
+		log.error("plugin manager task failed: %s", tostring(result))
+	else
 		self._task_result = result
 
 		if result and result.ok then
@@ -4401,22 +4136,11 @@ function PluginManagerView:update(dt)
 		else
 			self:_set_status(string.format(_("PLUGIN_MGR_ERR_OPERATION_FAILED"), tostring(result and result.err or "unknown")), 0)
 		end
-
-		self._cancel_requested = false
-
-		-- 任务终态：重绘列表，恢复任务期间被禁用的行内动作按钮
-		self:_render_current_list()
-		self:_refresh_header_buttons()
 	end
-end
 
-function PluginManagerView:_reset_cover_prompt()
-	self._cover_yes_btn.on_press = nil
-	self._cover_no_btn.on_press = nil
-	self._cover_yes_btn.hidden = true
-	self._cover_no_btn.hidden = true
-	self._confirm_cancel_btn.hidden = true
-	self.task_cancel_btn.hidden = false
+	self._cancel_requested = false
+	self:_render_current_list()
+	self:_refresh_header_buttons()
 end
 
 function PluginManagerView:_show_local_plugin_detail(plugin_data)
@@ -4523,26 +4247,23 @@ function PluginManagerView:_handle_upload_plugin(plugin_data)
 	local choosing_branch = plugin_data.config.branch == "dev"
 	local convert_master = false
 
-	local function prompt_cover()
-		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_COVER_FOUND"), utf8_util.sanitize(cover_name))
-		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_COVER"))
-		self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_SKIP_COVER"))
-	end
-
 	local function confirm(yes)
 		if choosing_branch then
 			convert_master = yes
 			choosing_branch = false
 
 			if cover_name then
-				prompt_cover()
+				local dialog = self._pack_confirm_layer
+				dialog._message.text = string.format(_("PLUGIN_MGR_CONFIRM_COVER_FOUND"), utf8_util.sanitize(cover_name))
+				dialog._buttons[1]:set_text(_("PLUGIN_MGR_BTN_UPLOAD_COVER"))
+				dialog._buttons[2]:set_text(_("PLUGIN_MGR_BTN_SKIP_COVER"))
 				return
 			end
 		elseif not yes then
 			cover_name = nil
 		end
 
-		self:_reset_cover_prompt()
+		self:_hide_pack_confirm()
 		self:_start_task(_("PLUGIN_MGR_TASK_UPLOAD_PLUGIN"), function()
 			if cover_name and cover_size > COVER_UPLOAD_LIMIT then
 				return false, _("PLUGIN_MGR_ERR_COVER_TOO_LARGE")
@@ -4560,53 +4281,40 @@ function PluginManagerView:_handle_upload_plugin(plugin_data)
 		end)
 	end
 
-	self._cover_yes_btn.on_press = function()
-		confirm(true)
-	end
-	self._cover_no_btn.on_press = function()
-		confirm(false)
-	end
-	self.task_dialog.hidden = false
-	self.task_cancel_btn.hidden = true
-	self._confirm_cancel_btn.hidden = false
-	self._cover_yes_btn.hidden = false
-	self._cover_no_btn.hidden = not choosing_branch and not cover_name
-	self.progress_fill.shape.args[4] = 0
-	self.progress_fill.size = V.v(0, self.progress_fill.size.y)
-	self.task_title_lbl.text = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN")
-
+	local message, yes, no
+	local name = utf8_util.sanitize(plugin_data.config.name)
 	if choosing_branch then
-		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_DEV"), utf8_util.sanitize(plugin_data.config.name))
-		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_AS_MASTER"))
-		self._cover_no_btn:set_text(_("PLUGIN_MGR_BTN_UPLOAD_AS_DEV"))
+		message = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_DEV"), name)
+		yes, no = _("PLUGIN_MGR_BTN_UPLOAD_AS_MASTER"), _("PLUGIN_MGR_BTN_UPLOAD_AS_DEV")
 	elseif cover_name then
-		prompt_cover()
+		message = string.format(_("PLUGIN_MGR_CONFIRM_COVER_FOUND"), utf8_util.sanitize(cover_name))
+		yes, no = _("PLUGIN_MGR_BTN_UPLOAD_COVER"), _("PLUGIN_MGR_BTN_SKIP_COVER")
 	else
-		self.task_status_lbl.text = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_PLUGIN"), utf8_util.sanitize(plugin_data.config.name))
-		self._cover_yes_btn:set_text(_("PLUGIN_MGR_BTN_CONFIRM_UPLOAD"))
+		message = string.format(_("PLUGIN_MGR_CONFIRM_UPLOAD_PLUGIN"), name)
+		yes = _("PLUGIN_MGR_BTN_CONFIRM_UPLOAD")
 	end
 
-	local visible = {}
+	local buttons = {{
+		text = yes,
+		on_press = function()
+			confirm(true)
+		end
+	}}
 
-	if not self._cover_yes_btn.hidden then
-		visible[#visible + 1] = self._cover_yes_btn
+	if no then
+		buttons[2] = {
+			text = no,
+			on_press = function()
+				confirm(false)
+			end
+		}
 	end
 
-	if not self._cover_no_btn.hidden then
-		visible[#visible + 1] = self._cover_no_btn
-	end
-
-	if not self._confirm_cancel_btn.hidden then
-		visible[#visible + 1] = self._confirm_cancel_btn
-	end
-
-	local total_w = #visible * self._confirm_btn_w + (#visible - 1) * self._confirm_btn_gap
-	local x = self.task_dialog.size.x - total_w - 12
-
-	for _, btn in ipairs(visible) do
-		btn.pos = V.v(x, self.task_dialog.size.y - self._confirm_btn_h - 12)
-		x = x + self._confirm_btn_w + self._confirm_btn_gap
-	end
+	self:_show_pack_confirm({
+		title = _("PLUGIN_MGR_TASK_UPLOAD_PLUGIN"),
+		lines = {message},
+		buttons = buttons
+	})
 end
 
 function PluginManagerView:_authenticate_store(base, username, password)

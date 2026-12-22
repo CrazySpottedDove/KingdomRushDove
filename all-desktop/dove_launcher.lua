@@ -550,103 +550,31 @@ end
 
 function screen:show_config_confirm()
 	if not self._config_confirm then
-		local unit = self.unit
-		local gap = self.gap
-		local sw = self.window.size.x
-		local layer = KView:new(V.v(sw, self.sh))
-
-		layer.colors.background = {0, 0, 0, 140}
-		local panel_w = math.min(unit * 30, sw - gap * 4)
-		local panel_h = unit * 10
-		local panel = KView:new(V.v(panel_w, panel_h))
-
-		panel.anchor = V.v(panel_w / 2, panel_h / 2)
-		panel.pos = V.v(sw / 2, self.sh / 2)
-		panel.colors.background = colors.panel
-		panel.shape = {
-			name = "rectangle",
-			args = {"fill", 0, 0, panel_w, panel_h, 10, 10}
-		}
-		layer:add_child(panel)
-
-		local title = PluginLabel:new(V.v(panel_w - gap * 2, unit * 2))
-
-		title.pos = V.v(gap, gap)
-		title.font_name = "sans_bold"
-		title.font_size = unit * 1.05
-		title.text_align = "left"
-		title.vertical_align = "middle"
-		title.colors.text = colors.title
-		title.text = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE")
-		panel:add_child(title)
-
-		local hint = PluginLabel:new(V.v(panel_w - gap * 2, unit * 2))
-
-		hint.pos = V.v(gap, gap + unit * 2)
-		hint.font_name = "body"
-		hint.font_size = unit * 0.85
-		hint.text_align = "left"
-		hint.vertical_align = "middle"
-		hint.colors.text = colors.text
-		hint.fit_lines = 1
-		panel:add_child(hint)
-
-		local button_w = unit * 6
-		local button_h = unit * 2
-		local button_y = panel_h - gap - button_h
-		local button_x = panel_w - gap - button_w
-
-		local function confirm_button(text, x, primary)
-			local theme = colors ~= default_colors and colors or nil
-			local btn = PluginActionButton:new(text, V.v(button_w, button_h), theme)
-
-			btn.pos = V.v(x, button_y)
-			btn._label.font_name = "sans"
-			btn.default_background = primary and colors.accent or colors.surface
-			btn.hover_background = colors.nav_hover
-			btn.border_color = colors.border
-			if theme then
-				btn.foreground = colors.title
-			end
-			btn:_refresh()
-			panel:add_child(btn)
-
-			return btn
-		end
-
-		local save_btn = confirm_button(_("PLUGIN_MGR_BTN_SAVE"), button_x, true)
-
-		save_btn.on_press = function()
-			self:finish_pending(true, true)
-		end
-
-		local discard_btn = confirm_button(_("PLUGIN_MGR_BTN_EXIT_DIRECTLY"), button_x - button_w - gap, false)
-
-		discard_btn.on_press = function()
-			self:finish_pending(false, true)
-		end
-
-		local cancel_btn = confirm_button(_("UPDATER_UI_CANCEL_BTN"), button_x - (button_w + gap) * 2, false)
-
-		cancel_btn.on_press = function()
+		self._config_confirm = components.confirm_dialog(self.window, self.window, {
+			title = _("PLUGIN_MGR_CONFIRM_UNSAVED_TITLE"),
+			lines = {""},
+			buttons = {{
+				text = _("PLUGIN_MGR_BTN_SAVE"),
+				on_press = function()
+					self:finish_pending(true, true)
+				end
+			}, {
+				text = _("PLUGIN_MGR_BTN_EXIT_DIRECTLY"),
+				on_press = function()
+					self:finish_pending(false, true)
+				end
+			}}
+		}, function()
 			self._config_confirm.hidden = true
 			self._pending_exit = nil
 			self._pending_page = nil
 			self.window:focus_view(nil)
-		end
-
-		self.window:add_child(layer)
-
-		self._config_confirm = layer
-		self._config_confirm._panel = panel
-		self._config_confirm._hint = hint
-	else
-		self._config_confirm._panel:order_to_front()
+		end, colors ~= default_colors and colors or nil)
 	end
 
 	local needs_restart = self._pending_exit == "play" and self.page == "plugins" and (self.plugin_manager._restart_required or self.plugin_manager:_needs_restart())
 
-	self._config_confirm._hint.text = _(needs_restart and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "LAUNCHER_CONFIG_UNSAVED_HINT")
+	self._config_confirm._message.text = _(needs_restart and "PLUGIN_MGR_CONFIRM_RESTART_HINT" or "LAUNCHER_CONFIG_UNSAVED_HINT")
 	self._config_confirm.hidden = false
 	self._config_confirm:order_to_front()
 	self.window:set_responder(nil)
@@ -2825,10 +2753,7 @@ function screen:keypressed(key, isrepeat)
 
 	if self._config_confirm and not self._config_confirm.hidden then
 		if key == "escape" and not isrepeat then
-			self._config_confirm.hidden = true
-			self._pending_exit = nil
-			self._pending_page = nil
-			self.window:focus_view(nil)
+			self._config_confirm._close()
 		elseif not self.window:keypressed(key, isrepeat) and (key == "left" or key == "right") then
 			local window = self.window
 
