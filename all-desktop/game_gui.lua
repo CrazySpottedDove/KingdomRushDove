@@ -859,7 +859,7 @@ function game_gui:wheelmoved(dx, dy)
 
 	-- 回溯面板打开时滚轮交给面板里的事件列表，并且吃掉它（不要透传给地图缩放）
 	if time_rewind.panel_open then
-		self.window:wheelmoved(dx, dy)
+		self.time_rewind_view:scroll(-dy)
 
 		return true
 	end
@@ -1831,7 +1831,7 @@ function game_gui.swap_tower(target_tower, source_tower)
 	end
 	target.ui.clicked = true
 
-	time_rewind:record_decision(RK.tower_swap, store.tick_ts, source.tower.holder_id, target.tower.holder_id)
+	time_rewind:record_decision(RK.tower_swap, store.tick_ts, source.tower.holder_id, target.tower.holder_id, source.template_name, target.template_name)
 	game_gui.swap_entity = nil
 	game_gui:deselect_entity()
 	source.ui.can_click = false
@@ -8868,7 +8868,7 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 		local holder_id = entity.tower.holder_id
 
 		if holder_id then
-			time_rewind:record_decision(RK.tower_upgrade, game_gui.game.store.tick_ts, holder_id, upgrade_to)
+			time_rewind:record_decision(RK.tower_upgrade, game_gui.game.store.tick_ts, holder_id, upgrade_to, entity.template_name, item.action)
 		end
 
 		signal.emit("tower-built")
@@ -8901,7 +8901,7 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 
 			if holder_id then
 				-- 记「升级后的等级 + 实际价钱」：重演照记录还原等级、照记录扣钱
-				time_rewind:record_decision(RK.tower_power_upgrade, game_gui.game.store.tick_ts, holder_id, item.action_arg, power.level, spent)
+				time_rewind:record_decision(RK.tower_power_upgrade, game_gui.game.store.tick_ts, holder_id, item.action_arg, power.level, spent, item.tt_list[1].tt_title)
 			end
 
 			game_gui.towertooltip:show(entity, item)
@@ -8920,7 +8920,7 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 		local holder_id = entity.tower.holder_id
 
 		if holder_id then
-			time_rewind:record_decision(RK.tower_sell, game_gui.game.store.tick_ts, holder_id)
+			time_rewind:record_decision(RK.tower_sell, game_gui.game.store.tick_ts, holder_id, entity.template_name)
 		end
 
 		game_gui:deselect_entity()
@@ -8985,7 +8985,7 @@ function TowerMenu:button_callback(button, item, entity, mouse_button, x, y)
 
 		if holder_id then
 			-- 记「算好的新模式」：本体在这里绕环，重演照记录写回同一个模式
-			time_rewind:record_decision(RK.tower_change_mode, game_gui.game.store.tick_ts, holder_id, item.action_arg, next_mode)
+			time_rewind:record_decision(RK.tower_change_mode, game_gui.game.store.tick_ts, holder_id, item.action_arg, next_mode, entity.template_name)
 		end
 
 		self:hide()

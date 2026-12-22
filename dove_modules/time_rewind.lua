@@ -262,7 +262,9 @@ local function rewind_update(game, dt)
 		-- 收尾再派发一次：用落点（而不是进入这一帧时）的游戏时钟，把最后一 tick 里到期的操作补上
 		replaying = true
 
-		dispatch_events(game, store.tick_ts)
+		if not time_rewind.before_action then
+			dispatch_events(game, store.tick_ts)
+		end
 
 		replaying = false
 
@@ -609,16 +611,20 @@ function time_rewind:keypressed(game, key, isrepeat)
 
 	local toggle_key = configer.keyset().time_rewind_toggle
 
-	if isrepeat then
-		return false
-	end
-
 	if self.panel_open then
 		if key == KEYPRESS_ESCAPE or key == toggle_key then
-			self:close(game.game_gui)
+			if not isrepeat then
+				self:close(game.game_gui)
+			end
+		else
+			game.game_gui.time_rewind_view:keypressed(key, isrepeat)
 		end
 
 		return true
+	end
+
+	if isrepeat then
+		return false
 	end
 
 	if key == toggle_key then
@@ -680,8 +686,6 @@ function time_rewind:toggle(game_gui)
 
 	view:order_to_front()
 
-	view.target_time = now_time
-	view.dragging = false
 	view:show()
 end
 
@@ -689,8 +693,7 @@ function time_rewind:close(game_gui, keep_hidden)
 	local view = game_gui.time_rewind_view
 
 	view:hide()
-	-- 关闭时作废进行中的拖动，否则淡出期间松手会再触发一次 start
-	view.dragging = false
+	view.pressed = nil
 
 	-- 放回被面板收起来的暂停菜单 / 结算界面。但要开始回溯时不能放：重建会把它们整个换掉，
 	-- 旧对象的 hidden 若停在「可见」，Esc 的分支就会照它直接回大地图（面板其实早就不在了）
@@ -724,7 +727,24 @@ local function rewind_sound_queue(sound_db, id, options)
 	end
 end
 
-function time_rewind:start(game, target_time)
+function time_rewind.resolve_time(target_time)
+	local lo, hi = 0, clock_count
+	while lo < hi do
+		local mid = floor((lo + hi) / 2)
+		local clock = clocks[floor(mid / clock_size) + 1]
+		if clock.tick_ts[mid % clock_size] < target_time then
+			lo = mid + 1
+		else
+			hi = mid
+		end
+	end
+	if target_time > 0 and lo < clock_count then
+		target_time = clocks[floor(lo / clock_size) + 1].tick_ts[lo % clock_size]
+	end
+	return target_time, lo
+end
+
+function time_rewind:start(game, target_time, before_action, pause_after)
 	local store = game.simulation.store
 
 	self.progress_view = game.game_gui.time_rewind_view
@@ -747,21 +767,9 @@ function time_rewind:start(game, target_time)
 	adaptive_fps.fps = 1 / TICK_LENGTH
 	adaptive_fps.tick_length = TICK_LENGTH
 
-	local lo, hi = 0, clock_count
-	while lo < hi do
-		local mid = floor((lo + hi) / 2)
-		local clock = clocks[floor(mid / clock_size) + 1]
-		if clock.tick_ts[mid % clock_size] < target_time then
-			lo = mid + 1
-		else
-			hi = mid
-		end
-	end
-	if target_time > 0 and lo < clock_count then
-		target_time = clocks[floor(lo / clock_size) + 1].tick_ts[lo % clock_size]
-	end
-	self.clock_cursor = lo
-	self.target_time = target_time
+	self.target_time, self.clock_cursor = self.resolve_time(target_time)
+	self.before_action = before_action
+	self.pause_after = pause_after
 	self.progress = 0
 	self.phase = PHASE_REBUILD
 	self.state = STATE_REBUILD
@@ -894,7 +902,6 @@ function time_rewind:finish(game)
 	-- 刻度由重演重建（见 REPLAY 入口），这里不再按目标时间截断
 	last_wave = store.wave_group_number
 
-	-- 回溯结束一律回到「进行中」：重演期间若真被谁按下了暂停，不能留到回溯之后
 	local pauseview = game.game_gui.pauseview
 
 	if pauseview and (not pauseview.hidden or S.paused) then
@@ -918,6 +925,9 @@ function time_rewind:finish(game)
 	end
 
 	game.game_gui:change_speed_factor(1)
+	if self.pause_after then
+		game.game_gui.pauseview:show()
+	end
 end
 
 return time_rewind
