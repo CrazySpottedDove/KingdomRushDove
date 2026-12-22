@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-21",
 	author = "CrazySpottedDove",
 	message = "perf: 优化部分网络传输性能"
+}, {
+	date = "2026-12-22",
+	author = "CrazySpottedDove",
+	message = "fix: 修正时间回溯的点击事件筛选条件，进一步提高时间回溯精确性"
 }}

@@ -1,7 +1,4 @@
 -- chunkname: @./dove_modules/time_rewind_kinds.lua
--- 本体的回溯决定登记表：一处放齐 apply / valid / label 与按自然键找回目标的查找。
--- 键一律用游戏自己的存档身份（塔 = tower.holder_id；英雄/可点物件 = 模板名 + 唯一性），
--- 不要用 entity.id —— 它按创建顺序发号，重演一遍就会错位。
 -- game_gui 只负责「什么时候记」：time_rewind.decision(RK.xxx, ...)。
 local time_rewind = require("dove_modules.time_rewind")
 local signal = require("lib.hump.signal")
@@ -16,8 +13,6 @@ local TU = require("all.tower_utils")
 require("i18n")
 
 -- ── 回溯决定：目标键与查找 ──────────────────────────────────────────
--- 决定的目标键一律用「游戏自己存档/恢复时用的身份」。塔用 tower.holder_id（关卡作者标的塔位），
--- 不能用 entity.id：它是 entity_db.last_id 单调计数器，按创建顺序发号，重演一遍就会错位。
 -- 必须声明在所有登记闭包之前：闭包体运行时才查名，声明在后的会静默解析成全局 nil。
 local function tower_by_holder_id(store, holder_id)
 	if holder_id == nil then
@@ -59,21 +54,6 @@ local function resolve_rally_unit(store, template_name, x, y)
 	end
 
 	return best, count
-end
-
--- 点「可点的世界物件」（羊、特殊可点敌人…）。这类点击真正改变世界，但目标本身是随机世界结果，
--- 所以键用 template_name 且要求同型**恰好一个**：不唯一就静默跳过，绝不把点击下到别的物件上。
-local function clickable_by_template(store, template_name)
-	local found, count = nil, 0
-
-	for _, e in pairs(store.entities_with_ui) do
-		if e.template_name == template_name and e.ui.can_click and not (e.tower or e.hero or e.controable) then
-			count = count + 1
-			found = e
-		end
-	end
-
-	return found, count
 end
 
 local KIND_TOWER_SWAP = time_rewind.register("tower_swap", {
@@ -252,17 +232,13 @@ local KIND_REINFORCE_RALLY = register_group_rally("reinforce_rally", true)
 
 -- 点可点的世界物件：apply 只把 ui.clicked 置回去，剩下交给原来那个脚本（羊被打掉之类）。
 local KIND_WORLD_CLICK = time_rewind.register("world_click", {
-	apply = function(game, template_name)
-		local e = clickable_by_template(game.simulation.store, template_name)
-
-		if e then
-			e.ui.clicked = true
-		end
+	apply = function(game, id)
+		game.simulation.store.entities[id].ui.clicked = true
 	end,
-	valid = function(game, template_name)
-		local _, count = clickable_by_template(game.simulation.store, template_name)
+	valid = function(game, id, template_name)
+		local e = game.simulation.store.entities[id]
 
-		return count == 1
+		return e and e.template_name == template_name and e.ui.can_click and not (e.tower or e.hero or e.controable or e.soldier)
 	end
 })
 -- ── 回溯决定：塔的升级 / 解封 ────────────────────────────────────────
