@@ -280,7 +280,7 @@ function zip.create_from_dir(source_dir, opts)
 			if step(idx, total_files, "compress", name) == false then
 				return nil, "cancelled"
 			end
-			local ok, comp_data = pcall(love.data.compress, "string", "deflate", data)
+			local ok, comp_data = pcall(love.data.compress, "string", "deflate", data, 9)
 			if not ok then
 				return nil, "文件压缩失败: " .. name
 			end
