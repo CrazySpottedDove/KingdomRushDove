@@ -54,5 +54,10 @@ return {
 		date = "2026-12-23",
 		author = "CrazySpottedDove",
 		message = "feat: 调整插件上传时的压缩等级为最高，减少网络传输"
+	},
+	{
+		date = "2026-12-23",
+		author = "CrazySpottedDove",
+		message = "fix: 修复日光塔在局内得到的范围增益buff无效的问题"
 	}
 }
