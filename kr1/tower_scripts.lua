@@ -3865,7 +3865,6 @@ scripts.tower_sunray = {
 		local charging = false
 		local sid_shooters = {7, 8, 9, 10}
 		local group_tower = "tower"
-		local range = this.attacks.range
 		local tw = this.tower
 		local sprites = this.render.sprites
 		local tpos = tpos(this)
@@ -3924,7 +3923,7 @@ scripts.tower_sunray = {
 					sprites[sid_shooters[i]].name = "idle"
 				end
 
-				local target = U.find_foremost_enemy_with_max_coverage_in_range_filter_off(tpos, range, nil, a.vis_flags, a.vis_bans, a.radius)
+				local target = U.find_foremost_enemy_with_max_coverage_in_range_filter_off(tpos, this.attacks.range, nil, a.vis_flags, a.vis_bans, a.radius)
 
 				-- 攻击
 				if not target then

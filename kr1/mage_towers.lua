@@ -731,7 +731,6 @@ tt.attacks.list[1].bullet = "ray_sunray"
 tt.attacks.list[1].cooldown = 13
 tt.attacks.list[1].radius = 45
 tt.attacks.list[1].bullet_start_offset = vec_2(0, 66.5)
-tt.attacks.list[1].range = 425
 tt.attacks.list[1].shoot_time = fts(3)
 tt.attacks.range = 425
 
