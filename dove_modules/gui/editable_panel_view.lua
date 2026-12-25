@@ -12,6 +12,7 @@ require("klove.kui")
 require("gg_views_custom")
 
 local v = V.v
+local G = love.graphics
 local FONT_SIZE_SCALE = IS_ANDROID and 1 or 0.85
 
 local function localized_text(text)
@@ -465,6 +466,214 @@ end
 -- =====================================================
 -- EditableGroup — 管理可编辑项的容器
 -- =====================================================
+local RangeItem = class("RangeItem", KView)
+
+function RangeItem:initialize(label, value, size, group, field, indent, description)
+	local h = size.y
+	KView.initialize(self, v(size.x, h * 1.45))
+	self.editable_group = group
+	self.min, self.max, self.step = field.min, field.max, field.step
+	self.unit = field.unit or ""
+	local theme = group.theme
+	local pad = ITEM_PAD_X + (indent or 0)
+	local value_w = math.min(size.x * 0.38, h * 3)
+	local font_size = h * 0.4 * FONT_SIZE_SCALE
+	self.key_label = GGLabel:new(v(size.x - pad - ITEM_PAD_X - value_w, h * 0.7))
+	self.key_label.pos = v(pad, 0)
+	self.key_label.text = label
+	self.key_label.text_align = "left"
+	self.value_label = GGLabel:new(v(value_w, h * 0.7))
+	self.value_label.pos = v(size.x - ITEM_PAD_X - value_w, 0)
+	self.value_label.text_align = "right"
+	for _, child in ipairs({self.key_label, self.value_label}) do
+		child.font_name = "body"
+		child.font_size = font_size
+		child.vertical_align = "middle"
+		child.fit_lines = 1
+		child.fit_size = true
+		child.colors.text = theme and theme.title or {220, 230, 245, 255}
+		child.propagate_on_down = true
+		child.propagate_on_up = true
+		child.propagate_on_touch_down = true
+		child.propagate_on_touch_up = true
+		child.propagate_on_touch_move = true
+		self:add_child(child)
+	end
+	self.radius = h * 0.16
+	self.bar_x = pad + self.radius
+	self.bar_width = math.max(1, size.x - ITEM_PAD_X - self.radius - self.bar_x)
+	self.bar_y = h * 1.04
+	self.track_color = theme and theme.well or {38, 43, 51, 255}
+	self.fill_color = theme and theme.accent or {36, 110, 175, 255}
+	self.knob_color = theme and theme.title or {210, 225, 240, 255}
+	self.value = math.max(self.min, math.min(self.max, value))
+	self.value_label.text = tostring(self.value) .. self.unit
+	self.value_label.colors.text = theme and theme.accent_text or {116, 192, 252, 255}
+	local background = theme and theme.surface or {37, 42, 51, 255}
+	local hover = theme and theme.nav_hover or {50, 65, 83, 255}
+	local selected = theme and theme.selected_hover or {44, 58, 75, 255}
+	self.value_label.colors.background = background
+	self.value_label.shape = {
+		name = "rectangle",
+		args = {"fill", 0, 0, value_w, h * 0.7, h * 0.1, h * 0.1}
+	}
+	self.value_label.text_align = "center"
+	self.value_label.on_enter = function(view)
+		if not self.editing then
+			view.colors.background = hover
+		end
+	end
+	self.value_label.on_exit = function(view)
+		if not self.editing then
+			view.colors.background = background
+		end
+	end
+	self.value_label.on_click = function(view, button, x, y, istouch, moved)
+		if button == 1 and not moved and not self.editing then
+			S:queue("GUIButtonCommon")
+			group:clear_focus()
+			self.editing = true
+			view.colors.background = selected
+			group.keyboard:order_to_front()
+			group.keyboard:open(self.value, function(value)
+				self.editing = nil
+				view.colors.background = background
+				if value ~= nil then
+					self:set_value(value)
+				end
+			end, {
+				title = label .. (self.unit ~= "" and " (" .. self.unit:gsub("^%s+", "") .. ")" or ""),
+				allow_negative = self.min < 0,
+				allow_decimal = not self.step or self.step % 1 ~= 0 or self.min % 1 ~= 0 or self.max % 1 ~= 0
+			})
+		end
+		return false
+	end
+	if description then
+		self.size.y = add_description(self, description, pad, self.size.y, size.x - pad - ITEM_PAD_X, font_size * 0.78, theme)
+	end
+end
+
+function RangeItem:_draw_self()
+	local r, g, b, a = G.getColor()
+	local radius, x, y = self.radius, self.bar_x, self.bar_y
+	local width = self.bar_width
+	local fill = (self.value - self.min) / (self.max - self.min) * width
+	local color = self.track_color
+	G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, a)
+	G.rectangle("fill", x, y - radius * 0.5, width, radius, radius * 0.5)
+	color = self.fill_color
+	G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, a)
+	if fill > 0 then
+		G.rectangle("fill", x, y - radius * 0.5, fill, radius, radius * 0.5)
+	end
+	color = self.knob_color
+	G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, a)
+	G.circle("fill", x + fill, y, radius)
+	G.setColor(r, g, b, a)
+end
+
+function RangeItem:set_from_x(x)
+	local ratio = math.max(0, math.min(1, (x - self.bar_x) / self.bar_width))
+	self:set_value(self.min + (self.max - self.min) * ratio)
+end
+
+function RangeItem:set_value(value)
+	if value >= self.max then
+		value = self.max
+	elseif value <= self.min then
+		value = self.min
+	elseif self.step then
+		value = self.min + math.floor((value - self.min) / self.step + 0.5) * self.step
+	end
+	value = math.max(self.min, math.min(self.max, tonumber(string.format("%.12g", value))))
+	if value ~= self.value then
+		self.value = value
+		self.value_label.text = tostring(value) .. self.unit
+		self.on_change_callback(nil, value)
+	end
+end
+
+function RangeItem:on_down(button, x, y)
+	if button ~= 1 or math.abs(y - self.bar_y) > self.radius * 2 then
+		return true
+	end
+	if not self.touch_id then
+		self.editable_group:clear_focus()
+		self.editable_group.list._target_y = nil
+		self.dragging = true
+		self:set_from_x(x)
+	end
+	return false
+end
+
+function RangeItem:on_up(button, x)
+	if button == 1 and self.dragging and not self.touch_id then
+		self:set_from_x(x)
+		self.dragging = nil
+		return false
+	end
+	return true
+end
+
+function RangeItem:on_touch_down(id, x, y)
+	if math.abs(y - self.bar_y) > self.radius * 2 or self.touch_id then
+		return true
+	end
+	self.editable_group:clear_focus()
+	self.editable_group.list._target_y = nil
+	self.dragging, self.touch_id = true, id
+	self:set_from_x(x)
+	return false
+end
+
+function RangeItem:on_touch_up(id, x)
+	if self.touch_id == id then
+		self:set_from_x(x)
+		self.dragging, self.touch_id = nil, nil
+		return false
+	end
+	return true
+end
+
+function RangeItem:on_touch_move(id, x)
+	if self.touch_id == id then
+		self:set_from_x(x)
+		return false
+	end
+	return true
+end
+
+function RangeItem:update(dt)
+	KView.update(self, dt)
+	if not self.dragging then
+		return
+	end
+	local window = self:get_window()
+	local x, y
+	if self.touch_id then
+		local active = false
+		for _, id in ipairs(love.touch.getTouches()) do
+			if id == self.touch_id then
+				active = true
+				x, y = love.touch.getPosition(id)
+				x, y = x - window.origin.x, y - window.origin.y
+				break
+			end
+		end
+		if not active then
+			self.dragging, self.touch_id = nil, nil
+			return
+		end
+	else
+		x, y = window:get_mouse_position()
+		if not love.mouse.isDown(1) then
+			self.dragging = nil
+		end
+	end
+	self:set_from_x(self:screen_to_view(x, y))
+end
+
 local EditableGroup = class("EditableGroup", KView)
 
 function EditableGroup:initialize(size, keyboard, controller, unit)
@@ -593,7 +802,11 @@ function EditableGroup:_collect_sections()
 					key = key,
 					label = localized_text(label) or tostring(key),
 					description = field.description and localized_text(field.description),
-					choices = field.choices
+					choices = field.choices,
+					min = field.min,
+					max = field.max,
+					step = type(field.step) == "number" and field.step > 0 and field.step or nil,
+					unit = field.unit
 				}
 				seen[key] = true
 			end
@@ -767,9 +980,14 @@ function EditableGroup:_render_list(sections)
 		return row
 	end
 
-	local function add_item(row, description, index, value, label)
+	local function add_item(row, description, index, value, label, field)
 		local indent = index and math.min(col_w * 0.04, item_h * 0.35)
-		local item = EditableItem:new(label, value, v(col_w, item_h), self.keyboard, self.controller, self, indent, description)
+		local item
+		if type(value) == "number" and type(field.min) == "number" and type(field.max) == "number" and field.min < field.max then
+			item = RangeItem:new(label, value, v(col_w, item_h), self, field, indent, description)
+		else
+			item = EditableItem:new(label, value, v(col_w, item_h), self.keyboard, self.controller, self, indent, description)
+		end
 		item.pos = v(0, item_y)
 		item.propagate_on_down = true
 		item.propagate_on_up = true
@@ -844,7 +1062,7 @@ function EditableGroup:_render_list(sections)
 						rendered = rendered + 1
 						local row = add_row(parent, x, y)
 						row.colors.background = rendered % 2 == 1 and (theme and theme.well or {30, 34, 41, 255}) or (theme and theme.panel or {27, 30, 35, 255})
-						local item = add_item(row, nil, index, element, "[" .. index .. "]")
+						local item = add_item(row, nil, index, element, "[" .. index .. "]", field)
 						if not theme then
 							item.key_label.colors.text = {180, 180, 180, 255}
 							item.key_label.colors.text_default = {180, 180, 180, 255}
@@ -854,6 +1072,7 @@ function EditableGroup:_render_list(sections)
 							self.data[key][index] = new_value
 							self:_notify_change(key)
 						end
+						self.data[key][index] = item.value
 						self.items[key .. "[" .. index .. "]"] = item
 						y = y + row.size.y
 					end
@@ -864,11 +1083,12 @@ function EditableGroup:_render_list(sections)
 				y = y + row.size.y
 			elseif type(value) ~= "table" then
 				local row = add_row(parent, x, y)
-				local item = add_item(row, field.description, nil, value, field.label)
+				local item = add_item(row, field.description, nil, value, field.label, field)
 				item.on_change_callback = function(_, new_value)
 					self.data[key] = new_value
 					self:_notify_change(key)
 				end
+				self.data[key] = item.value
 				self.items[key] = item
 				y = y + row.size.y
 			end
@@ -1072,7 +1292,7 @@ function EditablePanelView:initialize(sw, sh, title, keyboard, controller, defau
 	self:set_default_data(default_data)
 end
 
----设置配置项的标题、描述、候选项、顺序和分组。
+---设置配置项的标题、描述、候选项、顺序和分组；数值字段支持 min、max、step（可选）、unit（可选）。
 ---@param metadata table
 function EditablePanelView:set_config_ui(metadata)
 	self.data_group.config_ui = metadata

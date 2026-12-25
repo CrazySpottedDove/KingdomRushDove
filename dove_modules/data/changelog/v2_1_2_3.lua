@@ -59,5 +59,10 @@ return {
 		date = "2026-12-23",
 		author = "CrazySpottedDove",
 		message = "fix: 修复日光塔在局内得到的范围增益buff无效的问题"
+	},
+	{
+		date = "2026-12-25",
+		author = "CrazySpottedDove",
+		message = "feat: 添加edtiable_panel_view中的range_item，支持带上下界数值项"
 	}
 }
