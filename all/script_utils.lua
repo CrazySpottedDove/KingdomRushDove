@@ -3571,6 +3571,13 @@ function SU.y_enemy_death(store, this)
 		SU.show_blood_pool(this, terrain_type)
 		U.animation_start_default(this, this.unit.death_animation, nil, store.tick_ts, false)
 
+		for i = 1, #this.render.sprites do
+			local s = this.render.sprites[i]
+			if s.hide_during_death then
+				s.hidden = true
+			end
+		end
+
 		if can_spawn and this.death_spawns.delay then
 			U.y_wait_unconditional(store, this.death_spawns.delay)
 			SU.do_death_spawns(store, this)
