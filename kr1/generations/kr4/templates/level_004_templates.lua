@@ -1,7 +1,6 @@
 local E = require("entity_db")
 local P = require("path_db")
 local S = require("sound_db")
-local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 local km = require("lib.klua.macros")
@@ -11,9 +10,9 @@ local v = V.v
 local schedule = {
 	[GAME_MODE_CAMPAIGN] = {
 		{2, 8, "Bruiser2", 4, {{"bruiser", 1, 1}, {"bruiser", 1, 2}}},
-		{3, 7, "DK", 4, {{"warhammer", 1, 1}, {"warhammer", 1, 2}}},
-		{3, 8, "Kremling", 1, {{"bruiser", 1, 1}, {"bruiser", 1, 2}}},
-		{4, 8, "IJ", 4, {{"bruiser", 1, 1}, {"warhammer", 1, 2}}, false},
+		{3, 7, "DK", 4},
+		{3, 8, "Kremling", 1},
+		{4, 8, "IJ", 4, nil, false},
 		{5, 3, "Bruiser2Warhammer1", 4, {{"bruiser", 1, 1}, {"bruiser", 1, 2}, {"warhammer", 1, 3}}},
 		{8, 6, "Bruiser2Warhammer1", 4, {{"bruiser", 2, 1}, {"bruiser", 2, 2}, {"warhammer", 2, 3}}},
 		{8, 9, "Warhammer3", 4, {{"warhammer", 2, 1}, {"warhammer", 2, 3}, {"warhammer", 2, 2}}},
@@ -125,6 +124,18 @@ local fall_animations = {
 }
 local rider_node = 120
 
+-- 图集原始画布及车轮中心：行驶 168x130，坠毁 331x417。
+-- 坠毁帧本身已动画化完整落体；首帧车轮中心 (271,167)，
+-- 第15帧落地阴影中心 (76,340)。按原始图集的 ref_scale 换算世界坐标。
+local cart_ref_scale = 0.71111111111111
+local cart_contacts = {
+	side = v(81, 75),
+	up = v(84, 78),
+	down = v(87, 77)
+}
+local fall_start = v(271, 167)
+local fall_landing = v(76, 340)
+
 ---@param this table
 ---@param direction string
 ---@param timestamp number
@@ -135,6 +146,24 @@ local function animate_cart(this, direction, timestamp, loop, flip)
 		local name = "stage_kr4_004_cart" .. layer .. "_" .. direction .. this.cart
 		U.animation_start(this, name, flip, timestamp, loop, layer)
 	end
+end
+
+-- 保持两层图像共享同一锚点；镜像仅反转素材自身的飞行方向。
+local function start_cart_fall(this, direction, flip, moving_left, timestamp, screen_scale)
+	local scale = cart_ref_scale * screen_scale
+	local contact = cart_contacts[direction]
+	local offset_x = (contact.x - 84) * scale * (flip and -1 or 1)
+	local offset_y = (65 - contact.y) * scale
+	local fall_flip = not moving_left
+
+	for _, sprite in ipairs(this.render.sprites) do
+		sprite.anchor.x = fall_start.x / 331
+		sprite.anchor.y = 1 - fall_start.y / 417
+		sprite.offset.x, sprite.offset.y = offset_x, offset_y
+	end
+	animate_cart(this, "fall", timestamp, false, fall_flip)
+
+	return v(this.pos.x + offset_x + (fall_landing.x - fall_start.x) * scale * (fall_flip and -1 or 1), this.pos.y + offset_y + (fall_start.y - fall_landing.y) * scale)
 end
 
 ---@param template string
@@ -210,6 +239,7 @@ end
 tt.main_script.update = function(this, store)
 	local clicks = 0
 	local can_click = this.ui.can_click
+	local direction, flip, moving_left = "side", false, false
 	for _, sprite in ipairs(this.render.sprites) do
 		sprite.ts = store.tick_ts
 	end
@@ -220,6 +250,12 @@ tt.main_script.update = function(this, store)
 		if i == 9 then
 			this.ui.can_click = false
 			this.ui.clicked = nil
+			-- 彩蛋车不运送敌兵，不进入下方轨道或出兵流程。
+			if not this.riders then
+				S:queue("trolley_loopend_kr4_004")
+				simulation:queue_remove_entity(this)
+				return
+			end
 			for _, sprite in ipairs(this.render.sprites) do
 				sprite.hidden = true
 			end
@@ -231,10 +267,12 @@ tt.main_script.update = function(this, store)
 			this.pos.x, this.pos.y = to.x, to.y
 		else
 			local dx, dy = to.x - from.x, to.y - from.y
-			local direction = math.abs(dy) > math.abs(dx) * 0.55 and (dy > 0 and "up" or "down") or "side"
+			direction = math.abs(dy) > math.abs(dx) * 0.55 and (dy > 0 and "up" or "down") or "side"
+			moving_left = dx < 0
+			flip = moving_left
 			local duration = km.clamp(0.35, 1.35, V.len(dx, dy) / 210)
 			local started = store.tick_ts
-			animate_cart(this, direction, started, true, direction == "side" and dx < 0)
+			animate_cart(this, direction, started, true, flip)
 
 			while store.tick_ts - started < duration do
 				local fraction = (store.tick_ts - started) / duration
@@ -249,10 +287,9 @@ tt.main_script.update = function(this, store)
 						this.ui.can_click = false
 						S:queue("trolley_crash_kr4_004")
 						cart_effect("fx_kr4_004_trolley_explosion", this.pos.x, this.pos.y, store.tick_ts)
-						cart_effect("decal_kr4_004_trolley_explosion", this.pos.x, this.pos.y, store.tick_ts)
 						if fall_animations[this.cart] then
-							animate_cart(this, "fall", store.tick_ts, false, false)
-							U.y_wait(store, 0.45)
+							start_cart_fall(this, direction, flip, moving_left, store.tick_ts, store.screen_scale)
+							U.y_animation_wait(this, 1)
 						end
 						simulation:queue_remove_entity(this)
 						return
@@ -267,24 +304,9 @@ tt.main_script.update = function(this, store)
 
 	this.ui.can_click = false
 	this.ui.clicked = nil
-	local first = this.riders[1]
-	local target = P:node_pos(first[2], first[3], rider_node)
-	local landing = target.x > 500 and v(610, 248) or v(565, 252)
-	local from = rail[#rail]
-	local duration = 0.46
-	local apex = math.min(from.y, landing.y) - 45
-	local gravity = math.max(900, ((from.y + landing.y) * 0.5 - apex) / (0.125 * duration * duration))
-	local speed = SU.initial_parabola_speed(from, landing, duration, gravity)
-	local started = store.tick_ts
-
-	if fall_animations[this.cart] then
-		animate_cart(this, "fall", started, false, false)
-	end
-	while store.tick_ts - started < duration do
-		this.pos.x, this.pos.y = SU.position_in_parabola(store.tick_ts - started, from, speed, gravity)
-		coroutine.yield()
-	end
-	this.pos.x, this.pos.y = landing.x, landing.y
+	local landing = start_cart_fall(this, direction, flip, moving_left, store.tick_ts, store.screen_scale)
+	-- 第15帧出现落地烟尘；原生素材自带位移，不再叠加第二段抛物线。
+	U.y_wait(store, fts(15))
 	S:queue("trolley_loopend_kr4_004")
 
 	for _, rider in ipairs(this.riders) do
@@ -295,9 +317,7 @@ tt.main_script.update = function(this, store)
 		simulation:queue_insert_entity(enemy)
 	end
 
-	if fall_animations[this.cart] then
-		U.y_wait(store, 0.35)
-	end
+	U.y_animation_wait(this, 1)
 	simulation:queue_remove_entity(this)
 end
 

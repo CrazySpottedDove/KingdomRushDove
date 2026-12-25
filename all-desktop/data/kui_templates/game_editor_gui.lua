@@ -425,7 +425,7 @@ return {
 		class = "KView",
 		id = "grid",
 		pos = v(900, 100),
-		size = v(200, 450),
+		size = v(200, 550),
 		colors = {
 			background = {220, 220, 220, 255}
 		},
@@ -567,7 +567,7 @@ return {
 						prop_name = "grid_size",
 						class = "KEPropCoords",
 						id = "grid_size",
-						title = _("EDITOR_TPL_PROP_CELL_SIZE"),
+						title = _("EDITOR_TPL_PROP_GRID_SIZE"),
 						step = 2
 					}, {
 						prop_name = "grid_offset",
@@ -575,6 +575,70 @@ return {
 						id = "grid_offset",
 						title = _("EDITOR_TPL_PROP_OFFSET_PX"),
 						step = 16
+					}}
+				},
+				{
+					class = "KESep",
+					title = _("EDITOR_TPL_SEP_GRID_RANGE")
+				},
+				{
+					style = "horizontal",
+					class = "KELayout",
+					children = {{
+						id = "grid_left_dec",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_LEFT_DEC"),
+						size = v(88, 20)
+					}, {
+						id = "grid_left_inc",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_LEFT_INC"),
+						size = v(88, 20)
+					}}
+				},
+				{
+					style = "horizontal",
+					class = "KELayout",
+					children = {{
+						id = "grid_right_dec",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_RIGHT_DEC"),
+						size = v(88, 20)
+					}, {
+						id = "grid_right_inc",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_RIGHT_INC"),
+						size = v(88, 20)
+					}}
+				},
+				{
+					style = "horizontal",
+					class = "KELayout",
+					children = {{
+						id = "grid_down_dec",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_DOWN_DEC"),
+						size = v(88, 20)
+					}, {
+						id = "grid_down_inc",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_DOWN_INC"),
+						size = v(88, 20)
+					}}
+				},
+				{
+					style = "horizontal",
+					class = "KELayout",
+					children = {{
+						id = "grid_up_dec",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_UP_DEC"),
+						size = v(88, 20)
+					}, {
+						id = "grid_up_inc",
+						class = "KEButton",
+						title = _("EDITOR_TPL_BTN_GRID_UP_INC"),
+						size = v(88, 20)
 					}}
 				}
 			}

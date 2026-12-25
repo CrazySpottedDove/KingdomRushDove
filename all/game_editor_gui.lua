@@ -553,6 +553,20 @@ function gui:init(w, h, editor)
 	wid("grid_offset").on_change = function(this)
 		self:update_grid_prop(this)
 	end
+	for id, delta in pairs({
+		grid_left_dec = {-1, 0, 0, 0},
+		grid_left_inc = {1, 0, 0, 0},
+		grid_right_dec = {0, -1, 0, 0},
+		grid_right_inc = {0, 1, 0, 0},
+		grid_down_dec = {0, 0, -1, 0},
+		grid_down_inc = {0, 0, 1, 0},
+		grid_up_dec = {0, 0, 0, -1},
+		grid_up_inc = {0, 0, 0, 1}
+	}) do
+		wid(id).on_click = function()
+			self:grid_resize(delta[1], delta[2], delta[3], delta[4])
+		end
+	end
 	self:ensure_grid_layer_toggle_buttons()
 	self.tool_shortcuts.grid = {
 		["-"] = function()
@@ -1713,17 +1727,41 @@ function gui:grid_paint(wx, wy, btn)
 	self.editor.grid_dirty = true
 end
 
+function gui:grid_resize(dl, dr, dd, du)
+	local nw = GR.grid_w + dl + dr
+	local nh = GR.grid_h + dd + du
+
+	if nw < 1 or nh < 1 then
+		return
+	end
+
+	self.editor:undo_push_grid(false)
+	GR:resize_grid(dl, dr, dd, du)
+	self.editor.grid_dirty = true
+	self:update_grid_tool()
+end
+
 function gui:update_grid_prop(prop_view)
 	local prop_name = prop_view.prop_name
-	self.editor:undo_push_grid(false)
 
 	if prop_name == "grid_size" then
-		GR:set_grid_size(prop_view.value.x, prop_view.value.y)
+		local nw = math.floor(prop_view.value.x)
+		local nh = math.floor(prop_view.value.y)
+
+		if nw < 1 or nh < 1 then
+			self:update_grid_tool()
+			return
+		end
+
+		self.editor:undo_push_grid(false)
+		GR:set_grid_size(nw, nh)
 	elseif prop_name == "grid_offset" then
+		self.editor:undo_push_grid(false)
 		GR:set_grid_offset(prop_view.value.x, prop_view.value.y)
 	end
 
 	self.editor.grid_dirty = true
+	self:update_grid_tool()
 end
 
 function gui:ensure_grid_layer_toggle_buttons()

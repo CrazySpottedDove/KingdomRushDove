@@ -154,28 +154,70 @@ function grid_db:cell_pos(i, j)
 	return x, y
 end
 
-function grid_db:set_grid_size(nw, nh)
-	local dx = math.floor((nw - self.grid_w) * 0.5)
-	local dy = math.floor((nh - self.grid_h) * 0.5)
-	local og = self.grid
+--- 按四边增量调整网格范围并保持已有单元格的世界坐标不变。
+--- @param dl number 左侧增量（正数为向左扩展）
+--- @param dr number 右侧增量
+--- @param dd number 下侧增量（正数为向下扩展）
+--- @param du number 上侧增量
+--- @return boolean
+function grid_db:resize_grid(dl, dr, dd, du)
+	local nw = self.grid_w + dl + dr
+	local nh = self.grid_h + dd + du
+
+	if nw < 1 or nh < 1 then
+		return false
+	end
+
+	local old = self.grid
+	local old_w, old_h = self.grid_w, self.grid_h
 	local ng = {}
 
 	for i = 1, nw do
-		ng[i] = {}
+		local row = {}
+		local oi = i - dl
 
 		for j = 1, nh do
-			ng[i][j] = og[i - dx] and og[i - dx][j - dy] or TERRAIN_NONE
+			local oj = j - dd
+
+			if oi >= 1 and oi <= old_w and oj >= 1 and oj <= old_h then
+				row[j] = old[oi][oj]
+			else
+				row[j] = TERRAIN_NONE
+			end
 		end
+
+		ng[i] = row
 	end
 
 	self.grid = ng
-	self.grid_w = #self.grid
-	self.grid_h = #self.grid[1]
+	self.grid_w = nw
+	self.grid_h = nh
+	self.ox = self.ox - dl * self.cell_size
+	self.oy = self.oy - dd * self.cell_size
+	self.waypoints_cache = {}
+
+	return true
+end
+
+--- 调整网格尺寸，保留左下方原点锚定。
+--- @param nw number
+--- @param nh number
+--- @return boolean
+function grid_db:set_grid_size(nw, nh)
+	nw = math.floor(nw)
+	nh = math.floor(nh)
+
+	if nw < 1 or nh < 1 then
+		return false
+	end
+
+	return self:resize_grid(0, nw - self.grid_w, 0, nh - self.grid_h)
 end
 
 function grid_db:set_grid_offset(x, y)
 	self.ox = x
 	self.oy = y
+	self.waypoints_cache = {}
 end
 
 function grid_db:print_cell(type)

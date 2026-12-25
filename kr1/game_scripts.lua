@@ -51353,4 +51353,168 @@ function scripts.aura_twilight_tideshifter_storm.update(this, store, script)
 	simulation:queue_remove_entity(this)
 end
 
+scripts.enemy_repairable_machine = {}
+
+function scripts.enemy_repairable_machine.update(this, store)
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			local cont, blocker = SU.y_enemy_walk_until_blocked_off__ignore_soldiers__func__ranged(store, this)
+			if cont then
+				if blocker and SU.y_wait_for_blocker(store, this, blocker) then
+					while SU.can_melee_blocker(store, this, blocker) do
+						if not SU.y_enemy_melee_attacks(store, this, blocker) then
+							break
+						end
+						coroutine.yield()
+					end
+				end
+				coroutine.yield()
+			end
+		end
+	end
+
+	local h = this.health
+	local damage = h.last_damage_types or 0
+	if band(damage, bor(DAMAGE_EXPLOSION, DAMAGE_FX_EXPLODE, DAMAGE_DISINTEGRATE, DAMAGE_EAT, DAMAGE_NO_SPAWNS)) ~= 0 or (this.unit.can_explode and band(damage, bor(DAMAGE_INSTAKILL, DAMAGE_SHOT, DAMAGE_RUDE)) ~= 0 and band(damage, DAMAGE_FX_NOT_EXPLODE) == 0) then
+		SU.y_enemy_death(store, this)
+		return
+	end
+
+	local old_ignore_delete = h.ignore_delete_after
+	h.ignore_delete_after = true
+	local expires = h.death_ts + h.dead_lifetime
+	this.repairable_wreck = true
+	U.animation_start_default(this, this.repair_start_animation, nil, store.tick_ts, false)
+
+	while not this.repair_failed and (store.tick_ts < expires or this.being_repaired) do
+		if this.being_repaired then
+			local engineer = store.entities[this.being_repaired]
+			if not engineer or engineer.pending_removal or engineer.health.dead then
+				break
+			end
+		end
+		if this.render.sprites[1].name == this.repair_start_animation and U.animation_finished_default(this) then
+			U.animation_start_default(this, this.repair_loop_animation, nil, store.tick_ts, true)
+		end
+		coroutine.yield()
+	end
+
+	this.being_repaired, this.repairable_wreck = nil, nil
+	SU.y_enemy_death(store, this)
+	h.fading_after = store.tick_ts
+	h.ignore_delete_after = old_ignore_delete
+end
+
+scripts.fx_smokebeard_repair = {}
+
+function scripts.fx_smokebeard_repair.update(this, store)
+	local source, target = store.entities[this.source_id], store.entities[this.target_id]
+	local images = require("lib.klove.image_db")
+	local frame = images:s("smokebeard_engineer_ray_0001")
+	local width = frame.size[0] * frame.ref_scale
+	local source_scale = images:s("smokebeard_engineer_0100").ref_scale
+	local beam, hit = this.render.sprites[1], this.render.sprites[2]
+	beam.ts, hit.ts = store.tick_ts, store.tick_ts
+
+	while source and target and store.entities[source.id] == source and store.entities[target.id] == target and not source.pending_removal and not target.pending_removal and not source.health.dead and target.being_repaired == source.id do
+		local from, to = source.repair_source_offset_px, target.repair_hit_offset or target.unit.hit_offset
+		this.pos.x = source.pos.x + (source.render.sprites[1].flip_x and -from.x or from.x) * source_scale
+		this.pos.y = source.pos.y + from.y * source_scale
+		local dx, dy = target.pos.x + to.x - this.pos.x, target.pos.y + to.y - this.pos.y
+		beam.r = V.angleTo(dx, dy)
+		beam.scale.x = math.sqrt(dx * dx + dy * dy) / width
+		hit.offset.x, hit.offset.y = dx, dy
+		beam.hidden, hit.hidden = false, false
+		coroutine.yield()
+	end
+
+	simulation:queue_remove_entity(this)
+end
+
+scripts.enemy_smokebeard_engineer = {}
+
+---@param this table
+---@param store table
+function scripts.enemy_smokebeard_engineer.update(this, store)
+	local repair_ready_at = store.tick_ts
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			U.cleanup_blockers(store, this)
+			local blocker = store.entities[this.enemy.blockers[1]]
+			local target
+			if not blocker and store.tick_ts >= repair_ready_at and this.enemy.can_do_magic then
+				local nearest = math.huge
+				for _, candidate in pairs(store.entities) do
+					if candidate.repair_hp_factor and candidate.repairable_wreck and not candidate.being_repaired and not candidate.pending_removal and candidate.health.dead and U.is_inside_ellipse(candidate.pos, this.pos, this.repair_range) then
+						local distance = V.dist2(candidate.pos.x, candidate.pos.y, this.pos.x, this.pos.y)
+						if distance < nearest then
+							target, nearest = candidate, distance
+						end
+					end
+				end
+				if not target then
+					repair_ready_at = store.tick_ts + 0.2
+				end
+			end
+
+			if target then
+				target.being_repaired = this.id
+				local started = store.tick_ts
+				local _, flip = U.animation_name_facing_point(this, "repair", target.pos)
+				U.animation_start_default(this, "repair", flip, started, false)
+				S:queue("dwarves_smokebeard_repair")
+				repair_ready_at = started + 4
+				local ray
+
+				while store.entities[target.id] == target and not target.pending_removal and not this.health.dead and not this.unit.is_stunned and this.enemy.can_do_magic and #this.enemy.blockers == 0 and store.tick_ts - started < this.repair_duration do
+					if not ray and store.tick_ts >= started + fts(7) then
+						U.animation_start_default(this, "repairLoop", flip, store.tick_ts, true)
+						ray = E:create_entity("fx_smokebeard_repair")
+						ray.source_id, ray.target_id = this.id, target.id
+						simulation:queue_insert_entity(ray)
+					end
+					coroutine.yield()
+					U.cleanup_blockers(store, this)
+				end
+
+				if ray then
+					simulation:queue_remove_entity(ray)
+				end
+				if store.entities[target.id] == target and not target.pending_removal then
+					target.being_repaired, target.repairable_wreck = nil, nil
+					if store.tick_ts - started >= this.repair_duration and not this.health.dead and not this.unit.is_stunned and this.enemy.can_do_magic and #this.enemy.blockers == 0 then
+						local replacement = E:create_entity(target.template_name)
+						replacement.pos = V.vclone(target.pos)
+						replacement.nav_path.pi = target.nav_path.pi
+						replacement.nav_path.spi = target.nav_path.spi
+						replacement.nav_path.ni = target.nav_path.ni
+						replacement.nav_path.dir = target.nav_path.dir
+						replacement.motion.forced_waypoint = target.motion.forced_waypoint
+						replacement.health.hp_max = target.health.hp_max
+						replacement.health.hp = target.health.hp_max * target.repair_hp_factor
+						replacement.health.patched = true
+						simulation:queue_insert_entity(replacement)
+						simulation:queue_remove_entity(target)
+						U.y_animation_play_default(this, "repairEnd", flip, store.tick_ts)
+					else
+						target.repair_failed = true
+					end
+				end
+			elseif blocker then
+				if SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
+					SU.y_enemy_melee_attacks(store, this, blocker)
+				end
+				coroutine.yield()
+			else
+				SU.y_enemy_walk_step_default(store, this)
+			end
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
 return scripts

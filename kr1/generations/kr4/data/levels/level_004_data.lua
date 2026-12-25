@@ -293,13 +293,7 @@ return {
 			template = "decal_static"
 		}
 	},
-	level_mode_overrides = {{
-		locked_towers = {"tower_archer_3", "tower_barrack_3", "tower_engineer_3", "tower_mage_3"}
-	}, {
-		locked_towers = {"tower_archer_3", "tower_barrack_3", "tower_engineer_3", "tower_mage_3"}
-	}, {
-		locked_towers = {"tower_archer_3", "tower_barrack_3", "tower_engineer_3", "tower_mage_3"}
-	}},
+	level_mode_overrides = {{}, {}, {}},
 	invalid_path_ranges = {},
 	required_sounds = {"sounds_stage_kr4_004", "enemies_terrain_6"},
 	required_textures = {"go_stage_kr4_004", "go_stage_kr4_004_decor", "kr4_dwarven_empire"},

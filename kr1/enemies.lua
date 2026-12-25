@@ -16348,7 +16348,6 @@ AC(tt, "melee")
 tt.enemy.gold = 3
 tt.enemy.melee_slot = v(14, 0)
 tt.health.hp_max = 40
-tt.health.dead_lifetime = 9
 tt.health.armor = 0
 tt.health.magic_armor = 0
 tt.health_bar.offset = v(0, 32)
@@ -16372,6 +16371,7 @@ tt.render.sprites[2].animated = false
 tt.render.sprites[2].name = "clockwork_spider_shadow"
 tt.render.sprites[2].anchor = v(0.5, 0.2)
 tt.render.sprites[2].z = Z_DECALS + 1
+tt.render.sprites[2].hide_during_death = true
 tt.sound_events.death = "dwarves_mechadwarf_death"
 tt.ui.click_rect = r(-17, 0, 34, 20)
 
@@ -16391,10 +16391,14 @@ tt.unit.marker_offset = v(0, 0)
 tt.unit.mod_offset = v(0, 10)
 tt.unit.blood_color = BLOOD_NONE
 tt.main_script.insert = scripts.enemy_basic.insert
-tt.main_script.update = scripts.enemy_mixed.update
+tt.main_script.update = scripts.enemy_repairable_machine.update
+tt.repair_hp_factor = 0.75
+tt.repair_hit_offset = v(0, 10)
+tt.repair_start_animation = "overheatStart"
+tt.repair_loop_animation = "overheatLoop"
 tt.melee.attacks[1].cooldown = 1.2
-tt.melee.attacks[1].damage_max = 30
-tt.melee.attacks[1].damage_min = 20
+tt.melee.attacks[1].damage_max = 10
+tt.melee.attacks[1].damage_min = 6
 tt.melee.attacks[1].hit_time = 0.13
 tt.melee.attacks[1].hit_times = {0.13, 0.33, 0.53}
 tt.motion.max_speed = 39
@@ -16424,6 +16428,7 @@ tt.render.sprites[2].animated = false
 tt.render.sprites[2].name = "dwarf_flyer_shadow"
 tt.render.sprites[2].anchor = v(0.5, 0.037)
 tt.render.sprites[2].z = Z_DECALS + 1
+tt.render.sprites[2].hide_during_death = true
 tt.sound_events.death = "dwarves_mechadwarf_death"
 tt.ui.click_rect = r(-20, 37, 40, 55)
 tt.unit.hit_offset = v(0, 57)
@@ -16524,116 +16529,26 @@ tt.ui.click_rect = r(-18, 0, 36, 40)
 tt.unit.hit_offset = v(0, 16)
 tt.unit.mod_offset = v(0, 18)
 tt.unit.head_offset = v(0, 40)
-
-local SU = require("script_utils")
-local S = require("sound_db")
-local V = require("lib.klua.vector")
-local simulation = require("simulation")
-local repair_targets = {
-	enemy_chomp_bot = true,
-	enemy_clockwork_spider = true
-}
-local no_repair_damage = bor(DAMAGE_EXPLOSION, DAMAGE_FX_EXPLODE, DAMAGE_DISINTEGRATE, DAMAGE_EAT, DAMAGE_NO_SPAWNS)
-
----@param this table
----@param store table
-tt.main_script.update = function(this, store)
-	local repair_ready_at = store.tick_ts
-	while not this.health.dead do
-		if this.unit.is_stunned then
-			SU.y_enemy_stun(store, this)
-		else
-			U.cleanup_blockers(store, this)
-			local blocker = store.entities[this.enemy.blockers[1]]
-			local target
-			if not blocker and store.tick_ts >= repair_ready_at and this.enemy.can_do_magic then
-				local nearest = math.huge
-				for _, candidate in pairs(store.entities) do
-					if repair_targets[candidate.template_name] and candidate.health.dead and not candidate.being_repaired and band(candidate.health.last_damage_types, no_repair_damage) == 0 and not candidate.unit.hide_during_death and U.is_inside_ellipse(candidate.pos, this.pos, 105) then
-						local distance = V.dist2(candidate.pos.x, candidate.pos.y, this.pos.x, this.pos.y)
-						if distance < nearest then
-							target, nearest = candidate, distance
-						end
-					end
-				end
-				if not target then
-					repair_ready_at = store.tick_ts + 0.2
-				end
-			end
-
-			if target then
-				target.being_repaired = true
-				local started = store.tick_ts
-				local next_ray = started + fts(7)
-				local _, flip = U.animation_name_facing_point(this, "repair", target.pos)
-				U.animation_start_default(this, "repair", flip, started, false)
-				S:queue("dwarves_smokebeard_repair")
-				repair_ready_at = started + 4
-
-				while store.entities[target.id] == target and not this.health.dead and not this.unit.is_stunned and #this.enemy.blockers == 0 and store.tick_ts - started < 5 do
-					if store.tick_ts >= next_ray then
-						local ray = E:create_entity("bullet_smokebeard_repair")
-						ray.pos = v(this.pos.x + (flip and -4 or 4), this.pos.y + 42)
-						ray.bullet.from = V.vclone(ray.pos)
-						ray.bullet.to = v(target.pos.x, target.pos.y + target.unit.hit_offset.y)
-						ray.bullet.target_id = target.id
-						ray.bullet.source_id = this.id
-						simulation:queue_insert_entity(ray)
-						next_ray = next_ray + 0.45
-						if this.render.sprites[1].name == "repair" then
-							U.animation_start_default(this, "repairLoop", flip, store.tick_ts, true)
-						end
-					end
-					coroutine.yield()
-				end
-
-				if store.entities[target.id] == target then
-					if store.tick_ts - started >= 5 and not this.health.dead and not this.unit.is_stunned and #this.enemy.blockers == 0 then
-						local replacement = E:create_entity(target.template_name)
-						replacement.pos = V.vclone(target.pos)
-						replacement.nav_path.pi = target.nav_path.pi
-						replacement.nav_path.spi = target.nav_path.spi
-						replacement.nav_path.ni = target.nav_path.ni
-						replacement.nav_path.dir = target.nav_path.dir
-						replacement.motion.forced_waypoint = target.motion.forced_waypoint
-						simulation:queue_insert_entity(replacement)
-						simulation:queue_remove_entity(target)
-						U.y_animation_play_default(this, "repairEnd", flip, store.tick_ts)
-					else
-						simulation:queue_remove_entity(target)
-					end
-				end
-			elseif blocker then
-				if SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
-					SU.y_enemy_melee_attacks(store, this, blocker)
-				end
-				coroutine.yield()
-			else
-				SU.y_enemy_walk_step_default(store, this)
-			end
-		end
-	end
-	SU.y_enemy_death(store, this)
-end
-
-tt = RT("bullet_smokebeard_repair", "arrow")
-tt.bullet.damage_min = 0
-tt.bullet.damage_max = 0
-tt.bullet.flight_time = fts(8)
-tt.bullet.g = 0
-tt.bullet.hide_radius = nil
-tt.bullet.hit_blood_fx = nil
-tt.bullet.miss_decal = nil
-tt.bullet.miss_fx = "fx_smokebeard_repair"
-tt.bullet.miss_fx_water = "fx_smokebeard_repair"
-tt.bullet.pop = nil
-tt.bullet.predict_target_pos = false
-tt.render.sprites[1].name = "smokebeard_engineer_ray_travel"
-tt.render.sprites[1].animated = true
-tt.sound_events.insert = nil
+tt.main_script.update = scripts.enemy_smokebeard_engineer.update
+tt.repair_range = 105
+tt.repair_duration = 5
+tt.repair_source_offset_px = v(14, 85)
 
 tt = RT("fx_smokebeard_repair", "fx")
-tt.render.sprites[1].name = "smokebeard_engineer_ray_hit_run"
+tt.timed = nil
+AC(tt, "main_script")
+tt.main_script.update = scripts.fx_smokebeard_repair.update
+tt.render.sprites[1].name = "smokebeard_engineer_ray_travel"
+tt.render.sprites[1].anchor = v(0, 0.5)
+tt.render.sprites[1].scale = v(1, 1)
+tt.render.sprites[1].loop = true
+tt.render.sprites[1].hidden = true
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].name = "smokebeard_engineer_ray_hit_run"
+tt.render.sprites[2].hidden = true
+tt.render.sprites[2].offset = v(0, 0)
+tt.render.sprites[2].loop = true
+tt.render.sprites[2].z = tt.render.sprites[1].z
 
 tt = RT("ps_twilight_scourger_banshee_kr6", "particle_system")
 tt.particle_system.name = "twilight_scourger_banshee_particle_run"
@@ -16746,12 +16661,12 @@ tt.render.sprites[1].name = "run"
 tt.render.sprites[1].z = Z_DECALS
 
 tt = RT("enemy_twilight_harasser", "enemy")
+AC(tt, "melee", "ranged", "dodge")
 tt.health.dead_lifetime = 3
 tt.unit.disintegrate_fx = "fx_enemy_desintegrate"
 tt.render.sprites[1].angles_custom = {
 	walk = {55, 115, 245, 305}
 }
-AC(tt, "melee", "ranged", "dodge")
 tt.dodge.ranged = false
 tt.dodge.cooldown = 9.5
 tt.dodge.chance = 1
@@ -17600,20 +17515,18 @@ tt.outer_decal = "decal_twilight_tideshifter_storm_transparent"
 tt.outer_count = 2
 tt.auras = {"aura_twilight_tideshifter_storm_heal", "aura_twilight_tideshifter_storm_damage"}
 tt.main_script.update = scripts.aura_twilight_tideshifter_storm.update
+
 tt = RT("mod_twilight_tideshifter_storm_heal", "modifier")
-
 AC(tt, "hps")
-
 tt.modifier.duration = 0.9
 tt.hps.heal_every = 1
 tt.hps.heal_min = 0
 tt.hps.heal_max = 0
 tt.main_script.insert = scripts.mod_hps.insert
 tt.main_script.update = scripts.mod_hps.update
+
 tt = RT("mod_twilight_tideshifter_storm_damage", "modifier")
-
 AC(tt, "dps")
-
 tt.modifier.duration = 0.9
 tt.dps.damage_every = 1
 tt.dps.damage_min = 29
