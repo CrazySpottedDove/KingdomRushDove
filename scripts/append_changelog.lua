@@ -120,7 +120,9 @@ if not f then
 	os.exit(1)
 end
 f:write("-- auto-generated\nreturn {\n")
+local latest = ""
 for _, e in ipairs(entries) do
+	latest = e.date > latest and e.date or latest
 	f:write(string.format('  { date = %q, author = %q, message = %q },\n', e.date or "", escape(e.author or ""), escape(e.message or "")))
 end
 f:write("}\n")
@@ -133,35 +135,25 @@ local idx_existing = loadfile(idx_path)
 if idx_existing then
 	local ok3, data = pcall(idx_existing)
 	if ok3 and type(data) == "table" then
-		local found = false
-		for _, entry in ipairs(data) do
-			if entry.id == vid then
-				table.insert(idx_entries, {
-					id = vid,
-					file = filename,
-					count = #entries
-				})
-				found = true
-			else
-				table.insert(idx_entries, entry)
-			end
-		end
-		if not found then
-			-- 新版本，插入到最前面
-			table.insert(idx_entries, 1, {
-				id = vid,
-				file = filename,
-				count = #entries
-			})
-		end
+		idx_entries = data
 	end
 end
-if #idx_entries == 0 then
-	idx_entries = {{
-		id = vid,
-		file = filename,
-		count = #entries
-	}}
+local current = {
+	id = vid,
+	file = filename,
+	date = latest,
+	count = #entries
+}
+local found = false
+for i, entry in ipairs(idx_entries) do
+	if entry.id == vid then
+		idx_entries[i] = current
+		found = true
+		break
+	end
+end
+if not found then
+	table.insert(idx_entries, 1, current)
 end
 
 local idx_f = io.open(idx_path, "w")
@@ -171,7 +163,7 @@ if not idx_f then
 end
 idx_f:write("-- auto-generated\nreturn {\n")
 for _, e in ipairs(idx_entries) do
-	idx_f:write(string.format('  { id = %q, file = %q, count = %d },\n', e.id, e.file, e.count))
+	idx_f:write(string.format('  { id = %q, file = %q, date = %q, count = %d },\n', e.id, e.file, e.date, e.count))
 end
 idx_f:write("}\n")
 idx_f:close()

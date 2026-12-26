@@ -24,6 +24,7 @@ function font_db:load(font_sizes)
 	self.fallback_font_names = {}
 	self.ascents = {}
 	self.font_files = {}
+	self.font_data = {}
 	self.font_subst = {}
 	self.font_adj = {}
 
@@ -102,12 +103,18 @@ function font_db:set_fallback_fonts(names)
 	self.fallback_font_names = names or {}
 
 	for _, v in pairs(self.ttf_fonts or {}) do
-		self:apply_fallbacks(v.font, v.size)
+		self:apply_fallbacks(v.font, v.size, v.name)
 	end
 end
 
+function font_db:new_font(path, size)
+	local data = self.font_data[path] or FS.newFileData(path)
+	self.font_data[path] = data
+	return G.newFont(data, size, "light")
+end
+
 --- 取（并缓存）某个字号的回退字体列表
-function font_db:get_fallback_fonts(size)
+function font_db:get_fallback_fonts(size, primary)
 	local names = self.fallback_font_names
 
 	if not names or #names == 0 or not self.font_files then
@@ -120,12 +127,12 @@ function font_db:get_fallback_fonts(size)
 		local n = names[i]
 		local font_file = self.font_files[n]
 
-		if font_file then
+		if font_file and n ~= primary then
 			local key = "fallback:" .. n .. "-" .. size
 			local f = self.fonts[key]
 
 			if not f then
-				f = G.newFont(font_file, size, "light")
+				f = self:new_font(font_file, size)
 
 				self.fonts[key] = f
 			end
@@ -142,12 +149,12 @@ function font_db:get_fallback_fonts(size)
 end
 
 --- 给一个字体挂上回退字体（旧版 LOVE 没有 setFallbacks 时静默跳过）
-function font_db:apply_fallbacks(font, size)
+function font_db:apply_fallbacks(font, size, primary)
 	if not (font and font.setFallbacks) then
 		return
 	end
 
-	local list = self:get_fallback_fonts(size)
+	local list = self:get_fallback_fonts(size, primary)
 
 	if list then
 		font:setFallbacks(unpack(list))
@@ -196,15 +203,16 @@ function font_db:f(alias, size)
 		if font_file then
 			log.debug("creating font %s-%s (orig size:%s) from file %s ", name, real_size, size, font_file)
 
-			local font = G.newFont(font_file, real_size, "light")
+			local font = self:new_font(font_file, real_size)
 
 			self.fonts[name_size] = font
 			self.ttf_fonts[name_size] = {
+				name = name,
 				font = font,
 				size = real_size
 			}
 
-			self:apply_fallbacks(font, real_size)
+			self:apply_fallbacks(font, real_size, name)
 
 			local fa = self:get_ascent(name_size)
 			local fh = font:getHeight()
@@ -308,18 +316,6 @@ function font_db:set_font_subst(orig, subst, adj)
 	self.font_adj[orig] = adj or {
 		size = 1
 	}
-
-	local to_clean = {}
-
-	for k, v in pairs(self.fonts) do
-		if string.find(k, subst, 1, true) then
-			table.insert(to_clean, k)
-		end
-	end
-
-	for _, k in pairs(to_clean) do
-		self.fonts[k] = nil
-	end
 end
 
 function font_db:f_adj(alias, size)

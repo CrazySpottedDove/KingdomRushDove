@@ -3,20 +3,15 @@ local F = require("lib.klove.font_db")
 local timer = require("lib.hump.timer")
 local i18n = require("i18n")
 local storage = require("all.storage")
+local GENS = require("generations.registry")
 local MU = require("main_utils")
 local S = require("sound_db")
 local restart = require("all.restart")
 local version = require("version")
-local U = require("utils")
-local GENS = require("generations.registry")
-local tower_catalog = require("data.tower_data")
 local FS = love.filesystem
-local PluginManager = require("dove_modules.gui.plugin_manager_view")
 local components = require("dove_modules.gui.plugin_manager_components")
-local ChangelogView = require("dove_modules.gui.changelog_view")
 local ConfigViews = require("dove_modules.gui.config_panel_views")
 local EditablePanelView = require("dove_modules.gui.editable_panel_view")
-require("dove_modules.gui.numeric_keyboard_view")
 local G = love.graphics
 local screen = {}
 local BACKGROUND_DIR = "launcher_backgrounds"
@@ -285,7 +280,9 @@ function screen:resize()
 		scale = math.min(safe_w / size.x, safe_h / size.y)
 		self.window.scale = V.v(scale, scale)
 		self.window.origin = V.v(x + (safe_w - size.x * scale) / 2, y + (safe_h - size.y * scale) / 2)
-		self._resize_slots()
+		if self.pages.slots then
+			self.pages.slots.resize()
+		end
 	else
 		self.window = KWindow:new(V.v(safe_w / scale, safe_h / scale))
 		self.window.scale = V.v(scale, scale)
@@ -311,6 +308,7 @@ end
 
 function screen:ensure_numeric_keyboard()
 	if not self.numeric_keyboard then
+		require("dove_modules.gui.numeric_keyboard_view")
 		local keyboard = NumericKeyboardView:new(self.window.size.x, self.sh)
 
 		keyboard.pos = V.v(0, 0)
@@ -337,6 +335,7 @@ function screen:ensure_overlay(page)
 	local theme = colors ~= default_colors and colors or nil
 
 	if page == "plugins" then
+		local PluginManager = require("dove_modules.gui.plugin_manager_view")
 		view = PluginManager:new(sw, sh, window, self.params, function()
 			self:show_page(self.next_page)
 		end, self.runtime, function()
@@ -351,6 +350,7 @@ function screen:ensure_overlay(page)
 	elseif page == "author" then
 		view = self:build_author(theme)
 	elseif page == "changelog" then
+		local ChangelogView = require("dove_modules.gui.changelog_view")
 		view = ChangelogView:new(sw, sh, theme)
 	elseif page == "config" then
 		view = ConfigViews.ConfigPanelView:new(sw, sh, self:ensure_numeric_keyboard(), window, theme)
@@ -420,6 +420,12 @@ function screen:show_page(page)
 	self.page = page
 	self.next_page = "settings"
 
+	if page == "settings" and not self.pages.settings then
+		self:build_settings()
+	elseif page == "slots" and not self.pages.slots then
+		self:build_slots()
+	end
+
 	for key, view in pairs(self.pages) do
 		view.hidden = key ~= page
 	end
@@ -450,6 +456,8 @@ function screen:show_page(page)
 		view:load()
 		view:mark_clean()
 	end
+
+	components.prepare_labels(self.window)
 
 	local apply = page == "settings" or page == "plugins" or CONFIG_PAGES[page]
 
@@ -709,16 +717,30 @@ function screen:build()
 	end
 
 	self:add_action_buttons(sidebar, nav_inset, nav_w, unit * 2.4, nav_gap, nav_pad)
-	self:build_settings()
-	self:build_slots()
 
-	if self.background then
-		self.pages.slots.colors.background = colors.panel
+	if not GENS.inited then
+		self.window.timer:script(function(wait)
+			local modules = table.append({"entity_db", "path_db", "utils", "level_utils", "map_decos_functions"}, GENS.module_names)
+			local i = 1
+			while not GENS.inited do
+				local page = self.page
+				wait(0)
+				if page ~= self.page then
+					wait(0)
+				elseif i <= #modules then
+					require(modules[i])
+					i = i + 1
+				else
+					GENS:init()
+				end
+			end
+		end)
 	end
 end
 
 local function keep_scroll_list_state(list)
 	local draw = list.draw
+	list._draw_children = components.draw_visible_rows
 
 	function list:draw()
 		local r, g, b, a = G.getColor()
@@ -1858,6 +1880,44 @@ function screen:build_settings()
 		return data
 	end
 
+	local locales = {}
+
+	for _, locale in ipairs(i18n.supported_locales) do
+		locales[#locales + 1] = {
+			label = i18n.locale_names[locale],
+			value = locale
+		}
+	end
+
+	local resolutions = {}
+	if not IS_ANDROID then
+		local seen = {}
+		local _, _, flags = love.window.getMode()
+
+		for _, mode in ipairs(love.window.getFullscreenModes(flags.display)) do
+			local name = mode.width .. " × " .. mode.height
+
+			if not seen[name] then
+				seen[name] = true
+				resolutions[#resolutions + 1] = {name, mode.width, mode.height}
+			end
+		end
+
+		local current = params.width .. " × " .. params.height
+
+		if not seen[current] then
+			table.insert(resolutions, 1, {current, params.width, params.height})
+		end
+
+		table.sort(resolutions, function(a, b)
+			return a[2] > b[2] or a[2] == b[2] and a[3] > b[3]
+		end)
+
+		for i, option in ipairs(resolutions) do
+			resolutions[i] = option[1]
+		end
+	end
+
 	local network_choices = table.clone(update_sites)
 	if params.update_last_site ~= update_sites[1].value and params.update_last_site ~= update_sites[2].value then
 		network_choices[#network_choices + 1] = {
@@ -1866,13 +1926,13 @@ function screen:build_settings()
 		}
 	end
 
-	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), self:ensure_numeric_keyboard(), self.window, settings_data(defaults), nil, colors ~= default_colors and colors or nil)
+	local view = EditablePanelView:new(self.sw, self.sh, _("LAUNCHER_SETTINGS"), nil, self.window, settings_data(defaults), nil, colors ~= default_colors and colors or nil)
 	view.pos.x = self.sidebar_w
 	view:set_config_ui({
 		fields = {
 			locale = {
 				label = _("SETTINGS_LANGUAGE"),
-				choices = self.locales
+				choices = locales
 			},
 			fps = {
 				label = _("SETTINGS_FRAMES_PER_SECOND"),
@@ -1880,7 +1940,7 @@ function screen:build_settings()
 			},
 			resolution = {
 				label = _("SETTINGS_SCREEN_RESOLUTION"),
-				choices = self.resolutions
+				choices = resolutions
 			},
 			fullscreen = {
 				label = _("SETTINGS_FULLSCREEN")
@@ -1964,10 +2024,17 @@ function screen:close_slot_overlay()
 end
 
 function screen:build_slots()
+	local U = require("utils")
+	local tower_catalog = require("data.tower_data")
+	GENS:init()
+
 	local sw, sh, unit, gap = self.sw, self.sh, self.unit, self.gap
 	local root = KView:new(V.v(sw, sh))
 
 	root.pos.x = self.sidebar_w
+	if self.background then
+		root.colors.background = colors.panel
+	end
 
 	self.window:add_child(root)
 
@@ -2047,7 +2114,6 @@ function screen:build_slots()
 	end
 
 	local window = self.window
-	self._slot_overlay = nil
 
 	local function close_overlay()
 		self:close_slot_overlay()
@@ -2084,45 +2150,12 @@ function screen:build_slots()
 		indices = list_slot_indices()
 		self.selected_slot_idx = self.selected_slot_idx or indices[1] or 1
 
-		local grid_row
-		for position = 1, #indices + 1 do
-			local col = (position - 1) % columns
-			if col == 0 then
-				local has_next_row = position + columns <= #indices + 1
-				grid_row = KView:new(V.v(slot_row_w, card_h + (has_next_row and row_gap or 0)))
-				grid_row.propagate_on_down = true
-				grid_row.propagate_on_up = true
-				slot_list:add_row(grid_row)
-			end
+		local selected_card
+		local menu_size = unit * 1.9
 
-			local x = col * (card_w + row_gap)
-			local index = indices[position]
-
-			if position > #indices then
-				local new_index = (indices[#indices] or 0) + 1
-				local new_card = PluginActionButton:new("+  " .. _("LAUNCHER_SLOT_NEW"), V.v(card_w, card_h), colors ~= default_colors and colors or nil)
-
-				new_card.pos.x = x
-				new_card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
-				new_card._label.font_name = "sans"
-				new_card.default_background = colors.surface
-				new_card.border_color = table.clone(colors.border)
-				if colors ~= default_colors then
-					new_card.hover_background = colors.card_hover
-					new_card.foreground = colors.title
-				end
-				new_card:_refresh()
-				new_card.on_press = function()
-					if storage:create_slot(new_index) then
-						self.selected_slot_idx = new_index
-					end
-
-					rebuild_slots()
-				end
-				grid_row:add_child(new_card)
-				break
-			end
-
+		local function load_stats(card)
+			card.load_stats = nil
+			local index = card.slot_index
 			local slot = storage:load_slot(index, true)
 			local stars, heroic, iron = 0, 0, 0
 			local towers, enemies = 0, 0
@@ -2146,23 +2179,9 @@ function screen:build_slots()
 				end
 			end
 
-			local selected = index == self.selected_slot_idx
 			local ratio = total_stars > 0 and math.min(1, stars / total_stars) or 0
 			local name = slot and slot.display_name or string.format(_("LAUNCHER_SLOT_FMT"), index)
-			local card = PluginActionButton:new("", V.v(card_w, card_h), colors ~= default_colors and colors or nil)
 
-			card.pos.x = x
-			card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
-			card.default_background = selected and colors.selected or colors.surface
-			card.border_color = selected and colors.selected_border or table.clone(colors.border)
-			card.hover_background = selected and colors.selected_hover or colors.card_hover
-			card:_refresh()
-			card.on_press = function()
-				if not selected then
-					self.selected_slot_idx = index
-					rebuild_slots()
-				end
-			end
 			card._draw_self = function(view)
 				PluginActionButton._draw_self(view)
 				local _, _, _, alpha = G.getColor()
@@ -2186,17 +2205,39 @@ function screen:build_slots()
 				end
 			end
 
-			local menu_size = unit * 1.9
 			local name_label = label(card, pad, pad, content_w - menu_size - row_gap, menu_size, name, unit * 1.12, true)
 			local star_label = label(card, pad + unit * 1.3, unit * 3.2, content_w * 0.6, unit * 1.65, string.format("%d / %d", stars, total_stars), unit * 0.92, true)
 			local percent = label(card, pad + content_w * 0.72, unit * 3.2, content_w * 0.28, unit * 1.65, string.format("%d%%", math.floor(ratio * 100 + 0.5)), unit * 0.85, true)
-			local footer = label(card, pad, footer_y, content_w, unit * 1.65, _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT"), unit * 0.72)
+			local footer = label(card, pad, footer_y, content_w, unit * 1.65, "", unit * 0.72)
 
 			star_label.colors.text = colors.star_text
 			name_label.fit_size = true
 			percent.text_align = "right"
 			footer.font_name = "sans"
-			footer.colors.text = selected and colors.accent_text or colors.text
+
+			function card:set_selected(selected)
+				self.default_background = selected and colors.selected or colors.surface
+				self.border_color = selected and colors.selected_border or colors.border
+				self.hover_background = selected and colors.selected_hover or colors.card_hover
+				footer.text = _(selected and "LAUNCHER_SLOT_SELECTED" or "LAUNCHER_SLOT_SELECT_HINT")
+				footer.colors.text = selected and colors.accent_text or colors.text
+				self:_refresh()
+				if selected then
+					selected_card = self
+				end
+			end
+
+			card:set_selected(index == self.selected_slot_idx)
+			card.on_press = function()
+				if selected_card ~= card then
+					if selected_card then
+						selected_card:set_selected(false)
+					end
+					self.selected_slot_idx = index
+					card:set_selected(true)
+				end
+			end
+
 			local labels = {name_label, star_label, percent, footer}
 			local values = {tostring(heroic), tostring(iron), string.format("%d / %d", towers, #tower_catalog), string.format("%d / %d", enemies, #enemy_catalog)}
 
@@ -2214,7 +2255,7 @@ function screen:build_slots()
 				child.propagate_on_up = true
 			end
 
-			button(card, card_w - pad - menu_size, pad, menu_size, menu_size, "", action_icons.more, menu_size / 4, function()
+			card.menu.on_press = function()
 				local layer = KView:new(window.size)
 				local theme = colors ~= default_colors and colors or nil
 				local menu_w, item_h = unit * 9, unit * 2.2
@@ -2263,8 +2304,9 @@ function screen:build_slots()
 											self.map.user_data.display_name = display_name
 										end
 
+										name = display_name
+										name_label.text = display_name
 										close_overlay()
-										rebuild_slots()
 										return
 									end
 								end
@@ -2326,14 +2368,86 @@ function screen:build_slots()
 					}}
 				})
 				menu.hidden = false
-			end)
+			end
+		end
+
+		local function focus_card(card)
+			local row = card.parent
+			if card.load_stats then
+				card:load_stats()
+			end
+			local top = row.pos.y + slot_list.scroll_origin_y
+			if top < 0 or top + card_h > slot_list.size.y then
+				slot_list._target_y = nil
+				slot_list:scroll_to_show_y(row.pos.y + card_h / 2)
+			end
+		end
+
+		local grid_row
+		for position = 1, #indices + 1 do
+			local col = (position - 1) % columns
+			if col == 0 then
+				local has_next_row = position + columns <= #indices + 1
+				grid_row = KView:new(V.v(slot_row_w, card_h + (has_next_row and row_gap or 0)))
+				function grid_row:load_cards()
+					self.load_cards = nil
+					for _, card in ipairs(self.children) do
+						if card.load_stats then
+							card:load_stats()
+						end
+					end
+				end
+				grid_row.propagate_on_down = true
+				grid_row.propagate_on_up = true
+				slot_list:add_row(grid_row)
+			end
+
+			local x = col * (card_w + row_gap)
+
+			if position > #indices then
+				local new_index = (indices[#indices] or 0) + 1
+				local new_card = PluginActionButton:new("+  " .. _("LAUNCHER_SLOT_NEW"), V.v(card_w, card_h), colors ~= default_colors and colors or nil)
+
+				new_card.pos.x = x
+				new_card.on_focus = focus_card
+				new_card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
+				new_card._label.font_name = "sans"
+				new_card.default_background = colors.surface
+				new_card.border_color = table.clone(colors.border)
+				if colors ~= default_colors then
+					new_card.hover_background = colors.card_hover
+					new_card.foreground = colors.title
+				end
+				new_card:_refresh()
+				new_card.on_press = function()
+					if storage:create_slot(new_index) then
+						self.selected_slot_idx = new_index
+					end
+
+					rebuild_slots()
+				end
+				grid_row:add_child(new_card)
+				break
+			end
+
+			local card = PluginActionButton:new("", V.v(card_w, card_h), colors ~= default_colors and colors or nil)
+			card.pos.x = x
+			card.shape.args = {"fill", 0, 0, card_w, card_h, radius, radius}
+			card.slot_index = indices[position]
+			card.load_stats = load_stats
+			card.on_focus = focus_card
+			card.menu = button(card, card_w - pad - menu_size, pad, menu_size, menu_size, "", action_icons.more, menu_size / 4)
+			card.menu.on_focus = function()
+				focus_card(card)
+			end
 			grid_row:add_child(card)
 		end
 
 		slot_list.scroll_origin_y = math.max(scroll, math.min(0, slot_list.size.y - slot_list._bottom_y))
+		components.prepare_labels(slot_list)
 	end
 
-	self._resize_slots = function()
+	function root.resize()
 		local next_columns = slot_row_w * window.scale.x >= unit * 36 and 2 or 1
 
 		if columns ~= next_columns then
@@ -2344,7 +2458,7 @@ function screen:build_slots()
 			rebuild_slots()
 		end
 	end
-	self._resize_slots()
+	root.resize()
 end
 
 function screen:init(params, recovery, done_callback, map, page)
@@ -2367,7 +2481,6 @@ function screen:init(params, recovery, done_callback, map, page)
 	self.old_font_scale = GGLabel.static.font_scale
 	self.old_ref_h = GGLabel.static.ref_h
 
-	GENS:init()
 	self:resize()
 
 	if not FS.getInfo(BACKGROUND_DIR, "directory") then
@@ -2480,44 +2593,6 @@ function screen:init(params, recovery, done_callback, map, page)
 		end
 	end
 
-	local locales = {}
-
-	for _, locale in ipairs(i18n.supported_locales) do
-		locales[#locales + 1] = {
-			label = i18n.locale_names[locale],
-			value = locale
-		}
-	end
-
-	local resolutions = {}
-	local seen = {}
-	local _, _, flags = love.window.getMode()
-
-	for _, mode in ipairs(love.window.getFullscreenModes(flags.display)) do
-		local name = mode.width .. " × " .. mode.height
-
-		if not seen[name] then
-			seen[name] = true
-			resolutions[#resolutions + 1] = {name, mode.width, mode.height}
-		end
-	end
-
-	local current = params.width .. " × " .. params.height
-
-	if not seen[current] then
-		table.insert(resolutions, 1, {current, params.width, params.height})
-	end
-
-	table.sort(resolutions, function(a, b)
-		return a[2] > b[2] or a[2] == b[2] and a[3] > b[3]
-	end)
-
-	for i, option in ipairs(resolutions) do
-		resolutions[i] = option[1]
-	end
-
-	self.locales, self.resolutions = locales, resolutions
-
 	self:build()
 	self.saved_slot_idx = self.selected_slot_idx
 	self:show_page(page)
@@ -2530,7 +2605,7 @@ function screen:destroy()
 	self.window, self.plugin_manager, self.pages, self.navigation = nil, nil, nil, nil
 	self.action_status, self.launch_button, self.quit_button, self.page = nil, nil, nil, nil
 	self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
-	self._slot_overlay, self._resize_slots = nil, nil
+	self._slot_overlay = nil
 	GGLabel.static.font_scale = self.old_font_scale
 	GGLabel.static.ref_h = self.old_ref_h
 end
@@ -2588,7 +2663,7 @@ function screen:finish(restarting, discard_settings)
 	if restarting then
 		main.handler = director
 
-		PluginManager.wait_for_cover_worker()
+		require("dove_modules.gui.plugin_manager_view").wait_for_cover_worker()
 		restart.tmp()
 	elseif map then
 		main.handler = director
@@ -2657,6 +2732,7 @@ function screen:update(dt)
 
 		self.window, self.plugin_manager, self.page = nil, nil, nil
 		self.overlays, self.numeric_keyboard, self._config_confirm = nil, nil, nil
+		self._slot_overlay = nil
 
 		self:resize()
 		self:build()

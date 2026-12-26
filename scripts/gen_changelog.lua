@@ -184,6 +184,7 @@ end
 mkdir_p("dove_modules/data/changelog")
 
 -- 写入每个版本的独立文件
+local dates = {}
 for _, vid in ipairs(version_order) do
 	local entries = version_entries[vid] or {}
 	local fname = "v" .. sanitize_filename(vid) .. ".lua"
@@ -194,11 +195,14 @@ for _, vid in ipairs(version_order) do
 		os.exit(1)
 	end
 	f:write("-- auto-generated\nreturn {\n")
+	local latest = ""
 	for _, e in ipairs(entries) do
+		latest = e.date > latest and e.date or latest
 		f:write(string.format('  { date = %q, author = %q, message = %q },\n', e.date or "", escape(e.author or ""), escape(e.message or "")))
 	end
 	f:write("}\n")
 	f:close()
+	dates[vid] = latest
 end
 
 -- 写入索引文件（最新在前）
@@ -211,7 +215,7 @@ end
 idx_f:write("-- auto-generated\nreturn {\n")
 for i = #version_order, 1, -1 do
 	local vid = version_order[i]
-	idx_f:write(string.format('  { id = %q, file = %q, count = %d },\n', vid, "v" .. sanitize_filename(vid), #(version_entries[vid] or {})))
+	idx_f:write(string.format('  { id = %q, file = %q, date = %q, count = %d },\n', vid, "v" .. sanitize_filename(vid), dates[vid], #version_entries[vid]))
 end
 idx_f:write("}\n")
 idx_f:close()

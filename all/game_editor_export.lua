@@ -14,18 +14,7 @@ local EditorExportView = class("EditorExportView", PopUpView)
 local EXPORT_ROOT = "game_editor/plugins"
 local CUSTOM_SAVE_FILE = "custom_slot.lua"
 
-local C = {
-	overlay = {20, 18, 14, 150},
-	bg = {198, 177, 126, 255},
-	panel = {111, 82, 36, 255},
-	text = {58, 41, 20, 255},
-	subtle = {93, 70, 38, 255},
-	accent = {155, 107, 28, 255},
-	input_bg = {242, 231, 202, 255},
-	input_focus = {255, 245, 214, 255},
-	input_border = {166, 127, 54, 255},
-	button = {101, 139, 66, 255}
-}
+local C = KE_CONST.colors
 
 local function load_lua_table(path)
 	local ok_load, chunk_or_err = pcall(FS.load, path)
@@ -118,106 +107,61 @@ function EditorExportView:initialize(sw, sh, editor)
 	self.editor = editor
 	self.level_idx = editor.store.level_idx or 1
 
-	local pw, ph = 860, 620
-	local panel = KView:new(V.v(pw, ph))
-	panel.colors.background = C.bg
-	panel.anchor = v(pw / 2, ph / 2)
-	panel.pos = v(sw / 2, sh / 2)
-	panel.shape = {
-		name = "rectangle",
-		args = {"fill", 0, 0, pw, ph, 16, 16}
-	}
+	local unit = KE_CONST.PROP_H
+	local pw, ph = KE_CONST.PROP_W * 5, unit * 26
+	local panel = KEDialogPanel:new(sw, sh, pw, ph)
 	self:add_child(panel)
-	self.panel = panel
-
-	local title = KLabel:new(V.v(pw, 54))
-	title.text = _("EDITOR_UI_EXPORT_MAP_PLUGIN")
-	title.text_align = "center"
-	title.vertical_align = "middle"
-	title.colors.text = {251, 240, 214, 255}
-	title.colors.background = C.panel
-	title.font_size = 22
-	title.font_name = "h"
-	panel:add_child(title)
-
-	local close_btn = KButton:new(V.v(30, 20))
-	close_btn.text = "x"
-	close_btn.pos = v(pw - 40, 12)
-	close_btn.colors.background = {120, 50, 50, 255}
-	close_btn.colors.text = {255, 255, 255, 255}
-	function close_btn.on_click()
-		self:hide()
-	end
-	panel:add_child(close_btn)
+	panel:add_header(_("EDITOR_UI_EXPORT_MAP_PLUGIN"))
 
 	local level_name = self.editor.store.level_name or string.format("level%02d", self.level_idx)
-	local fy, fh, lw, mx = 78, 34, 142, 28
-	local col_gap = 28
-	local iw = math.floor((pw - mx * 2 - lw * 2 - col_gap - 20) / 2)
+	local gap = unit / 2
+	local row_h = unit * 2 + gap
+	local iw = (pw - gap * 3) / 2
 
-	local function add_field(label_text, default_text, x, y)
-		local prop = KEProp:new(label_text, tostring(default_text or ""), true)
-		prop.pos = v(x, y)
-		prop.size = v(lw + 10 + iw, fh)
+	local function add_field(label_text, default_text, row, column)
+		local prop = KEProp:new(label_text, default_text, true)
+		prop.pos = v(column == 2 and iw + unit or gap, row * row_h)
+		prop:set_width(column and iw or pw - unit)
 		panel:add_child(prop)
 		return prop
 	end
 
-	local left_x = mx
-	local right_x = mx + lw + 10 + iw + col_gap - (lw + 10)
-	self._name_input = add_field(_("EDITOR_UI_FIELD_MAP_NAME"), _("EDITOR_UI_DEFAULT_MAP_NAME"), left_x, fy)
-	self._entry_input = add_field(_("EDITOR_UI_FIELD_ENTRY"), "my_custom_map", right_x, fy)
-	fy = fy + fh + 10
-	self._author_input = add_field(_("EDITOR_UI_FIELD_AUTHOR"), _("EDITOR_UI_ANONYMOUS"), left_x, fy)
-	self._version_input = add_field(_("EDITOR_UI_FIELD_VERSION"), "1.0", right_x, fy)
-	fy = fy + fh + 10
-	self._category_input = add_field(_("EDITOR_UI_FIELD_CATEGORY"), "level", left_x, fy)
-	self._priority_input = add_field(_("EDITOR_UI_FIELD_PRIORITY"), "0", right_x, fy)
-	fy = fy + fh + 10
-	self._url_input = add_field(_("EDITOR_UI_FIELD_URL"), "", left_x, fy)
-	self._url_input.size = v(pw - mx * 2, fh)
-	self._url_input.lt.size = v(pw - mx * 2, self._url_input.lt.size.y)
-	self._url_input.lv.size = v(pw - mx * 2, self._url_input.lv.size.y)
-	self._url_input.input_border.size = v(pw - mx * 2 + 2, self._url_input.input_border.size.y)
-	fy = fy + fh + 10
-	self._desc_input = add_field(_("EDITOR_UI_FIELD_DESC"), _("EDITOR_UI_DEFAULT_MAP_DESC"), left_x, fy)
-	self._desc_input.size = v(pw - mx * 2, fh)
-	self._desc_input.lt.size = v(pw - mx * 2, self._desc_input.lt.size.y)
-	self._desc_input.lv.size = v(pw - mx * 2, self._desc_input.lv.size.y)
-	self._desc_input.input_border.size = v(pw - mx * 2 + 2, self._desc_input.input_border.size.y)
-	fy = fy + fh + 18
+	self._name_input = add_field(_("EDITOR_UI_FIELD_MAP_NAME"), _("EDITOR_UI_DEFAULT_MAP_NAME"), 1, 1)
+	self._entry_input = add_field(_("EDITOR_UI_FIELD_ENTRY"), "my_custom_map", 1, 2)
+	self._author_input = add_field(_("EDITOR_UI_FIELD_AUTHOR"), _("EDITOR_UI_ANONYMOUS"), 2, 1)
+	self._version_input = add_field(_("EDITOR_UI_FIELD_VERSION"), "1.0", 2, 2)
+	self._category_input = add_field(_("EDITOR_UI_FIELD_CATEGORY"), "level", 3, 1)
+	self._priority_input = add_field(_("EDITOR_UI_FIELD_PRIORITY"), "0", 3, 2)
+	self._url_input = add_field(_("EDITOR_UI_FIELD_URL"), "", 4)
+	self._desc_input = add_field(_("EDITOR_UI_FIELD_DESC"), _("EDITOR_UI_DEFAULT_MAP_DESC"), 5)
 
-	local info_lbl = KLabel:new(V.v(pw - 56, 148))
-	info_lbl.pos = v(28, fy)
-	info_lbl.text = string.format(_("EDITOR_UI_EXPORT_INFO"), level_name)
+	local info_lbl = KLabel:new(V.v(pw - unit, ph - row_h * 7))
+	info_lbl.pos = v(gap, row_h * 6)
+	info_lbl.text_offset = v(gap, gap)
 	info_lbl.text_align = "left"
 	info_lbl.colors.text = C.text
-	info_lbl.font_size = 12
-	info_lbl.font_name = "body"
+	info_lbl.font_size = KE_CONST.font_size
+	info_lbl.font_name = KE_CONST.font_name
 	info_lbl.line_height = 1.3
-	info_lbl.colors.background = {232, 220, 188, 140}
+	info_lbl.colors.background = C.surface
 	info_lbl.shape = {
 		name = "rectangle",
-		args = {"fill", 0, 0, info_lbl.size.x, info_lbl.size.y, 12, 12}
+		args = {"fill", 0, 0, info_lbl.size.x, info_lbl.size.y, gap, gap}
 	}
+	local info = string.format(_("EDITOR_UI_EXPORT_INFO"), level_name)
+	function self._entry_input:on_change()
+		info_lbl.text = info:gsub("%$entry", function()
+			return self.value
+		end)
+	end
+	self._entry_input:on_change()
 	panel:add_child(info_lbl)
 
-	local export_btn = KEButton:new(_("EDITOR_UI_EXPORT_PLUGIN"))
-	export_btn.size = v(170, 32)
-	export_btn.pos = v(28, ph - 58)
-	export_btn.colors.background = C.button
-	function export_btn.on_click()
+	panel:add_actions({{_("EDITOR_UI_EXPORT_PLUGIN"), function()
 		self:_do_export()
-	end
-	panel:add_child(export_btn)
-
-	local cancel_btn = KEButton:new(_("Cancel"))
-	cancel_btn.size = v(100, 32)
-	cancel_btn.pos = v(pw - 128, ph - 58)
-	function cancel_btn.on_click()
+	end, C.accent}, {_("Cancel"), function()
 		self:hide()
-	end
-	panel:add_child(cancel_btn)
+	end}})
 end
 
 function EditorExportView:_copy_into_plugin(rel_src, abs_src, rel_dst)
@@ -239,14 +183,16 @@ function EditorExportView:_do_export()
 	local url = tostring(self._url_input and self._url_input.value or "")
 	local category = tostring(self._category_input and self._category_input.value or "")
 	local priority = tonumber(self._priority_input and self._priority_input.value or "") or 0
-	local ok_snapshot = self.editor:level_save()
 
 	if name == "" then
 		self.editor.gui:show_save_notification(_("EDITOR_UI_INPUT_MAP_NAME"))
 		return
 	end
-	if entry == "" then
-		self.editor.gui:show_save_notification(_("EDITOR_UI_INVALID_ENTRY"))
+	if not self.editor.gui:valid_plugin_entry(entry) then
+		return
+	end
+	if not self.editor:level_save() then
+		self.editor.gui:show_save_notification(_("EDITOR_UI_EXPORT_INCOMPLETE"), false)
 		return
 	end
 
@@ -342,9 +288,9 @@ function EditorExportView:_do_export()
 
 	storage:write_lua(plugin_dir .. "/config.lua", cfg)
 
-	if not ok_snapshot or not has_data or not has_paths then
+	if not has_data or not has_paths then
 		self.editor.gui:show_save_notification(_("EDITOR_UI_EXPORT_INCOMPLETE"), false)
-		log.error("Plugin export incomplete for %s: snapshot=%s has_data=%s has_paths=%s", entry, tostring(ok_snapshot), tostring(has_data), tostring(has_paths))
+		log.error("Plugin export incomplete for %s: has_data=%s has_paths=%s", entry, tostring(has_data), tostring(has_paths))
 	else
 		self.editor.gui:show_save_notification(string.format(_("EDITOR_UI_EXPORT_SUCCESS"), plugin_dir), true)
 		log.info("Plugin exported: %s", plugin_dir)

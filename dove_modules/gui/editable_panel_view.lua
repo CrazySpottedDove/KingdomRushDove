@@ -723,13 +723,17 @@ end
 function EditableGroup:set_key_order_list(key_order_list)
 	self.key_order_list = key_order_list
 
-	self:_rebuild_and_render()
+	if next(self.data) then
+		self:_rebuild_and_render()
+	end
 end
 
 function EditableGroup:set_key_label_map(map)
 	self.key_label_map = map or {}
 
-	self:_rebuild_and_render()
+	if next(self.data) then
+		self:_rebuild_and_render()
+	end
 end
 
 function EditableGroup:_is_editable_type(value)
@@ -1161,6 +1165,7 @@ function EditableGroup:_render_choices(row, field, value, pad, item_h, font_size
 end
 
 function EditableGroup:_notify_change(key)
+	self._edited = true
 	if self.on_data_change_callback then
 		self.on_data_change_callback(key, self.data[key], self:get_all_data())
 	end
@@ -1173,9 +1178,11 @@ function EditableGroup:_rebuild_and_render(preserve_scroll)
 	self.group_strips = {}
 	self.choice_strips = {}
 	self:_render_list(self:_collect_sections())
+	self._edited = false
 	self.list._target_y = nil
 	self.list.scroll_origin_y = math.max(self.list.size.y - self.list._bottom_y, offset)
 	if preserve_scroll then
+		components.prepare_labels(self.list)
 		for _, pair in ipairs({{self.group_strips, previous_groups}, {self.choice_strips, previous_choices}}) do
 			local strips, previous_strips = unpack(pair)
 			for key, strip in pairs(strips) do
@@ -1197,8 +1204,21 @@ function EditableGroup:get_all_data()
 end
 
 function EditableGroup:set_all_data(data)
-	self.data = table.deepclone(data or {})
+	local source = data or {}
+	if not self._edited and #self.list.children > 0 and table.deepequal(self.data, source) then
+		self:clear_focus()
+		self.list._target_y = nil
+		self.list:scroll_to_top()
+		for _, strips in ipairs({self.group_strips, self.choice_strips}) do
+			for _, strip in pairs(strips) do
+				strip:set_offset(0)
+				strip:reveal(strip.active)
+			end
+		end
+		return
+	end
 
+	self.data = table.deepclone(source)
 	self:_rebuild_and_render()
 end
 
@@ -1296,7 +1316,9 @@ end
 ---@param metadata table
 function EditablePanelView:set_config_ui(metadata)
 	self.data_group.config_ui = metadata
-	self.data_group:_rebuild_and_render()
+	if next(self.data_group.data) then
+		self.data_group:_rebuild_and_render()
+	end
 end
 
 function EditablePanelView:set_key_label_map(map)
@@ -1355,7 +1377,7 @@ function EditablePanelView:is_dirty()
 		return false
 	end
 
-	return not table.deepequal(self.data_group:get_all_data(), self._pristine)
+	return not table.deepequal(self.data_group.data, self._pristine)
 end
 
 function EditablePanelView:show(immediate)

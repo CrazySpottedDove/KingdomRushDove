@@ -1,138 +1,87 @@
 require("klove.kui")
 require("gg_views_custom")
 
-local V = require("lib.klua.vector")
-local v = V.v
-local E = require("entity_db")
+local C = KE_CONST.colors
+local v = require("lib.klua.vector").v
+local i18n = require("i18n")
 
 local EnemyGlossaryView = class("EnemyGlossaryView", PopUpView)
 
-local function enemy_cn_name(template_name, tpl)
-	local key = tpl and tpl.info and tpl.info.i18n_key
-	local prefix = string.upper(key or template_name or "")
-	local cname = _(prefix .. "_NAME")
-	if cname == prefix .. "_NAME" then
-		cname = _(string.upper(template_name or ""))
-	end
-	if cname == template_name or cname == "" or cname == string.upper(template_name or "") then
-		return nil
-	end
-	return cname
-end
-
-function EnemyGlossaryView:initialize(sw, sh)
-	PopUpView.initialize(self, V.v(sw, sh))
-	self.colors.background = {0, 0, 0, 150}
-	self._scroll = 0
-
-	local pw, ph = 760, 620
-	local panel = KView:new(v(pw, ph))
-	panel.anchor = v(pw * 0.5, ph * 0.5)
-	panel.pos = v(sw * 0.5, sh * 0.5)
-	panel.colors.background = {245, 245, 245, 255}
+function EnemyGlossaryView:initialize(sw, sh, rows)
+	PopUpView.initialize(self, v(sw, sh))
+	self.colors.background = C.overlay
+	local unit = KE_CONST.PROP_H
+	local gap = unit / 2
+	local pw, ph = KE_CONST.PROP_W * 4 + unit * 2, unit * 31
+	local panel = KEDialogPanel:new(sw, sh, pw, ph)
 	self:add_child(panel)
-	self.panel = panel
+	panel:add_header(_("EDITOR_UI_ENEMY_GLOSSARY"))
 
-	local title = KLabel:new(v(pw, 34))
-	title.text = _("EDITOR_UI_ENEMY_GLOSSARY")
-	title.text_align = "center"
-	title.vertical_align = "middle"
-	title.colors.background = {232, 232, 232, 255}
-	panel:add_child(title)
+	local search = KEProp:new(i18n:sw("Search by name or template     Click a row to copy its template", "zh-Hans", "搜索敌人名称或模板名     点击列表行复制模板名"), "", true)
+	search.pos = v(gap, unit * 2)
+	search:set_width(pw - unit)
+	panel:add_child(search)
+	self.search = search
 
-	local close_btn = KButton:new(v(30, 20))
-	close_btn.text = "x"
-	close_btn.pos = v(pw - 34, 3)
-	close_btn.colors.background = {220, 180, 180, 255}
-	close_btn.colors.text = {20, 20, 20, 255}
-	function close_btn.on_click()
-		self:hide()
+	local row_h = unit + gap / 2
+	local header_y = search.pos.y + search.size.y + gap
+	local width = pw - unit
+	local list_y = header_y + row_h
+	local list = KEList:new(v(width, ph - list_y - gap))
+	list.pos = v(gap, list_y)
+	list.scroll_amount = row_h * 3
+	panel:add_child(list)
+	self.list_view = list
+
+	local function add_row(parent, name, translation, bg, color)
+		local first = KELabel:new(v((width - gap) * 0.6, row_h))
+		first.text = name
+		first.text_align = "left"
+		first.text_offset.x = gap
+		first.colors.text = color
+		parent:add_child(first)
+		local second = KELabel:new(v(width - gap - first.size.x, row_h))
+		second.pos.x = first.size.x
+		second.text = translation
+		second.colors.text = color
+		parent:add_child(second)
+		parent.colors.background = bg
 	end
-	panel:add_child(close_btn)
+	local header = KView:new(v(width, row_h))
+	header.pos = v(gap, header_y)
+	panel:add_child(header)
+	add_row(header, _("EDITOR_UI_COL_TEMPLATE_EN"), i18n:sw("Enemy name", "zh-Hans", _("EDITOR_UI_COL_NAME_CN")), C.surface, C.blue)
 
-	self.list_view = KView:new(v(pw - 20, ph - 52))
-	self.list_view.pos = v(10, 40)
-	self.list_view.clip = true
-	self.list_view.colors.background = {255, 255, 255, 255}
-	panel:add_child(self.list_view)
-
-	self.header = KView:new(v(self.list_view.size.x, 26))
-	self.header.colors.background = {236, 236, 236, 255}
-	self.list_view:add_child(self.header)
-
-	local h1 = KLabel:new(v(320, 26))
-	h1.pos = v(8, 0)
-	h1.text = _("EDITOR_UI_COL_TEMPLATE_EN")
-	h1.vertical_align = "middle"
-	h1.colors.text = {25, 25, 25, 255}
-	self.header:add_child(h1)
-
-	local h2 = KLabel:new(v(380, 26))
-	h2.pos = v(336, 0)
-	h2.text = _("EDITOR_UI_COL_NAME_CN")
-	h2.vertical_align = "middle"
-	h2.colors.text = {25, 25, 25, 255}
-	self.header:add_child(h2)
-
-	self.list_content = KView:new(v(self.list_view.size.x, 0))
-	self.list_content.pos = v(0, 26)
-	self.list_view:add_child(self.list_content)
-	self:_rebuild_rows()
-end
-
-function EnemyGlossaryView:_rebuild_rows()
-	self.list_content:remove_children()
-	E:ensure_loaded()
-	local rows = {}
-	for name, tpl in pairs(E.entities or {}) do
-		if string.sub(name, 1, 6) == "enemy_" and tpl.enemy then
-			local cn = enemy_cn_name(name, tpl)
-			if cn then
-				rows[#rows + 1] = {
-					name = name,
-					cn = cn
-				}
+	local search_title = search.lt.text
+	function search.on_change()
+		search.lt.text = search_title
+		local query = search.value:lower()
+		list:clear_rows()
+		for _, row in ipairs(rows) do
+			if row.search:find(query, 1, true) then
+				local item = KView:new(v(width - gap, row_h))
+				add_row(item, row.name, row.translated or "-", #list.children % 2 == 0 and C.panel or C.bg, C.text)
+				item.background = item.colors.background
+				function item:on_enter()
+					self.colors.background = C.hover
+				end
+				function item:on_exit()
+					self.colors.background = self.background
+				end
+				function item:on_click(button, x, y, istouch, moved)
+					if not moved then
+						love.system.setClipboardText(row.name)
+						search.lt.text = i18n:sw("Copied  ", "zh-Hans", "已复制  ") .. row.name
+					end
+				end
+				list:add_row(item)
 			end
 		end
+		if #list.children == 0 then
+			search.lt.text = i18n:sw("No matching enemies", "zh-Hans", "未找到匹配的敌人")
+		end
 	end
-	table.sort(rows, function(a, b)
-		return a.name < b.name
-	end)
-
-	local y = 0
-	for i, row in ipairs(rows) do
-		local bg = KView:new(v(self.list_view.size.x, 24))
-		bg.pos = v(0, y)
-		bg.colors.background = (i % 2 == 0) and {250, 250, 250, 255} or {242, 242, 242, 255}
-		self.list_content:add_child(bg)
-
-		local l1 = KLabel:new(v(320, 24))
-		l1.pos = v(8, y)
-		l1.text = row.name
-		l1.vertical_align = "middle"
-		l1.colors.text = {30, 30, 30, 255}
-		self.list_content:add_child(l1)
-
-		local l2 = KLabel:new(v(380, 24))
-		l2.pos = v(336, y)
-		l2.text = row.cn
-		l2.vertical_align = "middle"
-		l2.colors.text = {45, 45, 45, 255}
-		self.list_content:add_child(l2)
-
-		y = y + 24
-	end
-	self.list_content.size = v(self.list_view.size.x, y)
-end
-
-function EnemyGlossaryView:_on_scroll(dy)
-	local max_scroll = math.max(0, self.list_content.size.y - (self.list_view.size.y - 26))
-	self._scroll = math.max(0, math.min(max_scroll, self._scroll - dy * 24))
-	self.list_content.pos = v(0, 26 - self._scroll)
-end
-
-function EnemyGlossaryView:wheelmoved(dx, dy)
-	self:_on_scroll(dy)
+	search:on_change()
 end
 
 return EnemyGlossaryView
