@@ -4605,6 +4605,14 @@ return {
 		from = 1,
 		to = 1
 	},
+	stage_kr4_007_boss_dwarf_angry = {
+		prefix = "boss_dwarf",
+		ranges = {{2, 41}, {1}}
+	},
+	stage_kr4_007_boss_dwarf_swim = {
+		prefix = "boss_dwarf",
+		ranges = {{42, 173}, {200, 227}}
+	},
 	stage_kr4_007_boss_dwarf_up = {
 		prefix = "boss_dwarf",
 		from = 42,

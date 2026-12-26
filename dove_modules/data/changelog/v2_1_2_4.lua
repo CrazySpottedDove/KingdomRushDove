@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "feat: 引入4代主线资源并完成第6关"
+}, {
+	date = "2026-12-26",
+	author = "CrazySpottedDove",
+	message = "feat: 补充金王的对话和待机动作"
 }}

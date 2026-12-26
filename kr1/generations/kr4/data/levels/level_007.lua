@@ -2,6 +2,7 @@ local E = require("entity_db")
 local LU = require("level_utils")
 local P = require("path_db")
 local S = require("sound_db")
+local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 local signal = require("lib.hump.signal")
@@ -15,11 +16,23 @@ function level:update(store)
 		king.pos = V.v(260, 628)
 		simulation:queue_insert_entity(king)
 
+		local taunts = king.taunts
 		local next_steal_ts = store.tick_ts + math.random(45, 50)
+		local next_swim_ts = store.tick_ts + math.random(12, 18)
+		U.y_wait_unconditional(store, 1)
+		for i = 1, taunts.sets.intro.end_idx do
+			U.animation_start_once_specific_no_flip(king, "angry", store.tick_ts, 1)
+			SU.y_show_taunt_set(store, taunts, "intro", i, king.pos, nil, true)
+		end
+
+		local next_taunt_ts = store.tick_ts + math.random(taunts.delay_min, taunts.delay_max)
+		local count = taunts.sets.battle.end_idx
+		local line = math.random(count)
 		while store.wave_group_number < store.wave_group_total do
 			if store.wave_group_number > 0 and store.tick_ts >= next_steal_ts and store.player_gold >= 1000 then
 				next_steal_ts = store.tick_ts + math.random(45, 50)
-				U.animation_start_once_specific_no_flip(king, "steal", store.tick_ts, 1)
+				king.render.sprites[1].hidden = true
+				signal.emit("hud-gold-fx", "stage_kr4_007_boss_dwarf_steal", V.v(0.27, 0.16))
 				signal.emit("hud-gold-fx", "stage_kr4_007_boss_dwarf_coins_run", V.v(0.28, 0.2))
 				S:queue("dwarves_boss_dwarf_coin_steal")
 				for i = 1, 10 do
@@ -29,10 +42,15 @@ function level:update(store)
 					store.player_gold = math.max(0, store.player_gold - 1)
 					U.y_wait_unconditional(store, 0.05)
 				end
-				while store.wave_group_number < store.wave_group_total and not U.animation_finished(king, 1) do
-					coroutine.yield()
-				end
-				U.animation_start_loop_specific(king, "idle", false, store.tick_ts, 1)
+				king.render.sprites[1].hidden = false
+			elseif store.tick_ts >= next_swim_ts then
+				U.y_animation_play_once_specific_no_flip(king, "swim", store.tick_ts, 1)
+				next_swim_ts = store.tick_ts + math.random(22, 32)
+			elseif store.tick_ts >= next_taunt_ts then
+				U.animation_start_once_specific_no_flip(king, "angry", store.tick_ts, 1)
+				SU.y_show_taunt_set(store, taunts, "battle", line, king.pos, nil, true)
+				line = (line + math.random(1, count - 1) - 1) % count + 1
+				next_taunt_ts = store.tick_ts + math.random(taunts.delay_min, taunts.delay_max)
 			end
 			coroutine.yield()
 		end
