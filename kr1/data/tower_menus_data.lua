@@ -1750,6 +1750,54 @@ return {
 		tt_title = _("TOWER_ELF_REPAIR_NAME"),
 		tt_desc = _("TOWER_ELF_REPAIR_DESCRIPTION")
 	}}},
+	mercenary_troll_hut = {{M(tpl.buy_soldier, {
+		action_arg = "mercenary_troll_hunter_spear",
+		image = "kr4_special_icons_0016",
+		place = 5,
+		tt_title = _("MERCENARY_TROLL_HUNTER_SPEAR_NAME"),
+		tt_desc = _("MERCENARY_TROLL_HUNTER_SPEAR_DESCRIPTION")
+	}), M(tpl.buy_soldier, {
+		action_arg = "mercenary_troll_hunter_axe",
+		image = "kr4_special_icons_0017",
+		place = 6,
+		tt_title = _("MERCENARY_TROLL_HUNTER_AXE_NAME"),
+		tt_desc = _("MERCENARY_TROLL_HUNTER_AXE_DESCRIPTION")
+	}), tpl.rally}},
+	spider_nest = {{M(tpl.upgrade_power, {
+		action_arg = "spiderlings",
+		image = "kr4_special_icons_0041",
+		place = 6,
+		tt_phrase = _("TOWER_SPIDER_NEST_SPIDERLINGS_BOTTOM_TEXT"),
+		tt_list = {{
+			tt_title = _("TOWER_SPIDER_NEST_SPIDERLINGS_TITLE_1"),
+			tt_desc = _("TOWER_SPIDER_NEST_SPIDERLINGS_DESCRIPTION_1")
+		}, {
+			tt_title = _("TOWER_SPIDER_NEST_SPIDERLINGS_TITLE_2"),
+			tt_desc = _("TOWER_SPIDER_NEST_SPIDERLINGS_DESCRIPTION_2")
+		}}
+	}), M(tpl.upgrade_power, {
+		action_arg = "sticky_web",
+		image = "kr4_special_icons_0042",
+		place = 5,
+		tt_phrase = _("TOWER_SPIDER_NEST_STICKY_WEB_BOTTOM_TEXT"),
+		tt_list = {{
+			tt_title = _("TOWER_SPIDER_NEST_STICKY_WEB_TITLE_1"),
+			tt_desc = _("TOWER_SPIDER_NEST_STICKY_WEB_DESCRIPTION_1")
+		}}
+	}), tpl.rally}},
+	linirea_caravan = {{M(tpl.buy_attack, {
+		action_arg = 1,
+		image = "kr4_info_portraits_enemies_0049",
+		place = 5,
+		tt_title = _("TOWER_CARAVAN_SPAWN1_NAME_1"),
+		tt_desc = _("TOWER_CARAVAN_SPAWN1_DESCRIPTION_1")
+	}), M(tpl.buy_attack, {
+		action_arg = 2,
+		image = "kr4_info_portraits_enemies_0051",
+		place = 6,
+		tt_title = _("TOWER_CARAVAN_SPAWN2_NAME_1"),
+		tt_desc = _("TOWER_CARAVAN_SPAWN2_DESCRIPTION_1")
+	})}},
 	sasquash = {{M(tpl.buy_soldier, {
 		action_arg = "soldier_sasquash",
 		image = "main_icons_0017",

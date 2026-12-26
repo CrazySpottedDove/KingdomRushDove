@@ -58,5 +58,200 @@ return {
 		template_name = "enemy_stonebeard_geomancer",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0011",
 		portrait = "kr4_encyclopedia_creeps_0011"
+	},
+	{
+		template_name = "enemy_mechadwarf",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0012",
+		portrait = "kr4_encyclopedia_creeps_0012"
+	},
+	{
+		template_name = "enemy_boss_dwarf_mecha_kr4_007",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0101",
+		portrait = "kr4_encyclopedia_creeps_0077"
+	},
+	{
+		template_name = "enemy_northern_wildling",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0015",
+		portrait = "kr4_encyclopedia_creeps_0015"
+	},
+	{
+		template_name = "enemy_northern_huntress",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0014",
+		portrait = "kr4_encyclopedia_creeps_0014"
+	},
+	{
+		template_name = "enemy_blue_wyvern",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0024",
+		portrait = "kr4_encyclopedia_creeps_0024"
+	},
+	{
+		template_name = "enemy_glacial_wolf",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0022",
+		portrait = "kr4_encyclopedia_creeps_0022"
+	},
+	{
+		template_name = "enemy_northern_berserker",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0018",
+		portrait = "kr4_encyclopedia_creeps_0018"
+	},
+	{
+		template_name = "enemy_nanoq_warbear",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0019",
+		portrait = "kr4_encyclopedia_creeps_0019"
+	},
+	{
+		template_name = "enemy_ice_witch",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0020",
+		portrait = "kr4_encyclopedia_creeps_0020"
+	},
+	{
+		template_name = "enemy_apex_stalker",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0036",
+		portrait = "kr4_encyclopedia_creeps_0036"
+	},
+	{
+		template_name = "enemy_apex_shard",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0053",
+		portrait = "kr4_encyclopedia_creeps_0053"
+	},
+	{
+		template_name = "enemy_leap_dragon",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0037",
+		portrait = "kr4_encyclopedia_creeps_0037"
+	},
+	{
+		template_name = "enemy_valkyrie",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0016",
+		portrait = "kr4_encyclopedia_creeps_0016"
+	},
+	{
+		template_name = "enemy_draugr_gold",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0017",
+		portrait = "kr4_encyclopedia_creeps_0017"
+	},
+	{
+		template_name = "enemy_frost_giant",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0023",
+		portrait = "kr4_encyclopedia_creeps_0023"
+	},
+	{
+		template_name = "enemy_svell_druid",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0021",
+		portrait = "kr4_encyclopedia_creeps_0021"
+	},
+	{
+		template_name = "enemy_mega_boss_dragon_kr4_012",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0085",
+		portrait = "kr4_encyclopedia_creeps_0085"
+	},
+	{
+		template_name = "enemy_footman",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0025",
+		portrait = "kr4_encyclopedia_creeps_0025"
+	},
+	{
+		template_name = "enemy_elite_footman",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0026",
+		portrait = "kr4_encyclopedia_creeps_0026"
+	},
+	{
+		template_name = "enemy_banner_bearer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0027",
+		portrait = "kr4_encyclopedia_creeps_0027"
+	},
+	{
+		template_name = "enemy_hunting_dog",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0054",
+		portrait = "kr4_encyclopedia_creeps_0054"
+	},
+	{
+		template_name = "enemy_farmer_bucket",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0039",
+		portrait = "kr4_encyclopedia_creeps_0039"
+	},
+	{
+		template_name = "enemy_farmer_mile",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0040",
+		portrait = "kr4_encyclopedia_creeps_0040"
+	},
+	{
+		template_name = "enemy_farmer_rake",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0041",
+		portrait = "kr4_encyclopedia_creeps_0041"
+	},
+	{
+		template_name = "enemy_farmer_rooster",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0042",
+		portrait = "kr4_encyclopedia_creeps_0042"
+	},
+	{
+		template_name = "enemy_guardian_eagle",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0055",
+		portrait = "kr4_encyclopedia_creeps_0055"
+	},
+	{
+		template_name = "enemy_elven_warrior",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0046",
+		portrait = "kr4_encyclopedia_creeps_0046"
+	},
+	{
+		template_name = "enemy_musketeer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0028",
+		portrait = "kr4_encyclopedia_creeps_0028"
+	},
+	{
+		template_name = "enemy_devoted_priest",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0032",
+		portrait = "kr4_encyclopedia_creeps_0032"
+	},
+	{
+		template_name = "enemy_griffin_bombardier",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0035",
+		portrait = "kr4_encyclopedia_creeps_0035"
+	},
+	{
+		template_name = "enemy_golem_house",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0052",
+		portrait = "kr4_encyclopedia_creeps_0052"
+	},
+	{
+		template_name = "enemy_paladin",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0030",
+		portrait = "kr4_encyclopedia_creeps_0030"
+	},
+	{
+		template_name = "enemy_knight_rider",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0033",
+		portrait = "kr4_encyclopedia_creeps_0033"
+	},
+	{
+		template_name = "enemy_tower_shield_knight",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0029",
+		portrait = "kr4_encyclopedia_creeps_0029"
+	},
+	{
+		template_name = "enemy_arcane_magus",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0031",
+		portrait = "kr4_encyclopedia_creeps_0031"
+	},
+	{
+		template_name = "enemy_lightseeker_kr4_016",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0048",
+		portrait = "kr4_encyclopedia_creeps_0048"
+	},
+	{
+		template_name = "enemy_high_sorcerer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0034",
+		portrait = "kr4_encyclopedia_creeps_0034"
+	},
+	{
+		template_name = "enemy_war_wagon",
+		thumbnail = "kr4_info_portraits_enemies_0057",
+		portrait = "kr4_encyclopedia_creeps_0057"
+	},
+	{
+		template_name = "enemy_mega_knight",
+		thumbnail = "kr4_info_portraits_enemies_0086",
+		portrait = "kr4_encyclopedia_creeps_0086"
 	}
 }

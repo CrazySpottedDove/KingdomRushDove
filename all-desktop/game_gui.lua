@@ -21,6 +21,7 @@ local band = bit.band
 local bor = bit.bor
 local F = require("lib.klove.font_db")
 local I = require("lib.klove.image_db")
+local A = require("animation_db")
 local S = require("sound_db")
 local SU = require("screen_utils")
 local E = require("entity_db")
@@ -232,6 +233,24 @@ local signals = {
 		if game_gui.power_3 then
 			game_gui.power_3:early_wave_bonus(remaining_time)
 		end
+	end,
+
+	["hud-gold-fx"] = function(animation, anchor)
+		local hud = game_gui.hud_counters
+		local gold = hud.lbl_gold
+		local fx = KImageView:new(A:frame_name(animation, 1))
+		fx.pos = v(gold.pos.x + gold:get_text_width(gold.text) * 0.5, gold.pos.y + gold._voff + gold:get_font_height() * 0.5)
+		fx.anchor = v(fx.size.x * anchor.x, fx.size.y * anchor.y)
+		fx.scale = v(0.5, 0.5)
+		hud:add_child(fx)
+
+		local duration = A:animation_duration(animation)
+		timer:during(duration, function(dt, remaining)
+			local frame = A:fn(animation, duration - remaining)
+			fx:set_image(frame)
+		end, function()
+			fx:remove_from_parent()
+		end)
 	end,
 
 	["hide-gui"] = function()

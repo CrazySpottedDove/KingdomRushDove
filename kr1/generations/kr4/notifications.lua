@@ -47,6 +47,10 @@ return {
 		icon = "kr4_alert_creep_notxt_0012",
 		layout = N_ENEMY
 	},
+	enemy_mechadwarf = {
+		icon = "kr4_alert_creep_notxt_0013",
+		layout = N_ENEMY
+	},
 	TOWER_GENERATION4_FOUNDAMENTALS = {
 		always = true,
 		prefixes = {"TOWER_SHADOW_ARCHER", "TOWER_ORC_WARRIORS"},
@@ -61,5 +65,121 @@ return {
 		images = {"kr4_encyclopedia_towers_0010", "kr4_encyclopedia_towers_0005"},
 		subs = {"TOWER_MAGES_SUBTITLE", "TOWER_ENGINEERS_SUBTITLE"},
 		layout = N_TOWER_2
+	},
+	enemy_northern_wildling = {
+		icon = "kr4_alert_creep_notxt_0014",
+		layout = N_ENEMY
+	},
+	enemy_northern_huntress = {
+		icon = "kr4_alert_creep_notxt_0016",
+		layout = N_ENEMY
+	},
+	enemy_blue_wyvern = {
+		icon = "kr4_alert_creep_notxt_0024",
+		layout = N_ENEMY
+	},
+	enemy_glacial_wolf = {
+		icon = "kr4_alert_creep_notxt_0017",
+		layout = N_ENEMY
+	},
+	enemy_northern_berserker = {
+		icon = "kr4_alert_creep_notxt_0015",
+		layout = N_ENEMY
+	},
+	enemy_nanoq_warbear = {
+		icon = "kr4_alert_creep_notxt_0018",
+		layout = N_ENEMY
+	},
+	enemy_ice_witch = {
+		icon = "kr4_alert_creep_notxt_0019",
+		layout = N_ENEMY
+	},
+	enemy_apex_stalker = {
+		icon = "kr4_alert_creep_notxt_0020",
+		layout = N_ENEMY
+	},
+	enemy_apex_shard = {
+		icon = "kr4_alert_creep_notxt_0027",
+		layout = N_ENEMY
+	},
+	enemy_leap_dragon = {
+		icon = "kr4_alert_creep_notxt_0022",
+		layout = N_ENEMY
+	},
+	enemy_valkyrie = {
+		icon = "kr4_alert_creep_notxt_0023",
+		layout = N_ENEMY
+	},
+	enemy_draugr_gold = {
+		icon = "kr4_alert_creep_notxt_0021",
+		layout = N_ENEMY
+	},
+	enemy_frost_giant = {
+		icon = "kr4_alert_creep_notxt_0025",
+		layout = N_ENEMY
+	},
+	enemy_svell_druid = {
+		icon = "kr4_alert_creep_notxt_0026",
+		layout = N_ENEMY
+	},
+	enemy_footman = {
+		icon = "kr4_alert_creep_notxt_0028",
+		layout = N_ENEMY
+	},
+	enemy_elite_footman = {
+		icon = "kr4_alert_creep_notxt_0029",
+		layout = N_ENEMY
+	},
+	enemy_banner_bearer = {
+		icon = "kr4_alert_creep_notxt_0031",
+		layout = N_ENEMY
+	},
+	enemy_hunting_dog = {
+		icon = "kr4_alert_creep_notxt_0040",
+		layout = N_ENEMY
+	},
+	enemy_guardian_eagle = {
+		icon = "kr4_alert_creep_notxt_0041",
+		layout = N_ENEMY
+	},
+	enemy_elven_warrior = {
+		icon = "kr4_alert_creep_notxt_0042",
+		layout = N_ENEMY
+	},
+	enemy_musketeer = {
+		icon = "kr4_alert_creep_notxt_0030",
+		layout = N_ENEMY
+	},
+	enemy_devoted_priest = {
+		icon = "kr4_alert_creep_notxt_0037",
+		layout = N_ENEMY
+	},
+	enemy_griffin_bombardier = {
+		icon = "kr4_alert_creep_notxt_0035",
+		layout = N_ENEMY
+	},
+	enemy_paladin = {
+		icon = "kr4_alert_creep_notxt_0032",
+		layout = N_ENEMY
+	},
+	enemy_knight_rider = {
+		icon = "kr4_alert_creep_notxt_0033",
+		layout = N_ENEMY
+	},
+	enemy_tower_shield_knight = {
+		icon = "kr4_alert_creep_notxt_0034",
+		layout = N_ENEMY
+	},
+	enemy_arcane_magus = {
+		icon = "kr4_alert_creep_notxt_0036",
+		layout = N_ENEMY
+	},
+	enemy_high_sorcerer = {
+		icon = "kr4_alert_creep_notxt_0038",
+		layout = N_ENEMY
+	},
+	enemy_war_wagon = {
+		icon = "kr4_alert_creep_notxt_0043",
+		layout = N_ENEMY
 	}
 }

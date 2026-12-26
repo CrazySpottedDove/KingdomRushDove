@@ -191,6 +191,10 @@ function wave_spawn:init(store)
 				coroutine.yield()
 			end
 
+			if store.level.on_wave_end then
+				store.level:on_wave_end(store, i)
+			end
+
 			store.current_wave_group = nil
 			store.last_wave_ts = store.tick_ts
 			i = i + 1

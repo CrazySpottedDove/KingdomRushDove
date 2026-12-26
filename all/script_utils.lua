@@ -4139,7 +4139,7 @@ function SU.y_enemy_do_ranged_attack(store, this, target, attack)
 		end
 	end
 
-	while not U.animation_finished_default(this) do
+	while not attack.resume_after_shot and not U.animation_finished_default(this) do
 		if this.health.dead or this.unit.is_stunned and not attack.ignore_stun then
 			return false
 		end
