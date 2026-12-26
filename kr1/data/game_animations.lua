@@ -3750,6 +3750,16 @@ return {
 		from = 1,
 		to = 35
 	},
+	stage_kr4_009_iceberg_splash = {
+		prefix = "stage_kr4_009_Stage8_iceberg_splash",
+		from = 1,
+		to = 18
+	},
+	stage_kr4_009_iceberg_cracks = {
+		prefix = "stage_kr4_009_Stage8_iceberg_terrain_cracks",
+		from = 1,
+		to = 6
+	},
 	stage_kr4_009_ship_loop = {
 		prefix = "stage_kr4_009_Stage8_ship",
 		from = 1,
@@ -3794,6 +3804,41 @@ return {
 		prefix = "stage_kr4_009_Stage8_big_penguin",
 		from = 64,
 		to = 91
+	},
+	stage_kr4_009_penguin_walk = {
+		prefix = "stage_kr4_009_Stage8_big_penguin",
+		from = 92,
+		to = 120
+	},
+	stage_kr4_009_tiny_penguin_idle = {
+		prefix = "stage_kr4_009_Stage8_tiny_penguin",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_009_tiny_penguin_flutter = {
+		prefix = "stage_kr4_009_Stage8_tiny_penguin",
+		from = 2,
+		to = 25
+	},
+	stage_kr4_009_tiny_penguin_dance = {
+		prefix = "stage_kr4_009_Stage8_tiny_penguin",
+		from = 26,
+		to = 90
+	},
+	stage_kr4_009_tiny_penguin_walk = {
+		prefix = "stage_kr4_009_Stage8_tiny_penguin",
+		from = 91,
+		to = 108
+	},
+	stage_kr4_009_boxing_penguin_idle = {
+		prefix = "stage_kr4_009_Stage8_penguins",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_009_boxing_penguin_punch = {
+		prefix = "stage_kr4_009_Stage8_penguins",
+		from = 83,
+		to = 130
 	},
 	stage_kr4_009_seal_idle = {
 		prefix = "stage_kr4_009_Stage8_seal",

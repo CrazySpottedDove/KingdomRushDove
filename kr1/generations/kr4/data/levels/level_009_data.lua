@@ -275,10 +275,8 @@ return {
 			pos = v(1150, 60)
 		},
 		{
-			template = "decal_static",
-			pos = v(760, 27),
-			["render.sprites[1].name"] = "stage_kr4_009_Stage8_iceberg",
-			["render.sprites[1].z"] = Z_DECALS - 10
+			template = "decal_kr4_009_iceberg",
+			pos = v(996, -221)
 		},
 		{
 			template = "decal_static",
@@ -295,35 +293,67 @@ return {
 		},
 		{
 			template = "decal_kr4_009_penguin",
+			walk_x = 335,
+			["render.sprites[1].flip_x"] = true,
 			pos = v(278, 706)
 		},
 		{
 			template = "decal_kr4_009_penguin",
+			walk_x = 772,
 			pos = v(792, 477)
 		},
 		{
 			template = "decal_kr4_009_penguin",
+			walk_x = 810,
 			pos = v(830, 490)
 		},
 		{
 			template = "decal_kr4_009_penguin",
+			walk_x = 210,
+			["render.sprites[1].flip_x"] = true,
 			pos = v(180, 178)
 		},
 		{
-			template = "decal_kr4_009_penguin",
+			template = "decal_kr4_009_tiny_penguin",
+			walk_x = 220,
+			["render.sprites[1].flip_x"] = true,
 			pos = v(140, 161)
 		},
 		{
-			template = "decal_kr4_009_penguin",
+			template = "decal_kr4_009_tiny_penguin",
+			walk_x = 300,
 			pos = v(330, 690)
 		},
 		{
-			template = "decal_kr4_009_penguin",
+			template = "decal_kr4_009_tiny_penguin",
+			walk_x = 295,
 			pos = v(270, 670)
 		},
 		{
-			template = "decal_kr4_009_penguin",
+			template = "decal_kr4_009_tiny_penguin",
+			walk_x = 813,
+			["render.sprites[1].flip_x"] = true,
 			pos = v(822, 470)
+		},
+		{
+			template = "decal_kr4_009_boxing_penguin",
+			pos = v(140, 666)
+		},
+		{
+			template = "decal_kr4_009_boxing_penguin",
+			pos = v(880, 110)
+		},
+		{
+			template = "decal_kr4_009_boxing_penguin",
+			pos = v(140, 430)
+		},
+		{
+			template = "decal_kr4_009_boxing_penguin",
+			pos = v(940, 245)
+		},
+		{
+			template = "decal_kr4_009_boxing_penguin",
+			pos = v(450, 135)
 		},
 		{
 			template = "decal_kr4_009_fish",
@@ -340,26 +370,6 @@ return {
 		{
 			template = "decal_kr4_009_fish",
 			pos = v(430, 30)
-		},
-		{
-			template = "decal_kr4_009_penguin",
-			pos = v(140, 666)
-		},
-		{
-			template = "decal_kr4_009_penguin",
-			pos = v(880, 110)
-		},
-		{
-			template = "decal_kr4_009_penguin",
-			pos = v(140, 430)
-		},
-		{
-			template = "decal_kr4_009_penguin",
-			pos = v(940, 245)
-		},
-		{
-			template = "decal_kr4_009_penguin",
-			pos = v(450, 135)
 		}
 	},
 	level_mode_overrides = {

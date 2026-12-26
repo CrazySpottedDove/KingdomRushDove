@@ -252,25 +252,25 @@ return {
 		files = {"kr4_level8_vikingship_dooropens.ogg"},
 		gain = 1,
 		loop = false,
-		source_group = "SFX"
+		source_group = "SPECIALS"
 	},
 	stage_kr4_009_vikingship_oar = {
 		files = {"kr4_level8_vikingship_oar.ogg"},
 		gain = 1,
 		loop = false,
-		source_group = "SFX"
+		source_group = "SPECIALS"
 	},
 	stage_kr4_009_vikingship_retreat = {
 		files = {"kr4_level8_vikingship_retreat.ogg"},
 		gain = 1,
 		loop = false,
-		source_group = "SFX"
+		source_group = "SPECIALS"
 	},
 	stage_kr4_009_vikingship_strand = {
 		files = {"kr4_level8_vikingship_strand.ogg"},
 		gain = 1,
 		loop = false,
-		source_group = "SFX"
+		source_group = "SPECIALS"
 	},
 	stage_kr4_009_seal = {
 		files = {"kr4_level8_seal.ogg"},
@@ -303,6 +303,12 @@ return {
 		gain = 1,
 		loop = false,
 		source_group = "SFX"
+	},
+	stage_kr4_008_carelesswhisper = {
+		files = {"kr4_level7_carelesswhisper_achievement.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SPECIALS"
 	},
 	stage_kr4_008_vikinggirl = {
 		files = {"kr4_level7_vikinggirl.ogg"},

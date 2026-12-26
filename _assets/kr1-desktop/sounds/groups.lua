@@ -235,6 +235,7 @@ return {
 			"MusicBattlePrep_kr4_008",
 			"MusicBattle_kr4_008",
 			"stage_kr4_008_greathorn",
+			"stage_kr4_008_carelesswhisper",
 			"stage_kr4_008_vikinggirl",
 			"barbarians_apex_shard_spawn",
 			"barbarians_berseker_whirlwindattack",

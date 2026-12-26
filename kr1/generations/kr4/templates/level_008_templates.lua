@@ -29,13 +29,13 @@ tt.main_script.update = function(this, store)
 	U.y_animation_play_once_specific_no_flip(this, "death", store.tick_ts, 1)
 end
 
-local function play_horn(this, store)
+local function play_horn(this, store, sound, duration)
 	U.y_animation_play_default(this, "in", nil, store.tick_ts)
 	U.y_animation_play_default(this, "lookLoop", nil, store.tick_ts)
 	U.y_animation_play_default(this, "toPlay", nil, store.tick_ts)
 	U.animation_start(this, "playLoop", nil, store.tick_ts, true, nil, true)
-	S:queue("stage_kr4_008_greathorn")
-	U.y_wait_unconditional(store, 3)
+	S:queue(sound)
+	U.y_wait_unconditional(store, duration)
 	U.y_animation_play_default(this, "outPlay", nil, store.tick_ts)
 	U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 end
@@ -56,7 +56,7 @@ end
 tt.render.sprites[5].hidden = true
 tt.main_script.update = function(this, store)
 	signal.emit("hide-gui")
-	play_horn(this, store)
+	play_horn(this, store, "stage_kr4_008_greathorn", 3)
 	signal.emit("show-gui")
 	for i = 1, 3 do
 		wait_for_click(this)
@@ -68,7 +68,7 @@ tt.main_script.update = function(this, store)
 	end
 	wait_for_click(this)
 	this.render.sprites[5].hidden = false
-	play_horn(this, store)
+	play_horn(this, store, "stage_kr4_008_carelesswhisper", 3)
 end
 
 tt = E:register_t("fx_kr4_008_troll_skater", "fx")
