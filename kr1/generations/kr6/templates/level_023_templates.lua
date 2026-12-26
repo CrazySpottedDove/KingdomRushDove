@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local scripts = require("scripts")
 local U = require("utils")
@@ -788,7 +789,12 @@ tt.main_script.update = function(this, store)
 				intro_taunt_done = true
 				local o = this.taunt_balloon_offset
 				for _, taunt in ipairs(this.intro_taunts) do
-					signal.emit("show-balloon_tutorial-pos", taunt, false, V.v(this.pos.x + o.x, this.pos.y + o.y))
+					shoutbox.show(store, {
+						text_key = taunt,
+						pos = V.v(this.pos.x + o.x, this.pos.y + o.y),
+						tail = "bottom",
+						duration = 2
+					})
 					y_wait(this.intro_taunt_duration)
 				end
 			end
@@ -804,7 +810,12 @@ tt.main_script.update = function(this, store)
 			end
 			last_idle_taunt = table.remove(idle_taunt_deck)
 			local o = this.taunt_balloon_offset
-			signal.emit("show-balloon_tutorial-pos", last_idle_taunt, false, V.v(this.pos.x + o.x, this.pos.y + o.y))
+			shoutbox.show(store, {
+				text_key = last_idle_taunt,
+				pos = V.v(this.pos.x + o.x, this.pos.y + o.y),
+				tail = "bottom",
+				duration = 2
+			})
 			y_wait(this.idle_taunt_duration)
 			idle_taunt_ts = store.tick_ts
 			idle_taunt_cd = U.frandom(this.idle_taunt_cooldown_min, this.idle_taunt_cooldown_max)
@@ -837,10 +848,10 @@ tt.idle_taunt_cooldown_min = 60
 tt.idle_taunt_cooldown_max = 90
 tt.idle_taunt_menu_delay = 2
 tt.intro_taunt_delay = 1.5
-tt.intro_taunts = {"S223_DRUID_0"}
+tt.intro_taunts = {"TAUNT_STAGE_223_ARCHDRUID_INTRO_0001"}
 tt.idle_taunt_duration = 2.4
 tt.intro_taunt_duration = tt.idle_taunt_duration + 0.5
-tt.idle_taunts = {"S223_DRUID_1", "S223_DRUID_2", "S223_DRUID_3"}
+tt.idle_taunts = {"TAUNT_STAGE_223_ARCHDRUID_0001", "TAUNT_STAGE_223_ARCHDRUID_0002", "TAUNT_STAGE_223_ARCHDRUID_0003"}
 tt.bears = {"soldier_stage_223_druid_bear", "soldier_stage_223_druid_bear_lvl2"}
 tt.unlock_layers = {
 	skill_a = {{

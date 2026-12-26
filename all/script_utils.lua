@@ -15,7 +15,7 @@ local U = require("utils")
 local TU = require("all.tower_utils")
 local LU = require("level_utils")
 local UP = require("kr1.upgrades")
-local kr5_tb = require("kr5_taunt_balloon")
+local shoutbox = require("shoutbox")
 
 local V = require("lib.klua.vector")
 local bit = require("bit")
@@ -4710,9 +4710,8 @@ end
 ---@param pos table? 显示位置（可选）
 ---@param duration number? 持续时间（可选）
 ---@param wait boolean? 是否等待显示完成（可选）
----@param decal string? 使用的贴图名称（可选）
 ---@return table 创建的嘲讽实体
-function SU.y_show_taunt_set(store, taunts, set_name, index, pos, duration, wait, decal)
+function SU.y_show_taunt_set(store, taunts, set_name, index, pos, duration, wait)
 	if not taunts or not taunts.sets or set_name == nil then
 		return nil
 	end
@@ -4735,43 +4734,20 @@ function SU.y_show_taunt_set(store, taunts, set_name, index, pos, duration, wait
 
 	duration = duration or taunts.duration
 
-	if kr5_tb.uses_balloons(store) then
-		local taunt_id = string.format(set.format, index)
-		local bd = kr5_tb.get_def(taunt_id)
-
-		if bd and kr5_tb.is_gui_balloon(bd) then
-			signal.emit("show-balloon_tutorial", taunt_id, false)
-
-			if wait then
-				local wait_duration = duration or kr5_tb.taunt_duration(bd.time) or taunts.duration
-
-				U.y_wait_unconditional(store, wait_duration)
-			end
-
-			return nil
-		end
-	end
-
-	pos = pos or set.pos or taunts.pos
-
-	if not pos then
+	local opts = table.clone(set.shoutbox or taunts.shoutbox or {})
+	local origin = pos or opts.pos or set.pos or taunts.pos
+	if not origin then
 		return nil
 	end
 
-	local offset = set.offset or taunts.offset or V.v(0, 0)
-	local t = E:create_entity(decal or set.decal_name or taunts.decal_name)
-
-	if not t or not t.texts or not t.texts.list or not t.texts.list[1] then
-		return nil
+	local offset = set.offset or taunts.offset
+	opts.world = set.world or taunts.world
+	opts.pos = V.v(origin.x + offset.x, origin.y + offset.y)
+	opts.text = _(string.format(set.format, index))
+	if not opts.dialog then
+		opts.duration = duration
 	end
-
-	t.texts.list[1].text = _(string.format(set.format, index))
-	t.pos.x, t.pos.y = pos.x + offset.x, pos.y + offset.y
-	t.tween.ts = store.tick_ts
-	t.duration = duration
-	t.start_ts = store.tick_ts
-
-	simulation:queue_insert_entity(t)
+	local t = shoutbox.show(store, opts)
 
 	if wait then
 		U.y_wait_unconditional(store, duration)

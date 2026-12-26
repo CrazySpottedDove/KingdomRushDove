@@ -9522,7 +9522,6 @@ function scripts.tower_pandas.update(this, store)
 	a2.ts = store.tick_ts
 
 	local spawn_cooldown = a2.cooldown
-	local shooter_active = false
 	local last_panda_shoot_idx = random(1, #this.pandas)
 	local panda_spawn_anims = {}
 
@@ -9801,19 +9800,21 @@ function scripts.tower_pandas.update(this, store)
 				end
 			end
 
-			shooter_active = false
+			local shooter_idx = last_panda_shoot_idx
+			local shooter
 
-			for _, panda in pairs(this.pandas) do
-				if not this.render.sprites[panda.render].hidden and not panda.in_animation then
-					shooter_active = true
+			for i = 1, #this.pandas do
+				shooter_idx = km.zmod(shooter_idx + 1, #this.pandas)
+				local panda = this.pandas[shooter_idx]
+
+				if panda.status == "on_tower" and not panda.in_animation and not this.render.sprites[panda.render].hidden then
+					shooter = panda
 
 					break
 				end
 			end
 
-			if not shooter_active then
-			-- block empty
-			else
+			if shooter then
 				a.cooldown = a_base_cooldown / (#this.pandas - #this.barrack.soldiers)
 
 				if store.tick_ts - a.ts < a.cooldown * this.tower.cooldown_factor then
@@ -9825,25 +9826,11 @@ function scripts.tower_pandas.update(this, store)
 						a.ts = store.tick_ts
 						a.count = a.count + 1
 
-						local panda
-						local shooter_idx = last_panda_shoot_idx
-						local shooter_sid
-						local is_panda_green = false
+						last_panda_shoot_idx = shooter_idx
+						shooter.in_animation = true
 
-						for i = 1, #this.pandas do
-							shooter_idx = km.zmod(shooter_idx + 1, #this.pandas)
-							panda = this.pandas[shooter_idx]
-
-							if panda.status == "on_tower" and not panda.in_animation then
-								last_panda_shoot_idx = shooter_idx
-								shooter_sid = panda.render
-								is_panda_green = panda.is_panda_green
-								panda.in_animation = true
-
-								break
-							end
-						end
-
+						local shooter_sid = shooter.render
+						local is_panda_green = shooter.is_panda_green
 						local bullet_data = a.bullet_list[shooter_idx]
 						local start_offset = a.bullet_start_offset[shooter_idx]
 						local an, af = animation_name_facing_point(this, "shoot", enemy.pos, shooter_sid, start_offset)
@@ -9855,7 +9842,7 @@ function scripts.tower_pandas.update(this, store)
 						animation_start(this, an, af, store.tick_ts, false, shooter_sid)
 
 						last_target_pos = enemy.pos
-						panda.shoot_cfg = {
+						shooter.shoot_cfg = {
 							bullet_data = bullet_data,
 							start_offset = start_offset,
 							shooter_sid = shooter_sid,

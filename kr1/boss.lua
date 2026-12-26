@@ -282,7 +282,27 @@ tt.souls_aura = "veznan_souls_aura"
 tt.white_circle = "decal_eb_veznan_white_circle"
 tt.taunts.delay_min = fts(400)
 tt.taunts.delay_max = fts(700)
-tt.taunts.decal_name = "decal_s12_shoutbox"
+tt.taunts.world = {
+	shape = {
+		width = 548,
+		height = 197,
+		border = {140, 101, 165},
+		fill = {27, 24, 30},
+		x = 137,
+		y = 33,
+		w = 265,
+		h = 113,
+		tail = "top",
+		base = 151,
+		length = 29,
+		lean = -15
+	},
+	offset = vec_2(-3, 6),
+	size = vec_2(164, 70),
+	font_size = 24,
+	text_color = {233, 189, 255},
+	line_height = 1
+}
 tt.taunts.pos = vec_2(525, 608)
 tt.taunts.sets.welcome = CC("taunt_set")
 tt.taunts.sets.welcome.format = "VEZNAN_TAUNT_%04d"
@@ -1199,6 +1219,29 @@ tt.render.sprites[2].anchor.y = anchor_y
 tt.taunt = {}
 tt.taunt.cooldown = 4
 tt.taunt.format = "FINAL_BOSS_TAUNT_%04d"
+tt.taunt.world = {
+	shape = {
+		width = 332,
+		height = 110,
+		border = {74, 163, 170},
+		fill = {33, 37, 44},
+		x = 62,
+		y = 5,
+		w = 265,
+		h = 99,
+		tail = "side-left",
+		base = 42,
+		length = 59,
+		lean = -14
+	},
+	offset = vec_2(20, 2),
+	size = vec_2(176, 70),
+	font_size = 24,
+	text_color = {94, 217, 229},
+	line_height = 0.8,
+	font = "body_bold",
+	timed = true
+}
 tt.taunt.start_idx = 3
 tt.taunt.end_idx = 25
 tt.taunt.left_pos = vec_2(331, 677)
@@ -1215,30 +1258,6 @@ tt.vis.bans_at_home = bor(F_RANGED, F_SKELETON, F_MOD, F_BLOCK, F_LETHAL, F_FREE
 tt.vis.bans_in_battlefield = bor(F_SKELETON, F_POISON, F_LETHAL, F_FREEZE)
 tt.vis.bans_in_pieces = F_ALL
 tt.vis.bans = tt.vis.bans_at_home
-
-tt = RT("decal_umbra_shoutbox", "decal_tween")
-AC(tt, "texts", "timed")
-tt.render.sprites[1].name = "finalBoss_tauntBox"
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[2].offset = vec_2(20, 2)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(176, 70)
-tt.texts.list[1].font_name = "body_bold"
-tt.texts.list[1].font_sizes = {24, 23, 18}
-tt.texts.list[1].color = {94, 217, 229}
-tt.texts.list[1].line_height = 0.8
-tt.texts.list[1].sprite_id = 2
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].name = "scale"
-tt.tween.props[1].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[1].loop = true
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.remove = false
 
 tt = RT("ray_umbra", "bullet")
 tt.image_width = 190
@@ -1435,7 +1454,29 @@ tt.taunt.normal_pos = vec_2(579, 655)
 tt.taunt.death_pos = vec_2(656, 610)
 tt.taunt.duration = 4
 tt.taunt.attack_duration = 1.25
-tt.taunt.shoutbox = "decal_umbra_guy_shoutbox"
+tt.taunt.world = {
+	shape = {
+		width = 295,
+		height = 141,
+		border = {198, 89, 60},
+		fill = {33, 37, 44},
+		x = 26,
+		y = 4,
+		w = 263,
+		h = 100,
+		tail = "bottom",
+		base = 58,
+		length = 33,
+		lean = -16
+	},
+	offset = vec_2(7, 15),
+	size = vec_2(168, 60),
+	font_size = 20,
+	text_color = {255, 145, 114},
+	line_height = 0.8,
+	font = "body_bold",
+	timed = true
+}
 tt.taunt.ts = 0
 
 tt = RT("umbra_guy_force_field", "decal_tween")
@@ -1464,30 +1505,6 @@ tt.sound_events.insert = "TeslaAttack"
 
 tt = RT("fx_ray_umbra_guy_explosion", "fx")
 tt.render.sprites[1].name = "ray_umbra_guy_explosion"
-
-tt = RT("decal_umbra_guy_shoutbox", "decal_tween")
-AC(tt, "texts", "timed")
-tt.render.sprites[1].name = "finalBoss_GuyTauntBox"
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[2].offset = vec_2(7, 15)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(168, 60)
-tt.texts.list[1].font_name = "body_bold"
-tt.texts.list[1].font_size = 20
-tt.texts.list[1].color = {255, 145, 114}
-tt.texts.list[1].line_heights = {0.8, 0.8}
-tt.texts.list[1].sprite_id = 2
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].name = "scale"
-tt.tween.props[1].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[1].loop = true
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.remove = false
 
 tt = RT("eb_leviathan", "boss")
 AC(tt, "attacks")
@@ -1557,6 +1574,29 @@ tt.render.sprites[1].z = Z_DECALS + 2
 tt.render.sprites[1].anchor.y = 0.15254237288135594
 
 tt = RT("eb_dracula", "boss")
+tt.world = {
+	shape = {
+		width = 278,
+		height = 141,
+		border = {198, 56, 74},
+		fill = {33, 37, 44},
+		x = 7,
+		y = 36,
+		w = 264,
+		h = 99,
+		tail = "top",
+		base = 166,
+		length = 32,
+		lean = -14
+	},
+	offset = vec_2(0, -9),
+	size = vec_2(172, 62),
+	font_size = 20,
+	text_color = {255, 114, 114},
+	line_height = i18n:cjk(0.8, nil, 1.1, 0.7),
+	font = "body_bold",
+	timed = true
+}
 AC(tt, "melee")
 image_y = 80
 anchor_y = 0.1375
@@ -1870,50 +1910,34 @@ tt.taunts.sets.casting.format = "EB_DROW_QUEEN_TAUNT_KIND_CASTING_%04d"
 tt.taunts.sets.casting.start_idx = 1
 tt.taunts.sets.casting.end_idx = 4
 tt.taunts.sets.casting.pos = vec_2(791, 348)
-tt.taunts.sets.casting.decal_name = "decal_drow_queen_shoutbox_casting"
 tt.taunts.sets.sitting.format = "EB_DROW_QUEEN_TAUNT_KIND_SITTING_%04d"
 tt.taunts.sets.sitting.start_idx = 1
 tt.taunts.sets.sitting.end_idx = 5
-tt.taunts.decal_name = "decal_drow_queen_shoutbox"
+tt.taunts.world = {
+	shape = {
+		width = 287,
+		height = 174,
+		border = {140, 93, 172},
+		fill = {29, 27, 29},
+		x = 6,
+		y = 39,
+		w = 274,
+		h = 96,
+		tail = "top",
+		base = 216,
+		length = 34,
+		lean = 31
+	},
+	offset = vec_2(0, 1),
+	size = vec_2(180, 58),
+	font_size = 20,
+	text_color = {233, 189, 255},
+	line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
+}
+tt.taunts.sets.casting.world = table.deepclone(tt.taunts.world)
+tt.taunts.sets.casting.world.shape.base = 48
+tt.taunts.sets.casting.world.shape.lean = -31
 tt.taunts.pos = vec_2(870, 376)
-
-tt = RT("decal_drow_queen_shoutbox", "decal_tween")
-AC(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "malicia_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "malicia_taunt_0002"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = CC("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = vec_2(0, 1)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(180, 58)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = 20
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = CC("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
-
-tt = RT("decal_drow_queen_shoutbox_casting", "decal_drow_queen_shoutbox")
-tt.render.sprites[2].name = "malicia_taunt_0003"
 
 tt = RT("decal_drow_queen_flying", "decal")
 tt.render.sprites[1].name = "s11_malicia_teleportLoop"
@@ -2016,7 +2040,27 @@ tt.unit.mod_offset = vec_2(0, 38)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.flags = bor(tt.vis.flags, F_DARK_ELF)
 tt.vis.bans = bor(tt.vis.bans, F_STUN)
-tt.taunts.decal_name = "decal_eb_spider_shoutbox"
+tt.taunts.world = {
+	shape = {
+		width = 290,
+		height = 143,
+		border = {132, 97, 161},
+		fill = {27, 24, 30},
+		x = 43,
+		y = 44,
+		w = 241,
+		h = 94,
+		tail = "side-left",
+		base = 55,
+		length = 39,
+		lean = 35
+	},
+	offset = vec_2(13, -13),
+	size = vec_2(158, 56),
+	font_size = i18n:cjk(28, nil, 22, nil),
+	text_color = {233, 189, 255},
+	line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
+}
 tt.taunts.duration = 2
 tt.taunts.offset = vec_2(130, 120)
 tt.taunts.sets = {
@@ -2174,13 +2218,6 @@ tt.tween.remove = false
 tt.tween.props[1].name = "scale"
 tt.tween.props[1].keys = {{0, vec_1(1.5)}, {fts(7), vec_1(60)}}
 
-tt = RT("decal_eb_spider_shoutbox", "decal_drow_queen_shoutbox")
-tt.render.sprites[1].name = "stage15_taunts_0001"
-tt.render.sprites[2].name = "stage15_taunts_0003"
-tt.render.sprites[3].offset = vec_2(13, -13)
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].size = vec_2(158, 56)
-
 tt = RT("eb_bram", "boss")
 AC(tt, "melee", "timed_attacks", "taunts")
 tt.enemy.gold = 250
@@ -2251,7 +2288,27 @@ tt.timed_attacks.list[1].nodes_limit = 0
 tt.timed_attacks.list[1].vis_flags = bor(F_RANGED, F_MOD)
 tt.timed_attacks.list[1].sound = "ElvesBossBramGroundStomp"
 tt.taunts.duration = 3.7
-tt.taunts.decal_name = "decal_s18_shoutbox"
+tt.taunts.world = {
+	shape = {
+		width = 287,
+		height = 174,
+		border = {167, 65, 65},
+		fill = {27, 24, 30},
+		x = 6,
+		y = 39,
+		w = 274,
+		h = 96,
+		tail = "bottom",
+		base = 95,
+		length = 33,
+		lean = 28
+	},
+	offset = vec_2(0, 1),
+	size = vec_2(180, 58),
+	font_size = 22,
+	text_color = {229, 86, 86},
+	line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
+}
 tt.taunts.pos = vec_2(736, 719)
 tt.taunts.sets.welcome = CC("taunt_set")
 tt.taunts.sets.welcome.format = "BOSS_BRAM_TAUNT_WELCOME_%04d"
@@ -5095,7 +5152,7 @@ tt.reveal_bullet_t = "bullet_stage_218_veznan_soul_reveal"
 tt.reveal_cast_decal = "fx_veznan_heal_decal"
 tt.reveal_catch_offset = v(0, 26)
 tt.reveal_taunt_animation = "idle"
-tt.reveal_taunt_balloon = "S18_BOSS_02"
+tt.reveal_taunt_balloon = "TAUNT_STAGE_18_BOSS_0002"
 tt.reveal_taunt_balloon_offset = v(0, 65)
 tt.reveal_hero_stun_mod = "mod_stage_218_veznan_reveal_stun"
 

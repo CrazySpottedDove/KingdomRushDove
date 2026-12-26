@@ -280,7 +280,12 @@ tt.taunts.delay_min = 20
 tt.taunts.delay_max = 30
 tt.taunts.sets = {}
 tt.taunts.sets.pre_bossfight = CC("taunt_set")
-tt.taunts.sets.pre_bossfight.format = "LV19_NAVIRA_TAUNT_%02i"
+tt.taunts.sets.pre_bossfight.format = "TAUNT_STAGE19_BOSS_NAVIRA_FIGHT_%04i"
+tt.taunts.sets.pre_bossfight.shoutbox = {
+	pos = vec_2(810, 590),
+	dialog = {255, 190, 20, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.pre_bossfight.end_idx = 6
 tt.fire_balls_count = 3
 tt.fire_balls_cd = 25

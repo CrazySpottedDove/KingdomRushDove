@@ -433,6 +433,7 @@ function level:init(store)
 self.manual_hero_insertion=false
 end
 function level:update(store)
+local shoutbox=require("shoutbox")
 for _,pi in ipairs(NO_FLAG_PATHS) do
 W.db.flags_visibility[pi]={false,false,false}
 end
@@ -525,7 +526,7 @@ move_to(hunter4,V.v(450,600))
 U.y_wait(store,INTRO_CLIMBERS_TO_KINGPIN)
 signal.emit("pan-zoom-camera",CINE_CAM_TIME,INTRO_KINGPIN_CAM_POS,INTRO_KINGPIN_CAM_ZOOM)
 U.y_wait(store,CINE_CAM_TIME)
-signal.emit("show-balloon_tutorial-pos","S21_INTRO_01",false,V.vclone(BOSS_BALLOON_POS))
+shoutbox.show(store,{text_key="TAUNT_STAGE_21_INTRO_0001",pos=BOSS_BALLOON_POS,tail="top"})
 U.y_wait(store,INTRO_KINGPIN_TAUNT_TIME)
 throne._angry_release=true
 U.y_wait(store,INTRO_KINGPIN_MAX_WAIT,function()
@@ -650,7 +651,7 @@ while not throne.delayed_play.jump_started do
 coroutine.yield()
 end
 if cinematic then
-signal.emit("show-balloon_tutorial-pos","S21_BOSS_01",false,V.vclone(BOSS_BALLOON_POS))
+shoutbox.show(store,{text_key="TAUNT_STAGE_21_BOSS_0001",pos=BOSS_BALLOON_POS,tail="top",duration=2.5})
 end
 end
 if cart_time<jump_time then

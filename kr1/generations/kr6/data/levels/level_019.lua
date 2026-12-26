@@ -1,3 +1,4 @@
+local shoutbox=require("shoutbox")
 local LU=require("level_utils")
 local E=require("entity_db")
 local U=require("utils")
@@ -128,7 +129,7 @@ U.y_wait(store,0.5)
 black_knight.render.sprites[1].flip_x=true
 U.y_wait(store,0.5)
 local balloon_pos=V.v(black_knight.pos.x,black_knight.pos.y+black_knight.health_bar.offset.y+15)
-signal.emit("show-balloon_tutorial-pos","S19_INTRO_02",false,balloon_pos)
+shoutbox.show(store,{text_key="TAUNT_STAGE_19_INTRO_0002",pos=balloon_pos})
 U.y_wait(store,3)
 signal.emit("pan-zoom-camera",3,{y=390,x=400},1.3)
 black_knight.idle_flip.chance=0.4

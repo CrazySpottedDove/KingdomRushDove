@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local S = require("sound_db")
 local U = require("utils")
@@ -360,7 +361,13 @@ function controller_stage_24_machinist.update(this, store)
 					if store.level_mode == GAME_MODE_CAMPAIGN then
 						local taunt_idx = math.random(1, 3)
 
-						signal.emit("show-balloon_tutorial", string.format("LV24_MACHINIST_BEFORE_BOSSFIGHT_%02i", taunt_idx), false)
+						shoutbox.show(store, {
+							text_key = string.format("TAUNT_STAGE24_BOSS_MACHINIST_BEFORE_BOSSFIGHT_%04i", taunt_idx),
+							pos = ({vec_2(20, 460), vec_2(0, 430), vec_2(10, 445)})[taunt_idx],
+							duration = ({1.25, 3, 2.5})[taunt_idx],
+							dialog = {221, 107, 57, 255},
+							tail = "bottom-left"
+						})
 					end
 
 					elevator.go_down = true

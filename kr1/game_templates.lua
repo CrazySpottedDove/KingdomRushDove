@@ -199,33 +199,6 @@ tt = RT("decal_blackburn_smash_ground", "decal_timed")
 tt.render.sprites[1].name = "fx_blackburn_smash_ground"
 tt.render.sprites[1].z = Z_DECALS
 
-tt = RT("decal_s12_shoutbox", "decal_tween")
-AC(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "boss_veznan_taunts_love_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[2].offset = vec_2(-3, 6)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(164, 70)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = 24
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(1, 1)
-tt.texts.list[1].sprite_id = 2
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = CC("tween_prop")
-tt.tween.props[3].name = "scale"
-tt.tween.props[3].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[3].loop = true
-tt.tween.props[4] = table.deepclone(tt.tween.props[3])
-tt.tween.props[4].sprite_id = 2
-
 tt = RT("decal_veznan_strike", "decal_timed")
 tt.render.sprites[1].name = "decal_veznan_strike"
 tt.render.sprites[1].z = Z_DECALS
@@ -4538,33 +4511,6 @@ tt.render.sprites[1].anchor.y = 0.19230769230769232
 tt.pos = vec_2(138, 383)
 tt.sound_events.push = "BombExplosionSound"
 
-tt = RT("decal_s18_shoutbox", "decal_tween")
-AC(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "theBeheader_taunt"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[2].offset = vec_2(0, 1)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(180, 58)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = 22
-tt.texts.list[1].color = {229, 86, 86}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 2
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = CC("tween_prop")
-tt.tween.props[3].name = "scale"
-tt.tween.props[3].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[3].loop = true
-tt.tween.props[4] = table.deepclone(tt.tween.props[3])
-tt.tween.props[4].sprite_id = 2
-
 tt = RT("decal_s19_drizzt_gnoll", "decal_scripted")
 tt.render.sprites[1].prefix = "decal_s19_drizzt_gnoll"
 tt.render.sprites[1].name = "idle"
@@ -5096,44 +5042,6 @@ tt.damage_max = 0.0016
 
 -- G5
 
-tt = E:register_t("decal_tutorial_arborean_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "arborean_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "arborean_taunt_0004"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(0, 1)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(180, 58)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = 20
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[1].sprite_id = 1
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].sprite_id = 1
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
-tt.tween.remove = true
-
 tt = E:register_t("decal_waves", "decal_loop")
 tt.render.sprites[1].name = "stage_2_props_waves"
 
@@ -5224,47 +5132,18 @@ tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_19_boss_navira_start = CC("taunt_set")
 tt.taunts.sets.stage_19_boss_navira_start.format = "TAUNT_STAGE19_BOSS_NAVIRA_START_%04i"
-tt.taunts.sets.stage_19_boss_navira_start.decal_name = "decal_stage19_boss_navira_shoutbox"
-tt.taunts.sets.stage_19_boss_navira_start.pos = v(460, 550)
+tt.taunts.sets.stage_19_boss_navira_start.shoutbox = {
+	pos = vec_2(810, 590),
+	dialog = {255, 190, 20, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.stage_19_boss_navira_before_bossfight = CC("taunt_set")
 tt.taunts.sets.stage_19_boss_navira_before_bossfight.format = "TAUNT_STAGE19_BOSS_NAVIRA_BEFORE_BOSSFIGHT_%04i"
-tt.taunts.sets.stage_19_boss_navira_before_bossfight.decal_name = "decal_stage19_boss_navira_shoutbox"
-tt.taunts.sets.stage_19_boss_navira_before_bossfight.pos = v(460, 550)
-
-tt = E:register_t("decal_stage19_boss_navira_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "cultist_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "cultist_taunt_0003"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(13, -13)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(158, 56)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
+tt.taunts.sets.stage_19_boss_navira_before_bossfight.shoutbox = {
+	pos = vec_2(810, 590),
+	dialog = {255, 190, 20, 255},
+	tail = "bottom-left"
+}
 
 tt = E:register_t("fx_arborean_sentinels_spearmen_spear_hit", "fx")
 tt.render.sprites[1].name = "tower_arborean_sentinels_spearmen_hitFx"
@@ -5307,86 +5186,25 @@ tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_06_cult_leader_greetings = CC("taunt_set")
 tt.taunts.sets.stage_06_cult_leader_greetings.format = "TAUNT_STAGE06_CULTIST_GREETING_%04i"
-tt.taunts.sets.stage_06_cult_leader_greetings.decal_name = "decal_stage06_cultist_shoutbox"
-tt.taunts.sets.stage_06_cult_leader_greetings.pos = v(740, 670)
+tt.taunts.sets.stage_06_cult_leader_greetings.shoutbox = {
+	pos = vec_2(630, 625),
+	dialog = {250, 50, 80, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.stage_06_boss_pig_response = CC("taunt_set")
 tt.taunts.sets.stage_06_boss_pig_response.format = "TAUNT_STAGE06_BOSS_PIG_RESPONSE_%04i"
-tt.taunts.sets.stage_06_boss_pig_response.decal_name = "decal_stage06_boss_pig_shoutbox"
-tt.taunts.sets.stage_06_boss_pig_response.pos = v(460, 550)
+tt.taunts.sets.stage_06_boss_pig_response.shoutbox = {
+	pos = vec_2(545, 625),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-right"
+}
 tt.taunts.sets.stage_06_boss_pig_prebattle = CC("taunt_set")
 tt.taunts.sets.stage_06_boss_pig_prebattle.format = "TAUNT_STAGE06_BOSS_PIG_PREBATTLE_%04i"
-tt.taunts.sets.stage_06_boss_pig_prebattle.decal_name = "decal_stage06_boss_pig_shoutbox"
-tt.taunts.sets.stage_06_boss_pig_prebattle.pos = v(460, 550)
-
-tt = E:register_t("decal_stage06_cultist_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "cultist_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "cultist_taunt_0003"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(13, -13)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(158, 56)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
-
-tt = E:register_t("decal_stage06_boss_pig_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "boss_pig_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "boss_pig_taunt_0005"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(13, -13)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(158, 56)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].color = {180, 80, 52}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
+tt.taunts.sets.stage_06_boss_pig_prebattle.shoutbox = {
+	pos = vec_2(545, 625),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-right"
+}
 
 tt = E:register_t("decal_stage_11_cult_leader", "decal")
 E:add_comps(tt, "taunts", "tween")
@@ -5397,10 +5215,20 @@ tt.taunts.delay_min = 20
 tt.taunts.delay_max = 30
 tt.taunts.sets = {}
 tt.taunts.sets.pre_bossfight = CC("taunt_set")
-tt.taunts.sets.pre_bossfight.format = "LV11_CULTIST_TAUNT_%02i"
+tt.taunts.sets.pre_bossfight.format = "TAUNT_STAGE11_CULTIST_LEADER_FIGHT_%04i"
+tt.taunts.sets.pre_bossfight.shoutbox = {
+	pos = vec_2(730, 504),
+	dialog = {250, 50, 80, 255},
+	tail = "top"
+}
 tt.taunts.sets.pre_bossfight.end_idx = 6
 tt.taunts.sets.in_bossfight = CC("taunt_set")
-tt.taunts.sets.in_bossfight.format = "LV11_CULTIST_TAUNT_IN_BOSSFIGHT_%02i"
+tt.taunts.sets.in_bossfight.format = "TAUNT_STAGE11_CULTIST_LEADER_IN_BOSSFIGHT_%04i"
+tt.taunts.sets.in_bossfight.shoutbox = {
+	pos = vec_2(730, 504),
+	dialog = {250, 50, 80, 255},
+	tail = "top"
+}
 tt.taunts.sets.in_bossfight.end_idx = 6
 tt.tween.props[1] = E:clone_c("tween_prop")
 tt.tween.props[1].name = "offset"
@@ -5445,43 +5273,11 @@ tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_11_cult_leader = CC("taunt_set")
 tt.taunts.sets.stage_11_cult_leader.format = "TAUNT_STAGE06_CULTIST_GREETING_%04i"
-tt.taunts.sets.stage_11_cult_leader.decal_name = "decal_stage11_cultist_shoutbox"
-tt.taunts.sets.stage_11_cult_leader.pos = v(740, 670)
-
-tt = E:register_t("decal_stage11_cultist_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "cultist_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "cultist_taunt_0003"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(13, -13)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(158, 56)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
+tt.taunts.sets.stage_11_cult_leader.shoutbox = {
+	pos = vec_2(630, 625),
+	dialog = {250, 50, 80, 255},
+	tail = "bottom-left"
+}
 
 tt = E:register_t("decal_stage_11_veznan_skill_soldiers", "decal_sequence")
 tt.render.sprites[1].prefix = "stage11_veznan_export_spawn_decal"
@@ -5693,41 +5489,6 @@ tt.tween.props[4] = table.deepclone(tt.tween.props[1])
 tt.tween.props[4].sprite_id = 4
 tt.tween.props[5] = table.deepclone(tt.tween.props[1])
 tt.tween.props[5].sprite_id = 5
-
-tt = E:register_t("decal_stage15_cultist_shoutbox", "decal_tween")
-E:add_comps(tt, "texts")
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].name = "cultist_taunt_0001"
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = E:clone_c("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].name = "cultist_taunt_0003"
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].animated = false
-tt.render.sprites[3].z = Z_BULLETS
-tt.render.sprites[3].offset = v(13, -13)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = v(158, 56)
-tt.texts.list[1].font_name = "taunts"
-tt.texts.list[1].font_size = i18n:cjk(28, nil, 22, nil)
-tt.texts.list[1].color = {233, 189, 255}
-tt.texts.list[1].line_height = i18n:cjk(0.8, 0.9, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 3
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].keys = {{0, 0}, {0.25, 255}, {"this.duration-0.25", 255}, {"this.duration", 0}}
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.props[3] = table.deepclone(tt.tween.props[1])
-tt.tween.props[3].sprite_id = 3
-tt.tween.props[4] = E:clone_c("tween_prop")
-tt.tween.props[4].name = "scale"
-tt.tween.props[4].keys = {{0, v(1.01, 1.01)}, {0.4, v(0.99, 0.99)}, {0.8, v(1.01, 1.01)}}
-tt.tween.props[4].loop = true
-tt.tween.props[5] = table.deepclone(tt.tween.props[4])
-tt.tween.props[5].sprite_id = 2
-tt.tween.props[6] = table.deepclone(tt.tween.props[4])
-tt.tween.props[6].sprite_id = 3
 
 tt = E:register_t("decal_stage_15_boss_cult_leader_ray", "decal_tween")
 tt.render.sprites[1].prefix = "mutamydrias_ray_decalDef"
@@ -8032,8 +7793,6 @@ tt.explotion_damage_type = DAMAGE_EXPLOSION
 tt.explotion_vis_bans = bor(F_ENEMY)
 tt.explotion_vis_flags = bor(F_AREA, F_ENEMY)
 
-tt = E:register_t("decal_stage24_boss_machinist_shoutbox", "decal_stage06_cultist_shoutbox")
-
 tt = E:register_t("taunts_s24_controller")
 E:add_comps(tt, "main_script", "taunts", "editor")
 tt.load_file = "level_001_taunts"
@@ -8042,10 +7801,12 @@ tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_24_boss_machinist_before_bossfight = CC("taunt_set")
 tt.taunts.sets.stage_24_boss_machinist_before_bossfight.format = "TAUNT_STAGE24_BOSS_MACHINIST_BEFORE_BOSSFIGHT_%04i"
-tt.taunts.sets.stage_24_boss_machinist_before_bossfight.decal_name = "decal_stage24_boss_machinist_shoutbox"
-tt.taunts.sets.stage_24_boss_machinist_before_bossfight.pos = v(460, 550)
-
-tt = E:register_t("decal_stage25_machinist_shoutbox", "decal_stage06_cultist_shoutbox")
+tt.taunts.sets.stage_24_boss_machinist_before_bossfight.shoutbox = {
+	pos = vec_2(20, 460),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-left",
+	duration = 1.25
+}
 
 tt = E:register_t("taunts_s25_controller")
 E:add_comps(tt, "main_script", "taunts", "editor")
@@ -8054,11 +7815,11 @@ tt.main_script.insert = scripts.taunts_controller.insert
 tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_25_machinist_end = CC("taunt_set")
-tt.taunts.sets.stage_25_machinist_end.format = "TAUNT_STAGE25_MACHINIST_END_%04i"
-tt.taunts.sets.stage_25_machinist_end.decal_name = "decal_stage25_machinist_shoutbox"
-tt.taunts.sets.stage_25_machinist_end.pos = v(460, 550)
-
-tt = E:register_t("decal_stage26_boss_shoutbox", "decal_stage06_cultist_shoutbox")
+tt.taunts.sets.stage_25_machinist_end.format = "TAUNT_STAGE25_BOSS_MACHINIST_END_%04i"
+tt.taunts.sets.stage_25_machinist_end.shoutbox = {
+	pos = vec_2(545, 450),
+	dialog = {221, 107, 57, 255}
+}
 
 tt = E:register_t("taunts_s26_controller")
 E:add_comps(tt, "main_script", "taunts", "editor")
@@ -8067,9 +7828,12 @@ tt.main_script.insert = scripts.taunts_controller.insert
 tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_26_boss_before_bossfight = CC("taunt_set")
-tt.taunts.sets.stage_26_boss_before_bossfight.format = "TAUNT_STAGE26_BOSS_BEFORE_BOSSFIGHT_%04i"
-tt.taunts.sets.stage_26_boss_before_bossfight.decal_name = "decal_stage26_boss_shoutbox"
-tt.taunts.sets.stage_26_boss_before_bossfight.pos = v(460, 550)
+tt.taunts.sets.stage_26_boss_before_bossfight.format = "TAUNT_STAGE26_BOSS_GRYMBEARD_BEFORE_BOSSFIGHT_%04i"
+tt.taunts.sets.stage_26_boss_before_bossfight.shoutbox = {
+	pos = vec_2(140, 570),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-left"
+}
 
 tt = E:register_t("decal_stage_25_fist", "decal")
 tt.render.sprites[1].prefix = "DLC_stage3_robot_armDef"

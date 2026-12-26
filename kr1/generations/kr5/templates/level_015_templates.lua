@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -136,9 +137,19 @@ function controller_stage_15_cult_leader_tower.update(this, store)
 				S:queue("Stage15MydriasEnter")
 				U.y_animation_play_group(this, "enter", nil, store.tick_ts, 1, "layers")
 				U.animation_start_group(this, "idleup", nil, store.tick_ts, true, "layers")
-				signal.emit("show-balloon_tutorial", "LV15_CULTIST03", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_STAGE15_CULTIST_0003",
+					pos = vec_2(915, 590),
+					dialog = {250, 50, 80, 255},
+					tail = "bottom-right"
+				})
 				U.y_wait_unconditional(store, 4)
-				signal.emit("show-balloon_tutorial", "LV15_CULTIST04", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_STAGE15_CULTIST_0004",
+					pos = vec_2(915, 590),
+					dialog = {250, 50, 80, 255},
+					tail = "bottom-right"
+				})
 				U.y_wait_unconditional(store, 4)
 				S:queue("Stage15MutatedMydriasEnter")
 				U.y_animation_play_group(this, "transform", nil, store.tick_ts, 1, "layers")
@@ -160,7 +171,12 @@ function controller_stage_15_cult_leader_tower.update(this, store)
 
 				simulation:queue_insert_entity(denas)
 				U.y_wait_unconditional(store, 2)
-				signal.emit("show-balloon_tutorial", "LV15_DENAS01", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_STAGE15_DENAS_0001",
+					pos = vec_2(560, 490),
+					dialog = {0, 204, 204, 255},
+					tail = "bottom-left"
+				})
 				U.y_wait_unconditional(store, 4)
 				S:stop_group("MUSIC")
 				S:queue("MusicBossFight_115")
@@ -396,10 +412,18 @@ tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.stage_15_cult_leader_greetings = CC("taunt_set")
 tt.taunts.sets.stage_15_cult_leader_greetings.format = "TAUNT_STAGE15_CULTIST_%04i"
-tt.taunts.sets.stage_15_cult_leader_greetings.decal_name = "decal_stage15_cultist_shoutbox"
+tt.taunts.sets.stage_15_cult_leader_greetings.shoutbox = {
+	pos = vec_2(915, 590),
+	dialog = {250, 50, 80, 255},
+	tail = "bottom-right"
+}
 tt.taunts.sets.in_bossfight = CC("taunt_set")
-tt.taunts.sets.in_bossfight.format = "LV15_CULTIST01_BOSSFIGHT_%02i"
-tt.taunts.sets.in_bossfight.decal_name = "decal_stage11_cultist_shoutbox"
+tt.taunts.sets.in_bossfight.format = "TAUNT_STAGE15_CULTIST_BEFORE_BOSSFIGHT_%04i"
+tt.taunts.sets.in_bossfight.shoutbox = {
+	pos = vec_2(915, 590),
+	dialog = {250, 50, 80, 255},
+	tail = "bottom-right"
+}
 tt.taunts.sets.in_bossfight.end_idx = 6
 
 local controller_terrain_3_stage_15_glare = {}

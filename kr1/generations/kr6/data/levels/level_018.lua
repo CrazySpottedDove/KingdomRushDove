@@ -1,3 +1,4 @@
+local shoutbox=require("shoutbox")
 local LU=require("level_utils")
 local P=require("path_db")
 local E=require("entity_db")
@@ -603,7 +604,7 @@ e.health.dead=true
 end
 end
 end
-local INTRO_TAUNTS={{"taunt3_in","S18_INTRO_01"},{"taunt1","S18_INTRO_02"}}
+local INTRO_TAUNTS={{"taunt3_in","TAUNT_STAGE_18_INTRO_0001",150},{"taunt1","TAUNT_STAGE_18_INTRO_0002"}}
 local BALCONY_BALLOON_OFFSET=V.v(-5,-12)
 local function balcony_balloon_pos(body)
 return V.v(body.pos.x+BALCONY_BALLOON_OFFSET.x,body.pos.y+BALCONY_BALLOON_OFFSET.y)
@@ -626,7 +627,7 @@ S:queue("Stage218IntroCinematicVeznanEyesAppear")
 U.y_animation_play(body,"in",nil,store.tick_ts,1)
 for _,taunt in ipairs(INTRO_TAUNTS) do
 U.y_wait(store,0.3)
-signal.emit("show-balloon_tutorial-pos",taunt[2],false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key=taunt[2],pos=balcony_balloon_pos(body),style="purple",max_width=taunt[3]})
 U.y_animation_play(body,taunt[1],nil,store.tick_ts,1)
 end
 U.animation_start(body,"idle",nil,store.tick_ts,true,nil,true)
@@ -713,7 +714,7 @@ signal.emit("pan-zoom-camera",0.6,v(512,400),1)
 U.y_wait(store,1.5)
 local body=find_entity(store,"decal_stage_218_veznan_body")
 if body then
-signal.emit("show-balloon_tutorial-pos","S18_TRANS_00",false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key="TAUNT_STAGE_18_TRANSITION_0000",pos=balcony_balloon_pos(body),style="purple"})
 U.animation_start(body,"taunt1",nil,store.tick_ts,false,1,true)
 end
 U.y_wait(store,2)
@@ -753,13 +754,13 @@ while not denas.cinematic_entrance_done do
 coroutine.yield()
 end
 if body then
-signal.emit("show-balloon_tutorial-pos","S18_TRANS_02",false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key="TAUNT_STAGE_18_TRANSITION_0002",pos=balcony_balloon_pos(body),style="purple"})
 U.y_animation_play(body,"taunt1",nil,store.tick_ts,1)
 U.animation_start(body,"idle",nil,store.tick_ts,true,nil,true)
 end
 local puerta=find_entity(store,"decal_stage_218_puerta")
 if body then
-signal.emit("show-balloon_tutorial-pos","S18_TRANS_03",false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key="TAUNT_STAGE_18_TRANSITION_0003",pos=balcony_balloon_pos(body),style="purple"})
 S:queue("Stage218VeznanLaugh")
 S:queue("Stage218MidCinematicTowerVeznanSnap",{delay=fts(VEZNAN_TAUNT2_FRAMES+VEZNAN_SNAP_FRAME)})
 U.y_animation_play(body,"taunt2",nil,store.tick_ts,1)
@@ -802,7 +803,7 @@ signal.emit("show-gui")
 signal.emit("end-cinematic")
 launch_next_wave(store)
 end
-local PHASE3_TAUNT={"taunt2","S18_PHASE3_01"}
+local PHASE3_TAUNT={"taunt2","TAUNT_STAGE_18_PHASE3_0001"}
 local GRIETA_FRAMES=66
 local MOLOCH_APPEAR_DELAY=0.5
 local MOLOCH_DEATH_DELAY=fts(13)
@@ -846,7 +847,7 @@ if body then
 while body.render.sprites[1].name~="idle" do
 coroutine.yield()
 end
-signal.emit("show-balloon_tutorial-pos",PHASE3_TAUNT[2],false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key=PHASE3_TAUNT[2],pos=balcony_balloon_pos(body),style="purple"})
 U.y_animation_play(body,PHASE3_TAUNT[1],nil,store.tick_ts,1)
 U.animation_start(body,"summon_oroch",nil,store.tick_ts,false)
 end
@@ -883,7 +884,7 @@ signal.emit("show-gui")
 signal.emit("end-cinematic")
 launch_next_wave(store)
 end
-local BOSS_TAUNT={"taunt3","S18_BOSS_01"}
+local BOSS_TAUNT={"taunt3","TAUNT_STAGE_18_BOSS_0001"}
 local function y_boss_phase(store)
 for _,sp in ipairs(BOSS_SPAWNS) do
 P:activate_path(sp.pi)
@@ -907,7 +908,7 @@ S:queue("MusicBossPreFight_218")
 close_portals(store)
 signal.emit("pan-zoom-camera",0.8,v(512,768),1.3)
 U.y_wait(store,1)
-signal.emit("show-balloon_tutorial-pos",BOSS_TAUNT[2],false,balcony_balloon_pos(body))
+shoutbox.show(store,{text_key=BOSS_TAUNT[2],pos=balcony_balloon_pos(body),style="purple"})
 U.y_animation_play(body,BOSS_TAUNT[1],nil,store.tick_ts,1)
 U.y_wait(store,0.2)
 U.animation_start(body,"out_balcon",nil,store.tick_ts,false)

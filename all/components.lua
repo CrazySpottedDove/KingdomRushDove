@@ -1077,7 +1077,7 @@ taunts.delay_max = 20
 taunts.duration = 4
 taunts.sets = {}
 taunts.offset = v(0, 0)
-taunts.decal_name = nil
+taunts.shoutbox = nil
 taunts.ts = 0
 taunts.next_ts = 0
 
@@ -1086,7 +1086,7 @@ taunt_set.format = nil
 taunt_set.start_idx = 1
 taunt_set.end_idx = 1
 taunt_set.idxs = nil
-taunt_set.decal_name = nil
+taunt_set.shoutbox = nil
 taunt_set.pos = nil
 
 local moon = E:register_c("moon")

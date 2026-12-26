@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local P = require("path_db")
 local U = require("utils")
 local V = require("lib.klua.vector")
@@ -282,15 +283,27 @@ local function accusation_update(this, store, script)
 			bb.corrupt = true
 			U.y_wait(store, fts(61) + 1)
 			local bb_balloon_pos = V.v(bb.pos.x - 6, bb.pos.y + 60)
-			signal.emit("show-balloon_tutorial-pos", "S15_MID_01", false, bb_balloon_pos)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_MID_0001",
+				pos = bb_balloon_pos
+			})
 			U.y_wait(store, 3.5)
 			local witch_balloon_pos = cauldron.dialog_pos
-			signal.emit("show-balloon_tutorial-pos", "S15_MID_02", false, witch_balloon_pos)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_MID_0002",
+				pos = witch_balloon_pos
+			})
 			U.y_wait(store, 3.5)
-			signal.emit("show-balloon_tutorial-pos", "S15_MID_03", false, bb_balloon_pos)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_MID_0003",
+				pos = bb_balloon_pos
+			})
 			U.y_wait(store, 3.5)
 			U.y_wait(store, fts(111) - 2)
-			signal.emit("show-balloon_tutorial-pos", "S15_MID_04", false, witch_balloon_pos)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_MID_0004",
+				pos = witch_balloon_pos
+			})
 			U.y_wait(store, 3)
 			S:queue(this.sound_boil, {
 				delay = fts(14)

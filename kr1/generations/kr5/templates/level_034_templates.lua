@@ -1,4 +1,4 @@
-local signal = require("lib.hump.signal")
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local S = require("sound_db")
 local U = require("utils")
@@ -122,7 +122,11 @@ controller_boss_princess_iron_fan_waves_update = function(this, store)
 		this.last_taunt = this.current_taunt
 		this.current_taunt = taunt
 		U.y_animation_wait(this, 1, this.render.sprites[1].runs + 1)
-		signal.emit("show-balloon_tutorial", taunt, false)
+		shoutbox.show(store, {
+			text_key = taunt,
+			pos = vec_2(600, 450),
+			dialog = {255, 50, 80, 255}
+		})
 		local speak_anim = "1"
 		U.animation_start_default(this, "speak_loop" .. speak_anim, nil, store.tick_ts, true)
 		U.y_wait_unconditional(store, 4)
@@ -151,10 +155,10 @@ controller_boss_princess_iron_fan_waves_update = function(this, store)
 		this.shield_end_ts = store.tick_ts + this.shield_duration
 		in_middle = true
 		if store.wave_group_number == 5 and not this.did_taunt_5 then
-			this.do_taunt = "LV34_BOSS_BOSS_WAVES_01"
+			this.do_taunt = "TAUNT_LVL34_BOSS_WAVES_01"
 			manage_taunts()
 		elseif store.wave_group_number == 12 and not this.did_taunt_12 then
-			this.do_taunt = "LV34_BOSS_BOSS_WAVES_02"
+			this.do_taunt = "TAUNT_LVL34_BOSS_WAVES_02"
 			manage_taunts()
 		end
 	end

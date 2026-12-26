@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local U = require("utils")
 local V = require("lib.klua.vector")
@@ -312,9 +313,19 @@ function controller_stage_22_boss_crocs.update(this, store)
 				next_ts = store.tick_ts + cooldown
 
 				U.y_wait_unconditional(store, 0.5)
-				signal.emit("show-balloon_tutorial", "LV22_BOSS_BEFORE_FIGHT_EAT_0" .. taunt_index, false)
+				shoutbox.show(store, {
+					text_key = "LV22_BOSS_BEFORE_FIGHT_EAT_0" .. taunt_index,
+					pos = vec_2(494, 592),
+					dialog = {255, 50, 80, 255},
+					tail = "top"
+				})
 				U.y_wait_unconditional(store, 3.5)
-				signal.emit("show-balloon_tutorial", "LV22_MAGE_BEFORE_FIGHT_RESPONSE_0" .. taunt_index, false)
+				shoutbox.show(store, {
+					text_key = "LV22_MAGE_BEFORE_FIGHT_RESPONSE_0" .. taunt_index,
+					pos = vec_2(410, 540),
+					dialog = {107, 255, 10, 255},
+					tail = "bottom-left"
+				})
 
 				taunt_index = taunt_index + 1
 

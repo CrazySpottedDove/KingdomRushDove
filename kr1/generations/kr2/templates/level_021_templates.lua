@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local U = require("utils")
 require("all.constants")
@@ -12,14 +13,12 @@ local function decal_taunting_dracula_update(this, store)
 	local last_was_moon = false
 	local last_wave
 	local function show_taunt(pos_idx, fmt, idx, duration)
-		local t = E:create_entity("decal_dracula_shoutbox")
-		t.texts.list[1].text = _(string.format(fmt, idx))
-		t.pos = taunt.taunt_positions[pos_idx]
-		t.timed.duration = duration
-		t.render.sprites[1].ts = store.tick_ts
-		t.render.sprites[2].ts = store.tick_ts
-		simulation:queue_insert_entity(t)
-		return t
+		return shoutbox.show(store, {
+			world = taunt.world,
+			text = _(string.format(fmt, idx)),
+			pos = taunt.taunt_positions[pos_idx],
+			duration = duration
+		})
 	end
 	this.showing = true
 	this.pos = taunt.dracula_positions[pos_idx]
@@ -84,7 +83,7 @@ tt.taunt.idx_welcome = {1, 2}
 tt.taunt.idx_moon = {1, 4}
 tt.taunt.idx_generic = {1, 12}
 tt.taunt.duration = 4
-tt.taunt.shoutbox = "decal_dracula_shoutbox"
+tt.taunt.world = E:get_template("eb_dracula").world
 tt.taunt.dracula_positions = {vec_2(328, 615), vec_2(708, 615)}
 tt.taunt.taunt_positions = {vec_2(327, 558), vec_2(707, 558)}
 tt.taunt.ts = 0
@@ -92,26 +91,3 @@ local function AC(tpl, ...)
 	return E:add_comps(tpl, ...)
 end
 local i18n = require("i18n")
-tt = E:register_t("decal_dracula_shoutbox", "decal_tween")
-AC(tt, "texts", "timed")
-tt.render.sprites[1].name = "HalloweenBoss_tauntBox"
-tt.render.sprites[1].animated = false
-tt.render.sprites[1].z = Z_BULLETS
-tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].animated = false
-tt.render.sprites[2].z = Z_BULLETS
-tt.render.sprites[2].offset = vec_2(0, -9)
-tt.texts.list[1].text = "Hello world"
-tt.texts.list[1].size = vec_2(172, 62)
-tt.texts.list[1].font_name = "body_bold"
-tt.texts.list[1].font_size = 20
-tt.texts.list[1].color = {255, 114, 114}
-tt.texts.list[1].line_height = i18n:cjk(0.8, nil, 1.1, 0.7)
-tt.texts.list[1].sprite_id = 2
-tt.texts.list[1].fit_height = true
-tt.tween.props[1].name = "scale"
-tt.tween.props[1].keys = {{0, vec_2(1.01, 1.01)}, {0.4, vec_2(0.99, 0.99)}, {0.8, vec_2(1.01, 1.01)}}
-tt.tween.props[1].loop = true
-tt.tween.props[2] = table.deepclone(tt.tween.props[1])
-tt.tween.props[2].sprite_id = 2
-tt.tween.remove = false

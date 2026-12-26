@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -79,7 +80,12 @@ controller_stage_30_boss_spiders_update = function(this, store)
 			this.render.sprites[this.render.sid_queen_podium].runs = 0
 			this.render.sprites[this.render.sid_queen_podium].loop = false
 			U.y_animation_wait(this, this.render.sid_queen_podium)
-			signal.emit("show-balloon_tutorial", this.do_taunt, false)
+			shoutbox.show(store, {
+				text_key = this.do_taunt,
+				pos = vec_2(533, 652),
+				dialog = {255, 50, 80, 255},
+				tail = "top"
+			})
 			U.y_animation_play(this, "taunt", nil, store.tick_ts, 1, this.render.sid_queen_podium)
 			U.animation_start(this, "idle", nil, store.tick_ts, true, this.render.sid_queen_podium)
 			this.do_taunt = nil
@@ -100,7 +106,7 @@ controller_stage_30_boss_spiders_update = function(this, store)
 					end
 					U.y_animation_wait(this, this.render.sid_queen_podium)
 					U.animation_start(this, "idle", nil, store.tick_ts, true, this.render.sid_queen_podium)
-					this.do_taunt = "LV30_BOSS_ABILITY_0" .. taunts_index
+					this.do_taunt = "TAUNT_LVL30_BOSS_ABILITY_0" .. taunts_index
 					taunts_index = taunts_index + 1
 					if taunts_index > 7 then
 						taunts_index = 1

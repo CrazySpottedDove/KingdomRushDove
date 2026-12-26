@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local U = require("utils")
@@ -108,7 +109,7 @@ controller_stage_35_update = function(this, store)
 						y = 700
 					}, 1.5)
 					U.y_wait_unconditional(store, 1.2)
-					controller_boss.do_taunt = "LV35_BOSS_DESTROY_HOUSE_0" .. destroy_houses_times
+					controller_boss.do_taunt = "TAUNT_LVL35_BOSS_DESTROY_HOUSE_0" .. destroy_houses_times
 					U.y_wait_unconditional(store, 3.5)
 					if destroy_houses_times == 1 then
 						controller_boss.activate = "redboy"
@@ -179,7 +180,12 @@ function controller_stage_35_bull_king.update(this, store)
 	local function manage_taunts()
 		if this.do_taunt then
 			U.y_animation_play(this, "speak_in", nil, store.tick_ts, 1)
-			signal.emit("show-balloon_tutorial", this.do_taunt, false)
+			shoutbox.show(store, {
+				text_key = this.do_taunt,
+				pos = vec_2(512, 550),
+				dialog = {255, 50, 80, 255},
+				tail = "top"
+			})
 			U.y_animation_play(this, "speak_loop", nil, store.tick_ts, 2, 1)
 			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 
@@ -232,7 +238,7 @@ function controller_stage_35_bull_king.update(this, store)
 			U.y_wait_unconditional(store, 2.5)
 			U.y_animation_play(this, "spawn_in", nil, store.tick_ts, 1)
 
-			this.do_taunt = "LV35_BOSS_PREFIGHT_01"
+			this.do_taunt = "TAUNT_LVL35_BOSS_PREFIGHT_01"
 
 			manage_taunts()
 			U.animation_start_default(this, "spawn_run", nil, store.tick_ts, false)
@@ -505,7 +511,13 @@ function controller_stage_35_princess_powers.update(this, store)
 
 		if this.do_taunt then
 			U.y_animation_play(this, "speak_in1", nil, store.tick_ts, 1, 1)
-			signal.emit("show-balloon_tutorial", this.do_taunt, false)
+			shoutbox.show(store, {
+				text_key = this.do_taunt,
+				pos = vec_2(1050, 570),
+				dialog = {255, 50, 80, 255},
+				tail = "side-right",
+				duration = 1.5
+			})
 
 			this.do_taunt = nil
 
@@ -597,7 +609,13 @@ function controller_stage_35_redboy_powers.update(this, store)
 		end
 
 		if this.do_taunt then
-			signal.emit("show-balloon_tutorial", this.do_taunt, false)
+			shoutbox.show(store, {
+				text_key = this.do_taunt,
+				pos = vec_2(-40, 550),
+				dialog = {255, 50, 80, 255},
+				tail = "side-left",
+				duration = 2
+			})
 
 			this.do_taunt = nil
 
