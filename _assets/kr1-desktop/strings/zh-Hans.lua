@@ -1557,7 +1557,7 @@ return {
 	ENEMY_BOLGUR_BATTLE_TAUNT_6 = "得了吧！你知道打扫这地方要花多少钱吗？",
 	ENEMY_BOLGUR_BATTLE_TAUNT_7 = "反正兽人从来都不是爱掏钱的主儿。",
 	ENEMY_BOLGUR_INTRO_TAUNT_1 = "我要写首歌来铭记这场胜仗！",
-	ENEMY_BOLGUR_INTRO_TAUNT_2 = "好吧… 不是我写，是让\n我手下的吟游诗人们写。",
+	ENEMY_BOLGUR_INTRO_TAUNT_2 = "好吧… 不是我写，是让我手下的吟游诗人们写。",
 	ENEMY_BOOMSHROOMS_DESCRIPTION = "一种非常不稳定的蘑菇种类，受到威胁时会爆炸。",
 	ENEMY_BOOMSHROOMS_EXTRA = "- 快速\n- 魔菇爆炸",
 	ENEMY_BOOMSHROOMS_NAME = "炸弹魔菇",

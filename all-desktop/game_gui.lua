@@ -233,7 +233,7 @@ local signals = {
 		end
 	end,
 
-	["hud-gold-fx"] = function(animation, anchor)
+	["hud-gold-fx"] = function(animation, anchor, duration)
 		local hud = game_gui.hud_counters
 		local gold = hud.lbl_gold
 		local fx = KImageView:new(A:frame_name(animation, 1))
@@ -242,12 +242,16 @@ local signals = {
 		fx.scale = v(0.5, 0.5)
 		hud:add_child(fx)
 
-		local duration = A:animation_duration(animation)
-		timer:during(duration, function(dt, remaining)
-			local frame = A:fn(animation, duration - remaining)
+		local store = game_gui.game.store
+		local start_ts = store.tick_ts
+		local end_ts = start_ts + (duration or A:animation_duration(animation))
+		timer:every(TICK_LENGTH, function()
+			if store.tick_ts >= end_ts then
+				fx:remove_from_parent()
+				return false
+			end
+			local frame = A:fn(animation, store.tick_ts - start_ts)
 			fx:set_image(frame)
-		end, function()
-			fx:remove_from_parent()
 		end)
 	end,
 
