@@ -1752,13 +1752,13 @@ return {
 	}}},
 	mercenary_troll_hut = {{M(tpl.buy_soldier, {
 		action_arg = "mercenary_troll_hunter_spear",
-		image = "kr4_special_icons_0016",
+		image = "kr4_special_icons_0017",
 		place = 5,
 		tt_title = _("MERCENARY_TROLL_HUNTER_SPEAR_NAME"),
 		tt_desc = _("MERCENARY_TROLL_HUNTER_SPEAR_DESCRIPTION")
 	}), M(tpl.buy_soldier, {
 		action_arg = "mercenary_troll_hunter_axe",
-		image = "kr4_special_icons_0017",
+		image = "kr4_special_icons_0016",
 		place = 6,
 		tt_title = _("MERCENARY_TROLL_HUNTER_AXE_NAME"),
 		tt_desc = _("MERCENARY_TROLL_HUNTER_AXE_DESCRIPTION")

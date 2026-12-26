@@ -16883,8 +16883,14 @@ tt.unit.head_offset = v(0, 41)
 tt.freeze_chance = 0.3
 tt.freeze_range = 30
 tt.freeze_max_targets = 2
-tt.freeze_mod = "mod_stun"
+tt.freeze_mod = "mod_kr4_ice_freeze"
 tt.freeze_fx = "fx_glacial_wolf_ice"
+
+tt = RT("mod_kr4_ice_freeze", "mod_freeze")
+tt.modifier.duration = 2
+tt.modifier.type = MOD_TYPE_STUN
+tt.modifier.vis_flags = F_STUN
+tt.modifier.vis_bans = F_BOSS
 
 tt = RT("fx_glacial_wolf_ice", "fx")
 tt.render.sprites[1].name = "glacial_wolf_ice_run"
@@ -17012,7 +17018,7 @@ tt.bullet.hit_blood_fx = nil
 tt.bullet.hit_fx = "fx_ice_witch_bolt_hit"
 tt.bullet.miss_decal = nil
 tt.bullet.miss_fx = "fx_ice_witch_bolt_hit"
-tt.bullet.mod = "mod_stun"
+tt.bullet.mod = "mod_kr4_ice_freeze"
 tt.render.sprites[1].name = "ice_witch_bolt_travel"
 tt.render.sprites[1].animated = true
 tt.sound_events.insert = nil

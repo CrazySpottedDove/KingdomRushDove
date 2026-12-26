@@ -11,8 +11,6 @@ local tt = E:register_t("tower_holder_blocked_kr4_ice", "tower_holder_blocked")
 U.set_terrain_style(tt, TERRAIN_STYLE_KR4_ICE)
 tt.tower_holder.unblock_price = 80
 tt.render.sprites[1].name = "kr4_terrain_ice_blocked_flag"
-tt.render.sprites[1].offset = v(0, 0)
-tt.render.sprites[1].anchor.y = 0.18
 
 tt = E:register_t("mercenary_troll_hut", "tower_barrack_1")
 tt.tower.type = "mercenary_troll_hut"
@@ -104,7 +102,7 @@ tt.render.sprites[2].name = "mercenary_troll_spear_shadow"
 tt.render.sprites[2].anchor.y = 0.23
 tt.render.sprites[2].z = Z_DECALS + 1
 tt.soldier.melee_slot_offset = v(18, 0)
-tt.sound_events.change_rally_point = "ReinforcementTaunt"
+tt.sound_events.change_rally_point = nil
 tt.unit.price = 40
 
 tt = E:register_t("mercenary_troll_hunter_axe", "mercenary_troll_hunter_spear")
