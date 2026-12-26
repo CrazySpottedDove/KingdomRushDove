@@ -79,7 +79,7 @@ tt.main_script.update = function(this, store)
 	U.y_wait_unconditional(store, 2)
 	U.y_animation_play_once_specific_no_flip(this, "closeDoor", store.tick_ts, 4)
 	U.sprites_hide(this, 4, 4)
-	S:queue("stage_kr4_009_vikingship_retreat")
+	S:queue("stage_kr4_009_vikingship_oar")
 	this.render.sprites[2].hidden = false
 	U.update_max_speed(this, distance / 4.8)
 	walk_to(this, store, start)
