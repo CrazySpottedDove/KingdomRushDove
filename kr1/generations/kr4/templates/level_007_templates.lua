@@ -34,7 +34,20 @@ end
 
 tt = E:register_t("decal_kr4_007_boss", "decal")
 E:add_comps(tt, "taunts")
-tt.taunts.offset = V.v(37, 12)
+tt.taunts.offset = V.v(0, -21)
+tt.taunts.shoutbox = {
+	dialog = {226, 74, 38, 255},
+	bg_color = {32, 38, 41, 255},
+	border_width = 1.25,
+	radius = 9,
+	font = "body_bold",
+	font_size = 10.5,
+	line_height = 1.05,
+	max_width = 144,
+	padding = 10,
+	padding_y = 9,
+	duration = tt.taunts.duration
+}
 tt.taunts.delay_min = 18
 tt.taunts.delay_max = 30
 tt.taunts.sets.intro = E:clone_c("taunt_set")

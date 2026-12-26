@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "refactor: 统一所有的shoutbox写法，提供简单的shoutbox.show()（破坏性）"
+}, {
+	date = "2026-12-26",
+	author = "CrazySpottedDove",
+	message = "feat: 还原博古尔的shoutbox样式"
 }}
