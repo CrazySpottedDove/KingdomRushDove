@@ -32,7 +32,25 @@ tt.main_script.update = function(this, store)
 	end
 end
 
+tt = E:register_t("decal_kr4_007_boss_shoutbox", "decal_s12_shoutbox")
+tt.render.sprites[1].name = "balloon_0005"
+tt.render.sprites[2].offset = V.v(3, 9)
+tt.texts.list[1].size = V.v(126, 48)
+tt.texts.list[1].font_size = 16
+tt.texts.list[1].color = {72, 39, 16}
+
 tt = E:register_t("decal_kr4_007_boss", "decal")
+E:add_comps(tt, "taunts")
+tt.taunts.decal_name = "decal_kr4_007_boss_shoutbox"
+tt.taunts.offset = V.v(37, 12)
+tt.taunts.delay_min = 18
+tt.taunts.delay_max = 30
+tt.taunts.sets.intro = E:clone_c("taunt_set")
+tt.taunts.sets.intro.format = "ENEMY_BOLGUR_INTRO_TAUNT_%d"
+tt.taunts.sets.intro.end_idx = 2
+tt.taunts.sets.battle = E:clone_c("taunt_set")
+tt.taunts.sets.battle.format = "ENEMY_BOLGUR_BATTLE_TAUNT_%d"
+tt.taunts.sets.battle.end_idx = 7
 tt.render.sprites[1].prefix = "stage_kr4_007_boss_dwarf"
 tt.render.sprites[1].z = Z_OBJECTS
 tt.render.sprites[2] = E:clone_c("sprite")
