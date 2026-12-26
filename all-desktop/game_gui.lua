@@ -635,12 +635,8 @@ function game_gui:init(w, h, game)
 			local mx, my = gg.window._last_mouse_screen_pos.x, gg.window._last_mouse_screen_pos.y
 			local gx, gy = gg:u2g(V.v(mx, my))
 			coordinate_label.text = string.format("(%.1f, %.1f)", gx, gy)
-			-- 在 mx, my 位置绘制中心圆点
-			G.circle("fill", mx, my, 3)
-			G.translate(mx + 12, my + 12)
-			coordinate_label:draw()
-			G.translate(-mx - 12, -my - 12)
 
+			G.setFont(F:f(coordinate_label.font_name, coordinate_label.font_size))
 			for _, e in pairs(store.entities) do
 				-- 若有 ui，绘制点击框
 				if e.ui and e.ui.click_rect and not e.pending_removal then
@@ -672,6 +668,12 @@ function game_gui:init(w, h, game)
 					G.print(e.template_name, cx + 5, cy + 5)
 				end
 			end
+
+			-- 在 mx, my 位置绘制中心圆点
+			G.circle("fill", mx, my, 3)
+			G.translate(mx + 12, my + 12)
+			coordinate_label:draw()
+			G.translate(-mx - 12, -my - 12)
 		end
 
 		layer_gui_top:add_child(coordinate_debug)
