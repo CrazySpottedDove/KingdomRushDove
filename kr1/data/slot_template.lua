@@ -130,6 +130,10 @@ return {
 			"tower_entwood",
 			"tower_baby_ashbite",
 			"tower_pixie",
+			"tower_shadow_archer",
+			"tower_orc_warriors",
+			"tower_infernal_mage",
+			"tower_rocket_riders",
 			"tower_tricannon_lvl4",
 			"tower_royal_archers_lvl4",
 			"tower_arcane_wizard_lvl4",
@@ -171,11 +175,6 @@ return {
 			"tower_owl"
 		},
 		schema_version = 3,
-		seen = {
-			enemy_bouncer = true,
-			enemy_gnoll_reaver = true,
-			enemy_goblin = true,
-			enemy_hog_invader = true
-		}
+		seen = {}
 	}
 }

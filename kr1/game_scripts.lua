@@ -51517,4 +51517,173 @@ function scripts.enemy_smokebeard_engineer.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.enemy_quarry_worker = {}
+
+function scripts.enemy_quarry_worker.update(this, store)
+	local ready_at = store.tick_ts
+	if this._underground then
+		this._underground = nil
+		U.bans_remove(this.vis, bor(F_BLOCK, F_RANGED, F_AREA, F_MOD))
+		U.speed_div_self(this, this.buried_speed_factor)
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			U.cleanup_blockers(store, this)
+			local blocker = store.entities[this.enemy.blockers[1]]
+			if blocker then
+				if SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
+					SU.y_enemy_melee_attacks(store, this, blocker)
+				end
+				coroutine.yield()
+			elseif store.tick_ts >= ready_at then
+				ready_at = store.tick_ts + this.buried_cooldown
+				U.y_animation_play_default(this, "buriedIn", nil, store.tick_ts)
+				if not this.health.dead then
+					this._underground = true
+					U.bans_add(this.vis, bor(F_BLOCK, F_RANGED, F_AREA, F_MOD))
+					U.speed_mul_self(this, this.buried_speed_factor)
+					local until_ts = store.tick_ts + this.buried_duration
+					while not this.health.dead and store.tick_ts < until_ts do
+						SU.y_enemy_walk_step(store, this, "buriedWalk")
+					end
+					this._underground = nil
+					U.bans_remove(this.vis, bor(F_BLOCK, F_RANGED, F_AREA, F_MOD))
+					U.speed_div_self(this, this.buried_speed_factor)
+					if not this.health.dead then
+						U.y_animation_play_default(this, "buriedOut", nil, store.tick_ts)
+					end
+				end
+			else
+				SU.y_enemy_walk_step_default(store, this)
+			end
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.controller_stonebeard_geomancer = {}
+
+function scripts.controller_stonebeard_geomancer.update(this, store)
+	local source = store.entities[this.aura.source_id]
+	local sprite = source.render.sprites[1]
+	local angles = sprite.angles
+	local health = source.health
+	local stone = false
+
+	while store.entities[source.id] and not health.dead do
+		U.cleanup_blockers(store, source)
+		local blocked = #source.enemy.blockers > 0
+		if blocked ~= stone then
+			stone = blocked
+			if stone then
+				health.hp_max = health.hp_max * this.stone_hp_factor
+				health.hp = health.hp * this.stone_hp_factor
+				SU.armor_inc_self(source, this.stone_armor)
+				sprite.prefix = "stonebeard_geomancer_stone"
+				sprite.angles = this.stone_angles
+				S:queue("dwarves_geomancer_transform")
+				U.animation_start_default(source, "toStone", nil, store.tick_ts, false)
+			else
+				health.hp_max = health.hp_max / this.stone_hp_factor
+				health.hp = math.min(health.hp_max, health.hp / this.stone_hp_factor)
+				SU.armor_inc_self(source, -this.stone_armor)
+				sprite.prefix = "stonebeard_geomancer"
+				sprite.angles = angles
+				U.animation_start_default(source, "toDwarf", nil, store.tick_ts, false)
+			end
+		end
+		coroutine.yield()
+	end
+	simulation:queue_remove_entity(this)
+end
+
+scripts.enemy_stonebeard_geomancer = {}
+
+function scripts.enemy_stonebeard_geomancer.update(this, store)
+	local sprite = this.render.sprites[1]
+	while not this.health.dead do
+		local blocker = U.get_blocker(store, this)
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif (sprite.name == "toStone" or sprite.name == "toDwarf") and not U.animation_finished_default(this) then
+			coroutine.yield()
+		elseif blocker then
+			if sprite.prefix == "stonebeard_geomancer_stone" and SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
+				SU.y_enemy_melee_attacks(store, this, blocker)
+			end
+			coroutine.yield()
+		else
+			SU.y_enemy_walk_step_default(store, this)
+		end
+	end
+	sprite.prefix = "stonebeard_geomancer"
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_sulfur_alchemist = {}
+
+function scripts.enemy_sulfur_alchemist.update(this, store)
+	local ready_at = store.tick_ts
+	local function heal(store, this)
+		if store.tick_ts < ready_at or this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic then
+			return false
+		end
+		local target = U.detect_foremost_enemy_in_range_filter_on(this.pos, this.heal_range, 0, 0, function(e)
+			return e.id ~= this.id and e.health.hp < e.health.hp_max * this.heal_hp_threshold and e.template_name ~= "enemy_chomp_bot" and e.template_name ~= "enemy_clockwork_spider" and e.template_name ~= "enemy_mechadwarf" and e.template_name ~= "enemy_cyclopter_pilot"
+		end)
+		if not target then
+			ready_at = store.tick_ts + 0.2
+			return false
+		end
+		ready_at = store.tick_ts + this.heal_cooldown
+		local _, flip = U.animation_name_facing_point(this, "shoot", target.pos)
+		U.animation_start_default(this, "shoot", flip, store.tick_ts, false)
+		U.y_wait(store, 0.63, function()
+			return this.health.dead or this.unit.is_stunned
+		end)
+		if not this.health.dead and not this.unit.is_stunned and not target.health.dead then
+			local b = E:create_entity("bullet_sulfur_alchemist_heal")
+			b.pos = V.v(this.pos.x, this.pos.y + 24)
+			b.bullet.from = V.vclone(b.pos)
+			b.bullet.to = V.v(target.pos.x + target.unit.hit_offset.x, target.pos.y + target.unit.hit_offset.y)
+			b.bullet.target_id = target.id
+			b.bullet.source_id = this.id
+			simulation:queue_insert_entity(b)
+		end
+		return true
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif not heal(store, this) then
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, heal, heal, heal)
+		end
+		coroutine.yield()
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.mod_sulfur_alchemist_heal = {}
+
+function scripts.mod_sulfur_alchemist_heal.update(this, store)
+	local until_ts = store.tick_ts + this.modifier.duration
+	local tick = store.tick_ts
+	while store.tick_ts < until_ts do
+		local target = store.entities[this.modifier.target_id]
+		if not target or target.health.dead then
+			break
+		end
+		this.pos.x, this.pos.y = target.pos.x, target.pos.y
+		this.render.sprites[1].offset = target.unit.mod_offset
+		if store.tick_ts >= tick then
+			tick = tick + 0.2
+			U.heal(target, 2.5)
+		end
+		coroutine.yield()
+	end
+	simulation:queue_remove_entity(this)
+end
+
 return scripts
