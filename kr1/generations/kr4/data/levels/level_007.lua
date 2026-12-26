@@ -1,3 +1,4 @@
+local A = require("animation_db")
 local E = require("entity_db")
 local LU = require("level_utils")
 local P = require("path_db")
@@ -9,6 +10,10 @@ local signal = require("lib.hump.signal")
 local simulation = require("simulation")
 
 local level = {}
+
+local function waves_active(store)
+	return not store.waves_finished or LU.has_alive_enemies(store)
+end
 
 function level:update(store)
 	if store.level_mode == GAME_MODE_CAMPAIGN then
@@ -28,19 +33,26 @@ function level:update(store)
 		local next_taunt_ts = store.tick_ts + math.random(taunts.delay_min, taunts.delay_max)
 		local count = taunts.sets.battle.end_idx
 		local line = math.random(count)
-		while store.wave_group_number < store.wave_group_total do
+		while waves_active(store) do
 			if store.wave_group_number > 0 and store.tick_ts >= next_steal_ts and store.player_gold >= 1000 then
 				next_steal_ts = store.tick_ts + math.random(45, 50)
 				king.render.sprites[1].hidden = true
-				signal.emit("hud-gold-fx", "stage_kr4_007_boss_dwarf_steal", V.v(0.27, 0.16))
-				signal.emit("hud-gold-fx", "stage_kr4_007_boss_dwarf_coins_run", V.v(0.28, 0.2))
-				S:queue("dwarves_boss_dwarf_coin_steal")
-				for i = 1, 10 do
-					if store.wave_group_number == store.wave_group_total then
+				local coins = "stage_kr4_007_boss_dwarf_coins_run"
+				local grab_delay = 5 / FPS
+				local grab_duration = grab_delay + A:animation_duration(coins)
+				for i = 1, 5 do
+					local end_ts = store.tick_ts + grab_duration
+					signal.emit("hud-gold-fx", "stage_kr4_007_boss_dwarf_steal", V.v(0.25, 0.16), grab_duration)
+					U.y_wait_unconditional(store, grab_delay)
+					if waves_active(store) and store.player_gold > 0 then
+						store.player_gold = math.max(0, store.player_gold - 2)
+						signal.emit("hud-gold-fx", coins, V.v(0.28, 0.2))
+						S:queue("dwarves_boss_dwarf_coin_steal")
+					end
+					U.y_wait_unconditional(store, end_ts - store.tick_ts)
+					if not waves_active(store) or store.player_gold == 0 then
 						break
 					end
-					store.player_gold = math.max(0, store.player_gold - 1)
-					U.y_wait_unconditional(store, 0.05)
 				end
 				king.render.sprites[1].hidden = false
 			elseif store.tick_ts >= next_swim_ts then
@@ -69,10 +81,18 @@ function level:update(store)
 		S:queue("MusicBossFight_kr4_007")
 		signal.emit("boss_fight_start", boss)
 
+		local reinforcements = E:create_entity("spawner_kr4_007_boss")
+		simulation:queue_insert_entity(reinforcements)
+		local next_spawn_ts = store.tick_ts + reinforcements.cycle_time
 		coroutine.yield()
 		while store.entities[boss.id] and not boss.health.dead do
+			if store.tick_ts >= next_spawn_ts then
+				reinforcements.respawn = true
+				next_spawn_ts = store.tick_ts + reinforcements.cycle_time
+			end
 			coroutine.yield()
 		end
+		reinforcements.interrupt = true
 		signal.emit("boss_fight_end")
 		if boss.health.dead then
 			store.force_next_wave = true
@@ -81,7 +101,7 @@ function level:update(store)
 		end
 	end
 
-	while not store.waves_finished or LU.has_alive_enemies(store) do
+	while waves_active(store) do
 		coroutine.yield()
 	end
 end

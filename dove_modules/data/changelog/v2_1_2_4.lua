@@ -31,4 +31,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "feat: 还原博古尔的shoutbox样式"
+}, {
+	date = "2026-12-26",
+	author = "CrazySpottedDove",
+	message = "fix: 修正金王boss波出怪"
 }}

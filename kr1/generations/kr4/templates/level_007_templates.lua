@@ -38,14 +38,6 @@ tt.taunts.offset = V.v(0, -21)
 tt.taunts.shoutbox = {
 	dialog = {226, 74, 38, 255},
 	bg_color = {32, 38, 41, 255},
-	border_width = 1.25,
-	radius = 9,
-	font = "body_bold",
-	font_size = 10.5,
-	line_height = 1.05,
-	max_width = 144,
-	padding = 10,
-	padding_y = 9,
 	duration = tt.taunts.duration
 }
 tt.taunts.delay_min = 18
@@ -63,6 +55,27 @@ tt.render.sprites[2].animated = false
 tt.render.sprites[2].name = "boss_dwarf_throne_0001"
 tt.render.sprites[2].z = Z_OBJECTS - 1
 tt.render.sprites[2].offset = V.v(3, -29.5)
+
+tt = E:register_t("spawner_kr4_007_boss", "mega_spawner")
+tt.manual_wave = "BOSS"
+tt.cycle_time = 24
+tt.spawner_points = {
+	[1] = {
+		path = 1
+	},
+	[3] = {
+		path = 3
+	},
+	[5] = {
+		path = 5
+	}
+}
+tt.spawner_groups = {
+	flanks = {1, 5}
+}
+tt.spawner_waves = {
+	BOSS = {{0, 0, "flanks", 0, 3, true, false, 1.5, 1.5, "enemy_chomp_bot"}, {5, 0, 3, 1, 1, false, true, 0, 0, "enemy_mechadwarf"}, {12, 0, 3, 0, 2, false, true, 1.5, 1.5, "enemy_smokebeard_engineer"}}
+}
 
 tt = E:register_t("ps_kr4_007_boss_dwarf", "particle_system")
 tt.particle_system.name = "stage_kr4_007_boss_dwarf_smoke_particle_run"
