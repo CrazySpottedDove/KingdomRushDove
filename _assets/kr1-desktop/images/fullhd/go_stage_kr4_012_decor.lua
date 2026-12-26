@@ -1,14 +1,4 @@
 return {
-	kr4_terrain_ice_blocked_flag = {
-		ref_scale = 0.71111111111111,
-		a_name = "go_stage_kr4_012_decor.dds",
-		size = {188, 140},
-		trim = {33, 6, 25, 36},
-		a_size = {2912, 2920},
-		f_quad = {864, 2548, 130, 98},
-		alias = {"kr4_terrain_ice_blocked_flag_over"},
-		textureRotated = false
-	},
 	stage_kr4_012_Copo = {
 		ref_scale = 0.71111111111111,
 		a_name = "go_stage_kr4_012_decor.dds",

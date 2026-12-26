@@ -186,24 +186,25 @@ return {
 		},
 		{
 			template = "decal_loop",
-			pos = v(211, 491),
+			pos = v(210, 491),
 			["render.sprites[1].name"] = "stage_kr4_008_fire_run"
 		},
 		{
 			template = "decal_kr4_008_mast",
-			pos = v(1068, 633)
+			pos = v(950, 635)
 		},
 		{
 			template = "decal_static",
-			pos = v(864, 775),
-			["render.sprites[1].anchor.x"] = -0.032,
-			["render.sprites[1].anchor.y"] = 1.007,
+			pos = v(874.825, 777.924),
+			["render.sprites[1].anchor.x"] = 0,
+			["render.sprites[1].anchor.y"] = 1,
 			["render.sprites[1].name"] = "stage_kr4_008_Stage_7_mask_0"
 		},
 		{
 			template = "decal_static",
-			pos = v(964, 587),
-			["render.sprites[1].anchor.y"] = 0,
+			pos = v(900.109, 777.924),
+			["render.sprites[1].anchor.x"] = 0,
+			["render.sprites[1].anchor.y"] = 1,
 			["render.sprites[1].name"] = "stage_kr4_008_Stage_7_mask"
 		},
 		{

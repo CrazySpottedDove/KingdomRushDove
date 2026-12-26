@@ -4646,15 +4646,5 @@ return {
 		f_quad = {3375, 1650, 84, 55},
 		alias = {"stage_kr4_008_stage_7_skater_0080", "stage_kr4_008_stage_7_skater_0081", "stage_kr4_008_stage_7_skater_0082", "stage_kr4_008_stage_7_skater_0083"},
 		textureRotated = false
-	},
-	kr4_terrain_ice_blocked_flag = {
-		ref_scale = 0.71111111111111,
-		a_name = "go_stage_kr4_008_decor.dds",
-		size = {188, 140},
-		trim = {33, 6, 25, 36},
-		a_size = {3744, 1716},
-		f_quad = {2, 1004, 130, 98},
-		alias = {"kr4_terrain_ice_blocked_flag_over"},
-		textureRotated = false
 	}
 }

@@ -998,15 +998,5 @@ return {
 		f_quad = {1154, 1014, 400, 207},
 		alias = {},
 		textureRotated = false
-	},
-	kr4_terrain_ice_blocked_flag = {
-		ref_scale = 0.71111111111111,
-		a_name = "go_stage_kr4_011_decor.dds",
-		size = {188, 140},
-		trim = {33, 6, 25, 36},
-		a_size = {1568, 1624},
-		f_quad = {1410, 690, 130, 98},
-		alias = {"kr4_terrain_ice_blocked_flag_over"},
-		textureRotated = false
 	}
 }

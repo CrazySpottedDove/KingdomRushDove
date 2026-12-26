@@ -1,6 +1,12 @@
 -- auto-generated
 return {
 	{
+		id = "2.1.2.5",
+		file = "v2_1_2_5",
+		date = "2026-12-26",
+		count = 1
+	},
+	{
 		id = "2.1.2.4",
 		file = "v2_1_2_4",
 		date = "2026-12-26",

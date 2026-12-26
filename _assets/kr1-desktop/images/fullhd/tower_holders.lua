@@ -953,7 +953,7 @@ return {
 	},
 	["build_terrain_0037"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {2, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -962,7 +962,7 @@ return {
 	},
 	["build_terrain_0037_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {194, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -971,7 +971,7 @@ return {
 	},
 	["build_terrain_0038"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {386, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -980,7 +980,7 @@ return {
 	},
 	["build_terrain_0038_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {578, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -989,7 +989,7 @@ return {
 	},
 	["build_terrain_0039"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {770, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -998,7 +998,7 @@ return {
 	},
 	["build_terrain_0039_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {962, 2, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1007,7 +1007,7 @@ return {
 	},
 	["build_terrain_0040"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {2, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1016,7 +1016,7 @@ return {
 	},
 	["build_terrain_0040_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {194, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1025,7 +1025,7 @@ return {
 	},
 	["build_terrain_0041"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {386, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1034,7 +1034,7 @@ return {
 	},
 	["build_terrain_0041_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {578, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1043,7 +1043,7 @@ return {
 	},
 	["build_terrain_0042"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {770, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1052,7 +1052,7 @@ return {
 	},
 	["build_terrain_0042_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {962, 146, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1061,7 +1061,7 @@ return {
 	},
 	["build_terrain_0043"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {2, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1070,7 +1070,7 @@ return {
 	},
 	["build_terrain_0043_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {194, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1079,7 +1079,7 @@ return {
 	},
 	["build_terrain_0044"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {386, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1088,7 +1088,7 @@ return {
 	},
 	["build_terrain_0044_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {578, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1097,7 +1097,7 @@ return {
 	},
 	["build_terrain_0045"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {770, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
@@ -1106,11 +1106,29 @@ return {
 	},
 	["build_terrain_0045_over"] = {
 		a_name = "tower_holders-kr4.dds",
-		a_size = {1152, 432},
+		a_size = {1152, 576},
 		f_quad = {962, 290, 188, 140},
 		size = {188, 140},
 		trim = {0, 0, 0, 0},
 		alias = {"terrains_holders_0045_over"},
+		ref_scale = 768 / 1080
+	},
+	kr4_terrain_ice_blocked_flag = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {2, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	kr4_terrain_ice_blocked_flag_over = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {194, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
 		ref_scale = 768 / 1080
 	},
 	kr6_build_terrain_0020 = {
