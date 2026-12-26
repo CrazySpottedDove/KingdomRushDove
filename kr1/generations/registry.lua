@@ -74,10 +74,18 @@ function GENS:add(module)
 				level_root = module.resource_root
 			}
 			local max_stars = meta.count * 3
+			local wave_files = {}
+
+			for _, prefix in ipairs(LU.level_prefixes(store)) do
+				for _, filename in ipairs(love.filesystem.getDirectoryItems(prefix .. "/data/waves")) do
+					wave_files[filename] = true
+				end
+			end
 
 			for mode, levels in pairs(modes) do
 				for idx = 1, meta.count do
-					if LU.has_mode_wave_file(store, self:level_file(module.name, idx), mode) then
+					local lua, tsv = LU.mode_wave_filenames(self:level_file(module.name, idx), mode)
+					if wave_files[lua] or wave_files[tsv] then
 						levels[idx] = true
 						max_stars = max_stars + 1
 					end

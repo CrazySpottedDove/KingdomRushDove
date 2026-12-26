@@ -511,9 +511,24 @@ for state, color in ipairs({{0.12, 0.52, 0.37}, {185 / 255, 50 / 255, 45 / 255}}
 		local dot_alpha = km.clamp(0, 1, radius * 0.72 + 0.5 - math.sqrt(dot_x * dot_x + dy * dy))
 		return color[1] + (0.95 - color[1]) * dot_alpha, color[2] + (0.97 - color[2]) * dot_alpha, color[3] + (0.99 - color[3]) * dot_alpha, track_alpha
 	end)
-	local img = G.newImage(data, {
-		mipmaps = true
-	})
+	local levels = {data}
+	while width > 1 do
+		local source = levels[#levels]
+		local height = source:getHeight()
+		width = width / 2
+		local level = love.image.newImageData(width, math.max(1, height / 2))
+		level:mapPixel(function(x, y)
+			local left, top = x * 2, y * 2
+			local bottom = math.min(top + 1, height - 1)
+			local r1, g1, b1, a1 = source:getPixel(left, top)
+			local r2, g2, b2, a2 = source:getPixel(left + 1, top)
+			local r3, g3, b3, a3 = source:getPixel(left, bottom)
+			local r4, g4, b4, a4 = source:getPixel(left + 1, bottom)
+			return (r1 + r2 + r3 + r4) / 4, (g1 + g2 + g3 + g4) / 4, (b1 + b2 + b3 + b4) / 4, (a1 + a2 + a3 + a4) / 4
+		end)
+		levels[#levels + 1] = level
+	end
+	local img = G.newImage(levels)
 	img:setFilter("linear", "linear")
 	img:setMipmapFilter("linear")
 	switch_images[state] = img
@@ -550,6 +565,60 @@ function BooleanSwitch:_draw_self()
 	G.setColor(1, 1, 1, a)
 	G.draw(switch_images[self.value and 1 or 2], self.size.x / 2, self.size.y / 2, 0, draw_scale_x, scale, SWITCH_TEXTURE_SIZE, SWITCH_TEXTURE_SIZE / 2)
 	G.setColor(r, g, b, a)
+end
+
+local function visible_rows(list)
+	local margin = list.cull_margin or 0
+	local top = -list.scroll_origin_y - margin
+	local bottom = -list.scroll_origin_y + list.size.y + margin
+	local first = 1
+
+	for i, row in ipairs(list.children) do
+		if row.pos.y >= bottom then
+			return first, i - 1
+		end
+		if row.pos.y + row.size.y <= top then
+			first = i + 1
+		elseif row.load_cards and not row.hidden then
+			row:load_cards()
+		end
+	end
+
+	return first, #list.children
+end
+
+local function draw_visible_rows(self)
+	local first, last = visible_rows(self)
+	local px, py = 0, 0
+	for i = first, last do
+		local row = self.children[i]
+		if not row.hidden then
+			G.translate(row.pos.x - px, row.pos.y - py)
+			row:draw()
+			px, py = row.pos.x, row.pos.y
+		end
+	end
+	G.translate(-px, -py)
+end
+
+---在绘制前集中完成可见文字的排版，避免绘制中反复更新字体纹理。
+local function prepare_labels(parent)
+	local first, last = 1, #parent.children
+	if parent._draw_children == draw_visible_rows then
+		first, last = visible_rows(parent)
+	end
+
+	for i = first, last do
+		local child = parent.children[i]
+		if not child.hidden then
+			if child:isInstanceOf(GGLabel) then
+				child:_load_font()
+				child:_fit_text()
+			else
+				prepare_labels(child)
+			end
+		end
+	end
 end
 
 local function add_panel_header(panel, title, on_close, theme)
@@ -1656,6 +1725,8 @@ end
 
 return {
 	add_panel_header = add_panel_header,
+	draw_visible_rows = draw_visible_rows,
+	prepare_labels = prepare_labels,
 	clear_hover = clear_hover,
 	confirm_dialog = confirm_dialog,
 	create_dropdown = create_dropdown,

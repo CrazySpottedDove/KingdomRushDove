@@ -3,7 +3,6 @@ local V = require("lib.klua.vector")
 local F = require("lib.klove.font_db")
 local S = require("sound_db")
 local components = require("dove_modules.gui.plugin_manager_components")
-local G = love.graphics
 
 require("klove.kui")
 require("gg_views_custom")
@@ -74,25 +73,7 @@ local function list(parent, x, y, w, h, unit, colors)
 	view.colors.scroller_foreground = colors.scroller
 	parent:add_child(view)
 
-	function view:_draw_children()
-		local top = -self.scroll_origin_y
-		local bottom = top + self.size.y
-
-		for _, row in ipairs(self.children) do
-			local y = row.pos.y
-
-			if y >= bottom then
-				break
-			end
-
-			if y + row.size.y > top then
-				G.push()
-				G.translate(row.pos.x, y)
-				row:draw()
-				G.pop()
-			end
-		end
-	end
+	view._draw_children = components.draw_visible_rows
 
 	return view
 end
@@ -145,21 +126,15 @@ function ChangelogView:initialize(sw, sh, theme)
 	local versions = {}
 
 	for index, version in ipairs(changelog_index) do
-		local entries = require("dove_modules.data.changelog." .. version.file)
-		local date = ""
-
-		for _, entry in ipairs(entries) do
-			date = entry.date > date and entry.date or date
-		end
-
 		local id = "v" .. version.id
 		local range = index == 1 and id or id .. " → v" .. changelog_index[index - 1].id
 
 		versions[index] = {
 			id = id,
 			range = range,
-			date = date,
-			entries = entries,
+			date = version.date,
+			file = version.file,
+			count = version.count,
 			index = index
 		}
 	end
@@ -203,27 +178,31 @@ function ChangelogView:initialize(sw, sh, theme)
 
 	for _position, version in ipairs(versions) do
 		local row = card(row_w, row_h, unit * 0.5, colors.card)
-		local newest = version.index == 1
-		local title_w = newest and text_w * 0.64 or text_w
-		local title = label(row, row_pad, unit * 0.4, title_w, unit * 1.15, version.id, unit * 0.88, colors.text, true)
-
-		title.fit_lines = 1
 		row.size.y = row_h + unit * 0.35
-		label(row, row_pad, unit * 1.75, text_w * 0.55, unit, version.date, unit * 0.72, colors.meta)
-
-		local count = label(row, row_pad + text_w * 0.55, unit * 1.75, text_w * 0.45, unit, string.format(_("CHANGELOG_UI_COUNT"), #version.entries), unit * 0.72, colors.meta)
-		count.text_align = "right"
-		count.fit_lines = 1
-
-		if newest then
-			local latest = label(row, row_pad + title_w, unit * 0.4, text_w - title_w, unit * 1.15, _("CHANGELOG_UI_LATEST"), unit * 0.68, theme and colors.accent or badges.feat[2], true)
-
-			latest.text_align = "right"
-			latest.fit_lines = 1
-		end
-
 		version.row = row
-		version.title = title
+
+		function row:load_cards()
+			self.load_cards = nil
+			local newest = version.index == 1
+			local title_w = newest and text_w * 0.64 or text_w
+			local title = label(row, row_pad, unit * 0.4, title_w, unit * 1.15, version.id, unit * 0.88, colors.text, true)
+
+			title.fit_lines = 1
+			label(row, row_pad, unit * 1.75, text_w * 0.55, unit, version.date, unit * 0.72, colors.meta)
+
+			local count = label(row, row_pad + text_w * 0.55, unit * 1.75, text_w * 0.45, unit, string.format(_("CHANGELOG_UI_COUNT"), version.count), unit * 0.72, colors.meta)
+			count.text_align = "right"
+			count.fit_lines = 1
+
+			if newest then
+				local latest = label(row, row_pad + title_w, unit * 0.4, text_w - title_w, unit * 1.15, _("CHANGELOG_UI_LATEST"), unit * 0.68, theme and colors.accent or badges.feat[2], true)
+
+				latest.text_align = "right"
+				latest.fit_lines = 1
+			end
+
+			version.title = title
+		end
 
 		row.on_enter = function()
 			if self.selected ~= version then
@@ -250,12 +229,15 @@ end
 
 function ChangelogView:_render_version(version)
 	local colors = self.palette
+	if version.row.load_cards then
+		version.row:load_cards()
+	end
 	self.selected = version
 	version.row.colors.background = colors.selected
 	version.title.colors.text = colors.accent
 	self.version_title.text = version.range
 	self.version_date.text = version.date
-	self.version_count.text = string.format(_("CHANGELOG_UI_COUNT"), #version.entries)
+	self.version_count.text = string.format(_("CHANGELOG_UI_COUNT"), version.count)
 
 	local scroll = self.scroll_list
 
@@ -268,7 +250,7 @@ function ChangelogView:_render_version(version)
 	local text_w = width - 2 * pad
 	local entries = {}
 
-	for index, entry in ipairs(version.entries) do
+	for index, entry in ipairs(require("dove_modules.data.changelog." .. version.file)) do
 		entries[index] = {
 			index = index,
 			entry = entry

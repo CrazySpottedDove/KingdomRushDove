@@ -570,33 +570,8 @@ local components = require("dove_modules.gui.plugin_manager_components")
 local CULL_MARGIN = 24
 
 local function enable_row_culling(list)
-	function list:_draw_children()
-		local px, py = 0, 0
-		local top = -self.scroll_origin_y
-		local bottom = top + self.size.y
-
-		for i = 1, #self.children do
-			local c = self.children[i]
-
-			if not c.hidden then
-				G.translate(c.pos.x - px, c.pos.y - py)
-
-				local cy = c.pos.y
-
-				if cy + c.size.y >= top - CULL_MARGIN and cy <= bottom + CULL_MARGIN then
-					if c.load_cards then
-						c:load_cards()
-					end
-
-					c:draw()
-				end
-
-				px, py = c.pos.x, c.pos.y
-			end
-		end
-
-		G.translate(-px, -py)
-	end
+	list.cull_margin = CULL_MARGIN
+	list._draw_children = components.draw_visible_rows
 end
 
 --- 将卡片参数按网格排入滚动列表（每行一个容器 KView，卡片作为其子节点）
@@ -3420,6 +3395,7 @@ function PluginManagerView:_render_local_list()
 				bg_color = (is_deprecated(remote) or missing) and DEPRECATED_BG or (is_dev and DEV_BG or (local_ahead and LOCAL_AHEAD_BG or nil)),
 				hover_bg_color = (is_deprecated(remote) or missing) and DEPRECATED_HOVER_BG or (is_dev and DEV_HOVER_BG or (local_ahead and LOCAL_AHEAD_HOVER_BG or nil)),
 				on_toggle = function(v)
+					self._local_list = nil
 					cfg.enabled = v
 
 					if v then
@@ -3594,6 +3570,7 @@ function PluginManagerView:_render_current_list()
 	local plugin_list = self.plugin_list
 	local saved_scroll = plugin_list and plugin_list.scroll_origin_y or 0
 
+	self._local_list = nil
 	if self.mode == "store" then
 		if self.scope == "packs" then
 			self:_render_store_packs_list()
@@ -3604,6 +3581,13 @@ function PluginManagerView:_render_current_list()
 		self:_render_local_groups_list()
 	else
 		self:_render_local_list()
+		self._local_list = {
+			plugins = self.local_plugins,
+			by_entry = self.local_by_entry,
+			broken = self._broken_entries,
+			site = self.params.update_last_site,
+			scale = GGLabel.static.font_scale
+		}
 	end
 
 	if plugin_list then
@@ -3657,7 +3641,14 @@ function PluginManagerView:show()
 	-- 本地分组：从磁盘读取（只刷新分组数据，不覆盖未保存的插件开关）
 	self:_reload_local_packs()
 	self:_capture_state()
-	self:_render_current_list()
+
+	local list = self._local_list
+	if list and self.mode == "local" and self.scope == "plugins" and list.scale == GGLabel.static.font_scale and list.site == self.params.update_last_site and table.deepequal(list.plugins, self.local_plugins) and table.deepequal(list.broken, self._broken_entries) then
+		self.local_plugins, self.local_by_entry = list.plugins, list.by_entry
+		self:_refresh_header_buttons()
+	else
+		self:_render_current_list()
+	end
 
 	self._sort_panel.hidden = true
 	self._local_filter_panel.hidden = true
@@ -3762,7 +3753,9 @@ end
 --- 归还输入焦点（关闭管理器/弹确认框时调用，否则 window.responder 会一直拦截快捷键）
 function PluginManagerView:_blur_inputs()
 	self.search_box:set_focused(false)
-	self.search_box:set_text("")
+	if self._search_query ~= "" then
+		self.search_box:set_text("")
+	end
 	self:_blur_group_inputs()
 end
 

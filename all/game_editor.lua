@@ -891,6 +891,11 @@ function editor:load_plugin_level(entry, mode)
 	self.paths_dirty = true
 
 	self.simulation:update(0.03333333333333333)
+	for _, e in pairs(s.entities) do
+		if e.template_name == "decal_background" and e.render.sprites[1].name == "" then
+			e.render.sprites[1].marked_to_remove = true
+		end
+	end
 
 	self.nav_entity_selected = nil
 	self:sanitize_nav_mesh(s.level.nav_mesh)
@@ -979,13 +984,15 @@ function editor:fit_map_view()
 		return
 	end
 
-	local padding = 48
-	local scale = math.min((self.screen_w - padding * 2) / world_w, (self.screen_h - padding * 2) / world_h, 1)
-	scale = km.clamp(scale, editor.MIN_VIEW_SCALE, editor.MAX_VIEW_SCALE)
+	local viewport = self.gui.viewport
+	local width = viewport.right - viewport.left
+	local height = viewport.bottom - viewport.top
+	local scale = math.min((width - viewport.padding * 2) / world_w, (height - viewport.padding * 2) / world_h)
 
-	self.game_scale = scale
-	self.game_ref_origin.x = (self.screen_w - world_w * scale) * 0.5 - bounds.left * scale
-	self.game_ref_origin.y = (self.screen_h - world_h * scale) * 0.5 - bounds.bottom * scale
+	self.view_fitted = true
+	self.game_scale = km.clamp(editor.MIN_VIEW_SCALE, editor.MAX_VIEW_SCALE, scale)
+	self.game_ref_origin.x = viewport.left + (width - world_w * self.game_scale) / 2 - bounds.left * self.game_scale
+	self.game_ref_origin.y = self.screen_h - viewport.bottom + (height - world_h * self.game_scale) / 2 - bounds.bottom * self.game_scale
 	self:invalidate_view()
 end
 
@@ -1001,7 +1008,7 @@ function editor:zoom_at(sx, sy, dy)
 	local world_x, world_y = self.gui:u2g(V.v(sx, sy))
 	local old_scale = self.game_scale
 	local factor = dy > 0 and 1.1 or 1 / 1.1
-	local new_scale = km.clamp(old_scale * factor, editor.MIN_VIEW_SCALE, editor.MAX_VIEW_SCALE)
+	local new_scale = km.clamp(editor.MIN_VIEW_SCALE, editor.MAX_VIEW_SCALE, old_scale * factor)
 
 	if new_scale == old_scale then
 		return
@@ -1011,6 +1018,7 @@ function editor:zoom_at(sx, sy, dy)
 	local ui_scale = gui.scale or 1
 	local ui_origin = gui.window.origin
 
+	self.view_fitted = false
 	self.game_scale = new_scale
 	self.game_ref_origin.x = sx * ui_scale + ui_origin.x - world_x * new_scale
 	self.game_ref_origin.y = gui.sh * ui_scale - (sy * ui_scale + ui_origin.y) - world_y * new_scale
@@ -1022,6 +1030,7 @@ function editor:pan_by(dx, dy)
 		return
 	end
 
+	self.view_fitted = false
 	self.game_ref_origin.x = self.game_ref_origin.x + dx
 	-- 画布使用 Y 向上的世界坐标，origin.y 是“顶部留白”，因此屏幕向下拖动要减小它。
 	self.game_ref_origin.y = self.game_ref_origin.y - dy
@@ -1050,6 +1059,7 @@ function editor:init(screen_w, screen_h, done_callback)
 	self:load_level(level_gen_id or "kr1", level_idx or 1, level_mode)
 
 	self.paths_visible = false
+	self.entities_visible = false
 	self.grid_visible = false
 	self.nav_visible = false
 	self.drop_import_mode = nil
@@ -1079,7 +1089,10 @@ function editor:recalc_smooth_control_points(pi, knots)
 	end
 
 	local n = #knots
-	if n < 2 then
+	if n == 1 then
+		path.nodes = {V.v(knots[1].x, knots[1].y)}
+		path.widths = {path.widths[1] or DEFAULT_PATH_WIDTH}
+		self:update_curves()
 		return
 	end
 
@@ -1113,7 +1126,7 @@ function editor:recalc_smooth_control_points(pi, knots)
 		path.widths[#path.widths + 1] = old_widths[i] or DEFAULT_PATH_WIDTH
 	end
 	-- 末尾补一个宽度值，供 generate_paths 访问 widths[bi+1]
-	path.widths[#path.widths + 1] = path.widths[#path.widths] or DEFAULT_PATH_WIDTH
+	path.widths[n] = old_widths[n] or path.widths[n - 1] or DEFAULT_PATH_WIDTH
 	-- 最后一个 knot
 	path.nodes[#path.nodes + 1] = V.v(knots[n].x, knots[n].y)
 
@@ -1141,22 +1154,17 @@ local function ensure_path_user_points(path)
 	return path.user_points
 end
 
--- 在指定路径末尾添加平滑点（用户撒点 → Catmull-Rom 样条）
-function editor:add_smooth_point(pi, x, y)
-	if not self.path_curves[pi] then
-		return
-	end
+function editor:add_smooth_point(pi, x, y, after)
 	local path = self.path_curves[pi]
-
-	-- 维护用户撒的点列表：首次使用时从现有 nodes 中提取 knot
-	ensure_path_user_points(path)
-	path.user_points[#path.user_points + 1] = {
+	local points = ensure_path_user_points(path)
+	local index = (after or #points) + 1
+	table.insert(points, index, {
 		x = x,
 		y = y
-	}
-
-	-- 用全部用户点重建曲线
-	self:recalc_smooth_control_points(pi, path.user_points)
+	})
+	table.insert(path.widths, index, path.widths[index - 1] or DEFAULT_PATH_WIDTH)
+	self:recalc_smooth_control_points(pi, points)
+	return (index - 1) * 3 + 1
 end
 
 function editor:clear_path_points(pi)
@@ -1179,6 +1187,7 @@ function editor:destroy()
 	self.gui:destroy()
 
 	self.gui = nil
+	self.paths_canvas, self.grid_canvas, self.entities_canvas, self.nav_canvas = nil, nil, nil, nil
 
 	RU.destroy()
 end
@@ -1219,7 +1228,7 @@ function editor:textinput(t)
 end
 
 function editor:mousepressed(x, y, button)
-	if button == 3 or (button == 1 and love.keyboard.isDown("space")) then
+	if (button == 3 or button == 1 and love.keyboard.isDown("space")) and not self.gui:pointer_over_gui(x, y) then
 		self._view_panning = true
 		self._view_pan_button = button
 		self._view_pan_last = V.v(x, y)
@@ -1379,19 +1388,14 @@ function editor:filedropped(file)
 end
 
 function editor:draw()
-	-- 实时显示当前的内存占用
-	love.graphics.print("Memory: " .. collectgarbage("count") / 1024 .. " MiB", 10, 10)
+	G.clear(KE_CONST.colors.bg[1] / 255, KE_CONST.colors.bg[2] / 255, KE_CONST.colors.bg[3] / 255, 1)
 
 	local rox, roy = self.game_ref_origin.x, self.game_ref_origin.y
 	local gs = self.game_scale
-	local node_w = 10
-	local curve_w = 3
-	local curve_selected_w = 3
-	local sel_w = 2
-	local color_curve = {255, 100, 100, 255}
-	local color_curve_sel = {255, 255, 100, 255}
-	local color_node = {0, 0, 255, 255}
-	local color_selected = {255, 150, 150, 255}
+	local colors = KE_CONST.colors
+	local ui_scale = self.gui.ui_scale
+	local pixel = ui_scale / gs
+	local node_w = self.gui.node_radius / gs
 
 	if self.paths_visible and (not self.paths_canvas or self.paths_dirty) then
 		self.paths_dirty = nil
@@ -1400,40 +1404,49 @@ function editor:draw()
 		G.translate(rox, self.screen_h - roy)
 		G.scale(gs, -gs)
 
-		self.paths_canvas = G.newCanvas()
-
+		self.paths_canvas = self.paths_canvas or G.newCanvas()
 		G.setCanvas(self.paths_canvas)
+		G.clear(0, 0, 0, 0)
 
-		for pi, path in ipairs(self.path_curves) do
-			for i, bezier in ipairs(path.beziers) do
-				G.setLineWidth(pi == self.path_selected and curve_selected_w or curve_w)
-				G.setColor_old(self.path_selected == pi and color_curve_sel or color_curve)
-				G.line(bezier:render())
-
+		local font = F:f(KE_CONST.font_name, KE_CONST.font_size * ui_scale)
+		local count = #self.path_curves
+		for i = 1, count do
+			local pi = i
+			if self.path_selected and i >= self.path_selected then
+				pi = i == count and self.path_selected or i + 1
 			end
-
-			local fnt = G.getFont()
-			G.setFont(F:f("DroidSansMono", 10))
-			for i, bezier in ipairs(path.beziers) do
-				local p1x, p1y = bezier:getControlPoint(1)
-				local p4x, p4y = bezier:getControlPoint(4)
-
-				G.setColor_old(color_node)
-
-				if i == 1 then
-					G.circle("fill", p1x, p1y, node_w, 6)
-					G.setColor_old(color_curve)
-					G.print(pi, p1x - 3, p1y + 6, 0, 1, -1)
-					G.setColor_old(color_node)
-				end
-
-				if self.path_selected == pi then
-					G.rectangle("fill", p4x - node_w / 2, p4y - node_w / 2, node_w, node_w)
+			local path = self.path_curves[pi]
+			local selected = self.path_selected == pi
+			local color = selected and colors.gold or colors.blue
+			for _, bezier in ipairs(path.beziers) do
+				local points = bezier:render()
+				G.setLineWidth(pixel * (selected and 5 or 4))
+				G.setColor_old(unpack(colors.well))
+				G.line(points)
+				G.setLineWidth(pixel * (selected and 3 or 2))
+				G.setColor_old(unpack(color))
+				G.line(points)
+			end
+			G.setLineWidth(pixel * 1.5)
+			for ni = 1, #path.nodes, 3 do
+				local node = path.nodes[ni]
+				if ni == 1 then
+					local label = tostring(pi)
+					G.setColor_old(unpack(colors.well))
+					G.circle("fill", node.x, node.y, node_w)
+					G.setColor_old(unpack(color))
+					G.circle("line", node.x, node.y, node_w)
+					G.setColor_old(unpack(colors.title))
+					G.print(label, font, node.x - font:getWidth(label) / (2 * gs), node.y + font:getHeight() / (2 * gs), 0, 1 / gs, -1 / gs)
+				elseif selected then
+					G.setColor_old(unpack(colors.well))
+					G.circle("fill", node.x, node.y, node_w / 2)
+					G.setColor_old(unpack(color))
+					G.circle("line", node.x, node.y, node_w / 2)
 				end
 			end
-
-			G.setFont(fnt)
 		end
+		G.setLineWidth(1)
 
 		if self.path_points then
 			local fnt = G.getFont()
@@ -1475,14 +1488,12 @@ function editor:draw()
 		G.scale(gs, -gs)
 		G.translate(GR.ox, GR.oy)
 
-		self.grid_canvas = G.newCanvas()
-
+		self.grid_canvas = self.grid_canvas or G.newCanvas()
 		G.setCanvas(self.grid_canvas)
+		G.clear(0, 0, 0, 0)
 
-		local show_terrain = self.gui and self.gui.settings and self.gui.settings.grid and self.gui.settings.grid.show_terrain
-		local show_tags = self.gui and self.gui.settings and self.gui.settings.grid and self.gui.settings.grid.show_tags
-		show_terrain = show_terrain ~= false
-		show_tags = show_tags ~= false
+		local show_terrain = self.gui.settings.grid.show_terrain
+		local show_tags = self.gui.settings.grid.show_tags
 
 		for i = 1, #GR.grid do
 			for j = 1, #GR.grid[i] do
@@ -1522,37 +1533,36 @@ function editor:draw()
 		G.translate(rox, self.screen_h - roy)
 		G.scale(gs, -gs)
 
-		self.entities_canvas = G.newCanvas()
-
+		self.entities_canvas = self.entities_canvas or G.newCanvas()
 		G.setCanvas(self.entities_canvas)
+		G.clear(0, 0, 0, 0)
 
 		for _, e in pairs(self.store.entities) do
 			if e.pos then
 				local is_selected = self.entities_selected and table.contains(self.entities_selected, e.id)
-
+				local sprite = e.render and e.render.sprites[1]
+				local x, y = e.pos.x, e.pos.y
+				local radius = node_w * (is_selected and 0.75 or 0.55)
+				local alpha = not is_selected and sprite and sprite.hidden and 90 or 255
+				local color = is_selected and colors.gold or colors.blue
+				G.setLineWidth(pixel * 3.5)
+				G.setColor_old(colors.well[1], colors.well[2], colors.well[3], alpha)
+				G.line(x - radius, y, x + radius, y)
+				G.line(x, y - radius, x, y + radius)
+				G.setLineWidth(pixel * 1.5)
+				G.setColor_old(color[1], color[2], color[3], alpha)
+				G.line(x - radius, y, x + radius, y)
+				G.line(x, y - radius, x, y + radius)
 				if is_selected then
-					G.setColor_old(255, 180, 0, 240)
-				elseif e.render and e.render.sprites[1].hidden then
-					G.setColor_old(0, 0, 200, 50)
-				else
-					G.setColor_old(0, 0, 200, 200)
-				end
-
-				G.rectangle("fill", e.pos.x - 2, e.pos.y - 8, 4, 16)
-				G.rectangle("fill", e.pos.x - 8, e.pos.y - 2, 16, 4)
-
-				if is_selected and e.render and e.render.sprites and e.render.sprites[1] then
-					local f = e.render.sprites[1]
-
-					if f.ss then
-						local w, h = f.ss.size[0] * f.ss.ref_scale, f.ss.size[0] * f.ss.ref_scale
-
-						G.rectangle("line", e.pos.x + f.anchor.x * -1 * w, e.pos.y + f.anchor.y * -1 * h, w, h)
+					G.circle("line", x, y, node_w)
+					if sprite and sprite.ss then
+						local w, h = sprite.ss.size[0] * sprite.ss.ref_scale, sprite.ss.size[1] * sprite.ss.ref_scale
+						G.rectangle("line", x - sprite.anchor.x * w, y - sprite.anchor.y * h, w, h)
 					end
 				end
 			end
 		end
-
+		G.setLineWidth(1)
 		G.setCanvas()
 		G.setColor(1, 1, 1, 1)
 		G.pop()
@@ -1566,9 +1576,9 @@ function editor:draw()
 		G.translate(rox, self.screen_h - roy)
 		G.scale(gs, -gs)
 
-		self.nav_canvas = G.newCanvas()
-
+		self.nav_canvas = self.nav_canvas or G.newCanvas()
 		G.setCanvas(self.nav_canvas)
+		G.clear(0, 0, 0, 0)
 
 		if self.store.level.nav_mesh then
 			local sel_h_id = self.nav_entity_selected and tonumber(self.nav_entity_selected.ui.nav_mesh_id)
@@ -1721,8 +1731,8 @@ function editor:draw()
 			G.push()
 			G.translate(rox, self.screen_h - roy)
 			G.scale(gs, -gs)
-			G.setColor_old(color_selected)
-			G.setLineWidth(sel_w)
+			G.setColor_old(unpack(colors.title))
+			G.setLineWidth(pixel * 2)
 
 			for _, item in pairs(self.gui.path_nodes_selected) do
 				local pi, ni = unpack(item)
@@ -1732,7 +1742,7 @@ function editor:draw()
 					local p = path.nodes[ni]
 
 					if p then
-						G.circle("line", p.x, p.y, node_w)
+						G.circle("line", p.x, p.y, ni == 1 and node_w + pixel * 3 or node_w)
 					end
 				end
 			end
@@ -1758,11 +1768,8 @@ function editor:draw()
 			local bw = bsize / 2 * GR.cell_size
 
 			G.setColor(1, 1, 1, 0.784)
-			G.setLineWidth(1)
-			G.line(bx - bw, by - bw, bx + bw, by - bw)
-			G.line(bx + bw, by - bw, bx + bw, by + bw)
-			G.line(bx + bw, by + bw, bx - bw, by + bw)
-			G.line(bx - bw, by + bw, bx - bw, by - bw)
+			G.setLineWidth(pixel)
+			G.rectangle("line", bx - bw, by - bw, bw * 2, bw * 2)
 			G.pop()
 		end
 	end
@@ -1781,14 +1788,15 @@ function editor:draw()
 		G.setColor(1, 1, 1, 1)
 	end
 
-	G.setColor_old(0, 0, 0, 200)
-	G.setLineWidth(2)
+	G.setColor_old(colors.panel[1], colors.panel[2], colors.panel[3], 132)
+	G.setLineWidth(pixel)
 	G.push()
 	G.translate(rox, self.screen_h - roy)
 	G.scale(gs, -gs)
-	G.line(0, 0, 0, 768)
-	G.line(1024, 0, 1024, 768)
-	G.print("4:3", 8, 14, 0, 1, -1)
+	G.line(0, 0, 0, self.ref_h)
+	G.line(self.ref_w, 0, self.ref_w, self.ref_h)
+	local guide = F:f(KE_CONST.font_name, KE_CONST.font_size * ui_scale)
+	G.print("4:3", guide, KE_CONST.gap * pixel, guide:getHeight() / gs, 0, 1 / gs, -1 / gs)
 	G.pop()
 	G.setLineWidth(1)
 	G.setColor(1, 1, 1, 1)
@@ -1958,6 +1966,11 @@ function editor:undo_push_entity(from_drag, eid, ...)
 		return
 	end
 
+	local last = self.undo_stack[#self.undo_stack]
+	if from_drag and last and last.type == "entity" and last.from_drag and eid == last.id then
+		return
+	end
+
 	local args = {...}
 	local props = {}
 
@@ -1965,29 +1978,12 @@ function editor:undo_push_entity(from_drag, eid, ...)
 		props[args[2 * i - 1]] = args[2 * i]
 	end
 
-	local last = self.undo_stack[#self.undo_stack]
-
-	if from_drag and last and last.from_drag then
-		if last.from_drag and eid == last.id then
-			for k, v in pairs(props) do
-				if last.props[k] then
-					last.props[k] = props[k]
-				end
-			end
-
-			log.debug("undo: updated last entry:%s", getdump(last))
-		end
-	else
-		local item = {
-			type = "entity",
-			from_drag = from_drag,
-			id = eid,
-			props = props
-		}
-
-		log.debug("undo: new entry: %s", getdump(item))
-		table.insert(self.undo_stack, item)
-	end
+	table.insert(self.undo_stack, {
+		type = "entity",
+		from_drag = from_drag,
+		id = eid,
+		props = props
+	})
 
 	if #self.undo_stack > 1000 then
 		log.error("TODO: trim undo stack!")
@@ -2321,32 +2317,12 @@ end
 
 function editor:remove_path_node(pi, ni)
 	local path = self.path_curves[pi]
-	local widths = path.widths
-	local nodes = path.nodes
-
-	if (ni - 1) % 3 ~= 0 then
-		return
-	end
-
-	if #nodes <= 4 then
-		return
-	end
-
-	local wi = (ni - 1) / 3 + 1
-
-	table.remove(widths, wi)
-
-	if ni == #nodes then
-		ni = ni - 2
-	elseif ni ~= 1 then
-		ni = ni - 1
-	end
-
-	for i = 1, 3 do
-		table.remove(nodes, ni)
-	end
-
-	self:update_curves()
+	local points = ensure_path_user_points(path)
+	local index = (ni - 1) / 3 + 1
+	table.remove(points, index)
+	table.remove(path.widths, index)
+	self:recalc_smooth_control_points(pi, points)
+	return math.min(ni, #path.nodes)
 end
 
 function editor:duplicate_path(pi)
@@ -2365,6 +2341,7 @@ function editor:flip_path(pi)
 
 	path.nodes = table.reverse(path.nodes)
 	path.widths = table.reverse(path.widths)
+	path.user_points = nil
 
 	self:update_curves()
 end
