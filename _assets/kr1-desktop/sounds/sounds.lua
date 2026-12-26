@@ -1,4 +1,50 @@
 return {
+	stage_kr4_005_moe_pourbeer = {
+		files = {"kr4_level4_moe_pourbeer.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_005_barney_drinkandburp = {
+		files = {"kr4_level4_barney_drinkandburp.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_005_barney_drinkandfall = {
+		files = {"kr4_level4_barney_drinkandfall.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+
+	dwarves_geomancer_transform = {
+		files = {"kr4_dwarves_geomancer_transform.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_sulfur_alchemist_death = {
+		files = {"kr4_dwarves_sulfur_alchemist_death.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+
+	MusicBattlePrep_kr4_005 = {
+		files = {"Enanos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_005 = {
+		files = {"Enanos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	PowersDeadlySentenceTauntSummon = {
 		loop = false,
 		gain = 0.7,

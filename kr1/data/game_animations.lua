@@ -1,4 +1,194 @@
 return {
+	stage_kr4_005_moe_idle = {
+		prefix = "stage_kr4_005_moe",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_005_moe_passed_out = {
+		prefix = "stage_kr4_005_moe",
+		from = 230,
+		to = 230
+	},
+	quarry_worker_idle = {
+		prefix = "quarry_worker",
+		to = 1,
+		from = 1
+	},
+	quarry_worker_walk = {
+		prefix = "quarry_worker",
+		to = 23,
+		from = 2
+	},
+	quarry_worker_walkUp = {
+		prefix = "quarry_worker",
+		to = 45,
+		from = 24
+	},
+	quarry_worker_walkDown = {
+		prefix = "quarry_worker",
+		to = 67,
+		from = 46
+	},
+	quarry_worker_attack = {
+		prefix = "quarry_worker",
+		to = 88,
+		from = 68
+	},
+	quarry_worker_buriedIn = {
+		prefix = "quarry_worker",
+		to = 132,
+		from = 89
+	},
+	quarry_worker_buriedOut = {
+		prefix = "quarry_worker",
+		to = 147,
+		from = 133
+	},
+	quarry_worker_buriedWalk = {
+		prefix = "quarry_worker",
+		to = 161,
+		from = 148
+	},
+	quarry_worker_buriedWalkUp = {
+		prefix = "quarry_worker",
+		to = 175,
+		from = 162
+	},
+	quarry_worker_buriedWalkDown = {
+		prefix = "quarry_worker",
+		to = 189,
+		from = 176
+	},
+	quarry_worker_death = {
+		prefix = "quarry_worker",
+		to = 210,
+		from = 190
+	},
+	stonebeard_geomancer_idle = {
+		prefix = "stonebeard_geomancer",
+		to = 1,
+		from = 1
+	},
+	stonebeard_geomancer_walk = {
+		prefix = "stonebeard_geomancer",
+		to = 25,
+		from = 2
+	},
+	stonebeard_geomancer_walkDown = {
+		prefix = "stonebeard_geomancer",
+		to = 49,
+		from = 26
+	},
+	stonebeard_geomancer_walkUp = {
+		prefix = "stonebeard_geomancer",
+		to = 72,
+		from = 50
+	},
+	stonebeard_geomancer_stone_toStone = {
+		prefix = "stonebeard_geomancer",
+		to = 96,
+		from = 73
+	},
+	stonebeard_geomancer_stone_idle = {
+		prefix = "stonebeard_geomancer",
+		to = 97,
+		from = 97
+	},
+	stonebeard_geomancer_stone_attack = {
+		prefix = "stonebeard_geomancer",
+		to = 122,
+		from = 98
+	},
+	stonebeard_geomancer_toDwarf = {
+		prefix = "stonebeard_geomancer",
+		to = 138,
+		from = 123
+	},
+	stonebeard_geomancer_death = {
+		prefix = "stonebeard_geomancer",
+		to = 166,
+		from = 139
+	},
+	sulfur_alchemist_idle = {
+		prefix = "sulfur_alchemist",
+		to = 1,
+		from = 1
+	},
+	sulfur_alchemist_walk = {
+		prefix = "sulfur_alchemist",
+		to = 23,
+		from = 2
+	},
+	sulfur_alchemist_walkUp = {
+		prefix = "sulfur_alchemist",
+		to = 45,
+		from = 24
+	},
+	sulfur_alchemist_walkDown = {
+		prefix = "sulfur_alchemist",
+		to = 67,
+		from = 46
+	},
+	sulfur_alchemist_attack = {
+		prefix = "sulfur_alchemist",
+		to = 96,
+		from = 68
+	},
+	sulfur_alchemist_shoot = {
+		prefix = "sulfur_alchemist",
+		to = 126,
+		from = 97
+	},
+	sulfur_alchemist_shootPoison = {
+		prefix = "sulfur_alchemist",
+		to = 156,
+		from = 127
+	},
+	sulfur_alchemist_death = {
+		prefix = "sulfur_alchemist",
+		to = 198,
+		from = 157
+	},
+	sulfur_alchemist_decal_run = {
+		prefix = "sulfur_alchemist_poison_explotion_decal",
+		to = 1,
+		from = 1
+	},
+	sulfur_alchemist_heal_fx_run = {
+		prefix = "sulfur_alchemist_heal_fx",
+		to = 25,
+		from = 1
+	},
+	sulfur_alchemist_projectile_heal_hit_run = {
+		prefix = "sulfur_alchemist_projectile_heal_hit",
+		to = 24,
+		from = 1
+	},
+	sulfur_alchemist_projectile_hit_run = {
+		prefix = "sulfur_alchemist_projectile_hit",
+		to = 10,
+		from = 1
+	},
+	stage_kr4_005_fire_run = {
+		prefix = "stage_kr4_005_fire",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_005_smoke_run = {
+		prefix = "stage_kr4_005_smoke",
+		from = 1,
+		to = 64
+	},
+	stage_kr4_005_moe_faint = {
+		prefix = "stage_kr4_005_moe",
+		from = 127,
+		to = 230
+	},
+	stage_kr4_005_moe_pour = {
+		prefix = "stage_kr4_005_moe",
+		from = 1,
+		to = 126
+	},
 	dwarf_flyer_death = {
 		prefix = "dwarf_flyer",
 		from = 75,

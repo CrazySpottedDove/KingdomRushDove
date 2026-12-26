@@ -16438,6 +16438,163 @@ tt.unit.blood_color = BLOOD_NONE
 tt.vis.bans = bor(F_BLOCK, F_THORN, F_SKELETON, F_EAT)
 tt.vis.flags = bor(F_ENEMY, F_FLYING)
 
+tt = RT("enemy_quarry_worker", "enemy")
+AC(tt, "melee")
+tt.enemy.gold = 8
+tt.enemy.lives_cost = 1
+tt.enemy.melee_slot = v(20, 0)
+tt.health.hp_max = 80
+tt.health.armor = 0
+tt.health.magic_armor = 0
+tt.health_bar.offset = v(0, 36)
+tt.info.portrait = "kr4_info_portraits_enemies_0006"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_quarry_worker.update
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_min = 10
+tt.melee.attacks[1].damage_max = 14
+tt.melee.attacks[1].hit_time = 0.27
+tt.motion.max_speed = 30
+tt.render.sprites[1].prefix = "quarry_worker"
+tt.render.sprites[1].anchor = v(0.5, 0.243)
+tt.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].name = "quarry_worker_shadow"
+tt.render.sprites[2].anchor = v(0.5, 0.243)
+tt.render.sprites[2].z = Z_DECALS + 1
+tt.sound_events.death = "EnemyDarksteelHammererDeath"
+tt.ui.click_rect = r(-22, 0, 44, 36)
+tt.unit.hit_offset = v(0, 15)
+tt.unit.mod_offset = v(0, 16)
+tt.unit.head_offset = v(0, 36)
+tt.buried_cooldown = 8
+tt.buried_duration = 2
+tt.buried_speed_factor = 3
+tt.render.sprites[1].angles.buriedWalk = {"buriedWalk", "buriedWalkUp", "buriedWalkDown"}
+
+tt = RT("enemy_stonebeard_geomancer", "enemy")
+AC(tt, "melee", "auras")
+tt.auras.list[1] = CC("aura_attack")
+tt.auras.list[1].name = "controller_stonebeard_geomancer"
+tt.auras.list[1].cooldown = 0
+tt.enemy.gold = 50
+tt.enemy.lives_cost = 1
+tt.enemy.melee_slot = v(20, 0)
+tt.health.hp_max = 500
+tt.health.armor = 0
+tt.health.magic_armor = 0
+tt.health_bar.offset = v(0, 44)
+tt.info.portrait = "kr4_info_portraits_enemies_0011"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_stonebeard_geomancer.update
+tt.melee.attacks[1].cooldown = 1.2
+tt.melee.attacks[1].damage_min = 34
+tt.melee.attacks[1].damage_max = 50
+tt.melee.attacks[1].hit_time = 0.33
+tt.motion.max_speed = 21
+tt.render.sprites[1].prefix = "stonebeard_geomancer"
+tt.render.sprites[1].anchor = v(0.5, 0.117)
+tt.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+tt.render.sprites[1].angles.attack = {"stone_attack"}
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].name = "stonebeard_geomancer_shadow"
+tt.render.sprites[2].anchor = v(0.5, 0.117)
+tt.render.sprites[2].z = Z_DECALS + 1
+tt.sound_events.death = "EnemyDarksteelHammererDeath"
+tt.ui.click_rect = r(-22, 0, 44, 44)
+tt.unit.hit_offset = v(0, 18)
+tt.unit.mod_offset = v(0, 19)
+tt.unit.head_offset = v(0, 44)
+
+tt = RT("controller_stonebeard_geomancer", "aura")
+tt.main_script.update = scripts.controller_stonebeard_geomancer.update
+tt.stone_angles = {
+	walk = {"idle"}
+}
+tt.stone_hp_factor = 3.3007407407407407
+tt.stone_armor = 0.8
+
+tt = RT("enemy_sulfur_alchemist", "enemy")
+AC(tt, "melee", "ranged")
+tt.enemy.gold = 16
+tt.enemy.lives_cost = 1
+tt.enemy.melee_slot = v(20, 0)
+tt.health.hp_max = 160
+tt.health.armor = 0
+tt.health.magic_armor = 0.8
+tt.health_bar.offset = v(0, 38)
+tt.info.portrait = "kr4_info_portraits_enemies_0010"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_sulfur_alchemist.update
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_min = 5
+tt.melee.attacks[1].damage_max = 8
+tt.melee.attacks[1].hit_time = 0.23
+tt.motion.max_speed = 33
+tt.render.sprites[1].prefix = "sulfur_alchemist"
+tt.render.sprites[1].anchor = v(0.5, 0.13)
+tt.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+tt.render.sprites[2] = CC("sprite")
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].name = "sulfur_alchemist_shadow"
+tt.render.sprites[2].anchor = v(0.5, 0.13)
+tt.render.sprites[2].z = Z_DECALS + 1
+tt.sound_events.death = "dwarves_sulfur_alchemist_death"
+tt.ui.click_rect = r(-22, 0, 44, 38)
+tt.unit.hit_offset = v(0, 15)
+tt.unit.mod_offset = v(0, 17)
+tt.unit.head_offset = v(0, 38)
+tt.ranged.attacks[1].animation = "shootPoison"
+tt.ranged.attacks[1].bullet = "bullet_sulfur_alchemist"
+tt.ranged.attacks[1].bullet_start_offset = {v(4, 24)}
+tt.ranged.attacks[1].cooldown = 1.5
+tt.ranged.attacks[1].min_range = 50
+tt.ranged.attacks[1].max_range = 150
+tt.ranged.attacks[1].shoot_time = 0.67
+tt.render.sprites[1].angles.shootPoison = {"shootPoison"}
+tt.heal_cooldown = 5
+tt.heal_range = 150
+tt.heal_hp_threshold = 0.75
+
+tt = RT("bullet_sulfur_alchemist", "arrow")
+tt.bullet.damage_min = 16
+tt.bullet.damage_max = 24
+tt.bullet.damage_type = DAMAGE_PHYSICAL
+tt.bullet.flight_time = fts(22)
+tt.bullet.hit_fx = "fx_sulfur_alchemist_poison_hit"
+tt.bullet.miss_fx = "fx_sulfur_alchemist_poison_hit"
+tt.bullet.hit_blood_fx = nil
+tt.bullet.pop = nil
+tt.render.sprites[1].name = "sulfur_alchemist_projectile"
+tt.render.sprites[1].animated = false
+
+tt = RT("bullet_sulfur_alchemist_heal", "bullet_sulfur_alchemist")
+tt.bullet.mod = "mod_sulfur_alchemist_heal"
+tt.bullet.damage_min = 0
+tt.bullet.damage_max = 0
+tt.bullet.damage_type = DAMAGE_NONE
+tt.bullet.hit_fx = "fx_sulfur_alchemist_heal_hit"
+tt.bullet.miss_fx = "fx_sulfur_alchemist_heal_hit"
+tt.render.sprites[1].name = "sulfur_alchemist_projectile_heal"
+
+tt = RT("fx_sulfur_alchemist_poison_hit", "fx")
+tt.render.sprites[1].name = "sulfur_alchemist_projectile_hit_run"
+tt.render.sprites[1].z = Z_EFFECTS
+
+tt = RT("fx_sulfur_alchemist_heal_hit", "fx")
+tt.render.sprites[1].name = "sulfur_alchemist_projectile_heal_hit_run"
+tt.render.sprites[1].z = Z_EFFECTS
+
+tt = RT("mod_sulfur_alchemist_heal", "modifier")
+AC(tt, "render")
+tt.modifier.duration = 2
+tt.modifier.allows_duplicates = true
+tt.main_script.update = scripts.mod_sulfur_alchemist_heal.update
+tt.render.sprites[1].name = "sulfur_alchemist_heal_fx_run"
+tt.render.sprites[1].z = Z_EFFECTS
+
 tt = RT("enemy_tinbeard_gunman", "enemy")
 AC(tt, "melee", "ranged")
 tt.enemy.gold = 12

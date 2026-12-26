@@ -34,9 +34,32 @@ return {
 	enemy_smokebeard_engineer = {
 		icon = "kr4_alert_creep_notxt_0009",
 		layout = N_ENEMY
+	},
+	enemy_sulfur_alchemist = {
+		icon = "kr4_alert_creep_notxt_0010",
+		layout = N_ENEMY
+	},
+	enemy_quarry_worker = {
+		icon = "kr4_alert_creep_notxt_0011",
+		layout = N_ENEMY
+	},
+	enemy_stonebeard_geomancer = {
+		icon = "kr4_alert_creep_notxt_0012",
+		layout = N_ENEMY
+	},
+	TOWER_GENERATION4_FOUNDAMENTALS = {
+		always = true,
+		prefixes = {"TOWER_SHADOW_ARCHER", "TOWER_ORC_WARRIORS"},
+		images = {"kr4_encyclopedia_towers_0007", "kr4_encyclopedia_towers_0003"},
+		subs = {"TOWER_ARCHERS_SUBTITLE", "TOWER_BARRACKS_SUBTITLE"},
+		layout = N_TOWER_2,
+		next = "TOWER_GENERATION4_FOUNDAMENTALS2"
+	},
+	TOWER_GENERATION4_FOUNDAMENTALS2 = {
+		always = true,
+		prefixes = {"TOWER_INFERNAL_MAGE", "TOWER_ROCKET_RIDERS"},
+		images = {"kr4_encyclopedia_towers_0010", "kr4_encyclopedia_towers_0005"},
+		subs = {"TOWER_MAGES_SUBTITLE", "TOWER_ENGINEERS_SUBTITLE"},
+		layout = N_TOWER_2
 	}
--- 10: 药剂师
--- 11： 矿工
--- 12：德鲁伊
--- 13：机甲
 }
