@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local log = require("lib.klua.log"):new("level01")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
@@ -101,12 +102,15 @@ function level:y_end_cinematic(store)
 	local boss_pos_2 = V.v(130, 394)
 	local boss_pos_3 = V.v(REF_H * 16 / 9 + 100, 394)
 	local shoutbox_pos = V.v(193, 553)
+	local world = E:get_template("umbra_guy").taunt.world
 	S:queue("MusicBossPreFight")
 	local towers = E:filter(store.entities, "tower")
 	local tower_blocks = {}
 	for _, e in pairs(towers) do
 		if not e.tower_holder then
-			local block = E:create_entity("decal_stage01_tower_block")
+			local block = E:create_entity("decal")
+			block.render.sprites[1].prefix = "decal_stage01_tower_block"
+			block.render.sprites[1].z = Z_BULLETS
 			block.pos.x, block.pos.y = e.pos.x, e.pos.y
 			LU.queue_insert(store, block)
 			U.animation_start_default(block, "start", nil, store.tick_ts)
@@ -116,30 +120,34 @@ function level:y_end_cinematic(store)
 	if #tower_blocks > 0 then
 		S:queue("Level1SpecialEndingHoldCast")
 	end
-	local boss = E:create_entity("decal_stage01_boss")
+	local boss = E:create_entity("decal")
+	boss.render.sprites[1].name = "decal_stage01_boss"
 	boss.pos = boss_pos_1
 	LU.queue_insert(store, boss)
 	U.y_wait_unconditional(store, fts(55))
 	S:queue("Level1SpecialEndingCinematic")
 	y_move(store, boss, boss_pos_2, fts(90), "quad-in")
-	local shoutbox = E:create_entity("decal_stage01_shoutbox")
-	shoutbox.pos = shoutbox_pos
-	shoutbox.texts.list[1].text = _("resistance is futile!")
-	LU.queue_insert(store, shoutbox)
+	shoutbox.show(store, {
+		world = world,
+		text_key = "resistance is futile!",
+		pos = shoutbox_pos,
+		duration = fts(84)
+	})
 	U.y_wait_unconditional(store, fts(84))
-	LU.queue_remove(store, shoutbox)
-	shoutbox = E:create_entity("decal_stage01_shoutbox")
-	shoutbox.pos = shoutbox_pos
-	shoutbox.texts.list[1].text = _("Your end is coming soon!")
-	LU.queue_insert(store, shoutbox)
+	shoutbox.show(store, {
+		world = world,
+		text_key = "Your end is coming soon!",
+		pos = shoutbox_pos,
+		duration = fts(95)
+	})
 	U.y_wait_unconditional(store, fts(95))
-	LU.queue_remove(store, shoutbox)
-	shoutbox = E:create_entity("decal_stage01_shoutbox")
-	shoutbox.pos = shoutbox_pos
-	shoutbox.texts.list[1].text = _("Muahahahahahahahahaha!")
-	LU.queue_insert(store, shoutbox)
+	shoutbox.show(store, {
+		world = world,
+		text_key = "Muahahahahahahahahaha!",
+		pos = shoutbox_pos,
+		duration = fts(115)
+	})
 	U.y_wait_unconditional(store, fts(115))
-	LU.queue_remove(store, shoutbox)
 	U.y_wait_unconditional(store, fts(10))
 	y_move(store, boss, boss_pos_3, 2.25, "quad-out")
 	LU.queue_remove(store, boss)

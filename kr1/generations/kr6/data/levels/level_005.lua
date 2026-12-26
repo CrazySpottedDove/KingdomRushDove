@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local LU = require("level_utils")
 local P = require("path_db")
 local E = require("entity_db")
@@ -14,9 +15,18 @@ function level:update(store)
 		P:deactivate_path(5)
 		LU.insert_hero(store, "hero_stage_205_alleria", V.v(620, 270))
 		local signal = require("lib.hump.signal")
-		signal.emit("show-balloon_tutorial-pos", "S05_INTRO_01", false, V.v(620, 320))
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE_05_INTRO_0001",
+			pos = V.v(620, 320),
+			duration = 1.5,
+			max_width = 150
+		})
 		U.y_wait(store, 2)
-		signal.emit("show-balloon_tutorial-pos", "S05_INTRO_02", false, V.v(620, 320))
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE_05_INTRO_0002",
+			pos = V.v(620, 320),
+			duration = 2
+		})
 		U.y_wait(store, 2)
 		signal.emit("wave-notification", "view", "TOWER_ELF_RANGER")
 		local upper_path

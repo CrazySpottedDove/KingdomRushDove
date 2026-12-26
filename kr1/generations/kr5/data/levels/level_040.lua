@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -276,7 +277,12 @@ function level:update(store)
 			LU.queue_insert(store, shake)
 			U.y_wait_unconditional(store, 1.5)
 			moving_island:talk()
-			signal.emit("show-balloon_tutorial", "LV40_INTRO_TAUNT_01", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL40_INTRO_TAUNT_01",
+				pos = vec_2(915, 470),
+				dialog = {255, 190, 20, 255},
+				tail = "side-right"
+			})
 			U.y_wait_unconditional(store, 3)
 			moving_island.remove_stone_1 = true
 			U.y_wait_unconditional(store, 2.2)
@@ -303,7 +309,14 @@ function level:update(store)
 		moving_island.render.sprites[moving_island.sid_top_warden].flip_x = true
 		U.y_wait_unconditional(store, 0.2)
 		moving_island:talk()
-		signal.emit("show-balloon_tutorial", "LV40_WAVE_10_TAUNT_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_LVL40_WAVE_10_TAUNT_01",
+			pos = vec_2(50, 499),
+			dialog = {255, 190, 20, 255},
+			tail = "side-left",
+			duration = 4,
+			align = "left"
+		})
 		U.y_wait_unconditional(store, 1.5)
 		moving_island.next_runa_wave = 10
 		moving_island:spawn_soldiers(store)
@@ -321,7 +334,12 @@ function level:update(store)
 		signal.emit("start-cinematic")
 		signal.emit("pan-zoom-camera", 2, v(300, 384), 1.3)
 		U.y_wait_unconditional(store, 2)
-		signal.emit("show-balloon_tutorial", "LV40_BOSSFIGHT_START_TAUNT_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_LVL40_BOSSFIGHT_START_TAUNT_01",
+			pos = vec_2(50, 499),
+			dialog = {255, 190, 20, 255},
+			tail = "side-left"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.mark_seen(store, "controller_stage_40_boss")
 		local boss = E:create_entity("controller_stage_40_boss")

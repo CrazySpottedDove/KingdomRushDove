@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -59,16 +60,26 @@ function level:update(store)
 			signal.emit("hide-gui")
 			signal.emit("start-cinematic")
 			U.y_wait_unconditional(store, 4)
-			y_do_boss_taunt("LV37_BOSS_INTRO_01")
+			y_do_boss_taunt("TAUNT_LVL37_BOSS_INTRO_01")
 			U.y_wait_unconditional(store, 1.8)
 			while V.dist(store.main_hero.pos.x, store.main_hero.pos.y, hero_end_pos.x, hero_end_pos.y) > 10 do
 				coroutine.yield()
 			end
 			U.y_wait_unconditional(store, 0.2)
 			if fly_hero then
-				signal.emit("show-balloon_tutorial", "LV37_BOSS_INTRO_HERO_FLYING", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_LVL37_BOSS_INTRO_HERO",
+					pos = vec_2(500, 480),
+					dialog = {255, 190, 20, 255},
+					tail = "side-left"
+				})
 			else
-				signal.emit("show-balloon_tutorial", "LV37_BOSS_INTRO_HERO", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_LVL37_BOSS_INTRO_HERO",
+					pos = vec_2(475, 420),
+					dialog = {255, 190, 20, 255},
+					tail = "side-left"
+				})
 			end
 			U.y_wait_unconditional(store, 2)
 			signal.emit("pan-zoom-camera", 2, v(400, 380), OVtargets(nil, 1))

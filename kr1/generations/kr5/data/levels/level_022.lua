@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -213,18 +214,38 @@ function level:update(store)
 		coroutine.yield()
 		signal.emit("pan-zoom-camera", 25, v(450, 800), 2, "linear")
 		U.y_wait_unconditional(store, 2.5)
-		signal.emit("show-balloon_tutorial", "LV22_BOSS_INTRO_01", false)
+		shoutbox.show(store, {
+			text_key = "LV22_BOSS_INTRO_01",
+			pos = vec_2(494, 592),
+			dialog = {255, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV22_BOSS_INTRO_02", false)
+		shoutbox.show(store, {
+			text_key = "LV22_BOSS_INTRO_02",
+			pos = vec_2(494, 592),
+			dialog = {255, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 2.5)
 		controller_boss_prefight.start_cinematic_eat = true
 		while not controller_boss_prefight.cinematic_eat_finished do
 			coroutine.yield()
 		end
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV22_MAGE_INTRO_01", false)
+		shoutbox.show(store, {
+			text_key = "LV22_MAGE_INTRO_01",
+			pos = vec_2(410, 540),
+			dialog = {107, 255, 10, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV22_MAGE_INTRO_02", false)
+		shoutbox.show(store, {
+			text_key = "LV22_MAGE_INTRO_02",
+			pos = vec_2(410, 540),
+			dialog = {107, 255, 10, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
 		signal.emit("hide-curtains")
 		signal.emit("pan-zoom-camera", 2, v(440, 430), OVm(1, 1.2))
@@ -243,9 +264,19 @@ function level:update(store)
 		U.y_wait_unconditional(store, 1.6)
 		signal.emit("pan-zoom-camera", 10, v(camera_center + camera_pan / 2, 800), 2, "linear")
 		U.y_wait_unconditional(store, 2.5)
-		signal.emit("show-balloon_tutorial", "TAUNT_STAGE22_BOSS_CROCS_BEFORE_BOSSFIGHT_0001", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE22_BOSS_CROCS_BEFORE_BOSSFIGHT_0001",
+			pos = vec_2(494, 592),
+			dialog = {255, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "TAUNT_STAGE22_BOSS_CROCS_BEFORE_BOSSFIGHT_0002", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE22_BOSS_CROCS_BEFORE_BOSSFIGHT_0002",
+			pos = vec_2(494, 592),
+			dialog = {255, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3.5)
 		controller_boss_prefight.do_exit = true
 		while not controller_boss_prefight.finished do

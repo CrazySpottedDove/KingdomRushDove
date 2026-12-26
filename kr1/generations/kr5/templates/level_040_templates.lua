@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 local S = require("sound_db")
 local U = require("utils")
@@ -234,7 +235,12 @@ function controller_stage_40_ballista.update(this, store, script)
 	end
 
 	moving_island:talk()
-	signal.emit("show-balloon_tutorial", "LV40_BOSSFIGHT_START_TAUNT_02", false)
+	shoutbox.show(store, {
+		text_key = "TAUNT_LVL40_BOSSFIGHT_START_TAUNT_02",
+		pos = vec_2(50, 499),
+		dialog = {255, 190, 20, 255},
+		tail = "side-left"
+	})
 	U.y_wait_unconditional(store, 3.5)
 
 	moving_island.ballista = this
@@ -790,7 +796,12 @@ function controller_stage_40_moving_island.update(this, store)
 	U.animation_start(this, "idle_no_runas_in", nil, store.tick_ts, false, this.sid_egg, true)
 	this:talk()
 	talk()
-	signal.emit("show-balloon_tutorial", "LV40_MOVING_ISLAND_START_TAUNT_01", false)
+	shoutbox.show(store, {
+		text_key = "TAUNT_LVL40_MOVING_ISLAND_START_TAUNT_01",
+		pos = vec_2(915, 470),
+		dialog = {255, 190, 20, 255},
+		tail = "side-right"
+	})
 	U.y_wait_unconditional(store, 3)
 	U.animation_start_specific(this, "call_allies", true, store.tick_ts, false, this.sid_top_warden)
 

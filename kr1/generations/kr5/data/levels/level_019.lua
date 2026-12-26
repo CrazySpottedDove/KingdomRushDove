@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -48,9 +49,19 @@ function level:update(store)
 		U.y_animation_play(controller_pre_bossfight, "teleport_in", true, store.tick_ts, 1)
 		U.animation_start(controller_pre_bossfight, "idlecape", true, store.tick_ts, true, 1, true)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_START_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_START_0001",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_START_02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_START_0002",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
 		U.animation_start_default(controller_pre_bossfight, "idlecapeout", true, store.tick_ts, false)
 		U.y_wait_unconditional(store, fts(23.5))
@@ -62,7 +73,12 @@ function level:update(store)
 		U.animation_start(cape, "run", true, store.tick_ts, true, 1, true)
 		U.y_animation_wait_default(controller_pre_bossfight)
 		U.animation_start(controller_pre_bossfight, "idle", true, store.tick_ts, true, 1, true)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_START_03", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_START_0003",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 4)
 		signal.emit("hide-curtains")
 		signal.emit("pan-zoom-camera", 2, v(440, 430), OVm(1, 1.2))
@@ -76,11 +92,26 @@ function level:update(store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 1.5)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_BEFORE_BOSSFIGHT_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_BEFORE_BOSSFIGHT_0001",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_BEFORE_BOSSFIGHT_02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_BEFORE_BOSSFIGHT_0002",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV19_NAVIRA_BEFORE_BOSSFIGHT_03", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE19_BOSS_NAVIRA_BEFORE_BOSSFIGHT_0003",
+			pos = vec_2(810, 590),
+			dialog = {255, 190, 20, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 4)
 		controller_pre_bossfight.start_bossfight = true
 		while not controller_pre_bossfight.ended_entrance do

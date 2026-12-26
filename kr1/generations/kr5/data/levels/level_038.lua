@@ -60,15 +60,35 @@ function level:update(store)
 			signal.emit("pan-zoom-camera", 3, v(690, 404), OVtargets(nil, 1.17, 1.17, 1, 1.2))
 			U.y_wait_unconditional(store, 4)
 			if fly_hero then
-				y_do_boss_taunt("LV38_INTRO_TAUNT_FLY_01")
+				y_do_boss_taunt({
+					text_key = "TAUNT_LVL38_INTRO_01",
+					pos = vec_2(445, 480),
+					dialog = {255, 190, 20, 255},
+					tail = "bottom-left"
+				})
 			else
-				y_do_boss_taunt("LV38_INTRO_TAUNT_01")
+				y_do_boss_taunt({
+					text_key = "TAUNT_LVL38_INTRO_01",
+					pos = vec_2(445, 400),
+					dialog = {255, 190, 20, 255},
+					tail = "bottom-left"
+				})
 			end
 			U.y_wait_unconditional(store, 4)
 			if fly_hero then
-				y_do_boss_taunt("LV38_INTRO_TAUNT_FLY_02")
+				y_do_boss_taunt({
+					text_key = "TAUNT_LVL38_INTRO_02",
+					pos = vec_2(445, 480),
+					dialog = {255, 190, 20, 255},
+					tail = "bottom-left"
+				})
 			else
-				y_do_boss_taunt("LV38_INTRO_TAUNT_02")
+				y_do_boss_taunt({
+					text_key = "TAUNT_LVL38_INTRO_02",
+					pos = vec_2(445, 400),
+					dialog = {255, 190, 20, 255},
+					tail = "bottom-left"
+				})
 			end
 			U.y_wait_unconditional(store, 3)
 			signal.emit("pan-zoom-camera", 2, v(400, 380), 1)

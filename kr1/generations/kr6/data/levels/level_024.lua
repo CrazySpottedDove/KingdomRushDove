@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local S = require("sound_db")
 local E = require("entity_db")
@@ -90,7 +91,11 @@ function level:update(store)
 	U.animation_start(flagship, "queen_cinematic_talk_loop", nil, store.tick_ts, true, nil, true)
 	local cinematic = not main.params.skip_cutscenes
 	if cinematic then
-		signal.emit("show-balloon_tutorial-pos", "S24_BOSS_01", false, V.v(933, 238))
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE_224_BOSS_0001",
+			pos = V.v(933, 238),
+			tail = "bottom-right"
+		})
 	end
 	U.y_wait(store, flagship.cinematic_talk_duration)
 	U.y_animation_wait(flagship, 1, flagship.render.sprites[1].runs + 1)

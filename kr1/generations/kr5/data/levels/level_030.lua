@@ -28,11 +28,11 @@ function level:update(store)
 			boss_controller.pos = V.v(512, 384)
 			LU.queue_insert(store, boss_controller)
 			U.y_wait_unconditional(store, 3.5)
-			boss_controller.do_taunt = "LV30_BOSS_INTRO_01"
+			boss_controller.do_taunt = "TAUNT_LVL30_BOSS_INTRO_01"
 			U.y_wait_unconditional(store, 3.5)
-			boss_controller.do_taunt = "LV30_BOSS_INTRO_02"
+			boss_controller.do_taunt = "TAUNT_LVL30_BOSS_INTRO_02"
 			U.y_wait_unconditional(store, 3.5)
-			boss_controller.do_taunt = "LV30_BOSS_INTRO_03"
+			boss_controller.do_taunt = "TAUNT_LVL30_BOSS_INTRO_03"
 			U.y_wait_unconditional(store, 2.5)
 			signal.emit("hide-curtains")
 			signal.emit("pan-zoom-camera", 2, v(533, 430), OVm(1, 1.2))
@@ -53,11 +53,11 @@ function level:update(store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 3.5)
-		boss_controller.do_taunt = "LV30_BOSS_PREFIGHT_01"
+		boss_controller.do_taunt = "TAUNT_LVL30_BOSS_PREFIGHT_01"
 		U.y_wait_unconditional(store, 5)
-		boss_controller.do_taunt = "LV30_BOSS_PREFIGHT_02"
+		boss_controller.do_taunt = "TAUNT_LVL30_BOSS_PREFIGHT_02"
 		U.y_wait_unconditional(store, 5)
-		boss_controller.do_taunt = "LV30_BOSS_PREFIGHT_03"
+		boss_controller.do_taunt = "TAUNT_LVL30_BOSS_PREFIGHT_03"
 		U.y_wait_unconditional(store, 2.5)
 		boss_controller.do_exit = true
 		U.y_wait_unconditional(store, 7)

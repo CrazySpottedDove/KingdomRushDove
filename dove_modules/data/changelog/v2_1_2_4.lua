@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "feat: 补充金王的对话和待机动作"
+}, {
+	date = "2026-12-26",
+	author = "CrazySpottedDove",
+	message = "refactor: 统一所有的shoutbox写法，提供简单的shoutbox.show()（破坏性）"
 }}

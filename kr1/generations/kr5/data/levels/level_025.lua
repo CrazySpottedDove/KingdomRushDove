@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -66,9 +67,17 @@ function level:update(store)
 		signal.emit("start-cinematic")
 		U.y_animation_play(torso, "out", nil, store.tick_ts, 1)
 		U.animation_start_default(torso, "out_loop", nil, store.tick_ts, true)
-		signal.emit("show-balloon_tutorial", "LV25_MACHINIST_END_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE25_BOSS_MACHINIST_END_0001",
+			pos = vec_2(545, 450),
+			dialog = {221, 107, 57, 255}
+		})
 		U.y_wait_unconditional(store, 3.5)
-		signal.emit("show-balloon_tutorial", "LV25_MACHINIST_END_02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE25_BOSS_MACHINIST_END_0002",
+			pos = vec_2(545, 450),
+			dialog = {221, 107, 57, 255}
+		})
 		U.y_wait_unconditional(store, 3.5)
 		S:queue("Stage25Outro")
 		U.y_animation_play(torso, "eject", nil, store.tick_ts, 1)

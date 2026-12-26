@@ -351,7 +351,7 @@ end
 local V = require("lib.klua.vector")
 local v = V.v
 
-function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_scale)
+function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_scale, tip_length, tip_lean)
 	local border = 6 * custom_scale
 	local vector = v(-border, 0)
 	local angle_steps = math.pi * 0.5 / segments
@@ -360,6 +360,7 @@ function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_
 	local corner_x = x + border
 	local corner_y = y + border
 	local vertices = {"fill"}
+	local tip_start
 
 	local function roundedCorner()
 		table.insert(vertices, vector.x + corner_x)
@@ -394,7 +395,7 @@ function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_
 
 	if tip_offset then
 		local tip_radius = 4 * custom_scale
-		local tip_height = 9 * custom_scale
+		local tip_height = tip_length or 9 * custom_scale
 
 		corner_x = x + width - border
 		corner_y = y + height - border
@@ -402,18 +403,20 @@ function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_
 		vector.y = 0
 
 		if tip_offset.y ~= 0 then
+			tip_start = #vertices + 1
 			table.insert(vertices, x + width)
 			table.insert(vertices, y + tip_offset.y - tip_radius)
 			table.insert(vertices, x + width + tip_height)
-			table.insert(vertices, y + tip_offset.y)
+			table.insert(vertices, y + tip_offset.y + (tip_lean or 0))
 			table.insert(vertices, x + width)
 			table.insert(vertices, y + tip_offset.y + tip_radius)
 			roundedCorner()
 		else
 			roundedCorner()
+			tip_start = #vertices + 1
 			table.insert(vertices, x + tip_offset.x + tip_radius)
 			table.insert(vertices, y + height)
-			table.insert(vertices, x + tip_offset.x)
+			table.insert(vertices, x + tip_offset.x + (tip_lean or 0))
 			table.insert(vertices, y + height + tip_height)
 			table.insert(vertices, x + tip_offset.x - tip_radius)
 			table.insert(vertices, y + height)
@@ -441,7 +444,7 @@ function GU.rounded_rectangle(x, y, width, height, segments, tip_offset, custom_
 
 	roundedCorner()
 
-	return vertices
+	return vertices, tip_start
 end
 
 return GU

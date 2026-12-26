@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -149,7 +150,7 @@ function controller_stage_38_cinematic.update(this, store, script)
 		this.last_taunt = this.current_taunt
 		this.current_taunt = taunt
 
-		signal.emit("show-balloon_tutorial", taunt, false)
+		shoutbox.show(store, taunt)
 
 		this.last_taunt = this.current_taunt
 		this.current_taunt = nil

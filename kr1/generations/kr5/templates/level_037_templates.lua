@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -397,7 +398,12 @@ controller_stage_37_dragon_boss_update = function(this, store, script)
 		this.current_taunt = taunt
 		U.y_animation_play(this, "roar_in", nil, store.tick_ts, 1, 1)
 		S:queue("Stage37MurglunIntroRoar")
-		signal.emit("show-balloon_tutorial", taunt, false)
+		shoutbox.show(store, {
+			text_key = taunt,
+			pos = vec_2(1000, 370),
+			dialog = {255, 50, 80, 255},
+			tail = "side-right"
+		})
 		local shake = E:create_entity("aura_screen_shake")
 		shake.aura.amplitude = 0.1
 		shake.aura.duration = 4

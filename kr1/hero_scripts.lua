@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 require("lib.klua.table")
 require("i18n")
 
@@ -1369,14 +1370,24 @@ function scripts.hero_stage_215_lord_blackburn.update(this, store)
 			U.y_wait(store, fts(18))
 			U.animation_start(this, "transformtalk", nil, store.tick_ts, true, 1)
 			U.y_wait(store, 0.5)
-			signal.emit("show-balloon_tutorial-pos", "S15_PRE_BOSS_01", false, V.v(this.pos.x - 6, this.pos.y + 60))
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_PRE_BOSS_0001",
+				pos = V.v(this.pos.x - 6, this.pos.y + 60),
+				duration = 2.5,
+				max_width = 150
+			})
 			U.y_wait(store, 3)
 			U.animation_start(this, "transform2", nil, store.tick_ts, false, 1)
 			S:queue(this.sound_power_up, {
 				delay = 0.85
 			})
 			U.y_wait(store, fts(33))
-			signal.emit("show-balloon_tutorial-pos", "S15_PRE_BOSS_02", false, V.v(this.pos.x - 6, this.pos.y + 85))
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE_15_PRE_BOSS_0002",
+				pos = V.v(this.pos.x - 6, this.pos.y + 85),
+				duration = 1.5,
+				max_width = 150
+			})
 			S:queue(this.sound_jump, {
 				delay = 4
 			})
@@ -1887,7 +1898,13 @@ function scripts.hero_stage_218_denas.y_cinematic_entrance(store, this)
 	U.y_animation_wait(this)
 	U.animation_start_default(this, "summon_royal_guard", nil, store.tick_ts, false)
 	U.y_wait(store, dg.cast_time)
-	signal.emit("show-balloon_tutorial-pos", "S18_TRANS_01", false, V.v(this.pos.x, this.pos.y + 80))
+	shoutbox.show(store, {
+		text_key = "TAUNT_STAGE_18_TRANSITION_0001",
+		pos = V.v(this.pos.x, this.pos.y + 80),
+		tail = "bottom",
+		duration = 2.5,
+		max_width = 150
+	})
 
 	local turn_y = dest.y + (entry.y > dest.y and 50 or -50)
 	local guards = {}

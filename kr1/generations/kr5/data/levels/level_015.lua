@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -33,9 +34,19 @@ function level:update(store)
 		U.y_animation_play(cult_leader_tower, "enter", nil, store.tick_ts)
 		U.animation_start(cult_leader_tower, "idleup", nil, store.tick_ts, true)
 		U.y_wait_unconditional(store, 0.25)
-		signal.emit("show-balloon_tutorial", "LV15_CULTIST01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE15_CULTIST_0001",
+			pos = vec_2(915, 590),
+			dialog = {250, 50, 80, 255},
+			tail = "bottom-right"
+		})
 		U.y_wait_unconditional(store, 4)
-		signal.emit("show-balloon_tutorial", "LV15_CULTIST02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE15_CULTIST_0002",
+			pos = vec_2(915, 590),
+			dialog = {250, 50, 80, 255},
+			tail = "bottom-right"
+		})
 		U.y_wait_unconditional(store, 4)
 		S:queue("Stage15MydriasExit")
 		U.y_animation_play(cult_leader_tower, "leave", nil, store.tick_ts)

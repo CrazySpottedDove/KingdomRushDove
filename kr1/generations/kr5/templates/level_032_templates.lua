@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local E = require("entity_db")
 require("lib.klua.table")
 local V = require("lib.klua.vector")
@@ -703,7 +704,13 @@ function controller_stage_32_boss.update(this, store)
 		this.current_taunt = taunt
 
 		U.y_animation_wait(this, this.render.sid_dragon, this.render.sprites[this.render.sid_dragon].runs + 1)
-		signal.emit("show-balloon_tutorial", taunt, false)
+		local high = taunt:find("_HIGH$")
+		shoutbox.show(store, {
+			text_key = taunt:gsub("_HIGH$", ""):gsub("_LOW$", ""),
+			pos = vec_2(512, high and 500 or 490),
+			tail = high and "top" or "bottom",
+			dialog = {255, 50, 80, 255}
+		})
 		y_dragon_animation_play(is_under_lava and "under_talk" or "talk")
 		run_dragon_idle()
 		U.y_wait_unconditional(store, 2)
@@ -950,7 +957,7 @@ function controller_stage_32_boss.update(this, store)
 
 		if not skip_taunt then
 			if not this.taunts_meteorites then
-				this.taunts_meteorites = {"LV32_BOSS_ABILITY_01", "LV32_BOSS_ABILITY_02", "LV32_BOSS_ABILITY_03", "LV32_BOSS_ABILITY_04", "LV32_BOSS_ABILITY_05"}
+				this.taunts_meteorites = {"TAUNT_LVL32_BOSS_ABILITY_01", "TAUNT_LVL32_BOSS_ABILITY_02", "TAUNT_LVL32_BOSS_ABILITY_03", "TAUNT_LVL32_BOSS_ABILITY_04", "TAUNT_LVL32_BOSS_ABILITY_05"}
 				this.taunt_meteorite_index = 1
 			end
 
@@ -1139,7 +1146,7 @@ function controller_stage_32_boss.update(this, store)
 	U.y_wait_unconditional(store, 2)
 	power_fissures()
 
-	this.do_taunt = "LV32_BOSS_PREFIGHT_01"
+	this.do_taunt = "TAUNT_LVL32_BOSS_PREFIGHT_01"
 
 	manage_taunts()
 	dragon_animation_start("under_transform")

@@ -1,3 +1,4 @@
+local SU = require("script_utils")
 local log = require("lib.klua.log"):new("level01")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
@@ -297,9 +298,7 @@ decal_boss_pig_pool_update = function(this, store)
 			break
 		end
 		if can_taunt() then
-			local set = this.taunts.sets.from_pool
-			local index = math.random(set.start_idx, set.end_idx)
-			signal.emit("show-balloon_tutorial", string.format(set.format, index), false)
+			SU.y_show_taunt_set(store, this.taunts, "from_pool")
 		end
 		coroutine.yield()
 	end
@@ -452,7 +451,11 @@ tt.main_script.update = decal_boss_pig_pool_update
 tt.taunts.delay_min = 10
 tt.taunts.sets = {}
 tt.taunts.sets.from_pool = CC("taunt_set")
-tt.taunts.sets.from_pool.format = "LV06_BOSS_TAUNT_%02i"
+tt.taunts.sets.from_pool.format = "TAUNT_BOSS_PIG_FROM_POOL_%04i"
+tt.taunts.sets.from_pool.shoutbox = {
+	pos = vec_2(545, 650),
+	dialog = {221, 107, 57, 255}
+}
 tt.taunts.sets.from_pool.end_idx = 6
 tt.sound_horn = "Stage06BossPigHorn"
 

@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local log = require("lib.klua.log"):new("level01")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
@@ -34,10 +35,20 @@ function level:update(store)
 				controller_portal = e
 			end
 		end
-		signal.emit("show-balloon_tutorial", "LV11_CULTIST01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE11_CULTIST_LEADER_0001",
+			pos = vec_2(730, 504),
+			dialog = {250, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV11_CULTIST02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE11_CULTIST_LEADER_0002",
+			pos = vec_2(730, 504),
+			dialog = {250, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 0.5)
 		signal.emit("hide-curtains")
@@ -63,10 +74,21 @@ function level:update(store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 2)
-		signal.emit("show-balloon_tutorial", "LV11_CULTIST03", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE11_CULTIST_LEADER_0003",
+			pos = vec_2(730, 504),
+			dialog = {250, 50, 80, 255},
+			tail = "top",
+			duration = 2
+		})
 		U.y_wait_unconditional(store, 2)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV11_CULTIST04", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE11_CULTIST_LEADER_0004",
+			pos = vec_2(730, 504),
+			dialog = {250, 50, 80, 255},
+			tail = "top"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 0.5)
 		U.animation_start_default(cult_leader, "breakchains", nil, store.tick_ts)
@@ -109,7 +131,12 @@ function level:update(store)
 		veznan.pos = V.v(113, 500)
 		LU.queue_insert(store, veznan)
 		U.y_wait_unconditional(store, 2.4)
-		signal.emit("show-balloon_tutorial", "LV11_VEZNAN01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE11_VEZNAN_0001",
+			pos = vec_2(113, 600),
+			dialog = {107, 255, 10, 255},
+			tail = "left"
+		})
 		U.y_wait_unconditional(store, 3)
 		S:stop_group("MUSIC")
 		S:queue("MusicBossFight_111")
@@ -135,7 +162,12 @@ function level:update(store)
 			signal.emit("hide-gui")
 			signal.emit("start-cinematic")
 			U.y_wait_unconditional(store, 2)
-			signal.emit("show-balloon_tutorial", "LV11_CULTIST05_ESCAPE", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE11_CULTIST_LEADER_0005",
+				pos = vec_2(730, 504),
+				dialog = {250, 50, 80, 255},
+				tail = "top"
+			})
 			U.y_wait_unconditional(store, 3)
 			U.y_wait_unconditional(store, 0.5)
 			controller_cult_leader.leave = true

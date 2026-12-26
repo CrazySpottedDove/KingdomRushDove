@@ -52,7 +52,7 @@ function level:update(store)
 			signal.emit("start-cinematic")
 			controller_boss_prefight:force_go_middle(store)
 			U.y_wait_unconditional(store, 4)
-			y_do_boss_taunt("LV34_BOSS_INTRO_01")
+			y_do_boss_taunt("TAUNT_LVL34_BOSS_INTRO_01")
 			while U.flag_has(store.main_hero.vis.bans, controller_boss_prefight.stun_hero_vis_flags) do
 				coroutine.yield()
 			end

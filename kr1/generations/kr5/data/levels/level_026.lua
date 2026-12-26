@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -39,7 +40,12 @@ function level:update(store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 1.5)
-		signal.emit("show-balloon_tutorial", "LV26_GRYMBEARD_BEFORE_BOSSFIGHT_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE26_BOSS_GRYMBEARD_BEFORE_BOSSFIGHT_0001",
+			pos = vec_2(140, 570),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-left"
+		})
 		S:queue("Stage26PreBFCinematic")
 		U.y_animation_play(boss_decal, "grab", nil, store.tick_ts, 1)
 		U.y_animation_play(boss_decal, "controlling_hand", nil, store.tick_ts, 1)
@@ -48,7 +54,12 @@ function level:update(store)
 		U.animation_start_default(fist_spawner, "idle_2", nil, store.tick_ts, true)
 		U.animation_start_default(fist_spawner_light, "run", nil, store.tick_ts, true)
 		U.y_animation_play(boss_decal, "return_idle", nil, store.tick_ts, 1)
-		signal.emit("show-balloon_tutorial", "LV26_GRYMBEARD_BEFORE_BOSSFIGHT_02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE26_BOSS_GRYMBEARD_BEFORE_BOSSFIGHT_0002",
+			pos = vec_2(135, 570),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-left"
+		})
 		U.animation_start_default(boss_decal, "machine_breakdown", nil, store.tick_ts, false)
 		U.y_wait_unconditional(store, fts(135))
 		bubbles.render.sprites[1].hidden = false

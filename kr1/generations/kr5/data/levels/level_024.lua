@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -42,9 +43,20 @@ function level:update(store)
 			end
 		end
 		U.y_wait_unconditional(store, 2.3)
-		signal.emit("show-balloon_tutorial", "LV24_MACHINIST_BEFORE_BOSSFIGHT_01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE24_BOSS_MACHINIST_BEFORE_BOSSFIGHT_0001",
+			pos = vec_2(20, 460),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-left",
+			duration = 1.25
+		})
 		U.y_wait_unconditional(store, 3)
-		signal.emit("show-balloon_tutorial", "LV24_MACHINIST_BEFORE_BOSSFIGHT_02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE24_BOSS_MACHINIST_BEFORE_BOSSFIGHT_0002",
+			pos = vec_2(0, 430),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 2)
 		local boss = E:create_entity("boss_machinist")
 		boss.nav_path.pi = 7

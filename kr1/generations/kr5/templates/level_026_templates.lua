@@ -1201,9 +1201,19 @@ tt.taunts.delay_min = 20
 tt.taunts.delay_max = 30
 tt.taunts.sets = {}
 tt.taunts.sets.preparation = CC("taunt_set")
-tt.taunts.sets.preparation.format = "LV26_GRYMBEARD_PREPARATION_TAUNT_%02i"
+tt.taunts.sets.preparation.format = "TAUNT_STAGE26_BOSS_GRYMBEARD_PREPARATION_%04i"
+tt.taunts.sets.preparation.shoutbox = {
+	pos = vec_2(135, 570),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.preparation.end_idx = 4
 tt.taunts.sets.fight = CC("taunt_set")
-tt.taunts.sets.fight.format = "LV26_GRYMBEARD_FIGHT_TAUNT_%02i"
+tt.taunts.sets.fight.format = "TAUNT_STAGE26_BOSS_GRYMBEARD_FIGHT_%04i"
+tt.taunts.sets.fight.shoutbox = {
+	pos = vec_2(135, 570),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.fight.end_idx = 4
 

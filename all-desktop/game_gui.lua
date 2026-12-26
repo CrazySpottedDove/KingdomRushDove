@@ -138,12 +138,10 @@ require("gg_views_custom")
 local data = require("data.game_gui_data")
 local damage_icons = require("kr1-desktop.data.damage_icons")
 local sys_health = require("all.systems.health")
-local kr5_balloon = require("kr5_balloon")
+local shoutbox = require("shoutbox")
 local game_gui = {}
 
 game_gui.timer = timer
-game_gui.kr5_taunt_entity = nil
-game_gui.kr5_gui_balloon = nil
 
 local function balloon_at_this_level(at_level_idx)
 	if not at_level_idx or at_level_idx == false then
@@ -275,10 +273,12 @@ local signals = {
 	end,
 
 	["game-defeat"] = function(store)
+		shoutbox.clear(game_gui)
 		game_gui:defeat()
 	end,
 
 	["game-victory"] = function(store)
+		shoutbox.clear(game_gui)
 		game_gui:deselect_all()
 		game_gui:disable_keys()
 
@@ -311,18 +311,6 @@ local signals = {
 
 		if balloon_at_this_level(at_level_idx) then
 			game_gui:show_balloon(id)
-		end
-	end,
-
-	["show-balloon_tutorial"] = function(taunt_id, at_level_idx)
-		if balloon_at_this_level(at_level_idx) then
-			game_gui:show_balloon(taunt_id)
-		end
-	end,
-
-	["show-balloon_tutorial-pos"] = function(taunt_id, at_level_idx, pos)
-		if balloon_at_this_level(at_level_idx) and pos then
-			game_gui:show_balloon(taunt_id, pos)
 		end
 	end,
 
@@ -757,6 +745,7 @@ function game_gui:enable_perf()
 end
 
 function game_gui:destroy()
+	shoutbox.clear(self)
 	timer:clear()
 
 	self.heroes = nil
@@ -851,7 +840,6 @@ function game_gui:update(dt)
 				end
 			end
 		end
-		kr5_balloon.update(self, dt)
 		self.window:update(dt)
 	end
 end
@@ -1778,34 +1766,19 @@ function game_gui:queue_notification_icon(id, force)
 	self.hud_noti_queue:add(id, force)
 end
 
-function game_gui:show_balloon(id, pos_override)
-	local store = self.game and self.game.store
-
+function game_gui:show_balloon(id)
 	if data.tutorial_balloons[id] then
-		if store then
-			kr5_balloon.clear(self, store)
-		end
-
+		shoutbox.clear(self)
 		local b = TutorialBalloon:new(id)
-
 		self.layer_gui_game:add_child(b)
-
 		return b
-	end
-
-	if store and kr5_balloon.show(self, store, id, pos_override) then
-		return true
 	end
 
 	log.error("Balloon with id:%s not found", id)
 end
 
 function game_gui:hide_balloon()
-	local store = self.game and self.game.store
-
-	if store then
-		kr5_balloon.clear(self, store)
-	end
+	shoutbox.clear(self)
 end
 
 function game_gui:block_random_power(duration, style)

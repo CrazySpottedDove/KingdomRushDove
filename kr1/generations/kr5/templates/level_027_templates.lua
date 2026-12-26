@@ -139,9 +139,7 @@ controller_stage_27_platform_update = function(this, store)
 			U.animation_start_default(platform, "idle", nil, store.tick_ts, true)
 			this.cannons_in = false
 		elseif this.show_taunt then
-			local set = this.taunts.sets.fight
-			local taunt_id = _(string.format(set.format, this.taunt_idx))
-			signal.emit("show-balloon_tutorial", taunt_id, false)
+			SU.y_show_taunt_set(store, this.taunts, "fight", this.taunt_idx)
 			U.y_animation_play(platform, "taunt" .. math.random(1, 2), nil, store.tick_ts, 1)
 			U.animation_start_default(platform, "idle", nil, store.tick_ts, true)
 			this.show_taunt = false
@@ -870,8 +868,6 @@ function controller_stage_27_head.on_scrap_event(this, store, action, scrap_coun
 	this.scrap_count = scrap_count
 end
 
-tt = E:register_t("decal_stage27_boss_shoutbox", "decal_stage06_cultist_shoutbox")
-
 tt = E:register_t("controller_stage_27_cannon")
 E:add_comps(tt, "main_script")
 tt.main_script.update = function(this, store)
@@ -1308,10 +1304,19 @@ tt.events.list[5].on_event = controller_stage_27_platform_on_taunt_event
 tt.load_file = "level_001_taunts"
 tt.taunts.sets = {}
 tt.taunts.sets.preparation = CC("taunt_set")
-tt.taunts.sets.preparation.format = "LV27_GRYMBEARD_PREPARATION_TAUNT_%02i"
+tt.taunts.sets.preparation.format = "TAUNT_STAGE27_BOSS_GRYMBEARD_PREPARATION_%04i"
+tt.taunts.sets.preparation.shoutbox = {
+	pos = vec_2(135, 570),
+	dialog = {221, 107, 57, 255},
+	tail = "bottom-left"
+}
 tt.taunts.sets.preparation.end_idx = 4
 tt.taunts.sets.fight = CC("taunt_set")
-tt.taunts.sets.fight.format = "LV27_GRYMBEARD_FIGHT_TAUNT_%02i"
+tt.taunts.sets.fight.format = "TAUNT_STAGE27_BOSS_GRYMBEARD_FIGHT_%04i"
+tt.taunts.sets.fight.shoutbox = {
+	pos = vec_2(590, 630),
+	dialog = {221, 107, 57, 255}
+}
 tt.taunts.sets.fight.end_idx = 4
 tt.sound_intro = "Stage27Intro"
 tt.sound_platform_up = "Stage27PlatformUp"

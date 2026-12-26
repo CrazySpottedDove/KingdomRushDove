@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local log = require("lib.klua.log"):new("level01")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
@@ -59,13 +60,28 @@ function level:update(store)
 		U.y_animation_play(pig, "to_idle", false, store.tick_ts, 1)
 		U.animation_start_default(pig, "idle", false, store.tick_ts, true)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV06_CULTIST01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE06_CULTIST_GREETING_0001",
+			pos = vec_2(630, 625),
+			dialog = {250, 50, 80, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV06_CULTIST02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE06_CULTIST_GREETING_0002",
+			pos = vec_2(630, 625),
+			dialog = {250, 50, 80, 255},
+			tail = "bottom-left"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 0.5)
-		signal.emit("show-balloon_tutorial", "LV06_BOSS01", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE06_BOSS_PIG_RESPONSE_0001",
+			pos = vec_2(545, 625),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-right"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 1)
 		S:queue("Stage11MydriasIllusionSummonCast", {
@@ -158,7 +174,12 @@ function level:update(store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 2)
-		signal.emit("show-balloon_tutorial", "LV06_BOSS02", false)
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE06_BOSS_PIG_PREBATTLE_0001",
+			pos = vec_2(545, 625),
+			dialog = {221, 107, 57, 255},
+			tail = "bottom-right"
+		})
 		U.y_wait_unconditional(store, 3)
 		U.y_wait_unconditional(store, 1)
 		S:queue("Stage06BossPigJumpCinematic")

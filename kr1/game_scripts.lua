@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 -- chunkname: @./kr1/game_scripts.lua
 require("lib.klua.table")
 require("i18n")
@@ -33907,7 +33908,11 @@ function scripts.boss_princess_iron_fan.update(this, store)
 
 	local function y_do_taunt(taunt)
 		U.y_animation_wait(this, 1, this.render.sprites[1].runs + 1)
-		signal.emit("show-balloon_tutorial", taunt, false)
+		shoutbox.show(store, {
+			text_key = taunt,
+			pos = vec_2(600, 450),
+			dialog = {255, 50, 80, 255}
+		})
 		U.y_animation_play(this, "speak_loop2", nil, store.tick_ts, 2)
 		U.animation_start_default(this, "idle", true, store.tick_ts, true)
 
@@ -34155,9 +34160,21 @@ function scripts.boss_princess_iron_fan.update(this, store)
 		U.y_wait_unconditional(store, 0.8)
 
 		if this.pos.y > 470 then
-			signal.emit("show-balloon_tutorial-pos", "LV34_BOSS_BOSS_DEATH_01_DOWN", false, V.v(this.pos.x, this.pos.y - 25))
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL34_BOSS_DEATH_01",
+				pos = V.v(this.pos.x, this.pos.y - 25),
+				dialog = {255, 50, 80, 255},
+				tail = "top",
+				duration = 2
+			})
 		else
-			signal.emit("show-balloon_tutorial-pos", "LV34_BOSS_BOSS_DEATH_01_UP", false, V.v(this.pos.x, this.pos.y + 170))
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL34_BOSS_DEATH_01",
+				pos = V.v(this.pos.x, this.pos.y + 170),
+				dialog = {255, 50, 80, 255},
+				tail = "center",
+				duration = 2
+			})
 		end
 
 		U.y_wait_unconditional(store, fts(70))
@@ -34190,7 +34207,7 @@ function scripts.boss_princess_iron_fan.update(this, store)
 		signal.emit("hide-gui")
 		signal.emit("start-cinematic")
 		U.y_wait_unconditional(store, 3)
-		y_do_taunt("LV34_BOSS_BOSSFIGHT_01")
+		y_do_taunt("TAUNT_LVL34_BOSS_BOSSFIGHT_01")
 		signal.emit("pan-zoom-camera", 1, {
 			x = 450,
 			y = 330
@@ -36329,7 +36346,12 @@ function scripts.controller_stage_39_boss.update(this, store)
 
 		if vein_attack_nmbr == 2 then
 			U.y_animation_wait(this, 1, this.render.sprites[1].runs)
-			signal.emit("show-balloon_tutorial", "LV39_BOSSFIGHT_SECOND_MINIBOSS_SPAWNS_TAUNT", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL39_SECOND_MINIBOSS_SPAWNS_TAUNT",
+				pos = vec_2(590, 480),
+				dialog = {255, 50, 80, 255},
+				tail = "side-left"
+			})
 			U.y_animation_play(this, "taunt", nil, store.tick_ts, 3)
 		end
 
@@ -36403,14 +36425,24 @@ function scripts.controller_stage_39_boss.update(this, store)
 		if this.minibosses_dead == 1 then
 			U.y_wait_unconditional(store, 0.5)
 			U.y_animation_wait(this, 1, this.render.sprites[1].runs)
-			signal.emit("show-balloon_tutorial", "LV39_BOSSFIGHT_FIRST_HIT_TAUNT", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL39_BOSSFIGHT_FIRST_HIT_TAUNT",
+				pos = vec_2(590, 480),
+				dialog = {255, 50, 80, 255},
+				tail = "side-left"
+			})
 			U.y_animation_play(this, "taunt", nil, store.tick_ts, 3)
 			U.animation_start(this, "idle", nil, store.tick_ts, true, 1, true)
 			U.y_wait_unconditional(store, 0.2)
 		elseif this.minibosses_dead == 3 then
 			U.y_wait_unconditional(store, 0.5)
 			U.y_animation_wait(this, 1, this.render.sprites[1].runs)
-			signal.emit("show-balloon_tutorial", "LV39_BOSSFIGHT_THIRD_HIT_TAUNT", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_LVL39_THIRD_HIT_TAUNT",
+				pos = vec_2(590, 480),
+				dialog = {255, 50, 80, 255},
+				tail = "side-left"
+			})
 			U.y_animation_play(this, "taunt", nil, store.tick_ts, 3)
 			U.animation_start(this, "idle", nil, store.tick_ts, true, 1, true)
 			U.y_wait_unconditional(store, 0.2)
@@ -36424,7 +36456,12 @@ function scripts.controller_stage_39_boss.update(this, store)
 
 	while not this.start do
 		if this.do_taunt then
-			signal.emit("show-balloon_tutorial", this.do_taunt, false)
+			shoutbox.show(store, {
+				text_key = this.do_taunt,
+				pos = vec_2(590, 480),
+				dialog = {255, 50, 80, 255},
+				tail = "side-left"
+			})
 			U.y_animation_play(this, "sleep_taunt", nil, store.tick_ts, 1, this.render.sid_queen_podium)
 			U.animation_start(this, "idle_sleep", nil, store.tick_ts, true, this.render.sid_queen_podium)
 
@@ -36470,10 +36507,20 @@ function scripts.controller_stage_39_boss.update(this, store)
 	U.y_animation_play(this, "angry_out", nil, store.tick_ts, 1)
 	U.animation_start(this, "idle", nil, store.tick_ts, true, 1, true)
 	U.y_wait_unconditional(store, 0.8)
-	signal.emit("show-balloon_tutorial", "LV39_BOSSFIGHT_START_TAUNT_01", false)
+	shoutbox.show(store, {
+		text_key = "TAUNT_LVL39_BOSSFIGHT_START_TAUNT_01",
+		pos = vec_2(590, 480),
+		dialog = {255, 50, 80, 255},
+		tail = "side-left"
+	})
 	U.animation_start(this, "taunt", nil, store.tick_ts, true, 1, true)
 	U.y_wait_unconditional(store, 3.5)
-	signal.emit("show-balloon_tutorial", "LV39_BOSSFIGHT_START_TAUNT_02", false)
+	shoutbox.show(store, {
+		text_key = "TAUNT_LVL39_BOSSFIGHT_START_TAUNT_02",
+		pos = vec_2(590, 480),
+		dialog = {255, 50, 80, 255},
+		tail = "side-left"
+	})
 	U.y_wait_unconditional(store, 3.5)
 	U.y_animation_wait(this, 1, this.render.sprites[1].runs + 1)
 	signal.emit("pan-zoom-camera", 1, {

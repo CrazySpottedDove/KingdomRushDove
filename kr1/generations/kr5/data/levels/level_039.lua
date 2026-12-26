@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 local signal = require("lib.hump.signal")
 local E = require("entity_db")
 local S = require("sound_db")
@@ -50,12 +51,20 @@ function level:update(store)
 			signal.emit("pan-zoom-camera", 1, v(530, 1000), 1.18)
 			U.y_wait_unconditional(store, 1.5)
 			if fly_hero then
-				signal.emit("show-balloon_tutorial", "LV39_INTRO_TAUNT_FLY_01", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_LVL39_INTRO_01",
+					pos = vec_2(809, 435),
+					dialog = {255, 190, 20, 255}
+				})
 			else
-				signal.emit("show-balloon_tutorial", "LV39_INTRO_TAUNT_01", false)
+				shoutbox.show(store, {
+					text_key = "TAUNT_LVL39_INTRO_01",
+					pos = vec_2(809, 365),
+					dialog = {255, 190, 20, 255}
+				})
 			end
 			U.y_wait_unconditional(store, 4.5)
-			boss_controller.do_taunt = "LV39_INTRO_BOSS_TAUNT"
+			boss_controller.do_taunt = "TAUNT_LVL39_BOSS_INTRO_01"
 			U.y_wait_unconditional(store, 3)
 			signal.emit("hide-curtains")
 			signal.emit("show-gui")

@@ -92,17 +92,17 @@ function level:update(store)
 			signal.emit("start-cinematic")
 			signal.emit("pan-zoom-camera", 1, v(512, 500), OVtargets(nil, 1.4))
 			U.y_wait_unconditional(store, 2)
-			controller_boss_prefight.do_taunt = "LV35_BOSS_INTRO_01"
+			controller_boss_prefight.do_taunt = "TAUNT_LVL35_BOSS_INTRO_01"
 			controller_princess.appear = true
 			U.y_wait_unconditional(store, 3.2)
 			signal.emit("pan-zoom-camera", 1, v(800, 500), OVtargets(nil, 1.2))
 			U.y_wait_unconditional(store, 1.5)
 			controller_redboy.appear = true
-			controller_princess.do_taunt = "LV35_BOSS_INTRO_02"
+			controller_princess.do_taunt = "TAUNT_LVL35_BOSS_INTRO_02"
 			U.y_wait_unconditional(store, 2.5)
 			signal.emit("pan-zoom-camera", 1, v(300, 500), OVtargets(nil, 1.2))
 			U.y_wait_unconditional(store, 1.5)
-			controller_redboy.do_taunt = "LV35_BOSS_INTRO_03"
+			controller_redboy.do_taunt = "TAUNT_LVL35_BOSS_INTRO_03"
 			U.y_wait_unconditional(store, 2.5)
 			signal.emit("pan-zoom-camera", 1, v(512, 382), OVtargets(nil, 1))
 			U.y_wait_unconditional(store, 1.5)

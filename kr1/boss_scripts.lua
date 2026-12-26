@@ -1,3 +1,4 @@
+local shoutbox = require("shoutbox")
 require("lib.klua.table")
 require("i18n")
 local scripts = require("tower_scripts")
@@ -2526,35 +2527,14 @@ function scripts.eb_umbra.update(this, store)
 	end
 
 	local function show_taunt(idx, duration, flip_x)
-		local t = E:create_entity("decal_umbra_shoutbox")
-
-		t.texts.list[1].text = _(string.format(taunt.format, idx))
-
-		if flip_x then
-			t.render.sprites[1].flip_x = true
-			t.render.sprites[2].offset.x = -1 * t.render.sprites[2].offset.x
-			t.pos = taunt.left_pos
-		else
-			t.pos = taunt.right_pos
-		end
-
-		t.timed.duration = duration
-		t.render.sprites[1].ts = store.tick_ts
-		t.render.sprites[2].ts = store.tick_ts
-
-		local font_sizes = t.texts.list[1].font_sizes
-
-		if idx == 1 then
-			t.texts.list[1].font_size = font_sizes[1]
-		elseif idx == 2 then
-			t.texts.list[1].font_size = font_sizes[2]
-		else
-			t.texts.list[1].font_size = font_sizes[3]
-		end
-
-		simulation:queue_insert_entity(t)
-
-		return t
+		return shoutbox.show(store, {
+			world = taunt.world,
+			text = _(string.format(taunt.format, idx)),
+			pos = flip_x and taunt.left_pos or taunt.right_pos,
+			flip_x = flip_x,
+			duration = duration,
+			font_size = idx == 1 and 24 or idx == 2 and 23 or 18
+		})
 	end
 
 	update_cooldowns()
@@ -3168,23 +3148,12 @@ function scripts.umbra_guy.update(this, store)
 	local last_lives = store.lives
 
 	local function show_taunt(idx, duration)
-		local t = E:create_entity("decal_umbra_guy_shoutbox")
-
-		t.texts.list[1].text = _(string.format(taunt.format, idx))
-		t.pos = taunt.normal_pos
-		t.timed.duration = duration
-		t.render.sprites[1].ts = store.tick_ts
-		t.render.sprites[2].ts = store.tick_ts
-
-		if #t.texts.list[1].text > 40 then
-			t.texts.list[1].line_height = t.texts.list[1].line_heights[2]
-		else
-			t.texts.list[1].line_height = t.texts.list[1].line_heights[1]
-		end
-
-		simulation:queue_insert_entity(t)
-
-		return t
+		return shoutbox.show(store, {
+			world = taunt.world,
+			text = _(string.format(taunt.format, idx)),
+			pos = taunt.normal_pos,
+			duration = duration
+		})
 	end
 
 	U.animation_start_default(this, "taunt", nil, store.tick_ts, true)
@@ -3586,16 +3555,13 @@ function scripts.eb_dracula.update(this, store)
 	U.y_animation_play(this, "bat_exit", nil, store.tick_ts)
 	U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 
-	local t = E:create_entity("decal_dracula_shoutbox")
-
-	t.texts.list[1].text = _("DRACULA_TAUNT_FIGHT_0001")
-	t.pos.x, t.pos.y = this.pos.x - 1, this.pos.y - 57
-	t.timed.duration = 4.7
-	t.render.sprites[1].ts = store.tick_ts
-	t.render.sprites[2].ts = store.tick_ts
-
-	simulation:queue_insert_entity(t)
-	U.y_wait_unconditional(store, t.timed.duration + 1)
+	local t = shoutbox.show(store, {
+		world = this.world,
+		text = _("DRACULA_TAUNT_FIGHT_0001"),
+		pos = v(this.pos.x - 1, this.pos.y - 57),
+		duration = 4.7
+	})
+	U.y_wait_unconditional(store, t.duration + 1)
 
 	this.phase = "fight"
 
@@ -6481,7 +6447,13 @@ function scripts.controller_stage_16_overseer.update(this, store)
 			U.y_animation_play(this, "deathstart", nil, store.tick_ts, 1)
 			U.animation_start(this, "deathloop", nil, store.tick_ts, true, 1, true)
 			U.y_wait_unconditional(store, 0.5)
-			signal.emit("show-balloon_tutorial", "LV16_DENAS01_BOSSFIGHT_01", false)
+			shoutbox.show(store, {
+				text_key = "TAUNT_STAGE16_DENAS_AFTER_BOSSFIGHT_0001",
+				pos = vec_2(510, 595),
+				dialog = {0, 204, 204, 255},
+				tail = "bottom-right",
+				duration = 2.5
+			})
 			U.y_wait_unconditional(store, 3.5)
 			S:queue(this.sound_rumble)
 			U.y_animation_wait_default(this)
@@ -11049,11 +11021,11 @@ function scripts.boss_redboy_teen.update(this, store)
 	end
 
 	local function do_taunt(key, offset_override)
-		if offset_override then
-			signal.emit("show-balloon_tutorial-pos", key, false, offset_override)
-		else
-			signal.emit("show-balloon_tutorial", key, false)
-		end
+		shoutbox.show(store, {
+			text_key = key,
+			pos = offset_override or vec_2(512, 490),
+			dialog = {255, 50, 80, 255}
+		})
 
 		local taunt_start = store.tick_ts
 
@@ -11072,7 +11044,7 @@ function scripts.boss_redboy_teen.update(this, store)
 	set_exo_for_anim("idle")
 	U.animation_start(this, "idle", true, store.tick_ts, true, 1, true)
 	U.y_wait_unconditional(store, 1)
-	do_taunt("LV32_BOSS_PREFIGHT_02")
+	do_taunt("TAUNT_LVL32_BOSS_PREFIGHT_02")
 	signal.emit("pan-zoom-camera", 2, {
 		x = 533,
 		y = 430
@@ -11158,7 +11130,7 @@ function scripts.boss_redboy_teen.update(this, store)
 		end
 
 		U.y_wait_unconditional(store, 1.5)
-		do_taunt("LV32_BOSS_DEATH", V.v(this.pos.x, this.pos.y + 100))
+		do_taunt("TAUNT_LVL32_BOSS_FINAL_01", V.v(this.pos.x, this.pos.y + 100))
 		U.y_wait_unconditional(store, 1.5)
 
 		this.render.sprites[1]._z = this.render.sprites[1].z
@@ -13019,7 +12991,12 @@ function scripts.enemy_boss_stage_215.update(this, store, script)
 		this.nav_path.ni = not nearest and this.start_node or P:nearest_nodes(this.pos.x, this.pos.y, {this.start_path}, {1}, true)[1][3]
 
 		U.y_wait(store, 0.5)
-		signal.emit("show-balloon_tutorial-pos", "S15_PRE_BOSS_03", false, V.v(this.pos.x + 6, this.pos.y + 85))
+		shoutbox.show(store, {
+			text_key = "TAUNT_STAGE_15_PRE_BOSS_0003",
+			pos = V.v(this.pos.x + 6, this.pos.y + 85),
+			duration = 2,
+			max_width = 150
+		})
 		U.y_wait(store, 3)
 		U.y_animation_wait(this, 1)
 
@@ -14620,7 +14597,12 @@ function scripts.enemy_stage_218_veznan.update(this, store, script)
 
 	local bo = this.reveal_taunt_balloon_offset
 
-	signal.emit("show-balloon_tutorial-pos", this.reveal_taunt_balloon, false, V.v(this.pos.x + bo.x, this.pos.y + bo.y))
+	shoutbox.show(store, {
+		text_key = this.reveal_taunt_balloon,
+		pos = V.v(this.pos.x + bo.x, this.pos.y + bo.y),
+		style = "purple",
+		tail = "bottom"
+	})
 	U.y_animation_play(this, this.reveal_taunt_animation, nil, store.tick_ts, 1)
 	U.animation_start(this, "idle", nil, store.tick_ts, true, nil, true)
 	SU.y_enemy_wait(store, this, rv.taunt_post_delay)
