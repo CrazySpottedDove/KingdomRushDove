@@ -3109,7 +3109,9 @@ function scripts.enemy_bomb.update(this, store)
 		return e and not e.health.dead and band(e.vis.flags, b.damage_bans) == 0 and band(e.vis.bans, b.damage_flags) == 0 and U.is_inside_ellipse(e.pos, hit_pos, b.damage_radius)
 	end)
 
-	for _, target in ipairs(targets) do
+	for i = 1, math.min(#targets, b.max_count or #targets) do
+		local target = targets[i]
+
 		if not SU.unit_dodges(store, target, true) then
 			local d = E.assign_damage(b.damage_type, 0, this.id, target.id)
 
@@ -5524,7 +5526,7 @@ function scripts.tunnel_KR5.update(this, store)
 				simulation:queue_insert_entity(fx)
 			end
 
-			local release_ts = store.tick_ts + tu.length / (tu.speed_factor * enemy.motion.max_speed)
+			local release_ts = store.tick_ts + (tu.duration or tu.length / (tu.speed_factor * enemy.motion.max_speed))
 
 			log.debug("tunnel %s picked %s", this.id, enemy.id)
 			table.insert(picked_enemies, {

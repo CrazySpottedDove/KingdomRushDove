@@ -1,4 +1,4832 @@
 return {
+	stage_kr4_014_lamp_on = {
+		prefix = "stage_kr4_014_stage13_lamp",
+		from = 2,
+		to = 33
+	},
+	stage_kr4_014_floating_light_run = {
+		prefix = "stage_kr4_014_stage13_floating_light",
+		from = 1,
+		to = 186
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi1 = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 42,
+		to = 111
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi1Eyes = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 2,
+		to = 41
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi2 = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 145,
+		to = 192
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi2Eyes = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 112,
+		to = 144
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi3 = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 231,
+		to = 304
+	},
+	stage_kr4_014_gummi_bears_layerX_gummi3Eyes = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 193,
+		to = 230
+	},
+	stage_kr4_014_gummi_bears_layerX_idle = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "stage_kr4_014_stage13_gummi_bears_layer%i",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_014_alleria_idle = {
+		prefix = "alleria",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_014_alleria_in = {
+		prefix = "alleria",
+		from = 117,
+		to = 145
+	},
+	stage_kr4_014_alleria_walk = {
+		prefix = "alleria",
+		from = 2,
+		to = 16
+	},
+	stage_kr4_014_alleria_shootPrep = {
+		prefix = "alleria",
+		from = 17,
+		to = 26
+	},
+	stage_kr4_014_alleria_melee1 = {
+		prefix = "alleria",
+		from = 59,
+		to = 86
+	},
+	stage_kr4_014_alleria_death = {
+		prefix = "alleria",
+		from = 146,
+		to = 182
+	},
+	stage_kr4_014_alleria_arrow_decal_run = {
+		prefix = "alleria_arrow_decal",
+		from = 1,
+		to = 8
+	},
+	stage_kr4_014_alleria_cutscene = {
+		prefix = "alleria",
+		from = 221,
+		to = 244
+	},
+	stage_kr4_014_alleria_leaves_run = {
+		prefix = "alleria_leaves",
+		from = 1,
+		to = 12
+	},
+	special_spider_tower_babyspider_attack = {
+		prefix = "special_spider_tower_babyspider",
+		from = 10,
+		to = 38
+	},
+	special_spider_tower_babyspider_death = {
+		prefix = "special_spider_tower_babyspider",
+		from = 39,
+		to = 59
+	},
+	special_spider_tower_babyspider_idle = {
+		prefix = "special_spider_tower_babyspider",
+		from = 1,
+		to = 1
+	},
+	special_spider_tower_babyspider_walk = {
+		prefix = "special_spider_tower_babyspider",
+		from = 2,
+		to = 9
+	},
+	special_spider_tower_babyspider_running = {
+		prefix = "special_spider_tower_babyspider",
+		from = 2,
+		to = 9
+	},
+	special_spider_tower_egg_1_idleClosed = {
+		prefix = "special_spider_tower_egg_1",
+		from = 9,
+		to = 9
+	},
+	special_spider_tower_egg_1_spawn = {
+		prefix = "special_spider_tower_egg_1",
+		from = 10,
+		to = 35
+	},
+	special_spider_tower_egg_3_idleClosed = {
+		prefix = "special_spider_tower_egg_3",
+		from = 8,
+		to = 8
+	},
+	special_spider_tower_egg_3_spawn = {
+		prefix = "special_spider_tower_egg_3",
+		from = 9,
+		to = 34
+	},
+	special_spider_tower_egg_5_idleClosed = {
+		prefix = "special_spider_tower_egg_5",
+		from = 6,
+		to = 6
+	},
+	special_spider_tower_egg_5_spawn = {
+		prefix = "special_spider_tower_egg_5",
+		from = 7,
+		to = 32
+	},
+	special_spider_tower_idle = {
+		prefix = "special_spider_tower",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_Stage16_water_run = {
+		prefix = "stage_kr4_017_Stage16_water",
+		from = 1,
+		to = 14
+	},
+	stage_kr4_017_veznan_wall_smoke_run = {
+		prefix = "stage_kr4_017_veznan_wall_smoke",
+		from = 1,
+		to = 39
+	},
+	stage_kr4_013_barn_chicken_idle = {
+		prefix = "stage_kr4_013_Stage12_barn_chicken",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_013_barn_chicken_run = {
+		prefix = "stage_kr4_013_Stage12_barn_chicken",
+		from = 2,
+		to = 111
+	},
+	stage_kr4_013_bigwaves_run = {
+		prefix = "stage_kr4_013_Stage12_bigwaves",
+		from = 1,
+		to = 56
+	},
+	stage_kr4_013_bridge_waves_run = {
+		prefix = "stage_kr4_013_Stage12_bridge_waves",
+		from = 1,
+		to = 22
+	},
+	stage_kr4_013_lito_idle = {
+		prefix = "stage_kr4_013_Stage12_lito",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_013_lito_run = {
+		prefix = "stage_kr4_013_Stage12_lito",
+		from = 2,
+		to = 110
+	},
+	stage_kr4_013_sheep_big_death = {
+		prefix = "stage_kr4_013_Stage12_sheep_big",
+		from = 265,
+		to = 274
+	},
+	stage_kr4_013_sheep_big_eatFlower = {
+		prefix = "stage_kr4_013_Stage12_sheep_big",
+		from = 48,
+		to = 137
+	},
+	stage_kr4_013_sheep_big_eatGrass = {
+		prefix = "stage_kr4_013_Stage12_sheep_big",
+		from = 9,
+		to = 47
+	},
+	stage_kr4_013_sheep_big_eatShroom = {
+		prefix = "stage_kr4_013_Stage12_sheep_big",
+		from = 138,
+		to = 264
+	},
+	stage_kr4_013_sheep_big_idle = {
+		prefix = "stage_kr4_013_Stage12_sheep_big",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_013_sheep_small_death = {
+		prefix = "stage_kr4_013_Stage12_sheep_small",
+		from = 47,
+		to = 58
+	},
+	stage_kr4_013_sheep_small_eat = {
+		prefix = "stage_kr4_013_Stage12_sheep_small",
+		from = 9,
+		to = 46
+	},
+	stage_kr4_013_sheep_small_idle = {
+		prefix = "stage_kr4_013_Stage12_sheep_small",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_013_water_shine_run = {
+		prefix = "stage_kr4_013_Stage12_water_shine",
+		from = 1,
+		to = 86
+	},
+	stage_kr4_013_windmill_layerX_run = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_kr4_013_Stage12_windmill_layer%i",
+		from = 1,
+		to = 20
+	},
+	stage_kr4_013_pumpkin_explode = {
+		prefix = "stage_kr4_013_Stage_12_pumpkin",
+		from = 13,
+		to = 34
+	},
+	stage_kr4_013_pumpkin_idle = {
+		prefix = "stage_kr4_013_Stage_12_pumpkin",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_013_pumpkin_tap = {
+		prefix = "stage_kr4_013_Stage_12_pumpkin",
+		from = 2,
+		to = 12
+	},
+	stage_kr4_016_lightseeker_idle = {
+		prefix = "lightseeker",
+		from = 1,
+		to = 14
+	},
+	stage_kr4_016_lightseeker_walk = {
+		prefix = "lightseeker",
+		from = 15,
+		to = 38
+	},
+	stage_kr4_016_lightseeker_attack1 = {
+		prefix = "lightseeker",
+		from = 39,
+		to = 61
+	},
+	stage_kr4_016_lightseeker_heal = {
+		prefix = "lightseeker",
+		from = 168,
+		to = 266
+	},
+	stage_kr4_016_lightseeker_buff = {
+		prefix = "lightseeker",
+		from = 86,
+		to = 167
+	},
+	stage_kr4_016_lightseeker_death = {
+		prefix = "lightseeker",
+		from = 425,
+		to = 474
+	},
+	stage_kr4_016_lightseeker_chair_idle = {
+		prefix = "lightseeker_chair",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_lightseeker_chair_standUp = {
+		prefix = "lightseeker_chair",
+		from = 5,
+		to = 32
+	},
+	stage_kr4_016_lightseeker_chair_drink = {
+		prefix = "lightseeker_chair",
+		from = 33,
+		to = 111
+	},
+	stage_kr4_016_stage15_groot_idle1 = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_stage15_groot_call1 = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 2,
+		to = 40
+	},
+	stage_kr4_016_stage15_groot_to2 = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 41,
+		to = 53
+	},
+	stage_kr4_016_stage15_groot_idle2 = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 54,
+		to = 54
+	},
+	stage_kr4_016_stage15_groot_call2 = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 55,
+		to = 101
+	},
+	stage_kr4_016_stage15_groot_toGroot = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 102,
+		to = 110
+	},
+	stage_kr4_016_stage15_groot_dance = {
+		prefix = "stage_kr4_016_stage15_groot",
+		from = 111,
+		to = 136
+	},
+	stage_kr4_016_caravan_thief_idle = {
+		prefix = "caravan_thief",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_caravan_thief_throwCoin = {
+		prefix = "caravan_thief",
+		from = 36,
+		to = 76
+	},
+	stage_kr4_016_caravan_thief_call = {
+		prefix = "caravan_thief",
+		from = 2,
+		to = 35
+	},
+	stage_kr4_016_bandit_idle = {
+		prefix = "linirea_caravan_bandit",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_bandit_walk = {
+		prefix = "linirea_caravan_bandit",
+		from = 2,
+		to = 17
+	},
+	stage_kr4_016_bandit_attack = {
+		prefix = "linirea_caravan_bandit",
+		from = 34,
+		to = 53
+	},
+	stage_kr4_016_bandit_death = {
+		prefix = "linirea_caravan_bandit",
+		from = 54,
+		to = 69
+	},
+	stage_kr4_016_raider_idle = {
+		prefix = "linirea_caravan_raider",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_raider_walk = {
+		prefix = "linirea_caravan_raider",
+		from = 2,
+		to = 21
+	},
+	stage_kr4_016_raider_attack = {
+		prefix = "linirea_caravan_raider",
+		from = 42,
+		to = 66
+	},
+	stage_kr4_016_raider_death = {
+		prefix = "linirea_caravan_raider",
+		from = 101,
+		to = 124
+	},
+	stage_kr4_016_raider_range = {
+		prefix = "linirea_caravan_raider",
+		from = 67,
+		to = 100
+	},
+	stage_kr4_016_marauder_idle = {
+		prefix = "linirea_caravan_marauder",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_marauder_walk = {
+		prefix = "linirea_caravan_marauder",
+		from = 2,
+		to = 21
+	},
+	stage_kr4_016_marauder_attack = {
+		prefix = "linirea_caravan_marauder",
+		from = 42,
+		to = 60
+	},
+	stage_kr4_016_marauder_death = {
+		prefix = "linirea_caravan_marauder",
+		from = 61,
+		to = 81
+	},
+	stage_kr4_016_water_shine_run = {
+		prefix = "stage_kr4_016_water_shine",
+		from = 1,
+		to = 86
+	},
+	stage_kr4_016_stage15_tent_flag_run = {
+		prefix = "stage_kr4_016_stage15_tent_flag",
+		from = 1,
+		to = 22
+	},
+	stage_kr4_016_raider_projectile_decal_run = {
+		prefix = "linirea_caravan_raider_projectile_decal",
+		from = 1,
+		to = 10
+	},
+	stage_kr4_016_blacksmith_1_idle = {
+		prefix = "stage_kr4_016_blacksmith_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_blacksmith_1_run = {
+		prefix = "stage_kr4_016_blacksmith_layer1",
+		from = 2,
+		to = 9
+	},
+	stage_kr4_016_blacksmith_2_idle = {
+		prefix = "stage_kr4_016_blacksmith_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_blacksmith_2_run = {
+		prefix = "stage_kr4_016_blacksmith_layer2",
+		from = 2,
+		to = 9
+	},
+	stage_kr4_016_stable_1_idle = {
+		prefix = "stage_kr4_016_stable_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_stable_1_run = {
+		prefix = "stage_kr4_016_stable_layer1",
+		from = 2,
+		to = 9
+	},
+	stage_kr4_016_stable_2_idle = {
+		prefix = "stage_kr4_016_stable_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_stable_2_run = {
+		prefix = "stage_kr4_016_stable_layer2",
+		from = 2,
+		to = 9
+	},
+	stage_kr4_016_shield_in = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 1,
+		to = 8
+	},
+	stage_kr4_016_shield_loop = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 9,
+		to = 25
+	},
+	stage_kr4_016_shield_out = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 26,
+		to = 26
+	},
+	stage_kr4_015_magnus_1_idle = {
+		prefix = "magnus_tower_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_1_block = {
+		prefix = "magnus_tower_layer1",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_1_blockLoop = {
+		prefix = "magnus_tower_layer1",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_1_blockEnd = {
+		prefix = "magnus_tower_layer1",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_1_shield = {
+		prefix = "magnus_tower_layer1",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_1_shieldLoop = {
+		prefix = "magnus_tower_layer1",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_1_shieldEnd = {
+		prefix = "magnus_tower_layer1",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_1_spoon = {
+		prefix = "magnus_tower_layer1",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_1_spoonLoop = {
+		prefix = "magnus_tower_layer1",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_1_spoonEnd = {
+		prefix = "magnus_tower_layer1",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_2_idle = {
+		prefix = "magnus_tower_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_2_block = {
+		prefix = "magnus_tower_layer2",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_2_blockLoop = {
+		prefix = "magnus_tower_layer2",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_2_blockEnd = {
+		prefix = "magnus_tower_layer2",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_2_shield = {
+		prefix = "magnus_tower_layer2",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_2_shieldLoop = {
+		prefix = "magnus_tower_layer2",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_2_shieldEnd = {
+		prefix = "magnus_tower_layer2",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_2_spoon = {
+		prefix = "magnus_tower_layer2",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_2_spoonLoop = {
+		prefix = "magnus_tower_layer2",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_2_spoonEnd = {
+		prefix = "magnus_tower_layer2",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_3_idle = {
+		prefix = "magnus_tower_layer3",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_3_block = {
+		prefix = "magnus_tower_layer3",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_3_blockLoop = {
+		prefix = "magnus_tower_layer3",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_3_blockEnd = {
+		prefix = "magnus_tower_layer3",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_3_shield = {
+		prefix = "magnus_tower_layer3",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_3_shieldLoop = {
+		prefix = "magnus_tower_layer3",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_3_shieldEnd = {
+		prefix = "magnus_tower_layer3",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_3_spoon = {
+		prefix = "magnus_tower_layer3",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_3_spoonLoop = {
+		prefix = "magnus_tower_layer3",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_3_spoonEnd = {
+		prefix = "magnus_tower_layer3",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_4_idle = {
+		prefix = "magnus_tower_layer4",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_4_block = {
+		prefix = "magnus_tower_layer4",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_4_blockLoop = {
+		prefix = "magnus_tower_layer4",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_4_blockEnd = {
+		prefix = "magnus_tower_layer4",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_4_shield = {
+		prefix = "magnus_tower_layer4",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_4_shieldLoop = {
+		prefix = "magnus_tower_layer4",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_4_shieldEnd = {
+		prefix = "magnus_tower_layer4",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_4_spoon = {
+		prefix = "magnus_tower_layer4",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_4_spoonLoop = {
+		prefix = "magnus_tower_layer4",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_4_spoonEnd = {
+		prefix = "magnus_tower_layer4",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_5_idle = {
+		prefix = "magnus_tower_layer5",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_5_block = {
+		prefix = "magnus_tower_layer5",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_5_blockLoop = {
+		prefix = "magnus_tower_layer5",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_5_blockEnd = {
+		prefix = "magnus_tower_layer5",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_5_shield = {
+		prefix = "magnus_tower_layer5",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_5_shieldLoop = {
+		prefix = "magnus_tower_layer5",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_5_shieldEnd = {
+		prefix = "magnus_tower_layer5",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_5_spoon = {
+		prefix = "magnus_tower_layer5",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_5_spoonLoop = {
+		prefix = "magnus_tower_layer5",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_5_spoonEnd = {
+		prefix = "magnus_tower_layer5",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_6_idle = {
+		prefix = "magnus_tower_layer6",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_6_block = {
+		prefix = "magnus_tower_layer6",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_6_blockLoop = {
+		prefix = "magnus_tower_layer6",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_6_blockEnd = {
+		prefix = "magnus_tower_layer6",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_6_shield = {
+		prefix = "magnus_tower_layer6",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_6_shieldLoop = {
+		prefix = "magnus_tower_layer6",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_6_shieldEnd = {
+		prefix = "magnus_tower_layer6",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_6_spoon = {
+		prefix = "magnus_tower_layer6",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_6_spoonLoop = {
+		prefix = "magnus_tower_layer6",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_6_spoonEnd = {
+		prefix = "magnus_tower_layer6",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_7_idle = {
+		prefix = "magnus_tower_layer7",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_7_block = {
+		prefix = "magnus_tower_layer7",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_7_blockLoop = {
+		prefix = "magnus_tower_layer7",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_7_blockEnd = {
+		prefix = "magnus_tower_layer7",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_7_shield = {
+		prefix = "magnus_tower_layer7",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_7_shieldLoop = {
+		prefix = "magnus_tower_layer7",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_7_shieldEnd = {
+		prefix = "magnus_tower_layer7",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_7_spoon = {
+		prefix = "magnus_tower_layer7",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_7_spoonLoop = {
+		prefix = "magnus_tower_layer7",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_7_spoonEnd = {
+		prefix = "magnus_tower_layer7",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_8_idle = {
+		prefix = "magnus_tower_layer8",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_8_block = {
+		prefix = "magnus_tower_layer8",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_8_blockLoop = {
+		prefix = "magnus_tower_layer8",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_8_blockEnd = {
+		prefix = "magnus_tower_layer8",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_8_shield = {
+		prefix = "magnus_tower_layer8",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_8_shieldLoop = {
+		prefix = "magnus_tower_layer8",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_8_shieldEnd = {
+		prefix = "magnus_tower_layer8",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_8_spoon = {
+		prefix = "magnus_tower_layer8",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_8_spoonLoop = {
+		prefix = "magnus_tower_layer8",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_8_spoonEnd = {
+		prefix = "magnus_tower_layer8",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_9_idle = {
+		prefix = "magnus_tower_layer9",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_9_block = {
+		prefix = "magnus_tower_layer9",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_9_blockLoop = {
+		prefix = "magnus_tower_layer9",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_9_blockEnd = {
+		prefix = "magnus_tower_layer9",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_9_shield = {
+		prefix = "magnus_tower_layer9",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_9_shieldLoop = {
+		prefix = "magnus_tower_layer9",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_9_shieldEnd = {
+		prefix = "magnus_tower_layer9",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_9_spoon = {
+		prefix = "magnus_tower_layer9",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_9_spoonLoop = {
+		prefix = "magnus_tower_layer9",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_9_spoonEnd = {
+		prefix = "magnus_tower_layer9",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_10_idle = {
+		prefix = "magnus_tower_layer10",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_10_block = {
+		prefix = "magnus_tower_layer10",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_10_blockLoop = {
+		prefix = "magnus_tower_layer10",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_10_blockEnd = {
+		prefix = "magnus_tower_layer10",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_10_shield = {
+		prefix = "magnus_tower_layer10",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_10_shieldLoop = {
+		prefix = "magnus_tower_layer10",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_10_shieldEnd = {
+		prefix = "magnus_tower_layer10",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_10_spoon = {
+		prefix = "magnus_tower_layer10",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_10_spoonLoop = {
+		prefix = "magnus_tower_layer10",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_10_spoonEnd = {
+		prefix = "magnus_tower_layer10",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_11_idle = {
+		prefix = "magnus_tower_layer11",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_11_block = {
+		prefix = "magnus_tower_layer11",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_11_blockLoop = {
+		prefix = "magnus_tower_layer11",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_11_blockEnd = {
+		prefix = "magnus_tower_layer11",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_11_shield = {
+		prefix = "magnus_tower_layer11",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_11_shieldLoop = {
+		prefix = "magnus_tower_layer11",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_11_shieldEnd = {
+		prefix = "magnus_tower_layer11",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_11_spoon = {
+		prefix = "magnus_tower_layer11",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_11_spoonLoop = {
+		prefix = "magnus_tower_layer11",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_11_spoonEnd = {
+		prefix = "magnus_tower_layer11",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_12_idle = {
+		prefix = "magnus_tower_layer12",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_12_block = {
+		prefix = "magnus_tower_layer12",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_12_blockLoop = {
+		prefix = "magnus_tower_layer12",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_12_blockEnd = {
+		prefix = "magnus_tower_layer12",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_12_shield = {
+		prefix = "magnus_tower_layer12",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_12_shieldLoop = {
+		prefix = "magnus_tower_layer12",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_12_shieldEnd = {
+		prefix = "magnus_tower_layer12",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_12_spoon = {
+		prefix = "magnus_tower_layer12",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_12_spoonLoop = {
+		prefix = "magnus_tower_layer12",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_12_spoonEnd = {
+		prefix = "magnus_tower_layer12",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_13_idle = {
+		prefix = "magnus_tower_layer13",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_13_block = {
+		prefix = "magnus_tower_layer13",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_13_blockLoop = {
+		prefix = "magnus_tower_layer13",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_13_blockEnd = {
+		prefix = "magnus_tower_layer13",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_13_shield = {
+		prefix = "magnus_tower_layer13",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_13_shieldLoop = {
+		prefix = "magnus_tower_layer13",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_13_shieldEnd = {
+		prefix = "magnus_tower_layer13",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_13_spoon = {
+		prefix = "magnus_tower_layer13",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_13_spoonLoop = {
+		prefix = "magnus_tower_layer13",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_13_spoonEnd = {
+		prefix = "magnus_tower_layer13",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_14_idle = {
+		prefix = "magnus_tower_layer14",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_14_block = {
+		prefix = "magnus_tower_layer14",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_14_blockLoop = {
+		prefix = "magnus_tower_layer14",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_14_blockEnd = {
+		prefix = "magnus_tower_layer14",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_14_shield = {
+		prefix = "magnus_tower_layer14",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_14_shieldLoop = {
+		prefix = "magnus_tower_layer14",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_14_shieldEnd = {
+		prefix = "magnus_tower_layer14",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_14_spoon = {
+		prefix = "magnus_tower_layer14",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_14_spoonLoop = {
+		prefix = "magnus_tower_layer14",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_14_spoonEnd = {
+		prefix = "magnus_tower_layer14",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_15_idle = {
+		prefix = "magnus_tower_layer15",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_15_block = {
+		prefix = "magnus_tower_layer15",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_15_blockLoop = {
+		prefix = "magnus_tower_layer15",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_15_blockEnd = {
+		prefix = "magnus_tower_layer15",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_15_shield = {
+		prefix = "magnus_tower_layer15",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_15_shieldLoop = {
+		prefix = "magnus_tower_layer15",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_15_shieldEnd = {
+		prefix = "magnus_tower_layer15",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_15_spoon = {
+		prefix = "magnus_tower_layer15",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_15_spoonLoop = {
+		prefix = "magnus_tower_layer15",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_15_spoonEnd = {
+		prefix = "magnus_tower_layer15",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_16_idle = {
+		prefix = "magnus_tower_layer16",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_16_block = {
+		prefix = "magnus_tower_layer16",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_16_blockLoop = {
+		prefix = "magnus_tower_layer16",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_16_blockEnd = {
+		prefix = "magnus_tower_layer16",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_16_shield = {
+		prefix = "magnus_tower_layer16",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_16_shieldLoop = {
+		prefix = "magnus_tower_layer16",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_16_shieldEnd = {
+		prefix = "magnus_tower_layer16",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_16_spoon = {
+		prefix = "magnus_tower_layer16",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_16_spoonLoop = {
+		prefix = "magnus_tower_layer16",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_16_spoonEnd = {
+		prefix = "magnus_tower_layer16",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_17_idle = {
+		prefix = "magnus_tower_layer17",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_17_block = {
+		prefix = "magnus_tower_layer17",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_17_blockLoop = {
+		prefix = "magnus_tower_layer17",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_17_blockEnd = {
+		prefix = "magnus_tower_layer17",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_17_shield = {
+		prefix = "magnus_tower_layer17",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_17_shieldLoop = {
+		prefix = "magnus_tower_layer17",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_17_shieldEnd = {
+		prefix = "magnus_tower_layer17",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_17_spoon = {
+		prefix = "magnus_tower_layer17",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_17_spoonLoop = {
+		prefix = "magnus_tower_layer17",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_17_spoonEnd = {
+		prefix = "magnus_tower_layer17",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_18_idle = {
+		prefix = "magnus_tower_layer18",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_18_block = {
+		prefix = "magnus_tower_layer18",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_18_blockLoop = {
+		prefix = "magnus_tower_layer18",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_18_blockEnd = {
+		prefix = "magnus_tower_layer18",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_18_shield = {
+		prefix = "magnus_tower_layer18",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_18_shieldLoop = {
+		prefix = "magnus_tower_layer18",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_18_shieldEnd = {
+		prefix = "magnus_tower_layer18",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_18_spoon = {
+		prefix = "magnus_tower_layer18",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_18_spoonLoop = {
+		prefix = "magnus_tower_layer18",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_18_spoonEnd = {
+		prefix = "magnus_tower_layer18",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_19_idle = {
+		prefix = "magnus_tower_layer19",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_19_block = {
+		prefix = "magnus_tower_layer19",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_19_blockLoop = {
+		prefix = "magnus_tower_layer19",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_19_blockEnd = {
+		prefix = "magnus_tower_layer19",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_19_shield = {
+		prefix = "magnus_tower_layer19",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_19_shieldLoop = {
+		prefix = "magnus_tower_layer19",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_19_shieldEnd = {
+		prefix = "magnus_tower_layer19",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_19_spoon = {
+		prefix = "magnus_tower_layer19",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_19_spoonLoop = {
+		prefix = "magnus_tower_layer19",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_19_spoonEnd = {
+		prefix = "magnus_tower_layer19",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_20_idle = {
+		prefix = "magnus_tower_layer20",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_20_block = {
+		prefix = "magnus_tower_layer20",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_20_blockLoop = {
+		prefix = "magnus_tower_layer20",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_20_blockEnd = {
+		prefix = "magnus_tower_layer20",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_20_shield = {
+		prefix = "magnus_tower_layer20",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_20_shieldLoop = {
+		prefix = "magnus_tower_layer20",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_20_shieldEnd = {
+		prefix = "magnus_tower_layer20",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_20_spoon = {
+		prefix = "magnus_tower_layer20",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_20_spoonLoop = {
+		prefix = "magnus_tower_layer20",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_20_spoonEnd = {
+		prefix = "magnus_tower_layer20",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_21_idle = {
+		prefix = "magnus_tower_layer21",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_21_block = {
+		prefix = "magnus_tower_layer21",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_21_blockLoop = {
+		prefix = "magnus_tower_layer21",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_21_blockEnd = {
+		prefix = "magnus_tower_layer21",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_21_shield = {
+		prefix = "magnus_tower_layer21",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_21_shieldLoop = {
+		prefix = "magnus_tower_layer21",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_21_shieldEnd = {
+		prefix = "magnus_tower_layer21",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_21_spoon = {
+		prefix = "magnus_tower_layer21",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_21_spoonLoop = {
+		prefix = "magnus_tower_layer21",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_21_spoonEnd = {
+		prefix = "magnus_tower_layer21",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_22_idle = {
+		prefix = "magnus_tower_layer22",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_22_block = {
+		prefix = "magnus_tower_layer22",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_22_blockLoop = {
+		prefix = "magnus_tower_layer22",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_22_blockEnd = {
+		prefix = "magnus_tower_layer22",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_22_shield = {
+		prefix = "magnus_tower_layer22",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_22_shieldLoop = {
+		prefix = "magnus_tower_layer22",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_22_shieldEnd = {
+		prefix = "magnus_tower_layer22",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_22_spoon = {
+		prefix = "magnus_tower_layer22",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_22_spoonLoop = {
+		prefix = "magnus_tower_layer22",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_22_spoonEnd = {
+		prefix = "magnus_tower_layer22",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_23_idle = {
+		prefix = "magnus_tower_layer23",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_23_block = {
+		prefix = "magnus_tower_layer23",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_23_blockLoop = {
+		prefix = "magnus_tower_layer23",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_23_blockEnd = {
+		prefix = "magnus_tower_layer23",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_23_shield = {
+		prefix = "magnus_tower_layer23",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_23_shieldLoop = {
+		prefix = "magnus_tower_layer23",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_23_shieldEnd = {
+		prefix = "magnus_tower_layer23",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_23_spoon = {
+		prefix = "magnus_tower_layer23",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_23_spoonLoop = {
+		prefix = "magnus_tower_layer23",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_23_spoonEnd = {
+		prefix = "magnus_tower_layer23",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_24_idle = {
+		prefix = "magnus_tower_layer24",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_24_block = {
+		prefix = "magnus_tower_layer24",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_24_blockLoop = {
+		prefix = "magnus_tower_layer24",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_24_blockEnd = {
+		prefix = "magnus_tower_layer24",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_24_shield = {
+		prefix = "magnus_tower_layer24",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_24_shieldLoop = {
+		prefix = "magnus_tower_layer24",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_24_shieldEnd = {
+		prefix = "magnus_tower_layer24",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_24_spoon = {
+		prefix = "magnus_tower_layer24",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_24_spoonLoop = {
+		prefix = "magnus_tower_layer24",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_24_spoonEnd = {
+		prefix = "magnus_tower_layer24",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_25_idle = {
+		prefix = "magnus_tower_layer25",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_25_block = {
+		prefix = "magnus_tower_layer25",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_25_blockLoop = {
+		prefix = "magnus_tower_layer25",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_25_blockEnd = {
+		prefix = "magnus_tower_layer25",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_25_shield = {
+		prefix = "magnus_tower_layer25",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_25_shieldLoop = {
+		prefix = "magnus_tower_layer25",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_25_shieldEnd = {
+		prefix = "magnus_tower_layer25",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_25_spoon = {
+		prefix = "magnus_tower_layer25",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_25_spoonLoop = {
+		prefix = "magnus_tower_layer25",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_25_spoonEnd = {
+		prefix = "magnus_tower_layer25",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_26_idle = {
+		prefix = "magnus_tower_layer26",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_26_block = {
+		prefix = "magnus_tower_layer26",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_26_blockLoop = {
+		prefix = "magnus_tower_layer26",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_26_blockEnd = {
+		prefix = "magnus_tower_layer26",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_26_shield = {
+		prefix = "magnus_tower_layer26",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_26_shieldLoop = {
+		prefix = "magnus_tower_layer26",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_26_shieldEnd = {
+		prefix = "magnus_tower_layer26",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_26_spoon = {
+		prefix = "magnus_tower_layer26",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_26_spoonLoop = {
+		prefix = "magnus_tower_layer26",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_26_spoonEnd = {
+		prefix = "magnus_tower_layer26",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_27_idle = {
+		prefix = "magnus_tower_layer27",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_27_block = {
+		prefix = "magnus_tower_layer27",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_27_blockLoop = {
+		prefix = "magnus_tower_layer27",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_27_blockEnd = {
+		prefix = "magnus_tower_layer27",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_27_shield = {
+		prefix = "magnus_tower_layer27",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_27_shieldLoop = {
+		prefix = "magnus_tower_layer27",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_27_shieldEnd = {
+		prefix = "magnus_tower_layer27",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_27_spoon = {
+		prefix = "magnus_tower_layer27",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_27_spoonLoop = {
+		prefix = "magnus_tower_layer27",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_27_spoonEnd = {
+		prefix = "magnus_tower_layer27",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_28_idle = {
+		prefix = "magnus_tower_layer28",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_28_block = {
+		prefix = "magnus_tower_layer28",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_28_blockLoop = {
+		prefix = "magnus_tower_layer28",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_28_blockEnd = {
+		prefix = "magnus_tower_layer28",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_28_shield = {
+		prefix = "magnus_tower_layer28",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_28_shieldLoop = {
+		prefix = "magnus_tower_layer28",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_28_shieldEnd = {
+		prefix = "magnus_tower_layer28",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_28_spoon = {
+		prefix = "magnus_tower_layer28",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_28_spoonLoop = {
+		prefix = "magnus_tower_layer28",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_28_spoonEnd = {
+		prefix = "magnus_tower_layer28",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_29_idle = {
+		prefix = "magnus_tower_layer29",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_29_block = {
+		prefix = "magnus_tower_layer29",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_29_blockLoop = {
+		prefix = "magnus_tower_layer29",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_29_blockEnd = {
+		prefix = "magnus_tower_layer29",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_29_shield = {
+		prefix = "magnus_tower_layer29",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_29_shieldLoop = {
+		prefix = "magnus_tower_layer29",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_29_shieldEnd = {
+		prefix = "magnus_tower_layer29",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_29_spoon = {
+		prefix = "magnus_tower_layer29",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_29_spoonLoop = {
+		prefix = "magnus_tower_layer29",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_29_spoonEnd = {
+		prefix = "magnus_tower_layer29",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_magnus_30_idle = {
+		prefix = "magnus_tower_layer30",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_015_magnus_30_block = {
+		prefix = "magnus_tower_layer30",
+		from = 138,
+		to = 159
+	},
+	stage_kr4_015_magnus_30_blockLoop = {
+		prefix = "magnus_tower_layer30",
+		from = 160,
+		to = 189
+	},
+	stage_kr4_015_magnus_30_blockEnd = {
+		prefix = "magnus_tower_layer30",
+		from = 190,
+		to = 193
+	},
+	stage_kr4_015_magnus_30_shield = {
+		prefix = "magnus_tower_layer30",
+		from = 194,
+		to = 215
+	},
+	stage_kr4_015_magnus_30_shieldLoop = {
+		prefix = "magnus_tower_layer30",
+		from = 216,
+		to = 245
+	},
+	stage_kr4_015_magnus_30_shieldEnd = {
+		prefix = "magnus_tower_layer30",
+		from = 246,
+		to = 249
+	},
+	stage_kr4_015_magnus_30_spoon = {
+		prefix = "magnus_tower_layer30",
+		from = 250,
+		to = 270
+	},
+	stage_kr4_015_magnus_30_spoonLoop = {
+		prefix = "magnus_tower_layer30",
+		from = 271,
+		to = 300
+	},
+	stage_kr4_015_magnus_30_spoonEnd = {
+		prefix = "magnus_tower_layer30",
+		from = 301,
+		to = 305
+	},
+	stage_kr4_015_light_1_run = {
+		prefix = "stage_kr4_015_Stage14_light_layer1",
+		from = 1,
+		to = 28
+	},
+	stage_kr4_015_light_1_action = {
+		prefix = "stage_kr4_015_Stage14_light_layer1",
+		from = 29,
+		to = 69
+	},
+	stage_kr4_015_light_2_run = {
+		prefix = "stage_kr4_015_Stage14_light_layer2",
+		from = 1,
+		to = 28
+	},
+	stage_kr4_015_light_2_action = {
+		prefix = "stage_kr4_015_Stage14_light_layer2",
+		from = 29,
+		to = 69
+	},
+	stage_kr4_015_light_3_run = {
+		prefix = "stage_kr4_015_Stage14_light_layer3",
+		from = 1,
+		to = 28
+	},
+	stage_kr4_015_light_3_action = {
+		prefix = "stage_kr4_015_Stage14_light_layer3",
+		from = 29,
+		to = 69
+	},
+	stage_kr4_015_ladle_1_walk = {
+		prefix = "stage_kr4_015_ladle_layer1",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_015_ladle_1_action = {
+		prefix = "stage_kr4_015_ladle_layer1",
+		from = 37,
+		to = 58
+	},
+	stage_kr4_015_ladle_2_walk = {
+		prefix = "stage_kr4_015_ladle_layer2",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_015_ladle_2_action = {
+		prefix = "stage_kr4_015_ladle_layer2",
+		from = 37,
+		to = 58
+	},
+	stage_kr4_015_cauldron_1_idle = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer1",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_015_cauldron_1_out = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer1",
+		from = 37,
+		to = 46
+	},
+	stage_kr4_015_cauldron_1_idleEmpty = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer1",
+		from = 47,
+		to = 82
+	},
+	stage_kr4_015_cauldron_1_in = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer1",
+		from = 83,
+		to = 92
+	},
+	stage_kr4_015_cauldron_2_idle = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer2",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_015_cauldron_2_out = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer2",
+		from = 37,
+		to = 46
+	},
+	stage_kr4_015_cauldron_2_idleEmpty = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer2",
+		from = 47,
+		to = 82
+	},
+	stage_kr4_015_cauldron_2_in = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer2",
+		from = 83,
+		to = 92
+	},
+	stage_kr4_015_cauldron_3_idle = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer3",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_015_cauldron_3_out = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer3",
+		from = 37,
+		to = 46
+	},
+	stage_kr4_015_cauldron_3_idleEmpty = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer3",
+		from = 47,
+		to = 82
+	},
+	stage_kr4_015_cauldron_3_in = {
+		prefix = "stage_kr4_015_ladle_cauldron_layer3",
+		from = 83,
+		to = 92
+	},
+	stage_kr4_015_toad_1_inactive = {
+		prefix = "stage_kr4_015_house_toad_layer1",
+		from = 1,
+		to = 68
+	},
+	stage_kr4_015_toad_1_wakeUp = {
+		prefix = "stage_kr4_015_house_toad_layer1",
+		from = 69,
+		to = 98
+	},
+	stage_kr4_015_toad_1_idle = {
+		prefix = "stage_kr4_015_house_toad_layer1",
+		from = 99,
+		to = 230
+	},
+	stage_kr4_015_toad_1_eat = {
+		prefix = "stage_kr4_015_house_toad_layer1",
+		from = 231,
+		to = 266
+	},
+	stage_kr4_015_toad_2_inactive = {
+		prefix = "stage_kr4_015_house_toad_layer2",
+		from = 1,
+		to = 68
+	},
+	stage_kr4_015_toad_2_wakeUp = {
+		prefix = "stage_kr4_015_house_toad_layer2",
+		from = 69,
+		to = 98
+	},
+	stage_kr4_015_toad_2_idle = {
+		prefix = "stage_kr4_015_house_toad_layer2",
+		from = 99,
+		to = 230
+	},
+	stage_kr4_015_toad_2_eat = {
+		prefix = "stage_kr4_015_house_toad_layer2",
+		from = 231,
+		to = 266
+	},
+	stage_kr4_015_toad_3_inactive = {
+		prefix = "stage_kr4_015_house_toad_layer3",
+		from = 1,
+		to = 68
+	},
+	stage_kr4_015_toad_3_wakeUp = {
+		prefix = "stage_kr4_015_house_toad_layer3",
+		from = 69,
+		to = 98
+	},
+	stage_kr4_015_toad_3_idle = {
+		prefix = "stage_kr4_015_house_toad_layer3",
+		from = 99,
+		to = 230
+	},
+	stage_kr4_015_toad_3_eat = {
+		prefix = "stage_kr4_015_house_toad_layer3",
+		from = 231,
+		to = 266
+	},
+	stage_kr4_015_toad_4_inactive = {
+		prefix = "stage_kr4_015_house_toad_layer4",
+		from = 1,
+		to = 68
+	},
+	stage_kr4_015_toad_4_wakeUp = {
+		prefix = "stage_kr4_015_house_toad_layer4",
+		from = 69,
+		to = 98
+	},
+	stage_kr4_015_toad_4_idle = {
+		prefix = "stage_kr4_015_house_toad_layer4",
+		from = 99,
+		to = 230
+	},
+	stage_kr4_015_toad_4_eat = {
+		prefix = "stage_kr4_015_house_toad_layer4",
+		from = 231,
+		to = 266
+	},
+	stage_kr4_015_shield_in = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 1,
+		to = 8
+	},
+	stage_kr4_015_block_start = {
+		prefix = "magnus_tower_modifier_block",
+		from = 1,
+		to = 7
+	},
+	stage_kr4_015_shield_loop = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 9,
+		to = 25
+	},
+	stage_kr4_015_block_loop = {
+		prefix = "magnus_tower_modifier_block",
+		from = 8,
+		to = 21
+	},
+	stage_kr4_015_shield_out = {
+		prefix = "magnus_tower_modifier_shield",
+		from = 26,
+		to = 26
+	},
+	stage_kr4_015_block_end = {
+		prefix = "magnus_tower_modifier_block",
+		from = 22,
+		to = 33
+	},
+	stage_kr4_015_ladle_poison_intro = {
+		prefix = "stage_kr4_015_ladle_poison",
+		from = 1,
+		to = 6
+	},
+	stage_kr4_015_ladle_poison_run = {
+		prefix = "stage_kr4_015_ladle_poison",
+		from = 7,
+		to = 7
+	},
+	stage_kr4_015_ladle_poison_bubble_run = {
+		prefix = "stage_kr4_015_ladle_poison_bubble",
+		from = 1,
+		to = 18
+	},
+	stage_kr4_015_ladle_poison_steam_intro = {
+		prefix = "stage_kr4_015_ladle_poison_steam",
+		from = 1,
+		to = 6
+	},
+	stage_kr4_015_ladle_poison_steam_run = {
+		prefix = "stage_kr4_015_ladle_poison_steam",
+		from = 7,
+		to = 36
+	},
+	stage_kr4_015_teleporter_decal_run = {
+		prefix = "stage_kr4_015_teleporter_decal",
+		from = 1,
+		to = 69
+	},
+	arcane_magus_attack = {
+		prefix = "arcane_magus",
+		from = 96,
+		to = 119
+	},
+	arcane_magus_death = {
+		prefix = "arcane_magus",
+		from = 150,
+		to = 195
+	},
+	arcane_magus_decal_run = {
+		prefix = "arcane_magus_teleport_decal",
+		from = 1,
+		to = 23
+	},
+	arcane_magus_idle = {
+		prefix = "arcane_magus",
+		from = 1,
+		to = 1
+	},
+	arcane_magus_projectile_hit_run = {
+		prefix = "arcane_magus_projectile_hit",
+		from = 1,
+		to = 9
+	},
+	arcane_magus_shoot = {
+		prefix = "arcane_magus",
+		from = 50,
+		to = 95
+	},
+	arcane_magus_shoot_decal_run = {
+		prefix = "arcane_magus_teleport_shoot_decal",
+		from = 1,
+		to = 18
+	},
+	arcane_magus_teleport = {
+		prefix = "arcane_magus",
+		from = 120,
+		to = 149
+	},
+	arcane_magus_walk = {
+		prefix = "arcane_magus",
+		from = 2,
+		to = 17
+	},
+	arcane_magus_walkDown = {
+		prefix = "arcane_magus",
+		from = 34,
+		to = 49
+	},
+	arcane_magus_walkUp = {
+		prefix = "arcane_magus",
+		from = 18,
+		to = 33
+	},
+	devoted_priest_attack = {
+		prefix = "devoted_priest",
+		from = 62,
+		to = 83
+	},
+	devoted_priest_cast = {
+		prefix = "devoted_priest",
+		from = 84,
+		to = 142
+	},
+	devoted_priest_death = {
+		prefix = "devoted_priest",
+		from = 143,
+		to = 188
+	},
+	devoted_priest_healing_run = {
+		prefix = "devoted_priest_healing",
+		from = 1,
+		to = 25
+	},
+	devoted_priest_idle = {
+		prefix = "devoted_priest",
+		from = 1,
+		to = 1
+	},
+	devoted_priest_modifier_armor_run = {
+		prefix = "devoted_priest_modifier_armor",
+		from = 1,
+		to = 23
+	},
+	devoted_priest_modifier_decal_run = {
+		prefix = "devoted_priest_modifier_decal",
+		from = 1,
+		to = 24
+	},
+	devoted_priest_walk = {
+		prefix = "devoted_priest",
+		from = 2,
+		to = 21
+	},
+	devoted_priest_walkDown = {
+		prefix = "devoted_priest",
+		from = 22,
+		to = 41
+	},
+	devoted_priest_walkUp = {
+		prefix = "devoted_priest",
+		from = 42,
+		to = 61
+	},
+	farmer_attack = {
+		prefix = "linirea_farmer",
+		from = 62,
+		to = 80
+	},
+	farmer_bucket_attack = {
+		prefix = "farmer_bucket",
+		from = 62,
+		to = 77
+	},
+	farmer_bucket_death = {
+		prefix = "farmer_bucket",
+		from = 78,
+		to = 95
+	},
+	farmer_bucket_idle = {
+		prefix = "farmer_bucket",
+		from = 1,
+		to = 1
+	},
+	farmer_bucket_walk = {
+		prefix = "farmer_bucket",
+		from = 2,
+		to = 21
+	},
+	farmer_bucket_walkDown = {
+		prefix = "farmer_bucket",
+		from = 22,
+		to = 41
+	},
+	farmer_bucket_walkUp = {
+		prefix = "farmer_bucket",
+		from = 42,
+		to = 61
+	},
+	farmer_death = {
+		prefix = "linirea_farmer",
+		from = 81,
+		to = 98
+	},
+	farmer_idle = {
+		prefix = "linirea_farmer",
+		from = 1,
+		to = 1
+	},
+	farmer_mile_attack = {
+		prefix = "farmer_mile",
+		from = 74,
+		to = 109
+	},
+	farmer_mile_death = {
+		prefix = "farmer_mile",
+		from = 145,
+		to = 172
+	},
+	farmer_mile_idle = {
+		prefix = "farmer_mile",
+		from = 1,
+		to = 1
+	},
+	farmer_mile_walk = {
+		prefix = "farmer_mile",
+		from = 2,
+		to = 25
+	},
+	farmer_mile_walkDown = {
+		prefix = "farmer_mile",
+		from = 26,
+		to = 49
+	},
+	farmer_mile_walkUp = {
+		prefix = "farmer_mile",
+		from = 50,
+		to = 73
+	},
+	farmer_rake_attack = {
+		prefix = "farmer_rake",
+		from = 62,
+		to = 82
+	},
+	farmer_rake_death = {
+		prefix = "farmer_rake",
+		from = 83,
+		to = 100
+	},
+	farmer_rake_idle = {
+		prefix = "farmer_rake",
+		from = 1,
+		to = 1
+	},
+	farmer_rake_walk = {
+		prefix = "farmer_rake",
+		from = 2,
+		to = 21
+	},
+	farmer_rake_walkDown = {
+		prefix = "farmer_rake",
+		from = 22,
+		to = 41
+	},
+	farmer_rake_walkUp = {
+		prefix = "farmer_rake",
+		from = 42,
+		to = 61
+	},
+	farmer_rooster_death = {
+		prefix = "farmer_rooster",
+		from = 129,
+		to = 150
+	},
+	farmer_rooster_explosion_run = {
+		prefix = "farmer_rooster_explosion",
+		from = 1,
+		to = 20
+	},
+	farmer_rooster_idle = {
+		prefix = "farmer_rooster",
+		from = 1,
+		to = 1
+	},
+	farmer_rooster_melee = {
+		prefix = "farmer_rooster",
+		from = 98,
+		to = 118
+	},
+	farmer_rooster_proyectile_travel = {
+		prefix = "farmer_rooster_proyectile",
+		from = 1,
+		to = 4
+	},
+	farmer_rooster_range = {
+		prefix = "farmer_rooster",
+		from = 62,
+		to = 83
+	},
+	farmer_rooster_walk = {
+		prefix = "farmer_rooster",
+		from = 2,
+		to = 21
+	},
+	farmer_rooster_walkDown = {
+		prefix = "farmer_rooster",
+		from = 22,
+		to = 41
+	},
+	farmer_rooster_walkUp = {
+		prefix = "farmer_rooster",
+		from = 42,
+		to = 61
+	},
+	farmer_scythe_attack = {
+		prefix = "farmer_scythe",
+		from = 62,
+		to = 79
+	},
+	farmer_scythe_death = {
+		prefix = "farmer_scythe",
+		from = 80,
+		to = 97
+	},
+	farmer_scythe_idle = {
+		prefix = "farmer_scythe",
+		from = 1,
+		to = 1
+	},
+	farmer_scythe_walk = {
+		prefix = "farmer_scythe",
+		from = 2,
+		to = 21
+	},
+	farmer_scythe_walkDown = {
+		prefix = "farmer_scythe",
+		from = 22,
+		to = 41
+	},
+	farmer_scythe_walkUp = {
+		prefix = "farmer_scythe",
+		from = 42,
+		to = 61
+	},
+	farmer_walk = {
+		prefix = "linirea_farmer",
+		from = 2,
+		to = 21
+	},
+	farmer_walkDown = {
+		prefix = "linirea_farmer",
+		from = 22,
+		to = 41
+	},
+	farmer_walkUp = {
+		prefix = "linirea_farmer",
+		from = 42,
+		to = 61
+	},
+	golem_house_attack = {
+		prefix = "golem_house",
+		from = 92,
+		to = 137
+	},
+	golem_house_death = {
+		prefix = "golem_house",
+		from = 138,
+		to = 167
+	},
+	golem_house_fx_run = {
+		prefix = "golem_house_fx",
+		from = 1,
+		to = 18
+	},
+	golem_house_idle = {
+		prefix = "golem_house",
+		from = 55,
+		to = 55
+	},
+	golem_house_raise = {
+		prefix = "golem_house",
+		from = 1,
+		to = 54
+	},
+	golem_house_walk = {
+		prefix = "golem_house",
+		from = 56,
+		to = 91
+	},
+	gryphon_front_death = {
+		prefix = "gryphon_front",
+		from = 49,
+		to = 69
+	},
+	gryphon_front_idle = {
+		prefix = "gryphon_front",
+		from = 1,
+		to = 16
+	},
+	gryphon_front_walk = {
+		prefix = "gryphon_front",
+		from = 1,
+		to = 16
+	},
+	gryphon_front_walkDown = {
+		prefix = "gryphon_front",
+		from = 17,
+		to = 32
+	},
+	gryphon_front_walkUp = {
+		prefix = "gryphon_front",
+		from = 33,
+		to = 48
+	},
+	gryphon_guy_death = {
+		prefix = "gryphon_guy",
+		from = 79,
+		to = 79
+	},
+	gryphon_guy_idle = {
+		prefix = "gryphon_guy",
+		from = 1,
+		to = 1
+	},
+	gryphon_guy_shoot = {
+		prefix = "gryphon_guy",
+		from = 2,
+		to = 26
+	},
+	gryphon_guy_shootDown = {
+		prefix = "gryphon_guy",
+		from = 28,
+		to = 52
+	},
+	gryphon_guy_shootUp = {
+		prefix = "gryphon_guy",
+		from = 54,
+		to = 78
+	},
+	gryphon_guy_walk = {
+		prefix = "gryphon_guy",
+		from = 1,
+		to = 1
+	},
+	gryphon_guy_walkDown = {
+		prefix = "gryphon_guy",
+		from = 27,
+		to = 27
+	},
+	gryphon_guy_walkUp = {
+		prefix = "gryphon_guy",
+		from = 53,
+		to = 53
+	},
+	gryphon_layer1_death = {
+		prefix = "gryphon_layer1",
+		from = 49,
+		to = 69
+	},
+	gryphon_layer1_idle = {
+		prefix = "gryphon_layer1",
+		from = 1,
+		to = 16
+	},
+	gryphon_layer1_walk = {
+		prefix = "gryphon_layer1",
+		from = 1,
+		to = 16
+	},
+	gryphon_layer1_walkDown = {
+		prefix = "gryphon_layer1",
+		from = 17,
+		to = 32
+	},
+	gryphon_layer1_walkUp = {
+		prefix = "gryphon_layer1",
+		from = 33,
+		to = 48
+	},
+	high_sorcerer_attack = {
+		prefix = "high_sorcerer",
+		from = 98,
+		to = 133
+	},
+	high_sorcerer_death = {
+		prefix = "high_sorcerer",
+		from = 178,
+		to = 237
+	},
+	high_sorcerer_fx_run = {
+		prefix = "high_sorcerer_fx",
+		from = 1,
+		to = 12
+	},
+	high_sorcerer_idle = {
+		prefix = "high_sorcerer",
+		from = 1,
+		to = 1
+	},
+	high_sorcerer_sheep_death = {
+		prefix = "high_sorcerer_sheep",
+		from = 38,
+		to = 49
+	},
+	high_sorcerer_sheep_idle = {
+		prefix = "high_sorcerer_sheep",
+		from = 1,
+		to = 1
+	},
+	high_sorcerer_sheep_walk = {
+		prefix = "high_sorcerer_sheep",
+		from = 2,
+		to = 13
+	},
+	high_sorcerer_special = {
+		prefix = "high_sorcerer",
+		from = 134,
+		to = 177
+	},
+	high_sorcerer_walk = {
+		prefix = "high_sorcerer",
+		from = 2,
+		to = 33
+	},
+	high_sorcerer_walkDown = {
+		prefix = "high_sorcerer",
+		from = 34,
+		to = 65
+	},
+	high_sorcerer_walkUp = {
+		prefix = "high_sorcerer",
+		from = 66,
+		to = 97
+	},
+	hunting_eagle_death = {
+		prefix = "hunting_eagle",
+		from = 43,
+		to = 53
+	},
+	hunting_eagle_idle = {
+		prefix = "hunting_eagle",
+		from = 1,
+		to = 1
+	},
+	hunting_eagle_walk = {
+		prefix = "hunting_eagle",
+		from = 1,
+		to = 14
+	},
+	imperial_guard_hit_run = {
+		prefix = "imperial_guard_hit",
+		from = 1,
+		to = 8
+	},
+	knight_rider_attack = {
+		prefix = "knight_rider",
+		from = 44,
+		to = 71
+	},
+	knight_rider_chargeWalk = {
+		prefix = "knight_rider",
+		from = 72,
+		to = 81
+	},
+	knight_rider_chargeWalkDown = {
+		prefix = "knight_rider",
+		from = 82,
+		to = 91
+	},
+	knight_rider_chargeWalkUp = {
+		prefix = "knight_rider",
+		from = 92,
+		to = 101
+	},
+	knight_rider_death = {
+		prefix = "knight_rider",
+		from = 102,
+		to = 125
+	},
+	knight_rider_idle = {
+		prefix = "knight_rider",
+		from = 1,
+		to = 1
+	},
+	knight_rider_walk = {
+		prefix = "knight_rider",
+		from = 2,
+		to = 15
+	},
+	knight_rider_walkDown = {
+		prefix = "knight_rider",
+		from = 16,
+		to = 29
+	},
+	knight_rider_walkUp = {
+		prefix = "knight_rider",
+		from = 30,
+		to = 43
+	},
+	kr4_elven_warrior_arrow_decal_run = {
+		prefix = "kr4_elven_warrior_arrow_decal",
+		from = 1,
+		to = 8
+	},
+	kr4_elven_warrior_death = {
+		prefix = "kr4_elven_warrior",
+		from = 150,
+		to = 168
+	},
+	kr4_elven_warrior_hit1 = {
+		prefix = "kr4_elven_warrior",
+		from = 86,
+		to = 117
+	},
+	kr4_elven_warrior_idle = {
+		prefix = "kr4_elven_warrior",
+		from = 1,
+		to = 18
+	},
+	kr4_elven_warrior_multiShoot = {
+		prefix = "kr4_elven_warrior",
+		from = 56,
+		to = 69
+	},
+	kr4_elven_warrior_raise = {
+		prefix = "kr4_elven_warrior",
+		from = 169,
+		to = 201
+	},
+	kr4_elven_warrior_shootEnd = {
+		prefix = "kr4_elven_warrior",
+		from = 70,
+		to = 85
+	},
+	kr4_elven_warrior_shootPrep = {
+		prefix = "kr4_elven_warrior",
+		from = 51,
+		to = 55
+	},
+	kr4_elven_warrior_walk = {
+		prefix = "kr4_elven_warrior",
+		from = 19,
+		to = 36
+	},
+	kr4_elven_warrior_walkDown = {
+		prefix = "kr4_elven_warrior",
+		from = 202,
+		to = 223
+	},
+	kr4_elven_warrior_walkUp = {
+		prefix = "kr4_elven_warrior",
+		from = 224,
+		to = 245
+	},
+	linirea_banner_soldier_attackSword = {
+		prefix = "linirea_banner_soldier",
+		from = 53,
+		to = 90
+	},
+	linirea_banner_soldier_death = {
+		prefix = "linirea_banner_soldier",
+		from = 134,
+		to = 161
+	},
+	linirea_banner_soldier_idle = {
+		prefix = "linirea_banner_soldier",
+		from = 1,
+		to = 1
+	},
+	linirea_banner_soldier_special = {
+		prefix = "linirea_banner_soldier",
+		from = 162,
+		to = 207
+	},
+	linirea_banner_soldier_walk = {
+		prefix = "linirea_banner_soldier",
+		from = 2,
+		to = 18
+	},
+	linirea_banner_soldier_walkDown = {
+		prefix = "linirea_banner_soldier",
+		from = 19,
+		to = 35
+	},
+	linirea_banner_soldier_walkUp = {
+		prefix = "linirea_banner_soldier",
+		from = 36,
+		to = 52
+	},
+	linirea_joe_attack = {
+		prefix = "linirea_joe",
+		from = 286,
+		to = 307
+	},
+	linirea_joe_callSheep = {
+		prefix = "linirea_joe",
+		from = 337,
+		to = 373
+	},
+	linirea_joe_death = {
+		prefix = "linirea_joe",
+		from = 374,
+		to = 395
+	},
+	linirea_joe_idle = {
+		prefix = "linirea_joe",
+		from = 265,
+		to = 265
+	},
+	linirea_joe_idleStanding = {
+		prefix = "linirea_joe",
+		from = 1,
+		to = 1
+	},
+	linirea_joe_specialAttack = {
+		prefix = "linirea_joe",
+		from = 308,
+		to = 336
+	},
+	linirea_joe_straw = {
+		prefix = "linirea_joe",
+		from = 2,
+		to = 73
+	},
+	linirea_joe_toSayayin = {
+		prefix = "linirea_joe",
+		from = 197,
+		to = 264
+	},
+	linirea_joe_walk = {
+		prefix = "linirea_joe",
+		from = 266,
+		to = 285
+	},
+	linirea_joe_watch = {
+		prefix = "linirea_joe",
+		from = 74,
+		to = 158
+	},
+	linirea_soldier_attack = {
+		prefix = "linirea_soldier",
+		from = 62,
+		to = 80
+	},
+	linirea_soldier_death = {
+		prefix = "linirea_soldier",
+		from = 81,
+		to = 98
+	},
+	linirea_soldier_idle = {
+		prefix = "linirea_soldier",
+		from = 1,
+		to = 1
+	},
+	linirea_soldier_raise = {
+		prefix = "linirea_soldier",
+		from = 99,
+		to = 132
+	},
+	linirea_soldier_walk = {
+		prefix = "linirea_soldier",
+		from = 2,
+		to = 21
+	},
+	linirea_soldier_walkDown = {
+		prefix = "linirea_soldier",
+		from = 22,
+		to = 41
+	},
+	linirea_soldier_walkUp = {
+		prefix = "linirea_soldier",
+		from = 42,
+		to = 61
+	},
+	musketeer_attack = {
+		prefix = "musketeer",
+		from = 62,
+		to = 81
+	},
+	musketeer_death = {
+		prefix = "musketeer",
+		from = 364,
+		to = 394
+	},
+	musketeer_idle = {
+		prefix = "musketeer",
+		from = 1,
+		to = 1
+	},
+	musketeer_shootDown = {
+		prefix = "musketeer",
+		from = 111,
+		to = 139
+	},
+	musketeer_shootLateral = {
+		prefix = "musketeer",
+		from = 82,
+		to = 110
+	},
+	musketeer_shootUp = {
+		prefix = "musketeer",
+		from = 140,
+		to = 169
+	},
+	musketeer_smoke_run = {
+		prefix = "fx_bullet_smoke",
+		from = 1,
+		to = 12
+	},
+	musketeer_specialDown = {
+		prefix = "musketeer",
+		from = 233,
+		to = 257
+	},
+	musketeer_specialLateral = {
+		prefix = "musketeer",
+		from = 170,
+		to = 194
+	},
+	musketeer_specialUp = {
+		prefix = "musketeer",
+		from = 298,
+		to = 322
+	},
+	musketeer_walk = {
+		prefix = "musketeer",
+		from = 2,
+		to = 21
+	},
+	musketeer_walkDown = {
+		prefix = "musketeer",
+		from = 22,
+		to = 41
+	},
+	musketeer_walkUp = {
+		prefix = "musketeer",
+		from = 42,
+		to = 61
+	},
+	ninja_sheep_danielSanKick = {
+		prefix = "ninja_sheep",
+		from = 119,
+		to = 172
+	},
+	ninja_sheep_death = {
+		prefix = "ninja_sheep",
+		from = 207,
+		to = 218
+	},
+	ninja_sheep_fists = {
+		prefix = "ninja_sheep",
+		from = 53,
+		to = 78
+	},
+	ninja_sheep_idle = {
+		prefix = "ninja_sheep",
+		from = 46,
+		to = 46
+	},
+	ninja_sheep_raise = {
+		prefix = "ninja_sheep",
+		from = 1,
+		to = 45
+	},
+	ninja_sheep_walk = {
+		prefix = "ninja_sheep",
+		from = 47,
+		to = 52
+	},
+	paladin_death = {
+		prefix = "paladin",
+		from = 198,
+		to = 217
+	},
+	paladin_groundAttack = {
+		prefix = "paladin",
+		from = 162,
+		to = 197
+	},
+	paladin_ground_attack_decal_run = {
+		prefix = "paladin_ground_attack_decal",
+		from = 1,
+		to = 18
+	},
+	paladin_idle = {
+		prefix = "paladin",
+		from = 1,
+		to = 1
+	},
+	paladin_specialAttack1 = {
+		prefix = "paladin",
+		from = 73,
+		to = 95
+	},
+	paladin_walk = {
+		prefix = "paladin",
+		from = 2,
+		to = 24
+	},
+	paladin_walkDown = {
+		prefix = "paladin",
+		from = 25,
+		to = 48
+	},
+	paladin_walkUp = {
+		prefix = "paladin",
+		from = 49,
+		to = 72
+	},
+	tower_shield_knight_attack = {
+		prefix = "tower_shield_knight",
+		from = 68,
+		to = 91
+	},
+	tower_shield_knight_death = {
+		prefix = "tower_shield_knight",
+		from = 93,
+		to = 116
+	},
+	tower_shield_knight_idle = {
+		prefix = "tower_shield_knight",
+		from = 1,
+		to = 1
+	},
+	tower_shield_knight_walk = {
+		prefix = "tower_shield_knight",
+		from = 2,
+		to = 23
+	},
+	tower_shield_knight_walkDown = {
+		prefix = "tower_shield_knight",
+		from = 24,
+		to = 45
+	},
+	tower_shield_knight_walkUp = {
+		prefix = "tower_shield_knight",
+		from = 46,
+		to = 67
+	},
+	war_wagon_layerX_death = {
+		from = 57,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 69
+	},
+	war_wagon_layerX_idle = {
+		from = 9,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 14
+	},
+	war_wagon_layerX_walk = {
+		from = 1,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 8
+	},
+	war_wagon_layerX_walkDown = {
+		from = 43,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 50
+	},
+	war_wagon_layerX_walkUp = {
+		from = 29,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 36
+	},
+	war_wagon_spawn_dust_run = {
+		prefix = "war_wagon_spawn_dust",
+		from = 1,
+		to = 14
+	},
+	watchdog_attack = {
+		prefix = "watchdog",
+		from = 32,
+		to = 48
+	},
+	watchdog_death = {
+		prefix = "watchdog",
+		from = 49,
+		to = 70
+	},
+	watchdog_idle = {
+		prefix = "watchdog",
+		from = 1,
+		to = 1
+	},
+	watchdog_walk = {
+		prefix = "watchdog",
+		from = 2,
+		to = 11
+	},
+	watchdog_walkDown = {
+		prefix = "watchdog",
+		from = 12,
+		to = 21
+	},
+	watchdog_walkUp = {
+		prefix = "watchdog",
+		from = 22,
+		to = 31
+	},
+	stage_kr4_010_fire_run = {
+		prefix = "stage_kr4_010_stage_9_fire",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_010_hodor_end = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 44,
+		to = 69
+	},
+	stage_kr4_010_hodor_idle = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_010_hodor_idle2 = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 22,
+		to = 33
+	},
+	stage_kr4_010_hodor_tap1 = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 2,
+		to = 11
+	},
+	stage_kr4_010_hodor_tap2 = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 12,
+		to = 21
+	},
+	stage_kr4_010_hodor_tap3 = {
+		prefix = "stage_kr4_010_stage_9_hodor",
+		from = 34,
+		to = 43
+	},
+	stage_kr4_010_viking_boss_idle = {
+		prefix = "viking_boss",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_010_viking_boss_attack = {
+		prefix = "viking_boss",
+		from = 46,
+		to = 93
+	},
+	stage_kr4_010_viking_boss_axe_decal_run = {
+		prefix = "viking_boss_axe_decal",
+		from = 1,
+		to = 11
+	},
+	stage_kr4_010_viking_boss_spear_decal_run = {
+		prefix = "viking_boss_spear_decal",
+		from = 1,
+		to = 11
+	},
+	stage_kr4_010_viking_boss_arrow_decal_run = {
+		prefix = "viking_boss_arrow_decal",
+		from = 1,
+		to = 11
+	},
+	stage_kr4_012_dragon_1_idle = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_012_dragon_1_toFly = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 2,
+		to = 13
+	},
+	stage_kr4_012_dragon_1_walk = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 14,
+		to = 31
+	},
+	stage_kr4_012_dragon_1_outFly = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 32,
+		to = 76
+	},
+	stage_kr4_012_dragon_1_breathIn = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 77,
+		to = 90
+	},
+	stage_kr4_012_dragon_1_breathLoop = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 91,
+		to = 100
+	},
+	stage_kr4_012_dragon_1_breathOut = {
+		prefix = "viking_boss_dragon_layer1",
+		from = 102,
+		to = 110
+	},
+	stage_kr4_012_dragon_2_idle = {
+		prefix = "viking_boss_dragon_rider",
+		from = 2,
+		to = 2
+	},
+	stage_kr4_012_dragon_2_toFly = {
+		prefix = "viking_boss_dragon_rider",
+		from = 3,
+		to = 14
+	},
+	stage_kr4_012_dragon_2_walk = {
+		prefix = "viking_boss_dragon_rider",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_012_dragon_2_outFly = {
+		prefix = "viking_boss_dragon_rider",
+		from = 15,
+		to = 59
+	},
+	stage_kr4_012_dragon_2_breathIn = {
+		prefix = "viking_boss_dragon_rider",
+		from = 593,
+		to = 606
+	},
+	stage_kr4_012_dragon_2_breathLoop = {
+		prefix = "viking_boss_dragon_rider",
+		from = 607,
+		to = 616
+	},
+	stage_kr4_012_dragon_2_breathOut = {
+		prefix = "viking_boss_dragon_rider",
+		from = 618,
+		to = 626
+	},
+	stage_kr4_012_dragon_3_idle = {
+		prefix = "viking_boss_dragon_front",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_012_dragon_3_toFly = {
+		prefix = "viking_boss_dragon_front",
+		from = 2,
+		to = 13
+	},
+	stage_kr4_012_dragon_3_walk = {
+		prefix = "viking_boss_dragon_front",
+		from = 14,
+		to = 31
+	},
+	stage_kr4_012_dragon_3_outFly = {
+		prefix = "viking_boss_dragon_front",
+		from = 32,
+		to = 76
+	},
+	stage_kr4_012_dragon_3_breathIn = {
+		prefix = "viking_boss_dragon_front",
+		from = 77,
+		to = 90
+	},
+	stage_kr4_012_dragon_3_breathLoop = {
+		prefix = "viking_boss_dragon_front",
+		from = 91,
+		to = 100
+	},
+	stage_kr4_012_dragon_3_breathOut = {
+		prefix = "viking_boss_dragon_front",
+		from = 102,
+		to = 110
+	},
+	stage_kr4_012_dragon_2_horn = {
+		prefix = "viking_boss_dragon_rider",
+		from = 221,
+		to = 263
+	},
+	stage_kr4_012_cannon_1_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_1_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_1_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_1_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_1_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_1_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_1_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_2_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_2_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_2_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_2_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_2_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_2_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_2_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_3_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_3_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_3_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_3_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_3_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_3_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_3_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_4_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_4_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_4_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_4_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_4_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_4_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_4_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_5_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_5_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_5_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_5_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_5_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_5_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_5_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_6_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_6_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_6_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_6_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_6_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_6_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_6_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_7_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_7_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_7_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_7_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_7_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_7_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_7_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_8_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_8_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_8_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_8_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_8_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_8_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_8_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_cannon_9_loopready = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 123,
+		to = 138
+	},
+	stage_kr4_012_cannon_9_startcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 25,
+		to = 84
+	},
+	stage_kr4_012_cannon_9_shoot = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 139,
+		to = 160
+	},
+	stage_kr4_012_cannon_9_loopcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 85,
+		to = 94
+	},
+	stage_kr4_012_cannon_9_endcharge = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 95,
+		to = 122
+	},
+	stage_kr4_012_cannon_9_dead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 161,
+		to = 173
+	},
+	stage_kr4_012_cannon_9_loopdead = {
+		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
+		from = 174,
+		to = 196
+	},
+	stage_kr4_012_traffic_idle = {
+		prefix = "stage_kr4_012_Stage_11_cannon_traffic_guy",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_012_traffic_signs1 = {
+		prefix = "stage_kr4_012_Stage_11_cannon_traffic_guy",
+		from = 14,
+		to = 27
+	},
+	stage_kr4_012_traffic_signs2 = {
+		prefix = "stage_kr4_012_Stage_11_cannon_traffic_guy",
+		from = 28,
+		to = 40
+	},
+	stage_kr4_012_traffic_signs3 = {
+		prefix = "stage_kr4_012_Stage_11_cannon_traffic_guy",
+		from = 41,
+		to = 54
+	},
+	stage_kr4_012_spawn = {
+		prefix = "stage_kr4_012_Stage11_spawn_Effect",
+		from = 1,
+		to = 22
+	},
+	stage_kr4_012_dragon_camouflage_grietas = {
+		prefix = "dragon_camouflage_grietas",
+		from = 1,
+		to = 13
+	},
+	stage_kr4_012_dragon_camouflage_iceshards = {
+		prefix = "dragon_camouflage_iceshards",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_012_mega_boss_dragon_explotion = {
+		prefix = "mega_boss_dragon_explotion",
+		from = 1,
+		to = 20
+	},
+	stage_kr4_012_mega_boss_dragon_proyectile_smoke = {
+		prefix = "mega_boss_dragon_proyectile_smoke",
+		from = 1,
+		to = 18
+	},
+	stage_kr4_012_viking_boss_dragon_breath_floor = {
+		prefix = "viking_boss_dragon_breath_floor",
+		from = 1,
+		to = 10
+	},
+	stage_kr4_012_viking_boss_dragon_breath_hits = {
+		prefix = "viking_boss_dragon_breath_hits",
+		from = 1,
+		to = 14
+	},
+	stage_kr4_009_water_run = {
+		prefix = "stage_kr4_009_Stage7_water",
+		from = 1,
+		to = 36
+	},
+	stage_kr4_009_fish_run = {
+		prefix = "stage_kr4_009_stage8_fish",
+		from = 1,
+		to = 35
+	},
+	stage_kr4_009_ship_loop = {
+		prefix = "stage_kr4_009_Stage8_ship",
+		from = 1,
+		to = 25
+	},
+	stage_kr4_009_ship_openDoor = {
+		prefix = "stage_kr4_009_Stage8_ship_puerta",
+		from = 1,
+		to = 15
+	},
+	stage_kr4_009_ship_closeDoor = {
+		prefix = "stage_kr4_009_Stage8_ship_puerta",
+		from = 16,
+		to = 25
+	},
+	stage_kr4_009_ship_water = {
+		prefix = "stage_kr4_009_Stage8_ship_water",
+		from = 1,
+		to = 16
+	},
+	stage_kr4_009_ship_rowings = {
+		prefix = "stage_kr4_009_Stage8_ship_remos",
+		from = 1,
+		to = 25
+	},
+	stage_kr4_009_penguin_idle = {
+		prefix = "stage_kr4_009_Stage8_big_penguin",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_009_penguin_flutter = {
+		prefix = "stage_kr4_009_Stage8_big_penguin",
+		from = 2,
+		to = 25
+	},
+	stage_kr4_009_penguin_dance = {
+		prefix = "stage_kr4_009_Stage8_big_penguin",
+		from = 26,
+		to = 63
+	},
+	stage_kr4_009_penguin_look = {
+		prefix = "stage_kr4_009_Stage8_big_penguin",
+		from = 64,
+		to = 91
+	},
+	stage_kr4_009_seal_idle = {
+		prefix = "stage_kr4_009_Stage8_seal",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_009_seal_clap = {
+		prefix = "stage_kr4_009_Stage8_seal",
+		from = 2,
+		to = 45
+	},
+	stage_kr4_009_seal_in = {
+		prefix = "stage_kr4_009_Stage8_seal",
+		from = 46,
+		to = 99
+	},
+	stage_kr4_009_seal_out = {
+		prefix = "stage_kr4_009_Stage8_seal",
+		from = 100,
+		to = 118
+	},
+	mercenary_troll_hunter_attack = {
+		prefix = "mercenary_troll_hunter",
+		from = 18,
+		to = 36
+	},
+	mercenary_troll_hunter_attackRange = {
+		prefix = "mercenary_troll_hunter",
+		from = 37,
+		to = 55
+	},
+	mercenary_troll_hunter_death = {
+		prefix = "mercenary_troll_hunter",
+		from = 56,
+		to = 74
+	},
+	mercenary_troll_hunter_idle = {
+		prefix = "mercenary_troll_hunter",
+		from = 1,
+		to = 1
+	},
+	mercenary_troll_hunter_running = {
+		prefix = "mercenary_troll_hunter",
+		from = 2,
+		to = 17
+	},
+	mercenary_troll_hut_layer1_close = {
+		prefix = "mercenary_troll_hut_layer1",
+		from = 6,
+		to = 8
+	},
+	mercenary_troll_hut_layer2_close = {
+		prefix = "mercenary_troll_hut_layer2",
+		from = 6,
+		to = 8
+	},
+	mercenary_troll_hut_layer1_idle = {
+		prefix = "mercenary_troll_hut_layer1",
+		from = 1,
+		to = 1
+	},
+	mercenary_troll_hut_layer2_idle = {
+		prefix = "mercenary_troll_hut_layer2",
+		from = 1,
+		to = 1
+	},
+	mercenary_troll_hut_layer1_open = {
+		prefix = "mercenary_troll_hut_layer1",
+		from = 2,
+		to = 5
+	},
+	mercenary_troll_hut_layer2_open = {
+		prefix = "mercenary_troll_hut_layer2",
+		from = 2,
+		to = 5
+	},
+	mercenary_troll_spear_attack = {
+		prefix = "mercenary_troll_spear",
+		from = 16,
+		to = 40
+	},
+	mercenary_troll_spear_death = {
+		prefix = "mercenary_troll_spear",
+		from = 41,
+		to = 51
+	},
+	mercenary_troll_spear_idle = {
+		prefix = "mercenary_troll_spear",
+		from = 1,
+		to = 1
+	},
+	mercenary_troll_spear_running = {
+		prefix = "mercenary_troll_spear",
+		from = 2,
+		to = 15
+	},
+	stonebeard_geomancer_attack = {
+		prefix = "stonebeard_geomancer",
+		from = 98,
+		to = 122
+	},
+	stage_kr4_011_bone_1_idle = {
+		prefix = "stage_kr4_011_Stage_10_boneheart_bone_1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_011_bone_1_run = {
+		prefix = "stage_kr4_011_Stage_10_boneheart_bone_1",
+		from = 2,
+		to = 33
+	},
+	stage_kr4_011_bone_2_run = {
+		prefix = "stage_kr4_011_Stage_10_boneheart_bone_2",
+		from = 36,
+		to = 95
+	},
+	stage_kr4_011_bone_2_glow = {
+		prefix = "stage_kr4_011_Stage_10_boneheart_bone_2",
+		from = 2,
+		to = 35
+	},
+	stage_kr4_008_fire_run = {
+		prefix = "stage_kr4_008_Stage7_fire",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_008_olaf_idle = {
+		prefix = "stage_kr4_008_Stage7_olaf",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_008_olaf_toOlaf = {
+		prefix = "stage_kr4_008_Stage7_olaf",
+		from = 2,
+		to = 57
+	},
+	stage_kr4_008_olaf_dance = {
+		prefix = "stage_kr4_008_Stage7_olaf",
+		from = 58,
+		to = 114
+	},
+	stage_kr4_008_olaf_death = {
+		prefix = "stage_kr4_008_Stage7_olaf",
+		from = 115,
+		to = 135
+	},
+	stage_kr4_008_horn_layerX_idle = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_008_horn_layerX_in = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 2,
+		to = 11
+	},
+	stage_kr4_008_horn_layerX_lookLoop = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 12,
+		to = 42
+	},
+	stage_kr4_008_horn_layerX_warn = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 43,
+		to = 66
+	},
+	stage_kr4_008_horn_layerX_toPlay = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 67,
+		to = 98
+	},
+	stage_kr4_008_horn_layerX_playLoop = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 99,
+		to = 120
+	},
+	stage_kr4_008_horn_layerX_outPlay = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 121,
+		to = 145
+	},
+	stage_kr4_008_horn_layerX_toCurse = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 146,
+		to = 158
+	},
+	stage_kr4_008_horn_layerX_curseLoop = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 159,
+		to = 166
+	},
+	stage_kr4_008_horn_layerX_outCurse = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "stage_kr4_008_Stage_7_cuerno_layer%i",
+		from = 167,
+		to = 172
+	},
+	stage_kr4_008_mast_layerX_idle = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "stage_kr4_008_stage_7_mast_layer%i",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_008_mast_layerX_hit = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "stage_kr4_008_stage_7_mast_layer%i",
+		from = 2,
+		to = 50
+	},
+	stage_kr4_008_skater_hit = {
+		prefix = "stage_kr4_008_stage_7_skater",
+		from = 1,
+		to = 33
+	},
+	apex_shard_attack = {
+		prefix = "apex_shard",
+		from = 32,
+		to = 56
+	},
+	apex_shard_death = {
+		prefix = "apex_shard",
+		from = 128,
+		to = 176
+	},
+	apex_shard_idle = {
+		prefix = "apex_shard",
+		from = 1,
+		to = 1
+	},
+	apex_shard_raise = {
+		prefix = "apex_shard",
+		from = 57,
+		to = 127
+	},
+	apex_shard_walk = {
+		prefix = "apex_shard",
+		from = 2,
+		to = 11
+	},
+	apex_shard_walkDown = {
+		prefix = "apex_shard",
+		from = 22,
+		to = 31
+	},
+	apex_shard_walkUp = {
+		prefix = "apex_shard",
+		from = 12,
+		to = 21
+	},
+	apex_stalker_attack = {
+		prefix = "apex_stalker",
+		from = 48,
+		to = 71
+	},
+	apex_stalker_death = {
+		prefix = "apex_stalker",
+		from = 72,
+		to = 114
+	},
+	apex_stalker_idle = {
+		prefix = "apex_stalker",
+		from = 1,
+		to = 1
+	},
+	apex_stalker_walk = {
+		prefix = "apex_stalker",
+		from = 2,
+		to = 17
+	},
+	apex_stalker_walkDown = {
+		prefix = "apex_stalker",
+		from = 18,
+		to = 32
+	},
+	apex_stalker_walkUp = {
+		prefix = "apex_stalker",
+		from = 33,
+		to = 47
+	},
+	blue_wyvern_death = {
+		prefix = "blue_wyvern",
+		from = 55,
+		to = 69
+	},
+	blue_wyvern_idle = {
+		prefix = "blue_wyvern",
+		from = 1,
+		to = 1
+	},
+	blue_wyvern_walk = {
+		prefix = "blue_wyvern",
+		from = 1,
+		to = 18
+	},
+	draugr_attack = {
+		prefix = "draugr",
+		from = 52,
+		to = 73
+	},
+	draugr_death = {
+		prefix = "draugr",
+		from = 104,
+		to = 135
+	},
+	draugr_idle = {
+		prefix = "draugr",
+		from = 1,
+		to = 1
+	},
+	draugr_raise = {
+		prefix = "draugr",
+		from = 74,
+		to = 103
+	},
+	draugr_walk = {
+		prefix = "draugr",
+		from = 2,
+		to = 11
+	},
+	draugr_walkDown = {
+		prefix = "draugr",
+		from = 32,
+		to = 51
+	},
+	draugr_walkUp = {
+		prefix = "draugr",
+		from = 12,
+		to = 31
+	},
+	frost_giant_attack = {
+		prefix = "frost_giant",
+		from = 80,
+		to = 111
+	},
+	frost_giant_death = {
+		prefix = "frost_giant",
+		from = 112,
+		to = 183
+	},
+	frost_giant_hit_run = {
+		prefix = "frost_giant_hit",
+		from = 1,
+		to = 26
+	},
+	frost_giant_idle = {
+		prefix = "frost_giant",
+		from = 1,
+		to = 1
+	},
+	frost_giant_walk = {
+		prefix = "frost_giant",
+		from = 2,
+		to = 27
+	},
+	frost_giant_walkDown = {
+		prefix = "frost_giant",
+		from = 28,
+		to = 53
+	},
+	frost_giant_walkUp = {
+		prefix = "frost_giant",
+		from = 54,
+		to = 79
+	},
+	glacial_wolf_attack = {
+		prefix = "glacial_wolf",
+		from = 56,
+		to = 76
+	},
+	glacial_wolf_death = {
+		prefix = "glacial_wolf",
+		from = 77,
+		to = 102
+	},
+	glacial_wolf_ice_run = {
+		prefix = "glacial_wolf_ice",
+		from = 1,
+		to = 23
+	},
+	glacial_wolf_idle = {
+		prefix = "glacial_wolf",
+		from = 1,
+		to = 1
+	},
+	glacial_wolf_walk = {
+		prefix = "glacial_wolf",
+		from = 2,
+		to = 19
+	},
+	glacial_wolf_walkDown = {
+		prefix = "glacial_wolf",
+		from = 20,
+		to = 37
+	},
+	glacial_wolf_walkUp = {
+		prefix = "glacial_wolf",
+		from = 38,
+		to = 55
+	},
+	ice_witch_attack = {
+		prefix = "ice_witch",
+		from = 56,
+		to = 76
+	},
+	ice_witch_bolt_hit = {
+		prefix = "ice_witch_bolt",
+		from = 5,
+		to = 12
+	},
+	ice_witch_bolt_travel = {
+		prefix = "ice_witch_bolt",
+		from = 1,
+		to = 4
+	},
+	ice_witch_death = {
+		prefix = "ice_witch",
+		from = 140,
+		to = 150
+	},
+	ice_witch_idle = {
+		prefix = "ice_witch",
+		from = 1,
+		to = 1
+	},
+	ice_witch_shoot = {
+		prefix = "ice_witch",
+		from = 77,
+		to = 101
+	},
+	ice_witch_summon = {
+		prefix = "ice_witch",
+		from = 102,
+		to = 139
+	},
+	ice_witch_walk = {
+		prefix = "ice_witch",
+		from = 2,
+		to = 19
+	},
+	ice_witch_walkDown = {
+		prefix = "ice_witch",
+		from = 20,
+		to = 37
+	},
+	ice_witch_walkUp = {
+		prefix = "ice_witch",
+		from = 38,
+		to = 55
+	},
+	leap_dragon_attack = {
+		prefix = "leap_dragon",
+		from = 183,
+		to = 199
+	},
+	leap_dragon_death = {
+		prefix = "leap_dragon",
+		from = 200,
+		to = 225
+	},
+	leap_dragon_flyDeath = {
+		prefix = "leap_dragon",
+		from = 226,
+		to = 241
+	},
+	leap_dragon_flyEnd = {
+		prefix = "leap_dragon",
+		from = 42,
+		to = 62
+	},
+	leap_dragon_flyEndDown = {
+		prefix = "leap_dragon",
+		from = 102,
+		to = 122
+	},
+	leap_dragon_flyEndUp = {
+		prefix = "leap_dragon",
+		from = 162,
+		to = 182
+	},
+	leap_dragon_flyInit = {
+		prefix = "leap_dragon",
+		from = 18,
+		to = 31
+	},
+	leap_dragon_flyInitDown = {
+		prefix = "leap_dragon",
+		from = 79,
+		to = 91
+	},
+	leap_dragon_flyInitUp = {
+		prefix = "leap_dragon",
+		from = 139,
+		to = 151
+	},
+	leap_dragon_flyWalk = {
+		prefix = "leap_dragon",
+		from = 32,
+		to = 41
+	},
+	leap_dragon_flyWalkDown = {
+		prefix = "leap_dragon",
+		from = 92,
+		to = 101
+	},
+	leap_dragon_flyWalkUp = {
+		prefix = "leap_dragon",
+		from = 152,
+		to = 161
+	},
+	leap_dragon_idle = {
+		prefix = "leap_dragon",
+		from = 1,
+		to = 1
+	},
+	leap_dragon_walk = {
+		prefix = "leap_dragon",
+		from = 2,
+		to = 17
+	},
+	leap_dragon_walkDown = {
+		prefix = "leap_dragon",
+		from = 63,
+		to = 78
+	},
+	leap_dragon_walkUp = {
+		prefix = "leap_dragon",
+		from = 123,
+		to = 138
+	},
+	nanoq_warbear_attack = {
+		prefix = "nanoq_warbear",
+		from = 98,
+		to = 124
+	},
+	nanoq_warbear_chargeWalk = {
+		prefix = "nanoq_warbear",
+		from = 62,
+		to = 73
+	},
+	nanoq_warbear_chargeWalkDown = {
+		prefix = "nanoq_warbear",
+		from = 74,
+		to = 85
+	},
+	nanoq_warbear_chargeWalkUp = {
+		prefix = "nanoq_warbear",
+		from = 86,
+		to = 97
+	},
+	nanoq_warbear_death = {
+		prefix = "nanoq_warbear",
+		from = 126,
+		to = 137
+	},
+	nanoq_warbear_idle = {
+		prefix = "nanoq_warbear",
+		from = 1,
+		to = 1
+	},
+	nanoq_warbear_walk = {
+		prefix = "nanoq_warbear",
+		from = 2,
+		to = 21
+	},
+	nanoq_warbear_walkDown = {
+		prefix = "nanoq_warbear",
+		from = 22,
+		to = 41
+	},
+	nanoq_warbear_walkUp = {
+		prefix = "nanoq_warbear",
+		from = 42,
+		to = 61
+	},
+	northern_berserker_attackArea = {
+		prefix = "northern_berserker",
+		from = 68,
+		to = 97
+	},
+	northern_berserker_death = {
+		prefix = "northern_berserker",
+		from = 98,
+		to = 117
+	},
+	northern_berserker_idle = {
+		prefix = "northern_berserker",
+		from = 1,
+		to = 1
+	},
+	northern_berserker_walk = {
+		prefix = "northern_berserker",
+		from = 2,
+		to = 23
+	},
+	northern_berserker_walkDown = {
+		prefix = "northern_berserker",
+		from = 46,
+		to = 67
+	},
+	northern_berserker_walkUp = {
+		prefix = "northern_berserker",
+		from = 24,
+		to = 45
+	},
+	northern_huntress_attack = {
+		prefix = "northern_huntress",
+		from = 62,
+		to = 80
+	},
+	northern_huntress_death = {
+		prefix = "northern_huntress",
+		from = 106,
+		to = 119
+	},
+	northern_huntress_idle = {
+		prefix = "northern_huntress",
+		from = 1,
+		to = 1
+	},
+	northern_huntress_special = {
+		prefix = "northern_huntress",
+		from = 81,
+		to = 105
+	},
+	northern_huntress_walk = {
+		prefix = "northern_huntress",
+		from = 2,
+		to = 21
+	},
+	northern_huntress_walkDown = {
+		prefix = "northern_huntress",
+		from = 22,
+		to = 41
+	},
+	northern_huntress_walkUp = {
+		prefix = "northern_huntress",
+		from = 42,
+		to = 61
+	},
+	northern_wildling_attack = {
+		prefix = "northern_wildling",
+		from = 68,
+		to = 88
+	},
+	northern_wildling_death = {
+		prefix = "northern_wildling",
+		from = 89,
+		to = 102
+	},
+	northern_wildling_idle = {
+		prefix = "northern_wildling",
+		from = 1,
+		to = 1
+	},
+	northern_wildling_walk = {
+		prefix = "northern_wildling",
+		from = 2,
+		to = 23
+	},
+	northern_wildling_walkDown = {
+		prefix = "northern_wildling",
+		from = 46,
+		to = 67
+	},
+	northern_wildling_walkUp = {
+		prefix = "northern_wildling",
+		from = 24,
+		to = 45
+	},
+	svell_druid_attack = {
+		prefix = "svell_druid",
+		from = 74,
+		to = 120
+	},
+	svell_druid_attackRanged = {
+		prefix = "svell_druid",
+		from = 121,
+		to = 172
+	},
+	svell_druid_death = {
+		prefix = "svell_druid",
+		from = 217,
+		to = 272
+	},
+	svell_druid_idle = {
+		prefix = "svell_druid",
+		from = 1,
+		to = 1
+	},
+	svell_druid_proyectile_hit = {
+		prefix = "svell_druid_proyectile",
+		from = 2,
+		to = 10
+	},
+	svell_druid_proyectile_travel = {
+		prefix = "svell_druid_proyectile",
+		from = 1,
+		to = 1
+	},
+	svell_druid_special = {
+		prefix = "svell_druid",
+		from = 173,
+		to = 216
+	},
+	svell_druid_special_effect_run = {
+		prefix = "svell_druid_special_effect",
+		from = 1,
+		to = 12
+	},
+	svell_druid_tower_frost_layerX_end = {
+		from = 19,
+		layer_from = 1,
+		layer_prefix = "svell_druid_tower_frost_layer%i",
+		layer_to = 2,
+		to = 45
+	},
+	svell_druid_tower_frost_layerX_idle = {
+		from = 16,
+		layer_from = 1,
+		layer_prefix = "svell_druid_tower_frost_layer%i",
+		layer_to = 2,
+		to = 18
+	},
+	svell_druid_tower_frost_layerX_start = {
+		from = 1,
+		layer_from = 1,
+		layer_prefix = "svell_druid_tower_frost_layer%i",
+		layer_to = 2,
+		to = 15
+	},
+	svell_druid_tower_frost_tap_effect_run = {
+		prefix = "svell_druid_tower_frost_tap_effect",
+		from = 1,
+		to = 16
+	},
+	svell_druid_walk = {
+		prefix = "svell_druid",
+		from = 2,
+		to = 25
+	},
+	svell_druid_walkDown = {
+		prefix = "svell_druid",
+		from = 26,
+		to = 49
+	},
+	svell_druid_walkUp = {
+		prefix = "svell_druid",
+		from = 50,
+		to = 73
+	},
+	valkyrie_attack = {
+		prefix = "valkyrie",
+		from = 62,
+		to = 85
+	},
+	valkyrie_death = {
+		prefix = "valkyrie",
+		from = 86,
+		to = 98
+	},
+	valkyrie_idle = {
+		prefix = "valkyrie",
+		from = 1,
+		to = 1
+	},
+	valkyrie_summon = {
+		prefix = "valkyrie",
+		from = 99,
+		to = 125
+	},
+	valkyrie_walk = {
+		prefix = "valkyrie",
+		from = 2,
+		to = 21
+	},
+	valkyrie_walkDown = {
+		prefix = "valkyrie",
+		from = 22,
+		to = 41
+	},
+	valkyrie_walkUp = {
+		prefix = "valkyrie",
+		from = 42,
+		to = 61
+	},
+	stage_kr4_007_boss_dwarf_idle = {
+		prefix = "boss_dwarf",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_007_boss_dwarf_up = {
+		prefix = "boss_dwarf",
+		from = 42,
+		to = 63
+	},
+	stage_kr4_007_boss_dwarf_jump = {
+		prefix = "boss_dwarf",
+		from = 228,
+		to = 234
+	},
+	stage_kr4_007_boss_dwarf_steal = {
+		prefix = "boss_dwarf",
+		from = 239,
+		to = 246
+	},
+	stage_kr4_007_boss_dwarf_downOut = {
+		prefix = "boss_dwarf",
+		from = 250,
+		to = 259
+	},
+	stage_kr4_007_boss_dwarf_coins_run = {
+		prefix = "boss_dwarf_coins",
+		from = 1,
+		to = 10
+	},
+	stage_kr4_007_boss_dwarf_mecha_raise = {
+		prefix = "boss_dwarf_mecha",
+		from = 1,
+		to = 44
+	},
+	stage_kr4_007_boss_dwarf_mecha_idle = {
+		prefix = "boss_dwarf_mecha",
+		from = 45,
+		to = 45
+	},
+	stage_kr4_007_boss_dwarf_mecha_walk = {
+		prefix = "boss_dwarf_mecha",
+		from = 46,
+		to = 71
+	},
+	stage_kr4_007_boss_dwarf_mecha_attack = {
+		prefix = "boss_dwarf_mecha",
+		from = 72,
+		to = 125
+	},
+	stage_kr4_007_boss_dwarf_mecha_missil = {
+		prefix = "boss_dwarf_mecha",
+		from = 126,
+		to = 199
+	},
+	stage_kr4_007_boss_dwarf_mecha_death = {
+		prefix = "boss_dwarf_mecha",
+		from = 200,
+		to = 256
+	},
+	stage_kr4_007_boss_dwarf_mecha_travel = {
+		prefix = "boss_dwarf_mecha_proyectile",
+		from = 1,
+		to = 3
+	},
+	stage_kr4_007_boss_dwarf_smoke_particle_run = {
+		prefix = "boss_dwarf_mecha_proyectile_smoke",
+		from = 1,
+		to = 8
+	},
+	stage_kr4_007_mcpato_in = {
+		prefix = "stage_kr4_007_mc_pato",
+		from = 1,
+		to = 97
+	},
+	stage_kr4_007_mcpato_jump = {
+		prefix = "stage_kr4_007_mc_pato",
+		from = 98,
+		to = 151
+	},
+	stage_kr4_007_mcpato_out = {
+		prefix = "stage_kr4_007_mc_pato",
+		from = 152,
+		to = 174
+	},
+	stage_kr4_006_machine_layerX_idle = {
+		layer_from = 1,
+		layer_to = 14,
+		layer_prefix = "stage_kr4_006_machine_spawner_layer%i",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_006_machine_layerX_run = {
+		layer_from = 1,
+		layer_to = 14,
+		layer_prefix = "stage_kr4_006_machine_spawner_layer%i",
+		from = 2,
+		to = 145
+	},
+	stage_kr4_006_line_layerX_move = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "stage_kr4_006_Stage5_assembly_line_layer%i",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_006_line_layerX_hammer = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "stage_kr4_006_Stage5_assembly_line_layer%i",
+		from = 20,
+		to = 50
+	},
+	stage_kr4_006_line_layerX_light = {
+		layer_from = 1,
+		layer_to = 6,
+		layer_prefix = "stage_kr4_006_Stage5_assembly_line_layer%i",
+		from = 51,
+		to = 114
+	},
+	stage_kr4_006_line_layerX_open = {
+		layer_from = 1,
+		layer_to = 6,
+		layer_prefix = "stage_kr4_006_Stage5_assembly_line_layer%i",
+		from = 115,
+		to = 123
+	},
+	stage_kr4_006_line_layer6_close = {
+		prefix = "stage_kr4_006_Stage5_assembly_line_layer6",
+		from = 124,
+		to = 132
+	},
+	stage_kr4_006_ramp_idle = {
+		prefix = "stage_kr4_006_Stage5_ramp_pc",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_006_ramp_run = {
+		prefix = "stage_kr4_006_Stage5_ramp_pc",
+		from = 2,
+		to = 25
+	},
+	stage_kr4_006_bubble_run = {
+		prefix = "stage_kr4_006_Stage5_bubbles",
+		from = 1,
+		to = 35
+	},
+	stage_kr4_006_hand_idle = {
+		prefix = "stage_kr4_006_terminator_hand",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_006_hand_clicked = {
+		prefix = "stage_kr4_006_terminator_hand",
+		from = 1,
+		to = 17
+	},
+	stage_kr4_006_gollum_ring = {
+		prefix = "stage_kr4_006_gollum",
+		from = 1,
+		to = 16
+	},
+	stage_kr4_006_gollum_out = {
+		prefix = "stage_kr4_006_gollum",
+		from = 17,
+		to = 44
+	},
+	stage_kr4_006_gollum_take = {
+		prefix = "stage_kr4_006_gollum",
+		from = 49,
+		to = 104
+	},
+	stage_kr4_006_gollum_mine = {
+		prefix = "stage_kr4_006_gollum",
+		from = 105,
+		to = 127
+	},
+	stage_kr4_006_gollum_laugh = {
+		prefix = "stage_kr4_006_gollum",
+		from = 128,
+		to = 178
+	},
+	stage_kr4_006_gollum_death = {
+		prefix = "stage_kr4_006_gollum",
+		from = 179,
+		to = 222
+	},
+	mechadwarf_attack = {
+		prefix = "mechadwarf",
+		from = 97,
+		to = 129
+	},
+	mechadwarf_broken = {
+		prefix = "mechadwarf",
+		from = 130,
+		to = 153
+	},
+	mechadwarf_death = {
+		prefix = "mechadwarf",
+		from = 200,
+		to = 235
+	},
+	mechadwarf_idle = {
+		prefix = "mechadwarf",
+		from = 1,
+		to = 1
+	},
+	mechadwarf_specialAttack = {
+		prefix = "mechadwarf",
+		from = 154,
+		to = 199
+	},
+	mechadwarf_walk = {
+		prefix = "mechadwarf",
+		from = 2,
+		to = 32
+	},
+	mechadwarf_walkDown = {
+		prefix = "mechadwarf",
+		from = 67,
+		to = 96
+	},
+	mechadwarf_walkUp = {
+		prefix = "mechadwarf",
+		from = 33,
+		to = 66
+	},
 	stage_kr4_005_moe_idle = {
 		prefix = "stage_kr4_005_moe",
 		from = 1,

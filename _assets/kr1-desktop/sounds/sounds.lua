@@ -1,4 +1,686 @@
 return {
+	MusicBattlePrep_kr4_017 = {
+		files = {"Humanos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_017 = {
+		files = {"Humanos_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_017 = {
+		files = {"Humanos_Boss_Fight.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_017_walldestruction = {
+		files = {"kr4_level16_walldestruction.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_016 = {
+		files = {"Humanos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_016 = {
+		files = {"Humanos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_016 = {
+		files = {"Humanos_Boss_Fight.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_015 = {
+		files = {"Humanos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_015 = {
+		files = {"Humanos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_015_magichouse_transform = {
+		files = {"kr4_level14_magichouse_transform.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_015_lantern_break = {
+		files = {"kr4_level14_lantern_break.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_014 = {
+		files = {"Humanos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_014 = {
+		files = {"Humanos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_014_bearsmalldoor_open = {
+		files = {"kr4_level13_bearsmalldoor_open.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_014_bearsmalldoor_close = {
+		files = {"kr4_level13_bearsmalldoor_close.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_014_spideregg = {
+		files = {"kr4_level13_spideregg.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_013 = {
+		files = {"Humanos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_013 = {
+		files = {"Humanos_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_012 = {
+		files = {"Hielo_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_012 = {
+		files = {"Hielo_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_012 = {
+		files = {"Hielo_Boss_Fight.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_012_goblincannon_drop = {
+		files = {"kr4_level11_goblincannon_drop.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_012_goblincannon_explodes = {
+		files = {"kr4_level11_goblincannon_explodes.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_012_goblincannon_fire = {
+		files = {"kr4_level11_goblincannon_fire.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_012_vikings_horn = {
+		files = {"kr4_level11_vikings_horn.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_012_dragonflight_flight = {
+		files = {"kr4_level11_dragonflight_flight.ogg"},
+		gain = 0.2,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_012_dragonflight_land_takeoff = {
+		files = {"kr4_level11_dragonflight_land-takeoff.ogg"},
+		gain = 0.2,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_011 = {
+		files = {"Hielo_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_011 = {
+		files = {"Hielo_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_011_icestorm = {
+		files = {"kr4_level10_icestorm.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_010 = {
+		files = {"Hielo_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_010 = {
+		files = {"Hielo_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_010_holdthedoor_doorbreak = {
+		files = {"kr4_level9_holdthedoor_doorbreak.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_010_holdthedoor_doorhit = {
+		files = {"kr4_level9_holdthedoor_doorhit.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_010_holdthedoor_doorfall = {
+		files = {"kr4_level9_holdthedoor_doorfall.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_010_holdthedoor_zombies = {
+		files = {"kr4_level9_holdthedoor_zombies.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_009 = {
+		files = {"Hielo_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_009 = {
+		files = {"Hielo_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_009_vikingship_dooropens = {
+		files = {"kr4_level8_vikingship_dooropens.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_009_vikingship_oar = {
+		files = {"kr4_level8_vikingship_oar.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_009_vikingship_retreat = {
+		files = {"kr4_level8_vikingship_retreat.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_009_vikingship_strand = {
+		files = {"kr4_level8_vikingship_strand.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_009_seal = {
+		files = {"kr4_level8_seal.ogg"},
+		gain = 0.2,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_009_penguin = {
+		files = {"kr4_level8_penguin.ogg"},
+		gain = 0.3,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_008 = {
+		files = {"Hielo_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_008 = {
+		files = {"Hielo_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_008_greathorn = {
+		files = {"kr4_level7_greathorn.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_008_vikinggirl = {
+		files = {"kr4_level7_vikinggirl.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_007 = {
+		files = {"Enanos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_007 = {
+		files = {"Enanos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_007 = {
+		files = {"Enanos_Boss_Fight.ogg"},
+		gain = 0.18,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_007_scroogeswim = {
+		files = {"kr4_level6_scroogeswim.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_006 = {
+		files = {"Enanos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_006 = {
+		files = {"Enanos_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_006_mechafactory_construction = {
+		files = {"kr4_level5_mechafactory_construction.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_mechafactory_elevator = {
+		files = {"kr4_level5_mechafactory_elevator.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_conveyorbelt = {
+		files = {"kr4_level5_conveyorbelt.ogg"},
+		gain = 0.42,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_pneumaticpress = {
+		files = {"kr4_level5_pneumaticpress.ogg"},
+		gain = 0.42,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_rightbridge = {
+		files = {"kr4_level5_rightbridge.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_robotfactoryalarm = {
+		files = {"kr4_level5_robotfactoryalarm.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_terminator = {
+		files = {"kr4_level5_terminator.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_gollum_grumble = {
+		files = {"kr4_level5_gollum_grumble.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_gollum_lavasplash = {
+		files = {"kr4_level5_gollum_lavasplash.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_006_gollum_myprecious = {
+		files = {"kr4_level5_gollum_myprecious.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_apex_shard_spawn = {
+		files = {"kr4_barbarians_apex_shard_spawn.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_berseker_whirlwindattack = {
+		files = {"kr4_barbarians_berseker_whirlwindattack.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_druid_death = {
+		files = {"kr4_barbarians_druid_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_druid_towerfreeze = {
+		files = {"kr4_barbarians_druid_towerfreeze.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_frost_giant_attack = {
+		files = {"kr4_barbarians_frost_giant_attack.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_frost_giant_death = {
+		files = {"kr4_barbarians_frost_giant_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_glacial_wolf_attack = {
+		files = {"kr4_barbarians_glacial_wolf_attack_1.ogg", "kr4_barbarians_glacial_wolf_attack_2.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_ice_witch_summon = {
+		files = {"kr4_barbarians_ice_witch_summon.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_jokull_breath = {
+		files = {"kr4_barbarians_jokull_breath.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_jokull_death = {
+		files = {"kr4_barbarians_jokull_defeat.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_jokull_icebreak = {
+		files = {"kr4_barbarians_jokull_icebreak.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_jokull_peakimpact = {
+		files = {"kr4_barbarians_jokull_peakimpact.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_jokull_peakshot = {
+		files = {"kr4_barbarians_jokull_peakshot.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_nanoq_attack = {
+		files = {"kr4_barbarians_nanoq_attack.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_nanoq_death = {
+		files = {"kr4_barbarians_nanoq_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_valkyrie_summon = {
+		files = {"kr4_barbarians_valkyrie_summon.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	barbarians_wyvern_death = {
+		files = {"kr4_barbarians_wyvern_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_boss_dwarf_attack_1 = {
+		files = {"kr4_dwarves_boss_dwarf_attack_1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_boss_dwarf_coin_steal = {
+		files = {"kr4_dwarves_boss_dwarf_coin_steal.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_boss_dwarf_death = {
+		files = {"kr4_dwarves_boss_dwarf_death.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_boss_dwarf_missile_release = {
+		files = {"kr4_dwarves_boss_dwarf_missile_release.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_boss_dwarf_throne = {
+		files = {"kr4_dwarves_boss_dwarf_throne.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	dwarves_mechadwarf_impact = {
+		files = {"kr4_dwarves_mechadwarf_impact.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_break = {
+		files = {"kr4_ice_break.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_arcane_magus_attack_cast = {
+		files = {"kr4_linirea_arcane_magus_attack_cast.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_arcane_magus_attack_impacts = {
+		files = {"kr4_linirea_arcane_magus_attack_impacts.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_arcane_magus_teleport = {
+		files = {"kr4_linirea_arcane_magus_teleport.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_arcane_magus_teleportspell = {
+		files = {"kr4_linirea_arcane_magus_teleportspell.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_banner_bearer_cry = {
+		files = {"kr4_linirea_banner_bearer_cry.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_elite_footman_improve = {
+		files = {"kr4_linirea_elite_footman_improve.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_high_sorcerer_hit = {
+		files = {"kr4_linirea_high_sorcerer_hit.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_high_sorcerer_sheep_explode = {
+		files = {"kr4_linirea_sheep_exploding.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_high_sorcerer_sheepbleat = {
+		files = {"kr4_linirea_high_sorcerer_sheepbleat.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_high_sorcerer_sheepspell = {
+		files = {"kr4_linirea_high_sorcerer_sheepspell.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_hunting_dog_bite = {
+		files = {"kr4_linirea_hunting_dog_bite.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_hunting_dog_death = {
+		files = {"kr4_linirea_hunting_dog_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_joe_angry = {
+		files = {"kr4_linirea_joe_angry.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_knight_rider_charge_loopend = {
+		files = {"kr4_linirea_knight_rider_charge_loopend.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_knight_rider_charge_loopstart = {
+		files = {"kr4_linirea_knight_rider_charge_loopstart.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_lightseeker_boost = {
+		files = {"kr4_linirea_lightseeker_boost.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_mega_knight_attack = {
+		files = {"kr4_linirea_mega_knight_attack.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_mega_knight_death = {
+		files = {"kr4_linirea_mega_knight_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_musketeer_shot = {
+		files = {"kr4_linirea_musketeer_shot.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_sheep_exploding = {
+		files = {"kr4_linirea_sheep_exploding.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_war_wagon_death = {
+		files = {"kr4_linirea_war_wagon_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
 	stage_kr4_005_moe_pourbeer = {
 		files = {"kr4_level4_moe_pourbeer.ogg"},
 		gain = 1,

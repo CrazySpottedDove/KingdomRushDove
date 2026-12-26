@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "feat: 优化地图编辑器界面和启动器性能"
+}, {
+	date = "2026-12-26",
+	author = "CrazySpottedDove",
+	message = "feat: 引入4代主线资源并完成第6关"
 }}

@@ -51686,4 +51686,564 @@ function scripts.mod_sulfur_alchemist_heal.update(this, store)
 	simulation:queue_remove_entity(this)
 end
 
+scripts.enemy_glacial_wolf = {}
+
+function scripts.enemy_glacial_wolf.update(this, store)
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false)
+			coroutine.yield()
+		end
+	end
+
+	if this.enemy.can_do_magic and math.random() < this.freeze_chance then
+		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, this.freeze_range, F_STUN, F_FLYING)
+
+		if targets then
+			for i = 1, math.min(this.freeze_max_targets, #targets) do
+				local target = targets[i]
+				local m = E:create_entity(this.freeze_mod)
+
+				m.modifier.source_id = this.id
+				m.modifier.target_id = target.id
+				simulation:queue_insert_entity(m)
+				SU.insert_sprite(store, this.freeze_fx, target.pos)
+			end
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_apex_stalker = {}
+
+function scripts.enemy_apex_stalker.update(this, store)
+	local killed = this.track_kills.killed
+	local invalid_damage = bor(DAMAGE_EAT, DAMAGE_NO_SPAWNS, DAMAGE_DISINTEGRATE)
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false)
+			coroutine.yield()
+		end
+
+		while #killed > 0 and not this.health.dead do
+			local target = store.entities[table.remove(killed)]
+
+			if target and not target.hero and not target.reinforcement and band(target.health.last_damage_types, invalid_damage) == 0 then
+				U.heal(this, this.heal_on_kill)
+			end
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_charge_kr4 = {}
+
+function scripts.enemy_charge_kr4.update(this, store)
+	local a = this.timed_actions.list[1]
+	local np = this.nav_path
+	a.ts = store.tick_ts - a.cooldown
+
+	local function ready()
+		return enemy_ready_to_magic_attack(this, store, a) and #this.enemy.blockers == 0 and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif ready() then
+			a.ts = store.tick_ts
+
+			if a.animation_in then
+				U.bans_add(this.vis, F_BLOCK)
+				local an, af = U.animation_name_facing_point(this, a.animation_in, this.motion.dest)
+				U.y_animation_play_default(this, an, af, store.tick_ts)
+				U.flags_add(this.vis, F_FLYING)
+			elseif a.ignore_block then
+				U.bans_add(this.vis, F_BLOCK)
+				S:queue(a.sound)
+			end
+
+			U.speed_mul_self(this, a.speed_factor)
+			local until_ts = store.tick_ts + a.duration
+			local hit_ts = store.tick_ts
+
+			while not this.health.dead and not this.unit.is_stunned and #this.enemy.blockers == 0 and store.tick_ts < until_ts do
+				if a.tick_time and store.tick_ts >= hit_ts then
+					hit_ts = store.tick_ts + a.tick_time
+					local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, a.damage_radius, F_AREA, F_FLYING)
+
+					if targets then
+						for i = 1, math.min(#targets, a.max_count) do
+							local damage = this.unit.damage_factor * math.random(a.damage_min, a.damage_max)
+
+							queue_damage(store, E.assign_damage(a.damage_type, damage, this.id, targets[i].id))
+						end
+					end
+				end
+
+				SU.y_enemy_walk_step(store, this, a.animation)
+			end
+
+			U.speed_div_self(this, a.speed_factor)
+
+			if a.animation_out then
+				U.flags_remove(this.vis, F_FLYING)
+				U.bans_remove(this.vis, F_BLOCK)
+
+				if this.health.dead then
+					this.unit.death_animation = a.death_animation
+				elseif not this.unit.is_stunned then
+					local an, af = U.animation_name_facing_point(this, a.animation_out, this.motion.dest)
+					U.y_animation_play_default(this, an, af, store.tick_ts)
+				end
+			elseif a.ignore_block then
+				U.bans_remove(this.vis, F_BLOCK)
+				S:queue(a.sound_end)
+			end
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, ready)
+			coroutine.yield()
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_northern_caster = {}
+
+function scripts.enemy_northern_caster.update(this, store)
+	local a = this.timed_attacks.list[1]
+	local ranged = this.ranged and this.ranged.attacks[1]
+	local invalid_death = bor(DAMAGE_EXPLOSION, DAMAGE_FX_EXPLODE, DAMAGE_DISINTEGRATE, DAMAGE_EAT, DAMAGE_INSTAKILL, DAMAGE_NO_SPAWNS)
+	a.ts = store.tick_ts - a.cooldown
+
+	local function interrupted()
+		return this.health.dead or this.unit.is_stunned
+	end
+
+	local function cast()
+		if interrupted() or not enemy_ready_to_magic_attack(this, store, a) then
+			return false
+		end
+
+		if ranged and ranged.hold_advance and U.has_soldier_in_range(store.soldiers, this.pos, ranged.min_range, ranged.max_range, ranged.vis_flags, ranged.vis_bans) then
+			a.ts = store.tick_ts - a.cooldown + 0.2
+
+			return false
+		end
+
+		local targets
+		if a.type == "mod" then
+			local towers = U.find_towers_in_range(store.towers, this.pos, a, function(tower)
+				return not tower.tower_holder and not tower.tower.destroy
+			end)
+			if towers then
+				targets = {towers[1]}
+			end
+		elseif a.allowed_templates then
+			targets = {}
+			for _, e in pairs(store.enemies) do
+				if a.allowed_templates[e.template_name] and e.health.dead and not e.pending_removal and not e.unit.hide_after_death and not e.unit.hide_during_death and band(e.health.last_damage_types, invalid_death) == 0 and U.is_inside_ellipse(e.pos, this.pos, a.max_range) then
+					targets[#targets + 1] = e
+					if #targets == a.max_targets then
+						break
+					end
+				end
+			end
+		else
+			targets = {this}
+		end
+
+		if not targets or #targets == 0 then
+			a.ts = store.tick_ts - a.cooldown + 0.2
+			return false
+		end
+
+		a.ts = store.tick_ts
+		local an, af = U.animation_name_facing_point(this, a.animation, targets[1] == this and this.motion.dest or targets[1].pos)
+		U.animation_start_default(this, an, af, store.tick_ts, false)
+		S:queue(a.sound)
+		if U.y_wait_conditional(store, a.cast_time, interrupted) then
+			return true
+		end
+
+		for _, target in ipairs(targets) do
+			if store.entities[target.id] and not target.pending_removal then
+				if a.type == "mod" then
+					local m = E:create_entity(a.mod)
+
+					m.modifier.source_id = this.id
+					m.modifier.target_id = target.id
+					simulation:queue_insert_entity(m)
+					SU.insert_sprite(store, a.fx, this.pos, af)
+				else
+					local e = E:create_entity(a.entity)
+					local np = target.nav_path
+
+					e.nav_path.pi = np.pi
+					e.nav_path.spi = np.spi
+					e.nav_path.dir = np.dir
+					e.nav_path.ni = km.clamp(1, #P.paths[np.pi][np.spi], np.ni + np.dir * a.node_offset)
+					e.pos = P:node_pos(np.pi, np.spi, e.nav_path.ni)
+					simulation:queue_insert_entity(e)
+
+					if a.allowed_templates then
+						simulation:queue_remove_entity(target)
+					end
+				end
+			end
+		end
+
+		while not interrupted() and not U.animation_finished_default(this) do
+			coroutine.yield()
+		end
+
+		return true
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, cast, cast)
+			coroutine.yield()
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.mod_svell_druid_tower_frost = {}
+
+function scripts.mod_svell_druid_tower_frost.insert(this, store)
+	local target = store.entities[this.modifier.target_id]
+
+	if not target or target.tower_holder or target.tower.destroy or target.tower.blocked then
+		return false
+	end
+
+	this.pos.x, this.pos.y = target.pos.x, target.pos.y + this.y_offset
+	SU.tower_block_inc(target)
+	SU.ui_click_proxy_add(target, this)
+
+	return true
+end
+
+function scripts.mod_svell_druid_tower_frost.remove(this, store)
+	local target = store.entities[this.modifier.target_id]
+
+	if target then
+		SU.ui_click_proxy_remove(target, this)
+		SU.tower_block_dec(target)
+	end
+
+	return true
+end
+
+function scripts.mod_svell_druid_tower_frost.update(this, store)
+	local m = this.modifier
+	local target = store.entities[m.target_id]
+
+	local function interrupted()
+		return this.remove or not store.entities[m.target_id]
+	end
+
+	U.animation_start_default(this, "start", nil, store.tick_ts, false)
+	if not U.y_wait_conditional(store, this.unblock_delay, interrupted) then
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		m.ts = store.tick_ts
+		local clicks = 0
+
+		while not interrupted() and clicks < this.required_clicks and store.tick_ts - m.ts < m.duration do
+			this.pos.x, this.pos.y = target.pos.x, target.pos.y + this.y_offset
+
+			if this.ui.clicked then
+				this.ui.clicked = nil
+				clicks = clicks + 1
+				SU.insert_sprite(store, this.tap_fx, this.pos)
+			end
+
+			coroutine.yield()
+		end
+		if not interrupted() then
+			U.y_animation_play_default(this, "end", nil, store.tick_ts)
+		end
+	end
+
+	simulation:queue_remove_entity(this)
+end
+
+scripts.enemy_tower_shield_knight = {}
+
+function scripts.enemy_tower_shield_knight.update(this, store)
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			local cont, blocker = SU.y_enemy_walk_until_blocked_off__ignore_soldiers__func__ranged(store, this)
+
+			if cont and blocker then
+				SU.armor_inc_self(this, -this.shield_armor)
+
+				if SU.y_wait_for_blocker(store, this, blocker) then
+					while SU.can_melee_blocker(store, this, blocker) do
+						if not SU.y_enemy_melee_attacks(store, this, blocker) then
+							break
+						end
+
+						coroutine.yield()
+					end
+				end
+
+				SU.armor_inc_self(this, this.shield_armor)
+			end
+
+			coroutine.yield()
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_griffin_bombardier = {}
+
+function scripts.enemy_griffin_bombardier.update(this, store)
+	local a = this.ranged.attacks[1]
+	local rider = this.render.sprites[2]
+
+	local function interrupted()
+		return this.health.dead or this.unit.is_stunned
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			local target
+
+			if enemy_ready_to_magic_attack(this, store, a) and P:is_node_valid(this.nav_path.pi, this.nav_path.ni) then
+				target = U.find_nearest_soldier(store.soldiers, this.pos, a.min_range, a.max_range, a.vis_flags, a.vis_bans)
+			end
+
+			if target then
+				a.ts = store.tick_ts
+				local an, af = U.animation_name_facing_point(this, a.animation, target.pos, 2)
+
+				U.animation_start_default(this, "idle", af, store.tick_ts, true)
+				U.animation_start_specific(this, an, af, store.tick_ts, false, 2)
+				rider.offset.x, rider.offset.y = -5, 70
+
+				if not U.y_wait_conditional(store, a.shoot_time, interrupted) then
+					local b = E:create_entity(a.bullet)
+					local offset = a.bullet_start_offset[1]
+
+					b.pos = v(this.pos.x + (af and -1 or 1) * offset.x, this.pos.y + offset.y)
+					b.bullet.from = V.vclone(b.pos)
+					b.bullet.to = V.vclone(target.pos)
+					b.bullet.source_id = this.id
+					b.bullet.target_id = target.id
+					b.bullet.damage_factor = this.unit.damage_factor
+					simulation:queue_insert_entity(b)
+
+					while not interrupted() and not U.animation_finished(this, 2) do
+						coroutine.yield()
+					end
+				end
+			else
+				SU.y_enemy_walk_step_default(store, this)
+
+				if rider.name == "walkUp" then
+					rider.offset.x, rider.offset.y = 0, 78
+				elseif rider.name == "walkDown" then
+					rider.offset.x, rider.offset.y = 0, 77
+				else
+					rider.offset.x, rider.offset.y = -5, 70
+				end
+			end
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+local function spawn_linirea_reinforcements(this, a)
+	local np = this.nav_path
+
+	for i = 1, a.count do
+		local e = E:create_entity(a.entity)
+
+		e.nav_path.pi = np.pi
+		e.nav_path.spi = np.spi
+		e.nav_path.dir = np.dir
+		e.nav_path.ni = km.clamp(1, #P.paths[np.pi][np.spi], np.ni - np.dir * i * a.node_gap)
+		e.pos = P:node_pos(np.pi, np.spi, e.nav_path.ni)
+		e.enemy.gold = 0
+		simulation:queue_insert_entity(e)
+	end
+end
+
+scripts.enemy_war_wagon = {}
+
+function scripts.enemy_war_wagon.update(this, store)
+	local a = this.timed_attacks.list[1]
+	local np = this.nav_path
+	a.ts = store.tick_ts - a.cooldown
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			if enemy_ready_to_magic_attack(this, store, a) and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit then
+				a.ts = store.tick_ts
+				spawn_linirea_reinforcements(this, a)
+				SU.insert_sprite(store, a.fx, this.pos, this.render.sprites[1].flip_x)
+			end
+
+			SU.y_enemy_walk_step_default(store, this)
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_linirea_caster = {}
+
+function scripts.enemy_linirea_caster.update(this, store)
+	local a = this.timed_attacks.list[1]
+	local np = this.nav_path
+
+	if this.render.sprites[1].name == "toSayayin" then
+		S:queue(a.sound)
+		U.y_animation_play_default(this, "toSayayin", this.motion.dest.x < this.pos.x, store.tick_ts)
+	end
+
+	a.ts = store.tick_ts - a.cooldown
+
+	local function interrupted()
+		return this.health.dead or this.unit.is_stunned
+	end
+
+	local function can_teleport(e)
+		return e ~= this and not a.excluded_templates[e.template_name] and (not e.arcane_teleport_ts or store.tick_ts - e.arcane_teleport_ts >= a.cooldown)
+	end
+
+	local function cast()
+		if interrupted() or not enemy_ready_to_magic_attack(this, store, a) or a.nodes_limit and P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= a.nodes_limit then
+			return false
+		end
+
+		local targets
+		if a.type == "mod" then
+			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, can_teleport)
+		elseif a.heal_factor then
+			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, function(e)
+				return e ~= this and e.health.hp < e.health.hp_max
+			end)
+		elseif a.target_template then
+			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, function(e)
+				return e.template_name == a.target_template
+			end)
+		elseif a.count then
+			targets = {this}
+		else
+			local target = U.find_nearest_soldier(store.soldiers, this.pos, a.min_range or 0, a.max_range, a.vis_flags, a.vis_bans)
+
+			if target then
+				targets = {target}
+			end
+		end
+
+		if not targets or #targets < (a.min_targets or 1) then
+			a.ts = store.tick_ts - a.cooldown + 0.2
+			return false
+		end
+
+		a.ts = store.tick_ts
+
+		if a.type == "bullet" then
+			SU.y_enemy_do_ranged_attack(store, this, targets[1], a)
+
+			return true
+		end
+
+		local an, af = U.animation_name_facing_point(this, a.animation, targets[1] == this and this.motion.dest or targets[1].pos)
+
+		U.animation_start_default(this, an, af, store.tick_ts, false)
+		S:queue(a.sound)
+
+		if U.y_wait_conditional(store, a.cast_time, interrupted) then
+			return true
+		end
+
+		S:queue(a.sound_hit)
+
+		for i = 1, math.min(a.max_targets or 1, #targets) do
+			local target = targets[i]
+
+			if store.entities[target.id] and not target.health.dead and not target.pending_removal then
+				if a.type == "mod" then
+					if can_teleport(target) then
+						local m = E:create_entity(a.mod)
+
+						target.arcane_teleport_ts = store.tick_ts
+						m.modifier.source_id = this.id
+						m.modifier.target_id = target.id
+						simulation:queue_insert_entity(m)
+					end
+				elseif a.heal_factor then
+					U.heal(target, target.health.hp_max * a.heal_factor)
+					SU.insert_sprite(store, a.fx, target.pos)
+				elseif a.target_template then
+					local e = E:create_entity(a.entity)
+					local path = target.nav_path
+
+					e.pos = V.vclone(target.pos)
+					e.nav_path.pi, e.nav_path.spi, e.nav_path.ni, e.nav_path.dir = path.pi, path.spi, path.ni, path.dir
+					U.unblock_all(store, target)
+					simulation:queue_remove_entity(target)
+					simulation:queue_insert_entity(e)
+				elseif a.count then
+					spawn_linirea_reinforcements(this, a)
+				else
+					local node = P:nearest_nodes(target.pos.x, target.pos.y, nil, nil, true)[1]
+
+					if node then
+						local e = E:create_entity(a.entity)
+
+						e.pos = V.vclone(target.pos)
+						e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = node[1], node[2], node[3]
+						simulation:queue_insert_entity(e)
+					end
+
+					queue_damage(store, E.assign_damage(a.damage_type, target.health.hp + target.health.hp_max, this.id, target.id))
+				end
+			end
+		end
+
+		while not interrupted() and not U.animation_finished_default(this) do
+			coroutine.yield()
+		end
+
+		return true
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, cast, cast)
+			coroutine.yield()
+		end
+	end
+
+	SU.y_enemy_death(store, this)
+end
+
 return scripts
