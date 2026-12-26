@@ -1,1 +1,1 @@
-return {{date="2026-12-26",author="CrazySpottedDove",message="feat: 复刻kr4第8关"},{date="2026-12-26",author="CrazySpottedDove",message="fix: 修正坐标显示的图层"}}
+return {{date="2026-12-26",author="CrazySpottedDove",message="feat: 复刻kr4第8关"},{date="2026-12-26",author="CrazySpottedDove",message="fix: 修正坐标显示的图层"},{date="2026-12-26",author="CrazySpottedDove",message="feat: 复刻kr4第9关"}}
