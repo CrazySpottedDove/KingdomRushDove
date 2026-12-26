@@ -11,4 +11,8 @@ return {{
 	date = "2026-12-26",
 	author = "CrazySpottedDove",
 	message = "feat: 复刻kr4第9关"
+}, {
+	date = "2026-12-27",
+	author = "CrazySpottedDove",
+	message = "feat: 复刻kr4第10关"
 }}

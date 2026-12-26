@@ -210,6 +210,13 @@ return {
 		stream = true,
 		source_group = "MUSIC"
 	},
+	stage_kr4_010_weapon_release = {
+		files = {"kr4_arrow_release_1.ogg", "kr4_arrow_release_2.ogg"},
+		gain = 0.55,
+		loop = false,
+		mode = "random",
+		source_group = "BULLETS"
+	},
 	stage_kr4_010_holdthedoor_doorbreak = {
 		files = {"kr4_level9_holdthedoor_doorbreak.ogg"},
 		gain = 1,
@@ -256,12 +263,6 @@ return {
 	},
 	stage_kr4_009_vikingship_oar = {
 		files = {"kr4_level8_vikingship_oar.ogg"},
-		gain = 1,
-		loop = false,
-		source_group = "SPECIALS"
-	},
-	stage_kr4_009_vikingship_retreat = {
-		files = {"kr4_level8_vikingship_retreat.ogg"},
 		gain = 1,
 		loop = false,
 		source_group = "SPECIALS"

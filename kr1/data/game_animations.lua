@@ -3240,10 +3240,30 @@ return {
 		from = 1,
 		to = 1
 	},
+	stage_kr4_010_viking_boss_walk = {
+		prefix = "viking_boss",
+		from = 2,
+		to = 9
+	},
 	stage_kr4_010_viking_boss_attack = {
 		prefix = "viking_boss",
 		from = 46,
 		to = 93
+	},
+	stage_kr4_010_viking_boss_climb = {
+		prefix = "viking_boss",
+		from = 162,
+		to = 177
+	},
+	stage_kr4_010_viking_boss_stairs_run = {
+		prefix = "viking_boss_stairs",
+		from = 1,
+		to = 11
+	},
+	stage_kr4_010_viking_boss_stairs_idle = {
+		prefix = "viking_boss_stairs",
+		from = 12,
+		to = 12
 	},
 	stage_kr4_010_viking_boss_axe_decal_run = {
 		prefix = "viking_boss_axe_decal",

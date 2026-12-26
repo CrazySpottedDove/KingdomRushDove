@@ -188,6 +188,7 @@ return {
 		sounds = {
 			"MusicBattlePrep_kr4_010",
 			"MusicBattle_kr4_010",
+			"stage_kr4_010_weapon_release",
 			"stage_kr4_010_holdthedoor_doorbreak",
 			"stage_kr4_010_holdthedoor_doorhit",
 			"stage_kr4_010_holdthedoor_doorfall",
@@ -212,7 +213,6 @@ return {
 			"MusicBattle_kr4_009",
 			"stage_kr4_009_vikingship_dooropens",
 			"stage_kr4_009_vikingship_oar",
-			"stage_kr4_009_vikingship_retreat",
 			"stage_kr4_009_vikingship_strand",
 			"stage_kr4_009_seal",
 			"stage_kr4_009_penguin",
