@@ -17316,15 +17316,14 @@ tt.ui.can_click = true
 tt.ui.can_select = nil
 tt.ui.click_rect = r(-42, -24, 84, 86)
 tt.tap_fx = "fx_svell_druid_tower_frost_tap"
-tt.render.sprites[1].prefix = "svell_druid_tower_frost_layer1"
-tt.render.sprites[1].name = "start"
-tt.render.sprites[1].anchor = v(0.5, 0.35)
-tt.render.sprites[1].z = Z_EFFECTS
 tt.render.sprites[2] = CC("sprite")
-tt.render.sprites[2].prefix = "svell_druid_tower_frost_layer2"
-tt.render.sprites[2].name = "start"
-tt.render.sprites[2].anchor = v(0.5, 0.35)
-tt.render.sprites[2].z = Z_EFFECTS + 1
+tt.render.sprites[3] = CC("sprite")
+for i, sprite in ipairs(tt.render.sprites) do
+	sprite.prefix = "svell_druid_tower_frost_layer" .. i
+	sprite.name = "start"
+	sprite.anchor = v(0.5, 0.35)
+	sprite.z = Z_EFFECTS + i - 1
+end
 
 tt = RT("fx_svell_druid_tower_frost_tap", "fx")
 tt.render.sprites[1].name = "svell_druid_tower_frost_tap_effect_run"

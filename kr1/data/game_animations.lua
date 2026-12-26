@@ -3970,6 +3970,11 @@ return {
 		from = 2,
 		to = 33
 	},
+	stage_kr4_011_bone_2_idle = {
+		prefix = "stage_kr4_011_Stage_10_boneheart_bone_2",
+		from = 1,
+		to = 1
+	},
 	stage_kr4_011_bone_2_run = {
 		prefix = "stage_kr4_011_Stage_10_boneheart_bone_2",
 		from = 36,
@@ -4593,21 +4598,21 @@ return {
 		from = 19,
 		layer_from = 1,
 		layer_prefix = "svell_druid_tower_frost_layer%i",
-		layer_to = 2,
+		layer_to = 3,
 		to = 45
 	},
 	svell_druid_tower_frost_layerX_idle = {
 		from = 16,
 		layer_from = 1,
 		layer_prefix = "svell_druid_tower_frost_layer%i",
-		layer_to = 2,
+		layer_to = 3,
 		to = 18
 	},
 	svell_druid_tower_frost_layerX_start = {
 		from = 1,
 		layer_from = 1,
 		layer_prefix = "svell_druid_tower_frost_layer%i",
-		layer_to = 2,
+		layer_to = 3,
 		to = 15
 	},
 	svell_druid_tower_frost_tap_effect_run = {

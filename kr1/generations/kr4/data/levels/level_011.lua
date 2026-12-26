@@ -3,6 +3,7 @@ local LU = require("level_utils")
 local simulation = require("simulation")
 
 local level = {
+	bones_collected = 0,
 	init = require("kr1.generations.kr4.frozen_north")
 }
 

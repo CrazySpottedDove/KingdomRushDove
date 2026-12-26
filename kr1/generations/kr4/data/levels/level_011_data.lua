@@ -269,7 +269,7 @@ return {
 			["render.sprites[1].z"] = Z_DECALS
 		},
 		{
-			template = "decal_kr4_011_bone",
+			template = "decal_kr4_011_skull",
 			pos = v(510, 577),
 			["render.sprites[1].z"] = Z_DECALS
 		}
@@ -311,6 +311,7 @@ return {
 	},
 	invalid_path_ranges = {},
 	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	required_exoskeletons = {"stage_kr4_011_boneheart"},
 	required_sounds = {"sounds_stage_kr4_011"},
 	required_textures = {"go_stage_kr4_011", "go_stage_kr4_011_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut"}
 }
