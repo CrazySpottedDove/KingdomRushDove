@@ -52190,7 +52190,7 @@ function scripts.enemy_linirea_caster.update(this, store)
 			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, can_teleport)
 		elseif a.heal_factor then
 			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, function(e)
-				return e ~= this and e.health.hp < e.health.hp_max
+				return e.health.hp < e.health.hp_max
 			end)
 		elseif a.target_template then
 			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, function(e)

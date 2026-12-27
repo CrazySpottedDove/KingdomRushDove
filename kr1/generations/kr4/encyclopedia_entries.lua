@@ -177,7 +177,7 @@ return {
 	{
 		template_name = "enemy_elven_warrior",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0046",
-		portrait = "kr4_encyclopedia_creeps_0046"
+		portrait = "kr4_encyclopedia_creeps_0042"
 	},
 	{
 		template_name = "enemy_musketeer",

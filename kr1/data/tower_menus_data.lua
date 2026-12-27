@@ -1765,7 +1765,7 @@ return {
 	}), tpl.rally}},
 	spider_nest = {{M(tpl.upgrade_power, {
 		action_arg = "spiderlings",
-		image = "kr4_special_icons_0041",
+		image = "kr4_special_icons_0043",
 		place = 6,
 		tt_phrase = _("TOWER_SPIDER_NEST_SPIDERLINGS_BOTTOM_TEXT"),
 		tt_list = {{

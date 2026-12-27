@@ -58,6 +58,71 @@ return {
 		from = 1,
 		to = 1
 	},
+	stage_kr4_014_alleria_call = {
+		prefix = "alleria",
+		from = 183,
+		to = 220
+	},
+	stage_kr4_014_alleria_shootStart = {
+		prefix = "alleria",
+		from = 27,
+		to = 36
+	},
+	stage_kr4_014_alleria_shootEnd = {
+		prefix = "alleria",
+		from = 53,
+		to = 58
+	},
+	stage_kr4_014_alleria_melee2 = {
+		prefix = "alleria",
+		from = 87,
+		to = 116
+	},
+	special_spider_tower_motherspider_spawn = {
+		prefix = "special_spider_tower_motherspider",
+		from = 1,
+		to = 26
+	},
+	special_spider_tower_motherspider_layFrontLeft = {
+		prefix = "special_spider_tower_motherspider",
+		from = 27,
+		to = 52
+	},
+	special_spider_tower_motherspider_layFrontRight = {
+		prefix = "special_spider_tower_motherspider",
+		from = 53,
+		to = 78
+	},
+	special_spider_tower_motherspider_layFront = {
+		prefix = "special_spider_tower_motherspider",
+		from = 79,
+		to = 102
+	},
+	special_spider_tower_motherspider_out = {
+		prefix = "special_spider_tower_motherspider",
+		from = 155,
+		to = 175
+	},
+	special_spider_tower_web_special_in = {
+		prefix = "special_spider_tower_web_special",
+		from = 1,
+		to = 11
+	},
+	special_spider_tower_egg_1_eggIn = {
+		prefix = "special_spider_tower_egg_1",
+		from = 1,
+		to = 8
+	},
+	special_spider_tower_egg_3_eggIn = {
+		prefix = "special_spider_tower_egg_3",
+		from = 1,
+		to = 7
+	},
+	special_spider_tower_egg_5_eggIn = {
+		prefix = "special_spider_tower_egg_5",
+		from = 1,
+		to = 5
+	},
 	stage_kr4_014_alleria_idle = {
 		prefix = "alleria",
 		from = 1,
@@ -92,6 +157,16 @@ return {
 		prefix = "alleria_arrow_decal",
 		from = 1,
 		to = 8
+	},
+	stage_kr4_014_veznan_cage_in = {
+		prefix = "stage_kr4_014_veznan_cage",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_014_veznan_cage_loop = {
+		prefix = "stage_kr4_014_veznan_cage",
+		from = 20,
+		to = 60
 	},
 	stage_kr4_014_alleria_cutscene = {
 		prefix = "alleria",
