@@ -52167,7 +52167,6 @@ function scripts.enemy_linirea_caster.update(this, store)
 	local np = this.nav_path
 
 	if this.render.sprites[1].name == "toSayayin" then
-		S:queue(a.sound)
 		U.y_animation_play_default(this, "toSayayin", this.motion.dest.x < this.pos.x, store.tick_ts)
 	end
 
@@ -52223,7 +52222,7 @@ function scripts.enemy_linirea_caster.update(this, store)
 		local an, af = U.animation_name_facing_point(this, a.animation, targets[1] == this and this.motion.dest or targets[1].pos)
 
 		U.animation_start_default(this, an, af, store.tick_ts, false)
-		S:queue(a.sound)
+		S:queue(a.sound, a.sound_args)
 
 		if U.y_wait_conditional(store, a.cast_time, interrupted) then
 			return true

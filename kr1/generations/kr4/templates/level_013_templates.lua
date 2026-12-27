@@ -76,11 +76,16 @@ local function farm_decal_update(this, store)
 	if this.death_sound then
 		S:queue(this.death_sound)
 	end
-	U.y_animation_play_once_specific_no_flip(this, this.death_animation, store.tick_ts, 1)
 	if this.counts_for_joe then
 		store.level.sheep_kills = store.level.sheep_kills + 1
 	end
-	simulation:queue_remove_entity(this)
+	U.y_animation_play_once_specific_no_flip(this, this.death_animation, store.tick_ts, 1)
+	if this.tween then
+		this.tween.props[1].ts = store.tick_ts
+		this.tween.disabled = false
+	else
+		simulation:queue_remove_entity(this)
+	end
 end
 
 local function farm_decal(name, anchor, rect)
@@ -94,10 +99,17 @@ local function farm_decal(name, anchor, rect)
 	return tt
 end
 
-tt = farm_decal("pumpkin", 0.5, V.r(-12, -11, 24, 22))
+tt = farm_decal("pumpkin", 0.33, V.r(-14, -6, 28, 24))
+E:add_comps(tt, "tween")
+tt.tween.disabled = true
+tt.tween.props[1].keys = {{0, 255}, {0.5, 0}}
 tt.required_clicks = 3
 tt.reactions = {"tap"}
 tt.death_animation = "explode"
+
+tt = E:register_t("decal_kr4_013_pumpkin_small", "decal_kr4_013_pumpkin")
+tt.render.sprites[1].scale = V.v(0.5, 0.5)
+tt.ui.click_rect = V.r(-7, -3, 14, 12)
 
 tt = farm_decal("sheep_big", 0.32, V.r(-18, -8, 36, 32))
 tt.required_clicks = 5
@@ -121,14 +133,23 @@ tt.render.sprites[1].anchor.y = 0.14
 tt.main_script.update = function(this, store)
 	local actions = {"watch", "straw"}
 	local next_idle = store.tick_ts + math.random(20, 40)
-	while store.level.sheep_kills < 5 do
-		if this.ui.clicked or store.tick_ts >= next_idle then
+	local sprite = this.render.sprites[1]
+	local reacted = 0
+	while reacted < 5 do
+		if reacted < store.level.sheep_kills then
+			reacted = reacted + 1
+			U.y_animation_play_once_specific_no_flip(this, "curse", store.tick_ts, 1)
 			this.ui.clicked = nil
-			U.y_animation_play_once_specific_no_flip(this, table.random(actions), store.tick_ts, 1)
-			U.animation_start_default(this, "idleStanding", nil, store.tick_ts, true)
 			next_idle = store.tick_ts + math.random(20, 40)
+		elseif sprite.loop and (this.ui.clicked or store.tick_ts >= next_idle) then
+			this.ui.clicked = nil
+			U.animation_start_once_specific_no_flip(this, table.random(actions), store.tick_ts, 1)
+			next_idle = store.tick_ts + math.random(20, 40)
+		elseif not sprite.loop and U.animation_finished_default(this) then
+			U.animation_start_default(this, "idleStanding", nil, store.tick_ts, true)
+		else
+			coroutine.yield()
 		end
-		coroutine.yield()
 	end
 
 	spawn_enemy("enemy_linirea_joe", this.pos, 1, 75)
