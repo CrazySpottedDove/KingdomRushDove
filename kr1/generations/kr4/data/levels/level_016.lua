@@ -31,6 +31,7 @@ function level:update(store)
 			signal.emit("end-cinematic")
 			signal.emit("show-gui")
 		end
+		signal.emit("wave-notification", "view", "TOWER_ORC_SHAMAN_TOWER_BALLOON")
 		while store.wave_group_number == 0 do
 			coroutine.yield()
 		end

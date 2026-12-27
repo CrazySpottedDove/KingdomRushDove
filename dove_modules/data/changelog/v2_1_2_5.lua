@@ -54,5 +54,10 @@ return {
 		date = "2026-12-27",
 		author = "CrazySpottedDove",
 		message = "feat: 复刻kr4第16,17关"
+	},
+	{
+		date = "2026-12-27",
+		author = "CrazySpottedDove",
+		message = "feat: 设置四代英雄和防御塔的解锁位置"
 	}
 }

@@ -87,6 +87,7 @@ function level:update(store)
 		else
 			U.animation_start_default(magnus, "idle", nil, store.tick_ts, true)
 		end
+		signal.emit("wave-notification", "view", "TOWER_ROTTEN_FOREST_TOWER_WICKED_SISTERS")
 		for _, wave in ipairs({3, 6, 12}) do
 			while store.wave_group_number < wave do
 				coroutine.yield()

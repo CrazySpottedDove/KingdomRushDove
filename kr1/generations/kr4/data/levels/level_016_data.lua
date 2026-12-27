@@ -368,7 +368,7 @@ return {
 		{12, 6, 7, 15}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {},
+	unlock_towers = {"tower_orc_shaman", "tower_balloon"},
 	required_sounds = {"sounds_stage_kr4_016"},
 	required_textures = {"go_stage_kr4_016", "go_stage_kr4_016_decor", "kr4_linirea", "kr4_linirea_lightseeker", "kr4_mercenary_caravan"}
 }

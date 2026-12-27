@@ -101,6 +101,41 @@ return {
 		sub = "TOWER_ARCHERS_SUBTITLE",
 		layout = N_TOWER
 	},
+	TOWER_GRIM_CEMETERY = {
+		always = true,
+		prefix = "TOWER_GRIM_CEMETERY",
+		image = "kr4_encyclopedia_towers_0013",
+		sub = "TOWER_BARRACKS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_TWILIGHT_ELVES_BARRACK = {
+		always = true,
+		prefix = "TOWER_TWILIGHT_ELVES_BARRACK",
+		image = "kr4_encyclopedia_towers_0008",
+		sub = "TOWER_BARRACKS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_ROTTEN_FOREST_TOWER_WICKED_SISTERS = {
+		always = true,
+		prefixes = {"TOWER_ROTTEN_FOREST", "TOWER_WICKED_SISTERS"},
+		images = {"kr4_encyclopedia_towers_0009", "kr4_encyclopedia_towers_0017"},
+		subs = {"TOWER_ENGINEERS_SUBTITLE", "TOWER_MAGES_SUBTITLE"},
+		layout = N_TOWER_2
+	},
+	TOWER_ORC_SHAMAN_TOWER_BALLOON = {
+		always = true,
+		prefixes = {"TOWER_ORC_SHAMAN", "TOWER_BALLOON"},
+		images = {"kr4_encyclopedia_towers_0004", "kr4_encyclopedia_towers_0002"},
+		subs = {"TOWER_MAGES_SUBTITLE", "TOWER_ENGINEERS_SUBTITLE"},
+		layout = N_TOWER_2
+	},
+	TOWER_BLAZING_WATCHER = {
+		always = true,
+		prefix = "TOWER_BLAZING_WATCHER",
+		image = "kr4_encyclopedia_towers_0014",
+		sub = "TOWER_MAGES_SUBTITLE",
+		layout = N_TOWER
+	},
 	enemy_northern_wildling = {
 		icon = "kr4_alert_creep_notxt_0014",
 		layout = N_ENEMY

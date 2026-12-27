@@ -24,6 +24,7 @@
 package.path = './?.lua;./?/init.lua;./kr1/?.lua;./kr1/?/init.lua;./all/?.lua;./all/?/init.lua;./lib/?.lua;' .. './kr1-desktop/?.lua;./all-desktop/?.lua;./_assets/?.lua;./_assets/kr1-desktop/?.lua;' .. package.path
 
 -- ── 加载实体库（love 打桩见 scripts/ci/love_stub.lua）──
+V = require('lib.klua.vector')
 local E = require('scripts.ci.love_stub').load_entity_db()
 require('kr1.generations.kr6.templates.level_023_templates')
 

@@ -403,7 +403,7 @@ return {
 		{3, nil, 9, 4},
 		{nil, 5, 6, 1}
 	},
-	unlock_towers = {},
+	unlock_towers = {"tower_grim_cemetery"},
 	required_sounds = {"sounds_stage_kr4_013"},
 	required_textures = {"go_stage_kr4_013", "go_stage_kr4_013_decor", "kr4_linirea", "kr4_farmers"}
 }

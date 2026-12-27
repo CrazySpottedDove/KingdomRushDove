@@ -268,7 +268,7 @@ return {
 		{nil, 12, 9, 10}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {},
+	unlock_towers = {"tower_bone_flingers"},
 	required_exoskeletons = {"kr4_012_jokull", "kr4_012_cannon_explosion"},
 	required_sounds = {"sounds_stage_kr4_012"},
 	required_textures = {"go_stage_kr4_012", "go_stage_kr4_012_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut", "kr4_frozen_north_viking_boss"}

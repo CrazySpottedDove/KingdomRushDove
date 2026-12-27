@@ -446,7 +446,6 @@ tt.health.hp_max = 9999
 tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.health_bar.offset = v(0, 112)
 tt.render.sprites[1].anchor.y = 0.228
-tt.render.sprites[1].z = Z_OBJECTS + 1
 tt.knockback = 0
 tt.main_script.update = function(this, store)
 	while not store.level.finished do

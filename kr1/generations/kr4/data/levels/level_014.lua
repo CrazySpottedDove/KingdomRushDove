@@ -78,6 +78,7 @@ function level:update(store)
 			signal.emit("show-gui")
 		end
 
+		signal.emit("wave-notification", "view", "TOWER_TWILIGHT_ELVES_BARRACK")
 		local wave, started = 0, 0
 		for _, event in ipairs(incursions) do
 			while true do

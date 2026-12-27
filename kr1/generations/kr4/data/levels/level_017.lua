@@ -355,6 +355,7 @@ function level:update(store)
 		signal.emit("end-cinematic")
 		signal.emit("show-gui")
 	end
+	signal.emit("wave-notification", "view", "TOWER_BLAZING_WATCHER")
 	self.transition = false
 	start_spell(store, mage)
 	while not self.demon do
