@@ -484,5 +484,5 @@ return {
 	unlock_towers = {},
 	required_sounds = {"sounds_stage_kr4_017"},
 	required_textures = {"go_stage_kr4_017", "go_stage_kr4_017_decor", "kr4_linirea", "kr4_linirea_castle"},
-	required_exoskeletons = {"imperial_guard"}
+	required_exoskeletons = {"imperial_guard", "kr4_017_demon", "kr4_017_door", "kr4_017_hit", "kr4_017_tap", "kr4_017_tar"}
 }

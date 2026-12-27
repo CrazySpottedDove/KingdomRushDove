@@ -1866,15 +1866,6 @@ return {
 					{
 						interval = 0,
 						max_same = 0,
-						fixed_sub_path = 0,
-						creep = "enemy_mega_knight",
-						path = 3,
-						interval_next = 0,
-						max = 1
-					},
-					{
-						interval = 0,
-						max_same = 0,
 						fixed_sub_path = 1,
 						creep = "enemy_tower_shield_knight",
 						path = 2,

@@ -16023,7 +16023,7 @@ function scripts.enemy_lightseeker_kr4_016.update(this, store)
 	local function ready()
 		local wave = this.reinforcements[wave_index]
 		local threshold = heal.thresholds[heal_index]
-		return wave and this.nav_path.ni >= wave[1] or threshold and store.tick_ts >= heal_ts and this.health.hp <= this.health.hp_max * threshold[1] or store.tick_ts >= buff_ts
+		return wave and this.nav_path.ni >= wave[1] + 26 or threshold and store.tick_ts >= heal_ts and this.health.hp <= this.health.hp_max * threshold[1] or store.tick_ts >= buff_ts
 	end
 
 	while not this.health.dead do
@@ -16031,7 +16031,7 @@ function scripts.enemy_lightseeker_kr4_016.update(this, store)
 		local threshold = heal.thresholds[heal_index]
 		if this.unit.is_stunned then
 			SU.y_enemy_stun(store, this)
-		elseif wave and this.nav_path.ni >= wave[1] then
+		elseif wave and this.nav_path.ni >= wave[1] + 26 then
 			local controller = E:create_entity("controller_kr4_016_reinforcements")
 			controller.group = wave[2]
 			controller.boss_id = this.id
@@ -16047,20 +16047,23 @@ function scripts.enemy_lightseeker_kr4_016.update(this, store)
 			end
 		elseif store.tick_ts >= buff_ts then
 			local targets = U.find_enemies_in_range(store, this.pos, 0, spell.range, F_MOD, 0, function(e)
-				return e.id ~= this.id and not spell.excluded[e.template_name] and not U.has_modifier(store, e, spell.mod)
+				return e.id ~= this.id and not U.has_modifier(store, e, spell.mod)
 			end)
 			if targets and #targets >= spell.min_targets then
 				buff_ts = store.tick_ts + spell.cooldown
 				S:queue(spell.sound)
 				U.animation_start_default(this, "buff", nil, store.tick_ts, false)
 				if not SU.y_enemy_wait(store, this, spell.cast_time) then
-					for i = 1, math.min(#targets, math.random(spell.min_targets, spell.max_targets)) do
-						local shield = E:create_entity(spell.mod)
-						shield.modifier.source_id = this.id
-						shield.modifier.target_id = targets[i].id
-						simulation:queue_insert_entity(shield)
+					for i = 1, math.min(#targets, spell.max_targets) do
+						local mod = E:create_entity(spell.mod)
+						mod.modifier.source_id = this.id
+						mod.modifier.target_id = targets[i].id
+						simulation:queue_insert_entity(mod)
 					end
-					SU.y_enemy_animation_wait(this)
+					if not SU.y_enemy_wait(store, this, 1.4 - spell.cast_time) then
+						SU.insert_sprite(store, "decal_kr4_016_courage", this.pos)
+						SU.y_enemy_animation_wait(this)
+					end
 				end
 			else
 				buff_ts = store.tick_ts + 0.25
@@ -16069,7 +16072,10 @@ function scripts.enemy_lightseeker_kr4_016.update(this, store)
 			coroutine.yield()
 		end
 	end
-	SU.y_enemy_death(store, this)
+	this.health_bar.hidden = true
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	U.animation_start_default(this, "idleDefeat", nil, store.tick_ts, true)
+	this.defeated = true
 end
 
 return scripts

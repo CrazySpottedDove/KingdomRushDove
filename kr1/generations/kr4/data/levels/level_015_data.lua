@@ -32,28 +32,28 @@ return {
 			["tower.holder_id"] = "2"
 		},
 		{
-			template = "tower_holder_kr4_granite",
+			template = "tower_holder_kr4_linirea",
 			pos = v(476, 262),
 			["tower.default_rally_pos"] = v(510, 195),
 			["ui.nav_mesh_id"] = "3",
 			["tower.holder_id"] = "3"
 		},
 		{
-			template = "tower_holder_kr4_granite",
+			template = "tower_holder_kr4_linirea",
 			pos = v(312, 407),
 			["tower.default_rally_pos"] = v(206, 413),
 			["ui.nav_mesh_id"] = "4",
 			["tower.holder_id"] = "4"
 		},
 		{
-			template = "tower_holder_kr4_granite",
+			template = "tower_holder_kr4_linirea",
 			pos = v(656, 301),
 			["tower.default_rally_pos"] = v(689, 236),
 			["ui.nav_mesh_id"] = "5",
 			["tower.holder_id"] = "5"
 		},
 		{
-			template = "tower_holder_kr4_granite",
+			template = "tower_holder_kr4_linirea",
 			pos = v(586, 478),
 			["tower.default_rally_pos"] = v(609, 556),
 			["ui.nav_mesh_id"] = "6",
@@ -200,6 +200,7 @@ return {
 		{
 			template = "decal_kr4_015_light",
 			pos = v(164, 611),
+			["render.sprites[1].anchor.y"] = 0.166,
 			["render.sprites[1].z"] = Z_OBJECTS
 		},
 		{

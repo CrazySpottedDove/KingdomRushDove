@@ -1,4 +1,859 @@
 return {
+	stage_kr4_015_veznan_cage_in = {
+		prefix = "stage_kr4_015_veznan_cage",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_015_veznan_cage_loop = {
+		prefix = "stage_kr4_015_veznan_cage",
+		from = 20,
+		to = 60
+	},
+	stage_kr4_016_lightseeker_attack2 = {
+		prefix = "lightseeker",
+		from = 62,
+		to = 85
+	},
+	stage_kr4_016_lightseeker_spawnWalk = {
+		prefix = "lightseeker",
+		from = 267,
+		to = 278
+	},
+	stage_kr4_016_lightseeker_spawnEnd = {
+		prefix = "lightseeker",
+		from = 279,
+		to = 424
+	},
+	stage_kr4_016_lightseeker_idleDefeat = {
+		prefix = "lightseeker",
+		from = 475,
+		to = 475
+	},
+	stage_kr4_016_lightseeker_waiter_in = {
+		prefix = "lightseeker_waiter",
+		from = 1,
+		to = 113
+	},
+	stage_kr4_016_lightseeker_waiter_serve = {
+		prefix = "lightseeker_waiter",
+		from = 114,
+		to = 149
+	},
+	stage_kr4_016_lightseeker_waiter_out = {
+		prefix = "lightseeker_waiter",
+		from = 149,
+		to = 257
+	},
+	stage_kr4_016_lightseeker_dummy_walk = {
+		prefix = "lightseeker_dummy",
+		from = 1,
+		to = 16
+	},
+	stage_kr4_016_lightseeker_dummy_walkDown = {
+		prefix = "lightseeker_dummy",
+		from = 17,
+		to = 32
+	},
+	stage_kr4_016_lightseeker_dummy_climbDown = {
+		prefix = "lightseeker_dummy",
+		from = 33,
+		to = 116
+	},
+	stage_kr4_016_lightseeker_chair_idleEmptyGlass = {
+		prefix = "lightseeker_chair",
+		from = 2,
+		to = 2
+	},
+	stage_kr4_016_lightseeker_chair_idleEmpty = {
+		prefix = "lightseeker_chair",
+		from = 3,
+		to = 3
+	},
+	stage_kr4_016_lightseeker_chair_idleOut = {
+		prefix = "lightseeker_chair",
+		from = 4,
+		to = 4
+	},
+	stage_kr4_016_stage15_modos_flag_run = {
+		prefix = "stage_kr4_016_stage15_modos_flag",
+		from = 1,
+		to = 18
+	},
+	stage_kr4_016_stage15_modos_tower_party_chair = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_016_stage15_modos_tower_party_chori = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 2,
+		to = 2
+	},
+	stage_kr4_016_stage15_modos_tower_party_choriSmoke = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 3,
+		to = 29
+	},
+	stage_kr4_016_stage15_modos_tower_party_idle = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 30,
+		to = 30
+	},
+	stage_kr4_016_stage15_modos_tower_party_mozo = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 31,
+		to = 70
+	},
+	stage_kr4_016_stage15_modos_tower_party_dance1 = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 71,
+		to = 82
+	},
+	stage_kr4_016_stage15_modos_tower_party_dance2 = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 83,
+		to = 106
+	},
+	stage_kr4_016_stage15_modos_tower_party_dance3 = {
+		prefix = "stage_kr4_016_stage15_modos_tower_party",
+		from = 107,
+		to = 127
+	},
+	stage_kr4_016_stage15_tower_flag_run = {
+		prefix = "stage_kr4_016_stage15_tower_flag",
+		from = 1,
+		to = 22
+	},
+	stage_kr4_016_veznan_cage_in = {
+		prefix = "stage_kr4_016_veznan_cage",
+		from = 1,
+		to = 19
+	},
+	stage_kr4_016_veznan_cage_loop = {
+		prefix = "stage_kr4_016_veznan_cage",
+		from = 20,
+		to = 60
+	},
+	stage_kr4_016_paladin_modifier_decal_run = {
+		prefix = "paladin_modifier_decal",
+		from = 1,
+		to = 20
+	},
+	stage_kr4_016_paladin_modifier_effect_run = {
+		prefix = "paladin_modifier_effect",
+		from = 1,
+		to = 20
+	},
+	stage_kr4_017_denas_idle = {
+		prefix = "denas",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_denas_walk = {
+		prefix = "denas",
+		from = 2,
+		to = 8
+	},
+	stage_kr4_017_denas_taunt = {
+		prefix = "denas",
+		from = 9,
+		to = 22
+	},
+	stage_kr4_017_denas_drink = {
+		prefix = "denas",
+		from = 23,
+		to = 69
+	},
+	stage_kr4_017_veznan_layer1_idle = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_veznan_layer2_idle = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_veznan_layer3_idle = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_veznan_layer4_idle = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_veznan_layer5_idle = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_veznan_layer1_charingGreenIdle = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 2,
+		to = 15
+	},
+	stage_kr4_017_veznan_layer2_charingGreenIdle = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 2,
+		to = 15
+	},
+	stage_kr4_017_veznan_layer3_charingGreenIdle = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 2,
+		to = 15
+	},
+	stage_kr4_017_veznan_layer4_charingGreenIdle = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 2,
+		to = 15
+	},
+	stage_kr4_017_veznan_layer5_charingGreenIdle = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 2,
+		to = 15
+	},
+	stage_kr4_017_veznan_layer1_loopIn = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 16,
+		to = 27
+	},
+	stage_kr4_017_veznan_layer2_loopIn = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 16,
+		to = 27
+	},
+	stage_kr4_017_veznan_layer3_loopIn = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 16,
+		to = 27
+	},
+	stage_kr4_017_veznan_layer4_loopIn = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 16,
+		to = 27
+	},
+	stage_kr4_017_veznan_layer5_loopIn = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 16,
+		to = 27
+	},
+	stage_kr4_017_veznan_layer1_loop = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 28,
+		to = 41
+	},
+	stage_kr4_017_veznan_layer2_loop = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 28,
+		to = 41
+	},
+	stage_kr4_017_veznan_layer3_loop = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 28,
+		to = 41
+	},
+	stage_kr4_017_veznan_layer4_loop = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 28,
+		to = 41
+	},
+	stage_kr4_017_veznan_layer5_loop = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 28,
+		to = 41
+	},
+	stage_kr4_017_veznan_layer1_loopEnd = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 42,
+		to = 51
+	},
+	stage_kr4_017_veznan_layer2_loopEnd = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 42,
+		to = 51
+	},
+	stage_kr4_017_veznan_layer3_loopEnd = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 42,
+		to = 51
+	},
+	stage_kr4_017_veznan_layer4_loopEnd = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 42,
+		to = 51
+	},
+	stage_kr4_017_veznan_layer5_loopEnd = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 42,
+		to = 51
+	},
+	stage_kr4_017_veznan_layer1_charge1InGreen = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 52,
+		to = 58
+	},
+	stage_kr4_017_veznan_layer2_charge1InGreen = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 52,
+		to = 58
+	},
+	stage_kr4_017_veznan_layer3_charge1InGreen = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 52,
+		to = 58
+	},
+	stage_kr4_017_veznan_layer4_charge1InGreen = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 52,
+		to = 58
+	},
+	stage_kr4_017_veznan_layer5_charge1InGreen = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 52,
+		to = 58
+	},
+	stage_kr4_017_veznan_layer1_readyLoop = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 59,
+		to = 72
+	},
+	stage_kr4_017_veznan_layer2_readyLoop = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 59,
+		to = 72
+	},
+	stage_kr4_017_veznan_layer3_readyLoop = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 59,
+		to = 72
+	},
+	stage_kr4_017_veznan_layer4_readyLoop = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 59,
+		to = 72
+	},
+	stage_kr4_017_veznan_layer5_readyLoop = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 59,
+		to = 72
+	},
+	stage_kr4_017_veznan_layer1_shot = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 73,
+		to = 90
+	},
+	stage_kr4_017_veznan_layer2_shot = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 73,
+		to = 90
+	},
+	stage_kr4_017_veznan_layer3_shot = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 73,
+		to = 90
+	},
+	stage_kr4_017_veznan_layer4_shot = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 73,
+		to = 90
+	},
+	stage_kr4_017_veznan_layer5_shot = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 73,
+		to = 90
+	},
+	stage_kr4_017_veznan_layer1_outShot = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 91,
+		to = 102
+	},
+	stage_kr4_017_veznan_layer2_outShot = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 91,
+		to = 102
+	},
+	stage_kr4_017_veznan_layer3_outShot = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 91,
+		to = 102
+	},
+	stage_kr4_017_veznan_layer4_outShot = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 91,
+		to = 102
+	},
+	stage_kr4_017_veznan_layer5_outShot = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 91,
+		to = 102
+	},
+	stage_kr4_017_veznan_layer1_charge1InRed = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 103,
+		to = 109
+	},
+	stage_kr4_017_veznan_layer2_charge1InRed = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 103,
+		to = 109
+	},
+	stage_kr4_017_veznan_layer3_charge1InRed = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 103,
+		to = 109
+	},
+	stage_kr4_017_veznan_layer4_charge1InRed = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 103,
+		to = 109
+	},
+	stage_kr4_017_veznan_layer5_charge1InRed = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 103,
+		to = 109
+	},
+	stage_kr4_017_veznan_layer1_readyLoopRed = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 110,
+		to = 123
+	},
+	stage_kr4_017_veznan_layer2_readyLoopRed = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 110,
+		to = 123
+	},
+	stage_kr4_017_veznan_layer3_readyLoopRed = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 110,
+		to = 123
+	},
+	stage_kr4_017_veznan_layer4_readyLoopRed = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 110,
+		to = 123
+	},
+	stage_kr4_017_veznan_layer5_readyLoopRed = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 110,
+		to = 123
+	},
+	stage_kr4_017_veznan_layer1_outRed = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 124,
+		to = 135
+	},
+	stage_kr4_017_veznan_layer2_outRed = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 124,
+		to = 135
+	},
+	stage_kr4_017_veznan_layer3_outRed = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 124,
+		to = 135
+	},
+	stage_kr4_017_veznan_layer4_outRed = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 124,
+		to = 135
+	},
+	stage_kr4_017_veznan_layer5_outRed = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 124,
+		to = 135
+	},
+	stage_kr4_017_veznan_layer1_charge1InGreenWall = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 136,
+		to = 141
+	},
+	stage_kr4_017_veznan_layer2_charge1InGreenWall = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 136,
+		to = 141
+	},
+	stage_kr4_017_veznan_layer3_charge1InGreenWall = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 136,
+		to = 141
+	},
+	stage_kr4_017_veznan_layer4_charge1InGreenWall = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 136,
+		to = 141
+	},
+	stage_kr4_017_veznan_layer5_charge1InGreenWall = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 136,
+		to = 141
+	},
+	stage_kr4_017_veznan_layer1_readyLoopGreen = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 142,
+		to = 155
+	},
+	stage_kr4_017_veznan_layer2_readyLoopGreen = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 142,
+		to = 155
+	},
+	stage_kr4_017_veznan_layer3_readyLoopGreen = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 142,
+		to = 155
+	},
+	stage_kr4_017_veznan_layer4_readyLoopGreen = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 142,
+		to = 155
+	},
+	stage_kr4_017_veznan_layer5_readyLoopGreen = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 142,
+		to = 155
+	},
+	stage_kr4_017_veznan_layer1_charingRedIdle = {
+		prefix = "stage_kr4_017_veznan_layer1",
+		from = 156,
+		to = 169
+	},
+	stage_kr4_017_veznan_layer2_charingRedIdle = {
+		prefix = "stage_kr4_017_veznan_layer2",
+		from = 156,
+		to = 169
+	},
+	stage_kr4_017_veznan_layer3_charingRedIdle = {
+		prefix = "stage_kr4_017_veznan_layer3",
+		from = 156,
+		to = 169
+	},
+	stage_kr4_017_veznan_layer4_charingRedIdle = {
+		prefix = "stage_kr4_017_veznan_layer4",
+		from = 156,
+		to = 169
+	},
+	stage_kr4_017_veznan_layer5_charingRedIdle = {
+		prefix = "stage_kr4_017_veznan_layer5",
+		from = 156,
+		to = 169
+	},
+	stage_kr4_017_big_berta_brea_particle_run = {
+		prefix = "stage_kr4_017_big_berta_brea_particle",
+		from = 1,
+		to = 46
+	},
+	stage_kr4_017_big_berta_layer1_idle = {
+		prefix = "stage_kr4_017_big_berta_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer2_idle = {
+		prefix = "stage_kr4_017_big_berta_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer3_idle = {
+		prefix = "stage_kr4_017_big_berta_layer3",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer4_idle = {
+		prefix = "stage_kr4_017_big_berta_layer4",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer5_idle = {
+		prefix = "stage_kr4_017_big_berta_layer5",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer6_idle = {
+		prefix = "stage_kr4_017_big_berta_layer6",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer7_idle = {
+		prefix = "stage_kr4_017_big_berta_layer7",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer8_idle = {
+		prefix = "stage_kr4_017_big_berta_layer8",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_layer1_fire = {
+		prefix = "stage_kr4_017_big_berta_layer1",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer2_fire = {
+		prefix = "stage_kr4_017_big_berta_layer2",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer3_fire = {
+		prefix = "stage_kr4_017_big_berta_layer3",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer4_fire = {
+		prefix = "stage_kr4_017_big_berta_layer4",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer5_fire = {
+		prefix = "stage_kr4_017_big_berta_layer5",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer6_fire = {
+		prefix = "stage_kr4_017_big_berta_layer6",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer7_fire = {
+		prefix = "stage_kr4_017_big_berta_layer7",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_layer8_fire = {
+		prefix = "stage_kr4_017_big_berta_layer8",
+		from = 2,
+		to = 78
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer1_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer1",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer2_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer2",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer3_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer3",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer4_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer4",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer5_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer5",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer6_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer6",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer7_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer7",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer8_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer8",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_brea_explotion_layer9_run = {
+		prefix = "stage_kr4_017_big_berta_brea_explotion_layer9",
+		from = 1,
+		to = 61
+	},
+	stage_kr4_017_big_berta_chickens_layer1_idle = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_chickens_layer2_idle = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_chickens_layer3_idle = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_big_berta_chickens_layer1_jump = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 2,
+		to = 17
+	},
+	stage_kr4_017_big_berta_chickens_layer2_jump = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 2,
+		to = 17
+	},
+	stage_kr4_017_big_berta_chickens_layer3_jump = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 2,
+		to = 17
+	},
+	stage_kr4_017_big_berta_chickens_layer1_eat1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 18,
+		to = 34
+	},
+	stage_kr4_017_big_berta_chickens_layer2_eat1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 18,
+		to = 34
+	},
+	stage_kr4_017_big_berta_chickens_layer3_eat1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 18,
+		to = 34
+	},
+	stage_kr4_017_big_berta_chickens_layer1_eat2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 35,
+		to = 51
+	},
+	stage_kr4_017_big_berta_chickens_layer2_eat2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 35,
+		to = 51
+	},
+	stage_kr4_017_big_berta_chickens_layer3_eat2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 35,
+		to = 51
+	},
+	stage_kr4_017_big_berta_chickens_layer1_eat3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 52,
+		to = 68
+	},
+	stage_kr4_017_big_berta_chickens_layer2_eat3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 52,
+		to = 68
+	},
+	stage_kr4_017_big_berta_chickens_layer3_eat3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 52,
+		to = 68
+	},
+	stage_kr4_017_big_berta_chickens_layer1_walk1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 69,
+		to = 127
+	},
+	stage_kr4_017_big_berta_chickens_layer2_walk1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 69,
+		to = 127
+	},
+	stage_kr4_017_big_berta_chickens_layer3_walk1 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 69,
+		to = 127
+	},
+	stage_kr4_017_big_berta_chickens_layer1_walk2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 128,
+		to = 186
+	},
+	stage_kr4_017_big_berta_chickens_layer2_walk2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 128,
+		to = 186
+	},
+	stage_kr4_017_big_berta_chickens_layer3_walk2 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 128,
+		to = 186
+	},
+	stage_kr4_017_big_berta_chickens_layer1_walk3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer1",
+		from = 187,
+		to = 245
+	},
+	stage_kr4_017_big_berta_chickens_layer2_walk3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer2",
+		from = 187,
+		to = 245
+	},
+	stage_kr4_017_big_berta_chickens_layer3_walk3 = {
+		prefix = "stage_kr4_017_big_berta_chickens_layer3",
+		from = 187,
+		to = 245
+	},
+	stage_kr4_017_veznan_projectile_run = {
+		prefix = "stage_kr4_017_veznan_projectile",
+		from = 1,
+		to = 18
+	},
+	stage_kr4_017_veznan_projectile_hit_run = {
+		prefix = "stage_kr4_017_veznan_projectile_hit",
+		from = 1,
+		to = 21
+	},
+	stage_kr4_017_veznan_projectile_hit_decal_run = {
+		prefix = "stage_kr4_017_veznan_projectile_hit_decal",
+		from = 1,
+		to = 21
+	},
+	stage_kr4_017_veznan_teleporter_loop = {
+		prefix = "stage_kr4_017_veznan_teleporter",
+		from = 1,
+		to = 24
+	},
+	stage_kr4_017_veznan_teleporter_spawn = {
+		prefix = "stage_kr4_017_veznan_teleporter",
+		from = 25,
+		to = 58
+	},
+	stage_kr4_017_veznan_teleporter_loopOut = {
+		prefix = "stage_kr4_017_veznan_teleporter",
+		from = 59,
+		to = 82
+	},
+	stage_kr4_017_fire_deco_run = {
+		prefix = "stage_kr4_017_fire_deco",
+		from = 1,
+		to = 12
+	},
+	stage_kr4_017_demon_hit_run = {
+		prefix = "stage_kr4_017_demon_hit",
+		from = 1,
+		to = 8
+	},
+	stage_kr4_017_demon_hit_door_run = {
+		prefix = "stage_kr4_017_demon_hit_door",
+		from = 1,
+		to = 15
+	},
+	stage_kr4_017_demon_hit_explotion_run = {
+		prefix = "stage_kr4_017_demon_hit_explotion",
+		from = 1,
+		to = 22
+	},
+	stage_kr4_017_demon_hit_light_run = {
+		prefix = "stage_kr4_017_demon_hit_light",
+		from = 1,
+		to = 17
+	},
+	stage_kr4_017_stage16_archer_idle = {
+		prefix = "stage16_archer",
+		from = 1,
+		to = 1
+	},
+	stage_kr4_017_stage16_archer_shoot = {
+		prefix = "stage16_archer",
+		from = 2,
+		to = 22
+	},
 	stage_kr4_014_lamp_on = {
 		prefix = "stage_kr4_014_stage13_lamp",
 		from = 2,
@@ -575,1505 +1430,186 @@ return {
 		from = 26,
 		to = 26
 	},
-	stage_kr4_015_magnus_1_idle = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_idle = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 1,
 		to = 1
 	},
-	stage_kr4_015_magnus_1_block = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_idleOut = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 2,
+		to = 20
+	},
+	stage_kr4_015_magnus_layerX_blueIn = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 21,
+		to = 32
+	},
+	stage_kr4_015_magnus_layerX_blueIdle = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 33,
+		to = 33
+	},
+	stage_kr4_015_magnus_layerX_blueOut = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 34,
+		to = 51
+	},
+	stage_kr4_015_magnus_layerX_orangeIn = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 52,
+		to = 64
+	},
+	stage_kr4_015_magnus_layerX_orangeIdle = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 65,
+		to = 65
+	},
+	stage_kr4_015_magnus_layerX_orangeOut = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 66,
+		to = 83
+	},
+	stage_kr4_015_magnus_layerX_violetIn = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 84,
+		to = 96
+	},
+	stage_kr4_015_magnus_layerX_violetIdle = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 97,
+		to = 97
+	},
+	stage_kr4_015_magnus_layerX_violetOut = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 98,
+		to = 116
+	},
+	stage_kr4_015_magnus_layerX_idleIn = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 117,
+		to = 126
+	},
+	stage_kr4_015_magnus_layerX_idleClosed = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 127,
+		to = 127
+	},
+	stage_kr4_015_magnus_layerX_open = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
+		from = 128,
+		to = 137
+	},
+	stage_kr4_015_magnus_layerX_block = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 138,
 		to = 159
 	},
-	stage_kr4_015_magnus_1_blockLoop = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_blockLoop = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 160,
 		to = 189
 	},
-	stage_kr4_015_magnus_1_blockEnd = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_blockEnd = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 190,
 		to = 193
 	},
-	stage_kr4_015_magnus_1_shield = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_shield = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 194,
 		to = 215
 	},
-	stage_kr4_015_magnus_1_shieldLoop = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_shieldLoop = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 216,
 		to = 245
 	},
-	stage_kr4_015_magnus_1_shieldEnd = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_shieldEnd = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 246,
 		to = 249
 	},
-	stage_kr4_015_magnus_1_spoon = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_spoon = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 250,
 		to = 270
 	},
-	stage_kr4_015_magnus_1_spoonLoop = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_spoonLoop = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 271,
 		to = 300
 	},
-	stage_kr4_015_magnus_1_spoonEnd = {
-		prefix = "magnus_tower_layer1",
+	stage_kr4_015_magnus_layerX_spoonEnd = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "magnus_tower_layer%i",
 		from = 301,
 		to = 305
 	},
-	stage_kr4_015_magnus_2_idle = {
-		prefix = "magnus_tower_layer2",
+	stage_kr4_015_magnus_tower_destroyed_explosion_run = {
+		prefix = "magnus_tower_destroyed_explosion",
 		from = 1,
-		to = 1
+		to = 19
 	},
-	stage_kr4_015_magnus_2_block = {
-		prefix = "magnus_tower_layer2",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_2_blockLoop = {
-		prefix = "magnus_tower_layer2",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_2_blockEnd = {
-		prefix = "magnus_tower_layer2",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_2_shield = {
-		prefix = "magnus_tower_layer2",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_2_shieldLoop = {
-		prefix = "magnus_tower_layer2",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_2_shieldEnd = {
-		prefix = "magnus_tower_layer2",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_2_spoon = {
-		prefix = "magnus_tower_layer2",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_2_spoonLoop = {
-		prefix = "magnus_tower_layer2",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_2_spoonEnd = {
-		prefix = "magnus_tower_layer2",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_3_idle = {
-		prefix = "magnus_tower_layer3",
+	stage_kr4_015_magnus_tower_destroyed_smog_run = {
+		prefix = "magnus_tower_destroyed_smog",
 		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_3_block = {
-		prefix = "magnus_tower_layer3",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_3_blockLoop = {
-		prefix = "magnus_tower_layer3",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_3_blockEnd = {
-		prefix = "magnus_tower_layer3",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_3_shield = {
-		prefix = "magnus_tower_layer3",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_3_shieldLoop = {
-		prefix = "magnus_tower_layer3",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_3_shieldEnd = {
-		prefix = "magnus_tower_layer3",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_3_spoon = {
-		prefix = "magnus_tower_layer3",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_3_spoonLoop = {
-		prefix = "magnus_tower_layer3",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_3_spoonEnd = {
-		prefix = "magnus_tower_layer3",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_4_idle = {
-		prefix = "magnus_tower_layer4",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_4_block = {
-		prefix = "magnus_tower_layer4",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_4_blockLoop = {
-		prefix = "magnus_tower_layer4",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_4_blockEnd = {
-		prefix = "magnus_tower_layer4",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_4_shield = {
-		prefix = "magnus_tower_layer4",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_4_shieldLoop = {
-		prefix = "magnus_tower_layer4",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_4_shieldEnd = {
-		prefix = "magnus_tower_layer4",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_4_spoon = {
-		prefix = "magnus_tower_layer4",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_4_spoonLoop = {
-		prefix = "magnus_tower_layer4",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_4_spoonEnd = {
-		prefix = "magnus_tower_layer4",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_5_idle = {
-		prefix = "magnus_tower_layer5",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_5_block = {
-		prefix = "magnus_tower_layer5",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_5_blockLoop = {
-		prefix = "magnus_tower_layer5",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_5_blockEnd = {
-		prefix = "magnus_tower_layer5",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_5_shield = {
-		prefix = "magnus_tower_layer5",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_5_shieldLoop = {
-		prefix = "magnus_tower_layer5",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_5_shieldEnd = {
-		prefix = "magnus_tower_layer5",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_5_spoon = {
-		prefix = "magnus_tower_layer5",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_5_spoonLoop = {
-		prefix = "magnus_tower_layer5",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_5_spoonEnd = {
-		prefix = "magnus_tower_layer5",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_6_idle = {
-		prefix = "magnus_tower_layer6",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_6_block = {
-		prefix = "magnus_tower_layer6",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_6_blockLoop = {
-		prefix = "magnus_tower_layer6",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_6_blockEnd = {
-		prefix = "magnus_tower_layer6",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_6_shield = {
-		prefix = "magnus_tower_layer6",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_6_shieldLoop = {
-		prefix = "magnus_tower_layer6",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_6_shieldEnd = {
-		prefix = "magnus_tower_layer6",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_6_spoon = {
-		prefix = "magnus_tower_layer6",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_6_spoonLoop = {
-		prefix = "magnus_tower_layer6",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_6_spoonEnd = {
-		prefix = "magnus_tower_layer6",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_7_idle = {
-		prefix = "magnus_tower_layer7",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_7_block = {
-		prefix = "magnus_tower_layer7",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_7_blockLoop = {
-		prefix = "magnus_tower_layer7",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_7_blockEnd = {
-		prefix = "magnus_tower_layer7",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_7_shield = {
-		prefix = "magnus_tower_layer7",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_7_shieldLoop = {
-		prefix = "magnus_tower_layer7",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_7_shieldEnd = {
-		prefix = "magnus_tower_layer7",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_7_spoon = {
-		prefix = "magnus_tower_layer7",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_7_spoonLoop = {
-		prefix = "magnus_tower_layer7",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_7_spoonEnd = {
-		prefix = "magnus_tower_layer7",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_8_idle = {
-		prefix = "magnus_tower_layer8",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_8_block = {
-		prefix = "magnus_tower_layer8",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_8_blockLoop = {
-		prefix = "magnus_tower_layer8",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_8_blockEnd = {
-		prefix = "magnus_tower_layer8",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_8_shield = {
-		prefix = "magnus_tower_layer8",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_8_shieldLoop = {
-		prefix = "magnus_tower_layer8",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_8_shieldEnd = {
-		prefix = "magnus_tower_layer8",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_8_spoon = {
-		prefix = "magnus_tower_layer8",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_8_spoonLoop = {
-		prefix = "magnus_tower_layer8",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_8_spoonEnd = {
-		prefix = "magnus_tower_layer8",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_9_idle = {
-		prefix = "magnus_tower_layer9",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_9_block = {
-		prefix = "magnus_tower_layer9",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_9_blockLoop = {
-		prefix = "magnus_tower_layer9",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_9_blockEnd = {
-		prefix = "magnus_tower_layer9",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_9_shield = {
-		prefix = "magnus_tower_layer9",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_9_shieldLoop = {
-		prefix = "magnus_tower_layer9",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_9_shieldEnd = {
-		prefix = "magnus_tower_layer9",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_9_spoon = {
-		prefix = "magnus_tower_layer9",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_9_spoonLoop = {
-		prefix = "magnus_tower_layer9",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_9_spoonEnd = {
-		prefix = "magnus_tower_layer9",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_10_idle = {
-		prefix = "magnus_tower_layer10",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_10_block = {
-		prefix = "magnus_tower_layer10",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_10_blockLoop = {
-		prefix = "magnus_tower_layer10",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_10_blockEnd = {
-		prefix = "magnus_tower_layer10",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_10_shield = {
-		prefix = "magnus_tower_layer10",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_10_shieldLoop = {
-		prefix = "magnus_tower_layer10",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_10_shieldEnd = {
-		prefix = "magnus_tower_layer10",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_10_spoon = {
-		prefix = "magnus_tower_layer10",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_10_spoonLoop = {
-		prefix = "magnus_tower_layer10",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_10_spoonEnd = {
-		prefix = "magnus_tower_layer10",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_11_idle = {
-		prefix = "magnus_tower_layer11",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_11_block = {
-		prefix = "magnus_tower_layer11",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_11_blockLoop = {
-		prefix = "magnus_tower_layer11",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_11_blockEnd = {
-		prefix = "magnus_tower_layer11",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_11_shield = {
-		prefix = "magnus_tower_layer11",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_11_shieldLoop = {
-		prefix = "magnus_tower_layer11",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_11_shieldEnd = {
-		prefix = "magnus_tower_layer11",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_11_spoon = {
-		prefix = "magnus_tower_layer11",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_11_spoonLoop = {
-		prefix = "magnus_tower_layer11",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_11_spoonEnd = {
-		prefix = "magnus_tower_layer11",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_12_idle = {
-		prefix = "magnus_tower_layer12",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_12_block = {
-		prefix = "magnus_tower_layer12",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_12_blockLoop = {
-		prefix = "magnus_tower_layer12",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_12_blockEnd = {
-		prefix = "magnus_tower_layer12",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_12_shield = {
-		prefix = "magnus_tower_layer12",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_12_shieldLoop = {
-		prefix = "magnus_tower_layer12",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_12_shieldEnd = {
-		prefix = "magnus_tower_layer12",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_12_spoon = {
-		prefix = "magnus_tower_layer12",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_12_spoonLoop = {
-		prefix = "magnus_tower_layer12",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_12_spoonEnd = {
-		prefix = "magnus_tower_layer12",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_13_idle = {
-		prefix = "magnus_tower_layer13",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_13_block = {
-		prefix = "magnus_tower_layer13",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_13_blockLoop = {
-		prefix = "magnus_tower_layer13",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_13_blockEnd = {
-		prefix = "magnus_tower_layer13",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_13_shield = {
-		prefix = "magnus_tower_layer13",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_13_shieldLoop = {
-		prefix = "magnus_tower_layer13",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_13_shieldEnd = {
-		prefix = "magnus_tower_layer13",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_13_spoon = {
-		prefix = "magnus_tower_layer13",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_13_spoonLoop = {
-		prefix = "magnus_tower_layer13",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_13_spoonEnd = {
-		prefix = "magnus_tower_layer13",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_14_idle = {
-		prefix = "magnus_tower_layer14",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_14_block = {
-		prefix = "magnus_tower_layer14",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_14_blockLoop = {
-		prefix = "magnus_tower_layer14",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_14_blockEnd = {
-		prefix = "magnus_tower_layer14",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_14_shield = {
-		prefix = "magnus_tower_layer14",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_14_shieldLoop = {
-		prefix = "magnus_tower_layer14",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_14_shieldEnd = {
-		prefix = "magnus_tower_layer14",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_14_spoon = {
-		prefix = "magnus_tower_layer14",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_14_spoonLoop = {
-		prefix = "magnus_tower_layer14",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_14_spoonEnd = {
-		prefix = "magnus_tower_layer14",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_15_idle = {
-		prefix = "magnus_tower_layer15",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_15_block = {
-		prefix = "magnus_tower_layer15",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_15_blockLoop = {
-		prefix = "magnus_tower_layer15",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_15_blockEnd = {
-		prefix = "magnus_tower_layer15",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_15_shield = {
-		prefix = "magnus_tower_layer15",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_15_shieldLoop = {
-		prefix = "magnus_tower_layer15",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_15_shieldEnd = {
-		prefix = "magnus_tower_layer15",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_15_spoon = {
-		prefix = "magnus_tower_layer15",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_15_spoonLoop = {
-		prefix = "magnus_tower_layer15",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_15_spoonEnd = {
-		prefix = "magnus_tower_layer15",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_16_idle = {
-		prefix = "magnus_tower_layer16",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_16_block = {
-		prefix = "magnus_tower_layer16",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_16_blockLoop = {
-		prefix = "magnus_tower_layer16",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_16_blockEnd = {
-		prefix = "magnus_tower_layer16",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_16_shield = {
-		prefix = "magnus_tower_layer16",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_16_shieldLoop = {
-		prefix = "magnus_tower_layer16",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_16_shieldEnd = {
-		prefix = "magnus_tower_layer16",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_16_spoon = {
-		prefix = "magnus_tower_layer16",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_16_spoonLoop = {
-		prefix = "magnus_tower_layer16",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_16_spoonEnd = {
-		prefix = "magnus_tower_layer16",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_17_idle = {
-		prefix = "magnus_tower_layer17",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_17_block = {
-		prefix = "magnus_tower_layer17",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_17_blockLoop = {
-		prefix = "magnus_tower_layer17",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_17_blockEnd = {
-		prefix = "magnus_tower_layer17",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_17_shield = {
-		prefix = "magnus_tower_layer17",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_17_shieldLoop = {
-		prefix = "magnus_tower_layer17",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_17_shieldEnd = {
-		prefix = "magnus_tower_layer17",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_17_spoon = {
-		prefix = "magnus_tower_layer17",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_17_spoonLoop = {
-		prefix = "magnus_tower_layer17",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_17_spoonEnd = {
-		prefix = "magnus_tower_layer17",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_18_idle = {
-		prefix = "magnus_tower_layer18",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_18_block = {
-		prefix = "magnus_tower_layer18",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_18_blockLoop = {
-		prefix = "magnus_tower_layer18",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_18_blockEnd = {
-		prefix = "magnus_tower_layer18",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_18_shield = {
-		prefix = "magnus_tower_layer18",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_18_shieldLoop = {
-		prefix = "magnus_tower_layer18",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_18_shieldEnd = {
-		prefix = "magnus_tower_layer18",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_18_spoon = {
-		prefix = "magnus_tower_layer18",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_18_spoonLoop = {
-		prefix = "magnus_tower_layer18",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_18_spoonEnd = {
-		prefix = "magnus_tower_layer18",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_19_idle = {
-		prefix = "magnus_tower_layer19",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_19_block = {
-		prefix = "magnus_tower_layer19",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_19_blockLoop = {
-		prefix = "magnus_tower_layer19",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_19_blockEnd = {
-		prefix = "magnus_tower_layer19",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_19_shield = {
-		prefix = "magnus_tower_layer19",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_19_shieldLoop = {
-		prefix = "magnus_tower_layer19",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_19_shieldEnd = {
-		prefix = "magnus_tower_layer19",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_19_spoon = {
-		prefix = "magnus_tower_layer19",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_19_spoonLoop = {
-		prefix = "magnus_tower_layer19",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_19_spoonEnd = {
-		prefix = "magnus_tower_layer19",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_20_idle = {
-		prefix = "magnus_tower_layer20",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_20_block = {
-		prefix = "magnus_tower_layer20",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_20_blockLoop = {
-		prefix = "magnus_tower_layer20",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_20_blockEnd = {
-		prefix = "magnus_tower_layer20",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_20_shield = {
-		prefix = "magnus_tower_layer20",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_20_shieldLoop = {
-		prefix = "magnus_tower_layer20",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_20_shieldEnd = {
-		prefix = "magnus_tower_layer20",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_20_spoon = {
-		prefix = "magnus_tower_layer20",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_20_spoonLoop = {
-		prefix = "magnus_tower_layer20",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_20_spoonEnd = {
-		prefix = "magnus_tower_layer20",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_21_idle = {
-		prefix = "magnus_tower_layer21",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_21_block = {
-		prefix = "magnus_tower_layer21",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_21_blockLoop = {
-		prefix = "magnus_tower_layer21",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_21_blockEnd = {
-		prefix = "magnus_tower_layer21",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_21_shield = {
-		prefix = "magnus_tower_layer21",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_21_shieldLoop = {
-		prefix = "magnus_tower_layer21",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_21_shieldEnd = {
-		prefix = "magnus_tower_layer21",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_21_spoon = {
-		prefix = "magnus_tower_layer21",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_21_spoonLoop = {
-		prefix = "magnus_tower_layer21",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_21_spoonEnd = {
-		prefix = "magnus_tower_layer21",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_22_idle = {
-		prefix = "magnus_tower_layer22",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_22_block = {
-		prefix = "magnus_tower_layer22",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_22_blockLoop = {
-		prefix = "magnus_tower_layer22",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_22_blockEnd = {
-		prefix = "magnus_tower_layer22",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_22_shield = {
-		prefix = "magnus_tower_layer22",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_22_shieldLoop = {
-		prefix = "magnus_tower_layer22",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_22_shieldEnd = {
-		prefix = "magnus_tower_layer22",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_22_spoon = {
-		prefix = "magnus_tower_layer22",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_22_spoonLoop = {
-		prefix = "magnus_tower_layer22",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_22_spoonEnd = {
-		prefix = "magnus_tower_layer22",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_23_idle = {
-		prefix = "magnus_tower_layer23",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_23_block = {
-		prefix = "magnus_tower_layer23",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_23_blockLoop = {
-		prefix = "magnus_tower_layer23",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_23_blockEnd = {
-		prefix = "magnus_tower_layer23",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_23_shield = {
-		prefix = "magnus_tower_layer23",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_23_shieldLoop = {
-		prefix = "magnus_tower_layer23",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_23_shieldEnd = {
-		prefix = "magnus_tower_layer23",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_23_spoon = {
-		prefix = "magnus_tower_layer23",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_23_spoonLoop = {
-		prefix = "magnus_tower_layer23",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_23_spoonEnd = {
-		prefix = "magnus_tower_layer23",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_24_idle = {
-		prefix = "magnus_tower_layer24",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_24_block = {
-		prefix = "magnus_tower_layer24",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_24_blockLoop = {
-		prefix = "magnus_tower_layer24",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_24_blockEnd = {
-		prefix = "magnus_tower_layer24",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_24_shield = {
-		prefix = "magnus_tower_layer24",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_24_shieldLoop = {
-		prefix = "magnus_tower_layer24",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_24_shieldEnd = {
-		prefix = "magnus_tower_layer24",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_24_spoon = {
-		prefix = "magnus_tower_layer24",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_24_spoonLoop = {
-		prefix = "magnus_tower_layer24",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_24_spoonEnd = {
-		prefix = "magnus_tower_layer24",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_25_idle = {
-		prefix = "magnus_tower_layer25",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_25_block = {
-		prefix = "magnus_tower_layer25",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_25_blockLoop = {
-		prefix = "magnus_tower_layer25",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_25_blockEnd = {
-		prefix = "magnus_tower_layer25",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_25_shield = {
-		prefix = "magnus_tower_layer25",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_25_shieldLoop = {
-		prefix = "magnus_tower_layer25",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_25_shieldEnd = {
-		prefix = "magnus_tower_layer25",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_25_spoon = {
-		prefix = "magnus_tower_layer25",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_25_spoonLoop = {
-		prefix = "magnus_tower_layer25",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_25_spoonEnd = {
-		prefix = "magnus_tower_layer25",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_26_idle = {
-		prefix = "magnus_tower_layer26",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_26_block = {
-		prefix = "magnus_tower_layer26",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_26_blockLoop = {
-		prefix = "magnus_tower_layer26",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_26_blockEnd = {
-		prefix = "magnus_tower_layer26",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_26_shield = {
-		prefix = "magnus_tower_layer26",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_26_shieldLoop = {
-		prefix = "magnus_tower_layer26",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_26_shieldEnd = {
-		prefix = "magnus_tower_layer26",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_26_spoon = {
-		prefix = "magnus_tower_layer26",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_26_spoonLoop = {
-		prefix = "magnus_tower_layer26",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_26_spoonEnd = {
-		prefix = "magnus_tower_layer26",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_27_idle = {
-		prefix = "magnus_tower_layer27",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_27_block = {
-		prefix = "magnus_tower_layer27",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_27_blockLoop = {
-		prefix = "magnus_tower_layer27",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_27_blockEnd = {
-		prefix = "magnus_tower_layer27",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_27_shield = {
-		prefix = "magnus_tower_layer27",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_27_shieldLoop = {
-		prefix = "magnus_tower_layer27",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_27_shieldEnd = {
-		prefix = "magnus_tower_layer27",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_27_spoon = {
-		prefix = "magnus_tower_layer27",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_27_spoonLoop = {
-		prefix = "magnus_tower_layer27",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_27_spoonEnd = {
-		prefix = "magnus_tower_layer27",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_28_idle = {
-		prefix = "magnus_tower_layer28",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_28_block = {
-		prefix = "magnus_tower_layer28",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_28_blockLoop = {
-		prefix = "magnus_tower_layer28",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_28_blockEnd = {
-		prefix = "magnus_tower_layer28",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_28_shield = {
-		prefix = "magnus_tower_layer28",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_28_shieldLoop = {
-		prefix = "magnus_tower_layer28",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_28_shieldEnd = {
-		prefix = "magnus_tower_layer28",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_28_spoon = {
-		prefix = "magnus_tower_layer28",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_28_spoonLoop = {
-		prefix = "magnus_tower_layer28",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_28_spoonEnd = {
-		prefix = "magnus_tower_layer28",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_29_idle = {
-		prefix = "magnus_tower_layer29",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_29_block = {
-		prefix = "magnus_tower_layer29",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_29_blockLoop = {
-		prefix = "magnus_tower_layer29",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_29_blockEnd = {
-		prefix = "magnus_tower_layer29",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_29_shield = {
-		prefix = "magnus_tower_layer29",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_29_shieldLoop = {
-		prefix = "magnus_tower_layer29",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_29_shieldEnd = {
-		prefix = "magnus_tower_layer29",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_29_spoon = {
-		prefix = "magnus_tower_layer29",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_29_spoonLoop = {
-		prefix = "magnus_tower_layer29",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_29_spoonEnd = {
-		prefix = "magnus_tower_layer29",
-		from = 301,
-		to = 305
-	},
-	stage_kr4_015_magnus_30_idle = {
-		prefix = "magnus_tower_layer30",
-		from = 1,
-		to = 1
-	},
-	stage_kr4_015_magnus_30_block = {
-		prefix = "magnus_tower_layer30",
-		from = 138,
-		to = 159
-	},
-	stage_kr4_015_magnus_30_blockLoop = {
-		prefix = "magnus_tower_layer30",
-		from = 160,
-		to = 189
-	},
-	stage_kr4_015_magnus_30_blockEnd = {
-		prefix = "magnus_tower_layer30",
-		from = 190,
-		to = 193
-	},
-	stage_kr4_015_magnus_30_shield = {
-		prefix = "magnus_tower_layer30",
-		from = 194,
-		to = 215
-	},
-	stage_kr4_015_magnus_30_shieldLoop = {
-		prefix = "magnus_tower_layer30",
-		from = 216,
-		to = 245
-	},
-	stage_kr4_015_magnus_30_shieldEnd = {
-		prefix = "magnus_tower_layer30",
-		from = 246,
-		to = 249
-	},
-	stage_kr4_015_magnus_30_spoon = {
-		prefix = "magnus_tower_layer30",
-		from = 250,
-		to = 270
-	},
-	stage_kr4_015_magnus_30_spoonLoop = {
-		prefix = "magnus_tower_layer30",
-		from = 271,
-		to = 300
-	},
-	stage_kr4_015_magnus_30_spoonEnd = {
-		prefix = "magnus_tower_layer30",
-		from = 301,
-		to = 305
+		to = 39
+	},
+	stage_kr4_015_ladle_1_emptyWalk = {
+		prefix = "stage_kr4_015_ladle_layer1",
+		from = 59,
+		to = 59
+	},
+	stage_kr4_015_ladle_2_emptyWalk = {
+		prefix = "stage_kr4_015_ladle_layer2",
+		from = 59,
+		to = 59
 	},
 	stage_kr4_015_light_1_run = {
 		prefix = "stage_kr4_015_Stage14_light_layer1",

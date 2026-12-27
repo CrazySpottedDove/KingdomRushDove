@@ -5539,6 +5539,7 @@ tt.render.sprites[1].name = "in"
 tt.render.sprites[1].z = Z_OBJECTS + 1
 
 tt = RT("enemy_lightseeker_kr4_016", "boss")
+tt.health.ignore_delete_after = true
 AC(tt, "melee")
 tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(17, 0)
@@ -5549,11 +5550,14 @@ tt.health_bar.offset = v(0, 45)
 tt.info.portrait = "kr4_info_portraits_enemies_0048"
 tt.main_script.insert = scripts.enemy_basic.insert
 tt.main_script.update = scripts.enemy_lightseeker_kr4_016.update
-tt.melee.attacks[1].animation = "attack1"
+tt.melee.attacks[1].fn_can = function(this, store, attack)
+	attack.animation = math.random() < 0.5 and "attack1" or "attack2"
+	return true
+end
 tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].damage_max = 180
 tt.melee.attacks[1].damage_min = 120
-tt.melee.attacks[1].damage_type = DAMAGE_MAGICAL
+tt.melee.attacks[1].damage_type = DAMAGE_EXPLOSION
 tt.melee.attacks[1].hit_time = 0.4
 tt.melee.attacks[1].sound = "MeleeSword"
 tt.motion.max_speed = 16
@@ -5575,18 +5579,10 @@ tt.courage = {
 	cooldown = 10,
 	range = 150,
 	min_targets = 2,
-	max_targets = 5,
+	max_targets = 4,
 	cast_time = 0.5,
-	mod = "mod_kr4_magnus_shield",
-	sound = "linirea_lightseeker_boost",
-	excluded = {
-		enemy_arcane_magus = true,
-		enemy_golem_house = true,
-		enemy_griffin_bombardier = true,
-		enemy_guardian_eagle = true,
-		enemy_high_sorcerer = true,
-		enemy_hunting_dog = true
-	}
+	mod = "mod_kr4_016_courage",
+	sound = "linirea_lightseeker_boost"
 }
 tt.heal = {
 	cooldown = 5,

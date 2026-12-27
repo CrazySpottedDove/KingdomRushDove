@@ -83,6 +83,15 @@ return {
 		tt_title = _("TOWER_STAGE_204_CRANE_BUY_NAME"),
 		tt_desc = _("TOWER_STAGE_204_CRANE_BUY_DESC")
 	})}},
+	kr4_017_tar = {{M(tpl.buy_attack, {
+		action = "tw_custom_close",
+		action_arg = "",
+		halo = "glow_ico_main",
+		image = "kr4_special_icons_0057",
+		place = 4,
+		tt_title = _("TOWER_KR4_017_TAR_NAME"),
+		tt_desc = _("TOWER_KR4_017_TAR_DESC")
+	})}},
 	stage_207_barn = {{M(tpl.buy_attack, {
 		action = "tw_custom_no_close",
 		action_arg = "",

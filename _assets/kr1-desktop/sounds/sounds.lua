@@ -20,6 +20,120 @@ return {
 		stream = true,
 		source_group = "MUSIC"
 	},
+	linirea_mega_knight_knockback_charge = {
+		files = {"kr4_linirea_mega_knight_knockback_charge.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	linirea_mega_knight_knockback_hit = {
+		files = {"kr4_linirea_mega_knight_knockback_hit.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_bertha_impact = {
+		files = {"kr4_level16_bertha_impact.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_bertha_load = {
+		files = {"kr4_level16_bertha_load.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_bertha_shot = {
+		files = {"kr4_level16_bertha_shot.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_bossfight_demon_spellandsummon = {
+		files = {"kr4_level16_bossfight_demon_spellandsummon.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_bossfight_paragongrow = {
+		files = {"kr4_level16_bossfight_paragongrow.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_castledoor_slam = {
+		files = {"kr4_level16_castledoor_slam.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demon_basicattack = {
+		files = {"kr4_level16_demon_basicattack.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demon_death = {
+		files = {"kr4_level16_demon_death.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demon_power = {
+		files = {"kr4_level16_demon_power.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demonboss_hitdoor = {
+		files = {"kr4_level16_demonboss_hitdoor.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demonboss_lockbreak = {
+		files = {"kr4_level16_demonboss_lockbreak.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_demonboss_teleport = {
+		files = {"kr4_level16_demonboss_teleport.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_veznan_spell_impact = {
+		files = {"kr4_level16_veznan_spell_impact.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_veznan_spell_ready = {
+		files = {"kr4_level16_veznan_spell_ready.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_veznan_spell_shot = {
+		files = {"kr4_level16_veznan_spell_shot.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_veznan_teleport_in = {
+		files = {"kr4_level16_veznan_teleport_in.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_017_veznan_teleport_out = {
+		files = {"kr4_level16_veznan_teleport_out.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
 	stage_kr4_017_walldestruction = {
 		files = {"kr4_level16_walldestruction.ogg"},
 		gain = 1,
