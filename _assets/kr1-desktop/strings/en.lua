@@ -206,7 +206,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
 }
 
 return {
@@ -1428,6 +1428,9 @@ return {
 	ENEMY_ALIEN_REAPER_DESCRIPTION = "A terror of unknown origin. Hunters from a faraway tribe voyage to try and hunt one.",
 	ENEMY_ALIEN_REAPER_EXTRA = "- FAST SPEED\n- HIGH MAGIC RESISTANCE\n- VERY HIGH DAMAGE",
 	ENEMY_ALIEN_REAPER_NAME = "Reaper",
+	ENEMY_ALLERIA_END_TAUNT_1 = "A sad day... my bow... is broken...",
+	ENEMY_ALLERIA_INTRO_TAUNT_1 = "Do you bleed?",
+	ENEMY_ALLERIA_INTRO_TAUNT_2 = "Because you certainly will.",
 	ENEMY_ALLERIA_NAME = "Alleria Swiftwind",
 	ENEMY_AMALGAM_DESCRIPTION = "Monstrosities made from both flesh and soil of the Void Beyond. The Behemoths spread fear despite their slowness to traverse the battlefield.",
 	ENEMY_AMALGAM_EXTRA = "- Mini-boss\n- Explodes when it dies",
