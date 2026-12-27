@@ -5,8 +5,8 @@ return {
 	room = {
 		available = {
 			mode = "level",
-			gen = "kr1",
-			level = 1
+			gen = "kr4",
+			level = 9
 		},
 		stats = {6, 8, 9, 3},
 		portrait_image = "kr4_portrait_notxt_0005",

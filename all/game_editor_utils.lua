@@ -5,7 +5,6 @@
 --   game_editor/generations/<gen>/data/levels/  → level_XXX.lua, level_XXX_data.lua, level_XXX_grid.lua, level_XXX_paths.lua
 --   game_editor/generations/<gen>/data/waves/   → level_XXX_waves_campaign.lua, level_XXX_waves_heroic.lua, level_XXX_waves_iron.lua
 
-local log = require("lib.klua.log"):new("game_editor_utils")
 local km = require("lib.klua.macros")
 local I = require("lib.klove.image_db")
 local S = require("sound_db")

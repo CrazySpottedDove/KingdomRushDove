@@ -159,7 +159,7 @@ function trace.start(sim, cinematic)
 	local tick, insert, remove = sim.do_tick, sim.insert_entity, sim.remove_entity
 	assert(sim.store.tick_ts == 0, "check_rewind requires a fresh level")
 	local frames, frame = {}, {}
-	local index, offset, entity = 1, 0
+	local index, offset, entity = 1, 0, nil
 	local positions
 	local check = {
 		fields = 0,

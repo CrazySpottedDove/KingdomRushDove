@@ -1,6 +1,7 @@
 local E=require("entity_db")
 local LU=require("level_utils")
 local V=require("lib.klua.vector")
+local signal=require("lib.hump.signal")
 local simulation=require("simulation")
 local level={pending_farms=0,sheep_kills=0}
 local barn={pos=V.v(140,309),pi=5}
@@ -13,6 +14,9 @@ local scythe="enemy_farmer_scythe"
 local mile="enemy_farmer_mile"
 local farms={[GAME_MODE_CAMPAIGN]={{4,16,barn,1.5,{bucket,bucket,rake,scythe}},{6,14,barn,1.5,{bucket,rooster,rake,rooster,rooster}},{6,32,barn,1.5,{bucket,rake,rake,rake,bucket,rooster,rooster}},{8,24,left,1,{bucket,rake}},{8,26,right,1,{scythe,mile}},{11,14,barn,1.5,{bucket,rooster,rake,rooster,mile}},{11,30,right,1,{scythe,mile}},{11,34,left,1,{bucket,rooster}},{14,2,right,1,{scythe,mile}},{14,14,barn,1.5,{bucket,rooster,rake,rooster,mile}},{14,15,left,1,{bucket,rooster}}},[GAME_MODE_HEROIC]={{2,10,left,1.5,{bucket,bucket,rake,scythe}},{3,10,left,1.5,{bucket,rake,rake,rake,mile}},{4,10,barn,1.5,{bucket,rake,bucket,rake,scythe}}},[GAME_MODE_IRON]={}}
 function level:update(store)
+if store.level_mode==GAME_MODE_CAMPAIGN then
+signal.emit("wave-notification","view","TOWER_GRIM_CEMETERY")
+end
 local wave,started=0,0
 for _,event in ipairs(farms[store.level_mode]) do
 while true do

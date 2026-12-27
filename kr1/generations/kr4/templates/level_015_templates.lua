@@ -292,7 +292,7 @@ tt.schedule = {
 	[15] = {"block", 15}
 }
 tt.main_script.update = function(this, store)
-	local wave, next_ts, event = 0, 0
+	local wave, next_ts, event = 0, 0, nil
 	local house = this.houses[1]
 	local color = "idle"
 	while store.wave_group_number == 0 do

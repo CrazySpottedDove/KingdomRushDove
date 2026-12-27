@@ -29,6 +29,7 @@ U.y_wait_unconditional(store,0.75)
 signal.emit("end-cinematic")
 signal.emit("show-gui")
 end
+signal.emit("wave-notification","view","TOWER_ORC_SHAMAN_TOWER_BALLOON")
 while store.wave_group_number==0 do
 coroutine.yield()
 end
