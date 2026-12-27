@@ -179,6 +179,8 @@ exterior[#exterior+1]=e
 end
 end
 load_castle_paths(store)
+local game=store.game_gui.game
+game.path_meshes={}
 self.locations={}
 self.nav_mesh=castle.nav_mesh
 self.custom_spawn_pos=castle.custom_spawn_pos
@@ -207,7 +209,6 @@ coroutine.yield()
 while store.entities[blast.id] do
 coroutine.yield()
 end
-local game=store.game_gui.game
 local start=store.tick_ts
 store.world_offset=v(0,0)
 repeat
