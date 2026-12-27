@@ -59,5 +59,10 @@ return {
 		date = "2026-12-27",
 		author = "CrazySpottedDove",
 		message = "feat: 设置四代英雄和防御塔的解锁位置"
+	},
+	{
+		date = "2026-12-27",
+		author = "CrazySpottedDove",
+		message = "balance: 提高四代主线关卡的出怪紧凑程度，以免其过于拖沓"
 	}
 }

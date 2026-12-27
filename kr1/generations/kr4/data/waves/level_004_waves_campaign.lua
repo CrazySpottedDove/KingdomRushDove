@@ -2,7 +2,7 @@ return {
 	cash = 290,
 	groups = {
 		{
-			interval = 800,
+			interval = 740,
 			waves = {{
 				delay = 0,
 				path_index = 4,
@@ -20,7 +20,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -38,7 +38,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -56,25 +56,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 360,
-						max = 1,
-						max_same = 0,
-						path = 3
-					},
-					{
-						creep = "enemy_warhammer_guard",
-						fixed_sub_path = 1,
-						interval = 0,
-						interval_next = 0,
-						max = 1,
-						max_same = 0,
-						path = 2
-					},
-					{
-						creep = "enemy_warhammer_guard",
-						fixed_sub_path = 1,
-						interval = 0,
-						interval_next = 35,
+						interval_next = 269,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -92,7 +74,25 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
+						max = 1,
+						max_same = 0,
+						path = 3
+					},
+					{
+						creep = "enemy_warhammer_guard",
+						fixed_sub_path = 1,
+						interval = 0,
+						interval_next = 0,
+						max = 1,
+						max_same = 0,
+						path = 2
+					},
+					{
+						creep = "enemy_warhammer_guard",
+						fixed_sub_path = 1,
+						interval = 0,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -110,7 +110,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -128,7 +128,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -137,23 +137,23 @@ return {
 			}}
 		},
 		{
-			interval = 900,
+			interval = 833,
 			waves = {{
-				delay = 550,
+				delay = 411,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 25,
-					interval_next = 330,
+					interval = 23,
+					interval_next = 246,
 					max = 3,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 25,
-					interval_next = 330,
+					interval = 23,
+					interval_next = 246,
 					max = 4,
 					max_same = 0,
 					path = 3
@@ -165,7 +165,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -181,7 +181,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 240,
+					interval_next = 179,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -189,7 +189,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -205,7 +205,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 240,
+					interval_next = 179,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -221,7 +221,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 35,
+					interval_next = 26,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -237,7 +237,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 35,
+					interval_next = 26,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -245,15 +245,15 @@ return {
 			}}
 		},
 		{
-			interval = 900,
+			interval = 833,
 			waves = {{
 				delay = 0,
 				path_index = 4,
 				spawns = {{
 					creep = "enemy_bruiser",
 					fixed_sub_path = 1,
-					interval = 25,
-					interval_next = 25,
+					interval = 23,
+					interval_next = 19,
 					max = 3,
 					max_same = 0,
 					path = 1
@@ -269,15 +269,15 @@ return {
 					creep = "enemy_bruiser",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 390,
+					interval_next = 291,
 					max = 1,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
-					interval = 45,
-					interval_next = 30,
+					interval = 42,
+					interval_next = 22,
 					max = 3,
 					max_same = 0,
 					path = 1
@@ -293,7 +293,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -315,7 +315,7 @@ return {
 					path = 3
 				}}
 			}, {
-				delay = 500,
+				delay = 373,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_chomp_bot",
@@ -329,7 +329,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 390,
+					interval_next = 291,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -337,7 +337,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 2
@@ -351,13 +351,13 @@ return {
 					path = 3
 				}}
 			}, {
-				delay = 530,
+				delay = 396,
 				path_index = 1,
 				spawns = {{
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 390,
+					interval_next = 291,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -365,7 +365,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 20,
+					interval_next = 15,
 					max = 1,
 					max_same = 0,
 					path = 2
@@ -381,7 +381,7 @@ return {
 			}}
 		},
 		{
-			interval = 1000,
+			interval = 925,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -389,39 +389,15 @@ return {
 				spawns = {{
 					creep = "enemy_cyclopter_pilot",
 					fixed_sub_path = 1,
-					interval = 120,
-					interval_next = 120,
+					interval = 111,
+					interval_next = 90,
 					max = 3,
 					max_same = 0,
 					path = 1
 				}, {
 					creep = "enemy_cyclopter_pilot",
 					fixed_sub_path = 1,
-					interval = 90,
-					interval_next = 120,
-					max = 2,
-					max_same = 0,
-					path = 1
-				}, {
-					creep = "enemy_cyclopter_pilot",
-					fixed_sub_path = 1,
-					interval = 120,
-					interval_next = 120,
-					max = 2,
-					max_same = 0,
-					path = 1
-				}, {
-					creep = "enemy_cyclopter_pilot",
-					fixed_sub_path = 1,
-					interval = 90,
-					interval_next = 120,
-					max = 2,
-					max_same = 0,
-					path = 1
-				}, {
-					creep = "enemy_cyclopter_pilot",
-					fixed_sub_path = 1,
-					interval = 80,
+					interval = 83,
 					interval_next = 90,
 					max = 2,
 					max_same = 0,
@@ -429,7 +405,31 @@ return {
 				}, {
 					creep = "enemy_cyclopter_pilot",
 					fixed_sub_path = 1,
-					interval = 90,
+					interval = 111,
+					interval_next = 90,
+					max = 2,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_cyclopter_pilot",
+					fixed_sub_path = 1,
+					interval = 83,
+					interval_next = 90,
+					max = 2,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_cyclopter_pilot",
+					fixed_sub_path = 1,
+					interval = 74,
+					interval_next = 67,
+					max = 2,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_cyclopter_pilot",
+					fixed_sub_path = 1,
+					interval = 83,
 					interval_next = 0,
 					max = 4,
 					max_same = 0,
@@ -438,7 +438,7 @@ return {
 			}}
 		},
 		{
-			interval = 400,
+			interval = 370,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -456,7 +456,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -474,7 +474,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 90,
+						interval_next = 67,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -482,8 +482,8 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 110,
-						interval_next = 240,
+						interval = 102,
+						interval_next = 179,
 						max = 3,
 						max_same = 0,
 						path = 3
@@ -501,7 +501,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -519,7 +519,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -537,7 +537,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 90,
+						interval_next = 67,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -545,29 +545,29 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 110,
-						interval_next = 30,
+						interval = 102,
+						interval_next = 22,
 						max = 4,
 						max_same = 0,
 						path = 3
 					}
 				}
 			}, {
-				delay = 240,
+				delay = 179,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 330,
+					interval = 56,
+					interval_next = 246,
 					max = 3,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 40,
-					interval_next = 330,
+					interval = 37,
+					interval_next = 246,
 					max = 4,
 					max_same = 0,
 					path = 3
@@ -575,59 +575,59 @@ return {
 			}}
 		},
 		{
-			interval = 600,
+			interval = 555,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
-					interval = 40,
-					interval_next = 25,
+					interval = 37,
+					interval_next = 19,
 					max = 10,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
-					interval = 25,
-					interval_next = 25,
+					interval = 23,
+					interval_next = 19,
 					max = 15,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 25,
+					interval = 56,
+					interval_next = 19,
 					max = 5,
 					max_same = 0,
 					path = 3
 				}}
 			}, {
-				delay = 15,
+				delay = 11,
 				path_index = 4,
 				spawns = {{
 					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
-					interval = 40,
-					interval_next = 25,
+					interval = 37,
+					interval_next = 19,
 					max = 10,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
-					interval = 25,
-					interval_next = 25,
+					interval = 23,
+					interval_next = 19,
 					max = 15,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 25,
+					interval = 56,
+					interval_next = 19,
 					max = 5,
 					max_same = 0,
 					path = 3
@@ -635,7 +635,7 @@ return {
 			}}
 		},
 		{
-			interval = 300,
+			interval = 278,
 			waves = {{
 				delay = 0,
 				path_index = 4,
@@ -654,7 +654,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 360,
+						interval_next = 269,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -663,7 +663,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 15,
+						interval_next = 11,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -681,7 +681,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -690,7 +690,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 15,
+						interval_next = 11,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -708,7 +708,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 120,
+						interval_next = 90,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -726,7 +726,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 320,
+						interval_next = 239,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -734,8 +734,8 @@ return {
 					{
 						creep = "enemy_bruiser",
 						fixed_sub_path = 0,
-						interval = 25,
-						interval_next = 80,
+						interval = 23,
+						interval_next = 60,
 						max = 5,
 						max_same = 0,
 						path = 3
@@ -753,7 +753,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 60,
+						interval_next = 45,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -771,7 +771,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 240,
+						interval_next = 179,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -780,7 +780,7 @@ return {
 			}}
 		},
 		{
-			interval = 700,
+			interval = 648,
 			waves = {{
 				delay = 0,
 				path_index = 4,
@@ -807,7 +807,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -834,7 +834,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 300,
+						interval_next = 224,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -861,7 +861,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 40,
+						interval_next = 30,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -887,8 +887,8 @@ return {
 					{
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
-						interval = 90,
-						interval_next = 390,
+						interval = 83,
+						interval_next = 291,
 						max = 6,
 						max_same = 0,
 						path = 1
@@ -897,7 +897,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -915,7 +915,7 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -933,44 +933,44 @@ return {
 						creep = "enemy_tinbeard_gunman",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 90,
+						interval_next = 67,
 						max = 1,
 						max_same = 0,
 						path = 3
 					}
 				}
 			}, {
-				delay = 330,
+				delay = 246,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 300,
+					interval = 56,
+					interval_next = 224,
 					max = 2,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
-					interval = 90,
-					interval_next = 300,
+					interval = 83,
+					interval_next = 224,
 					max = 2,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
-					interval = 90,
-					interval_next = 300,
+					interval = 83,
+					interval_next = 224,
 					max = 3,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
-					interval = 90,
-					interval_next = 300,
+					interval = 83,
+					interval_next = 224,
 					max = 3,
 					max_same = 0,
 					path = 3
@@ -978,7 +978,7 @@ return {
 			}}
 		},
 		{
-			interval = 600,
+			interval = 555,
 			waves = {{
 				delay = 0,
 				path_index = 3,
@@ -996,7 +996,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1014,7 +1014,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 80,
+						interval_next = 60,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1022,8 +1022,8 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 90,
-						interval_next = 300,
+						interval = 83,
+						interval_next = 224,
 						max = 3,
 						max_same = 0,
 						path = 3
@@ -1041,7 +1041,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1059,7 +1059,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1077,7 +1077,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 80,
+						interval_next = 60,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1085,8 +1085,8 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 90,
-						interval_next = 120,
+						interval = 83,
+						interval_next = 90,
 						max = 5,
 						max_same = 0,
 						path = 3
@@ -1113,7 +1113,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 15,
+						interval_next = 11,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1140,7 +1140,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 15,
+						interval_next = 11,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1167,7 +1167,7 @@ return {
 						creep = "enemy_bruiser",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 15,
+						interval_next = 11,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1175,8 +1175,8 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 30,
-						interval_next = 180,
+						interval = 28,
+						interval_next = 134,
 						max = 4,
 						max_same = 0,
 						path = 3
@@ -1184,15 +1184,15 @@ return {
 					{
 						creep = "enemy_cyclopter_pilot",
 						fixed_sub_path = 0,
-						interval = 30,
-						interval_next = 180,
+						interval = 28,
+						interval_next = 134,
 						max = 4,
 						max_same = 0,
 						path = 3
 					}
 				}
 			}, {
-				delay = 300,
+				delay = 224,
 				path_index = 2,
 				spawns = {
 					{
@@ -1208,7 +1208,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 320,
+						interval_next = 239,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1226,7 +1226,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 320,
+						interval_next = 239,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1235,7 +1235,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1253,7 +1253,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 320,
+						interval_next = 239,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1262,7 +1262,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1280,7 +1280,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1298,7 +1298,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 320,
+						interval_next = 239,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1307,7 +1307,7 @@ return {
 			}}
 		},
 		{
-			interval = 650,
+			interval = 601,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -1316,7 +1316,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 15,
+					interval_next = 11,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1332,7 +1332,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 180,
+					interval_next = 134,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1340,7 +1340,7 @@ return {
 					creep = "enemy_smokebeard_engineer",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 500,
+					interval_next = 373,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1348,7 +1348,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 15,
+					interval_next = 11,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1364,7 +1364,7 @@ return {
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 240,
+					interval_next = 179,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1386,7 +1386,7 @@ return {
 					path = 3
 				}}
 			}, {
-				delay = 450,
+				delay = 336,
 				path_index = 1,
 				spawns = {
 					{
@@ -1402,7 +1402,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1420,7 +1420,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1429,7 +1429,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 420,
+						interval_next = 314,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1438,7 +1438,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1456,24 +1456,6 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 60,
-						max = 1,
-						max_same = 0,
-						path = 3
-					},
-					{
-						creep = "enemy_warhammer_guard",
-						fixed_sub_path = 1,
-						interval = 0,
-						interval_next = 0,
-						max = 1,
-						max_same = 0,
-						path = 2
-					},
-					{
-						creep = "enemy_warhammer_guard",
-						fixed_sub_path = 1,
-						interval = 0,
 						interval_next = 45,
 						max = 1,
 						max_same = 0,
@@ -1492,7 +1474,7 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1510,7 +1492,25 @@ return {
 						creep = "enemy_warhammer_guard",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
+						max = 1,
+						max_same = 0,
+						path = 3
+					},
+					{
+						creep = "enemy_warhammer_guard",
+						fixed_sub_path = 1,
+						interval = 0,
+						interval_next = 0,
+						max = 1,
+						max_same = 0,
+						path = 2
+					},
+					{
+						creep = "enemy_warhammer_guard",
+						fixed_sub_path = 1,
+						interval = 0,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1519,7 +1519,7 @@ return {
 			}}
 		},
 		{
-			interval = 700,
+			interval = 648,
 			waves = {{
 				delay = 0,
 				path_index = 1,
@@ -1537,7 +1537,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1555,7 +1555,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 330,
+						interval_next = 246,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1573,7 +1573,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 30,
+						interval_next = 22,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1591,7 +1591,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 330,
+						interval_next = 246,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1600,7 +1600,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1618,7 +1618,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 60,
+						interval_next = 45,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1627,7 +1627,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 35,
+						interval_next = 26,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1645,64 +1645,64 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 60,
+						interval_next = 45,
 						max = 1,
 						max_same = 0,
 						path = 3
 					}
 				}
 			}, {
-				delay = 400,
+				delay = 299,
 				path_index = 2,
 				spawns = {{
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 15,
-					interval_next = 30,
+					interval = 14,
+					interval_next = 22,
 					max = 4,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_cyclopter_pilot",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 330,
+					interval = 56,
+					interval_next = 246,
 					max = 4,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 15,
-					interval_next = 30,
+					interval = 14,
+					interval_next = 22,
 					max = 4,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_clockwork_spider",
 					fixed_sub_path = 0,
-					interval = 15,
-					interval_next = 30,
+					interval = 14,
+					interval_next = 22,
 					max = 4,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_cyclopter_pilot",
 					fixed_sub_path = 0,
-					interval = 60,
-					interval_next = 330,
+					interval = 56,
+					interval_next = 246,
 					max = 6,
 					max_same = 0,
 					path = 3
 				}}
 			}, {
-				delay = 400,
+				delay = 299,
 				path_index = 4,
 				spawns = {{
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1718,7 +1718,7 @@ return {
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 450,
+					interval_next = 336,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1726,7 +1726,7 @@ return {
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1742,7 +1742,7 @@ return {
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 90,
+					interval_next = 67,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1750,7 +1750,7 @@ return {
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 30,
+					interval_next = 22,
 					max = 1,
 					max_same = 0,
 					path = 1
@@ -1766,7 +1766,7 @@ return {
 					creep = "enemy_tinbeard_gunman",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 90,
+					interval_next = 67,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1774,7 +1774,7 @@ return {
 			}}
 		},
 		{
-			interval = 360,
+			interval = 333,
 			waves = {{
 				delay = 0,
 				path_index = 4,
@@ -1790,7 +1790,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 45,
+					interval_next = 34,
 					max = 1,
 					max_same = 0,
 					path = 2
@@ -1798,7 +1798,7 @@ return {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 1,
 					interval = 0,
-					interval_next = 45,
+					interval_next = 34,
 					max = 1,
 					max_same = 0,
 					path = 3
@@ -1820,20 +1820,20 @@ return {
 					path = 3
 				}}
 			}, {
-				delay = 420,
+				delay = 314,
 				path_index = 3,
 				spawns = {{
 					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
-					interval = 30,
-					interval_next = 80,
+					interval = 28,
+					interval_next = 60,
 					max = 10,
 					max_same = 0,
 					path = 3
 				}, {
 					creep = "enemy_warhammer_guard",
 					fixed_sub_path = 0,
-					interval = 40,
+					interval = 37,
 					interval_next = 0,
 					max = 10,
 					max_same = 0,
@@ -1847,7 +1847,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1865,7 +1865,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 180,
+						interval_next = 134,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1874,7 +1874,7 @@ return {
 						creep = "enemy_smokebeard_engineer",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 480,
+						interval_next = 359,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1883,7 +1883,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 25,
+						interval_next = 19,
 						max = 1,
 						max_same = 0,
 						path = 1
@@ -1901,7 +1901,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 120,
+						interval_next = 90,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1919,7 +1919,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1937,7 +1937,7 @@ return {
 						creep = "enemy_chomp_bot",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 45,
+						interval_next = 34,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1955,7 +1955,7 @@ return {
 						creep = "enemy_smokebeard_engineer",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 180,
+						interval_next = 134,
 						max = 1,
 						max_same = 0,
 						path = 3
@@ -1963,22 +1963,22 @@ return {
 					{
 						creep = "enemy_clockwork_spider",
 						fixed_sub_path = 0,
-						interval = 15,
-						interval_next = 120,
-						max = 5,
-						max_same = 0,
-						path = 3
-					},
-					{
-						creep = "enemy_clockwork_spider",
-						fixed_sub_path = 0,
-						interval = 15,
+						interval = 14,
 						interval_next = 90,
 						max = 5,
 						max_same = 0,
 						path = 3
 					},
 					{
+						creep = "enemy_clockwork_spider",
+						fixed_sub_path = 0,
+						interval = 14,
+						interval_next = 67,
+						max = 5,
+						max_same = 0,
+						path = 3
+					},
+					{
 						creep = "enemy_smokebeard_engineer",
 						fixed_sub_path = 1,
 						interval = 0,
@@ -1991,7 +1991,7 @@ return {
 						creep = "enemy_smokebeard_engineer",
 						fixed_sub_path = 1,
 						interval = 0,
-						interval_next = 180,
+						interval_next = 134,
 						max = 1,
 						max_same = 0,
 						path = 3

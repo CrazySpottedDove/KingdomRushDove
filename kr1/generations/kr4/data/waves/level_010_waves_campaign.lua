@@ -2,49 +2,49 @@ return {
 	cash = 900,
 	groups = {
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 155,
+					interval_next = 141,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 2
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 387,
+					interval_next = 352,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 4
 				}, {
 					interval = 0,
@@ -58,20 +58,20 @@ return {
 			}}
 		},
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 516,
+					interval_next = 470,
 					max = 4
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
@@ -80,18 +80,18 @@ return {
 					max = 6
 				}}
 			}, {
-				delay = 387,
+				delay = 352,
 				path_index = 3,
 				spawns = {{
-					interval = 194,
+					interval = 179,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 327,
+					interval_next = 298,
 					max = 2
 				}, {
-					interval = 139,
+					interval = 129,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
@@ -102,17 +102,17 @@ return {
 			}}
 		},
 		{
-			interval = 833,
+			interval = 771,
 			waves = {{
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 2
 				}, {
 					interval = 0,
@@ -120,23 +120,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 1,
-					interval_next = 344,
+					interval_next = 313,
 					max = 1
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 387,
+					interval_next = 352,
 					max = 4
 				}, {
 					interval = 0,
@@ -144,7 +144,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 1,
-					interval_next = 181,
+					interval_next = 165,
 					max = 1
 				}, {
 					interval = 0,
@@ -158,7 +158,7 @@ return {
 			}}
 		},
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -168,39 +168,39 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 241,
+					interval_next = 220,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 2
 				}, {
 					interval = 0,
@@ -208,31 +208,31 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 2
 				}}
 			}}
 		},
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 3
 				}, {
 					interval = 0,
@@ -240,23 +240,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 1,
-					interval_next = 344,
+					interval_next = 313,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 155,
+					interval_next = 141,
 					max = 3
 				}, {
 					interval = 0,
@@ -264,23 +264,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 1,
-					interval_next = 310,
+					interval_next = 282,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 103,
+					interval_next = 94,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 3
 				}, {
 					interval = 0,
@@ -288,7 +288,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 2,
-					interval_next = 344,
+					interval_next = 313,
 					max = 1
 				}, {
 					interval = 0,
@@ -302,7 +302,7 @@ return {
 			}}
 		},
 		{
-			interval = 833,
+			interval = 771,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -312,7 +312,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 602,
+					interval_next = 548,
 					max = 1
 				}, {
 					interval = 0,
@@ -320,15 +320,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 69,
+					interval_next = 63,
 					max = 1
 				}, {
-					interval = 32,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 688,
+					interval_next = 627,
 					max = 2
 				}, {
 					interval = 0,
@@ -340,45 +340,45 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 284,
+				delay = 259,
 				path_index = 1,
 				spawns = {{
-					interval = 42,
+					interval = 39,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 3
 				}, {
-					interval = 46,
+					interval = 43,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 3
 				}}
 			}}
 		},
 		{
-			interval = 1018,
+			interval = 942,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -388,26 +388,26 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_leap_dragon",
 					path = 1,
-					interval_next = 206,
+					interval_next = 188,
 					max = 1
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 2
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
@@ -416,10 +416,10 @@ return {
 					max = 3
 				}}
 			}, {
-				delay = 258,
+				delay = 235,
 				path_index = 3,
 				spawns = {{
-					interval = 167,
+					interval = 154,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -427,7 +427,7 @@ return {
 					interval_next = 0,
 					max = 8
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -438,7 +438,7 @@ return {
 			}}
 		},
 		{
-			interval = 555,
+			interval = 513,
 			waves = {{
 				delay = 0,
 				path_index = 3,
@@ -448,23 +448,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 2,
-					interval_next = 52,
+					interval_next = 47,
 					max = 1
 				}, {
-					interval = 148,
+					interval = 137,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 4
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 413,
+					interval_next = 376,
 					max = 2
 				}, {
 					interval = 0,
@@ -472,26 +472,26 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 1
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 3
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -500,29 +500,29 @@ return {
 					max = 2
 				}}
 			}, {
-				delay = 284,
+				delay = 259,
 				path_index = 4,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 361,
+					interval_next = 329,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 3
 				}}
 			}}
 		},
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
 				delay = 0,
 				path_index = 3,
@@ -532,7 +532,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
 					interval = 0,
@@ -540,7 +540,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 2,
-					interval_next = 206,
+					interval_next = 188,
 					max = 1
 				}, {
 					interval = 0,
@@ -548,7 +548,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
 					interval = 0,
@@ -556,7 +556,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 2,
-					interval_next = 258,
+					interval_next = 235,
 					max = 1
 				}, {
 					interval = 0,
@@ -564,7 +564,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 13,
+					interval_next = 12,
 					max = 1
 				}, {
 					interval = 0,
@@ -572,7 +572,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 2,
-					interval_next = 206,
+					interval_next = 188,
 					max = 1
 				}, {
 					interval = 0,
@@ -580,7 +580,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 13,
+					interval_next = 12,
 					max = 1
 				}, {
 					interval = 0,
@@ -592,42 +592,42 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 172,
+				delay = 157,
 				path_index = 4,
 				spawns = {{
-					interval = 46,
+					interval = 43,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 344,
+					interval_next = 313,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 3
 				}, {
-					interval = 46,
+					interval = 43,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 155,
+					interval_next = 141,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
@@ -644,15 +644,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 516,
+					interval_next = 470,
 					max = 2
 				}, {
 					interval = 0,
@@ -660,7 +660,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 2,
-					interval_next = 206,
+					interval_next = 188,
 					max = 1
 				}, {
 					interval = 0,
@@ -668,10 +668,10 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 43,
+					interval_next = 39,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
@@ -682,45 +682,45 @@ return {
 			}}
 		},
 		{
-			interval = 648,
+			interval = 599,
 			waves = {{
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 1
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 2
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 138,
+					interval_next = 126,
 					max = 2
 				}}
 			}, {
-				delay = 292,
+				delay = 266,
 				path_index = 1,
 				spawns = {
 					{
@@ -729,7 +729,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 1,
-						interval_next = 22,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -747,7 +747,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 3,
-						interval_next = 26,
+						interval_next = 24,
 						max = 1
 					},
 					{
@@ -774,7 +774,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_huntress",
 						path = 3,
-						interval_next = 361,
+						interval_next = 329,
 						max = 1
 					},
 					{
@@ -783,7 +783,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 1,
-						interval_next = 22,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -801,16 +801,16 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 3,
-						interval_next = 26,
+						interval_next = 24,
 						max = 1
 					},
 					{
-						interval = 56,
+						interval = 52,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_northern_huntress",
 						path = 3,
-						interval_next = 361,
+						interval_next = 329,
 						max = 5
 					},
 					{
@@ -819,7 +819,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 1,
-						interval_next = 22,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -837,11 +837,11 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 3,
-						interval_next = 26,
+						interval_next = 24,
 						max = 1
 					},
 					{
-						interval = 19,
+						interval = 18,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_northern_huntress",
@@ -851,47 +851,47 @@ return {
 					}
 				}
 			}, {
-				delay = 258,
+				delay = 235,
 				path_index = 4,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 310,
+					interval_next = 282,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 6
 				}}
 			}}
 		},
 		{
-			interval = 740,
+			interval = 685,
 			waves = {{
-				delay = 258,
+				delay = 235,
 				path_index = 3,
 				spawns = {{
 					interval = 0,
@@ -899,7 +899,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 2,
-					interval_next = 17,
+					interval_next = 15,
 					max = 1
 				}, {
 					interval = 0,
@@ -907,15 +907,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 421,
+					interval_next = 383,
 					max = 4
 				}, {
 					interval = 0,
@@ -923,7 +923,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 2,
-					interval_next = 17,
+					interval_next = 15,
 					max = 1
 				}, {
 					interval = 0,
@@ -934,51 +934,51 @@ return {
 					interval_next = 0,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 5
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 258,
+					interval_next = 235,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -986,15 +986,15 @@ return {
 					interval_next = 0,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -1005,17 +1005,17 @@ return {
 			}}
 		},
 		{
-			interval = 833,
+			interval = 771,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 6
 				}, {
 					interval = 0,
@@ -1023,23 +1023,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
 					path = 1,
-					interval_next = 310,
+					interval_next = 282,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 103,
+					interval_next = 94,
 					max = 4
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 4
 				}, {
 					interval = 0,
@@ -1047,23 +1047,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
 					path = 1,
-					interval_next = 310,
+					interval_next = 282,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_berserker",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 4
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 4
 				}, {
 					interval = 0,
@@ -1083,7 +1083,7 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 688,
+				delay = 627,
 				path_index = 3,
 				spawns = {{
 					interval = 0,
@@ -1091,7 +1091,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 2,
-					interval_next = 22,
+					interval_next = 20,
 					max = 1
 				}, {
 					interval = 0,
@@ -1099,7 +1099,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
 					interval = 0,
@@ -1107,15 +1107,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 1,
-					interval_next = 258,
+					interval_next = 235,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
 					path = 1,
-					interval_next = 387,
+					interval_next = 352,
 					max = 3
 				}, {
 					interval = 0,
@@ -1123,7 +1123,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 2,
-					interval_next = 22,
+					interval_next = 20,
 					max = 1
 				}, {
 					interval = 0,
@@ -1131,7 +1131,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 3,
-					interval_next = 206,
+					interval_next = 188,
 					max = 1
 				}, {
 					interval = 0,
@@ -1153,7 +1153,7 @@ return {
 			}}
 		},
 		{
-			interval = 833,
+			interval = 771,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -1171,15 +1171,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 1
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 6
 				}, {
 					interval = 0,
@@ -1187,7 +1187,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
 					path = 1,
-					interval_next = 688,
+					interval_next = 627,
 					max = 1
 				}, {
 					interval = 0,
@@ -1203,23 +1203,23 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 1
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
 					path = 3,
-					interval_next = 34,
+					interval_next = 31,
 					max = 6
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 34,
+					interval_next = 31,
 					max = 3
 				}, {
 					interval = 0,
@@ -1239,15 +1239,15 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 602,
+				delay = 548,
 				path_index = 4,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_berserker",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 2
 				}, {
 					interval = 0,
@@ -1275,23 +1275,23 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 817,
+				delay = 744,
 				path_index = 3,
 				spawns = {{
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 26,
+					interval_next = 24,
 					max = 5
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 103,
+					interval_next = 94,
 					max = 3
 				}, {
 					interval = 0,
@@ -1299,7 +1299,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_apex_stalker",
 					path = 2,
-					interval_next = 13,
+					interval_next = 12,
 					max = 1
 				}, {
 					interval = 0,
@@ -1313,7 +1313,7 @@ return {
 			}}
 		},
 		{
-			interval = 833,
+			interval = 771,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -1323,7 +1323,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 129,
+					interval_next = 117,
 					max = 1
 				}, {
 					interval = 0,
@@ -1331,7 +1331,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 2,
-					interval_next = 129,
+					interval_next = 117,
 					max = 1
 				}, {
 					interval = 0,
@@ -1339,7 +1339,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 688,
+					interval_next = 627,
 					max = 1
 				}, {
 					interval = 0,
@@ -1347,7 +1347,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_nanoq_warbear",
 					path = 1,
-					interval_next = 129,
+					interval_next = 117,
 					max = 1
 				}, {
 					interval = 0,
@@ -1358,32 +1358,32 @@ return {
 					interval_next = 0,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 69,
+					interval_next = 63,
 					max = 3
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
 					path = 3,
-					interval_next = 69,
+					interval_next = 63,
 					max = 3
 				}}
 			}, {
-				delay = 103,
+				delay = 94,
 				path_index = 3,
 				spawns = {{
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 103,
+					interval_next = 94,
 					max = 5
 				}, {
 					interval = 0,
@@ -1406,39 +1406,39 @@ return {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 93,
+					interval = 86,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 4
 				}, {
-					interval = 74,
+					interval = 68,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 52,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 4
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 172,
+					interval_next = 157,
 					max = 4
 				}, {
-					interval = 23,
+					interval = 21,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
@@ -1447,23 +1447,23 @@ return {
 					max = 4
 				}}
 			}, {
-				delay = 516,
+				delay = 470,
 				path_index = 3,
 				spawns = {{
-					interval = 42,
+					interval = 39,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_apex_stalker",
 					path = 3,
-					interval_next = 9,
+					interval_next = 8,
 					max = 3
 				}, {
-					interval = 46,
+					interval = 43,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 103,
+					interval_next = 94,
 					max = 4
 				}, {
 					interval = 0,
@@ -1471,7 +1471,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 2,
-					interval_next = 26,
+					interval_next = 24,
 					max = 1
 				}, {
 					interval = 0,
@@ -1485,28 +1485,28 @@ return {
 			}}
 		},
 		{
-			interval = 648,
+			interval = 599,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 516,
+					interval_next = 470,
 					max = 2
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_nanoq_warbear",
 					path = 3,
-					interval_next = 344,
+					interval_next = 313,
 					max = 2
 				}, {
-					interval = 111,
+					interval = 103,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_nanoq_warbear",
@@ -1515,7 +1515,7 @@ return {
 					max = 4
 				}}
 			}, {
-				delay = 206,
+				delay = 188,
 				path_index = 1,
 				spawns = {
 					{
@@ -1524,7 +1524,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_berserker",
 						path = 1,
-						interval_next = 52,
+						interval_next = 47,
 						max = 1
 					},
 					{
@@ -1569,7 +1569,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_huntress",
 						path = 3,
-						interval_next = 516,
+						interval_next = 470,
 						max = 1
 					},
 					{
@@ -1578,7 +1578,7 @@ return {
 						fixed_sub_path = 0,
 						creep = "enemy_northern_berserker",
 						path = 3,
-						interval_next = 52,
+						interval_next = 47,
 						max = 1
 					},
 					{
@@ -1605,7 +1605,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_huntress",
 						path = 3,
-						interval_next = 86,
+						interval_next = 78,
 						max = 1
 					},
 					{
@@ -1632,25 +1632,25 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_northern_huntress",
 						path = 3,
-						interval_next = 275,
+						interval_next = 250,
 						max = 1
 					},
 					{
-						interval = 37,
+						interval = 34,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_northern_wildling",
 						path = 3,
-						interval_next = 86,
+						interval_next = 78,
 						max = 5
 					},
 					{
-						interval = 37,
+						interval = 34,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_northern_wildling",
 						path = 3,
-						interval_next = 52,
+						interval_next = 47,
 						max = 5
 					},
 					{
@@ -1664,23 +1664,23 @@ return {
 					}
 				}
 			}, {
-				delay = 413,
+				delay = 376,
 				path_index = 3,
 				spawns = {{
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 155,
+					interval_next = 141,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_apex_stalker",
 					path = 3,
-					interval_next = 155,
+					interval_next = 141,
 					max = 2
 				}, {
 					interval = 0,
@@ -1688,34 +1688,34 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
 					path = 1,
-					interval_next = 103,
+					interval_next = 94,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 26,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_glacial_wolf",
 					path = 3,
-					interval_next = 77,
+					interval_next = 70,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 77,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
 					path = 3,
-					interval_next = 52,
+					interval_next = 47,
 					max = 5
 				}, {
-					interval = 37,
+					interval = 34,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_blue_wyvern",
