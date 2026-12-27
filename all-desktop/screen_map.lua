@@ -6176,7 +6176,7 @@ function EncyclopediaView:load_creeps(index)
 			local enemy_thumb_fmt = entry.thumbnail
 
 			local pos = v(math.fmod(d - 1, 8) * 47.25 + 35, math.floor((d - 1) / 8) * 47.25 + 140)
-			local seen = GENS:is_encyclopedia_entry_seen(entry, screen_map.user_data.seen)
+			local seen = screen_map.user_data.seen[entry.template_name] and true or false
 			local cell = self:create_thumb_cell("creep", seen and enemy_thumb_fmt or thumb_frame_sources.creep.lock, pos)
 
 			self.creep:add_child(cell)
@@ -6218,7 +6218,7 @@ function EncyclopediaView:load_creeps(index)
 
 	local first_creep_entry = encyclopedia_entries[(index - 1) * creeps_per_page + 1]
 
-	if first_creep_entry and GENS:is_encyclopedia_entry_seen(first_creep_entry, screen_map.user_data.seen) then
+	if first_creep_entry and screen_map.user_data.seen[first_creep_entry.template_name] then
 		if first_cell then
 			first_cell._state = "select"
 			self._selected_cell = first_cell

@@ -166,7 +166,6 @@ return {
 	},
 	{
 		template_name = "enemy_farmer_bucket",
-		aliases = {"enemy_farmer_mile", "enemy_farmer_rake", "enemy_farmer_rooster", "enemy_farmer_scythe"},
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0039",
 		portrait = "kr4_encyclopedia_creeps_0038"
 	},
