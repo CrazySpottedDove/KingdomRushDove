@@ -177,7 +177,8 @@ return {
 			"tower_crossbows",
 			"tower_sentry",
 			"tower_tree",
-			"tower_owl"
+			"tower_owl",
+			"tower_elven_barrack"
 		},
 		schema_version = 3,
 		seen = {}

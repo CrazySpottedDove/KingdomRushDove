@@ -52160,6 +52160,37 @@ function scripts.enemy_war_wagon.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.bullet_arcane_magus = {}
+
+function scripts.bullet_arcane_magus.update(this, store)
+	local b = this.bullet
+	local sprite = this.render.sprites[1]
+	local dx, dy = b.to.x - b.from.x, b.to.y - b.from.y
+	sprite.r = V.angleTo(-dx, -dy)
+	while store.tick_ts < b.ts do
+		coroutine.yield()
+	end
+	while store.tick_ts - b.ts < b.flight_time do
+		local dt = store.tick_ts - b.ts
+		local t = (dt / b.flight_time) ^ 2
+		this.pos.x, this.pos.y = b.from.x + dx * t, b.from.y + dy * t
+		sprite.alpha = 255 * math.min(1, dt / b.fade_time)
+		coroutine.yield()
+	end
+
+	S:queue(this.sound_events.hit)
+	SU.insert_sprite(store, b.hit_fx, v(b.to.x, b.to.y + 2))
+	local targets = U.find_soldiers_in_range(store.soldiers, b.to, 0, b.damage_radius, b.damage_flags, b.damage_bans)
+	if targets then
+		for _, target in ipairs(targets) do
+			if not SU.unit_dodges(store, target, true) then
+				queue_damage(store, E.assign_damage(b.damage_type, math.random(b.damage_min, b.damage_max), this.id, target.id))
+			end
+		end
+	end
+	simulation:queue_remove_entity(this)
+end
+
 scripts.enemy_linirea_caster = {}
 
 function scripts.enemy_linirea_caster.update(this, store)
@@ -52280,11 +52311,69 @@ function scripts.enemy_linirea_caster.update(this, store)
 		return true
 	end
 
+	local walk_cast = cast
+	local rain = this.timed_attacks.list[2]
+	if rain then
+		walk_cast = function()
+			if cast() then
+				return true
+			end
+			if interrupted() or not enemy_ready_to_magic_attack(this, store, rain) or #this.enemy.blockers > 0 or not P:is_node_valid(np.pi, np.ni) then
+				return false
+			end
+
+			local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 0, rain.max_range, rain.vis_flags, rain.vis_bans)
+			local best = rain.min_targets - 1
+			local center
+			if soldiers and #soldiers >= rain.min_targets then
+				for _, candidate in ipairs(soldiers) do
+					local count, x, y = 0, 0, 0
+					for _, soldier in ipairs(soldiers) do
+						if U.is_inside_ellipse(soldier.pos, candidate.pos, rain.crowd_radius) then
+							count, x, y = count + 1, x + soldier.pos.x, y + soldier.pos.y
+						end
+					end
+					if count > best then
+						best = count
+						center = v(x / count, y / count)
+					end
+				end
+			end
+			if not center then
+				rain.ts = store.tick_ts - rain.cooldown + 0.1
+				return false
+			end
+
+			rain.ts = store.tick_ts
+			local an, af = U.animation_name_facing_point(this, rain.animation, center)
+			U.animation_start_default(this, an, af, store.tick_ts, false)
+			S:queue(rain.sound)
+			if U.y_wait_conditional(store, rain.shoot_time, interrupted) then
+				return true
+			end
+			for i = 1, rain.count do
+				local shot = E:create_entity(rain.bullet)
+				local b = shot.bullet
+				b.source_id = this.id
+				b.ts = store.tick_ts + (i - 1) * rain.interval
+				b.to = v(center.x + U.frandom(-0.5, 0.5) * rain.width, center.y)
+				b.from = v(b.to.x + rain.origin.x, b.to.y + rain.origin.y)
+				shot.pos = V.vclone(b.from)
+				if i == 1 then
+					shot.sound_events.hit = rain.sound_hit
+				end
+				simulation:queue_insert_entity(shot)
+			end
+			SU.y_enemy_animation_wait(this)
+			return true
+		end
+	end
+
 	while not this.health.dead do
 		if this.unit.is_stunned then
 			SU.y_enemy_stun(store, this)
 		else
-			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, cast, cast)
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, walk_cast, cast)
 			coroutine.yield()
 		end
 	end

@@ -1530,6 +1530,12 @@ function game_gui:select_entity(e)
 
 	self.selected_entity = e
 
+	if e.user_selection and e.user_selection.direct_point then
+		e.user_selection.in_progress = true
+		self:set_mode(GUI_MODE_SELECT_POINT)
+		return
+	end
+
 	if e.tower then
 		game_gui.towermenu:show()
 	elseif e.hero then

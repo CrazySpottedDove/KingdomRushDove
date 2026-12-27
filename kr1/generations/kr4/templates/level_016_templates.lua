@@ -12,6 +12,87 @@ local tt = E:register_t("decal_kr4_016_chair", "decal")
 tt.render.sprites[1].prefix = "stage_kr4_016_lightseeker_chair"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].anchor.y = 0.05
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+
+E:add_comps(tt, "taunts")
+tt.taunts.duration = 2.5
+tt.taunts.shoutbox = {
+	tail = "bottom",
+	border_color = {69, 112, 175, 255}
+}
+for key, count in pairs({
+	INTRO = 2,
+	BATTLE = 6,
+	BOSSFIGHT = 1,
+	END = 2
+}) do
+	local set = E:clone_c("taunt_set")
+	set.format = "ENEMY_GERALD_" .. key .. "_TAUNT_%d"
+	set.end_idx = count
+	tt.taunts.sets[key] = set
+end
+
+for _, cfg in ipairs({{"waiter", "lightseeker_waiter", "in", 0.5}, {"dummy", "lightseeker_dummy", "walk", 0.53}, {"gerald", "lightseeker", "spawnWalk", 0.21}, {"cage", "veznan_cage", "in", 0.18}, {"flag", "stage15_tower_flag", "run", 0.06}}) do
+	tt = E:register_t("decal_kr4_016_" .. cfg[1], "decal")
+	tt.render.sprites[1].prefix = "stage_kr4_016_" .. cfg[2]
+	tt.render.sprites[1].name = cfg[3]
+	tt.render.sprites[1].anchor.y = cfg[4]
+	tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
+end
+tt = E:get_template("decal_kr4_016_cage")
+tt.render.sprites[1].z = Z_OBJECTS_COVERS + 2
+tt.render.sprites[2] = E:clone_c("sprite")
+tt.render.sprites[2].name = "stage_kr4_016_veznan_cage_decal"
+tt.render.sprites[2].animated = false
+tt.render.sprites[2].z = Z_DECALS
+
+tt = E:register_t("decal_kr4_016_party", "decal_scripted")
+for i, name in ipairs({"chair", "dance2", "dance3", "chori", "choriSmoke", "dance1", "idle"}) do
+	local sprite = E:clone_c("sprite")
+	tt.render.sprites[i] = sprite
+	sprite.prefix = "stage_kr4_016_stage15_modos_tower_party"
+	sprite.name = name
+	sprite.z = Z_OBJECTS_COVERS
+end
+tt.main_script.update = function(this, store)
+	while true do
+		U.y_wait_unconditional(store, math.random(4, 8))
+		U.y_animation_play(this, "mozo", nil, store.tick_ts, 1, 7)
+		U.animation_start_specific(this, "idle", nil, store.tick_ts, true, 7)
+	end
+end
+
+tt = E:register_t("mod_kr4_016_courage", "modifier")
+E:add_comps(tt, "render", "armor_buff", "tween")
+tt.armor_buff.max_factor = 0.8
+tt.modifier.duration = 4
+tt.modifier.use_mod_offset = false
+tt.main_script.insert = scripts.mod_armor_buff.insert
+tt.main_script.update = scripts.mod_armor_buff.update
+tt.main_script.remove = scripts.mod_armor_buff.remove
+tt.render.sprites[1].name = "stage_kr4_016_paladin_modifier_effect_run"
+tt.render.sprites[1].anchor.y = 0.1
+tt.render.sprites[1].z = Z_EFFECTS
+tt.render.sprites[2] = E:clone_c("sprite")
+tt.render.sprites[2].name = "stage_kr4_016_paladin_modifier_decal_run"
+tt.render.sprites[2].z = Z_DECALS
+tt.tween.remove = false
+for i = 1, 2 do
+	local prop = E:clone_c("tween_prop")
+	prop.sprite_id = i
+	prop.keys = {{0, 0}, {i == 1 and 0.25 or 0.15, 255}, {3.75, 255}, {4, 0}}
+	tt.tween.props[i] = prop
+end
+
+tt = E:register_t("decal_kr4_016_courage", "decal_tween")
+tt.render.sprites[1].animated = false
+tt.render.sprites[1].name = "lightseeker_decal"
+tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[1].scale = v(0.25, 0.25)
+tt.tween.props[1].keys = {{0, 255}, {0.7, 0}}
+tt.tween.props[2] = E:clone_c("tween_prop")
+tt.tween.props[2].name = "scale"
+tt.tween.props[2].keys = {{0, v(0.25, 0.25)}, {0.7, v(1, 1)}}
 
 tt = E:register_t("decal_kr4_016_groot", "decal_scripted")
 E:add_comps(tt, "ui")
@@ -20,16 +101,18 @@ tt.render.sprites[1].name = "idle1"
 tt.render.sprites[1].anchor.y = 0.14
 tt.ui.can_select = false
 tt.ui.click_rect = V.r(-48, -12, 96, 96)
-tt.click_animations = {"dance", "call1", "call2", "to2"}
+tt.ui.can_click = true
 tt.main_script.update = function(this, store)
-	while true do
-		if this.ui.clicked then
-			U.y_animation_play_default(this, table.random(this.click_animations), nil, store.tick_ts)
-			this.ui.clicked = nil
-			U.animation_start_default(this, "idle1", nil, store.tick_ts, true)
+	for _, anim in ipairs({"call1", "call2", "to2", "toGroot"}) do
+		while not this.ui.clicked do
+			coroutine.yield()
 		end
-		coroutine.yield()
+		this.ui.clicked = nil
+		U.y_animation_play_default(this, anim, nil, store.tick_ts)
+		U.animation_start_default(this, anim == "to2" and "idle2" or "idle1", nil, store.tick_ts, true)
 	end
+	this.ui.can_click = false
+	U.animation_start_default(this, "dance", nil, store.tick_ts, true)
 end
 
 local function spawn(template, pi, spi, ni, pos)
