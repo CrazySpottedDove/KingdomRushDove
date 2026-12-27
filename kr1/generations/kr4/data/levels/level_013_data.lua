@@ -336,23 +336,24 @@ return {
 			pos = v(226, 628)
 		},
 		{
-			template = "decal_kr4_013_pumpkin",
+			template = "decal_kr4_013_pumpkin_small",
 			pos = v(80, 230)
 		},
 		{
-			template = "decal_kr4_013_pumpkin",
+			template = "decal_kr4_013_pumpkin_small",
 			pos = v(114, 236)
 		},
 		{
-			template = "decal_kr4_013_pumpkin",
+			template = "decal_kr4_013_pumpkin_small",
 			pos = v(100, 215)
 		},
 		{
-			template = "decal_kr4_013_pumpkin",
+			template = "decal_kr4_013_pumpkin_small",
 			pos = v(38, 204)
 		},
 		{
-			template = "decal_kr4_013_pumpkin",
+			template = "decal_kr4_013_pumpkin_small",
+			["render.sprites[1].flip_x"] = true,
 			pos = v(55, 223)
 		},
 		{
@@ -361,6 +362,7 @@ return {
 		},
 		{
 			template = "decal_kr4_013_pumpkin",
+			["render.sprites[1].flip_x"] = true,
 			pos = v(91, 242)
 		},
 		{
@@ -369,6 +371,7 @@ return {
 		},
 		{
 			template = "decal_kr4_013_pumpkin",
+			["render.sprites[1].flip_x"] = true,
 			pos = v(93, 182)
 		},
 		{

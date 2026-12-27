@@ -2173,7 +2173,7 @@ function screen:build_slots()
 					end
 				end
 				for _, enemy in ipairs(enemy_catalog) do
-					if seen[enemy.template_name] then
+					if GENS:is_encyclopedia_entry_seen(enemy, seen) then
 						enemies = enemies + 1
 					end
 				end

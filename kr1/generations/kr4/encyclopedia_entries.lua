@@ -162,32 +162,18 @@ return {
 	{
 		template_name = "enemy_hunting_dog",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0054",
-		portrait = "kr4_encyclopedia_creeps_0054"
+		portrait = "kr4_encyclopedia_creeps_0047"
 	},
 	{
 		template_name = "enemy_farmer_bucket",
+		aliases = {"enemy_farmer_mile", "enemy_farmer_rake", "enemy_farmer_rooster", "enemy_farmer_scythe"},
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0039",
-		portrait = "kr4_encyclopedia_creeps_0039"
-	},
-	{
-		template_name = "enemy_farmer_mile",
-		thumbnail = "kr4_encyclopedia_creep_thumbs_0040",
-		portrait = "kr4_encyclopedia_creeps_0040"
-	},
-	{
-		template_name = "enemy_farmer_rake",
-		thumbnail = "kr4_encyclopedia_creep_thumbs_0041",
-		portrait = "kr4_encyclopedia_creeps_0041"
-	},
-	{
-		template_name = "enemy_farmer_rooster",
-		thumbnail = "kr4_encyclopedia_creep_thumbs_0042",
-		portrait = "kr4_encyclopedia_creeps_0042"
+		portrait = "kr4_encyclopedia_creeps_0038"
 	},
 	{
 		template_name = "enemy_guardian_eagle",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0055",
-		portrait = "kr4_encyclopedia_creeps_0055"
+		portrait = "kr4_encyclopedia_creeps_0048"
 	},
 	{
 		template_name = "enemy_elven_warrior",
@@ -237,7 +223,7 @@ return {
 	{
 		template_name = "enemy_lightseeker_kr4_016",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0048",
-		portrait = "kr4_encyclopedia_creeps_0048"
+		portrait = "kr4_encyclopedia_creeps_0044"
 	},
 	{
 		template_name = "enemy_high_sorcerer",

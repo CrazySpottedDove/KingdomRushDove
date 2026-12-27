@@ -2890,6 +2890,11 @@ return {
 		from = 337,
 		to = 373
 	},
+	linirea_joe_curse = {
+		prefix = "linirea_joe",
+		from = 159,
+		to = 196
+	},
 	linirea_joe_death = {
 		prefix = "linirea_joe",
 		from = 374,
