@@ -21,42 +21,16 @@ GENS.encyclopedia_entries = {}
 GENS.encyclopedia_map = {}
 GENS.notifications = {}
 
-function GENS:is_encyclopedia_entry_seen(entry, seen)
-	if seen[entry.template_name] then
-		return true
-	end
-
-	if entry.aliases then
-		for _, name in ipairs(entry.aliases) do
-			if seen[name] then
-				return true
-			end
-		end
-	end
-
-	return false
-end
-
-local function map_encyclopedia_entry(entry, value)
-	GENS.encyclopedia_map[entry.template_name] = value
-
-	if entry.aliases then
-		for _, name in ipairs(entry.aliases) do
-			GENS.encyclopedia_map[name] = value
-		end
-	end
-end
-
 local function add_encyclopedia_entries(entries)
 	for _, entry in ipairs(entries) do
 		GENS.encyclopedia_entries[#GENS.encyclopedia_entries + 1] = entry
-		map_encyclopedia_entry(entry, entry)
+		GENS.encyclopedia_map[entry.template_name] = entry
 	end
 end
 
 local function remove_encyclopedia_entries(entries)
 	for _, entry in ipairs(entries) do
-		map_encyclopedia_entry(entry, nil)
+		GENS.encyclopedia_map[entry.template_name] = nil
 
 		for i = #GENS.encyclopedia_entries, 1, -1 do
 			if GENS.encyclopedia_entries[i] == entry then
