@@ -12,7 +12,7 @@ local tt = E:register_t("decal_kr4_016_chair", "decal")
 tt.render.sprites[1].prefix = "stage_kr4_016_lightseeker_chair"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].anchor.y = 0.05
-tt.render.sprites[1].z = Z_OBJECTS_COVERS
+tt.render.sprites[1].z = Z_OBJECTS
 
 E:add_comps(tt, "taunts")
 tt.taunts.duration = 2.5
@@ -296,8 +296,11 @@ end
 tt = E:register_t("fx_kr4_016_caravan_call", "decal_tween")
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].name = "caravan_thief_call"
-tt.render.sprites[1].z = Z_OBJECTS
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
 tt.tween.props[1].keys = {{0, 255}, {1.65, 255}, {1.9, 0}}
+tt.tween.props[2] = E:clone_c("tween_prop")
+tt.tween.props[2].name = "scale"
+tt.tween.props[2].keys = {{0, v(0.5, 0.5)}, {0.2, v(1.1, 1.1)}, {0.35, v(1, 1)}, {1.5, v(1, 1)}, {1.65, v(1.05, 1.05)}, {1.9, v(0.3, 0.3)}}
 
 tt = E:register_t("linirea_caravan", "tower")
 E:add_comps(tt, "attacks", "user_selection")
@@ -343,26 +346,29 @@ tt.main_script.update = function(this, store)
 	local us = this.user_selection
 	local thief = this.render.sprites[3]
 	local next_ts = store.tick_ts + math.random(20, 30)
+	local next_tip = store.tick_ts + 25
 	while true do
+		if store.tick_ts >= next_tip then
+			local fx = SU.insert_sprite(store, "fx_kr4_016_caravan_call", v(this.pos.x, this.pos.y + thief.offset.y + 50))
+			fx.tween.ts = store.tick_ts
+			next_tip = next_tip + 25
+		end
 		if us.new_pos then
 			local dest, attack = us.new_pos, this.attacks.list[us.arg]
 			us.arg, us.new_pos = nil, nil
 			if store.player_gold >= attack.price then
 				store.player_gold = store.player_gold - attack.price
 				U.animation_start_once_specific_no_flip(this, "call", store.tick_ts, 3)
-				local fx = SU.insert_sprite(store, "fx_kr4_016_caravan_call", v(dest.x, dest.y + 50))
-				fx.tween.ts = store.tick_ts
 
 				local pack = table.random(attack.packs)
 				local offsets = this.caravan_offsets[#pack]
 				for i, template in ipairs(pack) do
 					local soldier = E:create_entity(template)
-					soldier.pos = v(dest.x + offsets[i].x, dest.y + offsets[i].y)
+					soldier.pos = v(dest.x, dest.y + 36)
 					soldier.nav_rally.center = V.vclone(dest)
-					soldier.nav_rally.pos = V.vclone(soldier.pos)
-					soldier.nav_rally.new = false
-					soldier.soldier.tower_id = this.id
-					soldier.soldier.tower_soldier_idx = i
+					soldier.nav_rally.pos = v(dest.x + offsets[i].x, dest.y + offsets[i].y)
+					soldier.nav_rally.new = true
+					soldier.tween.ts = store.tick_ts
 					SU.soldier_inherit_tower_buff_factor(soldier, this, store.tick_ts)
 					simulation:queue_insert_entity(soldier)
 					signal.emit("tower-spawn", this, soldier)
@@ -380,7 +386,7 @@ end
 
 local function caravan_soldier(name, portrait, hp, armor, anchor, bar_y, slot_x, hit_y)
 	local tt = E:register_t("soldier_linirea_caravan_" .. name, "soldier_militia")
-	E:add_comps(tt, "reinforcement")
+	E:add_comps(tt, "reinforcement", "nav_grid", "tween")
 	tt.health.dead_lifetime = 3
 	tt.health.hp_max = hp
 	tt.health.armor = armor
@@ -402,15 +408,23 @@ local function caravan_soldier(name, portrait, hp, armor, anchor, bar_y, slot_x,
 	tt.reinforcement.fade_in = nil
 	tt.reinforcement.fade_out = nil
 	tt.render.sprites[1].prefix = "stage_kr4_016_" .. name
-	tt.render.sprites[1].name = "idle"
+	tt.render.sprites[1].name = "walkDown"
 	tt.render.sprites[1].anchor.y = anchor
-	tt.render.sprites[1].angles.walk = {"walk"}
+	tt.render.sprites[1].angles.walk = {"walk", "walk", "walkDown"}
 	tt.render.sprites[2] = E:clone_c("sprite")
 	tt.render.sprites[2].animated = false
 	tt.render.sprites[2].name = "linirea_caravan_" .. name .. "_shadow"
 	tt.render.sprites[2].anchor.y = anchor
 	tt.render.sprites[2].z = Z_DECALS
 	tt.render.sprites[2].is_shadow = true
+	tt.tween.remove = false
+	tt.tween.run_once = true
+	for i = 1, 2 do
+		tt.render.sprites[i].alpha = 0
+		tt.tween.props[i] = E:clone_c("tween_prop")
+		tt.tween.props[i].sprite_id = i
+		tt.tween.props[i].keys = {{0, 0}, {0.25, 255}}
+	end
 	tt.soldier.melee_slot_offset = v(slot_x, 0)
 	tt.ui.click_rect = V.r(-16, 0, 32, math.max(32, bar_y))
 	tt.unit.hit_offset = v(0, hit_y)

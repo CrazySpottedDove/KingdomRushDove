@@ -3497,7 +3497,8 @@ function HudCountersView:update(dt)
 		self.lbl_gold:update_cache()
 	end
 
-	local wave_value = store.wave_group_number
+	local wave_total = store.hud_wave_total or store.wave_group_total
+	local wave_value = store.hud_wave_total and math.min(store.wave_group_number, wave_total) or store.wave_group_number
 
 	if configer.criket().on then
 		wave_value = store.enemy_count
@@ -3509,7 +3510,7 @@ function HudCountersView:update(dt)
 		if configer.criket().on then
 			self.lbl_wave.text = string.format("%3d*%.2f", wave_value, configer.config().enabled and configer.config().enemy_health_multiplier or 1)
 		else
-			self.lbl_wave.text = string.format(_("MENU_HUD_WAVES"), wave_value, store.wave_group_total)
+			self.lbl_wave.text = string.format(_("MENU_HUD_WAVES"), wave_value, wave_total)
 		end
 		self.lbl_wave:update_cache()
 	end

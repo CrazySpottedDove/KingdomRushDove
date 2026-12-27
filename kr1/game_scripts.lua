@@ -51798,7 +51798,7 @@ function scripts.enemy_charge_kr4.update(this, store)
 	a.ts = store.tick_ts - a.cooldown
 
 	local function ready()
-		return enemy_ready_to_magic_attack(this, store, a) and #this.enemy.blockers == 0 and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit
+		return enemy_ready_to_magic_attack(this, store, a) and #this.enemy.blockers == 0 and (not a.requires_valid_node or P:is_node_valid(np.pi, np.ni)) and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit
 	end
 
 	while not this.health.dead do
@@ -51822,6 +51822,11 @@ function scripts.enemy_charge_kr4.update(this, store)
 			local hit_ts = store.tick_ts
 
 			while not this.health.dead and not this.unit.is_stunned and #this.enemy.blockers == 0 and store.tick_ts < until_ts do
+				if a.sound_loop and not this.sound_events.remove_stop and store.tick_ts - a.ts >= a.sound_loop_delay then
+					S:queue(a.sound_loop)
+					this.sound_events.remove_stop = a.sound_loop
+				end
+
 				if a.tick_time and store.tick_ts >= hit_ts then
 					hit_ts = store.tick_ts + a.tick_time
 					local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, a.damage_radius, F_AREA, F_FLYING)
@@ -51852,6 +51857,10 @@ function scripts.enemy_charge_kr4.update(this, store)
 				end
 			elseif a.ignore_block then
 				U.bans_remove(this.vis, F_BLOCK)
+				if this.sound_events.remove_stop then
+					S:stop(a.sound_loop)
+					this.sound_events.remove_stop = nil
+				end
 				S:queue(a.sound_end)
 			end
 		else
@@ -52120,20 +52129,12 @@ function scripts.enemy_griffin_bombardier.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
-local function spawn_linirea_reinforcements(this, a)
-	local np = this.nav_path
-
-	for i = 1, a.count do
-		local e = E:create_entity(a.entity)
-
-		e.nav_path.pi = np.pi
-		e.nav_path.spi = np.spi
-		e.nav_path.dir = np.dir
-		e.nav_path.ni = km.clamp(1, #P.paths[np.pi][np.spi], np.ni - np.dir * i * a.node_gap)
-		e.pos = P:node_pos(np.pi, np.spi, e.nav_path.ni)
-		e.enemy.gold = 0
-		simulation:queue_insert_entity(e)
-	end
+local function spawn_linirea_reinforcement(this, a, spi, ni, pos)
+	local e = E:create_entity(a.entity)
+	e.nav_path.pi, e.nav_path.spi, e.nav_path.ni, e.nav_path.dir = this.nav_path.pi, spi, ni, this.nav_path.dir
+	e.pos = pos
+	e.enemy.gold = 0
+	simulation:queue_insert_entity(e)
 end
 
 scripts.enemy_war_wagon = {}
@@ -52141,22 +52142,73 @@ scripts.enemy_war_wagon = {}
 function scripts.enemy_war_wagon.update(this, store)
 	local a = this.timed_attacks.list[1]
 	local np = this.nav_path
-	a.ts = store.tick_ts - a.cooldown
+	local front, back = this.render.sprites[13], this.render.sprites[14]
+	local walk, idle = "walk", "idle"
+	local last_pi, last_ni, spawned
+	a.ts = store.tick_ts
 
 	while not this.health.dead do
+		local elapsed = store.tick_ts - a.ts
+		if spawned and (this.unit.is_stunned or elapsed >= a.duration) then
+			U.speed_div_self(this, 0.5)
+			spawned = nil
+		end
 		if this.unit.is_stunned then
-			SU.y_enemy_stun(store, this)
+			front.hidden, back.hidden = true, true
+			U.animation_start_default(this, idle, nil, store.tick_ts, true)
+			coroutine.yield()
 		else
-			if enemy_ready_to_magic_attack(this, store, a) and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit then
+			if not spawned and elapsed >= a.cooldown and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > a.nodes_limit then
 				a.ts = store.tick_ts
-				spawn_linirea_reinforcements(this, a)
-				SU.insert_sprite(store, a.fx, this.pos, this.render.sprites[1].flip_x)
+				spawned = 0
+				U.speed_mul_self(this, 0.5)
+			elseif spawned and spawned < a.count and elapsed >= a.cast_time + spawned * a.interval then
+				if spawned == 0 then
+					local flip = this.render.sprites[1].flip_x
+					SU.insert_sprite(store, a.fx, v(this.pos.x - 13, this.pos.y), flip)
+					SU.insert_sprite(store, a.fx, v(this.pos.x + 12, this.pos.y), flip)
+				end
+				spawn_linirea_reinforcement(this, a, math.random(1, #P.paths[np.pi]), np.ni, V.vclone(this.pos))
+				spawned = spawned + 1
 			end
-
-			SU.y_enemy_walk_step_default(store, this)
+			if np.ni ~= last_ni or np.pi ~= last_pi then
+				last_pi, last_ni = np.pi, np.ni
+				local path = P.paths[np.pi][np.spi]
+				local next_pos = path[km.clamp(1, #path, np.ni + np.dir)]
+				local dx, dy = next_pos.x - this.pos.x, next_pos.y - this.pos.y
+				local angle = math.deg(math.atan2(math.abs(dy), math.abs(dx)))
+				local side = dx < 0 and -1 or 1
+				front.r, back.r = 0, 0
+				front.flip_x, back.flip_x = dx < 0, dx < 0
+				if angle >= 68 then
+					walk, idle = "walkUp", "walkUpIdle"
+					local y = dy > 0 and -7 or 50
+					front.offset:set(-13, y)
+					back.offset:set(12, y)
+					front.r = dy > 0 and math.pi / 2 or -math.pi / 2
+					back.r = front.r
+				elseif angle >= 23 and dy > 0 then
+					walk, idle = "upWalk", "upWalkIdle"
+					front.offset:set(-22 * side, -7)
+					back.offset:set(-32 * side, 11)
+				elseif angle >= 23 then
+					walk, idle = "downWalk", "downWalkIdle"
+					front.offset:set(-29 * side, 1)
+					back.offset:set(-27 * side, 16)
+				else
+					walk, idle = "walk", "idle"
+					front.offset:set(-25 * side, -2)
+					back.offset:set(-32 * side, 13)
+				end
+				front.draw_order = angle >= 68 and dy > 0 and 13 or 0
+				back.draw_order = front.draw_order
+			end
+			front.hidden, back.hidden = false, false
+			SU.y_enemy_walk_step(store, this, walk)
 		end
 	end
 
+	front.hidden, back.hidden = true, true
 	SU.y_enemy_death(store, this)
 end
 
@@ -52188,6 +52240,29 @@ function scripts.bullet_arcane_magus.update(this, store)
 			end
 		end
 	end
+	simulation:queue_remove_entity(this)
+end
+
+scripts.bullet_musketeer = {}
+
+function scripts.bullet_musketeer.update(this, store)
+	local b = this.bullet
+	local target = store.entities[b.target_id]
+
+	SU.insert_sprite(store, b.hit_fx, target and target.pos or b.to)
+
+	if target and not target.health.dead and not target.pending_removal and not SU.unit_dodges(store, target, true) then
+		queue_damage(store, SU.create_bullet_damage(b, target.id, this.id))
+
+		if target.unit.blood_color ~= BLOOD_NONE then
+			local pos = v(target.pos.x + target.unit.hit_offset.x, target.pos.y + target.unit.hit_offset.y)
+			local fx = SU.insert_sprite(store, b.hit_blood_fx, pos)
+
+			fx.render.sprites[1].name = target.unit.blood_color
+			fx.render.sprites[1].r = V.angleTo(pos.x - this.pos.x, pos.y - this.pos.y)
+		end
+	end
+
 	simulation:queue_remove_entity(this)
 end
 
@@ -52227,7 +52302,7 @@ function scripts.enemy_linirea_caster.update(this, store)
 			targets = U.find_enemies_in_range_filter_on(this.pos, a.max_range, a.vis_flags, a.vis_bans, function(e)
 				return e.template_name == a.target_template
 			end)
-		elseif a.count then
+		elseif a.count and a.count > 0 then
 			targets = {this}
 		else
 			local target = U.find_nearest_soldier(store.soldiers, this.pos, a.min_range or 0, a.max_range, a.vis_flags, a.vis_bans)
@@ -52245,7 +52320,27 @@ function scripts.enemy_linirea_caster.update(this, store)
 		a.ts = store.tick_ts
 
 		if a.type == "bullet" then
-			SU.y_enemy_do_ranged_attack(store, this, targets[1], a)
+			local target = targets[1]
+			local an, af = U.animation_name_facing_point(this, a.animation_start, target.pos)
+
+			U.animation_start_default(this, an, af, store.tick_ts, false)
+			if SU.y_enemy_wait(store, this, a.shoot_time) then
+				return true
+			end
+
+			U.animation_start_default(this, an .. "Loop", af, store.tick_ts, true)
+			if SU.y_enemy_wait(store, this, a.loop_duration) then
+				return true
+			end
+
+			local range = a.max_range + a.retarget_extra_range
+			if not store.entities[target.id] or target.health.dead or target.pending_removal or not U.flags_pass(target.vis, a) or not U.is_inside_ellipse(target.pos, this.pos, range) then
+				target = U.find_nearest_soldier(store.soldiers, this.pos, a.min_range, range, a.vis_flags, a.vis_bans)
+			end
+
+			if target then
+				SU.y_enemy_do_ranged_attack(store, this, target, a)
+			end
 
 			return true
 		end
@@ -52287,7 +52382,11 @@ function scripts.enemy_linirea_caster.update(this, store)
 					simulation:queue_remove_entity(target)
 					simulation:queue_insert_entity(e)
 				elseif a.count then
-					spawn_linirea_reinforcements(this, a)
+					local np = this.nav_path
+					for i = 1, a.count do
+						local ni = km.clamp(1, #P.paths[np.pi][np.spi], np.ni - np.dir * i * a.node_gap)
+						spawn_linirea_reinforcement(this, a, np.spi, ni, P:node_pos(np.pi, np.spi, ni))
+					end
 				else
 					local node = P:nearest_nodes(target.pos.x, target.pos.y, nil, nil, true)[1]
 

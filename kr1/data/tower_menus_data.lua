@@ -87,8 +87,8 @@ return {
 		action = "tw_custom_close",
 		action_arg = "",
 		halo = "glow_ico_main",
-		image = "kr4_special_icons_0057",
-		place = 4,
+		image = "main_icons_0015",
+		place = 5,
 		tt_title = _("TOWER_KR4_017_TAR_NAME"),
 		tt_desc = _("TOWER_KR4_017_TAR_DESC")
 	})}},

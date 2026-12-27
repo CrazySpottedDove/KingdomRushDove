@@ -209,7 +209,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
 }
 
 return {
@@ -1816,6 +1816,11 @@ return {
 	ENEMY_DENAS_BATTLE_1_TAUNT_7 = "无——聊。",
 	ENEMY_DENAS_BATTLE_1_TAUNT_8 = "我饿了，你还要多久？",
 	ENEMY_DENAS_BATTLE_1_TAUNT_9 = "稍微上点心吧。",
+	ENEMY_DENAS_BATTLE_2_TAUNT_2 = "为了我…也为了王国！",
+	ENEMY_DENAS_BATTLE_2_TAUNT_3 = "这场仗打赢之后，我们一定要开一场盛大的庆功会！",
+	ENEMY_DENAS_BATTLE_2_TAUNT_4 = "维兹南，你疯了！",
+	ENEMY_DENAS_BATTLE_2_TAUNT_5 = "我们曾并肩作过战。你全忘了？",
+	ENEMY_DENAS_BATTLE_2_TAUNT_6 = "你不可能用这东西打败我。",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_1 = "哈！你以为你是世上唯一一个会变戏法的人？",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_2 = "除了召唤这些巨型恶魔，你就没有什么别的招数了吗？",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_3 = "我麾下最精锐的骑士们将会终结这场战争！",
@@ -4200,6 +4205,8 @@ return {
 	HERO_VEZNAN_BATTLE_1_TAUNT_6 = "只有强大的力量才能操控一切。",
 	HERO_VEZNAN_BATTLE_1_TAUNT_7 = "没有力量，你根本什么都保护不了。",
 	HERO_VEZNAN_BATTLE_1_TAUNT_8 = "你从我这里偷走了一切。",
+	HERO_VEZNAN_BATTLE_2_TAUNT_1 = "你是不是疯了？是不是？是不是？？？",
+	HERO_VEZNAN_BATTLE_2_TAUNT_2 = "你无非是我们过往的影子罢了。",
 	HERO_VEZNAN_BOSSFIGHT_TAUNT_1 = "为了接下来的戏法…我要带个老朋友过来。",
 	HERO_VEZNAN_BOSSFIGHT_TAUNT_2 = "你是不是疯了？是不是？是不是？？？",
 	HERO_VEZNAN_DESCRIPTION = "传奇一般的法师，也是迪纳斯的挚友。早年寻求奥术的力量，之后则修行黑魔法，与恶魔签订契约。力量就是权力！",
@@ -6149,6 +6156,7 @@ return {
 	SOLDIER_KNIGHTS_8_NAME = "约翰爵士",
 	SOLDIER_KNIGHTS_9_NAME = "布莱恩爵士",
 	SOLDIER_KNIGHT_NAME = "骑士",
+	SOLDIER_KR4_017_DEMON_NAME = "大恶魔",
 	SOLDIER_LEGIONNAIRE_RANDOM_10_NAME = "费利佩",
 	SOLDIER_LEGIONNAIRE_RANDOM_1_NAME = "琴·克劳德",
 	SOLDIER_LEGIONNAIRE_RANDOM_2_NAME = "劳伦斯",
