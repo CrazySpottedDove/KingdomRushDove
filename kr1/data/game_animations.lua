@@ -41,7 +41,7 @@ return {
 	},
 	stage_kr4_016_lightseeker_waiter_out = {
 		prefix = "lightseeker_waiter",
-		from = 149,
+		from = 150,
 		to = 257
 	},
 	stage_kr4_016_lightseeker_dummy_walk = {
@@ -844,6 +844,11 @@ return {
 		from = 1,
 		to = 17
 	},
+	stage16_archer_arrow_decal_run = {
+		prefix = "stage16_archer_arrow_decal",
+		from = 1,
+		to = 3
+	},
 	stage_kr4_017_stage16_archer_idle = {
 		prefix = "stage16_archer",
 		from = 1,
@@ -1098,6 +1103,16 @@ return {
 		from = 1,
 		to = 14
 	},
+	power_soul_impact_run = {
+		prefix = "power_soul_impact",
+		from = 1,
+		to = 16
+	},
+	power_soul_impact_explosion_run = {
+		prefix = "power_soul_impact_explosion",
+		from = 1,
+		to = 39
+	},
 	stage_kr4_017_veznan_wall_smoke_run = {
 		prefix = "stage_kr4_017_veznan_wall_smoke",
 		from = 1,
@@ -1305,6 +1320,11 @@ return {
 		from = 2,
 		to = 17
 	},
+	stage_kr4_016_bandit_walkDown = {
+		prefix = "linirea_caravan_bandit",
+		from = 18,
+		to = 33
+	},
 	stage_kr4_016_bandit_attack = {
 		prefix = "linirea_caravan_bandit",
 		from = 34,
@@ -1324,6 +1344,11 @@ return {
 		prefix = "linirea_caravan_raider",
 		from = 2,
 		to = 21
+	},
+	stage_kr4_016_raider_walkDown = {
+		prefix = "linirea_caravan_raider",
+		from = 22,
+		to = 41
 	},
 	stage_kr4_016_raider_attack = {
 		prefix = "linirea_caravan_raider",
@@ -1349,6 +1374,11 @@ return {
 		prefix = "linirea_caravan_marauder",
 		from = 2,
 		to = 21
+	},
+	stage_kr4_016_marauder_walkDown = {
+		prefix = "linirea_caravan_marauder",
+		from = 22,
+		to = 41
 	},
 	stage_kr4_016_marauder_attack = {
 		prefix = "linirea_caravan_marauder",
@@ -2621,15 +2651,45 @@ return {
 		from = 233,
 		to = 257
 	},
+	musketeer_specialDownLoop = {
+		prefix = "musketeer",
+		from = 258,
+		to = 258
+	},
+	musketeer_specialDownEnd = {
+		prefix = "musketeer",
+		from = 271,
+		to = 297
+	},
 	musketeer_specialLateral = {
 		prefix = "musketeer",
 		from = 170,
 		to = 194
 	},
+	musketeer_specialLateralLoop = {
+		prefix = "musketeer",
+		from = 195,
+		to = 195
+	},
+	musketeer_specialLateralEnd = {
+		prefix = "musketeer",
+		from = 206,
+		to = 232
+	},
 	musketeer_specialUp = {
 		prefix = "musketeer",
 		from = 298,
 		to = 322
+	},
+	musketeer_specialUpLoop = {
+		prefix = "musketeer",
+		from = 323,
+		to = 323
+	},
+	musketeer_specialUpEnd = {
+		prefix = "musketeer",
+		from = 336,
+		to = 363
 	},
 	musketeer_walk = {
 		prefix = "musketeer",
@@ -2767,19 +2827,52 @@ return {
 		layer_to = 11,
 		to = 8
 	},
-	war_wagon_layerX_walkDown = {
+	war_wagon_layerX_walkUp = {
+		from = 15,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 22
+	},
+	war_wagon_layerX_walkUpIdle = {
+		from = 23,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 28
+	},
+	war_wagon_layerX_upWalk = {
+		from = 29,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 36
+	},
+	war_wagon_layerX_upWalkIdle = {
+		from = 37,
+		layer_from = 1,
+		layer_prefix = "war_wagon_layer%i",
+		layer_to = 11,
+		to = 42
+	},
+	war_wagon_layerX_downWalk = {
 		from = 43,
 		layer_from = 1,
 		layer_prefix = "war_wagon_layer%i",
 		layer_to = 11,
 		to = 50
 	},
-	war_wagon_layerX_walkUp = {
-		from = 29,
+	war_wagon_layerX_downWalkIdle = {
+		from = 51,
 		layer_from = 1,
 		layer_prefix = "war_wagon_layer%i",
 		layer_to = 11,
-		to = 36
+		to = 56
+	},
+	war_wagon_dust_run = {
+		prefix = "war_wagon_dust",
+		from = 1,
+		to = 10
 	},
 	war_wagon_spawn_dust_run = {
 		prefix = "war_wagon_spawn_dust",

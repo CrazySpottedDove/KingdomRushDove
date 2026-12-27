@@ -321,7 +321,7 @@ return {
 		},
 		{
 			template = "decal_static",
-			pos = v(109.0, 275),
+			pos = v(105.434, 272.923),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.06,
 			["render.sprites[1].z"] = Z_OBJECTS,

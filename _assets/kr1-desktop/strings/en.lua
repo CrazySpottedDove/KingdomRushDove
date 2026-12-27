@@ -206,7 +206,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
 }
 
 return {
@@ -1813,6 +1813,11 @@ return {
 	ENEMY_DENAS_BATTLE_1_TAUNT_7 = "Booooring.",
 	ENEMY_DENAS_BATTLE_1_TAUNT_8 = "I'm hungry, you gonna take too long there?",
 	ENEMY_DENAS_BATTLE_1_TAUNT_9 = "At least show some effort.",
+	ENEMY_DENAS_BATTLE_2_TAUNT_2 = "For me… and for the kingdom, too!",
+	ENEMY_DENAS_BATTLE_2_TAUNT_3 = "What a feast we'll have when we win!",
+	ENEMY_DENAS_BATTLE_2_TAUNT_4 = "Vez'nan, you've gone mad!",
+	ENEMY_DENAS_BATTLE_2_TAUNT_5 = "We once fought side by side. Have you forgotten?",
+	ENEMY_DENAS_BATTLE_2_TAUNT_6 = "You can't beat me with that thing.",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_1 = "Ha! You think you're the only one with a trick up his sleeve?",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_2 = "Don't you have other tricks besides summoning giant demons?",
 	ENEMY_DENAS_BOSSFIGHT_TAUNT_3 = "My best knights will end this fight!",
@@ -4197,6 +4202,8 @@ return {
 	HERO_VEZNAN_BATTLE_1_TAUNT_6 = "Might controls everything.",
 	HERO_VEZNAN_BATTLE_1_TAUNT_7 = "Without strength you cannot protect anything.",
 	HERO_VEZNAN_BATTLE_1_TAUNT_8 = "You stole everything from me.",
+	HERO_VEZNAN_BATTLE_2_TAUNT_1 = "Is it madness? Is it? IS IT?",
+	HERO_VEZNAN_BATTLE_2_TAUNT_2 = "You're a shadow of the man you used to be.",
 	HERO_VEZNAN_BOSSFIGHT_TAUNT_1 = "For my next trick... I'm bringing an old friend.",
 	HERO_VEZNAN_BOSSFIGHT_TAUNT_2 = "Is it madness? Is it? IS IT?",
 	HERO_VEZNAN_DESCRIPTION = "A mage of legend and a close friend of Denas. He sought arcane power in his youth, then studied dark magic and made a pact with a demon. Power is power!",
@@ -6146,6 +6153,7 @@ return {
 	SOLDIER_KNIGHTS_8_NAME = "SIR JOHN",
 	SOLDIER_KNIGHTS_9_NAME = "SIR BRIAN",
 	SOLDIER_KNIGHT_NAME = "Knight",
+	SOLDIER_KR4_017_DEMON_NAME = "Great Demon",
 	SOLDIER_LEGIONNAIRE_RANDOM_10_NAME = "Philippe",
 	SOLDIER_LEGIONNAIRE_RANDOM_1_NAME = "Jean Claude",
 	SOLDIER_LEGIONNAIRE_RANDOM_2_NAME = "Lawrence",

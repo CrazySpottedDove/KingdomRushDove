@@ -16,112 +16,98 @@ local castle = {
 			pos = v(672, 619),
 			["tower.default_rally_pos"] = v(570, 642),
 			["ui.nav_mesh_id"] = "1",
-			["tower.holder_id"] = "1",
-			exterior_holder = "16"
+			["tower.holder_id"] = "1"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(722, 194),
 			["tower.default_rally_pos"] = v(803, 250),
 			["ui.nav_mesh_id"] = "2",
-			["tower.holder_id"] = "2",
-			exterior_holder = "26"
+			["tower.holder_id"] = "2"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(414, 520),
 			["tower.default_rally_pos"] = v(315, 511),
 			["ui.nav_mesh_id"] = "3",
-			["tower.holder_id"] = "3",
-			exterior_holder = "22"
+			["tower.holder_id"] = "3"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(675, 456),
 			["tower.default_rally_pos"] = v(676, 542),
 			["ui.nav_mesh_id"] = "4",
-			["tower.holder_id"] = "4",
-			exterior_holder = "25"
+			["tower.holder_id"] = "4"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(630, 143),
 			["tower.default_rally_pos"] = v(535, 205),
 			["ui.nav_mesh_id"] = "5",
-			["tower.holder_id"] = "5",
-			exterior_holder = "19"
+			["tower.holder_id"] = "5"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(535, 411),
 			["tower.default_rally_pos"] = v(519, 345),
 			["ui.nav_mesh_id"] = "6",
-			["tower.holder_id"] = "6",
-			exterior_holder = "20"
+			["tower.holder_id"] = "6"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(470, 257),
 			["tower.default_rally_pos"] = v(570, 250),
 			["ui.nav_mesh_id"] = "7",
-			["tower.holder_id"] = "7",
-			exterior_holder = "23"
+			["tower.holder_id"] = "7"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(795, 592),
 			["tower.default_rally_pos"] = v(779, 522),
 			["ui.nav_mesh_id"] = "8",
-			["tower.holder_id"] = "8",
-			exterior_holder = "28"
+			["tower.holder_id"] = "8"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(421, 412),
 			["tower.default_rally_pos"] = v(438, 345),
 			["ui.nav_mesh_id"] = "9",
-			["tower.holder_id"] = "9",
-			exterior_holder = "21"
+			["tower.holder_id"] = "9"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(471, 608),
 			["tower.default_rally_pos"] = v(356, 608),
 			["ui.nav_mesh_id"] = "10",
-			["tower.holder_id"] = "10",
-			exterior_holder = "18"
+			["tower.holder_id"] = "10"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(675, 257),
 			["tower.default_rally_pos"] = v(682, 340),
 			["ui.nav_mesh_id"] = "11",
-			["tower.holder_id"] = "11",
-			exterior_holder = "27"
+			["tower.holder_id"] = "11"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(375, 257),
 			["tower.default_rally_pos"] = v(365, 350),
 			["ui.nav_mesh_id"] = "12",
-			["tower.holder_id"] = "12",
-			exterior_holder = "17"
+			["tower.holder_id"] = "12"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(280, 257),
 			["tower.default_rally_pos"] = v(254, 342),
 			["ui.nav_mesh_id"] = "13",
-			["tower.holder_id"] = "13",
-			exterior_holder = "15"
+			["tower.holder_id"] = "13"
 		},
 		{
 			template = "tower_holder_kr4_linirea",
 			pos = v(185, 257),
 			["tower.default_rally_pos"] = v(166, 342),
 			["ui.nav_mesh_id"] = "14",
-			["tower.holder_id"] = "14",
-			exterior_holder = "24"
+			["tower.holder_id"] = "14"
 		},
 		{
 			template = "editor_wave_flag",
@@ -217,9 +203,10 @@ local castle = {
 		},
 		{
 			template = "decal_static",
-			pos = v(-7.5, 297.5),
+			pos = v(-6.5, 296.5),
 			["render.sprites[1].name"] = "stage_kr4_017_Stage16_door_over",
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].shader"] = "p_kr4_017_castle",
+			["render.sprites[1].z"] = Z_OBJECTS_COVERS,
 			["render.sprites[1].anchor.y"] = 0
 		},
 		{
@@ -232,9 +219,10 @@ local castle = {
 		},
 		{
 			template = "decal_static",
-			pos = v(-66, 330),
+			pos = v(-66.5, 330),
 			["render.sprites[1].name"] = "stage_kr4_017_Stage_16_mask_1",
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].shader"] = "p_kr4_017_castle",
+			["render.sprites[1].z"] = Z_OBJECTS_COVERS,
 			["render.sprites[1].anchor.y"] = 0.13
 		}
 	},
@@ -483,6 +471,6 @@ return {
 	invalid_path_ranges = {},
 	unlock_towers = {},
 	required_sounds = {"sounds_stage_kr4_017"},
-	required_textures = {"go_stage_kr4_017", "go_stage_kr4_017_decor", "kr4_linirea", "kr4_linirea_castle"},
+	required_textures = {"go_stage_kr4_017", "go_stage_kr4_017_decor", "kr4_linirea", "kr4_power_soul_impact", "kr4_linirea_castle"},
 	required_exoskeletons = {"imperial_guard", "kr4_017_demon", "kr4_017_door", "kr4_017_hit", "kr4_017_tap", "kr4_017_tar"}
 }

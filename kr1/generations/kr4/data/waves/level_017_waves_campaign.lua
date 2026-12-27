@@ -899,7 +899,7 @@ return {
 			}}
 		},
 		{
-			interval = 900,
+			interval = 0,
 			waves = {{
 				delay = 0,
 				path_index = 1,

@@ -754,6 +754,13 @@ return {
 		loop = false,
 		source_group = "SFX"
 	},
+	linirea_knight_rider_charge_loop = {
+		files = {"kr6_sfx_stage17_joust_horseGallop_v1.ogg"},
+		gain = 0.5,
+		loop = true,
+		ref_counted = true,
+		source_group = "SFX"
+	},
 	linirea_knight_rider_charge_loopend = {
 		files = {"kr4_linirea_knight_rider_charge_loopend.ogg"},
 		gain = 0.65,

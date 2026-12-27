@@ -46,11 +46,15 @@ function level:update(store)
 				U.y_animation_play_default(chair, "drink", nil, store.tick_ts)
 				drinks = drinks + 1
 				if drinks == 2 then
-					U.animation_start_default(chair, "idleEmptyGlass", nil, store.tick_ts, true)
-					local waiter = SU.insert_sprite(store, "decal_kr4_016_waiter", V.v(chair.pos.x - 42, chair.pos.y - 8))
+					local waiter = SU.insert_sprite(store, "decal_kr4_016_waiter", V.v(chair.pos.x - 70.8, chair.pos.y - 14.8))
+					local sprite = waiter.render.sprites[1]
+					sprite.z = Z_OBJECTS
 					U.y_animation_play_default(waiter, "in", nil, store.tick_ts)
+					sprite.z = Z_OBJECTS_COVERS + 1
+					U.animation_start_default(chair, "idleEmptyGlass", nil, store.tick_ts, true)
 					U.y_animation_play_default(waiter, "serve", nil, store.tick_ts)
 					U.animation_start_default(chair, "idle", nil, store.tick_ts, true)
+					sprite.z = Z_OBJECTS
 					U.y_animation_play_default(waiter, "out", nil, store.tick_ts)
 					simulation:queue_remove_entity(waiter)
 					drinks = 0
@@ -68,20 +72,26 @@ function level:update(store)
 		U.y_animation_play_default(chair, "standUp", nil, store.tick_ts)
 		U.animation_start_default(chair, "idleEmpty", nil, store.tick_ts, true)
 		local dummy = SU.insert_sprite(store, "decal_kr4_016_dummy", chair.pos)
-		U.y_ease_keys(store, {dummy.pos}, {"x"}, {113}, {140}, 0.6)
-		U.animation_start_default(dummy, "walkDown", nil, store.tick_ts, true)
-		U.y_ease_keys(store, {dummy.pos}, {"y"}, {chair.pos.y}, {350}, 0.9)
+		U.animation_start_default(dummy, "walk", true, store.tick_ts, true)
+		U.y_ease_keys(store, {dummy.pos}, {"x"}, {chair.pos.x}, {67}, 0.6)
+		U.animation_start_default(dummy, "walkDown", false, store.tick_ts, true)
+		U.y_ease_keys(store, {dummy.pos}, {"y"}, {chair.pos.y}, {386}, 0.9)
+		dummy.render.sprites[1].z = Z_OBJECTS
 		U.y_animation_play_default(dummy, "climbDown", nil, store.tick_ts)
 		simulation:queue_remove_entity(dummy)
 
+		U.y_wait_unconditional(store, 2)
+		local boss = E:create_entity("enemy_lightseeker_kr4_016")
 		local entry = SU.insert_sprite(store, "decal_kr4_016_gerald", V.v(140, 310))
+		entry.render.sprites[1].z = Z_OBJECTS
 		local dest = P:node_pos(4, 1, 99)
-		U.y_ease_keys(store, {entry.pos, entry.pos}, {"x", "y"}, {140, 310}, {dest.x, dest.y}, 2)
+		local pos = entry.pos
+		local duration = V.dist(pos.x, pos.y, dest.x, dest.y) / boss.motion.max_speed
+		U.y_ease_keys(store, {pos, pos}, {"x", "y"}, {pos.x, pos.y}, {dest.x, dest.y}, duration)
 		U.y_animation_play_default(entry, "spawnEnd", nil, store.tick_ts)
 		simulation:queue_remove_entity(entry)
 		signal.emit("end-cinematic")
 		signal.emit("show-gui")
-		local boss = E:create_entity("enemy_lightseeker_kr4_016")
 		boss.pos = V.vclone(dest)
 		boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 4, 1, 99
 		simulation:queue_insert_entity(boss)
