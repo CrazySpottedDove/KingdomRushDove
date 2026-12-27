@@ -64,5 +64,10 @@ return {
 		date = "2026-12-27",
 		author = "CrazySpottedDove",
 		message = "balance: 提高四代主线关卡的出怪紧凑程度，以免其过于拖沓"
+	},
+	{
+		date = "2026-12-27",
+		author = "CrazySpottedDove",
+		message = "fix: 修正17关的路径显示问题"
 	}
 }
