@@ -69,5 +69,10 @@ return {
 		date = "2026-12-27",
 		author = "CrazySpottedDove",
 		message = "fix: 修正17关的路径显示问题"
+	},
+	{
+		date = "2026-12-27",
+		author = "CrazySpottedDove",
+		message = "fix: 修正狮鹫骑兵的炸弹轨迹"
 	}
 }
