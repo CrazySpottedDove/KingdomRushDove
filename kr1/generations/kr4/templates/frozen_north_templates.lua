@@ -144,3 +144,20 @@ tt.render.sprites[1].animated = false
 tt.render.sprites[1].name = "mercenary_troll_hunter_decal"
 tt.render.sprites[1].z = Z_DECALS
 tt.timed.duration = 1.5
+
+tt = E:register_t("decal_kr4_viking_boss", "decal")
+E:add_comps(tt, "taunts")
+tt.taunts.offset = v(0, -8)
+tt.taunts.shoutbox = {
+	tail = "top",
+	dialog = {255, 153, 0, 255},
+	bg_color = {0, 0, 0, 255},
+	duration = tt.taunts.duration
+}
+tt.taunts.sets.battle = E:clone_c("taunt_set")
+tt.taunts.sets.battle.format = "ENEMY_VIKING_BOSS_TAUNT_%d"
+tt.taunts.sets.battle.end_idx = 6
+
+tt = E:register_t("mod_kr4_blizzard", "mod_svell_druid_tower_frost")
+tt.required_clicks = 3
+tt.sound_events.remove = "ice_break"

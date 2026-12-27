@@ -112,7 +112,7 @@ return {
 	{
 		template_name = "enemy_apex_shard",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0053",
-		portrait = "kr4_encyclopedia_creeps_0053"
+		portrait = "kr4_encyclopedia_creeps_0046"
 	},
 	{
 		template_name = "enemy_leap_dragon",
@@ -141,8 +141,8 @@ return {
 	},
 	{
 		template_name = "enemy_mega_boss_dragon_kr4_012",
-		thumbnail = "kr4_encyclopedia_creep_thumbs_0085",
-		portrait = "kr4_encyclopedia_creeps_0085"
+		thumbnail = "kr4_jokull_thumbnail",
+		portrait = "kr4_jokull_encyclopedia"
 	},
 	{
 		template_name = "enemy_footman",

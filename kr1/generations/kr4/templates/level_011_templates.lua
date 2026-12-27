@@ -48,10 +48,6 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].name = "stage_kr4_011_boneheart_run"
 tt.render.sprites[1].z = Z_DECALS
 
-tt = E:register_t("mod_kr4_011_blizzard", "mod_svell_druid_tower_frost")
-tt.required_clicks = 3
-tt.sound_events.remove = "ice_break"
-
 tt = E:register_t("ps_kr4_011_blizzard", "ps_stage_snow")
 E:add_comps(tt, "main_script", "sound_events")
 tt.particle_system.name = "stage_kr4_011_Copo"
@@ -89,7 +85,7 @@ tt.main_script.update = function(this, store)
 		end)
 		for i = 1, math.min(this.towers_amount, #targets) do
 			local tower = table.remove(targets, math.random(#targets))
-			local ice = E:create_entity("mod_kr4_011_blizzard")
+			local ice = E:create_entity("mod_kr4_blizzard")
 			ice.modifier.source_id = this.id
 			ice.modifier.target_id = tower.id
 			ice.modifier.duration = this.block_duration

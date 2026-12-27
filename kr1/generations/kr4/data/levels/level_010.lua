@@ -10,6 +10,7 @@ local viking
 if store.level_mode==GAME_MODE_CAMPAIGN then
 viking=SU.insert_sprite(store,"decal_kr4_010_viking",V.v(518,619))
 viking.taunts.next_ts=store.tick_ts+math.random(viking.taunts.delay_min,viking.taunts.delay_max)
+signal.emit("wave-notification","view","TOWER_SPIRIT_MAUSOLEUM")
 end
 while not store.waves_finished or self.releasing_draugr or LU.has_alive_enemies(store) do
 if viking and not store.waves_finished and store.tick_ts>=viking.taunts.next_ts then

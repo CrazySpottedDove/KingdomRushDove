@@ -1,3 +1,4 @@
+local I = require("lib.klove.image_db")
 local shoutbox = require("shoutbox")
 require("lib.klua.table")
 require("i18n")
@@ -15753,22 +15754,48 @@ local function dragon_target(store, radius, min_count)
 	end
 end
 
-local function y_dragon_fly(this, store, destination)
+function scripts.enemy_mega_boss_dragon_kr4_012.y_fly(this, store, destination, duration)
 	S:queue("stage_kr4_012_dragonflight_flight")
 	U.animation_start_default(this, "walk", nil, store.tick_ts, true)
-	U.y_ease_keys(store, {this.pos, this.pos}, {"x", "y"}, {this.pos.x, this.pos.y}, {destination.x, destination.y}, 1.25)
+	U.y_ease_keys(store, {this.pos, this.pos}, {"x", "y"}, {this.pos.x, this.pos.y}, {destination.x, destination.y}, duration)
 end
 
-function scripts.enemy_mega_boss_dragon_kr4_012.y_patrol(this, store)
-	local home = V.vclone(this.pos)
+local function y_dragon_taunt(this, store, set, index)
+	U.y_animation_play_once_specific_no_flip(this, "toAxe", store.tick_ts, 2)
+	U.animation_start_loop_specific(this, "axeLoop", nil, store.tick_ts, 2)
+	SU.y_show_taunt_set(store, this.taunts, set, index, this.pos, nil, true)
+	U.y_animation_play_once_specific_no_flip(this, "outAxe", store.tick_ts, 2)
+	U.animation_start_loop_specific(this, "idle", nil, store.tick_ts, 2)
+end
+
+function scripts.enemy_mega_boss_dragon_kr4_012.y_patrol(this, store, home)
+	local taunts = this.taunts
+	if not store.restarted then
+		signal.emit("hide-gui")
+		signal.emit("start-cinematic")
+		this.pos.x, this.pos.y = -100, 650
+		scripts.enemy_mega_boss_dragon_kr4_012.y_fly(this, store, home, 4)
+		S:queue("stage_kr4_012_dragonflight_land_takeoff")
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		for i = 1, taunts.sets.intro.end_idx do
+			y_dragon_taunt(this, store, "intro", i)
+		end
+		signal.emit("show-gui")
+		signal.emit("end-cinematic")
+	end
+
+	taunts.next_ts = store.tick_ts + math.random(taunts.delay_min, taunts.delay_max)
 	local next_ts = store.tick_ts + math.random(20, 25)
-	while store.wave_group_number < store.wave_group_total do
-		if store.wave_group_number >= 2 and store.tick_ts >= next_ts then
+	while not store.waves_finished or LU.has_alive_enemies(store) do
+		if store.tick_ts >= taunts.next_ts then
+			taunts.next_ts = store.tick_ts + math.random(taunts.delay_min, taunts.delay_max)
+			y_dragon_taunt(this, store, "battle")
+		elseif store.wave_group_number >= 2 and store.tick_ts >= next_ts then
 			local target = dragon_target(store, 120, 2)
 			if target then
 				S:queue("stage_kr4_012_dragonflight_land_takeoff")
 				U.y_animation_play_default(this, "toFly", nil, store.tick_ts)
-				y_dragon_fly(this, store, v(target.x - 135, km.clamp(90, 620, target.y + 60)))
+				scripts.enemy_mega_boss_dragon_kr4_012.y_fly(this, store, v(target.x - 135, km.clamp(90, 620, target.y + 60)), 1.25)
 				S:queue("barbarians_jokull_breath")
 				U.y_animation_play_default(this, "breathIn", nil, store.tick_ts)
 				U.animation_start_default(this, "breathLoop", nil, store.tick_ts, true)
@@ -15779,7 +15806,7 @@ function scripts.enemy_mega_boss_dragon_kr4_012.y_patrol(this, store)
 					for _, soldier in ipairs(U.find_soldiers_in_range(store.soldiers, hit, 0, 80, 0, F_FLYING) or {}) do
 						queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 90, this.id, soldier.id))
 						if math.random() < 0.5 and band(soldier.vis.bans, F_STUN) == 0 then
-							local m = E:create_entity("mod_stun")
+							local m = E:create_entity("mod_kr4_ice_freeze")
 							m.modifier.source_id = this.id
 							m.modifier.target_id = soldier.id
 							m.modifier.duration = 3
@@ -15790,7 +15817,7 @@ function scripts.enemy_mega_boss_dragon_kr4_012.y_patrol(this, store)
 					U.y_wait_unconditional(store, 0.45)
 				end
 				U.y_animation_play_default(this, "breathOut", nil, store.tick_ts)
-				y_dragon_fly(this, store, home)
+				scripts.enemy_mega_boss_dragon_kr4_012.y_fly(this, store, home, 1.25)
 				S:queue("stage_kr4_012_dragonflight_land_takeoff")
 				U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 				next_ts = store.tick_ts + math.random(20, 25)
@@ -15800,64 +15827,151 @@ function scripts.enemy_mega_boss_dragon_kr4_012.y_patrol(this, store)
 		end
 		coroutine.yield()
 	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
+	for i = 1, taunts.sets.out.end_idx do
+		y_dragon_taunt(this, store, "out", i)
+	end
 end
 
 function scripts.enemy_mega_boss_dragon_kr4_012.on_damage(this, store, damage)
-	return damage.source_id == this.left_cannon_id or damage.source_id == this.right_cannon_id
+	return damage.source_id and (damage.source_id == this.left_cannon_id or damage.source_id == this.right_cannon_id)
 end
 
 function scripts.enemy_mega_boss_dragon_kr4_012.update(this, store)
-	local horn_ts = store.tick_ts + 4
-	local summon_ts = store.tick_ts + math.random(4, 8)
-	while not this.health.dead do
-		if store.tick_ts >= horn_ts then
-			local center = dragon_target(store, 140, 1)
-			if center then
-				S:queue("stage_kr4_012_vikings_horn")
-				U.animation_start_once_specific_no_flip(this, "horn", store.tick_ts, 2)
-				for i = 1, this.hits >= 4 and 3 or 2 do
-					local hit = v(center.x + math.random(-80, 80), center.y + math.random(-55, 55))
-					S:queue("barbarians_jokull_peakshot")
-					U.y_wait_unconditional(store, 0.8)
-					if this.health.dead then
-						break
-					end
-					SU.insert_sprite(store, "fx_kr4_012_mega_boss_dragon_explotion", hit)
-					SU.insert_sprite(store, "fx_kr4_012_mega_boss_dragon_proyectile_smoke", v(hit.x, hit.y + 18))
-					S:queue("barbarians_jokull_peakimpact")
-					local value = math.random(120, 250)
-					for _, soldier in ipairs(U.find_soldiers_in_range(store.soldiers, hit, 0, 120, 0, F_FLYING) or {}) do
-						queue_damage(store, E.assign_damage(bor(DAMAGE_EXPLOSION, DAMAGE_FX_EXPLODE), value, this.id, soldier.id))
-					end
-					U.y_wait_unconditional(store, 0.15)
-				end
-				U.animation_start_default(this, "idle", nil, store.tick_ts, true)
-				horn_ts = store.tick_ts + (this.hits >= 2 and 12 or 16)
-			else
-				horn_ts = store.tick_ts + 2
-			end
-		elseif store.tick_ts >= summon_ts then
-			S:queue("stage_kr4_012_vikings_horn")
-			for _, cfg in ipairs(this.launch_units) do
-				if this.health.dead then
-					break
-				end
-				local e = E:create_entity(cfg[1])
-				e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = cfg[2], 1, P:get_start_node(cfg[2])
-				e.pos = P:node_pos(cfg[2], 1, e.nav_path.ni)
-				SU.insert_sprite(store, "fx_kr4_012_spawn", e.pos)
-				simulation:queue_insert_entity(e)
-				U.y_wait_unconditional(store, 0.25)
-			end
-			summon_ts = store.tick_ts + math.random(15, 25)
-		else
+	while not this.left_cannon_id do
+		coroutine.yield()
+	end
+	local king = this.king
+	local hits, suffix = 0, ""
+	local shot_ts, breath_ts = store.tick_ts + 4, store.tick_ts + 9
+	local summon_ts, taunt_ts = store.tick_ts + 6, store.tick_ts + 15
+
+	local function interrupted()
+		return this.health.dead or hits ~= this.hits
+	end
+
+	local function y_finish(actor)
+		while not interrupted() and not U.animation_finished_default(actor) do
 			coroutine.yield()
 		end
 	end
 
+	while not this.health.dead do
+		if hits ~= this.hits then
+			hits = this.hits
+			suffix = hits >= 4 and "Damage2" or hits >= 2 and "Damage1" or ""
+			for _, name in ipairs({"toStunned", "stunned", "toIdle"}) do
+				U.animation_start_default(this, name .. suffix, nil, store.tick_ts, false)
+				y_finish(this)
+				if interrupted() then
+					break
+				end
+			end
+		elseif store.tick_ts >= summon_ts then
+			S:queue("stage_kr4_012_vikings_horn")
+			U.animation_start_default(king, "callWyverns", nil, store.tick_ts, false)
+			if not U.y_wait_conditional(store, 1, interrupted) then
+				local spawner = E:create_entity("controller_kr4_012_spawns")
+				spawner.boss_id = this.id
+				spawner.group = hits >= 4 and "wyv0" or "wyv" .. math.random(0, 2)
+				simulation:queue_insert_entity(spawner)
+			end
+			y_finish(king)
+			summon_ts = store.tick_ts + math.random(15, 25)
+		elseif store.tick_ts >= breath_ts then
+			local zone = table.random(this.breath_zones)
+			local center = zone.center
+			U.animation_start_default(this, "fire" .. suffix, nil, store.tick_ts, false)
+			if not U.y_wait_conditional(store, fts(24), interrupted) then
+				S:queue("barbarians_jokull_breath")
+				local mouth = v(this.pos.x, this.pos.y - 10)
+				local dx, dy = center.x - mouth.x, center.y - mouth.y
+				local mid = v(mouth.x + dx / 2, mouth.y + dy / 2)
+				for i, pos in ipairs({mouth, mid, center}) do
+					local fx = SU.insert_sprite(store, "fx_kr4_012_breath_" .. i, pos)
+					local sprite = fx.render.sprites[1]
+					sprite.r = V.angleTo(dx, dy) + math.pi / 2
+					if i == 2 then
+						local beam = I:s("mega_boss_dragon_breath_2_0001")
+						sprite.scale = v(1, math.sqrt(dx * dx + dy * dy) / (beam.size[1] * beam.ref_scale))
+					end
+				end
+				for _, trail in ipairs(zone) do
+					local fog = SU.insert_sprite(store, "decal_kr4_012_fog", v(trail[1], trail[2]))
+					fog.dx, fog.dy = trail[3], trail[4]
+				end
+				if not U.y_wait_conditional(store, fts(8), interrupted) then
+					local radius = this.breath_radius
+					for _, tower in pairs(store.towers) do
+						if not tower.pending_removal and tower.tower.can_be_mod and not tower.tower.blocked and tower.tower.type ~= "build_animation" and U.is_inside_ellipse(tower.pos, center, radius) then
+							local m = E:create_entity("mod_kr4_blizzard")
+							m.modifier.source_id, m.modifier.target_id = this.id, tower.id
+							m.modifier.duration = 3
+							m.unblock_delay = 0.33
+							simulation:queue_insert_entity(m)
+						end
+					end
+					for _, soldier in ipairs(U.find_soldiers_in_range(store.soldiers, center, 0, radius, F_STUN, F_BOSS) or {}) do
+						if math.random() < 0.8 then
+							local m = E:create_entity("mod_kr4_ice_freeze")
+							m.modifier.source_id, m.modifier.target_id = this.id, soldier.id
+							m.modifier.duration = 1
+							simulation:queue_insert_entity(m)
+							SU.insert_sprite(store, "fx_glacial_wolf_ice", soldier.pos)
+						end
+					end
+				end
+			end
+			y_finish(this)
+			breath_ts = store.tick_ts + (hits >= 2 and 12 or 16)
+		elseif store.tick_ts >= shot_ts then
+			local center = dragon_target(store, 140, 2)
+			if center then
+				U.animation_start_default(this, "shoot" .. suffix, nil, store.tick_ts, false)
+				if not U.y_wait_conditional(store, fts(21), interrupted) then
+					local body = this.render.sprites[1]
+					local floats = EXO.exos[body.prefix].floats
+					local count = hits >= 4 and 3 or 2
+					for i = 1, count do
+						local offset = i - (count + 1) / 2
+						S:queue("barbarians_jokull_peakshot")
+						local frame = body.exo_frame
+						local o = frame.base + (frame.count - 3 + (i - 1) % 2) * 10
+						local origin = v(this.pos.x + floats[o + 3] * body.scale.x, this.pos.y - floats[o + 4] * body.scale.y)
+						local spike = SU.insert_sprite(store, "decal_kr4_012_spike", origin)
+						spike.source_id = this.id
+						spike.hit = v(center.x + offset * 140, center.y + math.random(-32, 32))
+						if U.y_wait_conditional(store, fts(4), interrupted) then
+							break
+						end
+					end
+				end
+				y_finish(this)
+			end
+			shot_ts = store.tick_ts + (center and (hits >= 2 and 12 or 15) or 2)
+		elseif store.tick_ts >= taunt_ts then
+			U.animation_start_default(king, "talks", nil, store.tick_ts, false)
+			SU.y_show_taunt_set(store, king.taunts, "battle", nil, king.pos)
+			y_finish(king)
+			taunt_ts = store.tick_ts + math.random(20, 30)
+		else
+			coroutine.yield()
+			goto continue
+		end
+		U.animation_start_default(this, "idle" .. suffix, nil, store.tick_ts, true)
+		U.animation_start_default(king, "stand", nil, store.tick_ts, true)
+		::continue::
+	end
+
+	if store.game_gui.shoutbox then
+		shoutbox.remove(store.game_gui.shoutbox, false)
+	end
 	S:queue(this.sound_events.death)
-	SU.insert_sprite(store, "fx_kr4_012_mega_boss_dragon_explotion", v(this.pos.x, this.pos.y + 40))
-	U.y_animation_play_default(this, "outFly", nil, store.tick_ts)
+	LU.kill_all_enemies(store, true)
+	king.render.sprites[1].z = Z_TOWER_BASES - 2
+	U.animation_start_default(king, "death", nil, store.tick_ts, false)
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
 	simulation:queue_remove_entity(this)
 end
 

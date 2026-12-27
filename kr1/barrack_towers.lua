@@ -3283,10 +3283,9 @@ tt.timed_attacks.list[1].range = 80
 tt.timed_attacks.list[1].trigger_range = 40
 tt.render.sprites[1].prefix = "warmongers_soldier_orc_captain"
 tt.render.sprites[2].name = "warmongers_soldier_orc_captain_shadow"
+
 tt = RT("mod_soldier_orc_warrior_captain_weak", "modifier")
-
 AC(tt, "render")
-
 tt.received_damage_factor = 1.25
 tt.inflicted_damage_factor = 0.9
 tt.modifier.duration = 6
@@ -3296,11 +3295,10 @@ tt.render.sprites[1].name = "small"
 tt.main_script.insert = scripts.mod_damage_factors.insert
 tt.main_script.remove = scripts.mod_damage_factors.remove
 tt.main_script.update = scripts.mod_track_target.update
+
 -- 黑暗骑士
 tt = RT("tower_dark_knights", "tower_barrack_1")
-
 AC(tt, "powers")
-
 tt.info.enc_icon = 6
 tt.info.portrait = "kr4_info_portraits_towers_0005"
 tt.tower.type = "dark_knights"
@@ -3330,16 +3328,14 @@ tt.render.door_sid = 3
 tt.sound_events.insert = "TowerDarkKnightsTaunt"
 tt.sound_events.change_rally_point = "TowerDarkKnightsMoveTaunt"
 tt.main_script.update = scripts.tower_dark_knights.update
+
 tt = RT("soldier_dark_knight", "soldier_militia")
-
 AC(tt, "powers", "dodge")
-
 tt.health.armor = 0.65
 tt.health.dead_lifetime = 8
 tt.health.hp_max = 300
 
 AC(tt.health, "constant_spiked_armor")
-
 tt.health_bar.offset = vec_2(0, 35)
 tt.info.portrait = "kr4_info_portraits_soldiers_0002"
 tt.info.random_name_count = 9
