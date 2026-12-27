@@ -250,7 +250,7 @@ return {
 		{13, nil, nil, 12}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {"tower_melting_furnace"},
 	required_sounds = {"sounds_stage_kr4_008"},
 	required_textures = {"go_stage_kr4_008", "go_stage_kr4_008_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut"}
 }

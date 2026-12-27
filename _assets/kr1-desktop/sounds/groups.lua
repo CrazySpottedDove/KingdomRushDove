@@ -144,6 +144,7 @@ return {
 			"barbarians_jokull_peakimpact",
 			"barbarians_jokull_peakshot",
 			"barbarians_jokull_icebreak",
+			"ice_break",
 			"stage_kr4_012_goblincannon_drop",
 			"stage_kr4_012_goblincannon_explodes",
 			"stage_kr4_012_goblincannon_fire",

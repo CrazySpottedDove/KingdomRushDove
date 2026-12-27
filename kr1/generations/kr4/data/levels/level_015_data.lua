@@ -290,7 +290,7 @@ return {
 		{11, 1, 6, 5}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {},
 	required_sounds = {"sounds_stage_kr4_015"},
 	required_textures = {"go_stage_kr4_015", "go_stage_kr4_015_decor", "kr4_linirea", "kr4_linirea_magnus"}
 }

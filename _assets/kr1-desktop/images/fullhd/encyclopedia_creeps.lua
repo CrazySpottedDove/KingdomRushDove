@@ -1,4 +1,11 @@
 return {
+	kr4_jokull_encyclopedia = {
+		a_name = "encyclopedia_creeps-2.dds",
+		a_size = {4092, 4060},
+		f_quad = {2794, 3051, 260, 250},
+		size = {260, 250},
+		trim = {0, 0, 0, 0}
+	},
 	encyclopedia_creeps_0001 = {
 		a_name = "encyclopedia_creeps-2.dds",
 		a_size = {4092, 4060},

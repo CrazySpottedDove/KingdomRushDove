@@ -1,7 +1,7 @@
 local E = require("entity_db")
 local LU = require("level_utils")
 local simulation = require("simulation")
-
+local signal = require("lib.hump.signal")
 local level = {
 	bones_collected = 0,
 	init = require("kr1.generations.kr4.frozen_north")
@@ -14,6 +14,9 @@ local storms = {
 }
 
 function level:update(store)
+	if store.level_mode == GAME_MODE_CAMPAIGN then
+		signal.emit("wave-notification", "view", "TOWER_GOBLIRANG")
+	end
 	local wave, started = 0, 0
 	for _, event in ipairs(storms[store.level_mode]) do
 		while true do

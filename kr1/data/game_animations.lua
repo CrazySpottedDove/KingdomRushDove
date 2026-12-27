@@ -3385,325 +3385,145 @@ return {
 		from = 102,
 		to = 110
 	},
+	stage_kr4_012_dragon_2_toAxe = {
+		prefix = "viking_boss_dragon_rider",
+		from = 200,
+		to = 205
+	},
+	stage_kr4_012_dragon_2_axeLoop = {
+		prefix = "viking_boss_dragon_rider",
+		from = 206,
+		to = 215
+	},
+	stage_kr4_012_dragon_2_outAxe = {
+		prefix = "viking_boss_dragon_rider",
+		from = 216,
+		to = 220
+	},
+	stage_kr4_012_dragon_2_toIdle = {
+		prefix = "viking_boss_dragon_rider",
+		from = 264,
+		to = 284
+	},
+	stage_kr4_012_dragon_2_stand = {
+		prefix = "viking_boss_dragon_rider",
+		from = 284,
+		to = 284
+	},
+	stage_kr4_012_dragon_2_callBoss = {
+		prefix = "viking_boss_dragon_rider",
+		from = 285,
+		to = 376
+	},
+	stage_kr4_012_dragon_2_talks = {
+		prefix = "viking_boss_dragon_rider",
+		from = 377,
+		to = 500
+	},
+	stage_kr4_012_dragon_2_callWyverns = {
+		prefix = "viking_boss_dragon_rider",
+		from = 501,
+		to = 577
+	},
+	stage_kr4_012_dragon_2_death = {
+		prefix = "viking_boss_dragon_rider",
+		from = 578,
+		to = 592
+	},
+	stage_kr4_012_breath_1 = {
+		prefix = "mega_boss_dragon_breath_1",
+		from = 1,
+		to = 60
+	},
+	stage_kr4_012_breath_2 = {
+		prefix = "mega_boss_dragon_breath_2",
+		from = 1,
+		to = 60
+	},
+	stage_kr4_012_breath_3 = {
+		prefix = "mega_boss_dragon_breath_3",
+		from = 1,
+		to = 60
+	},
+	stage_kr4_012_mega_boss_dragon_breath_freeze = {
+		prefix = "mega_boss_dragon_breath_freeze",
+		from = 1,
+		to = 19
+	},
 	stage_kr4_012_dragon_2_horn = {
 		prefix = "viking_boss_dragon_rider",
 		from = 221,
 		to = 263
 	},
-	stage_kr4_012_cannon_1_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
-		from = 123,
-		to = 138
+	stage_kr4_012_cannon_layerX_shockSmoke = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
+		from = 1,
+		to = 24
 	},
-	stage_kr4_012_cannon_1_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+	stage_kr4_012_cannon_layerX_startcharge = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 25,
 		to = 84
 	},
-	stage_kr4_012_cannon_1_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_1_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+	stage_kr4_012_cannon_layerX_loopcharge = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 85,
 		to = 94
 	},
-	stage_kr4_012_cannon_1_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
+	stage_kr4_012_cannon_layerX_endcharge = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 95,
 		to = 122
 	},
-	stage_kr4_012_cannon_1_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_1_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer1",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_2_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+	stage_kr4_012_cannon_layerX_loopready = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 123,
 		to = 138
 	},
-	stage_kr4_012_cannon_2_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_2_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+	stage_kr4_012_cannon_layerX_shoot = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 139,
 		to = 160
 	},
-	stage_kr4_012_cannon_2_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_2_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_2_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+	stage_kr4_012_cannon_layerX_dead = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 161,
 		to = 173
 	},
-	stage_kr4_012_cannon_2_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer2",
+	stage_kr4_012_cannon_layerX_loopdead = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
 		from = 174,
 		to = 196
 	},
-	stage_kr4_012_cannon_3_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 123,
-		to = 138
+	stage_kr4_012_cannon_layerX_smokeIn = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
+		from = 197,
+		to = 220
 	},
-	stage_kr4_012_cannon_3_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_3_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_3_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_3_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_3_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_3_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer3",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_4_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_4_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_4_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_4_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_4_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_4_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_4_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer4",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_5_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_5_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_5_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_5_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_5_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_5_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_5_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer5",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_6_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_6_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_6_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_6_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_6_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_6_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_6_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer6",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_7_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_7_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_7_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_7_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_7_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_7_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_7_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer7",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_8_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_8_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_8_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_8_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_8_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_8_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_8_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer8",
-		from = 174,
-		to = 196
-	},
-	stage_kr4_012_cannon_9_loopready = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 123,
-		to = 138
-	},
-	stage_kr4_012_cannon_9_startcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 25,
-		to = 84
-	},
-	stage_kr4_012_cannon_9_shoot = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 139,
-		to = 160
-	},
-	stage_kr4_012_cannon_9_loopcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 85,
-		to = 94
-	},
-	stage_kr4_012_cannon_9_endcharge = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 95,
-		to = 122
-	},
-	stage_kr4_012_cannon_9_dead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 161,
-		to = 173
-	},
-	stage_kr4_012_cannon_9_loopdead = {
-		prefix = "stage_kr4_012_Stage_11_cannon_layer9",
-		from = 174,
-		to = 196
+	stage_kr4_012_cannon_layerX_smokeOut = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "stage_kr4_012_Stage_11_cannon_layer%i",
+		from = 221,
+		to = 244
 	},
 	stage_kr4_012_traffic_idle = {
 		prefix = "stage_kr4_012_Stage_11_cannon_traffic_guy",

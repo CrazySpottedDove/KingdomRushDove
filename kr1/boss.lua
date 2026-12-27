@@ -5485,20 +5485,16 @@ tt.enemy.lives_cost = 0
 tt.enemy.remove_at_goal_line = false
 tt.health.hp_max = 50000
 tt.health.on_damage = scripts.enemy_mega_boss_dragon_kr4_012.on_damage
-tt.health.dead_lifetime = 2
-tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
-tt.health_bar.offset = v(0, 112)
-tt.info.portrait = "kr4_info_portraits_enemies_0085"
+tt.health.dead_lifetime = 6
+tt.health_bar.hidden = true
+tt.info.portrait = "kr4_jokull_portrait"
 tt.main_script.update = scripts.enemy_mega_boss_dragon_kr4_012.update
 tt.motion.max_speed = 0
-for i = 1, 3 do
-	local sprite = CC("sprite")
-	sprite.prefix = "stage_kr4_012_dragon_" .. i
-	sprite.name = "idle"
-	sprite.anchor = v(0.5, i == 2 and 0.26 * 638 / 508 or 0.26)
-	sprite.z = Z_OBJECTS + 4 + i
-	tt.render.sprites[i] = sprite
-end
+tt.render.sprites[1].prefix = "kr4_012_jokull"
+tt.render.sprites[1].name = "idle"
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].scale = v(0.875, 0.875)
+tt.render.sprites[1].z = Z_TOWER_BASES - 3
 tt.sound_events.death = "barbarians_jokull_death"
 tt.ui.can_click = false
 tt.ui.can_select = false
@@ -5513,7 +5509,23 @@ tt.vis.flags = bor(F_ENEMY, F_BOSS, F_FLYING)
 tt.vis.bans = F_ALL
 tt.hits = 0
 tt.max_hits = 5
-tt.launch_units = {{"enemy_blue_wyvern", 1}, {"enemy_northern_wildling", 1}, {"enemy_northern_huntress", 2}, {"enemy_blue_wyvern", 2}}
+tt.breath_radius = 150
+tt.breath_zones = {{
+	center = v(324, 250),
+	{366, 395, -250, -60},
+	{430, 400, -167, -155},
+	{426, 345, -100, -177}
+}, {
+	center = v(676, 286),
+	{600, 378, 250, -100},
+	{570, 373, 220, -150},
+	{564, 345, 180, -170}
+}, {
+	center = v(500, 268),
+	{497, 329, 90, -180},
+	{462, 345, 0, -190},
+	{427, 341, -90, -180}
+}}
 
 tt = RT("mod_kr4_magnus_shield", "modifier")
 AC(tt, "render")

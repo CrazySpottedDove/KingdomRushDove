@@ -285,7 +285,7 @@ return {
 		from = 1,
 		to = 6
 	}},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {"tower_spirit_mausoleum"},
 	required_sounds = {"sounds_stage_kr4_010"},
 	required_textures = {"go_stage_kr4_010", "go_stage_kr4_010_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut", "kr4_frozen_north_viking_boss"}
 }

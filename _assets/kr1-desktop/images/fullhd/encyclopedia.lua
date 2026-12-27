@@ -1,4 +1,11 @@
 return {
+	kr4_jokull_thumbnail = {
+		a_name = "encyclopedia.dds",
+		a_size = {2028, 2028},
+		f_quad = {1769, 1831, 62, 61},
+		size = {64, 62},
+		trim = {1, 0, 1, 1}
+	},
 	encyclopedia_bg = {
 		a_name = "encyclopedia.dds",
 		a_size = {2028, 2028},

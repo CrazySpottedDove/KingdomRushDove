@@ -378,7 +378,7 @@ return {
 		from = 1,
 		to = 11
 	}},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {"tower_dark_knights"},
 	required_sounds = {"sounds_stage_kr4_006", "enemies_terrain_6"},
 	required_textures = {"go_stage_kr4_006", "go_stage_kr4_006_decor", "kr4_dwarven_empire"}
 }

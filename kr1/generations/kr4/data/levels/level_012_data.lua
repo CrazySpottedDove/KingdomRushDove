@@ -186,7 +186,7 @@ return {
 			["render.sprites[1].name"] = "dragon_camouflage"
 		},
 		{
-			template = "decal_kr4_012_ice",
+			template = "decal_static",
 			pos = v(483, 300),
 			["render.sprites[1].z"] = Z_TOWER_BASES - 1,
 			["render.sprites[1].name"] = "dragon_camouflage_mask"
@@ -268,7 +268,8 @@ return {
 		{nil, 12, 9, 10}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {},
+	required_exoskeletons = {"kr4_012_jokull", "kr4_012_cannon_explosion"},
 	required_sounds = {"sounds_stage_kr4_012"},
 	required_textures = {"go_stage_kr4_012", "go_stage_kr4_012_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut", "kr4_frozen_north_viking_boss"}
 }

@@ -128,18 +128,8 @@ tt.render.sprites[1].loop = false
 tt.render.sprites[1].anchor.y = 0
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 
-tt = E:register_t("decal_kr4_010_viking", "decal_scripted")
-E:add_comps(tt, "taunts")
-tt.taunts.offset = V.v(0, -8)
-tt.taunts.shoutbox = {
-	tail = "top",
-	dialog = {255, 153, 0, 255},
-	bg_color = {0, 0, 0, 255},
-	duration = tt.taunts.duration
-}
-tt.taunts.sets.battle = E:clone_c("taunt_set")
-tt.taunts.sets.battle.format = "ENEMY_VIKING_BOSS_TAUNT_%d"
-tt.taunts.sets.battle.end_idx = 6
+tt = E:register_t("decal_kr4_010_viking", "decal_kr4_viking_boss")
+E:add_comps(tt, "main_script")
 tt.render.sprites[1].prefix = "stage_kr4_010_viking_boss"
 tt.render.sprites[1].anchor.y = 0.136
 tt.main_script.update = function(this, store)

@@ -400,7 +400,7 @@ return {
 		{3, nil, 9, 4},
 		{nil, 5, 6, 1}
 	},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {},
 	required_sounds = {"sounds_stage_kr4_013"},
 	required_textures = {"go_stage_kr4_013", "go_stage_kr4_013_decor", "kr4_linirea", "kr4_farmers"}
 }

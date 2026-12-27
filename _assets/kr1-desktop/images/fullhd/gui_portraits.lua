@@ -1,4 +1,11 @@
 return {
+	kr4_jokull_portrait = {
+		a_name = "gui_portraits.dds",
+		a_size = {3052, 3200},
+		f_quad = {2779, 2812, 66, 59},
+		size = {96, 96},
+		trim = {15, 18, 15, 19}
+	},
 	hero_portraits_0000 = {
 		a_name = "gui_portraits.dds",
 		a_size = {3052, 3200},

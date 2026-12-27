@@ -310,7 +310,7 @@ return {
 		{11, 9, 3, nil}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {"TOWER_GOBLIRANG"},
 	required_exoskeletons = {"stage_kr4_011_boneheart"},
 	required_sounds = {"sounds_stage_kr4_011"},
 	required_textures = {"go_stage_kr4_011", "go_stage_kr4_011_decor", "kr4_frozen_north", "kr4_mercenary_troll_hut"}

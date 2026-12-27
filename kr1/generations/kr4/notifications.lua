@@ -66,6 +66,41 @@ return {
 		subs = {"TOWER_MAGES_SUBTITLE", "TOWER_ENGINEERS_SUBTITLE"},
 		layout = N_TOWER_2
 	},
+	TOWER_DARK_KNIGHTS = {
+		always = true,
+		prefix = "TOWER_DARK_KNIGHTS",
+		image = "kr4_encyclopedia_towers_0006",
+		sub = "TOWER_BARRACKS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_MELTING_FURNACE = {
+		always = true,
+		prefix = "TOWER_MELTING_FURNACE",
+		image = "kr4_encyclopedia_towers_0015",
+		sub = "TOWER_ENGINEERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_SPIRIT_MAUSOLEUM = {
+		always = true,
+		prefix = "TOWER_SPIRIT_MAUSOLEUM",
+		image = "kr4_encyclopedia_towers_0012",
+		sub = "TOWER_MAGES_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_GOBLIRANG = {
+		always = true,
+		prefix = "TOWER_GOBLIRANG",
+		image = "kr4_encyclopedia_towers_0001",
+		sub = "TOWER_ARCHERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_BONE_FLINGERS = {
+		always = true,
+		prefix = "TOWER_BONE_FLINGERS",
+		image = "kr4_encyclopedia_towers_0011",
+		sub = "TOWER_ARCHERS_SUBTITLE",
+		layout = N_TOWER
+	},
 	enemy_northern_wildling = {
 		icon = "kr4_alert_creep_notxt_0014",
 		layout = N_ENEMY

@@ -245,7 +245,7 @@ return {
 		{nil, 3, 7, 4}
 	},
 	invalid_path_ranges = {},
-	unlock_towers = {"tower_shadow_archer", "tower_orc_warriors", "tower_infernal_mage", "tower_rocket_riders"},
+	unlock_towers = {},
 	required_sounds = {"sounds_stage_kr4_007", "enemies_terrain_6"},
 	required_textures = {"go_stage_kr4_007", "go_stage_kr4_007_decor", "kr4_dwarven_empire", "kr4_dwarven_empire_boss"}
 }
