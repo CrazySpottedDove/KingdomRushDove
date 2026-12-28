@@ -5590,3 +5590,53 @@ tt.heal = {
 	thresholds = {{0.5, 100}, {0.25, 300}}
 }
 tt.reinforcements = {{80, "riders"}, {81, "sorcerer"}, {100, "elves"}, {110, "paladins"}, {120, "elves"}, {125, "shields"}, {140, "elites"}, {141, "elites_south"}, {150, "sorcerer"}}
+
+tt = RT("enemy_boss_anurian", "boss")
+AC(tt, "melee")
+tt.enemy.gold = 0
+tt.enemy.lives_cost = 20
+tt.enemy.melee_slot = v(50, 0)
+tt.health.hp_max = 7000
+tt.health.ignore_delete_after = true
+tt.health_bar.offset = v(0, 110)
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+tt.info.i18n_key = "ENEMY_BOSS_POLYX_ENCYC"
+tt.info.portrait = "kr4_info_portraits_enemies_0068"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_boss_anurian.update
+tt.motion.max_speed = 8
+tt.melee.attacks[1] = CC("area_attack")
+tt.melee.attacks[1].damage_radius = 50
+tt.melee.attacks[1].max_count = 99
+tt.melee.attacks[1].hit_offset = v(50, 0)
+tt.melee.attacks[1].animation = "eat"
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_min = 9999
+tt.melee.attacks[1].damage_max = 9999
+tt.melee.attacks[1].damage_type = DAMAGE_INSTAKILL
+tt.melee.attacks[1].hit_time = 0.4
+tt.render.sprites[1].prefix = "kr4_020_polyx"
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].name = "walk"
+tt.render.sprites[1].angles = {
+	walk = {"walk"},
+	idle = {"walk"}
+}
+for i, name in ipairs({"anurian_boss_drops_run", "anurian_boss_crystals_run"}) do
+	local sprite = CC("sprite")
+	sprite.name = name
+	sprite.ignore_start = true
+	sprite.offset = v(0, i == 1 and 17 or 12)
+	sprite.z = Z_OBJECTS + 1
+	tt.render.sprites[i + 1] = sprite
+end
+tt.ui.click_rect = r(-60, 0, 120, 120)
+tt.unit.blood_color = BLOOD_VIOLET
+tt.unit.can_explode = false
+tt.unit.can_disintegrate = false
+tt.unit.hit_offset = v(0, 55)
+tt.unit.mod_offset = v(0, 55)
+tt.unit.head_offset = v(0, 110)
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
+tt.teleports = {{92, 3, 97}, {117, 2, 122}}
