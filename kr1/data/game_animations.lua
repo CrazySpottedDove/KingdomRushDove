@@ -1,4 +1,879 @@
 return {
+	amphiptere_death = {
+		from = 114,
+		prefix = "amphiptere",
+		to = 129
+	},
+	amphiptere_raise = {
+		from = 1,
+		prefix = "amphiptere",
+		to = 14
+	},
+	amphiptere_speedWalk = {
+		from = 42,
+		prefix = "amphiptere",
+		to = 65
+	},
+	amphiptere_speedWalkDown = {
+		from = 66,
+		prefix = "amphiptere",
+		to = 89
+	},
+	amphiptere_speedWalkUp = {
+		from = 90,
+		prefix = "amphiptere",
+		to = 113
+	},
+	amphiptere_walk = {
+		from = 1,
+		prefix = "amphiptere",
+		to = 14
+	},
+	amphiptere_walkDown = {
+		from = 15,
+		prefix = "amphiptere",
+		to = 27
+	},
+	amphiptere_walkUp = {
+		from = 28,
+		prefix = "amphiptere",
+		to = 41
+	},
+	anurian_boss_crystals_run = {
+		from = 1,
+		prefix = "anurian_boss_crystals",
+		to = 40
+	},
+	anurian_boss_drops_run = {
+		from = 1,
+		prefix = "anurian_boss_drops",
+		to = 16
+	},
+	anurian_boss_teleport_back_run = {
+		from = 1,
+		prefix = "anurian_boss_teleport_back",
+		to = 33
+	},
+	anurian_boss_teleport_run = {
+		from = 1,
+		prefix = "anurian_boss_teleport",
+		to = 33
+	},
+	anurian_boss_water_run = {
+		from = 1,
+		prefix = "anurian_boss_water",
+		to = 14
+	},
+	bullywag_bubble_crystals_blast_run = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_blast",
+		to = 49
+	},
+	bullywag_bubble_crystals_layer10_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer10",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer10_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer10",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer10_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer10",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer1_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer1",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer1_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer1",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer1_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer1",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer2_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer2",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer2_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer2",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer2_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer2",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer3_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer3",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer3_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer3",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer3_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer3",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer4_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer4",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer4_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer4",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer4_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer4",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer5_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer5",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer5_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer5",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer5_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer5",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer6_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer6",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer6_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer6",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer6_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer6",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer7_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer7",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer7_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer7",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer7_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer7",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer8_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer8",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer8_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer8",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer8_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer8",
+		to = 99
+	},
+	bullywag_bubble_crystals_layer9_cooldown = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_layer9",
+		to = 40
+	},
+	bullywag_bubble_crystals_layer9_ready = {
+		from = 41,
+		prefix = "bullywag_bubble_crystals_layer9",
+		to = 58
+	},
+	bullywag_bubble_crystals_layer9_shoot = {
+		from = 59,
+		prefix = "bullywag_bubble_crystals_layer9",
+		to = 99
+	},
+	bullywag_bubble_crystals_shield_modifier_run = {
+		from = 1,
+		prefix = "bullywag_bubble_crystals_shield_modifier",
+		to = 18
+	},
+	bullywag_spawner_layer1_active = {
+		from = 21,
+		prefix = "bullywag_spawner_layer1",
+		to = 50
+	},
+	bullywag_spawner_layer1_end = {
+		from = 21,
+		prefix = "bullywag_spawner_layer1",
+		to = 50
+	},
+	bullywag_spawner_layer1_idle = {
+		from = 1,
+		prefix = "bullywag_spawner_layer1",
+		to = 20
+	},
+	bullywag_spawner_layer2_active = {
+		from = 21,
+		prefix = "bullywag_spawner_layer2",
+		to = 50
+	},
+	bullywag_spawner_layer2_end = {
+		from = 21,
+		prefix = "bullywag_spawner_layer2",
+		to = 50
+	},
+	bullywag_spawner_layer2_idle = {
+		from = 1,
+		prefix = "bullywag_spawner_layer2",
+		to = 20
+	},
+	bullywag_spawner_splash_active = {
+		from = 1,
+		prefix = "bullywag_spawner_splash",
+		to = 20
+	},
+	bullywag_spawner_splash_end = {
+		from = 1,
+		prefix = "bullywag_spawner_splash",
+		to = 20
+	},
+	bullywag_spawner_splash_idle = {
+		from = 1,
+		prefix = "bullywag_spawner_splash",
+		to = 1
+	},
+	bullywag_spawner_splash_run = {
+		from = 1,
+		prefix = "bullywag_spawner_splash",
+		to = 20
+	},
+	bullywags_channeler_attack = {
+		from = 62,
+		prefix = "bullywags_channeler",
+		to = 90
+	},
+	bullywags_channeler_bolt_flying = {
+		from = 1,
+		prefix = "bullywags_channeler_bolt",
+		to = 1
+	},
+	bullywags_channeler_bolt_hit = {
+		from = 2,
+		prefix = "bullywags_channeler_bolt",
+		to = 8
+	},
+	bullywags_channeler_bolt_travel = {
+		from = 1,
+		prefix = "bullywags_channeler_bolt",
+		to = 1
+	},
+	bullywags_channeler_death = {
+		from = 118,
+		prefix = "bullywags_channeler",
+		to = 177
+	},
+	bullywags_channeler_idle = {
+		from = 1,
+		prefix = "bullywags_channeler",
+		to = 1
+	},
+	bullywags_channeler_ranged = {
+		from = 91,
+		prefix = "bullywags_channeler",
+		to = 117
+	},
+	bullywags_channeler_upgrade_effect_particles_run = {
+		from = 1,
+		prefix = "bullywags_channeler_upgrade_effect_particles",
+		to = 40
+	},
+	bullywags_channeler_walk = {
+		from = 2,
+		prefix = "bullywags_channeler",
+		to = 21
+	},
+	bullywags_channeler_walkDown = {
+		from = 22,
+		prefix = "bullywags_channeler",
+		to = 41
+	},
+	bullywags_channeler_walkUp = {
+		from = 42,
+		prefix = "bullywags_channeler",
+		to = 61
+	},
+	bullywags_erudite_attack = {
+		from = 73,
+		prefix = "bullywags_erudite",
+		to = 99
+	},
+	bullywags_erudite_bolt_flying = {
+		from = 43,
+		prefix = "bullywags_erudite_bolt",
+		to = 43
+	},
+	bullywags_erudite_bolt_hit = {
+		from = 44,
+		prefix = "bullywags_erudite_bolt",
+		to = 52
+	},
+	bullywags_erudite_bolt_idle = {
+		from = 42,
+		prefix = "bullywags_erudite_bolt",
+		to = 42
+	},
+	bullywags_erudite_bolt_in = {
+		from = 1,
+		prefix = "bullywags_erudite_bolt",
+		to = 41
+	},
+	bullywags_erudite_bolt_travel = {
+		from = 43,
+		prefix = "bullywags_erudite_bolt",
+		to = 43
+	},
+	bullywags_erudite_bolt_upgraded_flying = {
+		from = 52,
+		prefix = "bullywags_erudite_bolt_upgraded",
+		to = 61
+	},
+	bullywags_erudite_bolt_upgraded_hit = {
+		from = 62,
+		prefix = "bullywags_erudite_bolt_upgraded",
+		to = 70
+	},
+	bullywags_erudite_bolt_upgraded_idle = {
+		from = 42,
+		prefix = "bullywags_erudite_bolt_upgraded",
+		to = 51
+	},
+	bullywags_erudite_bolt_upgraded_in = {
+		from = 1,
+		prefix = "bullywags_erudite_bolt_upgraded",
+		to = 41
+	},
+	bullywags_erudite_bolt_upgraded_travel = {
+		from = 52,
+		prefix = "bullywags_erudite_bolt_upgraded",
+		to = 61
+	},
+	bullywags_erudite_death = {
+		from = 124,
+		prefix = "bullywags_erudite",
+		to = 179
+	},
+	bullywags_erudite_hit_run = {
+		from = 1,
+		prefix = "bullywags_erudite_hit",
+		to = 11
+	},
+	bullywags_erudite_idle = {
+		from = 1,
+		prefix = "bullywags_erudite",
+		to = 24
+	},
+	bullywags_erudite_ranged = {
+		from = 100,
+		prefix = "bullywags_erudite",
+		to = 123
+	},
+	bullywags_erudite_walk = {
+		from = 1,
+		prefix = "bullywags_erudite",
+		to = 24
+	},
+	bullywags_erudite_walkDown = {
+		from = 49,
+		prefix = "bullywags_erudite",
+		to = 72
+	},
+	bullywags_erudite_walkUp = {
+		from = 25,
+		prefix = "bullywags_erudite",
+		to = 48
+	},
+	bullywags_golem_attack = {
+		from = 176,
+		prefix = "bullywags_golem",
+		to = 227
+	},
+	bullywags_golem_death = {
+		from = 228,
+		prefix = "bullywags_golem",
+		to = 291
+	},
+	bullywags_golem_hit_run = {
+		from = 1,
+		prefix = "bullywags_golem_hit",
+		to = 10
+	},
+	bullywags_golem_idle = {
+		from = 1,
+		prefix = "bullywags_golem",
+		to = 1
+	},
+	bullywags_golem_walk = {
+		from = 2,
+		prefix = "bullywags_golem",
+		to = 59
+	},
+	bullywags_golem_walkDown = {
+		from = 60,
+		prefix = "bullywags_golem",
+		to = 117
+	},
+	bullywags_golem_walkUp = {
+		from = 118,
+		prefix = "bullywags_golem",
+		to = 175
+	},
+	chaser_death = {
+		from = 94,
+		prefix = "chaser",
+		to = 111
+	},
+	chaser_idle = {
+		from = 1,
+		prefix = "chaser",
+		to = 1
+	},
+	chaser_jumpIn = {
+		from = 60,
+		prefix = "chaser",
+		to = 69
+	},
+	chaser_jumpOut = {
+		from = 71,
+		prefix = "chaser",
+		to = 93
+	},
+	chaser_jump_hit_fx_run = {
+		from = 1,
+		prefix = "chaser_jump_hit_fx",
+		to = 9
+	},
+	chaser_loop = {
+		from = 70,
+		prefix = "chaser",
+		to = 70
+	},
+	chaser_melee = {
+		from = 32,
+		prefix = "chaser",
+		to = 59
+	},
+	chaser_raise = {
+		from = 1,
+		prefix = "chaser",
+		to = 1
+	},
+	chaser_walk = {
+		from = 2,
+		prefix = "chaser",
+		to = 11
+	},
+	chaser_walkDown = {
+		from = 12,
+		prefix = "chaser",
+		to = 21
+	},
+	chaser_walkUp = {
+		from = 22,
+		prefix = "chaser",
+		to = 31
+	},
+	infuser_bolt_flying = {
+		from = 1,
+		prefix = "infuser_bolt",
+		to = 1
+	},
+	infuser_bolt_hit = {
+		from = 2,
+		prefix = "infuser_bolt",
+		to = 8
+	},
+	infuser_bolt_travel = {
+		from = 1,
+		prefix = "infuser_bolt",
+		to = 1
+	},
+	infuser_cast = {
+		from = 113,
+		prefix = "infuser",
+		to = 125
+	},
+	infuser_cast_end = {
+		from = 125,
+		prefix = "infuser",
+		to = 138
+	},
+	infuser_cast_loop = {
+		from = 125,
+		prefix = "infuser",
+		to = 125
+	},
+	infuser_cast_ray_flying = {
+		from = 1,
+		prefix = "infuser_cast_ray",
+		to = 14
+	},
+	infuser_cast_ray_flying_crystal = {
+		from = 1,
+		prefix = "infuser_cast_ray",
+		to = 14
+	},
+	infuser_cast_ray_travel = {
+		from = 1,
+		prefix = "infuser_cast_ray",
+		to = 14
+	},
+	infuser_death = {
+		from = 167,
+		prefix = "infuser",
+		to = 188
+	},
+	infuser_gemChargeEnd = {
+		from = 154,
+		prefix = "infuser",
+		to = 166
+	},
+	infuser_gemChargeLoop = {
+		from = 153,
+		prefix = "infuser",
+		to = 153
+	},
+	infuser_gemChargeStart = {
+		from = 139,
+		prefix = "infuser",
+		to = 152
+	},
+	infuser_gem_ray_flying = {
+		from = 1,
+		prefix = "infuser_gem_ray",
+		to = 8
+	},
+	infuser_gem_ray_hit_run = {
+		from = 1,
+		prefix = "infuser_gem_ray_hit",
+		to = 24
+	},
+	infuser_gem_ray_travel = {
+		from = 1,
+		prefix = "infuser_gem_ray",
+		to = 8
+	},
+	infuser_idle = {
+		from = 1,
+		prefix = "infuser",
+		to = 1
+	},
+	infuser_melee = {
+		from = 62,
+		prefix = "infuser",
+		to = 86
+	},
+	infuser_raise = {
+		from = 1,
+		prefix = "infuser",
+		to = 1
+	},
+	infuser_ranged = {
+		from = 87,
+		prefix = "infuser",
+		to = 112
+	},
+	infuser_walk = {
+		from = 2,
+		prefix = "infuser",
+		to = 21
+	},
+	infuser_walkDown = {
+		from = 22,
+		prefix = "infuser",
+		to = 41
+	},
+	infuser_walkUp = {
+		from = 42,
+		prefix = "infuser",
+		to = 61
+	},
+	overcharge_crystals_base_layer1_charged = {
+		from = 33,
+		prefix = "overcharge_crystals_base_layer1",
+		to = 48
+	},
+	overcharge_crystals_base_layer1_charging = {
+		from = 2,
+		prefix = "overcharge_crystals_base_layer1",
+		to = 32
+	},
+	overcharge_crystals_base_layer1_idle = {
+		from = 1,
+		prefix = "overcharge_crystals_base_layer1",
+		to = 1
+	},
+	overcharge_crystals_base_layer1_shoot = {
+		from = 49,
+		prefix = "overcharge_crystals_base_layer1",
+		to = 67
+	},
+	overcharge_crystals_base_layer2_charged = {
+		from = 33,
+		prefix = "overcharge_crystals_base_layer2",
+		to = 48
+	},
+	overcharge_crystals_base_layer2_charging = {
+		from = 2,
+		prefix = "overcharge_crystals_base_layer2",
+		to = 32
+	},
+	overcharge_crystals_base_layer2_idle = {
+		from = 1,
+		prefix = "overcharge_crystals_base_layer2",
+		to = 1
+	},
+	overcharge_crystals_base_layer2_shoot = {
+		from = 49,
+		prefix = "overcharge_crystals_base_layer2",
+		to = 67
+	},
+	overcharge_crystals_explotion_run = {
+		from = 1,
+		prefix = "overcharge_crystals_explotion",
+		to = 16
+	},
+	overcharge_crystals_modifier_end = {
+		from = 1,
+		prefix = "overcharge_crystals_modifier",
+		to = 16
+	},
+	overcharge_crystals_modifier_loop = {
+		from = 1,
+		prefix = "overcharge_crystals_modifier",
+		to = 16
+	},
+	overcharge_crystals_modifier_run = {
+		from = 1,
+		prefix = "overcharge_crystals_modifier",
+		to = 16
+	},
+	overcharge_crystals_modifier_start = {
+		from = 1,
+		prefix = "overcharge_crystals_modifier",
+		to = 16
+	},
+	overcharge_crystals_ray_loop_loop = {
+		from = 1,
+		prefix = "overcharge_crystals_ray_loop",
+		to = 10
+	},
+	stage_kr4_018_Stage_17_foam_down_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_foam_down",
+		to = 9
+	},
+	stage_kr4_018_Stage_17_foam_mid_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_foam_mid",
+		to = 9
+	},
+	stage_kr4_018_Stage_17_foam_small_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_foam_small",
+		to = 30
+	},
+	stage_kr4_018_Stage_17_waterfall_lake_drops_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_lake_drops",
+		to = 15
+	},
+	stage_kr4_018_Stage_17_waterfall_lake_waves_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_lake_waves",
+		to = 42
+	},
+	stage_kr4_018_Stage_17_waterfall_lines_left_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_lines_left",
+		to = 15
+	},
+	stage_kr4_018_Stage_17_waterfall_lines_right_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_lines_right",
+		to = 15
+	},
+	stage_kr4_018_Stage_17_waterfall_shine_mid_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_shine_mid",
+		to = 9
+	},
+	stage_kr4_018_Stage_17_waterfall_shine_top_left_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_shine_top_left",
+		to = 9
+	},
+	stage_kr4_018_Stage_17_waterfall_shine_top_right_run = {
+		from = 1,
+		prefix = "stage_kr4_018_Stage_17_waterfall_shine_top_right",
+		to = 9
+	},
+	stage_kr4_018_stage_17_kermit_drink = {
+		from = 2,
+		prefix = "stage_kr4_018_stage_17_kermit",
+		to = 41
+	},
+	stage_kr4_018_stage_17_kermit_foot = {
+		from = 42,
+		prefix = "stage_kr4_018_stage_17_kermit",
+		to = 73
+	},
+	stage_kr4_018_stage_17_kermit_idle = {
+		from = 1,
+		prefix = "stage_kr4_018_stage_17_kermit",
+		to = 1
+	},
+	stage_kr4_019_Stage_18_water_sparks_run = {
+		from = 1,
+		prefix = "stage_kr4_019_Stage_18_water_sparks",
+		to = 85
+	},
+	stage_kr4_019_Stage_18_wf_foam_run = {
+		from = 1,
+		prefix = "stage_kr4_019_Stage_18_wf_foam",
+		to = 15
+	},
+	stage_kr4_019_Stage_18_wf_lines_run = {
+		from = 1,
+		prefix = "stage_kr4_019_Stage_18_wf_lines",
+		to = 15
+	},
+	stage_kr4_019_Stage_18_wf_top_run = {
+		from = 1,
+		prefix = "stage_kr4_019_Stage_18_wf_top",
+		to = 15
+	},
+	stage_kr4_019_stage_18_hypnotoad_death = {
+		from = 34,
+		prefix = "stage_kr4_019_stage_18_hypnotoad",
+		to = 64
+	},
+	stage_kr4_019_stage_18_hypnotoad_idle = {
+		from = 1,
+		prefix = "stage_kr4_019_stage_18_hypnotoad",
+		to = 1
+	},
+	stage_kr4_019_stage_18_hypnotoad_loop = {
+		from = 11,
+		prefix = "stage_kr4_019_stage_18_hypnotoad",
+		to = 33
+	},
+	stage_kr4_019_stage_18_hypnotoad_toLoop = {
+		from = 2,
+		prefix = "stage_kr4_019_stage_18_hypnotoad",
+		to = 10
+	},
+	stage_kr4_020_Stage_19_frogger_run = {
+		from = 1,
+		prefix = "stage_kr4_020_Stage_19_frogger",
+		to = 101
+	},
+	stage_kr4_020_stage_19_pool_party_ball_run = {
+		from = 1,
+		prefix = "stage_kr4_020_Stage_19_pool_party_ball",
+		to = 35
+	},
+	stage_kr4_020_stage_19_pool_party_goblin_1_run = {
+		from = 1,
+		prefix = "stage_kr4_020_Stage_19_pool_party_goblin_1",
+		to = 35
+	},
+	stage_kr4_020_stage_19_pool_party_goblin_2_run = {
+		from = 1,
+		prefix = "stage_kr4_020_Stage_19_pool_party_goblin_2",
+		to = 30
+	},
+	stage_kr4_020_stage_19_pool_party_goblin_3_idle = {
+		from = 1,
+		prefix = "stage_kr4_020_Stage_19_pool_party_goblin_3",
+		to = 12
+	},
+	stage_kr4_020_stage_19_pool_party_goblin_3_run = {
+		from = 13,
+		prefix = "stage_kr4_020_Stage_19_pool_party_goblin_3",
+		to = 36
+	},
+	warden_death = {
+		from = 106,
+		prefix = "warden",
+		to = 129
+	},
+	warden_hit = {
+		from = 74,
+		prefix = "warden",
+		to = 105
+	},
+	warden_idle = {
+		from = 1,
+		prefix = "warden",
+		to = 1
+	},
+	warden_shield_in = {
+		from = 1,
+		prefix = "warden_shield",
+		to = 8
+	},
+	warden_shield_loop = {
+		from = 9,
+		prefix = "warden_shield",
+		to = 24
+	},
+	warden_shield_out = {
+		from = 25,
+		prefix = "warden_shield",
+		to = 32
+	},
+	warden_walk = {
+		from = 2,
+		prefix = "warden",
+		to = 25
+	},
+	warden_walkDown = {
+		from = 26,
+		prefix = "warden",
+		to = 49
+	},
+	warden_walkUp = {
+		from = 50,
+		prefix = "warden",
+		to = 73
+	},
 	stage_kr4_015_veznan_cage_in = {
 		prefix = "stage_kr4_015_veznan_cage",
 		from = 1,

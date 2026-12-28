@@ -16078,4 +16078,36 @@ function scripts.enemy_lightseeker_kr4_016.update(this, store)
 	this.defeated = true
 end
 
+scripts.enemy_boss_anurian = {}
+
+function scripts.enemy_boss_anurian.update(this, store)
+	local np = this.nav_path
+	local step = 1
+	local function teleport()
+		local move = this.teleports[step]
+		if not move or np.ni < move[1] then
+			return false
+		end
+		step = step + 1
+		SU.insert_sprite(store, "fx_kr4_020_teleport", this.pos)
+		U.y_wait_unconditional(store, 0.5)
+		np.pi, np.ni = move[2], move[3]
+		local pos = P:node_pos(np.pi, np.spi, np.ni)
+		this.pos.x, this.pos.y = pos.x, pos.y
+		U.set_destination(this, pos)
+		SU.insert_sprite(store, "fx_kr4_020_teleport_back", this.pos)
+		U.y_wait_unconditional(store, 0.5)
+		return true
+	end
+	while not this.health.dead do
+		SU.y_enemy_mixed_walk_melee_ranged(store, this, false, teleport, teleport)
+		coroutine.yield()
+	end
+	this.health_bar.hidden = true
+	this.render.sprites[2].hidden = true
+	this.render.sprites[3].hidden = true
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	this.defeated = true
+end
+
 return scripts

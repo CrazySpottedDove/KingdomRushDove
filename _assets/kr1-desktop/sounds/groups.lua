@@ -1,4 +1,68 @@
 return {
+	sounds_stage_kr4_018 = {
+		sounds = {
+			"kr4_frog_chaser_jump",
+			"kr4_frog_erudite_death",
+			"kr4_frog_erudite_shot",
+			"kr4_frog_infuser_crystalcharge-loop-end",
+			"kr4_frog_infuser_crystalcharge-loop-start",
+			"kr4_frog_infuser_crystalcharge-loop",
+			"kr4_frog_infuser_crystal_blockedtower-loop-end",
+			"kr4_frog_infuser_crystal_blockedtower-loop",
+			"kr4_frog_infuser_crystal_bolt-loopstart",
+			"kr4_frog_infuser_crystal_charged",
+			"kr4_frog_infuser_shield-complete",
+			"kr4_level17_ambience_bubbles",
+			"kr4_level17_ambience_crickets",
+			"kr4_level17_ambience_flies",
+			"kr4_level17_ambience_frog_croaks",
+			"MusicBattlePrep_kr4_018",
+			"MusicBattle_kr4_018"
+		}
+	},
+	sounds_stage_kr4_019 = {
+		sounds = {
+			"kr4_frog_chaser_jump",
+			"kr4_frog_erudite_death",
+			"kr4_frog_erudite_shot",
+			"kr4_frog_infuser_crystalcharge-loop-end",
+			"kr4_frog_infuser_crystalcharge-loop-start",
+			"kr4_frog_infuser_crystalcharge-loop",
+			"kr4_frog_infuser_crystal_blockedtower-loop-end",
+			"kr4_frog_infuser_crystal_blockedtower-loop",
+			"kr4_frog_infuser_crystal_bolt-loopstart",
+			"kr4_frog_infuser_crystal_charged",
+			"kr4_frog_infuser_shield-complete",
+			"kr4_level17_ambience_bubbles",
+			"kr4_level17_ambience_crickets",
+			"kr4_level17_ambience_flies",
+			"kr4_level17_ambience_frog_croaks",
+			"MusicBattlePrep_kr4_019",
+			"MusicBattle_kr4_019"
+		}
+	},
+	sounds_stage_kr4_020 = {
+		sounds = {
+			"kr4_frog_chaser_jump",
+			"kr4_frog_erudite_death",
+			"kr4_frog_erudite_shot",
+			"kr4_frog_infuser_crystalcharge-loop-end",
+			"kr4_frog_infuser_crystalcharge-loop-start",
+			"kr4_frog_infuser_crystalcharge-loop",
+			"kr4_frog_infuser_crystal_blockedtower-loop-end",
+			"kr4_frog_infuser_crystal_blockedtower-loop",
+			"kr4_frog_infuser_crystal_bolt-loopstart",
+			"kr4_frog_infuser_crystal_charged",
+			"kr4_frog_infuser_shield-complete",
+			"kr4_level17_ambience_bubbles",
+			"kr4_level17_ambience_crickets",
+			"kr4_level17_ambience_flies",
+			"kr4_level17_ambience_frog_croaks",
+			"MusicBattlePrep_kr4_020",
+			"MusicBattle_kr4_020",
+			"MusicBossFight_kr4_020"
+		}
+	},
 	sounds_stage_kr4_017 = {
 		sounds = {
 			"MusicBattlePrep_kr4_017",

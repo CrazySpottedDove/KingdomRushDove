@@ -197,7 +197,7 @@ return {
 	{
 		template_name = "enemy_golem_house",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0052",
-		portrait = "kr4_encyclopedia_creeps_0052"
+		portrait = "kr4_encyclopedia_creeps_0045"
 	},
 	{
 		template_name = "enemy_paladin",
@@ -238,5 +238,45 @@ return {
 		template_name = "enemy_mega_knight",
 		thumbnail = "kr4_info_portraits_enemies_0086",
 		portrait = "kr4_encyclopedia_creeps_0086"
+	},
+	{
+		template_name = "enemy_chaser",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0060",
+		portrait = "kr4_encyclopedia_creeps_0051"
+	},
+	{
+		template_name = "enemy_infuser",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0063",
+		portrait = "kr4_encyclopedia_creeps_0054"
+	},
+	{
+		template_name = "enemy_amphiptere",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0062",
+		portrait = "kr4_encyclopedia_creeps_0053"
+	},
+	{
+		template_name = "enemy_warden",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0061",
+		portrait = "kr4_encyclopedia_creeps_0052"
+	},
+	{
+		template_name = "enemy_bullywags_channeler",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0065",
+		portrait = "kr4_encyclopedia_creeps_0056"
+	},
+	{
+		template_name = "enemy_bullywags_erudite",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0064",
+		portrait = "kr4_encyclopedia_creeps_0055"
+	},
+	{
+		template_name = "enemy_bullywags_golem",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0066",
+		portrait = "kr4_encyclopedia_creeps_0057"
+	},
+	{
+		template_name = "enemy_boss_anurian",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0104",
+		portrait = "kr4_encyclopedia_creeps_0080"
 	}
 }

@@ -1,4 +1,143 @@
 return {
+	["kr4_frog_chaser_jump"] = {
+		files = {"kr4_frog_chaser_jump.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_erudite_death"] = {
+		files = {"kr4_frog_erudite_death.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_erudite_shot"] = {
+		files = {"kr4_frog_erudite_shot.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystalcharge-loop-end"] = {
+		files = {"kr4_frog_infuser_crystalcharge-loop-end.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystalcharge-loop-start"] = {
+		files = {"kr4_frog_infuser_crystalcharge-loop-start.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystalcharge-loop"] = {
+		files = {"kr4_frog_infuser_crystalcharge-loop.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystal_blockedtower-loop-end"] = {
+		files = {"kr4_frog_infuser_crystal_blockedtower-loop-end.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystal_blockedtower-loop"] = {
+		files = {"kr4_frog_infuser_crystal_blockedtower-loop.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystal_bolt-loopstart"] = {
+		files = {"kr4_frog_infuser_crystal_bolt-loopstart.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_crystal_charged"] = {
+		files = {"kr4_frog_infuser_crystal_charged.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_frog_infuser_shield-complete"] = {
+		files = {"kr4_frog_infuser_shield-complete.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_level17_ambience_bubbles"] = {
+		files = {"kr4_level17_ambience_bubbles.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_level17_ambience_crickets"] = {
+		files = {"kr4_level17_ambience_crickets.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_level17_ambience_flies"] = {
+		files = {"kr4_level17_ambience_flies.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	["kr4_level17_ambience_frog_croaks"] = {
+		files = {"kr4_level17_ambience_frog_croaks.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_018 = {
+		files = {"Sapos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_018 = {
+		files = {"Sapos_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_019 = {
+		files = {"Sapos_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_019 = {
+		files = {"Sapos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_020 = {
+		files = {"Sapos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_020 = {
+		files = {"Sapos_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_020 = {
+		files = {"Sapos_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	MusicBattlePrep_kr4_017 = {
 		files = {"Humanos_Exploracion.ogg"},
 		gain = 0.15,

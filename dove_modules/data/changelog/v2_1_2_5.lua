@@ -74,5 +74,10 @@ return {
 		date = "2026-12-27",
 		author = "CrazySpottedDove",
 		message = "fix: 修正狮鹫骑兵的炸弹轨迹"
+	},
+	{
+		date = "2026-12-28",
+		author = "CrazySpottedDove",
+		message = "balance: 取消石须地卜师在变身状态下护甲提高的效果"
 	}
 }

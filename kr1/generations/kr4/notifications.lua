@@ -1,4 +1,32 @@
 return {
+	enemy_chaser = {
+		icon = "kr4_alert_creep_notxt_0045",
+		layout = N_ENEMY
+	},
+	enemy_infuser = {
+		icon = "kr4_alert_creep_notxt_0044",
+		layout = N_ENEMY
+	},
+	enemy_amphiptere = {
+		icon = "kr4_alert_creep_notxt_0048",
+		layout = N_ENEMY
+	},
+	enemy_warden = {
+		icon = "kr4_alert_creep_notxt_0049",
+		layout = N_ENEMY
+	},
+	enemy_bullywags_channeler = {
+		icon = "kr4_alert_creep_notxt_0050",
+		layout = N_ENEMY
+	},
+	enemy_bullywags_erudite = {
+		icon = "kr4_alert_creep_notxt_0046",
+		layout = N_ENEMY
+	},
+	enemy_bullywags_golem = {
+		icon = "kr4_alert_creep_notxt_0047",
+		layout = N_ENEMY
+	},
 	enemy_human_woodcutter = {
 		icon = "kr4_alert_creep_notxt_0002",
 		layout = N_ENEMY
@@ -133,6 +161,13 @@ return {
 		always = true,
 		prefix = "TOWER_BLAZING_WATCHER",
 		image = "kr4_encyclopedia_towers_0014",
+		sub = "TOWER_MAGES_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_DEEP_DEVILS = {
+		always = true,
+		prefix = "TOWER_DEEP_DEVILS",
+		image = "kr4_encyclopedia_towers_0016",
 		sub = "TOWER_MAGES_SUBTITLE",
 		layout = N_TOWER
 	},
