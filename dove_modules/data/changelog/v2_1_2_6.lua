@@ -1,1 +1,1 @@
-return {{date="2026-12-28",author="CrazySpottedDove",message="feat: version->2.1.2.6"},{date="2026-12-28",author="CrazySpottedDove",message="fix: 修正骑士楷模的图鉴头像和详情图"}}
+return {{date="2026-12-28",author="CrazySpottedDove",message="feat: version->2.1.2.6"},{date="2026-12-28",author="CrazySpottedDove",message="fix: 修正骑士楷模的图鉴头像和详情图"},{date="2026-12-28",author="CrazySpottedDove",message="feat: 下调矮人枪手敌人的音效强度；减少冰原狼攻击的音效触发频次"}}
