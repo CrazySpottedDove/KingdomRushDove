@@ -16571,6 +16571,7 @@ tt.enemy.gold = 16
 tt.enemy.lives_cost = 1
 tt.enemy.melee_slot = v(20, 0)
 tt.health.hp_max = 160
+
 tt.health.armor = 0
 tt.health.magic_armor = 0.8
 tt.health_bar.offset = v(0, 38)

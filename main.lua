@@ -259,7 +259,13 @@ function main:set_locale(locale)
 	end
 end
 
-local function close_log()
+local function shutdown()
+	local files = package.loaded["dove_modules.file_worker"]
+
+	if files then
+		files.stop()
+	end
+
 	if main.log_output then
 		log.error("<< closing >>")
 		io.stderr:write("Closing log file\n")
@@ -602,7 +608,7 @@ if IS_ANDROID then
 
 			for name, a, b, c, d, e, f in love.event.poll() do
 				if name == "quit" then
-					close_log()
+					shutdown()
 					return a or 0
 				end
 
@@ -662,7 +668,7 @@ else
 
 			for name, a, b, c, d, e, f in love.event.poll() do
 				if name == "quit" then
-					close_log()
+					shutdown()
 					return a or 0
 				end
 
@@ -859,7 +865,7 @@ function love.errorhandler(msg)
 
 	local plugins_text = build_enabled_plugins_text()
 
-	close_log()
+	shutdown()
 
 	if KRDOVE_TEST_MODE or (main.params and main.params.test) then
 		local json = require("lib.json")

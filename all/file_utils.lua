@@ -14,9 +14,9 @@ function file_utils.write_file(file_path, content)
 		log.error("Failed to open file: %s, error: %s", file_path, err)
 		return false
 	end
-	f:write(content)
-	f:close()
-	return true
+	local written = f:write(content)
+	local closed = f:close()
+	return written and closed or false
 end
 
 --- 把 lua 数据写入文件

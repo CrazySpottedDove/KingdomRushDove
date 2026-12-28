@@ -79,5 +79,10 @@ return {
 		date = "2026-12-28",
 		author = "CrazySpottedDove",
 		message = "balance: 取消石须地卜师在变身状态下护甲提高的效果"
+	},
+	{
+		date = "2026-12-28",
+		author = "CrazySpottedDove",
+		message = "使用文件线程异步处理文件解压、删除操作，并添加动画，避免阻塞游戏导致视觉上卡死"
 	}
 }

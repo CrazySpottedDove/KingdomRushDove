@@ -8,7 +8,7 @@ VERSION_FILE="${VERSION_FILE:-./version.lua}"
 JOBS="${JOBS:-8}"
 SCP_PORT="${SCP_PORT:-60001}"
 SCP_USER="${SCP_USER:-dove}"
-SCP_HOST_PUBLIC="${SCP_HOST_PUBLIC:-krdovedownload6.crazyspotteddove.top}"
+SCP_HOST_PUBLIC="${SCP_HOST_PUBLIC:-krdove-origin.crazyspotteddove.top}"
 SCP_HOST_LAN="${SCP_HOST_LAN:-10.112.99.5}"
 PUBLISH_QUICK="${PUBLISH_QUICK:-1}"
 

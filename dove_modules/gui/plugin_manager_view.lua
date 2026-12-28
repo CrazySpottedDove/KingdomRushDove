@@ -14,6 +14,7 @@ local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
 local markdown_view = require("dove_modules.gui.markdown_view")
 local zip = require("lib.zip")
+local FW = require("dove_modules.file_worker")
 local plugin_file = require("dove_modules.plugin_file")
 local gitignore = require("dove_modules.gitignore")
 local plugin_packs = require("dove_modules.gui.plugin_manager_packs")
@@ -362,26 +363,6 @@ local function is_deprecated(item)
 	return item and item.deprecated == true
 end
 
-local function remove_dir_recursive(path)
-	local info = FS.getInfo(path)
-
-	if not info then
-		return true
-	end
-
-	if info.type ~= "directory" then
-		return FS.remove(path)
-	end
-
-	local items = FS.getDirectoryItems(path) or {}
-
-	for _, name in ipairs(items) do
-		remove_dir_recursive(path .. "/" .. name)
-	end
-
-	return FS.remove(path)
-end
-
 local function merge_missing_or_mismatch_fields(local_cfg, remote_cfg)
 	if type(local_cfg) ~= "table" or type(remote_cfg) ~= "table" then
 		return
@@ -507,7 +488,7 @@ end
 local DOWNLOAD_CHUNK_TIMEOUT = 120
 local DOWNLOAD_CHUNK_MAX_RETRIES = 5
 local DOWNLOAD_CHUNK_MIN_SIZE = 64 * 1024
-local DOWNLOAD_CHUNK_MAX_SIZE = 16 * 1024 * 1024
+local DOWNLOAD_CHUNK_MAX_SIZE = 2 * 1024 * 1024
 local DOWNLOAD_CHUNK_TARGET_RATIO = 0.5
 local DOWNLOAD_RETRY_DELAY_BASE = 1.5
 local DOWNLOAD_RETRY_DELAY_MAX = 8
@@ -661,6 +642,27 @@ local function refresh_dropdown(buttons, get_idx, theme)
 end
 
 PluginManagerView = class("PluginManagerView", PopUpView)
+
+local function add_spinner(label)
+	local size = label.font_size * 1.4
+	local spinner = KView:new(V.v(size, size))
+
+	label.size.x = label.size.x - size
+	spinner.pos = V.v(label.pos.x + label.size.x, label.pos.y + (label.size.y - size) / 2)
+	spinner._draw_self = function()
+		local angle = love.timer.getTime() * 6
+		local color = label.colors.text
+
+		G.push("all")
+		G.setColor(color[1] / 255, color[2] / 255, color[3] / 255, select(4, G.getColor()))
+		G.setLineWidth(size / 9)
+		G.arc("line", "open", size / 2, size / 2, size / 3, angle, angle + math.pi * 1.5)
+		G.pop()
+	end
+	label.parent:add_child(spinner)
+
+	return spinner
+end
 
 function PluginManagerView:initialize(sw, sh, controller, params, on_closed, runtime, on_restart, theme)
 	PopUpView.initialize(self, V.v(sw, sh))
@@ -1160,6 +1162,8 @@ function PluginManagerView:initialize(sw, sh, controller, params, on_closed, run
 	self.hint_lbl.text = self._status_text
 
 	self.back:add_child(self.hint_lbl)
+	self._download_spinner = add_spinner(self.hint_lbl)
+	self._download_spinner.hidden = true
 
 	self.page_lbl = PluginLabel:new(V.v(pager_page_w, pager_btn_h))
 	self.page_lbl.font_name = "sans"
@@ -1442,7 +1446,7 @@ function PluginManagerView:_set_transfer(name, phase, current, total, speed, pro
 		task.transferred = transfer.current
 		task.total = transfer.total
 		task.speed = transfer.speed
-		task.progress = progress or 0
+		task.progress = (progress or 0) * 0.9
 		task.phase = transfer.phase
 		task.indeterminate = transfer.indeterminate
 	end
@@ -1939,8 +1943,6 @@ function PluginManagerView:_refresh_local_view(status_text, target_entry)
 		self:_reload_local_plugins()
 	end
 
-	self:_render_current_list()
-
 	self._unsaved_changes = self:_check_unsaved()
 end
 
@@ -1953,7 +1955,7 @@ function PluginManagerView:_delete_local_plugin(entry)
 		self._pending.deleted[entry] = plugin_data
 	end
 
-	if not remove_dir_recursive(dir) then
+	if not FW.remove_dir(dir) then
 		self._unsaved_changes = self:_check_unsaved()
 
 		return false, string.format(_("PLUGIN_MGR_ERR_DELETE_FAILED"), dir)
@@ -1969,14 +1971,18 @@ function PluginManagerView:_delete_local_plugin(entry)
 
 	self._broken_entries[entry] = nil
 
-	self:_render_current_list()
-
 	self._unsaved_changes = self:_check_unsaved()
 
 	return true
 end
 
 function PluginManagerView:_confirm_delete_plugin(entry, name)
+	if self:task_running() then
+		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
+
+		return
+	end
+
 	self:_show_pack_confirm({
 		title = _("LAUNCHER_UNINSTALL_TITLE"),
 		lines = {name, _("LAUNCHER_UNINSTALL_HINT")},
@@ -1985,6 +1991,16 @@ function PluginManagerView:_confirm_delete_plugin(entry, name)
 			on_press = function()
 				self:_hide_pack_confirm()
 				self:_start_task(_("PLUGIN_MGR_TASK_DELETE_PLUGIN"), function()
+					local dialog = self.task_dialog
+					add_spinner(dialog._message)
+					coroutine.yield()
+
+					if self._cancel_requested then
+						return true
+					end
+
+					self:_set_file_commit(nil, true)
+
 					local ok, err = self:_delete_local_plugin(entry)
 
 					if ok then
@@ -1998,10 +2014,10 @@ function PluginManagerView:_confirm_delete_plugin(entry, name)
 	})
 end
 
---- 分块下载 URL 到内存；单块失败时按当前偏移重试（续传）。
+---分块下载到临时文件，单块失败时按当前偏移重试。
 ---@param url string
 ---@param opts table|nil { task, estimated_total, active_name, chunk_size, timeout_sec, max_retries, method, headers, data }
----@return string|nil data
+---@return string|nil path
 ---@return string|nil err
 function PluginManagerView:_download_url_chunked(url, opts)
 	opts = opts or {}
@@ -2014,12 +2030,18 @@ function PluginManagerView:_download_url_chunked(url, opts)
 	local method = opts.method or "GET"
 	local extra_headers = opts.headers
 	local request_data = opts.data
-	local chunks = {}
+	local path = plugin_file.download_path
 	local downloaded = 0
 	local total = nil
 	local estimated_total = opts.estimated_total or 0
 	local speed_bps = 0
 	local transfer_phase = _("PLUGIN_MGR_STATUS_DOWNLOADING")
+
+	local function fail(err)
+		FW.remove_dir(path)
+
+		return nil, err
+	end
 
 	local function is_cancelled()
 		return (task and task.cancelled) or self._cancel_requested
@@ -2051,17 +2073,15 @@ function PluginManagerView:_download_url_chunked(url, opts)
 				task.transferred = 0
 			end
 
-			return nil, "cancelled"
+			return fail("cancelled")
 		end
 
 		local attempt = 0
 		local resp, err, code, headers, body
-		local chunk_t0
+		local chunk_t0, end_pos
 		local current_speed_bps = 0
 
 		while true do
-			local end_pos
-
 			if total then
 				end_pos = math.min(downloaded + chunk_size - 1, total - 1)
 			else
@@ -2111,7 +2131,7 @@ function PluginManagerView:_download_url_chunked(url, opts)
 					task.transferred = 0
 				end
 
-				return nil, "cancelled"
+				return fail("cancelled")
 			end
 
 			code = resp and tonumber(resp.code) or nil
@@ -2152,32 +2172,48 @@ function PluginManagerView:_download_url_chunked(url, opts)
 					task.transferred = downloaded
 				end
 
-				return nil, "cancelled"
+				return fail("cancelled")
 			end
 		end
 
 		if err then
-			return nil, string.format(_("PLUGIN_MGR_ERR_DOWNLOAD_FAILED"), err)
+			return fail(string.format(_("PLUGIN_MGR_ERR_DOWNLOAD_FAILED"), err))
 		end
 
 		if code ~= 206 and code ~= 200 then
-			return nil, string.format(_("PLUGIN_MGR_ERR_DOWNLOAD_FAILED_HTTP"), tostring(code))
+			return fail(string.format(_("PLUGIN_MGR_ERR_DOWNLOAD_FAILED_HTTP"), tostring(code)))
 		end
 
 		if body == "" then
 			if code == 200 then
 				network.log_failure(method, url, string.format("HTTP 200 returned an empty response for Range: bytes=%d-%d", downloaded, end_pos))
 			end
-			return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_EMPTY")
+			return fail(_("PLUGIN_MGR_ERR_DOWNLOAD_EMPTY"))
 		end
 
 		if code == 200 then
 			total = #body
 			downloaded = 0
-			chunks = {}
 		end
 
-		chunks[#chunks + 1] = body
+		local written, write_err
+
+		if downloaded == 0 then
+			written, write_err = FW.write(path, body, {
+				temporary = true
+			})
+		else
+			written, write_err = FW.append(path, body)
+		end
+
+		if not written then
+			return fail(string.format(_("PLUGIN_MGR_ERR_DOWNLOAD_FAILED"), write_err or path))
+		end
+
+		if is_cancelled() then
+			return fail("cancelled")
+		end
+
 		downloaded = downloaded + #body
 
 		-- 按分块计算下载速度（含请求等待时间），EMA 平滑避免抖动
@@ -2209,10 +2245,10 @@ function PluginManagerView:_download_url_chunked(url, opts)
 
 	if total and downloaded ~= total then
 		network.log_failure(method, url, string.format("incomplete download | expected %d bytes, received %d bytes", total, downloaded))
-		return nil, _("PLUGIN_MGR_ERR_DOWNLOAD_INCOMPLETE")
+		return fail(_("PLUGIN_MGR_ERR_DOWNLOAD_INCOMPLETE"))
 	end
 
-	return #chunks == 1 and chunks[1] or table.concat(chunks), nil
+	return path
 end
 
 function PluginManagerView:_download_zip(item, task)
@@ -2240,8 +2276,7 @@ function PluginManagerView:_download_zip(item, task)
 	})
 end
 
-local function read_install_config(path)
-	local source = FS.read(path)
+local function parse_install_config(path, source)
 	local chunk = source and load(source, "@" .. path, "t", {
 		_ = _
 	})
@@ -2292,69 +2327,25 @@ end
 ---从商店或手动解压的临时目录安装一个插件。
 ---@param stage string
 ---@param item table|nil
+---@param task table|nil
 ---@return boolean, string|nil
-function PluginManagerView:_install_package(stage, item)
-	local dir, entry
-	local dirs = {stage}
-	local first = 1
+function PluginManagerView:_install_package(stage, item, task)
+	local package_info, err = plugin_file.inspect(stage, item and item.entry)
 
-	for depth = 1, item and 4 or 1 do
-		local last = #dirs
-
-		for i = first, last do
-			for _, name in ipairs(FS.getDirectoryItems(dirs[i])) do
-				local child = dirs[i] .. "/" .. name
-
-				if name ~= "__MACOSX" and FS.getInfo(child, "directory") then
-					dirs[#dirs + 1] = child
-				end
-			end
-		end
-
-		first = last + 1
+	if self._cancel_requested or task and task.cancelled then
+		return false, "cancelled"
 	end
 
-	for _i, candidate in ipairs(dirs) do
-		local metadata = candidate .. "/config.lua"
-
-		if FS.getInfo(metadata, "file") then
-			local id = item and item.entry
-
-			if not item then
-				local source = FS.read(metadata) or ""
-
-				id = source:match([=[%f[%w_]entry%s*=%s*["']([^"']+)["']]=]) or source:match([=[%[%s*["']entry["']%s*%]%s*=%s*["']([^"']+)["']]=])
-			end
-
-			local safe = id and id:lower() ~= "config" and not id:find('[<>:"/\\|?*%c]') and not id:find("^[. ]") and not id:find("[. ]$")
-
-			if safe and FS.getInfo(candidate .. "/" .. id .. ".lua", "file") then
-				if entry then
-					return false, _("PLUGIN_MGR_ERR_MULTIPLE_PLUGINS")
-				end
-
-				dir, entry = candidate, id
-			end
-		end
+	if not package_info then
+		return false, _(err)
 	end
 
-	if not entry then
-		return false, _("PLUGIN_MGR_ERR_PACKAGE_STRUCTURE")
-	end
-
-	local main_path = dir .. "/" .. entry .. ".lua"
-	local main_source = FS.read(main_path)
-
-	if not main_source or not load(main_source, "@" .. main_path, "t") then
-		return false, _("PLUGIN_MGR_ERR_PACKAGE_STRUCTURE")
-	end
-
+	local dir, entry = package_info.dir, package_info.entry
 	local target = plugin_paths.plugin_dir(entry)
 	local current = self.local_by_entry[entry]
-	local replacing = FS.getInfo(target) ~= nil
-	local backup = "tmp/plugin_backup_" .. entry
+	local replacing = package_info.backup ~= nil
 
-	if (replacing and not (current or self._broken_entries[entry])) or FS.getInfo(backup) then
+	if replacing and not (current or self._broken_entries[entry]) then
 		return false, _("PLUGIN_MGR_ERR_INSTALL_CONFLICT")
 	end
 
@@ -2375,7 +2366,7 @@ function PluginManagerView:_install_package(stage, item)
 		end
 	end
 
-	local cfg = read_install_config(dir .. "/config.lua")
+	local cfg = parse_install_config(dir .. "/config.lua", package_info.metadata)
 
 	if not cfg or cfg.entry ~= entry then
 		return false, string.format(_("PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE"), entry)
@@ -2397,24 +2388,20 @@ function PluginManagerView:_install_package(stage, item)
 
 	cfg.last_used_at = os.time()
 
-	if not plugin_paths.write_lua_table(dir .. "/config.lua", cfg) then
-		return false, string.format(_("PLUGIN_MGR_ERR_WRITE_CONFIG_AFTER_UPDATE"), target)
-	end
-
 	local config_path = plugin_paths.plugin_config_path(entry)
 	local staged_path = dir .. "/" .. entry .. "_config.lua"
 	local preserved, pending
 
-	if replacing and FS.getInfo(config_path, "file") then
-		preserved = read_install_config(config_path)
+	if package_info.saved then
+		preserved = parse_install_config(config_path, package_info.saved)
 
 		if not preserved then
 			return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), config_path)
 		end
 	end
 
-	if FS.getInfo(staged_path, "file") then
-		local defaults = read_install_config(staged_path)
+	if package_info.staged then
+		local defaults = parse_install_config(staged_path, package_info.staged)
 
 		if not defaults then
 			return false, string.format(_("PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG"), entry)
@@ -2434,17 +2421,24 @@ function PluginManagerView:_install_package(stage, item)
 		end
 	end
 
-	if preserved and not plugin_paths.write_lua_table(staged_path, preserved) then
-		return false, string.format(_("PLUGIN_MGR_ERR_WRITE_LOCAL_CONFIG"), config_path)
-	end
+	self:_set_file_commit(task, true)
 
-	if replacing and not plugin_file.move(target, backup) then
-		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
-	end
+	local installed, failure = plugin_file.install({
+		path = dir,
+		target = target,
+		backup = package_info.backup,
+		metadata = persistence.serialize_to_string(cfg),
+		staged_path = staged_path,
+		config = preserved and persistence.serialize_to_string(preserved)
+	})
 
-	if not plugin_file.move(dir, target) then
-		if replacing and not plugin_file.move(backup, target) then
-			return false, string.format(_("PLUGIN_MGR_ERR_INSTALL_RESTORE"), backup)
+	if not installed then
+		if failure == "metadata" then
+			return false, string.format(_("PLUGIN_MGR_ERR_WRITE_CONFIG_AFTER_UPDATE"), target)
+		elseif failure == "config" then
+			return false, string.format(_("PLUGIN_MGR_ERR_WRITE_LOCAL_CONFIG"), config_path)
+		elseif failure == "restore" then
+			return false, string.format(_("PLUGIN_MGR_ERR_INSTALL_RESTORE"), package_info.backup)
 		end
 
 		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
@@ -2452,8 +2446,6 @@ function PluginManagerView:_install_package(stage, item)
 
 	if replacing then
 		self._pending.updated[entry] = true
-
-		remove_dir_recursive(backup)
 	end
 
 	if pending then
@@ -2521,7 +2513,7 @@ function PluginManagerView:manual_install(path)
 		end
 
 		local stage = "tmp/plugin_manual_stage"
-		if not remove_dir_recursive(stage) then
+		if not FW.remove_dir(stage) then
 			return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
 		end
 
@@ -2548,7 +2540,7 @@ function PluginManagerView:manual_install(path)
 			err = _(err == "open" and "PLUGIN_MGR_ERR_OPEN_ZIP" or "PLUGIN_MGR_ERR_INVALID_ZIP")
 		end
 
-		remove_dir_recursive(stage)
+		FW.remove_dir(stage)
 
 		if err == "cancelled" then
 			self._cancel_requested = false
@@ -2561,6 +2553,48 @@ function PluginManagerView:manual_install(path)
 	end, _("Cancel"))
 end
 
+function PluginManagerView:_set_file_commit(task, committing)
+	if task then
+		task.committing = committing
+	else
+		self.task_dialog._buttons[1]:set_enabled(not committing)
+		self.task_dialog._close_btn:set_enabled(not committing)
+	end
+end
+
+function PluginManagerView:_set_file_phase(task, text, progress)
+	self:_set_status(text, progress)
+
+	if task then
+		task.progress = progress
+		task.phase = self._status_text
+		task.total = 0
+		task.indeterminate = false
+	end
+end
+
+function PluginManagerView:_extract_store_zip(path, stage, task)
+	local ok, err = FW.unzip(path, stage, {
+		clean = true,
+		cancelled = function()
+			return self._cancel_requested or task and task.cancelled
+		end,
+		on_progress = function(done, total)
+			if task then
+				task.progress = 90 + 8 * done / total
+			end
+		end
+	})
+
+	FW.remove_dir(path)
+
+	if self._cancel_requested or task and task.cancelled then
+		return false, "cancelled"
+	end
+
+	return ok, err
+end
+
 function PluginManagerView:_install_plugin(item, is_update, task)
 	if is_deprecated(item) then
 		return false, _("PLUGIN_MGR_STATUS_DEPRECATED_BLOCKED")
@@ -2568,134 +2602,46 @@ function PluginManagerView:_install_plugin(item, is_update, task)
 
 	self:_set_status(string.format(is_update and _("PLUGIN_MGR_STATUS_UPDATING_PLUGIN") or _("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), item.name), 0)
 
-	local zip_data, err = self:_download_zip(item, task)
+	local zip_path, err = self:_download_zip(item, task)
 
-	if not zip_data then
+	if not zip_path then
 		return false, err
-	end
-
-	if (task and task.cancelled) or self._cancel_requested then
-		return false, "cancelled"
 	end
 
 	local stage = "tmp/plugin_store_stage"
 
-	if not remove_dir_recursive(stage) then
-		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
-	end
+	self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN"), item.name or item.entry), 90)
 
-	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN"), item.name or item.entry), 92)
-
-	if task then
-		task.progress = 92
-	end
-
-	local ok, install_err = zip.unzip_to_dir(zip_data, stage)
+	local ok, install_err = self:_extract_store_zip(zip_path, stage, task)
 
 	if ok then
-		ok, install_err = self:_install_package(stage, item)
+		self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), item.name or item.entry), 98)
+		ok, install_err = self:_install_package(stage, item, task)
 	end
 
-	remove_dir_recursive(stage)
+	FW.remove_dir(stage)
+
+	if not task and ok then
+		self:_set_file_commit(task, false)
+	end
 
 	self._active_download_name = ""
-
-	if task and ok then
-		task.progress = 100
-	end
 
 	return ok, install_err
 end
 
-function PluginManagerView:_apply_patch_to_dir(target_dir, patch_data)
-	local tmp = "tmp/plugin_patch_apply"
+function PluginManagerView:_apply_patch_to_dir(target_dir, path, task)
+	local stage = "tmp/plugin_patch_apply"
+	local ok, err = self:_extract_store_zip(path, stage, task)
 
-	remove_dir_recursive(tmp)
-	FS.createDirectory("tmp")
-	FS.createDirectory(tmp)
-
-	local ok, err = zip.unzip_to_dir(patch_data, tmp)
-
-	if not ok then
-		remove_dir_recursive(tmp)
-
-		return false, err
+	if ok then
+		self:_set_file_commit(task, true)
+		ok, err = plugin_file.patch(stage, target_dir)
 	end
 
-	-- 读取 patch manifest
-	local patch_manifest_data = FS.read(tmp .. "/_patch_manifest.json")
-	local deleted_files = {}
+	FW.remove_dir(stage)
 
-	if patch_manifest_data then
-		local ok_m, manifest = pcall(json.decode, patch_manifest_data)
-
-		if ok_m and type(manifest) == "table" and type(manifest.deleted) == "table" then
-			deleted_files = manifest.deleted
-		end
-	end
-
-	-- 覆盖变更文件（跳过 manifest 文件本身）
-	local items = FS.getDirectoryItems(tmp) or {}
-
-	for _, name in ipairs(items) do
-		if name == "_patch_manifest.json" then
-			goto continue
-		end
-
-		local src = tmp .. "/" .. name
-		local info = FS.getInfo(src)
-
-		if info then
-			local dst = target_dir .. "/" .. name
-
-			local function cp_dir(s, d)
-				if not FS.getInfo(d, "directory") then
-					FS.createDirectory(d)
-				end
-
-				local subs = FS.getDirectoryItems(s) or {}
-
-				for _, sub in ipairs(subs) do
-					local ss = s .. "/" .. sub
-					local sd = d .. "/" .. sub
-					local si = FS.getInfo(ss)
-
-					if si then
-						if si.type == "directory" then
-							cp_dir(ss, sd)
-						else
-							local data = FS.read(ss)
-
-							if data then
-								FS.write(sd, data)
-							end
-						end
-					end
-				end
-			end
-
-			if info.type == "directory" then
-				cp_dir(src, dst)
-			else
-				local data = FS.read(src)
-
-				if data then
-					FS.write(dst, data)
-				end
-			end
-		end
-
-		::continue::
-	end
-
-	-- 删除已删除的文件
-	for _, del_path in ipairs(deleted_files) do
-		remove_dir_recursive(target_dir .. "/" .. del_path)
-	end
-
-	remove_dir_recursive(tmp)
-
-	return true, nil
+	return ok, err
 end
 
 function PluginManagerView:_download_patch(entry, platform, version, changed, deleted, target_branch, task)
@@ -2707,7 +2653,7 @@ function PluginManagerView:_download_patch(entry, platform, version, changed, de
 
 	self._active_download_name = entry
 
-	local patch_data, err = self:_download_url_chunked(base .. "/download_patch", {
+	local patch_path, err = self:_download_url_chunked(base .. "/download_patch", {
 		task = task,
 		method = "POST",
 		headers = {
@@ -2723,7 +2669,7 @@ function PluginManagerView:_download_patch(entry, platform, version, changed, de
 		})
 	})
 
-	if not patch_data then
+	if not patch_path then
 		if err == "cancelled" then
 			return nil, "cancelled"
 		end
@@ -2731,7 +2677,7 @@ function PluginManagerView:_download_patch(entry, platform, version, changed, de
 		return nil, string.format(_("PLUGIN_MGR_ERR_INCREMENTAL_REQUEST"), err)
 	end
 
-	return patch_data, nil
+	return patch_path, nil
 end
 
 function PluginManagerView:_install_or_update_item(item, task)
@@ -2756,9 +2702,23 @@ function PluginManagerView:_install_or_update_item(item, task)
 
 	if FS.getInfo(target_dir, "directory") then
 		local local_cfg = plugin_paths.load_lua_table(plugin_paths.metadata_path(entry))
-		local dir_info = self:_compute_dir_hashes(target_dir, function()
-			coroutine.yield()
-		end)
+		self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_COMPUTING_HASH"), entry), 0)
+
+		local opts = plugin_file.hash_options(false)
+		opts.cancelled = function()
+			return self._cancel_requested or task and task.cancelled
+		end
+
+		local dir_info, hash_err = FW.compute_hashes(target_dir, opts)
+
+		if not dir_info then
+			return false, hash_err
+		end
+
+		if self._cancel_requested or task and task.cancelled then
+			return false, "cancelled"
+		end
+
 		local item_branch = item.branch or branch
 		local hash_ok, hash_resp = self:_hash_check(entry, item.version or "", dir_info.hashes, get_platform(), "download", item_branch)
 
@@ -2772,22 +2732,26 @@ function PluginManagerView:_install_or_update_item(item, task)
 				return true, nil
 			end
 
-			local patch_data = self:_download_patch(entry, get_platform(), item.version or "", changed, deleted, item_branch, task)
+			local patch_path = self:_download_patch(entry, get_platform(), item.version or "", changed, deleted, item_branch, task)
 
-			if task and task.cancelled then
+			if self._cancel_requested or task and task.cancelled then
 				return false, "cancelled"
 			end
 
-			if patch_data then
+			if patch_path then
 				local _unused, local_cfg_saved = self:_preserve_local_config(entry)
 
-				self:_set_status(string.format(_("PLUGIN_MGR_STATUS_APPLYING_DELTA"), item.name or item.entry), 90)
+				self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_APPLYING_DELTA"), item.name or item.entry), 90)
 
-				if task then
-					task.progress = 90
+				local ok_apply = self:_apply_patch_to_dir(target_dir, patch_path, task)
+
+				if not ok_apply and (self._cancel_requested or task and task.cancelled) then
+					return false, "cancelled"
 				end
 
-				local ok_apply = self:_apply_patch_to_dir(target_dir, patch_data)
+				if not ok_apply or not task then
+					self:_set_file_commit(task, false)
+				end
 
 				if ok_apply then
 					-- 记忆更新：应用时若该插件正在运行（文件已替换），直接重启
@@ -2815,10 +2779,6 @@ function PluginManagerView:_install_or_update_item(item, task)
 					end
 
 					self:_refresh_local_view(string.format(_("PLUGIN_MGR_STATUS_DELTA_UPDATE_DONE"), item.name), entry)
-
-					if task then
-						task.progress = 100
-					end
 
 					return true, nil
 				end
@@ -3015,22 +2975,21 @@ function PluginManagerView:_update_dl_queue()
 		local task = self._dl_running
 		local ok, result = coroutine.resume(task.coro)
 
-		if not ok then
-			task.state = "failed"
-			task.error = tostring(result)
-			self._dl_running = nil
-			self._dl_view_dirty = true
+		if coroutine.status(task.coro) == "dead" then
+			if not ok then
+				log.error("download task failed: %s", tostring(result))
+			end
 
-			log.error("download task failed: %s", tostring(result))
-			self:_render_current_list()
-		elseif coroutine.status(task.coro) == "dead" then
-			if result and result.cancelled then
+			if ok and result.cancelled then
 				task.state = "cancelled"
-			elseif result and result.ok then
+				self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLED"), 0)
+			elseif ok and result.ok then
 				task.state = "done"
+				task.progress = 100
 			else
 				task.state = "failed"
-				task.error = result and result.err or "unknown"
+				task.error = ok and (result.err or "unknown") or tostring(result)
+				self:_set_status(string.format(_("PLUGIN_MGR_ERR_OPERATION_FAILED"), task.error), 0)
 			end
 
 			self._dl_running = nil
@@ -3041,7 +3000,7 @@ function PluginManagerView:_update_dl_queue()
 		end
 	end
 
-	if not self._dl_running then
+	if not self._dl_running and not self._active_task then
 		for _, task in ipairs(self._dl_queue) do
 			if task.state == "queued" then
 				self:_start_dl_task(task)
@@ -3072,7 +3031,7 @@ function PluginManagerView:_cancel_dl_task(task)
 		task.state = "cancelled"
 
 		self:_render_current_list()
-	elseif task.state == "running" then
+	elseif task.state == "running" and not task.committing then
 		task.cancelled = true
 		task.state = "cancelling"
 	end
@@ -3253,8 +3212,10 @@ function PluginManagerView:_start_task(name, fn, cancel_label)
 		buttons = {},
 		close_text = cancel_label or _("PLUGIN_MGR_BTN_ABORT_REQUEST")
 	}, function()
-		self._cancel_requested = true
-		self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLING"), 0)
+		if self.task_dialog._close_btn.enabled then
+			self._cancel_requested = true
+			self:_set_status(_("PLUGIN_MGR_STATUS_CANCELLING"), 0)
+		end
 	end, self.theme)
 
 	self._active_task = coroutine.create(function()
@@ -4095,6 +4056,7 @@ function PluginManagerView:update(dt)
 	-- 本帧被拒的插件统一汇总成一个弹窗（批量入口会在同一帧连续命中多个）
 	self:_flush_min_version_blocked()
 	self:_update_dl_queue()
+	self._download_spinner.hidden = not self._dl_running
 
 	self._cover_scroll_moving = scroll_y ~= self.plugin_list.scroll_origin_y
 	self:_update_covers()
@@ -4213,10 +4175,6 @@ function PluginManagerView:_show_store_plugin_detail(item)
 	end)
 end
 
-local function is_cover_file(name)
-	return name:lower():match("^cover%..+") ~= nil
-end
-
 function PluginManagerView:_handle_upload_plugin(plugin_data)
 	local dir = plugin_paths.plugin_dir(plugin_data.config.entry)
 	local cover_rules = {}
@@ -4228,7 +4186,7 @@ function PluginManagerView:_handle_upload_plugin(plugin_data)
 	local cover_name, cover_size
 
 	for _, name in ipairs(FS.getDirectoryItems(dir)) do
-		local info = is_cover_file(name) and FS.getInfo(dir .. "/" .. name, "file")
+		local info = plugin_file.is_cover_file(name) and FS.getInfo(dir .. "/" .. name, "file")
 
 		if info and not gitignore.ignored(cover_rules, name, false) then
 			cover_name = name
@@ -4359,74 +4317,6 @@ function PluginManagerView:_developer_login()
 	self._developer_token = body.token
 
 	return true, nil
-end
-
-function PluginManagerView:_compute_dir_hashes(dir, on_progress, respect_gitignore)
-	local hashes = {}
-	local sizes = {}
-	local total_bytes = 0
-	local rules = {}
-
-	-- 插件根目录下始终排除的条目，与 .gitignore 共用同一套匹配逻辑
-	gitignore.append(rules, "/.git\n/.backup\n/.tmp", "")
-
-	local function walk(path, prefix)
-		local rule_count = #rules
-
-		if respect_gitignore then
-			local ignore_path = path .. "/.gitignore"
-
-			if FS.getInfo(ignore_path, "file") then
-				gitignore.append(rules, FS.read(ignore_path), prefix)
-			end
-		end
-
-		local items = FS.getDirectoryItems(path) or {}
-
-		for _, name in ipairs(items) do
-			local full_path = path .. "/" .. name
-			local rel_path = (prefix ~= "" and prefix .. "/" .. name) or name
-			local info = FS.getInfo(full_path)
-
-			if info and not (prefix == "" and is_cover_file(name)) and not gitignore.ignored(rules, rel_path, info.type == "directory") then
-				if info.type == "directory" then
-					walk(full_path, rel_path)
-				elseif info.type == "file" then
-					local data = FS.read(full_path)
-
-					if data then
-						local hash_data = love.data.hash("sha256", data)
-
-						hashes[rel_path] = love.data.encode("string", "hex", hash_data)
-						sizes[rel_path] = #data
-						total_bytes = total_bytes + #data
-
-						if on_progress then
-							on_progress(rel_path, total_bytes)
-						end
-					end
-				end
-			end
-		end
-
-		for i = #rules, rule_count + 1, -1 do
-			rules[i] = nil
-		end
-	end
-
-	walk(dir, "")
-
-	local file_count = 0
-
-	for _ in pairs(hashes) do
-		file_count = file_count + 1
-	end
-
-	return {
-		hashes = hashes,
-		sizes = sizes,
-		total_bytes = total_bytes
-	}
 end
 
 function PluginManagerView:_hash_check(entry, version, hashes, platform, mode, target_branch)
@@ -4699,7 +4589,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 
 	local tmp = "tmp/plugin_patch/" .. entry
 
-	remove_dir_recursive("tmp/plugin_patch")
+	FW.remove_dir("tmp/plugin_patch")
 	FS.createDirectory("tmp")
 	FS.createDirectory("tmp/plugin_patch")
 	FS.createDirectory(tmp)
@@ -4758,7 +4648,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 		end
 	})
 
-	remove_dir_recursive("tmp/plugin_patch")
+	FW.remove_dir("tmp/plugin_patch")
 
 	if not patch_data then
 		if patch_err == "cancelled" then
@@ -4886,16 +4776,19 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 	-- 计算本地文件哈希
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPUTING_HASH"), entry), 5)
 
-	local hashed_files = 0
-	local dir_info = self:_compute_dir_hashes(plugin_paths.plugin_dir(plugin_data.config.entry), function(_unused, hashed_bytes)
-		hashed_files = hashed_files + 1
+	local opts = plugin_file.hash_options(true)
+	opts.cancelled = function()
+		return self._cancel_requested
+	end
+	opts.on_progress = function(count, bytes)
+		self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPUTING_HASH_PROGRESS"), entry, count, bytes / 1048576), 5)
+	end
 
-		if hashed_files % 20 == 0 then
-			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPUTING_HASH_PROGRESS"), entry, hashed_files, hashed_bytes / 1048576), 5)
-		end
+	local dir_info, hash_err = FW.compute_hashes(plugin_paths.plugin_dir(entry), opts)
 
-		coroutine.yield()
-	end, true)
+	if not dir_info then
+		return false, hash_err
+	end
 
 	if dir_info.total_bytes == 0 then
 		return false, _("PLUGIN_MGR_ERR_PLUGIN_DIR_EMPTY")
@@ -5529,6 +5422,20 @@ local DL_STATE_TEXT = {
 	cancelled = "PLUGIN_MGR_STATUS_CANCELLED"
 }
 
+local function download_state_text(task)
+	if task.state ~= "running" then
+		return _(DL_STATE_TEXT[task.state])
+	end
+
+	local text = task.phase ~= "" and task.phase or _(DL_STATE_TEXT.running)
+
+	if task.total > 0 then
+		text = text .. "  " .. format_transfer_metrics(task.transferred, task.total, task.speed)
+	end
+
+	return task.indeterminate and text .. "  …" or text
+end
+
 function PluginManagerView:_build_dl_view()
 	local theme = self.theme
 	if self._dl_view then
@@ -5670,16 +5577,6 @@ function PluginManagerView:_render_dl_task_view()
 		row.size.y = base_h + extra_h
 		row:add_child(name_lbl)
 
-		local state_text = _(DL_STATE_TEXT[task.state] or task.state)
-
-		if task.state == "running" and task.total and task.total > 0 then
-			state_text = state_text .. "  " .. format_transfer_metrics(task.transferred or 0, task.total, task.speed)
-		end
-
-		if task.state == "running" and task.indeterminate then
-			state_text = state_text .. "  …"
-		end
-
 		-- 状态列：中文「下载中」+ 速度约 160 单位，英文 "Downloading  2.4 MB/s" 约 213 单位
 		-- （极端情况 "Downloading  1234.5 MB/s" 约 245 单位），原来写死 140 会折成两行压到下面的进度条上；
 		-- 这里放宽到 260，右边缘仍与列表保持 12 的边距，超出时再由 fit_lines 收缩兜底。
@@ -5690,14 +5587,16 @@ function PluginManagerView:_render_dl_task_view()
 		state_lbl.text_align = "right"
 		state_lbl.vertical_align = "middle"
 		state_lbl.fit_lines = 1
+		state_lbl.fit_size = true
 		state_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
-		state_lbl.text = state_text
+		state_lbl.text = download_state_text(task)
 		state_lbl.pos = V.v(list_w - state_lbl_w - math.floor(12 * us + 0.5), math.floor(6 * us + 0.5))
 		state_lbl.font_name = "body"
 
 		row:add_child(state_lbl)
 
 		task._state_lbl = state_lbl
+		task._cancel_btn = nil
 		task._error_lbl = nil
 
 		-- 进度条 + 百分比
@@ -5727,7 +5626,6 @@ function PluginManagerView:_render_dl_task_view()
 
 		task._bar_fill = bar_fill
 		task._bar_w = bar_w
-		task._bar_h = bar_h
 
 		local fill_w = bar_w * task.progress / 100
 
@@ -5745,6 +5643,10 @@ function PluginManagerView:_render_dl_task_view()
 		progress_lbl.font_name = "body"
 
 		row:add_child(progress_lbl)
+
+		if task.state == "running" then
+			add_spinner(progress_lbl)
+		end
 
 		task._progress_lbl = progress_lbl
 
@@ -5769,6 +5671,8 @@ function PluginManagerView:_render_dl_task_view()
 
 		if task.state == "queued" or task.state == "running" or task.state == "cancelling" then
 			btn = PluginActionButton:new(_("Cancel"), V.v(math.floor(64 * us + 0.5), math.floor(28 * us + 0.5)), theme)
+			task._cancel_btn = btn
+			btn:set_enabled(task.state ~= "cancelling" and not task.committing)
 			btn.on_press = function()
 				self:_cancel_dl_task(task)
 			end
@@ -5797,34 +5701,19 @@ end
 
 --- 每帧刷新管理视图中的进度条与状态文本（不重建行）
 function PluginManagerView:_update_dl_view_progress()
-	for _index, task in ipairs(self._dl_queue) do
-		if task._bar_fill then
-			local w = task._bar_w * task.progress / 100
+	local task = self._dl_running
+	local width = task._bar_w * task.progress / 100
 
-			task._bar_fill.shape.args[4] = w
-			task._bar_fill.size = V.v(w, task._bar_h or 8)
-		end
+	local cancellable = task.state == "running" and not task.committing
 
-		if task._progress_lbl then
-			local pct = task.state == "done" and 100 or math.floor(task.progress + 0.5)
-
-			task._progress_lbl.text = pct .. "%"
-		end
-
-		if task._state_lbl then
-			local state_text = _(DL_STATE_TEXT[task.state] or task.state)
-
-			if task.state == "running" and task.total and task.total > 0 then
-				state_text = state_text .. "  " .. format_transfer_metrics(task.transferred or 0, task.total, task.speed)
-			end
-
-			if task.state == "running" and task.indeterminate then
-				state_text = state_text .. "  …"
-			end
-
-			task._state_lbl.text = state_text
-		end
+	if task._cancel_btn.enabled ~= cancellable then
+		task._cancel_btn:set_enabled(cancellable)
 	end
+
+	task._bar_fill.shape.args[4] = width
+	task._bar_fill.size.x = width
+	task._progress_lbl.text = math.floor(task.progress + 0.5) .. "%"
+	task._state_lbl.text = download_state_text(task)
 end
 
 -- ─────────────────────────────────────────────
@@ -6246,7 +6135,7 @@ function PluginManagerView:_start_pack_sync(item)
 		return
 	end
 
-	if self._active_task then
+	if self:task_running() then
 		self:_set_status(_("PLUGIN_MGR_STATUS_TASK_IN_PROGRESS"), 0)
 
 		return
@@ -6275,9 +6164,9 @@ function PluginManagerView:_download_pack_lua(item)
 
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_DOWNLOADING_PACK"), self._active_download_name), 10)
 
-	local zip_data, err = self:_download_url_chunked(base .. "/download/" .. url_encode(filename), {})
+	local zip_path, err = self:_download_url_chunked(base .. "/download/" .. url_encode(filename), {})
 
-	if not zip_data then
+	if not zip_path then
 		if err == "cancelled" then
 			return nil, "cancelled"
 		end
@@ -6287,27 +6176,23 @@ function PluginManagerView:_download_pack_lua(item)
 
 	local stage = "tmp/pack_dl"
 
-	remove_dir_recursive(stage)
-	FS.createDirectory("tmp")
-	FS.createDirectory(stage)
-
-	local ok_uz, unzip_err = zip.unzip_to_dir(zip_data, stage)
+	local ok_uz, unzip_err = self:_extract_store_zip(zip_path, stage)
 
 	if not ok_uz then
-		remove_dir_recursive(stage)
+		FW.remove_dir(stage)
 
 		return nil, string.format(_("PLUGIN_MGR_ERR_UNZIP_PACK"), tostring(unzip_err))
 	end
 
 	if not FS.getInfo(stage .. "/pack.lua", "file") then
-		remove_dir_recursive(stage)
+		FW.remove_dir(stage)
 
 		return nil, _("PLUGIN_MGR_ERR_PACK_ZIP_NO_MANIFEST")
 	end
 
 	local content = FS.read(stage .. "/pack.lua") or ""
 
-	remove_dir_recursive(stage)
+	FW.remove_dir(stage)
 
 	local chunk, load_err = loadstring(content, "@pack.lua")
 
@@ -6465,8 +6350,6 @@ function PluginManagerView:_install_pack_from_item(item)
 			latest_n = latest_n + 1
 		end
 	end
-
-	self:_render_current_list()
 
 	local parts = {}
 
