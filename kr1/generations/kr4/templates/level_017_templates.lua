@@ -182,6 +182,7 @@ tt.tween.props[1].keys = {{0, 255}, {0.5, 255}, {0.8, 0}}
 
 tt = E:register_t("arrow_kr4_017_archer", "arrow")
 tt.render.sprites[1].name = "stage16_archer_arrow"
+tt.render.sprites[1].flip_x = true
 tt.bullet.damage_min = 3
 tt.bullet.damage_max = 4
 tt.bullet.flight_time = U.fts(40)
