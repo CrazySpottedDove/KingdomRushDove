@@ -1624,6 +1624,7 @@ local function confirm_dialog(parent, controller, opts, close, theme)
 	close_btn.pos = V.v(panel_w - gap - close_size, (title_h - close_size) / 2)
 	close_btn.on_press = close
 	layer._close = close
+	layer._close_btn = close_btn
 	panel:add_child(close_btn)
 
 	local content_x = gap * 1.6

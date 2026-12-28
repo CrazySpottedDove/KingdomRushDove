@@ -94,21 +94,14 @@ love = {
 	}
 }
 
--- Exercise the real walker without loading the game's GUI dependencies.
-local source = assert(io.open("dove_modules/gui/plugin_manager_view.lua")):read("*a")
-local cover = assert(source:match("(local function is_cover_file.-)\nfunction PluginManagerView:_handle_upload_plugin"))
-local method = assert(source:match("(function PluginManagerView:_compute_dir_hashes.-)\nfunction PluginManagerView:_hash_check"))
-local view = {}
-local chunk = assert(loadstring(cover .. method))
-setfenv(chunk, setmetatable({
-	PluginManagerView = view,
-	FS = FS,
-	gitignore = gitignore
-}, {
-	__index = _G
-}))
-chunk()
-local hashes = view:_compute_dir_hashes("plugin", nil, true).hashes
+love.system = {
+	getOS = function()
+		return "Linux"
+	end
+}
+local FW = require("dove_modules.file_worker")
+local files_api = require("dove_modules.plugin_file")
+local hashes = FW.sync.compute_hashes("plugin", files_api.hash_options(true)).hashes
 local expected = {
 	[".gitignore"] = true,
 	["config.lua"] = true,
@@ -122,7 +115,7 @@ local expected = {
 for path in pairs(files) do
 	assert((hashes[path] ~= nil) == (expected[path] == true), path)
 end
-local unfiltered = view:_compute_dir_hashes("plugin").hashes
+local unfiltered = FW.sync.compute_hashes("plugin", files_api.hash_options(false)).hashes
 assert(unfiltered["debug.log"], "download hashes must remain unfiltered")
 assert(not unfiltered["cover.png"], "root cover must always be excluded")
 assert(not unfiltered["COVER.PNG"], "case variants of the root cover must also be excluded")

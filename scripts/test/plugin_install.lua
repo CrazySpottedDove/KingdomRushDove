@@ -35,11 +35,35 @@ fs.openNativeFile = function(uri, mode)
 end
 
 local checks = coroutine.create(function()
+	local FW = require("dove_modules.file_worker")
+	local zip = require("lib.zip")
+	assert(FW.write("tree/nested/data", "first"))
+	assert(FW.append("tree/nested/data", " second"))
+	assert(FW.write("tree/cover.png", "cover"))
+	assert(FW.write("tree/.backup/data", "backup"))
+	assert(FW.write("tree/_patch_manifest.json", "{}"))
+	assert(FW.copy_dir("tree", "copy"))
+	assert(FW.move("copy", "moved"))
+	assert(not fs.getInfo("copy") and fs.read("moved/nested/data") == "first second")
+	local info = assert(FW.compute_hashes("moved"))
+	assert(info.hashes["cover.png"] and info.hashes[".backup/data"] and info.hashes["_patch_manifest.json"])
+	assert(info.sizes["nested/data"] == 12)
+	assert(FW.write("archive.zip", assert(zip.create_from_dir("moved"))))
+	local progressed = false
+	assert(FW.unzip("archive.zip", "output", {
+		on_progress = function(done, total)
+			assert(done <= total and total == 4)
+			progressed = true
+		end
+	}))
+	assert(progressed and fs.getInfo("archive.zip") and fs.read("output/nested/data") == "first second")
+	assert(FW.remove_dir("output") and not fs.getInfo("output"))
+	FW.stop()
+
 	local launcher = require("dove_launcher")
 	launcher:show_page("plugins")
 	local view = launcher.plugin_manager
 	local paths = require("plugin_paths")
-	local zip = require("lib.zip")
 	local manual, apply = view.manual_install_btn, view._apply_btn
 	view._ensure_store_data_if_needed = function()
 	end
@@ -181,6 +205,144 @@ local checks = coroutine.create(function()
 	assert(fs.read("plugins/demo/demo.lua") == "return {version = 2}")
 	assert(fs.read("plugins/demo/marker.txt") == "marker")
 	assert(not fs.getInfo("tmp/plugin_backup_demo"))
+	assert(fs.createDirectory("store/data"))
+	assert(fs.write("store/config.lua", 'return {entry="sample", name="Sample", version="1.0", enabled=false}'))
+	assert(fs.write("store/sample.lua", "return {}"))
+	for i = 1, 8 do
+		assert(fs.write("store/data/" .. i, "sample"))
+	end
+
+	local payload = string.rep("0123456789", 240000)
+	assert(fs.write("store/data/large", payload))
+	local packed = os.execute(('cd %q && zip -0qr ../store.zip .'):format(fs.getSaveDirectory() .. "/store"))
+	assert(packed == 0 or packed == true)
+	local data = assert(fs.read("store.zip"))
+	local request, select_base = view._request, view._select_store_base_url
+	local files = require("dove_modules.plugin_file")
+	local parts = 0
+	local cleaned
+	view._select_store_base_url = function()
+		return "test"
+	end
+	view._request = function(self, url, options)
+		if url:find("broken", 1, true) then
+			cleaned = not fs.getInfo(files.download_path) and not fs.getInfo("tmp/plugin_store_stage")
+			return {
+				code = 200,
+				body = "invalid"
+			}
+		end
+		local first, last = options.headers.Range:match("bytes=(%d+)%-(%d+)")
+		local start, finish = tonumber(first), math.min(tonumber(last), #data - 1)
+		if start > 0 and url == "interrupted" then
+			return {
+				code = 404
+			}
+		elseif start > 0 and url == "full" then
+			return {
+				code = 200,
+				body = data
+			}
+		end
+		if url:find("sample", 1, true) then
+			parts = parts + 1
+		end
+		return {
+			code = 206,
+			headers = {
+				["Content-Range"] = ("bytes %d-%d/%d"):format(start, finish, #data)
+			},
+			body = data:sub(start + 1, finish + 1)
+		}
+	end
+
+	assert(not view:_download_url_chunked("interrupted", {}))
+	assert(not fs.getInfo(files.download_path))
+	local whole = assert(view:_download_url_chunked("full", {}))
+	assert(fs.read(whole) == data)
+	FW.stop()
+	assert(not fs.getInfo(whole))
+
+	local cancel = view:_enqueue_download({
+		entry = "cancel",
+		name = "Cancel",
+		filename = "cancel.zip"
+	})
+	local broken = view:_enqueue_download({
+		entry = "broken",
+		name = "Broken",
+		filename = "broken.zip"
+	})
+	local sample = view:_enqueue_download({
+		entry = "sample",
+		name = "Sample",
+		filename = "sample.zip"
+	})
+	view:_toggle_dl_view()
+	local frames = 0
+	while view:task_running() do
+		coroutine.yield()
+		if cancel.state == "running" and cancel.progress == 90 then
+			assert(broken.state == "queued" and sample.state == "queued")
+			view:_cancel_dl_task(cancel)
+		elseif sample.state == "running" then
+			assert(cleaned and cancel.state == "cancelled" and broken.state == "failed")
+			assert(not view._download_spinner.hidden)
+			if sample.progress >= 90 and sample.progress < 98 then
+				frames = frames + 1
+			end
+		end
+	end
+	assert(sample.state == "done" and frames > 0, sample.error)
+	assert(parts > 1 and fs.read("plugins/sample/data/large") == payload)
+	assert(not fs.getInfo(files.download_path))
+	assert(view.local_by_entry.sample and not fs.getInfo("tmp/plugin_store_stage"))
+	assert(view._download_spinner.hidden and manual.enabled)
+	local hash_check = view._hash_check
+	view._hash_check = function(self, entry, version, hashes)
+		assert(hashes["data/large"] == love.data.encode("string", "hex", love.data.hash("sha256", payload)))
+		return true, {
+			changed = {"data/1"},
+			deleted = {}
+		}
+	end
+	assert(fs.createDirectory("patch/data"))
+	assert(fs.write("patch/data/1", "updated"))
+	assert(fs.write("patch/_patch_manifest.json", '{"deleted":["data/2"]}'))
+	data = assert(zip.create_from_dir("patch"))
+	local update_task = view:_enqueue_download({
+		entry = "sample",
+		name = "Sample",
+		version = "2.0"
+	}, true)
+	frames = 0
+	while view:task_running() do
+		coroutine.yield()
+		if update_task.committing and update_task.state == "running" then
+			assert(not update_task._cancel_btn.enabled)
+			frames = frames + 1
+		end
+	end
+	assert(frames > 0 and update_task.state == "done", update_task.error)
+	assert(fs.read("plugins/sample/data/1") == "updated" and not fs.getInfo("tmp/plugin_patch_apply"))
+	assert(not fs.getInfo("plugins/sample/data/2") and not fs.getInfo("plugins/sample/_patch_manifest.json"))
+	view._hash_check = hash_check
+	view:_toggle_dl_view()
+	view._request, view._select_store_base_url = request, select_base
+
+	view:_confirm_delete_plugin("sample", "Sample")
+	view._pack_confirm_layer._buttons[1].on_press()
+	frames = 0
+	while view:task_running() do
+		if not view.task_dialog._buttons[1].enabled then
+			frames = frames + 1
+			view:keypressed("escape", false)
+			assert(not view._cancel_requested)
+		end
+		coroutine.yield()
+	end
+	assert(frames > 0 and view._task_result.ok and manual.enabled)
+	assert(not view.local_by_entry.sample and not fs.getInfo("plugins/sample"))
 	view:hide()
 	assert(#view._pack_confirm_layer._buttons == 3)
 	view:keypressed("escape", false)

@@ -13,12 +13,10 @@ local FS = love.filesystem
 local font_title = require("lib.klove.font_db"):f("msyh", 28)
 local font_normal = require("lib.klove.font_db"):f("msyh", 18)
 local font_small = require("lib.klove.font_db"):f("msyh", 14)
-local FU = require("all.file_utils")
-local zip = require("lib.zip")
-local plugin_file = require("dove_modules.plugin_file")
+local update_files = "dove_modules.updater.update_files"
+local FW = require("dove_modules.file_worker")
 local utf8_util = require("lib.utf8_utils")
 local version = require("version")
-local assets_index_bin = require("dove_modules.updater.assets_index_bin")
 
 local HTTPS_LIB_NAME = love.system.getOS() == "Windows" and "https.dll" or "https.so"
 
@@ -214,38 +212,10 @@ end
 
 -- 【新增】清理过时的更新缓存目录
 local function cleanup_old_update_dirs(current_dir)
-	local tmp_items = FS.getDirectoryItems("tmp")
-	if not tmp_items then
-		return
-	end
-
-	for _i, item in ipairs(tmp_items) do
-		if item:match("^update_") then
-			local full_path = "tmp/" .. item
-			if full_path ~= current_dir then
-				-- 这是一个过时的更新目录，删除它
-				local info = FS.getInfo(full_path)
-				if info and info.type == "directory" then
-					-- 递归删除目录内容
-					local function remove_dir_recursive(dir_path)
-						local items = FS.getDirectoryItems(dir_path)
-						for _, sub_item in ipairs(items or {}) do
-							local sub_path = dir_path .. "/" .. sub_item
-							local sub_info = FS.getInfo(sub_path)
-							if sub_info then
-								if sub_info.type == "directory" then
-									remove_dir_recursive(sub_path)
-								else
-									FS.remove(sub_path)
-								end
-							end
-						end
-						FS.remove(dir_path)
-					end
-					remove_dir_recursive(full_path)
-					log_info(_("UPDATER_UI_LOG_CLEANUP_CACHE") .. item)
-				end
-			end
+	for _i, item in ipairs(FS.getDirectoryItems("tmp")) do
+		local path = "tmp/" .. item
+		if item:match("^update_") and path ~= current_dir and FS.getInfo(path, "directory") and FW.remove_dir(path) then
+			log_info(_("UPDATER_UI_LOG_CLEANUP_CACHE") .. item)
 		end
 	end
 end
@@ -369,10 +339,6 @@ end
 
 local function download_chunked(url, fs_path, bundle_size)
 	local part_path = fs_path .. ".part"
-	local parent = fs_path:match("(.+)/")
-	if parent then
-		FS.createDirectory(parent)
-	end
 	local part = FS.getInfo(part_path, "file")
 	local downloaded = part and part.size or 0
 	local total = bundle_size and bundle_size > 0 and bundle_size or nil
@@ -446,7 +412,7 @@ local function download_chunked(url, fs_path, bundle_size)
 					log_info(string.format(_("UPDATER_UI_LOG_RESUME_FILE"), downloaded / 1024, total / 1024))
 				end
 			else
-				local write = first == 0 and FS.write or FS.append
+				local write = first == 0 and FW.write or FW.append
 				if not write(part_path, body) then
 					log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. part_path)
 					return false
@@ -483,20 +449,11 @@ local function download_chunked(url, fs_path, bundle_size)
 		log_error(string.format(_(bundle_size and "UPDATER_UI_ERR_BUNDLE_SIZE_MISMATCH" or "UPDATER_UI_ERR_SIZE_MISMATCH"), info and info.size or 0, total))
 		return false
 	end
-	if not plugin_file.move(part_path, fs_path) then
-		local data = FS.read(part_path)
-		if not data or #data ~= total then
-			log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. part_path)
-			return false
-		end
-		if not FS.write(fs_path, data) then
-			FS.remove(fs_path)
-			log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. fs_path)
-			return false
-		end
-		FS.remove(part_path)
+	local ok, err = FW.run(update_files, "finish_download", {part_path, fs_path, total})
+	if not ok then
+		log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. err)
 	end
-	return true
+	return ok
 end
 
 local function download_to_lovefs_chunked(url_base, file_param, fs_path, commit)
@@ -515,18 +472,21 @@ end
 
 -- 解压 zip 到目标目录（使用 lib/zip.lua），返回是否成功
 local function extract_zip(zip_path, dest_dir)
-	local zip_data = FS.read(zip_path)
-	if not zip_data then
-		log_error(_("UPDATER_UI_ERR_BUNDLE_READ") .. zip_path)
-		return false
-	end
-
-	local ok, err = zip.unzip_to_dir(zip_data, dest_dir)
+	ui_state.current_speed = 0
+	ui_state.bytes_total = 0
+	update_progress(0, true)
+	local ok, err = FW.unzip(zip_path, dest_dir, {
+		on_progress = function(done, total)
+			update_progress(done * 100 / total, true)
+		end
+	})
+	FW.remove_dir(zip_path)
 	if not ok then
-		log_error(_("UPDATER_UI_ERR_BUNDLE_EXTRACT") .. (err or "unknown"))
+		log_error(_("UPDATER_UI_ERR_BUNDLE_EXTRACT") .. err)
 		return false
 	end
 
+	update_progress(100, true)
 	return true
 end
 
@@ -535,97 +495,56 @@ local MAX_RAW_BUNDLE_SIZE = 20 * 1024 * 1024
 -- 增量更新可接受的资源总量上限：超过则拒绝增量更新，提示玩家直接安装新本体
 local MAX_INCREMENTAL_ASSET_SIZE = 100 * 1024 * 1024
 
-local pending_asset_index = nil
-
 local function diff_assets()
 	set_state(STATE_CHECKING_ASSETS)
-	local tmp_dir = ".assets_diff_tmp"
-	FS.remove(tmp_dir)
-	FS.createDirectory(tmp_dir)
-
 	local url_base = server_address .. "file"
 	log_info(_("UPDATER_UI_LOG_FETCH_ASSET_INDEX"))
 
-	local tmp_file_path = tmp_dir .. "/assets_index.bin"
+	local tmp_file_path = update_cache_dir .. "/remote_index.bin"
 	local target_commit = update_response and update_response.target_commit_hash
 	local ok = download_to_lovefs_chunked(url_base, "_assets/assets_index.bin", tmp_file_path, target_commit)
 
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_ASSET_INDEX_DOWNLOAD"))
-		FS.remove(tmp_dir)
 		return nil
 	end
 
 	log_info(_("UPDATER_UI_LOG_ASSET_INDEX_DONE"))
 
-	local index_content = FS.read(tmp_file_path)
-	local ok_remote, remote_assets_index = pcall(assets_index_bin.parse, index_content)
-	if not ok_remote then
-		log_error("资源索引解析失败: " .. tostring(remote_assets_index))
-		FS.remove(tmp_dir)
+	local files, changed = FW.run(update_files, "diff_assets", {tmp_file_path})
+	if not files then
+		log_error("资源索引解析失败: " .. changed)
 		return nil
 	end
-	pending_asset_index = remote_assets_index
-
-	local local_assets_index = nil
-	local ok_local, local_data = pcall(FS.read, "_assets/assets_index.bin")
-	if ok_local and local_data then
-		local ok_parse, parsed = pcall(assets_index_bin.parse, local_data)
-		if ok_parse then
-			local_assets_index = parsed
-		end
-	end
-
-	local added_or_modified = {}
-	if not local_assets_index then
-		for _, entry in ipairs(remote_assets_index.entries) do
-			added_or_modified[#added_or_modified + 1] = entry.path
-		end
-	else
-		for _, entry in ipairs(remote_assets_index.entries) do
-			local local_info = local_assets_index.map[entry.path]
-			if not local_info or local_info.size ~= entry.size or local_info.sha256 ~= entry.sha256 then
-				added_or_modified[#added_or_modified + 1] = entry.path
-			end
-		end
-	end
-
-	FS.remove(tmp_dir)
-	return added_or_modified, remote_assets_index.map
+	return files, changed
 end
 
--- 【重构】下载资源到缓存目录（不直接覆盖本地文件）
-local function sync_assets(added_or_modified)
-	if not server_address or not update_cache_dir then
+local function download_missing(files, kind, extracted)
+	local dir = update_cache_dir .. "/" .. kind
+	local missing, err = FW.run(update_files, "missing", {dir, files})
+	if not missing then
+		log_error(err)
+		return false
+	end
+	if #missing == 0 then
 		return true
 	end
 
-	-- 单文件回退下载走当前分支的静态资源服务（/assets/download 接口已废弃）
-	local url_base = server_address .. asset_static_base()
-	local file_count = #added_or_modified
-
-	for i, file_path in ipairs(added_or_modified) do
-		-- 下载到缓存目录，而不是直接覆盖本地文件
-		local cached_path = update_cache_dir .. "/assets/" .. file_path
-
-		-- 设置当前文件信息（用于 UI）
-		set_current_file(file_path, i, file_count)
-		log_info(string.format(_("UPDATER_UI_LOG_ASSET_PROGRESS"), i, file_count, file_path))
-
-		-- 检查是否已经在缓存中（断点续传）
-		local cached_info = FS.getInfo(cached_path)
-		if cached_info and cached_info.size and cached_info.size > 0 then
-			log_info(_("UPDATER_UI_LOG_ALREADY_CACHED"))
-		else
-			local ok = download_to_lovefs_chunked(url_base, file_path, cached_path)
-
-			if not ok then
-				log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. file_path)
-				return false
-			end
+	local asset = kind == "assets"
+	local url_base = server_address .. (asset and asset_static_base() or "file")
+	local commit = not asset and update_response.target_commit_hash
+	local progress = _(asset and "UPDATER_UI_LOG_ASSET_PROGRESS" or "UPDATER_UI_LOG_CODE_PROGRESS")
+	if extracted then
+		log_info(string.format(_(asset and "UPDATER_UI_LOG_SUPPLEMENT_ASSETS" or "UPDATER_UI_LOG_SUPPLEMENT_CODE"), #missing))
+	end
+	for i, path in ipairs(missing) do
+		set_current_file(path, i, #missing)
+		log_info(string.format(progress, i, #missing, path))
+		if not download_to_lovefs_chunked(url_base, path, dir .. "/" .. path, commit) then
+			log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. path)
+			return false
 		end
 	end
-
 	return true
 end
 
@@ -646,14 +565,14 @@ local function sync_assets_batch(batch, bi, total_batches)
 
 	if code ~= 200 then
 		log_error(_("UPDATER_UI_ERR_ASSET_BUNDLE_CREATE_FALLBACK"))
-		return sync_assets(batch)
+		return download_missing(batch, "assets")
 	end
 
 	local result = json.decode(body)
 	if not result or not result.bundle_id then
 
 		log_error(_("UPDATER_UI_ERR_ASSET_BUNDLE_INVALID_FALLBACK"))
-		return sync_assets(batch)
+		return download_missing(batch, "assets")
 	end
 
 	local bundle_id = result.bundle_id
@@ -668,43 +587,20 @@ local function sync_assets_batch(batch, bi, total_batches)
 	local ok = download_chunked(get_url, zip_path, bundle_size)
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_ASSET_BUNDLE_DOWNLOAD_FALLBACK"))
-		FS.remove(zip_path)
-		return sync_assets(batch)
+		FW.remove_dir(zip_path)
+		return download_missing(batch, "assets")
 	end
 
 	-- 3. 解压到缓存
-	local assets_dir = update_cache_dir .. "/assets"
-	for _, f in ipairs(batch) do
-		local parent = (assets_dir .. "/" .. f):match("(.+)/")
-		if parent then
-			FS.createDirectory(parent)
-		end
-	end
-	local ok = extract_zip(zip_path, assets_dir)
-	FS.remove(zip_path)
-	if not ok then
+	local extracted = extract_zip(zip_path, update_cache_dir .. "/assets")
+	if not extracted then
 		log_error(_("UPDATER_UI_ERR_ASSET_BUNDLE_EXTRACT_FALLBACK"))
-		return sync_assets(batch)
 	end
-
-	-- 4. 检测缺失文件，回退单文件下载
-	local missing = {}
-	for _, f in ipairs(batch) do
-		if not FS.getInfo(update_cache_dir .. "/assets/" .. f) then
-			table.insert(missing, f)
-		end
-	end
-
-	if #missing > 0 then
-		log_info(string.format(_("UPDATER_UI_LOG_SUPPLEMENT_ASSETS"), #missing))
-		return sync_assets(missing)
-	end
-
-	return true
+	return download_missing(batch, "assets", extracted)
 end
 
 -- 【新增】使用打包方式下载资源（减少连接数，提高弱网成功率）
-local function sync_assets_bundled(added_or_modified, asset_sizes)
+local function sync_assets_bundled(added_or_modified, asset_index)
 	if not server_address or not update_cache_dir then
 		return true
 	end
@@ -713,7 +609,7 @@ local function sync_assets_bundled(added_or_modified, asset_sizes)
 
 	local total_size = 0
 	for _, f in ipairs(added_or_modified) do
-		total_size = total_size + ((asset_sizes and asset_sizes[f]) and asset_sizes[f].size or 0)
+		total_size = total_size + asset_index[f].size
 	end
 
 	if file_count > 1000 or total_size > 100 * 1024 * 1024 then
@@ -729,7 +625,7 @@ local function sync_assets_bundled(added_or_modified, asset_sizes)
 	local current = {}
 	local current_size = 0
 	for _, f in ipairs(added_or_modified) do
-		local fsize = (asset_sizes and asset_sizes[f]) and asset_sizes[f].size or 0
+		local fsize = asset_index[f].size
 		if current_size + fsize > MAX_RAW_BUNDLE_SIZE and #current > 0 then
 			table.insert(batches, current)
 			current = {f}
@@ -746,40 +642,6 @@ local function sync_assets_bundled(added_or_modified, asset_sizes)
 	for bi, batch in ipairs(batches) do
 		if not sync_assets_batch(batch, bi, #batches) then
 			return false
-		end
-	end
-
-	return true
-end
-
--- 【重构】下载代码到缓存目录
-local function upgrade_new_version(info)
-	set_state(STATE_DOWNLOADING_CODE)
-
-	local added_or_modified = info.added_or_modified_files or {}
-	local url_base = server_address .. "file"
-	local target_commit = info.target_commit_hash or (update_response and update_response.target_commit_hash)
-	local file_count = #added_or_modified
-
-	for i, file_path in ipairs(added_or_modified) do
-		-- 下载到缓存目录
-		local cached_path = update_cache_dir .. "/code/" .. file_path
-
-		-- 设置当前文件信息（用于 UI）
-		set_current_file(file_path, i, file_count)
-		log_info(string.format(_("UPDATER_UI_LOG_CODE_PROGRESS"), i, file_count, file_path))
-
-		-- 检查是否已经在缓存中（断点续传）
-		local cached_info = FS.getInfo(cached_path)
-		if cached_info and cached_info.size and cached_info.size > 0 then
-			log_info(_("UPDATER_UI_LOG_ALREADY_CACHED"))
-		else
-			local ok = download_to_lovefs_chunked(url_base, file_path, cached_path, target_commit)
-
-			if not ok then
-				log_error(_("UPDATER_UI_ERR_DOWNLOAD") .. file_path)
-				return false
-			end
 		end
 	end
 
@@ -812,13 +674,13 @@ local function upgrade_new_version_bundled(info)
 
 	if code ~= 200 then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_CREATE_FALLBACK"))
-		return upgrade_new_version(info)
+		return download_missing(added_or_modified, "code")
 	end
 
 	local result = json.decode(body)
 	if not result or not result.bundle_id then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_INVALID_FALLBACK"))
-		return upgrade_new_version(info)
+		return download_missing(added_or_modified, "code")
 	end
 
 	local bundle_id = result.bundle_id
@@ -833,44 +695,16 @@ local function upgrade_new_version_bundled(info)
 	local ok = download_chunked(get_url, zip_path, bundle_size)
 	if not ok then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_DOWNLOAD_FALLBACK"))
-		FS.remove(zip_path)
-		return upgrade_new_version(info)
+		FW.remove_dir(zip_path)
+		return download_missing(added_or_modified, "code")
 	end
 
 	-- 3. 解压到缓存
-	local code_dir = update_cache_dir .. "/code"
-	for _, f in ipairs(added_or_modified) do
-		local parent = (code_dir .. "/" .. f):match("(.+)/")
-		if parent then
-			FS.createDirectory(parent)
-		end
-	end
-	local ok = extract_zip(zip_path, code_dir)
-	FS.remove(zip_path)
-	if not ok then
+	local extracted = extract_zip(zip_path, update_cache_dir .. "/code")
+	if not extracted then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_EXTRACT_FALLBACK"))
-		return upgrade_new_version(info)
 	end
-
-	-- 4. 检测缺失文件，回退单文件下载
-	local missing = {}
-	for _, f in ipairs(added_or_modified) do
-		if not FS.getInfo(update_cache_dir .. "/code/" .. f) then
-			table.insert(missing, f)
-		end
-	end
-
-	if #missing > 0 then
-		log_info(string.format(_("UPDATER_UI_LOG_SUPPLEMENT_CODE"), #missing))
-		local temp_info = {
-			added_or_modified_files = missing
-		}
-		if not upgrade_new_version(temp_info) then
-			return false
-		end
-	end
-
-	return true
+	return download_missing(added_or_modified, "code", extracted)
 end
 
 -- 【新增】统一提交所有更改（代码 + 资源）
@@ -878,82 +712,31 @@ local function commit_all_changes(info)
 	set_state(STATE_COMMITTING_CHANGES)
 	network.stop()
 
-	local added_or_modified_code = info.added_or_modified_files or {}
-	local added_or_modified_assets = info.added_or_modified_assets or {}
-	local deleted_files = info.deleted_files or {}
+	local assets = info.added_or_modified_assets
+	local code = info.added_or_modified_files
+	ui_state.current_speed = 0
+	ui_state.bytes_total = 0
+	set_current_file("", 0, #assets + #code + #info.deleted_files)
+	update_progress(0, true)
 
-	-- 1. 提交代码文件
-	for _i, file_path in ipairs(added_or_modified_code) do
-		local cached_path = update_cache_dir .. "/code/" .. file_path
-		local content = FS.read(cached_path)
-		if content then
-			local target_path = file_path:match("[^/\\]+$") == HTTPS_LIB_NAME and HTTPS_LIB_NAME .. ".pending" or file_path
-			FU.ensure_parent_dir(target_path)
-			if not FU.write_file(target_path, content) then
-				log_error(_("UPDATER_UI_ERR_WRITE_CODE") .. file_path)
-				return false
-			end
-			log_info(_("UPDATER_UI_LOG_COMMIT_CODE") .. file_path)
-		else
-			log_error(_("UPDATER_UI_ERR_READ_CACHE") .. cached_path)
-			return false
+	local warnings, err = FW.run(update_files, "commit", {update_cache_dir, info, HTTPS_LIB_NAME}, {
+		on_progress = function(done, total)
+			local path = assets[done] or code[done - #assets] or info.deleted_files[done - #assets - #code]
+			set_current_file(path, done, total)
+			update_progress(done * 100 / total, true)
 		end
+	})
+	if not warnings then
+		log_error(type(err) == "table" and _(err.key) .. err.path or err)
+		return false
+	end
+	for _i, path in ipairs(warnings) do
+		log_error(_("UPDATER_UI_ERR_DELETE_FILE") .. path)
 	end
 
-	-- 2. 提交资源文件（从缓存复制到 _assets/）
-	for _i, file_path in ipairs(added_or_modified_assets) do
-		local cached_path = update_cache_dir .. "/assets/" .. file_path
-		local local_path = "_assets/" .. file_path
-
-		-- 读取缓存文件
-		local content = FS.read(cached_path)
-		if not content then
-			log_error(_("UPDATER_UI_ERR_READ_ASSET_CACHE") .. cached_path)
-			return false
-		end
-
-		local expected = pending_asset_index and pending_asset_index[file_path]
-		if expected then
-			if #content ~= expected.size or assets_index_bin.hash_string(content) ~= expected.sha256 then
-				log_error("资源校验失败: " .. file_path)
-				return false
-			end
-		end
-
-		-- 写入本地文件
-		FU.ensure_parent_dir(local_path)
-		local success = FU.write_file(local_path, content)
-		if not success then
-			log_error(_("UPDATER_UI_ERR_WRITE_ASSET") .. local_path)
-			return false
-		end
-		log_info(_("UPDATER_UI_LOG_COMMIT_ASSET") .. file_path)
-	end
-
-	-- 3. 删除文件
-	for _i, file_path in ipairs(deleted_files) do
-		if FS.getInfo(file_path) then
-			local success = FU.delete_file(file_path)
-			if not success then
-				log_error(_("UPDATER_UI_ERR_DELETE_FILE") .. file_path)
-			-- 不中断更新
-			else
-				log_info(_("UPDATER_UI_LOG_DELETE") .. file_path)
-			end
-		end
-	end
-
-	-- 4. 更新版本号
-	if info.target_commit_hash then
-		if not FU.write_file("current_version_commit_hash.txt", info.target_commit_hash) then
-			log_error(_("UPDATER_UI_ERR_UPDATE_VERSION"))
-			return false
-		end
-	end
-
-	-- 5. 清理缓存目录
-	cleanup_old_update_dirs(nil) -- 传 nil 表示清理所有更新目录
-
+	set_current_file("", ui_state.files_total, ui_state.files_total)
+	update_progress(100, true)
+	cleanup_old_update_dirs(nil)
 	return true
 end
 
@@ -1072,7 +855,7 @@ local function do_update()
 	log_info(_("UPDATER_UI_LOG_CACHE_DIR") .. update_cache_dir)
 
 	-- 1. 检查资源差异
-	local added_or_modified_assets, asset_sizes = diff_assets()
+	local added_or_modified_assets, asset_index = diff_assets()
 	if not added_or_modified_assets then
 		return {
 			status = "Error",
@@ -1084,8 +867,7 @@ local function do_update()
 	-- 1.5 资源总量超过上限：拒绝增量更新，要求玩家直接安装新本体（确认后继续启动旧版本）
 	local total_asset_size = 0
 	for _i, file_path in ipairs(added_or_modified_assets) do
-		local file_info = asset_sizes and asset_sizes[file_path]
-		total_asset_size = total_asset_size + ((file_info and file_info.size) or 0)
+		total_asset_size = total_asset_size + asset_index[file_path].size
 	end
 	if total_asset_size > MAX_INCREMENTAL_ASSET_SIZE then
 		return {
@@ -1096,7 +878,7 @@ local function do_update()
 	end
 
 	-- 2. 下载资源到缓存（使用打包方式，失败自动回退）
-	local success = sync_assets_bundled(added_or_modified_assets, asset_sizes)
+	local success = sync_assets_bundled(added_or_modified_assets, asset_index)
 	if not success then
 		return {
 			status = "Error",
@@ -1120,6 +902,7 @@ local function do_update()
 	local commit_info = {
 		added_or_modified_files = update_response.added_or_modified_files or {},
 		added_or_modified_assets = added_or_modified_assets,
+		asset_index = asset_index,
 		deleted_files = update_response.deleted_files or {},
 		target_commit_hash = update_response.target_commit_hash or update_response.master_commit_hash
 	}
@@ -1622,7 +1405,7 @@ function M:draw()
 	local bar_w = card_w - 60
 	local bar_h = 24
 
-	if state == STATE_DOWNLOADING_ASSETS or state == STATE_DOWNLOADING_CODE then
+	if state == STATE_DOWNLOADING_ASSETS or state == STATE_DOWNLOADING_CODE or state == STATE_COMMITTING_CHANGES or state == STATE_DOWNLOADING_ASSETS_HEAVY or state == STATE_DOWNLOADING_ASSETS_MIDDLE_HEAVY then
 		-- 进度条背景
 		G.setColor(0.2, 0.22, 0.28, ui_state.fade_alpha)
 		draw_rounded_rect_fill(bar_x, bar_y, bar_w, bar_h, bar_h / 2)
