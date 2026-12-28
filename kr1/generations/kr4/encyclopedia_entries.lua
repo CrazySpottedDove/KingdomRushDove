@@ -236,8 +236,8 @@ return {
 	},
 	{
 		template_name = "enemy_mega_knight",
-		thumbnail = "kr4_info_portraits_enemies_0086",
-		portrait = "kr4_encyclopedia_creeps_0086"
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0103",
+		portrait = "kr4_encyclopedia_creeps_0079"
 	},
 	{
 		template_name = "enemy_chaser",
