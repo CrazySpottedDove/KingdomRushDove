@@ -147,6 +147,7 @@ return {
 			"tower_orc_shaman",
 			"tower_balloon",
 			"tower_blazing_watcher",
+			"tower_deep_devils",
 			"tower_royal_archers_lvl4",
 			"tower_arcane_wizard_lvl4",
 			"tower_ballista_lvl4",

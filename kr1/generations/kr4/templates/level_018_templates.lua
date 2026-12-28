@@ -43,7 +43,7 @@ tt.main_script.update = function(this, store)
 		U.y_wait_unconditional(store, 1)
 		U.animation_start_group(pool, "idle", nil, store.tick_ts, true, 1)
 		SU.insert_sprite(store, "fx_kr4_018_splash", pool.pos)
-		U.y_wait_unconditional(store, 0.6)
+		coroutine.yield()
 		local enemy = E:create_entity(event[4])
 		enemy.nav_path.pi, enemy.nav_path.spi, enemy.nav_path.ni = pi, 1, ni
 		enemy.pos = V.vclone(pool.pos)

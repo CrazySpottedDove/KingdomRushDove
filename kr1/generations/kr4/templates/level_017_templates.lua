@@ -442,7 +442,8 @@ tt.render.sprites[1] = E:clone_c("sprite")
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_017_demon"
 tt.render.sprites[1].name = "spawn"
-tt.health.hp_max = 9999
+tt.health.hp_max = 14999
+tt.goal_node = 33
 tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.health_bar.offset = v(0, 112)
 tt.render.sprites[1].anchor.y = 0.228
@@ -453,7 +454,7 @@ tt.main_script.update = function(this, store)
 	end
 	if this.health.hp > 0 then
 		U.animation_start_default(this, "walk", true, store.tick_ts, true)
-		while this.node > 33 do
+		while this.node > this.goal_node do
 			local pos = this.pos
 			local dest = P:node_pos(1, 1, this.node - 1)
 			local duration = V.dist(pos.x, pos.y, dest.x, dest.y) / this.motion.max_speed
