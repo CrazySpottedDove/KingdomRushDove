@@ -4814,7 +4814,7 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 
 	-- hash_check 的临时超时不应直接升级成全量上传，先重试；
 	-- 只有明确的 404（远端没有哈希记录）才说明需要全量上传。
-	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_HASH_COMPARING"), entry, hashed_files), 10)
+	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_HASH_COMPARING"), entry, dir_info.count), 10)
 
 	for attempt = 1, 3 do
 		hash_ok, hash_resp, hash_code = self:_hash_check(entry, version, dir_info.hashes, nil, nil, target_branch)

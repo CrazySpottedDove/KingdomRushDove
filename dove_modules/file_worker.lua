@@ -188,6 +188,7 @@ function sync.compute_hashes(dir, opts)
 	return {
 		hashes = hashes,
 		sizes = sizes,
+		count = count,
 		total_bytes = total_bytes
 	}
 end

@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-28",
 	author = "CrazySpottedDove",
 	message = "perf: 重排18-20关图集"
+}, {
+	date = "2026-12-28",
+	author = "CrazySpottedDove",
+	message = "feat: 使markdownview支持渲染粗体"
 }}
