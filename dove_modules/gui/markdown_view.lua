@@ -71,23 +71,76 @@ local BlockType = {
 	EMPTY = "empty"
 }
 
-local function strip_inline_markdown(text)
-	if not text then
-		return ""
+local transparent = {1, 1, 1, 0}
+local opaque = {1, 1, 1, 1}
+
+local function parse_inline(raw)
+	local literals = {}
+	local function protect(value)
+		literals[#literals + 1] = value
+		return "\2" .. #literals .. "\2"
 	end
-	text = text:gsub("`([^`]+)`", "%1")
-	text = text:gsub("%*%*(.-)%*%*", "%1")
-	text = text:gsub("__(.-)__", "%1")
-	text = text:gsub("%*(.-)%*", "%1")
+
+	local text = utf8_util.sanitize(raw):gsub("[\1\2]", "")
+	text = text:gsub("`([^`]+)`", protect):gsub("\\([*_])", protect)
+	text = text:gsub("%[([^%]]*)%]%([^%)]*%)", "%1")
+	text = text:gsub("<[^>]+>", "")
+	text = text:gsub("%*%*(.-)%*%*", "\1%1\1")
+	text = text:gsub("__(.-)__", "\1%1\1")
+	text = text:gsub("%*([^*]+)%*", "%1")
 	text = text:gsub("([^%w])_([^_]-)_([^%w])", "%1%2%3")
 	text = text:gsub("^_([^_]-)_([^%w])", "%1%2")
 	text = text:gsub("([^%w])_([^_]-)_$", "%1%2")
 	text = text:gsub("^_([^_]-)_$", "%1")
 	text = text:gsub("~~(.-)~~", "%1")
-	text = text:gsub("%[([^%]]*)%]%([^%)]*%)", "%1")
-	text = text:gsub("!%[[^%]]*%]%([^%)]*%)", "")
-	text = text:gsub("<[^>]+>", "")
-	return text
+	text = text:gsub("\2(%d+)\2", function(i)
+		return literals[tonumber(i)]
+	end)
+
+	local inline = {
+		text = text:gsub("\1", "")
+	}
+	if text:find("\1", 1, true) then
+		local overlay = {}
+		local bold = false
+		for run in (text .. "\1"):gmatch("(.-)\1") do
+			if run ~= "" then
+				overlay[#overlay + 1] = bold and opaque or transparent
+				overlay[#overlay + 1] = run
+			end
+			bold = not bold
+		end
+		inline.overlay = overlay
+	end
+	return inline
+end
+
+local function draw_bold_label(self)
+	GGLabel._draw_self(self)
+	local G = love.graphics
+	local scale = self._font_scale
+	local height = self:get_font_height()
+	local y = self.text_offset.y + (self.font_adj[self.vertical_align] or 0) / scale
+	if self.vertical_align == "middle" then
+		local _, lines = self:get_wrap_lines()
+		y = y + math.floor((self.text_size.y - height * (1 + (lines - 1) * self.font:getLineHeight())) * 0.5)
+	end
+
+	local r, g, b, a = G.getColor()
+	local c = self.colors.text
+	G.setColor_old(c[1], c[2], c[3], (c[4] or 255) / 255 * self.alpha * a)
+	G.printf(self.bold_overlay, self.text_offset.x + height * 0.045, y, self.text_size.x * scale, self.text_align, 0, 1 / scale)
+	G.setColor(r, g, b, a)
+end
+
+local function inline_label(size, inline)
+	local lbl = GGLabel:new(size)
+	lbl.text = inline.text
+	if inline.overlay then
+		lbl.bold_overlay = inline.overlay
+		lbl._draw_self = draw_bold_label
+	end
+	return lbl
 end
 
 local function is_all_same_char(s)
@@ -169,7 +222,7 @@ local function parse_markdown(text)
 	if #raw == 0 then
 		return {{
 			block_type = BlockType.PARAGRAPH,
-			text = text
+			text = parse_inline(text)
 		}}
 	end
 	while #raw > 0 and raw[#raw]:match("^%s*$") do
@@ -241,7 +294,7 @@ local function parse_markdown(text)
 						local h_text = l:sub(hash + 2)
 						blocks[#blocks + 1] = {
 							block_type = BlockType.HEADING,
-							text = strip_inline_markdown(h_text),
+							text = parse_inline(h_text),
 							level = math.min(hash, 6)
 						}
 						idx = idx + 1
@@ -250,7 +303,7 @@ local function parse_markdown(text)
 						local bq = l:match("^%>%s?(.+)$")
 						blocks[#blocks + 1] = {
 							block_type = BlockType.BLOCKQUOTE,
-							text = strip_inline_markdown(bq or l:sub(2))
+							text = parse_inline(bq or l:sub(2))
 						}
 						idx = idx + 1
 
@@ -262,7 +315,7 @@ local function parse_markdown(text)
 						if li_t then
 							blocks[#blocks + 1] = {
 								block_type = BlockType.LIST_ITEM,
-								text = strip_inline_markdown(li_t),
+								text = parse_inline("• " .. li_t),
 								indent = math.floor(#li_ws / 2)
 							}
 							idx = idx + 1
@@ -302,7 +355,7 @@ local function parse_markdown(text)
 										local inner = ttrimmed:match("^|%s*(.-)%s*|$") or ttrimmed:match("^|%s*(.+)$") or ttrimmed
 										for cell in inner:gmatch("([^|]+)") do
 											local c = cell:match("^%s*(.-)%s*$") or cell
-											cells[#cells + 1] = utf8_util.sanitize(strip_inline_markdown(c))
+											cells[#cells + 1] = parse_inline(c)
 										end
 										table_rows[#table_rows + 1] = cells
 									end
@@ -323,7 +376,7 @@ local function parse_markdown(text)
 						else
 							blocks[#blocks + 1] = {
 								block_type = BlockType.PARAGRAPH,
-								text = strip_inline_markdown(l)
+								text = parse_inline(l)
 							}
 							idx = idx + 1
 						end
@@ -481,13 +534,12 @@ function MarkdownView:_add_heading_row(text, level, scroll_w)
 	local padding = paddings[level] or 4
 	local row = KView:new(V.v(scroll_w, fs * 1.5 + padding * 2))
 
-	local lbl = GGLabel:new(V.v(scroll_w, fs * 1.5 + padding * 2))
+	local lbl = inline_label(V.v(scroll_w, fs * 1.5 + padding * 2), text)
 	lbl.font_name = "h"
 	lbl.font_size = fs * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "middle"
 	lbl.colors.text = self._colors.title
-	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 2
 	lbl.fit_size = true
 	lbl.line_height = 1.3
@@ -498,16 +550,15 @@ function MarkdownView:_add_heading_row(text, level, scroll_w)
 end
 
 function MarkdownView:_add_paragraph_row(text, scroll_w)
-	if not text or text == "" then
+	if text.text == "" then
 		return
 	end
-	local lbl = GGLabel:new(V.v(scroll_w, 200))
+	local lbl = inline_label(V.v(scroll_w, 200), text)
 	lbl.font_name = "body"
 	lbl.font_size = FS_BODY * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
 	lbl.colors.text = self._colors.body
-	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.45
 
@@ -586,7 +637,7 @@ function MarkdownView:_add_table_block(block, scroll_w)
 	for row_idx, cells in ipairs(rows) do
 		local max_cell_lines = 1
 		for _, c in ipairs(cells) do
-			local approx_lines = math.max(1, math.ceil(#c / math.max(1, math.floor(cell_w / (font_size * 0.65)))))
+			local approx_lines = math.max(1, math.ceil(#c.text / math.max(1, math.floor(cell_w / (font_size * 0.65)))))
 			max_cell_lines = math.max(max_cell_lines, approx_lines)
 		end
 
@@ -601,7 +652,7 @@ function MarkdownView:_add_table_block(block, scroll_w)
 		local is_header = row_idx <= header_count
 
 		for idx, cell_text in ipairs(cells) do
-			local lbl = GGLabel:new(V.v(cell_w - 4, row_h))
+			local lbl = inline_label(V.v(cell_w - 4, row_h), cell_text)
 			if is_header then
 				lbl.font_name = "h"
 				lbl.font_size = font_size
@@ -613,7 +664,6 @@ function MarkdownView:_add_table_block(block, scroll_w)
 			end
 			lbl.text_align = "left"
 			lbl.vertical_align = "middle"
-			lbl.text = cell_text
 			lbl.fit_lines = 3
 			lbl.fit_size = true
 			lbl.pos = V.v((idx - 1) * cell_w + 2, 0)
@@ -625,13 +675,12 @@ function MarkdownView:_add_table_block(block, scroll_w)
 end
 
 function MarkdownView:_add_quote_row(text, scroll_w)
-	local lbl = GGLabel:new(V.v(scroll_w - 20, 200))
+	local lbl = inline_label(V.v(scroll_w - 20, 200), text)
 	lbl.font_name = "body"
 	lbl.font_size = FS_QUOTE * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
 	lbl.colors.text = self._colors.quote
-	lbl.text = utf8_util.sanitize(text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.4
 
@@ -654,13 +703,12 @@ function MarkdownView:_add_quote_row(text, scroll_w)
 end
 
 function MarkdownView:_add_list_item_row(text, indent, scroll_w)
-	local lbl = GGLabel:new(V.v(scroll_w - indent * 20 - 20, 200))
+	local lbl = inline_label(V.v(scroll_w - indent * 20 - 20, 200), text)
 	lbl.font_name = "body"
 	lbl.font_size = FS_BODY * RS
 	lbl.text_align = "left"
 	lbl.vertical_align = "top"
 	lbl.colors.text = self._colors.body
-	lbl.text = utf8_util.sanitize("• " .. text)
 	lbl.fit_lines = 9999
 	lbl.line_height = 1.4
 
