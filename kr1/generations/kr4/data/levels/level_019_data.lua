@@ -290,5 +290,5 @@ return {
 	},
 	required_sounds = {"sounds_stage_kr4_019"},
 	required_templates = {"kr1.generations.kr4.templates.sapos_templates", "kr1.generations.kr4.templates.level_019_templates"},
-	required_textures = {"go_stage_kr4_019", "kr4_sapos"}
+	required_textures = {"go_stage_kr4_019", "go_stage_kr4_019_decor", "kr4_sapos", "kr4_sapos_spawner", "kr4_sapos_crystals"}
 }

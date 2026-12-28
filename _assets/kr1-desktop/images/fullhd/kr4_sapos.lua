@@ -10829,56 +10829,6 @@ return {
 		textureRotated = false,
 		trim = {18, 149, 199, 22}
 	},
-	chaser_0112 = {
-		a_name = "kr4_sapos.dds",
-		a_size = {1998, 3311},
-		alias = {},
-		f_quad = {1744, 828, 99, 52},
-		ref_scale = 0.71111111111111,
-		size = {320, 211},
-		textureRotated = false,
-		trim = {25, 137, 196, 22}
-	},
-	chaser_0113 = {
-		a_name = "kr4_sapos.dds",
-		a_size = {1998, 3311},
-		alias = {},
-		f_quad = {1042, 328, 101, 49},
-		ref_scale = 0.71111111111111,
-		size = {320, 211},
-		textureRotated = false,
-		trim = {20, 140, 199, 22}
-	},
-	chaser_0114 = {
-		a_name = "kr4_sapos.dds",
-		a_size = {1998, 3311},
-		alias = {},
-		f_quad = {1042, 328, 101, 49},
-		ref_scale = 0.71111111111111,
-		size = {320, 211},
-		textureRotated = false,
-		trim = {20, 140, 199, 22}
-	},
-	chaser_0115 = {
-		a_name = "kr4_sapos.dds",
-		a_size = {1998, 3311},
-		alias = {},
-		f_quad = {1359, 1013, 103, 40},
-		ref_scale = 0.71111111111111,
-		size = {320, 211},
-		textureRotated = false,
-		trim = {18, 149, 199, 22}
-	},
-	chaser_0116 = {
-		a_name = "kr4_sapos.dds",
-		a_size = {1998, 3311},
-		alias = {},
-		f_quad = {1359, 1013, 103, 40},
-		ref_scale = 0.71111111111111,
-		size = {320, 211},
-		textureRotated = false,
-		trim = {18, 149, 199, 22}
-	},
 	chaser_decal = {
 		a_name = "kr4_sapos.dds",
 		a_size = {1998, 3311},

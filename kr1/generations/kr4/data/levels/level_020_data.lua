@@ -243,7 +243,7 @@ return {
 			template = "kr4_bubble_crystal"
 		},
 		{
-			pos = v(93, 183),
+			pos = v(90, 179.7),
 			["render.sprites[1].anchor"] = v(0.5, 0),
 			["render.sprites[1].name"] = "stage_kr4_020_stage_19_mask_1",
 			["render.sprites[1].z"] = Z_OBJECTS,
@@ -283,5 +283,5 @@ return {
 	required_exoskeletons = {"kr4_020_polyx"},
 	required_sounds = {"sounds_stage_kr4_020"},
 	required_templates = {"kr1.generations.kr4.templates.sapos_templates", "kr1.generations.kr4.templates.level_019_templates", "kr1.generations.kr4.templates.level_020_templates"},
-	required_textures = {"go_stage_kr4_020", "kr4_sapos"}
+	required_textures = {"go_stage_kr4_020", "go_stage_kr4_020_decor", "kr4_sapos", "kr4_sapos_crystals", "kr4_sapos_boss"}
 }

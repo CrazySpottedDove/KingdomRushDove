@@ -457,5 +457,5 @@ return {
 	unlock_towers = {"tower_deep_devils"},
 	required_sounds = {"sounds_stage_kr4_018"},
 	required_templates = {"kr1.generations.kr4.templates.sapos_templates", "kr1.generations.kr4.templates.level_018_templates"},
-	required_textures = {"go_stage_kr4_018", "kr4_sapos"}
+	required_textures = {"go_stage_kr4_018", "go_stage_kr4_018_decor", "kr4_sapos", "kr4_sapos_spawner"}
 }

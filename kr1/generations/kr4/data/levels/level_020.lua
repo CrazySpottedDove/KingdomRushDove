@@ -23,7 +23,7 @@ function level:update(store)
 	if store.level_mode == GAME_MODE_CAMPAIGN then
 		local sage = SU.insert_sprite(store, "decal_kr4_020_polyx", v(102, 381))
 		local water = SU.insert_sprite(store, "decal_kr4_020_water", v(100, 384))
-		local mask = SU.insert_sprite(store, "decal_static", v(93, 324))
+		local mask = SU.insert_sprite(store, "decal_static", v(87.988, 323.319))
 		mask.render.sprites[1].name = "stage_kr4_020_stage_19_mask_2"
 		mask.render.sprites[1].anchor.y = 0
 		mask.render.sprites[1].z = Z_OBJECTS + 2
