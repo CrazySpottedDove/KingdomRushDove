@@ -26,7 +26,7 @@ function level:update(store)
 		local mask = SU.insert_sprite(store, "decal_static", v(87.988, 323.319))
 		mask.render.sprites[1].name = "stage_kr4_020_stage_19_mask_2"
 		mask.render.sprites[1].anchor.y = 0
-		mask.render.sprites[1].z = Z_OBJECTS + 2
+		mask.render.sprites[1].z = Z_DECALS + 4
 		local speech = v(128, 500)
 		if not store.restarted then
 			coroutine.yield()
@@ -65,7 +65,12 @@ function level:update(store)
 		signal.emit("start-cinematic")
 		U.animation_start_default(sage, "talk", nil, store.tick_ts, true)
 		SU.y_show_taunt_set(store, sage.taunts, "BOSSFIGHT", 1, speech, nil, true)
-		U.y_animation_play_default(sage, "out", nil, store.tick_ts)
+		U.animation_start_default(sage, "out", nil, store.tick_ts, false)
+		U.y_wait_unconditional(store, U.fts(10))
+		sage.render.sprites[1].z = Z_OBJECTS
+		sage.render.sprites[2].z = Z_OBJECTS + 1
+		sage.render.sprites[3].z = Z_OBJECTS + 1
+		U.y_animation_wait_default(sage)
 		simulation:queue_remove_entity(water)
 		local dest = P:node_pos(2, 1, 47)
 		U.animation_start_default(sage, "walk", nil, store.tick_ts, true)

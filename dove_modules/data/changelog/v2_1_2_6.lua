@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-28",
 	author = "CrazySpottedDove",
 	message = "feat: 使markdownview支持渲染粗体"
+}, {
+	date = "2026-12-29",
+	author = "CrazySpottedDove",
+	message = "fix: 修正30关一处图层问题"
 }}
