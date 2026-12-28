@@ -59,12 +59,11 @@ end
 local function teleport(store,mage,entering)
 local portal=SU.insert_sprite(store,"decal_kr4_017_veznan_teleporter",mage.pos)
 S:queue(entering and "stage_kr4_017_veznan_teleport_in" or "stage_kr4_017_veznan_teleport_out")
-U.y_animation_play_default(portal,"spawn",nil,store.tick_ts)
+U.y_wait_unconditional(store,U.fts(9))
 for _,sprite in ipairs(mage.render.sprites) do
 sprite.hidden=not entering
 end
-U.y_animation_play_default(portal,"loopOut",nil,store.tick_ts)
-simulation:queue_remove_entity(portal)
+return portal
 end
 local function start_spell(store,mage)
 local spell=E:create_entity("controller_kr4_017_spell")
@@ -500,8 +499,10 @@ simulation:queue_remove_entity(demon)
 say(store,mage,"FINAL_END_TAUNT_2",2.5)
 teleport(store,mage,false)
 mage.pos:set(89,365)
-teleport(store,mage,true)
-U.y_wait_unconditional(store,0.8)
+local portal=teleport(store,mage,true)
+while store.entities[portal.id] do
+coroutine.yield()
+end
 signal.emit("fade-out",0.6)
 U.y_wait_unconditional(store,0.7)
 signal.emit("fade-in",0.4)

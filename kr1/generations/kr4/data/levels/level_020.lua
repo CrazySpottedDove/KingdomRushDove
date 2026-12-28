@@ -9,6 +9,11 @@ local signal=require("lib.hump.signal")
 local simulation=require("simulation")
 local v=V.v
 local level={crystals={}}
+function level:init(store)
+if store.level_mode==GAME_MODE_CAMPAIGN then
+store.hud_wave_total=15
+end
+end
 function level:update(store)
 if store.level_mode==GAME_MODE_CAMPAIGN then
 local sage=SU.insert_sprite(store,"decal_kr4_020_polyx",v(102,381))
@@ -32,13 +37,22 @@ end
 signal.emit("end-cinematic")
 signal.emit("show-gui")
 end
+while store.wave_group_number==0 do
+coroutine.yield()
+end
+local next_inflate=store.tick_ts+math.random(40,60)
 local next_taunt=store.tick_ts+math.random(40,60)
 while store.wave_group_number<16 do
-if store.wave_group_number>0 and store.tick_ts>=next_taunt then
-SU.y_show_taunt_set(store,sage.taunts,"BATTLE",nil,speech)
-U.y_animation_play_default(sage,math.random()<0.5 and "talk" or "inflate",nil,store.tick_ts)
+if store.tick_ts>=next_taunt then
+U.animation_start_default(sage,"talk",nil,store.tick_ts,true)
+U.y_wait_unconditional(store,0.067)
+SU.y_show_taunt_set(store,sage.taunts,"BATTLE",nil,speech,3.5,true)
 U.animation_start_default(sage,"walk",nil,store.tick_ts,true)
 next_taunt=store.tick_ts+math.random(40,60)
+elseif store.tick_ts>=next_inflate then
+U.y_animation_play_default(sage,"inflate",nil,store.tick_ts)
+U.animation_start_default(sage,"walk",nil,store.tick_ts,true)
+next_inflate=store.tick_ts+math.random(40,60)
 end
 coroutine.yield()
 end
@@ -50,8 +64,11 @@ U.y_animation_play_default(sage,"out",nil,store.tick_ts)
 simulation:queue_remove_entity(water)
 local dest=P:node_pos(2,1,47)
 U.animation_start_default(sage,"walk",nil,store.tick_ts,true)
-U.y_ease_keys(store,{sage.pos,sage.pos},{"x","y"},{sage.pos.x,sage.pos.y},{dest.x,dest.y},V.dist(sage.pos.x,sage.pos.y,dest.x,dest.y)/50)
+SU.insert_sprite(store,"fx_kr4_020_teleport",sage.pos)
+U.y_wait_unconditional(store,0.5)
 simulation:queue_remove_entity(sage)
+SU.insert_sprite(store,"fx_kr4_020_teleport_back",dest)
+U.y_wait_unconditional(store,0.5)
 local boss=E:create_entity("enemy_boss_anurian")
 boss.nav_path.pi,boss.nav_path.spi,boss.nav_path.ni=2,1,47
 boss.pos=V.vclone(dest)

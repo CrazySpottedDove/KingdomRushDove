@@ -56,5 +56,6 @@ tt.render.sprites[1].z = Z_OBJECTS + 1
 
 for _, name in ipairs({"teleport", "teleport_back"}) do
 	tt = E:register_t("fx_kr4_020_" .. name, "fx")
+	tt.render.sprites[1].anchor = V.v(0.5, 0.15)
 	tt.render.sprites[1].name = "anurian_boss_" .. name .. "_run"
 end

@@ -40,7 +40,7 @@ tt.main_script.update = function(this, store)
 			coroutine.yield()
 		end
 		U.animation_start_group(pool, "active", nil, store.tick_ts, false, 1)
-		U.y_wait_unconditional(store, 1)
+		U.y_wait_unconditional(store, 1.9)
 		U.animation_start_group(pool, "idle", nil, store.tick_ts, true, 1)
 		SU.insert_sprite(store, "fx_kr4_018_splash", pool.pos)
 		coroutine.yield()
