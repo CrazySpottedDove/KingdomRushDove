@@ -1,41 +1,41 @@
-return {
+return require("kr1.generations.kr4.data.wave_timing"){
 	cash = 250,
 	groups = {{
-		interval = 740,
+		interval = 800,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 74,
+				interval = 80,
 				max_same = 0,
 				fixed_sub_path = 1,
 				creep = "enemy_bruiser",
 				path = 1,
-				interval_next = 59,
+				interval_next = 80,
 				max = 3
 			}, {
-				interval = 37,
+				interval = 40,
 				max_same = 0,
 				fixed_sub_path = 1,
 				creep = "enemy_bruiser",
 				path = 1,
-				interval_next = 154,
+				interval_next = 210,
 				max = 2
 			}, {
-				interval = 28,
+				interval = 30,
 				max_same = 0,
 				fixed_sub_path = 1,
 				creep = "enemy_bruiser",
 				path = 1,
-				interval_next = 66,
+				interval_next = 90,
 				max = 2
 			}, {
-				interval = 14,
+				interval = 15,
 				max_same = 0,
 				fixed_sub_path = 1,
 				creep = "enemy_bruiser",
 				path = 1,
-				interval_next = 11,
+				interval_next = 15,
 				max = 2
 			}, {
 				interval = 0,
@@ -64,27 +64,27 @@ return {
 			}}
 		}}
 	}, {
-		interval = 1295,
+		interval = 1400,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			spawns = {
 				{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 132,
+					interval_next = 180,
 					max = 3
 				},
 				{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 88,
+					interval_next = 120,
 					max = 3
 				},
 				{
@@ -93,7 +93,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 11,
+					interval_next = 15,
 					max = 1
 				},
 				{
@@ -111,34 +111,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 11,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 22,
+					interval_next = 15,
 					max = 1
 				},
 				{
@@ -165,13 +138,40 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 22,
+					interval_next = 30,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 2,
+					interval_next = 0,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 1,
+					interval_next = 0,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 3,
+					interval_next = 30,
 					max = 1
 				}
 			}
 		}}
 	}, {
-		interval = 666,
+		interval = 720,
 		waves = {{
 			delay = 0,
 			path_index = 1,
@@ -200,7 +200,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -227,7 +227,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -254,7 +254,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 205,
+					interval_next = 280,
 					max = 1
 				},
 				{
@@ -263,7 +263,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 11,
+					interval_next = 15,
 					max = 1
 				},
 				{
@@ -281,7 +281,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 11,
+					interval_next = 15,
 					max = 1
 				},
 				{
@@ -290,7 +290,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 11,
+					interval_next = 15,
 					max = 1
 				},
 				{
@@ -308,7 +308,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 161,
+					interval_next = 220,
 					max = 1
 				},
 				{
@@ -317,7 +317,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 1,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -335,7 +335,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -353,7 +353,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -371,31 +371,31 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 132,
+					interval_next = 180,
 					max = 1
 				},
 				{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 44,
+					interval_next = 60,
 					max = 4
 				},
 				{
-					interval = 14,
+					interval = 15,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 29,
+					interval_next = 40,
 					max = 4
 				}
 			}
 		}}
 	}, {
-		interval = 666,
+		interval = 720,
 		waves = {{
 			delay = 0,
 			path_index = 1,
@@ -406,7 +406,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 1,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -433,7 +433,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 110,
+					interval_next = 150,
 					max = 1
 				},
 				{
@@ -442,52 +442,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 1,
-					interval_next = 22,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 110,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 3,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -514,7 +469,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 117,
+					interval_next = 150,
 					max = 1
 				},
 				{
@@ -532,7 +487,34 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 88,
+					interval_next = 30,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 1,
+					interval_next = 0,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 2,
+					interval_next = 0,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_bruiser",
+					path = 3,
+					interval_next = 160,
 					max = 1
 				},
 				{
@@ -550,7 +532,25 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 22,
+					interval_next = 120,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_warhammer_guard",
+					path = 2,
+					interval_next = 0,
+					max = 1
+				},
+				{
+					interval = 0,
+					max_same = 0,
+					fixed_sub_path = 1,
+					creep = "enemy_warhammer_guard",
+					path = 3,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -565,7 +565,7 @@ return {
 			}
 		}}
 	}, {
-		interval = 740,
+		interval = 800,
 		waves = {{
 			delay = 0,
 			path_index = 1,
@@ -585,7 +585,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -603,7 +603,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 205,
+					interval_next = 280,
 					max = 1
 				},
 				{
@@ -621,7 +621,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -639,7 +639,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 132,
+					interval_next = 180,
 					max = 1
 				},
 				{
@@ -648,7 +648,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 1,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -666,7 +666,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 18,
+					interval_next = 25,
 					max = 1
 				},
 				{
@@ -684,7 +684,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
 					path = 3,
-					interval_next = 205,
+					interval_next = 280,
 					max = 1
 				},
 				{
@@ -702,7 +702,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 3,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
@@ -711,11 +711,11 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
 					path = 1,
-					interval_next = 22,
+					interval_next = 30,
 					max = 1
 				},
 				{
-					interval = 19,
+					interval = 20,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
@@ -726,65 +726,65 @@ return {
 			}
 		}}
 	}, {
-		interval = 648,
+		interval = 700,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 9,
+				interval = 10,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
 				path = 3,
-				interval_next = 132,
+				interval_next = 180,
 				max = 8
 			}, {
-				interval = 42,
+				interval = 45,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
 				path = 3,
-				interval_next = 117,
+				interval_next = 160,
 				max = 3
 			}, {
-				interval = 42,
+				interval = 45,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
 				path = 3,
-				interval_next = 161,
+				interval_next = 220,
 				max = 3
 			}, {
-				interval = 23,
+				interval = 25,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
 				path = 3,
-				interval_next = 22,
+				interval_next = 30,
 				max = 4
 			}, {
-				interval = 42,
+				interval = 45,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
 				path = 3,
-				interval_next = 161,
+				interval_next = 220,
 				max = 3
 			}, {
-				interval = 23,
+				interval = 25,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
 				path = 3,
-				interval_next = 44,
+				interval_next = 60,
 				max = 10
 			}, {
-				interval = 9,
+				interval = 10,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
 				path = 3,
-				interval_next = 11,
+				interval_next = 15,
 				max = 15
 			}}
 		}}

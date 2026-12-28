@@ -4,7 +4,6 @@ local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 local simulation = require("simulation")
-local scripts = require("game_scripts")
 
 local tt = E:register_t("decal_kr4_019_hypnotoad", "decal_scripted")
 E:add_comps(tt, "ui")
@@ -100,7 +99,7 @@ tt.main_script.update = function(this, store)
 		end
 		S:queue("kr4_frog_infuser_crystal_charged")
 		U.animation_start_group(this, "charged", nil, store.tick_ts, true, 1)
-		U.y_wait_unconditional(store, 1.6)
+		U.y_wait_unconditional(store, 2)
 		local towers = U.find_towers_in_range(store.towers, this.pos, {
 			min_range = 0,
 			max_range = 9999
@@ -110,7 +109,8 @@ tt.main_script.update = function(this, store)
 		if towers then
 			local tower = table.random(towers)
 			S:queue("kr4_frog_infuser_crystal_bolt-loopstart")
-			U.y_animation_play_group(this, "shoot", nil, store.tick_ts, 1, 1)
+			U.animation_start_group(this, "shoot", nil, store.tick_ts, false, 1)
+			U.y_wait_unconditional(store, 0.2)
 			SU.insert_sprite(store, "fx_kr4_overcharge_bolt", tower.pos)
 			U.y_wait_unconditional(store, 0.2)
 			if store.entities[tower.id] then
@@ -121,9 +121,12 @@ tt.main_script.update = function(this, store)
 				mod.pos = tower.pos
 				simulation:queue_insert_entity(mod)
 			end
+			U.y_animation_wait_group(this, 1)
 		end
-		this.charged, this.busy = false, false
+		this.charged = false
 		U.animation_start_group(this, "idle", nil, store.tick_ts, true, 1)
+		U.y_wait_unconditional(store, 20)
+		this.busy = false
 	end
 end
 
@@ -137,10 +140,26 @@ tt.render.sprites[1].name = "overcharge_crystals_explotion_run"
 
 tt = E:register_t("mod_kr4_overcharge", "modifier")
 E:add_comps(tt, "render")
-tt.main_script.update = scripts.mod_tower_block.update
-tt.modifier.duration = 14
+tt.main_script.update = function(this, store)
+	local target = store.entities[this.modifier.target_id]
+	if target then
+		SU.tower_block_inc(target)
+		this.modifier.ts = store.tick_ts
+		U.y_animation_play_default(this, "start", nil, store.tick_ts)
+		U.animation_start_default(this, "loop", nil, store.tick_ts, true)
+		U.y_wait_unconditional(store, this.modifier.duration - (store.tick_ts - this.modifier.ts))
+		S:queue(this.sound_events.finish)
+		U.animation_start_default(this, "end", nil, store.tick_ts, false)
+		U.y_wait_unconditional(store, 0.33)
+		SU.tower_block_dec(target)
+		U.y_animation_wait_default(this)
+	end
+	simulation:queue_remove_entity(this)
+end
+tt.modifier.duration = 10
 tt.render.sprites[1].prefix = "overcharge_crystals_modifier"
 tt.render.sprites[1].name = "start"
-tt.render.sprites[1].anchor.y = 0.24
+tt.render.sprites[1].anchor = V.v(0.5, 0.35)
 tt.sound_events.insert = "kr4_frog_infuser_crystal_blockedtower-loop"
 tt.sound_events.finish = "kr4_frog_infuser_crystal_blockedtower-loop-end"
+tt.sound_events.remove_stop = tt.sound_events.insert

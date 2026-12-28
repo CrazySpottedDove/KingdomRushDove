@@ -527,7 +527,7 @@ return {
 	infuser_cast = {
 		from = 113,
 		prefix = "infuser",
-		to = 125
+		to = 138
 	},
 	infuser_cast_end = {
 		from = 125,

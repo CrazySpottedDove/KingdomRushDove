@@ -5606,15 +5606,17 @@ tt.main_script.insert = scripts.enemy_basic.insert
 tt.main_script.update = scripts.enemy_boss_anurian.update
 tt.motion.max_speed = 8
 tt.melee.attacks[1] = CC("area_attack")
-tt.melee.attacks[1].damage_radius = 50
-tt.melee.attacks[1].max_count = 99
-tt.melee.attacks[1].hit_offset = v(50, 0)
+tt.melee.attacks[1].damage_radius = 120
+tt.melee.attacks[1].fn_filter = function(this, store, attack, target)
+	return table.arraycontains(this.enemy.blockers, target.id)
+end
+tt.melee.attacks[1].hit_offset = v(0, 0)
 tt.melee.attacks[1].animation = "eat"
-tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].cooldown = 0.003
 tt.melee.attacks[1].damage_min = 9999
 tt.melee.attacks[1].damage_max = 9999
 tt.melee.attacks[1].damage_type = DAMAGE_INSTAKILL
-tt.melee.attacks[1].hit_time = 0.4
+tt.melee.attacks[1].hit_time = 0.333
 tt.render.sprites[1].prefix = "kr4_020_polyx"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].name = "walk"

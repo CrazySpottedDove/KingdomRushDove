@@ -1,7 +1,7 @@
-return {
+return require("kr1.generations.kr4.data.wave_timing"){
 	cash = 190,
 	groups = {{
-		interval = 740,
+		interval = 800,
 		waves = {{
 			delay = 0,
 			path_index = 1,
@@ -12,7 +12,7 @@ return {
 				fixed_sub_path = 1,
 				creep = "enemy_human_woodcutter",
 				path = 1,
-				interval_next = 30,
+				interval_next = 70,
 				max = 1
 			}, {
 				interval = 0,
@@ -25,101 +25,102 @@ return {
 			}}
 		}}
 	}, {
-		interval = 740,
+		flag_delay = 800,
+		interval = 800,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			notification = "POWER_REINFORCEMENT",
 			spawns = {{
-				interval = 111,
+				interval = 120,
 				max_same = 0,
 				fixed_sub_path = 1,
 				creep = "enemy_human_woodcutter",
 				path = 1,
-				interval_next = 68,
+				interval_next = 160,
 				max = 2
 			}, {
-				interval = 74,
+				interval = 80,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 68,
+				interval_next = 160,
 				max = 3
 			}, {
-				interval = 46,
+				interval = 50,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 76,
+				interval_next = 180,
 				max = 4
 			}}
 		}}
 	}, {
-		interval = 833,
+		interval = 900,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			notification_second_level = "enemy_human_worker",
 			spawns = {{
-				interval = 28,
+				interval = 30,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 68,
+				interval_next = 160,
 				max = 3
 			}, {
-				interval = 111,
+				interval = 120,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 13,
+				interval_next = 30,
 				max = 3
 			}, {
-				interval = 46,
+				interval = 50,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_worker",
 				path = 3,
-				interval_next = 13,
+				interval_next = 30,
 				max = 3
 			}}
 		}}
 	}, {
-		interval = 555,
+		interval = 600,
 		waves = {{
 			delay = 0,
 			path_index = 1,
 			notification = "POWER_FIREBALL",
 			spawns = {{
-				interval = 14,
+				interval = 15,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 38,
+				interval_next = 90,
 				max = 4
 			}, {
-				interval = 83,
+				interval = 90,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 38,
+				interval_next = 90,
 				max = 8
 			}, {
-				interval = 56,
+				interval = 60,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_woodcutter",
 				path = 3,
-				interval_next = 25,
+				interval_next = 60,
 				max = 3
 			}, {
-				interval = 19,
+				interval = 20,
 				max_same = 0,
 				fixed_sub_path = 0,
 				creep = "enemy_human_worker",

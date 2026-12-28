@@ -1,4 +1,4 @@
-return {
+return require("kr1.generations.kr4.data.wave_timing"){
 	cash = 750,
 	groups = {{
 		interval = 0,

@@ -128,7 +128,6 @@ for _, cfg in ipairs({
 	{"stage16_archer", 1, 0.325},
 	{"big_berta", 8, 0.1, "idle", false, Z_OBJECTS},
 	{"big_berta_chickens", 3, 0.1, "idle", false, Z_OBJECTS},
-	{"veznan_teleporter", 1, 0.18, "spawn"},
 	{"fire_deco", 1, 0.1, "run"},
 	{"veznan_projectile", 1, 0.5, "run"},
 	{"veznan_projectile_hit", 1, 0.18, "run", true},
@@ -159,6 +158,13 @@ for _, cfg in ipairs({{"door", "run"}, {"tap", "anim"}, {"hit", "run"}}) do
 	s.name = cfg[2]
 	s.z = cfg[1] == "door" and Z_DECALS + 1 or Z_EFFECTS
 end
+
+tt = E:register_t("decal_kr4_017_veznan_teleporter", "decal_sequence")
+tt.render.sprites[1].prefix = "stage_kr4_017_veznan_teleporter"
+tt.render.sprites[1].name = "spawn"
+tt.render.sprites[1].anchor.y = 0.18
+tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
+tt.sequence.steps = {"spawn", "loopOut"}
 
 tt = E:get_template("decal_kr4_017_veznan")
 E:add_comps(tt, "ui", "user_selection")

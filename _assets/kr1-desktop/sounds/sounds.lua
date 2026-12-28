@@ -1,4 +1,10 @@
 return {
+	["kr4_bolt_release"] = {
+		files = {"kr4_bolt_release.ogg"},
+		gain = 0.65,
+		loop = false,
+		source_group = "SFX"
+	},
 	["kr4_frog_chaser_jump"] = {
 		files = {"kr4_frog_chaser_jump.ogg"},
 		gain = 0.65,
@@ -31,8 +37,9 @@ return {
 	},
 	["kr4_frog_infuser_crystalcharge-loop"] = {
 		files = {"kr4_frog_infuser_crystalcharge-loop.ogg"},
-		gain = 0.65,
-		loop = false,
+		gain = 0.3,
+		loop = true,
+		ref_counted = true,
 		source_group = "SFX"
 	},
 	["kr4_frog_infuser_crystal_blockedtower-loop-end"] = {
@@ -44,7 +51,8 @@ return {
 	["kr4_frog_infuser_crystal_blockedtower-loop"] = {
 		files = {"kr4_frog_infuser_crystal_blockedtower-loop.ogg"},
 		gain = 0.65,
-		loop = false,
+		loop = true,
+		ref_counted = true,
 		source_group = "SFX"
 	},
 	["kr4_frog_infuser_crystal_bolt-loopstart"] = {
@@ -67,73 +75,73 @@ return {
 	},
 	["kr4_level17_ambience_bubbles"] = {
 		files = {"kr4_level17_ambience_bubbles.ogg"},
-		gain = 0.65,
+		gain = 0.4,
 		loop = false,
 		source_group = "SFX"
 	},
 	["kr4_level17_ambience_crickets"] = {
 		files = {"kr4_level17_ambience_crickets.ogg"},
-		gain = 0.65,
+		gain = 0.4,
 		loop = false,
 		source_group = "SFX"
 	},
 	["kr4_level17_ambience_flies"] = {
 		files = {"kr4_level17_ambience_flies.ogg"},
-		gain = 0.65,
+		gain = 0.4,
 		loop = false,
 		source_group = "SFX"
 	},
 	["kr4_level17_ambience_frog_croaks"] = {
 		files = {"kr4_level17_ambience_frog_croaks.ogg"},
-		gain = 0.65,
+		gain = 0.4,
 		loop = false,
 		source_group = "SFX"
 	},
 	MusicBattlePrep_kr4_018 = {
 		files = {"Sapos_Exploracion.ogg"},
-		gain = 0.15,
+		gain = 0.3,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_018 = {
 		files = {"Sapos_Guerra.ogg"},
-		gain = 0.15,
+		gain = 0.4,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattlePrep_kr4_019 = {
 		files = {"Sapos_Exploracion_Variacion.ogg"},
-		gain = 0.15,
+		gain = 0.3,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_019 = {
 		files = {"Sapos_Guerra_Variacion.ogg"},
-		gain = 0.15,
+		gain = 0.4,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattlePrep_kr4_020 = {
 		files = {"Sapos_Exploracion.ogg"},
-		gain = 0.15,
+		gain = 0.3,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_020 = {
 		files = {"Sapos_Guerra.ogg"},
-		gain = 0.15,
+		gain = 0.4,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBossFight_kr4_020 = {
 		files = {"Sapos_Guerra_Variacion.ogg"},
-		gain = 0.15,
+		gain = 0.4,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"

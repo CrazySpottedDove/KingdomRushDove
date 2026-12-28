@@ -52522,20 +52522,22 @@ end
 
 function scripts.enemy_anurian.chaser(store, this)
 	local np = this.nav_path
-	if store.tick_ts < this.special_ts or #this.enemy.blockers > 0 or not P:is_node_valid(np.pi, np.ni) then
+	if store.tick_ts < this.special_ts or not this.enemy.can_do_magic or #this.enemy.blockers > 0 or not P:is_node_valid(np.pi, np.ni) or P:nodes_to_goal(np.pi, np.spi, np.ni) < 80 then
 		return false
 	end
 	this.special_ts = store.tick_ts + 0.25
-	local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 30, 260, F_AREA, F_FLYING)
-	if soldiers and #soldiers >= 2 then
+	local center = P:node_pos(np.pi, np.spi, np.ni + 15)
+	local soldiers = U.find_soldiers_in_range(store.soldiers, center, 0, 45, F_AREA, F_FLYING)
+	if soldiers then
 		for _, soldier in ipairs(soldiers) do
 			local node = P:nearest_nodes(soldier.pos.x, soldier.pos.y, {np.pi}, {np.spi}, true)[1]
-			if node and node[3] > np.ni and node[3] <= np.ni + 80 then
+			local nearby = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 60, F_AREA, F_FLYING)
+			if node and node[3] > np.ni and #nearby >= 2 then
 				local dest = P:node_pos(np.pi, np.spi, node[3])
 				local flip = dest.x < this.pos.x
 				this.special_ts = store.tick_ts + 5
 				U.y_animation_play_default(this, "jumpIn", flip, store.tick_ts)
-				if this.health.dead or this.unit.is_stunned or #this.enemy.blockers > 0 then
+				if this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic or #this.enemy.blockers > 0 then
 					return true
 				end
 				U.bans_add(this.vis, F_BLOCK)
@@ -52555,8 +52557,12 @@ function scripts.enemy_anurian.chaser(store, this)
 					this.pos.x, this.pos.y = dest.x, dest.y
 					U.set_destination(this, dest)
 					S:queue("kr4_frog_chaser_jump")
-					SU.insert_sprite(store, "fx_chaser_jump", this.pos)
-					for _, target in ipairs(U.find_soldiers_in_range(store.soldiers, this.pos, 0, 60, F_AREA, F_FLYING) or {}) do
+					SU.insert_sprite(store, "decal_chaser_crater", this.pos).tween.ts = store.tick_ts
+					SU.insert_sprite(store, "decal_chaser_wave", this.pos).tween.ts = store.tick_ts
+					local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 45, F_AREA, F_FLYING)
+					for i = 1, math.min(5, targets and #targets or 0) do
+						local target = targets[i]
+						SU.insert_sprite(store, "fx_chaser_jump", target.pos)
 						queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 60, this.id, target.id))
 					end
 					U.y_animation_play_default(this, "jumpOut", flip, store.tick_ts)
@@ -52569,7 +52575,8 @@ function scripts.enemy_anurian.chaser(store, this)
 end
 
 local function infuser_ray(store, this, target, animation, width, loop)
-	local pos = v(this.pos.x + (this.render.sprites[1].flip_x and -16 or 16), this.pos.y + 24)
+	local flip = this.render.sprites[1].flip_x
+	local pos = v(this.pos.x + (loop and (flip and 5 or -5) or (flip and 12 or -10)), this.pos.y + (loop and 46 or flip and 47 or 45))
 	local ray = SU.insert_sprite(store, loop and "decal" or "fx", pos)
 	local sprite = ray.render.sprites[1]
 	sprite.name = animation
@@ -52581,6 +52588,21 @@ local function infuser_ray(store, this, target, animation, width, loop)
 	return ray
 end
 
+function scripts.enemy_anurian.infuser_remove(this, store)
+	if this.charge_ray then
+		S:stop("kr4_frog_infuser_crystalcharge-loop")
+		S:queue("kr4_frog_infuser_crystalcharge-loop-end")
+		simulation:queue_remove_entity(this.charge_ray)
+		this.charge_ray = nil
+	end
+	if this.charging and not this.charging.charged then
+		this.charging.busy = false
+		U.animation_start_group(this.charging, "idle", nil, store.tick_ts, true, 1)
+	end
+	this.charging = nil
+	return true
+end
+
 function scripts.enemy_anurian.infuser(store, this)
 	if store.tick_ts < this.special_ts or not this.enemy.can_do_magic then
 		return false
@@ -52588,99 +52610,201 @@ function scripts.enemy_anurian.infuser(store, this)
 	this.special_ts = store.tick_ts + 0.25
 	for _, crystal in ipairs(store.level.crystals) do
 		if not crystal.busy and U.is_inside_ellipse(crystal.pos, this.pos, 150) then
+			this.special_ts = store.tick_ts + 5
 			crystal.busy = true
+			this.charging = crystal
 			local flip = crystal.pos.x < this.pos.x
-			U.y_animation_play_default(this, "gemChargeStart", flip, store.tick_ts)
-			U.animation_start_default(this, "gemChargeLoop", flip, store.tick_ts, true)
-			U.animation_start_group(crystal, "charging", nil, store.tick_ts, true, 1)
-			local ray = infuser_ray(store, this, v(crystal.pos.x, crystal.pos.y + 38), "infuser_gem_ray_flying", 86, true)
-			S:queue("kr4_frog_infuser_crystalcharge-loop-start")
-			S:queue("kr4_frog_infuser_crystalcharge-loop")
-			local interrupted = U.y_wait(store, 5, function()
-				return this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic
-			end)
-			S:queue("kr4_frog_infuser_crystalcharge-loop-end")
-			simulation:queue_remove_entity(ray)
-			if interrupted then
-				crystal.busy = false
-				U.animation_start_group(crystal, "idle", nil, store.tick_ts, true, 1)
-			else
-				crystal.charged = true
+			U.animation_start_default(this, "gemChargeStart", flip, store.tick_ts, false)
+			if not SU.y_enemy_animation_wait(this) and this.enemy.can_do_magic then
+				U.animation_start_default(this, "gemChargeLoop", flip, store.tick_ts, true)
+				U.animation_start_group(crystal, "charging", nil, store.tick_ts, true, 1)
+				this.charge_ray = infuser_ray(store, this, v(crystal.pos.x, crystal.pos.y + 38), "infuser_gem_ray_flying", 86, true)
+				S:queue("kr4_frog_infuser_crystalcharge-loop-start")
+				S:queue("kr4_frog_infuser_crystalcharge-loop")
+				crystal.charged = not U.y_wait(store, fts(60), function()
+					return this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic
+				end)
+			end
+			scripts.enemy_anurian.infuser_remove(this, store)
+			if crystal.charged then
+				SU.insert_sprite(store, "fx", v(crystal.pos.x, crystal.pos.y + 38)).render.sprites[1].name = "infuser_gem_ray_hit_run"
 				U.y_animation_play_default(this, "gemChargeEnd", flip, store.tick_ts)
 			end
-			this.special_ts = store.tick_ts + 10
 			return true
 		end
 	end
-	local targets = U.find_enemies_in_range(store, this.pos, 25, 150, F_MOD, 0, function(e)
-		return e.shield == 0 or e.template_name == "enemy_amphiptere"
+	local targets = U.find_enemies_in_range(store, this.pos, 0, 150, F_MOD, 0, function(e)
+		return e.shield == 0 and e.template_name == "enemy_warden"
 	end)
+	if not targets then
+		targets = U.find_enemies_in_range(store, this.pos, 15, 150, F_MOD, 0, function(e)
+			local np = e.nav_path
+			return e.template_name == "enemy_amphiptere" and P:nodes_to_goal(np.pi, np.spi, np.ni) >= 100 and not U.has_modifier(store, e, "mod_amphiptere_speed")
+		end)
+	end
 	if targets then
 		local target = targets[1]
+		local speed = target.template_name == "enemy_amphiptere"
 		this.special_ts = store.tick_ts + 5
 		U.animation_start_default(this, "cast", target.pos.x < this.pos.x, store.tick_ts, false)
-		U.y_wait_unconditional(store, 0.3)
-		if not this.health.dead and not this.unit.is_stunned and not target.health.dead then
-			infuser_ray(store, this, target.pos + target.unit.hit_offset, "infuser_cast_ray_flying", 110, false)
-			if target.template_name == "enemy_amphiptere" then
+		if SU.y_enemy_wait(store, this, 0.333) or not this.enemy.can_do_magic or target.health.dead then
+			return true
+		end
+		infuser_ray(store, this, target.pos + target.unit.hit_offset, "infuser_cast_ray_flying", 110, false)
+		if not SU.y_enemy_wait(store, this, speed and 0.067 or 0.133) and this.enemy.can_do_magic and store.entities[target.id] and not target.health.dead then
+			if speed and not U.has_modifier(store, target, "mod_amphiptere_speed") then
 				local mod = E:create_entity("mod_amphiptere_speed")
 				mod.modifier.target_id = target.id
+				mod.modifier.source_id = this.id
 				simulation:queue_insert_entity(mod)
-			elseif target.shield == 0 then
+			elseif not speed and target.shield == 0 then
 				target.shield = 200
 				local shield = SU.insert_sprite(store, "decal_warden_shield", target.pos)
 				shield.target = target
 				S:queue("kr4_frog_infuser_shield-complete")
 			end
 		end
-		U.y_animation_wait_default(this)
+		SU.y_enemy_animation_wait(this)
 		return true
 	end
 	return false
 end
 
-function scripts.enemy_anurian.channeler(store, this)
-	if store.tick_ts >= this.special_ts and this.enemy.can_do_magic then
-		this.special_ts = store.tick_ts + 1
-		for _, target in ipairs(U.find_enemies_in_range(store, this.pos, 0, 115.2, F_MOD, 0) or {}) do
-			if target.template_name == "enemy_bullywags_golem" then
-				local mod = E:create_entity("mod_anurian_armor")
-				mod.modifier.target_id = target.id
-				simulation:queue_insert_entity(mod)
-			elseif target.template_name == "enemy_bullywags_erudite" then
-				target.upgraded_until = store.tick_ts + 2
+function scripts.enemy_anurian.channeler(this, store)
+	local source = store.entities[this.aura.source_id]
+	while source and store.entities[source.id] and not source.pending_removal and not source.health.dead do
+		if source.enemy.can_do_magic then
+			local targets = U.find_enemies_in_range(store, source.pos, 0, this.aura.radius, F_MOD, 0, function(e)
+				return e.channel_duration
+			end)
+			for _, target in ipairs(targets or {}) do
+				if not target.upgrade then
+					local effect = SU.insert_sprite(store, "decal_anurian_upgrade", target.pos)
+					effect.target = target
+					target.upgrade = effect
+				end
+				target.upgrade.sources[source.id] = store.tick_ts + target.channel_duration
 			end
 		end
+		U.y_wait_unconditional(store, this.aura.cycle_time)
+	end
+	simulation:queue_remove_entity(this)
+end
+
+function scripts.enemy_anurian.upgrade(this, store)
+	local target = this.target
+	this.pos = target.pos
+	local armor = 0
+	local ground = this.render.sprites[2]
+	ground.scale = v(0.6, 0.6)
+	while store.entities[target.id] and not target.health.dead do
+		local count = 0
+		for id, expiry in pairs(this.sources) do
+			if store.tick_ts >= expiry then
+				this.sources[id] = nil
+			else
+				count = count + 1
+			end
+		end
+		if count == 0 then
+			break
+		end
+		if target.template_name == "enemy_bullywags_golem" then
+			local bonus = math.min(count, 4) * 0.25
+			if armor ~= bonus then
+				SU.armor_inc(target, bonus - armor)
+				armor = bonus
+			end
+		end
+		local elapsed = store.tick_ts - ground.ts
+		if elapsed < 0.3 then
+			local alpha = 255 * math.min(1, elapsed / 0.2)
+			this.render.sprites[1].alpha, ground.alpha = alpha, alpha
+		end
+		local scale = math.min(0.8, 0.6 + elapsed * 2 / 3)
+		ground.scale.x, ground.scale.y = scale, scale
+		U.y_wait_unconditional(store, 0.03)
+	end
+	if armor > 0 then
+		SU.armor_dec(target, armor)
+	end
+	target.upgrade = nil
+	local ts = store.tick_ts
+	while store.tick_ts - ts < 0.2 do
+		for _, sprite in ipairs(this.render.sprites) do
+			sprite.alpha = 255 * (1 - (store.tick_ts - ts) / 0.2)
+		end
+		coroutine.yield()
+	end
+	simulation:queue_remove_entity(this)
+end
+
+function scripts.enemy_anurian.orb(this, store)
+	local owner = this.owner
+	local sprite = this.render.sprites[1]
+	while not owner.health.dead and store.entities[owner.id] do
+		local prefix = owner.upgrade and "bullywags_erudite_bolt_upgraded" or "bullywags_erudite_bolt"
+		if sprite.prefix ~= prefix then
+			sprite.prefix = prefix
+			U.animation_start_default(this, "in", nil, store.tick_ts, false)
+		elseif sprite.name == "in" and U.animation_finished_default(this) then
+			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		end
+		this.pos.x = owner.pos.x + this.offset.x
+		this.pos.y = owner.pos.y + this.offset.y + 2 * math.sin(store.tick_ts * 3 + this.offset.x)
+		coroutine.yield()
+	end
+	simulation:queue_remove_entity(this)
+end
+
+function scripts.enemy_anurian.erudite(store, this)
+	if store.tick_ts < this.special_ts or #this.stored == 3 or not this.enemy.can_do_magic or #this.enemy.blockers > 0 then
+		return false
+	end
+	local attack = this.ranged.attacks[1]
+	if store.tick_ts - attack.ts < attack.cooldown * this.unit.cooldown_factor then
+		return false
+	end
+	local target = U.find_nearest_soldier(store.soldiers, this.pos, attack.min_range, attack.max_range, attack.vis_flags, attack.vis_bans)
+	if not target then
+		local orb = SU.insert_sprite(store, "decal_erudite_orb", this.pos)
+		orb.owner = this
+		orb.offset = #this.stored == 0 and v(0, 45) or v(#this.stored == 1 and -15 or 15, 37)
+		this.stored[#this.stored + 1] = orb
+		this.special_ts = store.tick_ts + attack.cooldown * this.unit.cooldown_factor
 	end
 	return false
 end
 
-function scripts.enemy_anurian.erudite(store, this)
+function scripts.enemy_anurian.volley(store, this)
 	local attack = this.ranged.attacks[1]
-	local upgraded = this.upgraded_until > store.tick_ts
-	attack.bullet = upgraded and "enemy_bullywags_erudite_upgrade_bolt" or "enemy_bullywags_erudite_bolt"
-	if this.enemy.can_do_magic and store.tick_ts >= this.special_ts then
-		local target = U.find_nearest_soldier(store.soldiers, this.pos, 25, 125, F_RANGED, F_FLYING)
-		if target and #this.stored > 0 then
-			local orb = table.remove(this.stored)
+	attack.hold_advance = true
+	attack.bullet = this.upgrade and "enemy_bullywags_erudite_upgrade_bolt" or "enemy_bullywags_erudite_bolt"
+	if #this.stored == 0 or store.tick_ts - attack.ts < attack.cooldown * this.unit.cooldown_factor then
+		return false
+	end
+	local target = U.find_nearest_soldier(store.soldiers, this.pos, attack.min_range, attack.max_range, attack.vis_flags, attack.vis_bans)
+	if target then
+		attack.ts = store.tick_ts
+		U.animation_start_default(this, attack.animation, target.pos.x < this.pos.x, store.tick_ts, false)
+		if SU.y_enemy_wait(store, this, attack.shoot_time) or not this.enemy.can_do_magic or target.health.dead then
+			return true
+		end
+		for _, orb in ipairs(this.stored) do
 			local bolt = E:create_entity(attack.bullet)
 			bolt.pos = V.vclone(orb.pos)
 			bolt.bullet.from = V.vclone(orb.pos)
-			bolt.bullet.to = V.vclone(target.pos)
+			bolt.bullet.to = target.pos + target.unit.hit_offset
 			bolt.bullet.source_id, bolt.bullet.target_id = this.id, target.id
+			bolt.bullet.damage_factor = this.unit.damage_factor
 			simulation:queue_remove_entity(orb)
 			simulation:queue_insert_entity(bolt)
-			this.special_ts = store.tick_ts + 0.2
-		elseif not target and #this.stored < 3 then
-			local orb = SU.insert_sprite(store, "decal", this.pos)
-			orb.render.sprites[1].name = upgraded and "bullywags_erudite_bolt_upgraded_idle" or "bullywags_erudite_bolt_idle"
-			this.stored[#this.stored + 1] = orb
-			this.special_ts = store.tick_ts + 2
 		end
-	end
-	for i, orb in ipairs(this.stored) do
-		orb.pos.x = this.pos.x + (i == 1 and 0 or i == 2 and -20 or 20)
-		orb.pos.y = this.pos.y + (i == 1 and 50 or 47)
+		this.stored = {}
+		if SU.y_enemy_animation_wait(this) then
+			return true
+		end
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 	end
 	return false
 end
@@ -52691,25 +52815,21 @@ function scripts.enemy_anurian.update(this, store)
 		if this.unit.is_stunned then
 			SU.y_enemy_stun(store, this)
 		else
-			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, this.special, this.special)
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, this.special, this.special, this.special_ranged)
+			if this.special_ranged then
+				this.ranged.attacks[1].hold_advance = false
+			end
 			coroutine.yield()
 		end
 	end
 	if this.template_name == "enemy_bullywags_golem" then
-		SU.insert_sprite(store, "fx_demolisher_hit", this.pos)
+		U.y_wait_unconditional(store, 0.1)
 		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 60, 0, 0)
 		for i = 1, math.min(5, targets and #targets or 0) do
 			queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 300, this.id, targets[i].id))
 		end
 	end
 	SU.y_enemy_death(store, this)
-end
-
-function scripts.enemy_anurian.remove(this, store)
-	for _, orb in ipairs(this.stored) do
-		simulation:queue_remove_entity(orb)
-	end
-	return true
 end
 
 return scripts

@@ -1,45 +1,45 @@
-return {
+return require("kr1.generations.kr4.data.wave_timing"){
 	cash = 1400,
 	groups = {
 		{
-			interval = 740,
+			interval = 800,
 			waves = {{
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 153,
+					interval_next = 220,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
@@ -50,44 +50,44 @@ return {
 			}}
 		},
 		{
-			interval = 879,
+			interval = 950,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 4
 				}, {
-					interval = 102,
+					interval = 110,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 3
 				}, {
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
@@ -98,17 +98,17 @@ return {
 			}}
 		},
 		{
-			interval = 648,
+			interval = 700,
 			waves = {{
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 2
 				}, {
 					interval = 0,
@@ -116,15 +116,15 @@ return {
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 4
 				}, {
 					interval = 0,
@@ -136,15 +136,15 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 502,
+				delay = 720,
 				path_index = 4,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 2
 				}, {
 					interval = 0,
@@ -152,15 +152,15 @@ return {
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 251,
+					interval_next = 360,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 3
 				}, {
 					interval = 0,
@@ -174,7 +174,7 @@ return {
 			}}
 		},
 		{
-			interval = 740,
+			interval = 800,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -184,15 +184,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 1,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 272,
+					interval_next = 390,
 					max = 3
 				}, {
 					interval = 0,
@@ -200,15 +200,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 1,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 209,
+					interval_next = 300,
 					max = 4
 				}, {
 					interval = 0,
@@ -216,94 +216,94 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 1,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 84,
+					interval_next = 120,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 125,
+					interval_next = 180,
 					max = 3
 				}}
 			}, {
-				delay = 139,
+				delay = 200,
 				path_index = 1,
 				spawns = {{
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 4
 				}, {
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 4
 				}}
 			}}
 		},
 		{
-			interval = 833,
+			interval = 900,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 4
 				}, {
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 4
 				}, {
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
@@ -312,26 +312,26 @@ return {
 					max = 3
 				}}
 			}, {
-				delay = 418,
+				delay = 600,
 				path_index = 3,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 21,
+					interval_next = 30,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 195,
+					interval_next = 280,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
@@ -342,52 +342,52 @@ return {
 			}}
 		},
 		{
-			interval = 925,
+			interval = 1000,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 2
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
@@ -396,26 +396,26 @@ return {
 					max = 4
 				}}
 			}, {
-				delay = 209,
+				delay = 300,
 				path_index = 3,
 				spawns = {{
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 3
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 251,
+					interval_next = 360,
 					max = 3
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
@@ -426,7 +426,7 @@ return {
 			}}
 		},
 		{
-			interval = 879,
+			interval = 950,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -437,7 +437,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -455,7 +455,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -464,7 +464,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -482,7 +482,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -491,7 +491,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 418,
+						interval_next = 600,
 						max = 1
 					},
 					{
@@ -500,7 +500,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -518,7 +518,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -527,7 +527,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -545,7 +545,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -559,42 +559,42 @@ return {
 					}
 				}
 			}, {
-				delay = 313,
+				delay = 450,
 				path_index = 4,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 65,
+					interval = 70,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 111,
+					interval = 120,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 21,
+					interval_next = 30,
 					max = 5
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
@@ -605,52 +605,52 @@ return {
 			}}
 		},
 		{
-			interval = 740,
+			interval = 800,
 			waves = {{
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 6
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 12
 				}}
 			}, {
-				delay = 209,
+				delay = 300,
 				path_index = 3,
 				spawns = {{
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 6
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 12
 				}}
 			}, {
-				delay = 84,
+				delay = 120,
 				path_index = 1,
 				spawns = {{
-					interval = 148,
+					interval = 160,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
@@ -659,10 +659,10 @@ return {
 					max = 3
 				}}
 			}, {
-				delay = 293,
+				delay = 420,
 				path_index = 2,
 				spawns = {{
-					interval = 148,
+					interval = 160,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
@@ -673,33 +673,33 @@ return {
 			}}
 		},
 		{
-			interval = 888,
+			interval = 960,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 148,
+					interval = 160,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 1,
-					interval_next = 84,
+					interval_next = 120,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 251,
+					interval_next = 360,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 42,
+					interval_next = 60,
 					max = 5
 				}, {
 					interval = 0,
@@ -707,15 +707,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 1,
-					interval_next = 125,
+					interval_next = 180,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_footman",
 					path = 1,
-					interval_next = 42,
+					interval_next = 60,
 					max = 5
 				}, {
 					interval = 0,
@@ -723,7 +723,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 2,
-					interval_next = 31,
+					interval_next = 45,
 					max = 1
 				}, {
 					interval = 0,
@@ -731,11 +731,11 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 31,
+					interval_next = 45,
 					max = 1
 				}}
 			}, {
-				delay = 251,
+				delay = 360,
 				path_index = 3,
 				spawns = {
 					{
@@ -744,7 +744,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -762,7 +762,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -771,7 +771,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 334,
+						interval_next = 480,
 						max = 1
 					},
 					{
@@ -780,7 +780,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -798,7 +798,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -807,7 +807,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -825,7 +825,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -841,7 +841,7 @@ return {
 			}}
 		},
 		{
-			interval = 888,
+			interval = 960,
 			waves = {{
 				delay = 0,
 				path_index = 2,
@@ -851,15 +851,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 1,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_guardian_eagle",
 					path = 1,
-					interval_next = 209,
+					interval_next = 300,
 					max = 3
 				}, {
 					interval = 0,
@@ -867,7 +867,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 2,
-					interval_next = 42,
+					interval_next = 60,
 					max = 1
 				}, {
 					interval = 0,
@@ -875,15 +875,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 1
 				}, {
-					interval = 42,
+					interval = 45,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_guardian_eagle",
 					path = 1,
-					interval_next = 167,
+					interval_next = 240,
 					max = 4
 				}, {
 					interval = 0,
@@ -891,7 +891,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 2,
-					interval_next = 42,
+					interval_next = 60,
 					max = 1
 				}, {
 					interval = 0,
@@ -899,10 +899,10 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 1,
 					creep = "enemy_guardian_eagle",
@@ -911,7 +911,7 @@ return {
 					max = 5
 				}}
 			}, {
-				delay = 139,
+				delay = 200,
 				path_index = 1,
 				spawns = {{
 					interval = 0,
@@ -919,7 +919,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 1,
-					interval_next = 209,
+					interval_next = 300,
 					max = 1
 				}, {
 					interval = 0,
@@ -927,18 +927,18 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 1,
-					interval_next = 167,
+					interval_next = 240,
 					max = 1
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 2
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
@@ -947,53 +947,53 @@ return {
 					max = 2
 				}}
 			}, {
-				delay = 139,
+				delay = 200,
 				path_index = 3,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 5
 				}}
 			}}
 		},
 		{
-			interval = 740,
+			interval = 800,
 			waves = {{
 				delay = 0,
 				path_index = 1,
@@ -1004,7 +1004,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_banner_bearer",
 						path = 1,
-						interval_next = 84,
+						interval_next = 120,
 						max = 1
 					},
 					{
@@ -1031,7 +1031,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -1040,7 +1040,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -1058,7 +1058,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -1067,7 +1067,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 418,
+						interval_next = 600,
 						max = 1
 					},
 					{
@@ -1085,7 +1085,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_banner_bearer",
 						path = 3,
-						interval_next = 63,
+						interval_next = 90,
 						max = 1
 					},
 					{
@@ -1112,7 +1112,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -1121,7 +1121,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_devoted_priest",
 						path = 1,
-						interval_next = 28,
+						interval_next = 40,
 						max = 1
 					},
 					{
@@ -1139,7 +1139,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 14,
+						interval_next = 20,
 						max = 1
 					},
 					{
@@ -1153,50 +1153,50 @@ return {
 					}
 				}
 			}, {
-				delay = 313,
+				delay = 450,
 				path_index = 3,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 222,
+					interval = 240,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 21,
+					interval_next = 30,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
@@ -1204,7 +1204,7 @@ return {
 					interval_next = 0,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
@@ -1215,159 +1215,159 @@ return {
 			}}
 		},
 		{
-			interval = 740,
+			interval = 800,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 348,
+					interval_next = 500,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 5
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 3
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 5
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 6
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 84,
+					interval_next = 120,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 9
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 6
 				}}
 			}}
 		},
 		{
-			interval = 786,
+			interval = 850,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {
 					{
-						interval = 28,
+						interval = 30,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_banner_bearer",
 						path = 3,
-						interval_next = 42,
+						interval_next = 60,
 						max = 2
 					},
 					{
-						interval = 28,
+						interval = 30,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_footman",
 						path = 3,
-						interval_next = 313,
+						interval_next = 450,
 						max = 6
 					},
 					{
@@ -1394,7 +1394,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 17,
+						interval_next = 25,
 						max = 1
 					},
 					{
@@ -1421,7 +1421,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 174,
+						interval_next = 250,
 						max = 1
 					},
 					{
@@ -1448,16 +1448,16 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_banner_bearer",
 						path = 1,
-						interval_next = 125,
+						interval_next = 180,
 						max = 1
 					},
 					{
-						interval = 28,
+						interval = 30,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_footman",
 						path = 3,
-						interval_next = 313,
+						interval_next = 450,
 						max = 6
 					},
 					{
@@ -1484,30 +1484,30 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_banner_bearer",
 						path = 1,
-						interval_next = 125,
+						interval_next = 180,
 						max = 1
 					},
 					{
-						interval = 28,
+						interval = 30,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_footman",
 						path = 3,
-						interval_next = 63,
+						interval_next = 90,
 						max = 6
 					},
 					{
-						interval = 28,
+						interval = 30,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_footman",
 						path = 3,
-						interval_next = 63,
+						interval_next = 90,
 						max = 6
 					}
 				}
 			}, {
-				delay = 348,
+				delay = 500,
 				path_index = 4,
 				spawns = {
 					{
@@ -1534,7 +1534,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1561,16 +1561,16 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 42,
+						interval_next = 60,
 						max = 1
 					},
 					{
-						interval = 23,
+						interval = 25,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_hunting_dog",
 						path = 3,
-						interval_next = 279,
+						interval_next = 400,
 						max = 4
 					},
 					{
@@ -1597,7 +1597,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1624,20 +1624,20 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 63,
+						interval_next = 90,
 						max = 1
 					},
 					{
-						interval = 56,
+						interval = 60,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_banner_bearer",
 						path = 3,
-						interval_next = 42,
+						interval_next = 60,
 						max = 4
 					},
 					{
-						interval = 23,
+						interval = 25,
 						max_same = 0,
 						fixed_sub_path = 0,
 						creep = "enemy_hunting_dog",
@@ -1649,7 +1649,7 @@ return {
 			}}
 		},
 		{
-			interval = 555,
+			interval = 600,
 			waves = {{
 				delay = 0,
 				path_index = 3,
@@ -1669,7 +1669,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1687,7 +1687,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1705,7 +1705,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1723,7 +1723,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1732,7 +1732,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 293,
+						interval_next = 420,
 						max = 1
 					},
 					{
@@ -1750,7 +1750,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1768,7 +1768,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1786,7 +1786,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1804,7 +1804,7 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 3,
-						interval_next = 21,
+						interval_next = 30,
 						max = 1
 					},
 					{
@@ -1813,44 +1813,44 @@ return {
 						fixed_sub_path = 1,
 						creep = "enemy_elite_footman",
 						path = 1,
-						interval_next = 209,
+						interval_next = 300,
 						max = 1
 					}
 				}
 			}, {
-				delay = 139,
+				delay = 200,
 				path_index = 2,
 				spawns = {{
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 4
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 4
 				}, {
-					interval = 83,
+					interval = 90,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 272,
+					interval_next = 390,
 					max = 2
 				}, {
-					interval = 56,
+					interval = 60,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 6
 				}, {
 					interval = 0,
@@ -1872,25 +1872,25 @@ return {
 			}}
 		},
 		{
-			interval = 555,
+			interval = 600,
 			waves = {{
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elven_warrior",
 					path = 3,
-					interval_next = 125,
+					interval_next = 180,
 					max = 3
 				}, {
 					interval = 0,
@@ -1898,7 +1898,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 2,
-					interval_next = 21,
+					interval_next = 30,
 					max = 1
 				}, {
 					interval = 0,
@@ -1906,7 +1906,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 1
 				}, {
 					interval = 0,
@@ -1914,7 +1914,7 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_griffin_bombardier",
 					path = 3,
-					interval_next = 209,
+					interval_next = 300,
 					max = 1
 				}}
 			}, {
@@ -1934,15 +1934,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 25,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 244,
+					interval_next = 350,
 					max = 8
 				}, {
 					interval = 0,
@@ -1958,15 +1958,15 @@ return {
 					fixed_sub_path = 1,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 1
 				}, {
-					interval = 23,
+					interval = 25,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_footman",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 8
 				}, {
 					interval = 0,
@@ -1986,83 +1986,83 @@ return {
 					max = 1
 				}}
 			}, {
-				delay = 209,
+				delay = 300,
 				path_index = 3,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 4
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 2
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_elite_footman",
 					path = 3,
-					interval_next = 63,
+					interval_next = 90,
 					max = 6
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_banner_bearer",
 					path = 3,
-					interval_next = 167,
+					interval_next = 240,
 					max = 4
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 6
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 42,
+					interval_next = 60,
 					max = 6
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 3
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_hunting_dog",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 8
 				}, {
-					interval = 28,
+					interval = 30,
 					max_same = 0,
 					fixed_sub_path = 0,
 					creep = "enemy_guardian_eagle",
 					path = 3,
-					interval_next = 146,
+					interval_next = 210,
 					max = 5
 				}}
 			}}

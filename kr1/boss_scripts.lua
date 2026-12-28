@@ -16088,15 +16088,24 @@ function scripts.enemy_boss_anurian.update(this, store)
 		if not move or np.ni < move[1] then
 			return false
 		end
-		step = step + 1
 		SU.insert_sprite(store, "fx_kr4_020_teleport", this.pos)
-		U.y_wait_unconditional(store, 0.5)
+		if SU.y_enemy_wait(store, this, 0.5) then
+			return true
+		end
+		step = step + 1
+		U.unblock_all(store, this)
+		U.bans_add(this.vis, F_BLOCK)
+		U.sprites_hide(this, nil, nil, true)
+		this.health_bar.hidden = true
 		np.pi, np.ni = move[2], move[3]
 		local pos = P:node_pos(np.pi, np.spi, np.ni)
 		this.pos.x, this.pos.y = pos.x, pos.y
 		U.set_destination(this, pos)
 		SU.insert_sprite(store, "fx_kr4_020_teleport_back", this.pos)
-		U.y_wait_unconditional(store, 0.5)
+		SU.y_enemy_wait(store, this, 0.5)
+		U.bans_remove(this.vis, F_BLOCK)
+		U.sprites_show(this, nil, nil, true)
+		this.health_bar.hidden = false
 		return true
 	end
 	while not this.health.dead do

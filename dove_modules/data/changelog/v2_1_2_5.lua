@@ -89,5 +89,10 @@ return {
 		date = "2026-12-28",
 		author = "CrazySpottedDove",
 		message = "feat: 制作蛙人支线第一关"
+	},
+	{
+		date = "2026-12-28",
+		author = "CrazySpottedDove",
+		message = "feat: 完成阿努瑞支线，并修正出怪节奏错误"
 	}
 }
