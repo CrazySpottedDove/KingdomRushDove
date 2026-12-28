@@ -15,4 +15,8 @@ return {{
 	date = "2026-12-28",
 	author = "CrazySpottedDove",
 	message = "fix: 调整一键建塔菜单和英雄菜单的层级和翻页按钮位置"
+}, {
+	date = "2026-12-28",
+	author = "CrazySpottedDove",
+	message = "fix: 修复17关弓箭手射出的箭矢方向反了的问题"
 }}
