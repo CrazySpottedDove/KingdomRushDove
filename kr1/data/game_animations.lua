@@ -4,6 +4,11 @@ return {
 		prefix = "amphiptere",
 		to = 129
 	},
+	amphiptere_idle = {
+		from = 1,
+		prefix = "amphiptere",
+		to = 14
+	},
 	amphiptere_raise = {
 		from = 1,
 		prefix = "amphiptere",
