@@ -11,4 +11,8 @@ return {{
 	date = "2026-12-28",
 	author = "CrazySpottedDove",
 	message = "feat: 下调矮人枪手敌人的音效强度；减少冰原狼攻击的音效触发频次"
+}, {
+	date = "2026-12-28",
+	author = "CrazySpottedDove",
+	message = "fix: 调整一键建塔菜单和英雄菜单的层级和翻页按钮位置"
 }}

@@ -562,20 +562,6 @@ function game_gui:init(w, h, game)
 	layer_gui_game:add_child(meleerange)
 	layer_gui_game:add_child(rangedrange)
 
-	if configer.ui_settings().tower_menu_enabled then
-		local criketmenu = CriketMenu:new()
-		criketmenu.hidden = true
-		layer_gui_game:add_child(criketmenu)
-		self.criketmenu = criketmenu
-	end
-
-	if configer.ui_settings().hero_menu_enabled then
-		local heromenu = HeroMenu:new()
-		heromenu.hidden = true
-		layer_gui_game:add_child(heromenu)
-		self.heromenu = heromenu
-	end
-
 	layer_gui_game:add_child(incoming_tooltip)
 	layer_gui_game:add_child(boss_health_bar)
 	layer_gui_game:add_child(speed_state_indicator)
@@ -585,6 +571,21 @@ function game_gui:init(w, h, game)
 	layer_gui_hud:add_child(hud_noti_queue)
 	layer_gui_hud:add_child(hud_bottom)
 	layer_gui_hud:add_child(towermenu)
+
+	if configer.ui_settings().tower_menu_enabled then
+		local criketmenu = CriketMenu:new()
+		criketmenu.hidden = true
+		layer_gui_hud:add_child(criketmenu)
+		self.criketmenu = criketmenu
+	end
+
+	if configer.ui_settings().hero_menu_enabled then
+		local heromenu = HeroMenu:new()
+		heromenu.hidden = true
+		layer_gui_hud:add_child(heromenu)
+		self.heromenu = heromenu
+	end
+
 	layer_gui_hud:add_child(towertooltip)
 	layer_gui_hud:add_child(mouse_pointer)
 
@@ -7678,8 +7679,7 @@ end
 
 CriketMenu = class("CriketMenu", KVirtualView)
 
-local function add_page_button(self, grid_config, image, page_pos, amount)
-	local size = grid_config.page_button_size
+local function add_page_button(self, size, image, page_pos, amount)
 	local holder = KView:new(V.vclone(size))
 
 	holder.pos = v(page_pos.x - size.x * 0.5, page_pos.y - size.y * 0.5)
@@ -7729,34 +7729,40 @@ local function layout_quick_menu(self, buttons)
 	local step = 55 + 8
 	local cell = buttons[1].size
 	local cols = math.max(1, math.floor((width - grid.page_button_size.x - cell.x) / step) + 1)
-	local left = (width - (cols - 1) * step - cell.x) * 0.5
-	local content_height = (math.ceil(#buttons / cols) - 1) * step + cell.y
+	local rows = math.max(1, math.floor((height - cell.y) / step) + 1)
+	local paged = #buttons > cols * rows
+	if paged then
+		cols = math.max(1, math.floor((width - grid.page_button_size.x * 2 - cell.x) / step) + 1)
+	end
+	local list_width = (cols - 1) * step + cell.x
+	local left = (width - list_width) * 0.5
 	local container = self
 	self.grid_list = nil
 	self.grid_prev_button = nil
 	self.grid_next_button = nil
 
-	if content_height > height then
-		local size = grid.page_button_size
-		local rows = math.max(1, math.floor((height - size.y - cell.y) / step) + 1)
+	if paged then
+		local content_height = (math.ceil(#buttons / cols) - 1) * step + cell.y
 		local page = rows * step
-		local list = KScrollList:new(v(width, page - step + cell.y))
-		list.pos = v(0, top)
+		local list = KScrollList:new(v(list_width, page - step + cell.y))
+		list.pos = v(left, top)
 		list.scroller_hidden = true
 		list.scroll_amount = step
 		list.drag_scroll_threshold = game_gui.window.drag_threshold
 		self:add_child(list)
 		self.grid_list = list
 
-		container = KView:new(v(width, content_height))
+		container = KView:new(v(list_width, content_height))
 		container.propagate_on_down = true
 		container.propagate_on_up = true
 		list:add_row(container)
 
-		local y = top + list.size.y + size.y * 0.5
-		self.grid_prev_button = add_page_button(self, grid, grid.page_prev_image, v(left + size.x * 0.5, y), page)
-		self.grid_next_button = add_page_button(self, grid, grid.page_next_image, v(width - left - size.x * 0.5, y), -page)
+		local size = v(left, list.size.y)
+		local y = top + size.y * 0.5
+		self.grid_prev_button = add_page_button(self, size, grid.page_prev_image, v(left * 0.5, y), page)
+		self.grid_next_button = add_page_button(self, size, grid.page_next_image, v(width - left * 0.5, y), -page)
 		update_grid_page_buttons(self)
+		left = 0
 		top = 0
 	end
 
@@ -8331,8 +8337,8 @@ function TowerMenu:show(tower_menu)
 		list:add_row(KView:new(v(grid_config.view_size.x, grid_config.view_bottom_padding)))
 
 		local page = grid_config.rows * grid_config.y_unit
-		self.grid_prev_button = add_page_button(self, grid_config, grid_config.page_prev_image, grid_config.page_prev_pos, page)
-		self.grid_next_button = add_page_button(self, grid_config, grid_config.page_next_image, grid_config.page_next_pos, -page)
+		self.grid_prev_button = add_page_button(self, grid_config.page_button_size, grid_config.page_prev_image, grid_config.page_prev_pos, page)
+		self.grid_next_button = add_page_button(self, grid_config.page_button_size, grid_config.page_next_image, grid_config.page_next_pos, -page)
 	end
 
 	if self.tweeners then
