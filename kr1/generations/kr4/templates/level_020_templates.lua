@@ -30,7 +30,9 @@ tt.delayed_play.play_animation = "stage_kr4_020_stage_19_pool_party_goblin_3_run
 
 tt = E:register_t("decal_kr4_020_polyx", "decal")
 tt.render.sprites = table.deepclone(E:get_template("enemy_boss_anurian").render.sprites)
-tt.render.sprites[1].z = Z_OBJECTS
+tt.render.sprites[1].z = Z_DECALS + 1
+tt.render.sprites[2].z = Z_DECALS + 2
+tt.render.sprites[3].z = Z_DECALS + 2
 E:add_comps(tt, "taunts")
 tt.taunts.duration = 2.5
 tt.taunts.shoutbox = {
@@ -52,7 +54,7 @@ tt = E:register_t("decal_kr4_020_water", "decal")
 tt.render.sprites[1].name = "anurian_boss_water_run"
 tt.render.sprites[1].anchor.y = 0
 tt.render.sprites[1].scale = V.v(0.8, 0.8)
-tt.render.sprites[1].z = Z_OBJECTS + 1
+tt.render.sprites[1].z = Z_DECALS + 3
 
 for _, name in ipairs({"teleport", "teleport_back"}) do
 	tt = E:register_t("fx_kr4_020_" .. name, "fx")
