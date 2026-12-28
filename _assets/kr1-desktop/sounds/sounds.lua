@@ -719,6 +719,7 @@ return {
 		files = {"kr4_barbarians_glacial_wolf_attack_1.ogg", "kr4_barbarians_glacial_wolf_attack_2.ogg"},
 		gain = 0.65,
 		loop = false,
+		ignore = 0.5,
 		source_group = "SFX"
 	},
 	barbarians_ice_witch_summon = {
@@ -1120,7 +1121,7 @@ return {
 	},
 	dwarves_tinbeard_gunman_shootgun = {
 		files = {"kr4_dwarves_tinbeard_gunman_shootgun.ogg"},
-		gain = 1,
+		gain = 0.5,
 		loop = false,
 		source_group = "BULLETS"
 	},
