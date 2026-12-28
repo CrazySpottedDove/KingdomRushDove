@@ -1,1 +1,1 @@
-return {{date="2026-12-28",author="CrazySpottedDove",message="feat: version->2.1.2.6"}}
+return {{date="2026-12-28",author="CrazySpottedDove",message="feat: version->2.1.2.6"},{date="2026-12-28",author="CrazySpottedDove",message="fix: 修正骑士楷模的图鉴头像和详情图"}}
