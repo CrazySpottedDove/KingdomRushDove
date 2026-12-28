@@ -206,7 +206,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
 }
 
 return {
@@ -7552,7 +7552,7 @@ return {
 	TOWER_DEEP_DEVILS_AMPH_NAME_1 = "Chosen of the Sea",
 	TOWER_DEEP_DEVILS_AMPH_NOTE = "Gains the enchantment: Sea's Favor.",
 	TOWER_DEEP_DEVILS_DESCRIPTION = "A blue storm surges up from the deep sea, sweeping enemies aside with powerful magic. Skilled murloc hunters hurl spears and nets, leaving enemies nowhere to move.",
-	TOWER_DEEP_DEVILS_EXTRA = "The warriors cast their nets and the mage calls down lightning. Since when does the catch of the day wear armor?",
+	TOWER_DEEP_DEVILS_EXTRA = "A blue storm surges up from the deep sea, sweeping enemies aside with powerful magic. Skilled murloc hunters hurl spears and nets, leaving enemies nowhere to move.",
 	TOWER_DEEP_DEVILS_NAME = "Deep Devils Reef",
 	TOWER_DEEP_DEVILS_NET_DESCRIPTION_1 = DYN.TOWER_DEEP_DEVILS_NET_DESCRIPTION_1,
 	TOWER_DEEP_DEVILS_NET_DESCRIPTION_2 = DYN.TOWER_DEEP_DEVILS_NET_DESCRIPTION_1,

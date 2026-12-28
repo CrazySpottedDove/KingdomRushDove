@@ -84,5 +84,10 @@ return {
 		date = "2026-12-28",
 		author = "CrazySpottedDove",
 		message = "使用文件线程异步处理文件解压、删除操作，并添加动画，避免阻塞游戏导致视觉上卡死"
+	},
+	{
+		date = "2026-12-28",
+		author = "CrazySpottedDove",
+		message = "feat: 制作蛙人支线第一关"
 	}
 }

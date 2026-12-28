@@ -379,7 +379,7 @@ function level:update(store)
 	local function alive(_, guard)
 		return not guard.health.dead
 	end
-	while demon.health.hp > 0 and (#guards < 3 or table.find(guards, alive)) do
+	while demon.health.hp > 0 and demon.node > demon.goal_node and (#guards < 3 or table.find(guards, alive)) do
 		if store.tick_ts >= next_power and not tap then
 			S:queue("stage_kr4_017_veznan_spell_ready")
 			tap = SU.insert_sprite(store, "decal_kr4_017_tap", v(mage.pos.x + 14, mage.pos.y + 23))
@@ -447,9 +447,6 @@ function level:update(store)
 			while not interrupted() and (store.tick_ts - started < attack.cooldown or not U.animation_finished_default(demon)) do
 				coroutine.yield()
 			end
-		elseif demon.node <= 33 then
-			U.animation_start_default(demon, "idle", true, store.tick_ts, true)
-			coroutine.yield()
 		else
 			local dest = P:node_pos(1, 1, demon.node - 1)
 			U.animation_start_default(demon, "walk", true, store.tick_ts, true)
@@ -482,6 +479,11 @@ function level:update(store)
 		return
 	end
 	store.force_next_wave = true
+	for _, guard in ipairs(guards) do
+		if not guard.health.dead then
+			simulation:queue_remove_entity(guard)
+		end
+	end
 	LU.kill_all_enemies(store, true)
 	signal.emit("hide-gui")
 	signal.emit("start-cinematic")
@@ -497,7 +499,7 @@ function level:update(store)
 	U.y_animation_play_default(self.door, "close", nil, store.tick_ts)
 	U.animation_start_default(self.door, "idle_closed", nil, store.tick_ts, true)
 	say(store, mage, "FINAL_END_TAUNT_1", 2.5)
-	while demon.node > 33 do
+	while demon.node > demon.goal_node do
 		coroutine.yield()
 	end
 	local started = store.tick_ts
