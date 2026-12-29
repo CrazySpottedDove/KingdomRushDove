@@ -53180,4 +53180,205 @@ function scripts.enemy_anurian.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.enemy_kr4_sandstorm = {}
+
+function scripts.enemy_kr4_sandstorm.update(this, store)
+	local name = this.template_name
+	local sprite = this.render.sprites[1]
+	local np = this.nav_path
+	local elephant = name == "enemy_war_elephant" or name == "enemy_elephant_lancer"
+	local next_check, next_action, next_block, stomp = 0, 0, 0, 0
+	local dodge_node = 20
+	local targets, action, delay
+	if this.ambush then
+		S:queue("kr4_enemies_sandstorm_nomad_spawn")
+		U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	elseif name == "enemy_djini" then
+		if not this.from_lamp then
+			S:queue("kr4_enemies_sandstorm_dijinni_spawn")
+		end
+		U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	end
+	local function ready()
+		local ts = store.tick_ts
+		if ts < next_check or this.health.dead or not P:is_node_valid(np.pi, np.ni) then
+			return false
+		end
+		next_check = ts + 0.15
+		if elephant then
+			for i = 3, #this.render.sprites do
+				local rider = this.render.sprites[i]
+				rider.flip_x = sprite.flip_x
+				rider.offset.x = math.abs(rider.offset.x) * (sprite.flip_x and 1 or -1)
+			end
+			if ts >= stomp then
+				stomp = ts + 0.2
+				for _, unit in ipairs(U.find_soldiers_in_range(store.soldiers, this.pos, 0, 30, F_AREA, F_FLYING) or {}) do
+					queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 11, this.id, unit.id))
+				end
+			end
+		end
+		if not this.enemy.can_do_magic then
+			return false
+		end
+		if name == "enemy_djini" and ts >= next_block then
+			targets = U.find_towers_in_range(store.towers, this.pos, {
+				min_range = 0,
+				max_range = 175
+			}, function(e)
+				return e.tower.can_be_mod and not e.tower_holder
+			end)
+			if targets then
+				action, delay = "politower", 0.63
+				return true
+			end
+		end
+		if ts < next_action then
+			return false
+		end
+		if name == "enemy_sand_mysthic" then
+			targets = U.find_enemies_in_range(store, this.pos, 0, 175, 0, 0, function(e)
+				return e.template_name ~= name and e.health.hp < e.health.hp_max * 0.9
+			end)
+			action, delay = "heal", 0.7
+		elseif name == "enemy_war_elephant" then
+			targets = U.find_enemies_in_range(store, this.pos, 0, 125, 0, F_BOSS, function(e)
+				return not e.drummer_buff and e.template_name ~= name and e.template_name ~= "enemy_elephant_lancer"
+			end)
+			action, delay = "playIn", 0.3
+			return targets and #targets >= 2
+		elseif name == "enemy_legion_nomad" then
+			if np.ni <= dodge_node or P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= 30 then
+				return false
+			end
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 125, F_RANGED, 0)
+			action, delay = "shadowOut", 0.3
+		elseif name == "enemy_djini" then
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 125, F_POLYMORPH, F_FLYING, function(e)
+				return not e.polymorphed
+			end)
+			action, delay = "polimorph", 0.5
+		elseif name == "enemy_falconeer" then
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 235, 0, 0)
+			action, delay = "spawnEagle", 0.2
+		elseif name == "enemy_desert_eagle" then
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 100, F_RANGED, F_FLYING)
+			action, delay = "attack", 0.16
+		else
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 25, 250, F_RANGED, 0)
+			action, delay = "range", 0.5
+		end
+		return targets ~= nil
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif not ready() then
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, this.melee == nil, ready, ready)
+			next_check = 0
+		else
+			local ts = store.tick_ts
+			if elephant then
+				for i = 3, #this.render.sprites do
+					local rider = this.render.sprites[i]
+					if i > 3 or action == "playIn" then
+						rider.name, rider.ts, rider.loop = action, ts, false
+					end
+				end
+				U.animation_start_default(this, "idle", nil, ts, true)
+			else
+				U.animation_start_default(this, action, targets[1].pos.x < this.pos.x, ts, false)
+			end
+			if not SU.y_enemy_wait(store, this, delay) then
+				if action == "politower" then
+					next_block = ts + 40
+					S:queue("kr4_enemies_sandstorm_dijinni_polymorph_towers")
+					for i = 1, math.min(3, #targets) do
+						local e = targets[i]
+						if store.entities[e.id] and not e.tower.blocked then
+							SU.insert_sprite(store, "decal_kr4_hh_sand_tower", e.pos).target = e
+						end
+					end
+				elseif action == "polimorph" then
+					next_action = ts + 1.3
+					S:queue("kr4_enemies_sandstorm_dijinni_polymorph_units")
+					for i = 1, math.min(5, #targets) do
+						local e = targets[i]
+						if not e.health.dead and not e.polymorphed then
+							e.polymorphed = true
+							local sheep = SU.insert_sprite(store, "decal_kr4_hh_sheep", e.pos)
+							sheep.target, sheep.source = e, this
+						end
+					end
+				elseif action == "heal" then
+					next_action = ts + 7
+					S:queue("kr4_enemies_sandstorm_sand_mysthic_heal")
+					SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing", this.pos)
+					if not targets[1].health.dead then
+						U.heal(targets[1], 180)
+						SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing_modifier", targets[1].pos)
+					end
+				elseif action == "shadowOut" then
+					next_action = ts + 4
+					S:queue("kr4_enemies_sandstorm_nomad_dodge")
+					U.unblock_all(store, this)
+					dodge_node = np.ni + 5
+					np.ni = np.ni - 15
+					local pos = P:node_pos(np.pi, np.spi, np.ni)
+					this.pos.x, this.pos.y = pos.x, pos.y
+					U.set_destination(this, P:next_entity_node(this, store.tick_length))
+					U.animation_start_default(this, "shadowIn", nil, store.tick_ts, false)
+				elseif action == "spawnEagle" then
+					next_action = math.huge
+					S:queue("kr4_enemies_sandstorm_falconeer_bird")
+					local eagle = SU.insert_sprite(store, "enemy_desert_eagle", this.pos)
+					eagle.nav_path.pi, eagle.nav_path.spi, eagle.nav_path.ni = np.pi, np.spi, np.ni
+					sprite.angles.walk = {"aloneWalk", "aloneWalkUp", "aloneWalkDown"}
+					this.unit.death_animation = "aloneDeath"
+				elseif action == "attack" then
+					next_action = ts + 3
+					queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(7, 9), this.id, targets[1].id))
+				elseif action == "range" then
+					next_action = ts + 1.15
+					for i = 1, 2 do
+						local target = targets[math.min(i, #targets)]
+						local b = SU.insert_sprite(store, "bullet_kr4_hh_lancer", v(this.pos.x + this.render.sprites[i + 3].offset.x, this.pos.y + 70))
+						b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
+						b.bullet.source_id, b.bullet.target_id = this.id, target.id
+					end
+					SU.y_enemy_wait(store, this, 0.45)
+				else
+					next_action = ts + 5
+					S:queue("kr4_enemies_sandstorm_elephant_drums")
+					SU.insert_sprite(store, "fx_kr4_hh_war_elephant_drummer_decal", this.pos)
+					for i = 1, math.min(10, #targets) do
+						local e = targets[i]
+						if not e.drummer_buff and not e.health.dead then
+							e.drummer_buff = true
+							SU.insert_sprite(store, "decal_kr4_hh_drummer_buff", e.pos).target = e
+						end
+					end
+					local drummer = this.render.sprites[3]
+					drummer.name, drummer.ts, drummer.loop = "playLoop", store.tick_ts, true
+					SU.y_enemy_wait(store, this, 3)
+					drummer.name, drummer.ts, drummer.loop = "playOut", store.tick_ts, false
+					SU.y_enemy_wait(store, this, 0.45)
+				end
+				if elephant then
+					for i = 3, #this.render.sprites do
+						this.render.sprites[i].name, this.render.sprites[i].loop = "idle", true
+					end
+				else
+					SU.y_enemy_animation_wait(this)
+				end
+			end
+		end
+		coroutine.yield()
+	end
+	for i = 3, #this.render.sprites do
+		this.render.sprites[i].hidden = true
+	end
+	SU.y_enemy_death(store, this)
+end
+
 return scripts

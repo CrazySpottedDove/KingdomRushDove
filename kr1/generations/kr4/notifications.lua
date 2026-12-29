@@ -378,5 +378,69 @@ return {
 	enemy_boss_great_t = {
 		icon = "kr4_info_portraits_enemies_0091",
 		layout = N_ENEMY
+	},
+	enemy_legionnaire = {
+		icon = "kr4_info_portraits_enemies_0093",
+		layout = N_ENEMY
+	},
+	enemy_legion_archer = {
+		icon = "kr4_info_portraits_enemies_0094",
+		layout = N_ENEMY
+	},
+	enemy_camel_rider = {
+		icon = "kr4_info_portraits_enemies_0095",
+		layout = N_ENEMY
+	},
+	enemy_legion_nomad = {
+		icon = "kr4_info_portraits_enemies_0097",
+		layout = N_ENEMY
+	},
+	enemy_djini = {
+		icon = "kr4_info_portraits_enemies_0096",
+		layout = N_ENEMY
+	},
+	enemy_magic_carpet = {
+		icon = "kr4_info_portraits_enemies_0099",
+		layout = N_ENEMY
+	},
+	enemy_falconeer = {
+		icon = "kr4_info_portraits_enemies_0098",
+		layout = N_ENEMY
+	},
+	enemy_desert_eagle = {
+		icon = "kr4_info_portraits_enemies_0110",
+		layout = N_ENEMY
+	},
+	enemy_sand_mysthic = {
+		icon = "kr4_info_portraits_enemies_0100",
+		layout = N_ENEMY
+	},
+	enemy_assassin = {
+		icon = "kr4_info_portraits_enemies_0103",
+		layout = N_ENEMY
+	},
+	enemy_war_elephant = {
+		icon = "kr4_info_portraits_enemies_0102",
+		layout = N_ENEMY
+	},
+	enemy_elephant_lancer = {
+		icon = "kr4_info_portraits_enemies_0101",
+		layout = N_ENEMY
+	},
+	enemy_mirage_path = {
+		icon = "kr4_info_portraits_enemies_0107",
+		layout = N_ENEMY
+	},
+	enemy_shatra = {
+		icon = "kr2_info_portraits_heroes_0009",
+		layout = N_ENEMY
+	},
+	enemy_alric = {
+		icon = "kr4_info_portraits_enemies_0108",
+		layout = N_ENEMY
+	},
+	enemy_malik = {
+		icon = "kr4_info_portraits_enemies_0111",
+		layout = N_ENEMY
 	}
 }

@@ -1,0 +1,206 @@
+local E = require("entity_db")
+local LU = require("level_utils")
+local P = require("path_db")
+local S = require("sound_db")
+local SU = require("script_utils")
+local TU = require("all.tower_utils")
+local U = require("utils")
+local V = require("lib.klua.vector")
+local signal = require("lib.hump.signal")
+local shoutbox = require("shoutbox")
+local simulation = require("simulation")
+
+local tt = E:register_t("tower_kr4_035_sarcophagus", "tower")
+E:add_comps(tt, "user_selection")
+tt.tower.type = "kr4_035_sarcophagus"
+tt.tower.can_be_mod = false
+tt.tower.can_be_sold = false
+tt.tower.can_hover = false
+tt.tower_action = {
+	cost = 120
+}
+tt.info.fn = function(this)
+	return {
+		type = STATS_TYPE_TEXT,
+		desc = "TOWER_KR4_035_SARCOPHAGUS_DESC"
+	}
+end
+tt.ui.click_rect = V.r(-36, -2, 72, 58)
+for i = 1, 2 do
+	local s = E:clone_c("sprite")
+	s.prefix = "kr4_hh_stage34_sarcophagus_layer" .. i
+	s.anchor = V.v(0.5, 0.18)
+	s.name, s.draw_order = "idle", i
+	tt.render.sprites[i] = s
+end
+tt.main_script.update = function(this, store)
+	local node = P:nearest_nodes(this.pos.x, this.pos.y + 80, nil, nil, true)[1]
+	while true do
+		while not this.user_selection.in_progress or store.player_gold < this.tower_action.cost do
+			this.user_selection.in_progress = false
+			coroutine.yield()
+		end
+		this.user_selection.in_progress = false
+		this.tower_action.active = true
+		this.ui.can_click = false
+		store.player_gold = store.player_gold - this.tower_action.cost
+		S:queue("level_34_sarcophagus_open" .. math.random(2))
+		U.y_animation_play_default(this, "open", nil, store.tick_ts)
+		U.animation_start_default(this, "loop", nil, store.tick_ts, true)
+		for i = 1, 5 do
+			U.y_wait_unconditional(store, 2.7)
+			local spi = (i - 1) % 3 + 1
+			local pos = P:node_pos(node[1], spi, node[3])
+			local e = SU.insert_sprite(store, "hero_isfet_mummy", pos)
+			e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = node[1], spi, node[3]
+			e.nav_rally.center:copy(pos)
+			e.nav_rally.pos:copy(pos)
+			e.default_rally_pos = V.vclone(pos)
+			e.owner_id = this.id
+			e.health.hp_max, e.health.hp = 90, 90
+		end
+		S:queue("level_34_sarcophagus_close")
+		U.y_animation_play_default(this, "close", nil, store.tick_ts)
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		this.tower_action.active = false
+		this.ui.can_click = true
+	end
+end
+
+for _, action in ipairs({"ab_run", "dr_run"}) do
+	tt = E:register_t("fx_kr4_035_" .. action, "fx")
+	for i = 1, 4 do
+		local s = E:clone_c("sprite")
+		s.prefix, s.name = "kr4_hh_shatra_ship_layer" .. i, action
+		s.draw_order, s.z, s.loop = i, Z_OBJECTS_COVERS + 4, false
+		s.anchor = V.v(0.5, 0.18)
+		tt.render.sprites[i] = s
+	end
+	local shadow = E:clone_c("sprite")
+	shadow.name, shadow.animated, shadow.is_shadow = "kr4_hh_shatra_ship_shadow", false, true
+	shadow.offset = V.v(0, -100)
+	shadow.z = Z_DECALS
+	tt.render.sprites[5] = shadow
+end
+
+local function taunt(store, actor, key, dying)
+	U.animation_start_default(actor, dying and "tauntDeath" or "taunt", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, 0.3)
+	shoutbox.show(store, {
+		text_key = "ENEMY_SHATRA_" .. key,
+		pos = V.v(actor.pos.x, actor.pos.y - 25),
+		tail = "top",
+		duration = 2.5,
+		bg_color = {87, 39, 122, 255},
+		text_color = {255, 255, 255, 255}
+	})
+	U.y_wait_unconditional(store, 2.5)
+	U.animation_start_default(actor, dying and "idleDeath" or "idleFight", nil, store.tick_ts, true)
+end
+
+local function ship(store, pos, ray)
+	S:queue("shatra_ship_in")
+	S:queue("shatra_ship_out", {
+		delay = 4
+	})
+	S:queue(ray and "shatra_deathray" or "shatra_abduction", {
+		delay = ray and 1.36 or 1.63
+	})
+	return SU.insert_sprite(store, ray and "fx_kr4_035_dr_run" or "fx_kr4_035_ab_run", pos)
+end
+
+tt = E:register_t("decal_kr4_035_shatra", "decal_scripted")
+for i = 1, 7 do
+	local s = E:clone_c("sprite")
+	s.prefix = "kr4_hh_shatra_layer" .. i
+	s.name, s.draw_order, s.hidden = "idle", i, true
+	s.z = Z_OBJECTS_COVERS
+	tt.render.sprites[i] = s
+end
+tt.main_script.update = function(this, store)
+	while store.wave_group_number < 15 do
+		coroutine.yield()
+	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
+	signal.emit("wave-notification", "icon", "enemy_shatra")
+	U.mark_seen(store, "enemy_shatra")
+	U.sprites_show(this)
+	S:queue("shatra_intro")
+	U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	S:queue("MusicBossFight_kr4_035")
+	U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, 0.5)
+	taunt(store, this, "INTRO_TAUNT_1")
+	taunt(store, this, "INTRO_TAUNT_2")
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	local speech = store.tick_ts + math.random(10, 20)
+	local ray, beam = store.tick_ts + 5, store.tick_ts + 15
+	while not store.waves_finished or LU.has_alive_enemies(store) do
+		if store.tick_ts >= ray then
+			ray = store.tick_ts + 20
+			local towers = U.find_towers_in_range(store.towers, this.pos, {
+				min_range = 0,
+				max_range = 1000
+			}, function(e)
+				return e.tower.can_be_mod and not e.tower_holder
+			end)
+			if towers then
+				local t = table.random(towers)
+				ship(store, t.pos, true)
+				U.animation_start_default(this, "action", nil, store.tick_ts, true)
+				U.y_wait_unconditional(store, 2.6)
+				if store.entities[t.id] then
+					TU.destroy_tower(store, t)
+				end
+				U.y_wait_unconditional(store, 2.4)
+				U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+			end
+		elseif store.tick_ts >= beam then
+			beam = store.tick_ts + 15
+			for _, soldier in pairs(store.soldiers) do
+				if not soldier.hero and not soldier.health.dead then
+					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 140, F_INSTAKILL, bit.bor(F_HERO, F_FLYING))
+					if group and #group >= 2 then
+						ship(store, soldier.pos, false)
+						U.animation_start_default(this, "action", nil, store.tick_ts, true)
+						U.y_wait_unconditional(store, 5)
+						S:queue("shatra_abduction_death")
+						for i = 1, math.min(3, #group) do
+							U.queue_damage(store, E.assign_damage(DAMAGE_INSTAKILL, 1, this.id, group[i].id))
+						end
+						U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+						break
+					end
+				end
+			end
+		elseif store.tick_ts >= speech then
+			taunt(store, this, "BATTLE_TAUNT_" .. math.random(5))
+			speech = store.tick_ts + math.random(10, 20)
+		end
+		coroutine.yield()
+	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
+	S:queue("shatra_death")
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	U.animation_start_default(this, "idleDeath", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, 0.5)
+	taunt(store, this, "END_TAUNT_1", true)
+	local rescue = ship(store, this.pos, false)
+	for i = 1, 4 do
+		rescue.render.sprites[i].anchor.y = 0.22
+	end
+	U.y_wait_unconditional(store, 1.63)
+	S:queue("shatra_abduction_death")
+	U.y_animation_play_default(this, "actionDeath", nil, store.tick_ts)
+	U.sprites_hide(this)
+	while store.entities[rescue.id] do
+		coroutine.yield()
+	end
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	store.level.awaiting_boss = false
+	simulation:queue_remove_entity(this)
+end

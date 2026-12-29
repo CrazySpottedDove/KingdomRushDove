@@ -393,5 +393,85 @@ return {
 		template_name = "enemy_boss_great_t",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0109",
 		portrait = "kr4_encyclopedia_creeps_0085"
+	},
+	{
+		template_name = "enemy_legionnaire",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0121",
+		portrait = "kr4_encyclopedia_creeps_0092"
+	},
+	{
+		template_name = "enemy_legion_archer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0122",
+		portrait = "kr4_encyclopedia_creeps_0093"
+	},
+	{
+		template_name = "enemy_camel_rider",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0123",
+		portrait = "kr4_encyclopedia_creeps_0094"
+	},
+	{
+		template_name = "enemy_legion_nomad",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0124",
+		portrait = "kr4_encyclopedia_creeps_0095"
+	},
+	{
+		template_name = "enemy_djini",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0125",
+		portrait = "kr4_encyclopedia_creeps_0096"
+	},
+	{
+		template_name = "enemy_magic_carpet",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0126",
+		portrait = "kr4_encyclopedia_creeps_0097"
+	},
+	{
+		template_name = "enemy_falconeer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0127",
+		portrait = "kr4_encyclopedia_creeps_0098"
+	},
+	{
+		template_name = "enemy_desert_eagle",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0128",
+		portrait = "kr4_encyclopedia_creeps_0099"
+	},
+	{
+		template_name = "enemy_sand_mysthic",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0129",
+		portrait = "kr4_encyclopedia_creeps_0100"
+	},
+	{
+		template_name = "enemy_assassin",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0130",
+		portrait = "kr4_encyclopedia_creeps_0101"
+	},
+	{
+		template_name = "enemy_war_elephant",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0131",
+		portrait = "kr4_encyclopedia_creeps_0102"
+	},
+	{
+		template_name = "enemy_elephant_lancer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0132",
+		portrait = "kr4_encyclopedia_creeps_0103"
+	},
+	{
+		template_name = "enemy_mirage_path",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0133",
+		portrait = "kr4_encyclopedia_creeps_0104"
+	},
+	{
+		template_name = "enemy_shatra",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0134",
+		portrait = "kr4_encyclopedia_creeps_0105"
+	},
+	{
+		template_name = "enemy_alric",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0135",
+		portrait = "kr4_encyclopedia_creeps_0106"
+	},
+	{
+		template_name = "enemy_malik",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0110",
+		portrait = "kr4_encyclopedia_creeps_0086"
 	}
 }

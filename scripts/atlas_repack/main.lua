@@ -20,6 +20,8 @@ local opts = {
 	nv = "nvcompress.exe",
 	repack_dds = false,
 	gen_png = false,
+	padding = 2,
+	max_size = 16384,
 	force_repack = false
 }
 local function parse_args(...)
@@ -38,6 +40,10 @@ local function parse_args(...)
 						opts.gen_png = true
 					elseif x == "--force-repack" then
 						opts.force_repack = true
+					elseif x:match("^%-%-padding=%d+$") then
+						opts.padding = math.max(1, tonumber(x:match("=(%d+)$")))
+					elseif x:match("^%-%-max%-size=%d+$") then
+						opts.max_size = tonumber(x:match("=(%d+)$"))
 					elseif x:match("^%-%-only=") then
 						opts.only = x:match("=(.+)$")
 					elseif x:match("^%-%-limit=") then
@@ -116,8 +122,6 @@ end
 local function align4(v)
 	return math.ceil(v / 4) * 4
 end
-
-local REPACK_CAP = 16384
 
 local function dds_info(path)
 	local d = read_all(path)
@@ -310,68 +314,6 @@ local function decode_dds_idata(path)
 	end)
 	return id
 end
-local function run_nvcompress(png, dds)
-	local cmd = string.format('%s -bc3 -highest -nomips -silent "%s" "%s"', opts.nv, png, dds)
-	local r = os.execute(cmd)
-	return ((r == 0) or (r == true)), cmd
-end
-
--- 用 binpack 找最小非 2 幂页，返回 w,h,placements
-local function optimize_repack(frames)
-	local area = 0
-	local maxw, maxh = 0, 0
-	for _, f in ipairs(frames) do
-		area = area + f.w * f.h
-		if f.w > maxw then
-			maxw = f.w
-		end
-		if f.h > maxh then
-			maxh = f.h
-		end
-	end
-	local s = align4(math.ceil(math.sqrt(area)))
-	if s < maxw then
-		s = align4(maxw)
-	end
-	if s < maxh then
-		s = align4(maxh)
-	end
-	for iter = 1, 60 do
-		if s > REPACK_CAP then
-			return nil
-		end
-		local pl = binpack.pack(frames, s, s)
-		if pl then
-			local bw, bh = 0, 0
-			for _, p in ipairs(pl) do
-				if p.x + p.w > bw then
-					bw = p.x + p.w
-				end
-				if p.y + p.h > bh then
-					bh = p.y + p.h
-				end
-			end
-			bw, bh = align4(bw), align4(bh)
-			local hbw = math.ceil(bw / 1024) + 1
-			local hbh = math.ceil(bh / 1024) + 1
-			if bw < hbw then
-				bw = hbw
-			end
-			if bh < hbh then
-				bh = hbh
-			end
-			local pl2 = binpack.pack(frames, bw, bh)
-			if pl2 then
-				return bw, bh, pl2
-			end
-			s = align4(math.max(bw, bh)) + (iter % 2 == 0 and 4 or 0)
-		else
-			s = align4(math.ceil(s * 1.12))
-		end
-	end
-	return nil
-end
-
 local function main()
 	parse_args(arg, love.arg, _cmdline)
 	ROOT = resolve_root()
@@ -381,6 +323,7 @@ local function main()
 	package.loaded["lib.klove.atlas_binary"] = dofile(ROOT .. "/lib/klove/atlas_binary.lua")
 	atlas_util = dofile(ROOT .. "/dove_modules/atlas_manager/atlas_util.lua")
 	binpack = dofile(ROOT .. "/dove_modules/atlas_manager/atlas_binpack.lua")
+	local encoder = dofile(ROOT .. "/scripts/assets/encode_dds.lua")
 	G = love.graphics
 
 	local groups, group_order = {}, {}
@@ -452,7 +395,7 @@ local function main()
 				local png_ok = (pw and ph and pw == info.w and ph == info.h)
 				local frames = page_frames[page]
 				-- physical frames
-				local phys, key2rec = {}, {}
+				local phys, by_quad = {}, {}
 				local bw, bh = 0, 0
 				local ok_phys = true
 				for i, rec in ipairs(frames) do
@@ -463,13 +406,25 @@ local function main()
 					if q and aw and aw > 0 and ah and ah > 0 then
 						local kx = info.w / aw
 						local ky = info.h / ah
-						local uniq = rec.g .. "\1" .. rec.k
-						phys[#phys + 1] = {
-							w = math.max(1, math.floor(q[3] * kx + 0.5)),
-							h = math.max(1, math.floor(q[4] * ky + 0.5)),
-							frame_name = uniq
-						}
-						key2rec[uniq] = rec
+						local x = math.floor(q[1] * kx + 0.5)
+						local y = math.floor(q[2] * ky + 0.5)
+						local w = math.max(1, math.floor(q[3] * kx + 0.5))
+						local h = math.max(1, math.floor(q[4] * ky + 0.5))
+						local quad = table.concat({x, y, w, h}, "_")
+						local frame = by_quad[quad]
+						if not frame then
+							frame = {
+								x = x,
+								y = y,
+								w = w,
+								h = h,
+								frame_name = quad,
+								records = {}
+							}
+							by_quad[quad] = frame
+							phys[#phys + 1] = frame
+						end
+						frame.records[#frame.records + 1] = rec
 						bw = math.max(bw, (q[1] + q[3]) * kx)
 						bh = math.max(bh, (q[2] + q[4]) * ky)
 					else
@@ -484,9 +439,7 @@ local function main()
 					dds_path = dds_path,
 					png_path = png_path,
 					png_ok = png_ok,
-					frames = frames,
-					key2rec = key2rec,
-					phys = phys
+					frames = frames
 				}
 				local cur = info.w * info.h
 				-- crop
@@ -501,8 +454,8 @@ local function main()
 				end
 				-- repack（有 PNG 或有 --repack-dds）
 				if ok_phys and #phys > 0 and (png_ok or opts.repack_dds) then
-					local rw, rh, pl = optimize_repack(phys)
-					if rw and (opts.force_repack or rw * rh < cur) then
+					local rw, rh, pl = binpack.optimize(phys, opts.max_size, opts.padding, true)
+					if pl and (opts.force_repack or rw * rh < cur) then
 						entry.rw, entry.rh, entry.rpl = rw, rh, pl
 						entry.repack_area = rw * rh
 					end
@@ -619,11 +572,7 @@ local function main()
 				local all_frames = {}
 				local okcrop = true
 				for _, p in ipairs(e.rpl) do
-					local rec = e.key2rec[p.frame_name]
-					local v = rec.f
-					local kx = e.dds.w / v.a_size[1]
-					local ky = e.dds.h / v.a_size[2]
-					local idx = atlas_util.crop_idata(src, math.floor(v.f_quad[1] * kx + 0.5), math.floor(v.f_quad[2] * ky + 0.5), p.w, p.h)
+					local idx = atlas_util.crop_idata(src, p.data.x, p.data.y, p.w, p.h)
 					if not idx then
 						okcrop = false
 						break
@@ -637,6 +586,18 @@ local function main()
 					print("[repack-skip-crop] " .. e.key)
 				else
 					local merged = atlas_util.create_merged_atlas(e.rpl, all_frames, e.rw, e.rh)
+					for _, p in ipairs(e.rpl) do
+						local img = all_frames[p.frame_name]._preview_idata
+						local x, y, w, h = p.x, p.y, p.w, p.h
+						merged:paste(img, x - 1, y, 0, 0, 1, h)
+						merged:paste(img, x + w, y, w - 1, 0, 1, h)
+						merged:paste(img, x, y - 1, 0, 0, w, 1)
+						merged:paste(img, x, y + h, 0, h - 1, w, 1)
+						merged:paste(img, x - 1, y - 1, 0, 0, 1, 1)
+						merged:paste(img, x + w, y - 1, w - 1, 0, 1, 1)
+						merged:paste(img, x - 1, y + h, 0, h - 1, 1, 1)
+						merged:paste(img, x + w, y + h, w - 1, h - 1, 1, 1)
+					end
 					local hbw = math.ceil(e.rw / 1024) + 1
 					local hbh = math.ceil(e.rh / 1024) + 1
 					for y = 0, math.min(hbh - 1, e.rh - 1) do
@@ -646,7 +607,9 @@ local function main()
 					end
 					local orig = e.png_ok and read_all(e.png_path) or nil
 					write_all(e.png_path, encode_png(merged))
-					local oknv = run_nvcompress(e.png_path, e.dds_path)
+					local oknv = encoder.encode(e.png_path, e.dds_path, {
+						exe = opts.nv
+					})
 					if not oknv then
 						if orig then
 							write_all(e.png_path, orig)
@@ -655,21 +618,22 @@ local function main()
 						print("[repack-nvfail-rollback] " .. e.key)
 					else
 						for _, p in ipairs(e.rpl) do
-							local rec = e.key2rec[p.frame_name]
-							local v = rec.f
-							local kx = e.dds.w / v.a_size[1]
-							local ky = e.dds.h / v.a_size[2]
-							local sz = v.size or {}
-							local tr = v.trim or {}
-							local function sc(a, k)
-								return math.floor((a or 0) * k + 0.5)
+							for _, rec in ipairs(p.data.records) do
+								local v = rec.f
+								local kx = e.dds.w / v.a_size[1]
+								local ky = e.dds.h / v.a_size[2]
+								local sz = v.size or {}
+								local tr = v.trim or {}
+								local function sc(a, k)
+									return math.floor((a or 0) * k + 0.5)
+								end
+								v.f_quad = {p.x, p.y, p.w, p.h}
+								v.a_size = {e.rw, e.rh}
+								v.size = {sc(sz[1], kx), sc(sz[2], ky)}
+								v.trim = {sc(tr[1], kx), sc(tr[2], ky), sc(tr[3], kx), sc(tr[4], ky)}
+								v.ref_scale = (v.ref_scale or 1) / kx
+								dirty[rec.g] = true
 							end
-							v.f_quad = {p.x, p.y, p.w, p.h}
-							v.a_size = {e.rw, e.rh}
-							v.size = {sc(sz[1], kx), sc(sz[2], ky)}
-							v.trim = {sc(tr[1], kx), sc(tr[2], ky), sc(tr[3], kx), sc(tr[4], ky)}
-							v.ref_scale = (v.ref_scale or 1) / kx
-							dirty[rec.g] = true
 						end
 						done_repack = done_repack + 1
 						print(string.format("[repack] %-40s %dx%d -> %dx%d", e.key, e.dds.w, e.dds.h, e.rw, e.rh))
