@@ -27,4 +27,8 @@ return {{
 	date = "2026-12-29",
 	author = "CrazySpottedDove",
 	message = "fix: 修正炼丹炉特效和支线分关"
+}, {
+	date = "2026-12-29",
+	author = "CrazySpottedDove",
+	message = "fix: 修正四代支线的部分细节问题"
 }}

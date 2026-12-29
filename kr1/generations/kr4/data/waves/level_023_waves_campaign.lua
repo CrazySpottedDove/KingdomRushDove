@@ -903,7 +903,7 @@ return {
 					fixed_sub_path = 0,
 					interval = 30,
 					interval_next = 30,
-					max = 59,
+					max = 5999,
 					max_same = 0,
 					path = 3
 				}}
@@ -955,7 +955,7 @@ return {
 					fixed_sub_path = 0,
 					interval = 30,
 					interval_next = 30,
-					max = 59,
+					max = 5999,
 					max_same = 0,
 					path = 3
 				}}

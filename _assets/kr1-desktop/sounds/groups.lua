@@ -1,6 +1,7 @@
 return {
 	sounds_stage_kr4_038 = {
 		sounds = {
+			"common_enemie_dead",
 			"MusicBattlePrep_kr4_038",
 			"MusicBattle_kr4_038",
 			"MusicBossFight_kr4_038",
@@ -65,6 +66,10 @@ return {
 	},
 	sounds_stage_kr4_039 = {
 		sounds = {
+			"krv_sfx_monkeys_monkeyball_break",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"stage_kr4_010_weapon_release",
 			"MusicBattlePrep_kr4_039",
 			"krv_monkey_boss_start_stage",
 			"MusicBattle_kr4_039",
@@ -130,6 +135,9 @@ return {
 	},
 	sounds_stage_kr4_040 = {
 		sounds = {
+			"group_sharks_boss_melee_instakill",
+			"common_enemie_dead",
+			"dwarves_mechadwarf_impact",
 			"MusicBattlePrep_kr4_040",
 			"MusicBattle_kr4_040",
 			"MusicBossFight_kr4_040",
@@ -194,6 +202,11 @@ return {
 	},
 	sounds_stage_kr4_041 = {
 		sounds = {
+			"krv_sfx_ghost_captain_power_unlock",
+			"common_enemie_dead",
+			"kr4_puff_death_sound",
+			"InfernalMageFissure",
+			"linirea_arcane_magus_teleportspell",
 			"MusicBattlePrep_kr4_041",
 			"MusicBattle_kr4_041",
 			"MusicBossFight_kr4_041",
@@ -258,6 +271,16 @@ return {
 	},
 	sounds_stage_kr4_042 = {
 		sounds = {
+			"group_sharks_boss_melee_instakill",
+			"krv_sfx_ghost_captain_power_unlock",
+			"krv_sfx_blackthrone-teletransport-bosses_whirlpool",
+			"common_enemie_dead",
+			"stage_kr4_010_weapon_release",
+			"dwarves_mechadwarf_impact",
+			"malik_death_body_fall",
+			"kr4_puff_death_sound",
+			"InfernalMageFissure",
+			"linirea_arcane_magus_teleportspell",
 			"MusicBattlePrep_kr4_042",
 			"MusicBattle_kr4_042",
 			"MusicBossFight_kr4_042",
@@ -356,13 +379,47 @@ return {
 		}
 	},
 	sounds_stage_kr4_033 = {
-		sounds = {"MusicBattlePrep_kr4_033", "MusicBattle_kr4_033", "special_cannon_shot", "special_cannon_shot_explotion", "special_blacksmith_tap_hammer", "special_blacksmith_tap_throw", "special_blacksmith_unlock", "special_correcaminos_unlock_bite", "special_correcaminos_unlock_leaves"}
+		sounds = {
+			"group_sandstorm_barrack_door",
+			"group_arrow_hit_sound",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"group_sandstorm_alric_sandwarrior_death",
+			"stage_kr4_010_weapon_release",
+			"MusicBattlePrep_kr4_033",
+			"MusicBattle_kr4_033",
+			"special_cannon_shot",
+			"special_cannon_shot_explotion",
+			"special_blacksmith_tap_hammer",
+			"special_blacksmith_tap_throw",
+			"special_blacksmith_unlock",
+			"special_correcaminos_unlock_bite",
+			"special_correcaminos_unlock_leaves"
+		}
 	},
 	sounds_stage_kr4_034 = {
-		sounds = {"MusicBattlePrep_kr4_034", "MusicBattle_kr4_034", "MusicBossFight_kr4_034", "mirage_special_nomad_spawn", "mirage_special_clones", "mirage_special_teleport", "special_aladdin_tap", "special_aladdin_unlock_part1", "special_aladdin_unlock_part2"}
+		sounds = {
+			"group_arrow_hit_sound",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"stage_kr4_010_weapon_release",
+			"MusicBattlePrep_kr4_034",
+			"MusicBattle_kr4_034",
+			"MusicBossFight_kr4_034",
+			"mirage_special_nomad_spawn",
+			"mirage_special_clones",
+			"mirage_special_teleport",
+			"special_aladdin_tap",
+			"special_aladdin_unlock_part1",
+			"special_aladdin_unlock_part2"
+		}
 	},
 	sounds_stage_kr4_035 = {
 		sounds = {
+			"group_arrow_hit_sound",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"stage_kr4_010_weapon_release",
 			"MusicBattlePrep_kr4_035",
 			"MusicBattle_kr4_035",
 			"MusicBossFight_kr4_035",
@@ -379,10 +436,31 @@ return {
 		}
 	},
 	sounds_stage_kr4_036 = {
-		sounds = {"MusicBattlePrep_kr4_036", "MusicBattle_kr4_036", "MusicBossFight_kr4_036", "alric_fury_attack", "alric_twister", "alric_sandwarrior_twister", "alric_sandwarrior_death1", "alric_sandwarrior_death2", "alric_sandwarrior_spawn"}
+		sounds = {
+			"roof_archer_spawn",
+			"roof_archer_out",
+			"group_arrow_hit_sound",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"stage_kr4_010_weapon_release",
+			"MusicBattlePrep_kr4_036",
+			"MusicBattle_kr4_036",
+			"MusicBossFight_kr4_036",
+			"alric_fury_attack",
+			"alric_twister",
+			"alric_sandwarrior_twister",
+			"alric_sandwarrior_death1",
+			"alric_sandwarrior_death2",
+			"alric_sandwarrior_spawn"
+		}
 	},
 	sounds_stage_kr4_037 = {
 		sounds = {
+			"group_arrow_hit_sound",
+			"common_enemie_dead",
+			"group_sandstorm_camel_rider_death",
+			"group_sandstorm_alric_sandwarrior_death",
+			"stage_kr4_010_weapon_release",
 			"MusicBattlePrep_kr4_037",
 			"MusicBattle_kr4_037",
 			"MusicBossFight_kr4_037",
@@ -406,6 +484,8 @@ return {
 	},
 	sounds_stage_kr4_030 = {
 		sounds = {
+			"dwarves_quarry_worker_buried_in",
+			"dwarves_quarry_worker_buried_out",
 			"MusicBattlePrep_kr4_030",
 			"dwarves_geomancer_transform",
 			"dwarves_tinbeard_gunman_shootgun",
@@ -433,6 +513,9 @@ return {
 	},
 	sounds_stage_kr4_031 = {
 		sounds = {
+			"dwarves_sulfur_alchemist_acid",
+			"dwarves_sulfur_alchemist_hit",
+			"stage_kr4_010_weapon_release",
 			"MusicBattlePrep_kr4_031",
 			"dwarves_geomancer_transform",
 			"dwarves_tinbeard_gunman_shootgun",
@@ -466,6 +549,11 @@ return {
 	},
 	sounds_stage_kr4_032 = {
 		sounds = {
+			"dwarves_quarry_worker_buried_in",
+			"dwarves_quarry_worker_buried_out",
+			"dwarves_sulfur_alchemist_acid",
+			"dwarves_sulfur_alchemist_hit",
+			"stage_kr4_010_weapon_release",
 			"MusicBattlePrep_kr4_032",
 			"dwarves_geomancer_transform",
 			"dwarves_tinbeard_gunman_shootgun",
@@ -504,10 +592,11 @@ return {
 		}
 	},
 	sounds_stage_kr4_027 = {
-		sounds = {"MusicBattlePrep_kr4_027", "MusicBattle_kr4_027", "kr4_dark_army_blazing_mage_attack_loop", "kr4_dark_army_blazing_mage_attack_loopstart", "kr4_dark_army_blazing_mage_attack_loopend", "kr4_haunted_skeleton_death", "kr4_puff_death_sound", "dwarves_sulfur_alchemist_death"}
+		sounds = {"common_enemie_dead", "MusicBattlePrep_kr4_027", "MusicBattle_kr4_027", "kr4_dark_army_blazing_mage_attack_loop", "kr4_dark_army_blazing_mage_attack_loopstart", "kr4_dark_army_blazing_mage_attack_loopend", "kr4_haunted_skeleton_death", "kr4_puff_death_sound", "dwarves_sulfur_alchemist_death"}
 	},
 	sounds_stage_kr4_028 = {
 		sounds = {
+			"common_enemie_dead",
 			"MusicBattlePrep_kr4_028",
 			"MusicBattle_kr4_028",
 			"kr4_dark_army_blazing_mage_attack_loop",
@@ -526,6 +615,7 @@ return {
 	},
 	sounds_stage_kr4_029 = {
 		sounds = {
+			"common_enemie_dead",
 			"MusicBattlePrep_kr4_029",
 			"MusicBattle_kr4_029",
 			"kr4_dark_army_blazing_mage_attack_loop",
@@ -545,6 +635,7 @@ return {
 	},
 	sounds_stage_kr4_024 = {
 		sounds = {
+			"enemy_healing_sound",
 			"MusicBattlePrep_kr4_024",
 			"MusicBattle_kr4_024",
 			"stage_kr4_024_magicstove_absortion",
@@ -567,6 +658,7 @@ return {
 	},
 	sounds_stage_kr4_025 = {
 		sounds = {
+			"enemy_healing_sound",
 			"MusicBattlePrep_kr4_025",
 			"MusicBattle_kr4_025",
 			"stage_kr4_024_magicstove_absortion",
@@ -591,6 +683,7 @@ return {
 	},
 	sounds_stage_kr4_026 = {
 		sounds = {
+			"enemy_healing_sound",
 			"MusicBattlePrep_kr4_026",
 			"MusicBattle_kr4_026",
 			"MusicBossFight_kr4_026",

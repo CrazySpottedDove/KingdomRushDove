@@ -16254,7 +16254,9 @@ function scripts.enemy_boss_great_t.update(this, store)
 		coroutine.yield()
 	end
 	this.health_bar.hidden = true
-	S:queue("kr4_enemies_boss_great_t_death")
+	S:queue("kr4_enemies_boss_great_t_death", {
+		delay = 0.0666
+	})
 	LU.kill_all_enemies(store, true)
 	U.y_animation_play_default(this, "death", nil, store.tick_ts)
 	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)

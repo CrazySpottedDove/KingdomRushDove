@@ -159,10 +159,25 @@ return {
 		from = 199,
 		to = 210
 	},
+	kr4_tower_block_tap_run = {
+		prefix = "kr4_tower_block_tap",
+		from = 1,
+		to = 7
+	},
+	kr4_explosion_normal_run = {
+		prefix = "kr4_explosion_normal",
+		from = 1,
+		to = 21
+	},
+	kr4_mechadwarf_decal_run = {
+		prefix = "kr4_mechadwarf_decal",
+		from = 1,
+		to = 11
+	},
 	kr4_p_blackcorsair_signal = {
 		prefix = "kr4_p_blackcorsair",
-		from = 147,
-		to = 170
+		from = 309,
+		to = 356
 	},
 	kr4_p_blackcorsair_summon = {
 		prefix = "kr4_p_blackcorsair",
@@ -514,6 +529,90 @@ return {
 		from = 99,
 		to = 126
 	},
+	kr4_p_stage41_boss_deep_king_block_tower_layerX_run = {
+		layer_from = 1,
+		layer_to = 6,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_block_tower_layer%i",
+		from = 1,
+		to = 45
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_idle = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 1,
+		to = 2
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_walk = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 3,
+		to = 30
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_walkUp = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 31,
+		to = 58
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_walkDown = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 59,
+		to = 86
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_attack = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 87,
+		to = 113
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_abiltyIn = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 114,
+		to = 150
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_abiltyLoop = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 151,
+		to = 152
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_abiltyOut = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 153,
+		to = 179
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_summon = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 180,
+		to = 215
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 216,
+		to = 235
+	},
+	kr4_p_stage41_boss_deep_king_unit_layerX_death = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_stage41_boss_deep_king_unit_layer%i",
+		from = 305,
+		to = 326
+	},
 	kr4_p_boss_deep_king_block_tower_layerX_run = {
 		layer_from = 1,
 		layer_to = 6,
@@ -560,29 +659,29 @@ return {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 114,
-		to = 150
+		from = 159,
+		to = 197
 	},
 	kr4_p_boss_deep_king_unit_layerX_abiltyLoop = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 151,
-		to = 152
+		from = 196,
+		to = 197
 	},
 	kr4_p_boss_deep_king_unit_layerX_abiltyOut = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 153,
-		to = 179
+		from = 198,
+		to = 224
 	},
 	kr4_p_boss_deep_king_unit_layerX_attack = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 87,
-		to = 113
+		from = 132,
+		to = 158
 	},
 	kr4_p_boss_deep_king_unit_layerX_death = {
 		layer_from = 1,
@@ -595,8 +694,8 @@ return {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 1,
-		to = 2
+		from = 46,
+		to = 47
 	},
 	kr4_p_boss_deep_king_unit_layerX_spawn = {
 		layer_from = 1,
@@ -609,36 +708,36 @@ return {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 180,
-		to = 215
+		from = 225,
+		to = 260
 	},
 	kr4_p_boss_deep_king_unit_layerX_taunt = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 216,
-		to = 235
+		from = 327,
+		to = 334
 	},
 	kr4_p_boss_deep_king_unit_layerX_walk = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 3,
-		to = 30
+		from = 48,
+		to = 75
 	},
 	kr4_p_boss_deep_king_unit_layerX_walkDown = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 59,
-		to = 86
+		from = 104,
+		to = 131
 	},
 	kr4_p_boss_deep_king_unit_layerX_walkUp = {
 		layer_from = 1,
 		layer_to = 3,
 		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
-		from = 31,
-		to = 58
+		from = 76,
+		to = 103
 	},
 	kr4_p_boss_dwarf_coins_run = {
 		prefix = "kr4_p_boss_dwarf_coins",
@@ -4620,19 +4719,19 @@ return {
 		to = 218
 	},
 	snow_golem_idle = {
+		from = 219,
+		prefix = "snow_golem",
+		to = 219
+	},
+	snow_golem_idleGolem = {
 		from = 1,
 		prefix = "snow_golem",
 		to = 1
 	},
-	snow_golem_idleGolem = {
-		from = 219,
-		prefix = "snow_golem",
-		to = 219
-	},
 	snow_golem_idleGolem_over = {
-		from = 219,
+		from = 1,
 		prefix = "snow_golem",
-		to = 219
+		to = 1
 	},
 	snow_golem_preSpawn_over = {
 		from = 265,
@@ -8730,6 +8829,16 @@ return {
 		prefix = "high_sorcerer_fx",
 		from = 1,
 		to = 12
+	},
+	high_sorcerer_ray_travel = {
+		prefix = "high_sorcerer_ray",
+		from = 1,
+		to = 18
+	},
+	high_sorcerer_smoke_run = {
+		prefix = "smoke_small",
+		from = 1,
+		to = 11
 	},
 	high_sorcerer_idle = {
 		prefix = "high_sorcerer",

@@ -1,4 +1,84 @@
 return {
+	dwarves_quarry_worker_buried_in = {
+		files = {"kr4_dwarves_quarry_worker_buried_in.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	dwarves_quarry_worker_buried_out = {
+		files = {"kr4_dwarves_quarry_worker_buried_out.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	dwarves_sulfur_alchemist_acid = {
+		files = {"kr4_dwarves_sulfur_alchemist_acid.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	dwarves_sulfur_alchemist_hit = {
+		files = {"kr4_dwarves_sulfur_alchemist_hit.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	enemy_healing_sound = {
+		files = {"kr4_enemy_healing.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	group_sandstorm_barrack_door = {
+		files = {"kr4_sfx_dlc_door_open_var1_v1.ogg", "kr4_sfx_dlc_door_open_var2_v1.ogg", "kr4_sfx_dlc_door_open_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	group_sharks_boss_melee_instakill = {
+		files = {"krv_sfx_sharks_boss_melee_instakill_var1_v1.ogg", "krv_sfx_sharks_boss_melee_instakill_var2_v1.ogg", "krv_sfx_sharks_boss_melee_instakill_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	krv_sfx_monkeys_monkeyball_break = {
+		files = {"krv_sfx_monkeys_monkeyball_break_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	krv_sfx_ghost_captain_power_unlock = {
+		files = {"krv_sfx_ghost_captain_power_unlock_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	roof_archer_spawn = {
+		files = {"kr4_sfx_roof_archer_open_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	roof_archer_out = {
+		files = {"kr4_sfx_roof_archer_close_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_blackthrone-teletransport-bosses_whirlpool"] = {
+		files = {"krv_sfx_blackthrone-teletransport-bosses_whirlpool_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	group_arrow_hit_sound = {
+		files = {"kr4_arrow_hit_1.ogg", "kr4_arrow_hit_2.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	common_enemie_dead = {
+		files = {"kr4_enemies_common_dead.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	group_sandstorm_camel_rider_death = {
+		files = {"kr4_sfx_cammel_death_var1_v1.ogg", "kr4_sfx_cammel_death_var2_v1.ogg", "kr4_sfx_cammel_death_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	group_sandstorm_alric_sandwarrior_death = {
+		files = {"kr4_sfx_alric_sand_soldier_death_var1_v1.ogg", "kr4_sfx_alric_sand_soldier_death_var2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
 	krv_monkey_boss_start_stage = {
 		files = {"krv_monkey_boss_start_stage_op2_v3.ogg"},
 		gain = 0.7,

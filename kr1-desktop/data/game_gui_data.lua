@@ -690,7 +690,8 @@ return {
 				unblock = {
 					from = 21,
 					to = 40,
-					prefix = "kr4_p_boss_ghost_ui_block"
+					prefix = "kr4_p_boss_ghost_ui_block",
+					sound = "krv_sfx_ghost_captain_power_unlock"
 				}
 			}
 		},

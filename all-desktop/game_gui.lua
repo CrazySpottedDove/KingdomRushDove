@@ -2693,20 +2693,24 @@ function PowerButtonBlock:initialize(power_button, duration, style_name)
 	self.animations = style.animations
 end
 
+function PowerButtonBlock:play_animation(animation)
+	self.animation = animation
+	self.ts = 0
+	S:queue(animation.sound)
+end
+
 function PowerButtonBlock:block()
 	self.power_button:disable(false)
 
 	self.start_ts = game_gui.game.store.tick_ts
-	self.animation = self.animations.block
-	self.ts = 0
+	self:play_animation(self.animations.block)
 end
 
 function PowerButtonBlock:unblock()
 	self.power_button:enable(false)
 
 	self.start_ts = nil
-	self.animation = self.animations.unblock
-	self.ts = 0
+	self:play_animation(self.animations.unblock)
 
 	timer:after((self.animation.to - self.animation.from + 1) / 30, function()
 		self:remove_from_parent()

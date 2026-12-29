@@ -25,6 +25,14 @@ for i, cfg in ipairs(ship_layers) do
 	tt.render.sprites[i].ignore_start = i > 2
 end
 
+tt = E:register_t("fx_kr4_038_cannon", "fx")
+tt.render.sprites[1].name = "kr4_p_stage32_canon_explotion_run"
+tt.render.sprites[1].anchor.y = 0.25
+tt.render.sprites[1].sort_y_offset = 2
+
+tt = E:register_t("decal_kr4_038_crater", "decal_bomb_crater")
+tt.tween.props[1].keys = {{3, 255}, {3.3, 0}}
+
 tt = E:register_t("stage37_reinforcements", "decal_scripted")
 tt.main_script.update = scripts.stage37_reinforcements.update
 tt.render = nil
@@ -50,6 +58,7 @@ tt = E:register_t("stage37_barrel1_shifted", "decal")
 tt.render.sprites[1].name = "kr4_p_stage37_prop_animado_barril01_run"
 tt.render.sprites[1].animated = true
 tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[1].random_ts = 40 / FPS
 
 tt = E:register_t("stage37_barrel2", "decal")
 tt.render.sprites[1].name = "kr4_p_stage37_prop_animado_barril02_run"
@@ -60,6 +69,7 @@ tt = E:register_t("stage37_barrel2_shifted", "decal")
 tt.render.sprites[1].name = "kr4_p_stage37_prop_animado_barril02_run"
 tt.render.sprites[1].animated = true
 tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[1].random_ts = 40 / FPS
 
 for i = 1, 2 do
 	tt = E:register_t("stage37_chicken" .. i, "decal_scripted")
@@ -74,6 +84,7 @@ for i = 1, 2 do
 	tt.render.sprites[1].z = Z_OBJECTS
 	tt.idle_animation = "run"
 	tt.flip_delay = i == 2
+	tt.render.sprites[1].random_ts = i == 2 and 40 / FPS or nil
 	tt.click_animations = {false, false, "explode"}
 	tt.click_sounds = {
 		explode = "kr4_pirates_sfx_chicken_explotion"

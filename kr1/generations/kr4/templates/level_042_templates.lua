@@ -28,13 +28,41 @@ local function blackthorne_box_template(name, size)
 		t.render.sprites[sid].prefix = "kr4_p_veznans_prisoner_box_" .. size .. "_layer" .. i
 		t.render.sprites[sid].name = "run"
 		t.render.sprites[sid].animated = true
-		t.render.sprites[sid].z = Z_OBJECTS + 10
+		t.render.sprites[sid].z = Z_OBJECTS + 11
 	end
-	return t
+	for _, s in ipairs(t.render.sprites) do
+		s.anchor.y = size == "small" and 0.26 or 0.24
+	end
 end
 
 blackthorne_box_template("blackthorne_prisoner_box_small", "small")
 blackthorne_box_template("blackthorne_prisoner_box_big", "big")
+
+for _, cfg in ipairs({{"black_corsair_death", "BLACK_CORSAIR", "kr4_p_blackcorsair", 0.321, "idle", v(-60, 40), 1}, {"macaque_death", "MACAQUE", "kr4_p_boss_macaque", 0.3, "idleLoop", v(-50, 40), 1}, {"deep_king_death", "DEEP_KING", "kr4_p_stage41_boss_deep_king_unit_layer", 0.4828, "idle", v(-65, 40), 3}, {"flying_ghost_ship_death", "FLYING_GHOST", "kr4_p_boss_ghost_unit", 0.26, "idle", v(-35, 55), 1}}) do
+	tt = E:register_t(cfg[1], "decal_scripted")
+	tt.main_script.update = scripts.blackthorne_prisoner_box.prisoner
+	tt.taunt_key = "ENEMY_" .. cfg[2] .. "_WITH_BLACKTHORNE_TAUNT_"
+	tt.taunt_offset = cfg[6]
+	for i = 1, cfg[7] do
+		local s = E:clone_c("sprite")
+		s.prefix = cfg[7] == 1 and cfg[3] or cfg[3] .. i
+		s.anchor.y = cfg[4]
+		s.name = cfg[5]
+		s.z = Z_OBJECTS + 10
+		s.draw_order = i
+		tt.render.sprites[i] = s
+	end
+end
+
+tt = E:register_t("stage41_summon", "decal_scripted")
+tt.main_script.update = scripts.stage41_blackthorne_scene.summon
+for i, suffix in ipairs({"portal", "charge"}) do
+	local s = E:clone_c("sprite")
+	s.prefix = "kr4_p_boss_blackthorne_spawn_" .. suffix
+	s.name = "in"
+	s.z = i == 1 and Z_DECALS or Z_OBJECTS + 1
+	tt.render.sprites[i] = s
+end
 
 tt = E:register_t("stage41_blackthorne_scene", "decal_scripted")
 tt.main_script.update = scripts.stage41_blackthorne_scene.update
@@ -51,13 +79,33 @@ tt.render.sprites[2].is_shadow = true
 tt.render.sprites[2].anchor = v(0.5, 0.2)
 tt.render.sprites[2].z = Z_DECALS + 1
 
+tt = E:register_t("stage41_path_bomb", "enemy_blackthorne_cluster_fragment")
+tt.bullet.damage_min = 105
+tt.bullet.damage_max = 120
+tt.bullet.damage_radius = 50
+tt.bullet.rotation_speed = math.rad(1080)
+tt.render.sprites[1].prefix = "kr4_p_boss_blackthorne_projectile_ability"
+tt.sound_events.hit = "kr4_level41_pirates_sfx_barrel_explotion"
+
+tt = E:register_t("stage41_open_path", "decal_scripted")
+tt.render = nil
+tt.main_script.update = scripts.stage41_blackthorne_scene.open_path
+
 tt = E:register_t("stage41_burst", "fx")
+tt.render.sprites[1].anchor.y = 0.2
+tt.render.sprites[1].sort_y_offset = 107
 tt.render.sprites[1].name = "kr4_p_stage41_burst_burst"
 tt.render.sprites[1].animated = true
 tt.render.sprites[1].z = Z_OBJECTS + 1
 
-tt = E:register_t("stage41_gold_shine", "decal")
-tt.render.sprites[1].name = "kr4_p_stage41_gold_run"
+tt = E:register_t("stage41_gold_shine", "decal_delayed_play")
+tt.delayed_play.min_delay = 5
+tt.delayed_play.max_delay = 8
+tt.delayed_play.play_animation = "run"
+tt.delayed_play.loop_idle = true
+tt.render.sprites[1].anchor.y = 0
+tt.render.sprites[1].prefix = "kr4_p_stage41_gold"
+tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].animated = true
 tt.render.sprites[1].z = Z_OBJECTS
 

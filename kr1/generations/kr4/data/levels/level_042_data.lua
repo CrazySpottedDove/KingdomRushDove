@@ -11,7 +11,7 @@ return {
 		"kr4_pirates_undead",
 		"kr4_pirates_black_corsair",
 		"kr4_pirates_macaque",
-		"kr4_pirates_deep_king",
+		"kr4_pirates_deep_king_final",
 		"kr4_pirates_ghost_ship",
 		"kr4_pirates_blackthorne",
 		"kr4_pirates_prisoners"

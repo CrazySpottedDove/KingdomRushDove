@@ -6,7 +6,19 @@ local U = require("utils")
 local V = require("lib.klua.vector")
 local simulation = require("simulation")
 
-local tt = E:register_t("tower_holder_kr4_winter", "tower_holder_blocked_kr4_ice")
+local tt = E:get_template("mod_svell_druid_tower_frost")
+tt.tap_hint = "decal_kr4_tower_block_tap"
+
+tt = E:register_t("decal_kr4_tower_block_tap", "decal_tween")
+tt.render.sprites[1].name = "kr4_tower_block_tap_run"
+tt.render.sprites[1].animated = true
+tt.render.sprites[1].loop = true
+tt.render.sprites[1].anchor.y = 0.1
+tt.render.sprites[1].z = Z_EFFECTS + 3
+tt.tween.disabled = true
+tt.tween.props[1].keys = {{0, 255}, {0.25, 0}}
+
+tt = E:register_t("tower_holder_kr4_winter", "tower_holder_blocked_kr4_ice")
 E:add_comps(tt, "main_script", "user_selection")
 tt.tower.type = "kr4_winter_golem"
 tt.tower_action = {

@@ -1,7 +1,7 @@
 return {
 	required_sounds = {"sounds_stage_kr4_021"},
 	required_templates = {"kr1.generations.kr4.templates.frozen_north_templates", "kr1.generations.kr4.templates.winter_templates", "kr1.generations.kr4.templates.level_021_templates"},
-	required_textures = {"go_stage_kr4_021", "go_stage_kr4_021_decor", "kr4_frozen_north", "kr4_winter", "kr4_mercenary_troll_hut"},
+	required_textures = {"go_stage_kr4_021", "go_stage_kr4_021_decor", "kr4_frozen_north", "kr4_winter", "kr4_winter_fx", "kr4_mercenary_troll_hut"},
 	level_terrain_style = TERRAIN_STYLE_KR4_ICE,
 	locked_hero = false,
 	max_upgrade_level = 6,

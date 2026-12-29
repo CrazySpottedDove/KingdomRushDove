@@ -154,7 +154,7 @@ return {
 	},
 	required_sounds = {"sounds_stage_kr4_039"},
 	required_templates = {"kr1.generations.kr4.templates.pirates_templates", "kr1.generations.kr4.templates.level_039_templates"},
-	required_textures = {"go_stage_kr4_039", "go_stage_kr4_039_decor", "kr4_pirates_props", "kr4_monkeys", "kr4_pirates", "kr4_pirates_macaque"},
+	required_textures = {"go_stage_kr4_039", "go_stage_kr4_039_decor", "kr4_pirates_props", "kr4_monkeys", "kr4_pirates_explosion", "kr4_pirates", "kr4_pirates_macaque"},
 	level_terrain_style = TERRAIN_STYLE_KR4_PIRATES,
 	locked_hero = false,
 	max_upgrade_level = 6,
