@@ -368,5 +368,30 @@ return {
 		template_name = "enemy_lord_of_afterlife",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0108",
 		portrait = "kr4_encyclopedia_creeps_0084"
+	},
+	{
+		template_name = "enemy_charly",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0085",
+		portrait = "kr4_encyclopedia_creeps_0076"
+	},
+	{
+		template_name = "enemy_velociraptor",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0083",
+		portrait = "kr4_encyclopedia_creeps_0074"
+	},
+	{
+		template_name = "enemy_pterodactyl",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0084",
+		portrait = "kr4_encyclopedia_creeps_0075"
+	},
+	{
+		template_name = "enemy_prehistoric_dwarf",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0082",
+		portrait = "kr4_encyclopedia_creeps_0073"
+	},
+	{
+		template_name = "enemy_boss_great_t",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0109",
+		portrait = "kr4_encyclopedia_creeps_0085"
 	}
 }

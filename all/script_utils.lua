@@ -898,6 +898,16 @@ function SU.create_attack_damage(a, target_id, this)
 	return E.assign_damage(a.damage_type, value, this.id, target_id)
 end
 
+function SU.y_fly_to(this, store, to, duration, height)
+	local x, y, start = this.pos.x, this.pos.y, store.tick_ts
+	while store.tick_ts - start < duration do
+		local t = (store.tick_ts - start) / duration
+		this.pos.x = x + (to.x - x) * t
+		this.pos.y = y + (to.y - y) * t + 4 * height * t * (1 - t)
+		coroutine.yield()
+	end
+end
+
 ---抛物线初速度
 ---@param from table 起点
 ---@param to table 终点

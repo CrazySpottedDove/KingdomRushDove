@@ -358,5 +358,25 @@ return {
 	enemy_lord_of_afterlife = {
 		icon = "kr4_info_portraits_enemies_0086",
 		layout = N_ENEMY
+	},
+	enemy_charly = {
+		icon = "kr4_info_portraits_enemies_0092",
+		layout = N_ENEMY
+	},
+	enemy_velociraptor = {
+		icon = "kr4_info_portraits_enemies_0088",
+		layout = N_ENEMY
+	},
+	enemy_pterodactyl = {
+		icon = "kr4_info_portraits_enemies_0090",
+		layout = N_ENEMY
+	},
+	enemy_prehistoric_dwarf = {
+		icon = "kr4_info_portraits_enemies_0089",
+		layout = N_ENEMY
+	},
+	enemy_boss_great_t = {
+		icon = "kr4_info_portraits_enemies_0091",
+		layout = N_ENEMY
 	}
 }

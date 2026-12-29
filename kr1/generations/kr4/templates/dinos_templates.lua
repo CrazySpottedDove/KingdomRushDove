@@ -1,0 +1,145 @@
+local E = require("entity_db")
+local P = require("path_db")
+local S = require("sound_db")
+local SU = require("script_utils")
+local U = require("utils")
+local V = require("lib.klua.vector")
+local simulation = require("simulation")
+
+local tt = E:register_t("controller_kr4_dinos_ambience")
+E:add_comps(tt, "main_script")
+tt.main_script.update = function(this, store)
+	while true do
+		U.y_wait_unconditional(store, math.random(15, 25))
+		S:queue("ambiental_sound_prehistoric_birds_var" .. math.random(1, 4))
+	end
+end
+
+tt = E:register_t("decal_kr4_dino_click", "decal_scripted")
+E:add_comps(tt, "ui")
+tt.ui.can_select = false
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+tt.main_script.update = function(this, store)
+	for _, step in ipairs(this.steps) do
+		local ts = store.tick_ts + math.random(5, 10)
+		while not this.ui.clicked do
+			if this.random_run and store.tick_ts >= ts then
+				U.y_animation_play_default(this, "run", nil, store.tick_ts)
+				ts = store.tick_ts + math.random(5, 10)
+			end
+			coroutine.yield()
+		end
+		this.ui.clicked = false
+		if step[2] then
+			S:queue(step[2])
+		end
+		if step[3] then
+			S:queue(step[3], {
+				delay = 1
+			})
+		end
+		U.y_animation_play_default(this, step[1], nil, store.tick_ts)
+	end
+	this.ui.can_click = false
+end
+
+for _, name in ipairs({"velociraptor_eat_small", "velociraptor_eat_big", "prehistoric_dwarf_hit", "dino_nest_egg_explosion"}) do
+	tt = E:register_t("fx_kr4_" .. name, "fx")
+	tt.render.sprites[1].exo = true
+	tt.render.sprites[1].prefix = "kr4_" .. name
+	tt.render.sprites[1].name = "run"
+end
+
+tt = E:register_t("decal_kr4_prehistoric_dwarf_warcry", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_prehistoric_dwarf_warcry"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_DECALS + 1
+tt.main_script.update = function(this, store)
+	local target = this.target
+	S:queue("velociraptor_speed_buff")
+	local extra = target.health.hp_max * 0.5
+	target.health.hp_max = target.health.hp_max + extra
+	U.heal(target, extra)
+	SU.insert_unit_damage_factor_by_factor(target, 1.5)
+	U.speed_mul(target, 1.3)
+	target.render.sprites[1].angles.walk = {"fastWalk", "fastWalkUp", "fastWalkDown"}
+	this.pos = target.pos
+	U.y_wait(store, 5, function()
+		return target.health.dead or not store.entities[target.id]
+	end)
+	target.health.hp_max = target.health.hp_max - extra
+	target.health.hp = math.min(target.health.hp, target.health.hp_max)
+	SU.remove_unit_damage_factor_by_factor(target, 1.5)
+	U.speed_div(target, 1.3)
+	target.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+	target.warcry = nil
+	simulation:queue_remove_entity(this)
+end
+
+local function hatch(pos)
+	local node = P:nearest_nodes(pos.x, pos.y, nil, nil, true)[1]
+	local raptor = E:create_entity("enemy_velociraptor")
+	raptor.nav_path.pi, raptor.nav_path.spi, raptor.nav_path.ni = node[1], node[2], node[3]
+	raptor.pos = V.vclone(pos)
+	raptor.render.sprites[1].name = "spawn"
+	raptor.enemy.gold = 0
+	simulation:queue_insert_entity(raptor)
+end
+
+tt = E:register_t("decal_kr4_velociraptor_egg", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_velociraptor_egg"
+tt.render.sprites[1].name = "spawn"
+tt.main_script.update = function(this, store)
+	local ts = store.tick_ts
+	U.y_animation_play_default(this, "spawn", nil, ts)
+	U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, ts + 2 - store.tick_ts)
+	U.y_animation_play_default(this, "shake", nil, store.tick_ts)
+	U.y_wait_unconditional(store, ts + 4 - store.tick_ts)
+	hatch(this.pos)
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_dino_nest_top", "decal")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_dino_nest_top"
+
+tt = E:register_t("decal_kr4_dino_nest_bottom", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_dino_nest_bottom"
+tt.render.sprites[1].z = Z_DECALS + 1
+tt.main_script.update = function(this, store)
+	local schedule = {}
+	for wave, batches in pairs(this.waves) do
+		local times = {}
+		for _, batch in ipairs(batches) do
+			for i = 0, batch[2] - 1 do
+				times[#times + 1] = batch[1] + i * batch[3]
+			end
+		end
+		schedule[wave] = times
+	end
+	local top = SU.insert_sprite(store, "decal_kr4_dino_nest_top", V.v(this.pos.x, this.pos.y - 16))
+	local wave, start, index
+	while not store.waves_finished do
+		if wave ~= store.wave_group_number then
+			wave, start, index = store.wave_group_number, store.tick_ts, 1
+		end
+		local times = schedule[wave]
+		if times and times[index] and store.tick_ts - start >= times[index] then
+			index = index + 1
+			S:queue("bush_egg_break_var" .. math.random(1, 3))
+			U.animation_start_default(top, "run", nil, store.tick_ts, false)
+			U.animation_start_default(this, "run", nil, store.tick_ts, false)
+			SU.insert_sprite(store, "fx_kr4_dino_nest_egg_explosion", this.pos)
+			hatch(this.pos)
+			U.y_animation_wait_default(top)
+			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+			U.animation_start_default(top, "idle", nil, store.tick_ts, true)
+		end
+		coroutine.yield()
+	end
+end

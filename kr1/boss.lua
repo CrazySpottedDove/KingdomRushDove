@@ -5643,6 +5643,45 @@ tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 tt.teleports = {{92, 3, 97}, {117, 2, 122}}
 
+tt = RT("enemy_boss_great_t", "boss")
+tt.health.dead_lifetime = 11
+AC(tt, "melee")
+tt.enemy.gold = 0
+tt.enemy.lives_cost = 999
+tt.enemy.melee_slot = v(50, 0)
+tt.health.hp_max = 8000
+tt.health.magic_armor = 0.6
+tt.health_bar.offset = v(0, 115)
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.info.portrait = "kr4_info_portraits_enemies_0091"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_boss_great_t.update
+tt.motion.max_speed = 10
+tt.render.sprites[1].prefix = "kr4_great_t"
+tt.render.sprites[1].name = "spawn"
+tt.render.sprites[1].angles = {
+	walk = {"walk"}
+}
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].flip_x = true
+tt.ui.click_rect = r(-48, 0, 96, 115)
+tt.unit.hit_offset = v(0, 45)
+tt.unit.mod_offset = v(0, 55)
+tt.unit.head_offset = v(-38, 105)
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_THORN)
+tt.melee.attacks[1] = CC("area_attack")
+tt.melee.attacks[1].animation = "melee"
+tt.melee.attacks[1].cooldown = 2
+tt.melee.attacks[1].damage_min = 300
+tt.melee.attacks[1].damage_max = 370
+tt.melee.attacks[1].damage_radius = 50
+tt.melee.attacks[1].count = 20
+tt.melee.attacks[1].hit_time = 0.33
+tt.melee.attacks[1].hit_offset = v(65, 0)
+tt.melee.attacks[1].hit_fx = "fx_kr4_great_t_hit1"
+tt.melee.attacks[1].sound_hit = "kr4_enemies_boss_great_t_hit_melee"
+
 for i, name in ipairs({"enemy_lord_of_afterlife", "enemy_lord_of_afterlife_2"}) do
 	tt = RT(name, "boss")
 	tt.enemy.gold = 0
