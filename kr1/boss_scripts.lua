@@ -16131,6 +16131,25 @@ function scripts.raise_apex_shard(store, source, target)
 	end
 end
 
+scripts.enemy_lord_of_afterlife = {}
+
+function scripts.enemy_lord_of_afterlife.update(this, store)
+	this.health.ignore_damage = true
+	this.health_bar.hidden = true
+	U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	this.health_bar.hidden = false
+	this.health.ignore_damage = false
+	while not this.health.dead do
+		SU.y_enemy_walk_until_blocked(store, this, true)
+		coroutine.yield()
+	end
+	this.health_bar.hidden = true
+	this.render.sprites[2].hidden = true
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	this.defeated = true
+	simulation:queue_remove_entity(this)
+end
+
 scripts.enemy_dragon_king = {}
 
 local function dragon_spit(this, store, dead)

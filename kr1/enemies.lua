@@ -17439,6 +17439,99 @@ tt.dps.damage_min = 10
 tt.dps.damage_max = 10
 tt.dps.damage_type = DAMAGE_TRUE
 
+local function halloween_enemy(name, prefix, hp, speed, gold, lives, height, anchor, portrait, sound, low, high, cooldown, hit)
+	local tt = kr4_branch_enemy(name, hp, speed, gold, lives, height, anchor, portrait)
+	tt.render.sprites[1].prefix = "kr4_" .. prefix
+	tt.render.sprites[2].name = "kr4_" .. prefix .. "_shadow"
+	tt.sound_events.death = sound
+	tt.unit.blood_color = BLOOD_NONE
+	tt.unit.show_blood_pool = false
+	if low then
+		AC(tt, "melee")
+		local a = tt.melee.attacks[1]
+		a.damage_min, a.damage_max = low, high
+		a.cooldown, a.hit_time = cooldown, hit
+	end
+	return tt
+end
+
+tt = halloween_enemy("kr4_ghost", "ghost", 110, 35, 16, 1, 47, 0.166, 80, "kr4_puff_death_sound")
+tt.health.armor = 1
+tt.health.immune_to = DAMAGE_PHYSICAL_GROUP
+tt.main_script.update = scripts.enemy_passive.update
+tt.vis.bans = bor(F_BLOCK, F_MOD, F_BLOOD, F_STUN, F_POISON, F_POLYMORPH)
+
+tt = halloween_enemy("haunted_skeleton", "haunted_skeleton", 160, 30, 22, 1, 30, 0.257, 81, "kr4_haunted_skeleton_death", 15, 30, 1, 0.3)
+tt.health.magic_armor = 0.8
+tt.death_heal = 100
+
+tt = halloween_enemy("bone_carrier", "bone_carrier", 1400, 15, 95, 2, 48, 0.22, 79, "dwarves_sulfur_alchemist_death", 120, 160, 2, 0.433)
+tt.health.armor = 0.8
+tt.death_heal = 200
+tt.unit.size = UNIT_SIZE_LARGE
+
+tt = halloween_enemy("werewolf_db", "werewolf", 560, 50, 35, 1, 34, 0.171, 84, "DeathHuman", 40, 60, 1, 0.466)
+AC(tt, "regen")
+tt.health.magic_armor = 0.25
+tt.regen.cooldown = 1
+tt.regen.health = 15
+
+tt = halloween_enemy("corrosive_soul", "corrosive_soul", 700, 65, 70, 1, 42, 0.125, 78, "kr4_corrosive_soul_death", 35, 45, 0.6, 0.466)
+tt.health.armor = 0.5
+tt.melee.attacks[1].damage_type = DAMAGE_TRUE
+
+tt = RT("enemy_kr4_screecher_bat", "enemy_screecher_bat")
+tt.enemy.gold = 14
+tt.health.hp_max = 120
+tt.health_bar.offset.y = 80
+tt.info.portrait = "kr4_info_portraits_enemies_0083"
+tt.motion.max_speed = 60
+tt.render.sprites[1].anchor.y = 0.03
+tt.render.sprites[1].prefix = "kr4_screecher_bat"
+tt.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+tt.render.sprites[2].name = "kr4_screecher_bat_shadow"
+tt.render.sprites[2].anchor.y = 0.03
+tt.sound_events.death = "kr4_puff_death_sound"
+tt.timed_attacks.list[1].mod = "mod_kr4_screecher_bat_stun"
+tt.timed_attacks.list[1].cooldown = 5
+tt.timed_attacks.list[1].max_range = 100
+tt.timed_attacks.list[1].max_targets = 1
+tt.timed_attacks.list[1].sound = "kr4_screecher_bat_attack"
+
+tt = RT("mod_kr4_screecher_bat_stun", "mod_stun")
+tt.modifier.duration = 6
+tt.modifier.duration_heroes = 6
+tt.render.sprites[1].prefix = "kr4_screecher_bat_stun_modifier"
+tt.render.sprites[1].name = "loop"
+tt.render.sprites[1].size_names = nil
+
+tt = halloween_enemy("lich", "lich", 400, 18, 85, 2, 42, 0.176, 82, "kr4_frog_erudite_shot", 40, 70, 2, 0.466)
+AC(tt, "ranged")
+tt.health.magic_armor = 0.9
+tt.main_script.update = scripts.enemy_lich.update
+tt.ranged.attacks[1].bullet = "ray_kr4_lich"
+tt.ranged.attacks[1].bullet_start_offset = {v(15, 48)}
+tt.ranged.attacks[1].cooldown = 2
+tt.ranged.attacks[1].min_range = 50
+tt.ranged.attacks[1].max_range = 300
+tt.ranged.attacks[1].shoot_time = 0.633
+tt.ranged.attacks[1].hold_advance = true
+
+tt = RT("ray_kr4_lich", "bullet")
+tt.image_width = 210 * 32 / 45
+tt.main_script.update = scripts.ray_enemy.update
+tt.render.sprites[1].name = "kr4_lich_ray_travel"
+tt.render.sprites[1].loop = false
+tt.render.sprites[1].anchor = v(0, 0.5)
+tt.bullet.damage_type = DAMAGE_MAGICAL
+tt.bullet.damage_min = 60
+tt.bullet.damage_max = 90
+tt.bullet.hit_time = 0.2
+tt.bullet.hit_fx = "fx_kr4_lich_ray"
+
+tt = RT("fx_kr4_lich_ray", "fx")
+tt.render.sprites[1].name = "kr4_lich_ray_hit_fx_run"
+
 tt = kr4_branch_enemy("mogwai", 40, 65, 5, 1, 30, 0.355, 75)
 AC(tt, "melee")
 tt.melee.attacks[1].damage_min = 8
