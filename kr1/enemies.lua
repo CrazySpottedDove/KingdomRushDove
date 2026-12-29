@@ -17342,7 +17342,7 @@ tt = RT("enemy_apex_shard_gold", "enemy_apex_shard")
 tt.info.i18n_key = "ENEMY_APEX_SHARD"
 tt.enemy.gold = 6
 
-local function winter_enemy(name, hp, speed, gold, lives, height, anchor, portrait, low, high, cooldown, hit)
+local function kr4_branch_enemy(name, hp, speed, gold, lives, height, anchor, portrait)
 	local tt = RT("enemy_" .. name, "enemy")
 	tt.enemy.gold = gold
 	tt.enemy.lives_cost = lives
@@ -17363,6 +17363,11 @@ local function winter_enemy(name, hp, speed, gold, lives, height, anchor, portra
 	tt.unit.hit_offset = v(0, height * 0.42)
 	tt.unit.mod_offset = v(0, height * 0.45)
 	tt.unit.head_offset = v(0, height)
+	return tt
+end
+
+local function winter_enemy(name, hp, speed, gold, lives, height, anchor, portrait, low, high, cooldown, hit)
+	local tt = kr4_branch_enemy(name, hp, speed, gold, lives, height, anchor, portrait)
 	tt.unit.blood_color = BLOOD_NONE
 	tt.sound_events.death = nil
 	if name ~= "frozen_soul" then
@@ -17433,6 +17438,52 @@ tt.dps.damage_every = 0.5
 tt.dps.damage_min = 10
 tt.dps.damage_max = 10
 tt.dps.damage_type = DAMAGE_TRUE
+
+tt = kr4_branch_enemy("mogwai", 40, 65, 5, 1, 30, 0.355, 75)
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 8
+tt.melee.attacks[1].damage_max = 12
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.466
+tt.main_script.update = scripts.enemy_mogwai.update
+tt.duplicate = "enemy_mogwai2"
+tt.wet_until = -1
+
+tt = RT("enemy_mogwai2", "enemy_mogwai")
+tt.info.i18n_key = "ENEMY_MOGWAI"
+tt.enemy.gold = 0
+tt.duplicate = "enemy_mogwai3"
+
+tt = RT("enemy_mogwai3", "enemy_mogwai2")
+tt.duplicate = nil
+
+tt = kr4_branch_enemy("nian", 800, 65, 90, 1, 41, 0.21, 76)
+AC(tt, "melee")
+tt.health.magic_armor = 0.3
+tt.melee.attacks[1].damage_min = 30
+tt.melee.attacks[1].damage_max = 40
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.4
+tt.sound_events.death = nil
+tt.wet_until = -1
+for i, effect in ipairs({"healing", "ripple"}) do
+	local s = CC("sprite")
+	s.name = "nian_regen_effect_" .. effect .. "_run"
+	s.ignore_start = true
+	s.hidden = true
+	s.z = i == 1 and Z_OBJECTS + 1 or Z_DECALS + 2
+	s.offset.y = i == 1 and 18 or 0
+	tt.render.sprites[i + 2] = s
+end
+
+for _, part in ipairs({"head", "body"}) do
+	local head = part == "head"
+	tt = kr4_branch_enemy("carnival_dragon_" .. part, head and 850 or 400, 15, head and 40 or 15, head and 2 or 1, head and 55 or 40, head and 0.1 or 0.164, 77)
+	tt.info.i18n_key = "ENEMY_CARNIVAL"
+	tt.main_script.update = scripts.enemy_passive.update
+	tt.vis.bans = bor(F_BLOCK, F_MOD, F_STUN, F_FREEZE, F_POISON, F_POLYMORPH)
+	tt.sound_events.death = "barbarians_nanoq_death"
+end
 
 tt = RT("enemy_footman", "enemy")
 AC(tt, "melee")

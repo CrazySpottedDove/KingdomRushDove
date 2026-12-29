@@ -1,4 +1,125 @@
 return {
+	stage_kr4_024_magicstove_absortion = {
+		files = {"kr4_level23_magicstove_absortion.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_024_magicstove_coins = {
+		files = {"kr4_level23_magicstove_coins.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_024_magicstove_hit = {
+		files = {"kr4_level23_magicstove_hit.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_024_fireworks_explode = {
+		files = {"kr4_level23_fireworks_explode.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_024_fireworks_launch = {
+		files = {"kr4_level23_fireworks_launch.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_025_followthemaster = {
+		files = {"kr4_level24_followthemaster.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_026_dragonking_movement_dive = {
+		files = {"kr4_level25_dragonking_movement_dive.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_026_dragonking_movement_emerge = {
+		files = {"kr4_level25_dragonking_movement_emerge.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_026_dragonking_movement_loop = {
+		files = {"kr4_level25_dragonking_movement_loop.ogg"},
+		gain = 1,
+		loop = true,
+		source_group = "SFX"
+	},
+	stage_kr4_026_dragonking_waterballspit = {
+		files = {"kr4_level25_dragonking_waterballspit.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_026_dragonking_waterballsplash = {
+		files = {"kr4_level25_dragonking_waterballsplash.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_mogwai_reproduction = {
+		files = {"kr4_mogwai_reproduction.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_024 = {
+		files = {"KR_China_Exploracion_v3.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_024 = {
+		files = {"KR_China_Guerra_v2.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_025 = {
+		files = {"KR_China_Exploracion_Variacion_v2.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_025 = {
+		files = {"KR_China_Guerra_Variacion_v2.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_026 = {
+		files = {"KR_China_Exploracion_v3.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_026 = {
+		files = {"KR_China_Guerra_v2.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_026 = {
+		files = {"KR_China_Guerra_Variacion_v2.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	["kr4_bolt_release"] = {
 		files = {"kr4_bolt_release.ogg"},
 		gain = 0.65,

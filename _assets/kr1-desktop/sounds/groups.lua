@@ -1,4 +1,79 @@
 return {
+	sounds_stage_kr4_024 = {
+		sounds = {
+			"MusicBattlePrep_kr4_024",
+			"MusicBattle_kr4_024",
+			"stage_kr4_024_magicstove_absortion",
+			"stage_kr4_024_magicstove_coins",
+			"stage_kr4_024_magicstove_hit",
+			"stage_kr4_024_fireworks_explode",
+			"stage_kr4_024_fireworks_launch",
+			"kr4_mogwai_reproduction",
+			"linirea_arcane_magus_attack_cast",
+			"linirea_arcane_magus_attack_impacts",
+			"linirea_arcane_magus_teleport",
+			"linirea_arcane_magus_teleportspell",
+			"linirea_elite_footman_improve",
+			"linirea_high_sorcerer_hit",
+			"linirea_high_sorcerer_sheep_explode",
+			"linirea_high_sorcerer_sheepbleat",
+			"linirea_high_sorcerer_sheepspell",
+			"linirea_sheep_exploding"
+		}
+	},
+	sounds_stage_kr4_025 = {
+		sounds = {
+			"MusicBattlePrep_kr4_025",
+			"MusicBattle_kr4_025",
+			"stage_kr4_024_magicstove_absortion",
+			"stage_kr4_024_magicstove_coins",
+			"stage_kr4_024_magicstove_hit",
+			"stage_kr4_024_fireworks_explode",
+			"stage_kr4_024_fireworks_launch",
+			"stage_kr4_025_followthemaster",
+			"kr4_mogwai_reproduction",
+			"linirea_arcane_magus_attack_cast",
+			"linirea_arcane_magus_attack_impacts",
+			"linirea_arcane_magus_teleport",
+			"linirea_arcane_magus_teleportspell",
+			"linirea_elite_footman_improve",
+			"linirea_high_sorcerer_hit",
+			"linirea_high_sorcerer_sheep_explode",
+			"linirea_high_sorcerer_sheepbleat",
+			"linirea_high_sorcerer_sheepspell",
+			"linirea_sheep_exploding",
+			"barbarians_nanoq_death"
+		}
+	},
+	sounds_stage_kr4_026 = {
+		sounds = {
+			"MusicBattlePrep_kr4_026",
+			"MusicBattle_kr4_026",
+			"MusicBossFight_kr4_026",
+			"stage_kr4_024_magicstove_absortion",
+			"stage_kr4_024_magicstove_coins",
+			"stage_kr4_024_magicstove_hit",
+			"stage_kr4_024_fireworks_explode",
+			"stage_kr4_024_fireworks_launch",
+			"stage_kr4_026_dragonking_movement_dive",
+			"stage_kr4_026_dragonking_movement_emerge",
+			"stage_kr4_026_dragonking_movement_loop",
+			"stage_kr4_026_dragonking_waterballspit",
+			"stage_kr4_026_dragonking_waterballsplash",
+			"kr4_mogwai_reproduction",
+			"linirea_arcane_magus_attack_cast",
+			"linirea_arcane_magus_attack_impacts",
+			"linirea_arcane_magus_teleport",
+			"linirea_arcane_magus_teleportspell",
+			"linirea_elite_footman_improve",
+			"linirea_high_sorcerer_hit",
+			"linirea_high_sorcerer_sheep_explode",
+			"linirea_high_sorcerer_sheepbleat",
+			"linirea_high_sorcerer_sheepspell",
+			"linirea_sheep_exploding",
+			"barbarians_nanoq_death"
+		}
+	},
 	sounds_stage_kr4_018 = {
 		sounds = {
 			"kr4_frog_chaser_jump",

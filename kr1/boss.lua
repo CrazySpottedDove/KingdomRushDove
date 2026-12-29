@@ -5643,6 +5643,39 @@ tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 tt.teleports = {{92, 3, 97}, {117, 2, 122}}
 
+tt = RT("enemy_dragon_king", "boss")
+tt.enemy.gold = 0
+tt.enemy.lives_cost = 999
+tt.health.hp_max = 8000
+tt.health.ignore_delete_after = true
+tt.health_bar.offset = v(0, 145)
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+tt.info.portrait = "kr4_info_portraits_enemies_0087"
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.enemy_dragon_king.update
+tt.motion.max_speed = 10
+tt.ui.click_rect = r(-50, 0, 100, 135)
+tt.unit.blood_color = BLOOD_NONE
+tt.unit.can_explode = false
+tt.unit.can_disintegrate = false
+tt.unit.hit_offset = v(0, 40)
+tt.unit.mod_offset = v(0, 40)
+tt.unit.head_offset = v(0, 60)
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.bans = bor(F_BLOCK, F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
+for i = 1, 34 do
+	local s = CC("sprite")
+	local body = i > 30
+	s.prefix = body and "dragon_king_boss_body_layer" .. (i - 30) or "dragon_king_boss_layer" .. i
+	s.name = "idle"
+	s.group = body and 2 or 1
+	s.anchor = v(0.5, 0.113)
+	s.z = body and Z_OBJECTS - 1 or Z_OBJECTS
+	s.hidden = body
+	s.draw_order = i
+	tt.render.sprites[i] = s
+end
+
 tt = RT("enemy_winter_queen", "boss")
 AC(tt, "melee")
 tt.enemy.gold = 0

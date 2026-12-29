@@ -1,4 +1,322 @@
 return {
+	Stage_25_reflejos_agua_run = {
+		from = 1,
+		prefix = "Stage_25_reflejos_agua",
+		to = 30
+	},
+	Stage_25_waves_h_run = {
+		from = 1,
+		prefix = "Stage_25_waves_h",
+		to = 27
+	},
+	Stage_25_waves_v_run = {
+		from = 1,
+		prefix = "Stage_25_waves_v",
+		to = 27
+	},
+	achievement_fireworks_box_idle = {
+		from = 1,
+		prefix = "achievement_fireworks_box",
+		to = 1
+	},
+	achievement_fireworks_box_run = {
+		from = 2,
+		prefix = "achievement_fireworks_box",
+		to = 77
+	},
+	achievement_fireworks_particle_run = {
+		from = 1,
+		prefix = "achievement_fireworks_particle",
+		to = 13
+	},
+	achievement_shaolin_master_action = {
+		from = 9,
+		prefix = "achievement_shaolin_master",
+		to = 60
+	},
+	achievement_shaolin_master_idle = {
+		from = 7,
+		prefix = "achievement_shaolin_master",
+		to = 8
+	},
+	achievement_shaolin_master_in = {
+		from = 1,
+		prefix = "achievement_shaolin_master",
+		to = 6
+	},
+	achievement_shaolin_master_out = {
+		from = 61,
+		prefix = "achievement_shaolin_master",
+		to = 84
+	},
+	carnival_dragon_body_death = {
+		from = 97,
+		prefix = "carnival_dragon_body",
+		to = 120
+	},
+	carnival_dragon_body_idle = {
+		from = 1,
+		prefix = "carnival_dragon_body",
+		to = 1
+	},
+	carnival_dragon_body_walk = {
+		from = 1,
+		prefix = "carnival_dragon_body",
+		to = 32
+	},
+	carnival_dragon_body_walkDown = {
+		from = 33,
+		prefix = "carnival_dragon_body",
+		to = 64
+	},
+	carnival_dragon_body_walkUp = {
+		from = 65,
+		prefix = "carnival_dragon_body",
+		to = 96
+	},
+	carnival_dragon_head_death = {
+		from = 97,
+		prefix = "carnival_dragon_head",
+		to = 141
+	},
+	carnival_dragon_head_idle = {
+		from = 1,
+		prefix = "carnival_dragon_head",
+		to = 1
+	},
+	carnival_dragon_head_walk = {
+		from = 1,
+		prefix = "carnival_dragon_head",
+		to = 32
+	},
+	carnival_dragon_head_walkDown = {
+		from = 33,
+		prefix = "carnival_dragon_head",
+		to = 64
+	},
+	carnival_dragon_head_walkUp = {
+		from = 65,
+		prefix = "carnival_dragon_head",
+		to = 96
+	},
+	cascade_run = {
+		from = 1,
+		prefix = "cascade",
+		to = 15
+	},
+	cascade_water_flow_run = {
+		from = 1,
+		prefix = "cascade_water_flow",
+		to = 21
+	},
+	dragon_king_boss_body_layerX_death = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "dragon_king_boss_body_layer%i",
+		from = 95,
+		to = 120
+	},
+	dragon_king_boss_body_layerX_idle = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "dragon_king_boss_body_layer%i",
+		from = 1,
+		to = 6
+	},
+	dragon_king_boss_body_layerX_inHead = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "dragon_king_boss_body_layer%i",
+		from = 66,
+		to = 94
+	},
+	dragon_king_boss_body_layerX_inSlide = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "dragon_king_boss_body_layer%i",
+		from = 52,
+		to = 65
+	},
+	dragon_king_boss_body_layerX_outTail = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "dragon_king_boss_body_layer%i",
+		from = 7,
+		to = 51
+	},
+	dragon_king_boss_death_water_fx_run = {
+		from = 1,
+		prefix = "dragon_king_boss_death_water_fx",
+		to = 18
+	},
+	dragon_king_boss_layerX_attack = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 54,
+		to = 83
+	},
+	dragon_king_boss_layerX_death = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 118,
+		to = 190
+	},
+	dragon_king_boss_layerX_idle = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 1,
+		to = 44
+	},
+	dragon_king_boss_layerX_in = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 84,
+		to = 100
+	},
+	dragon_king_boss_layerX_out = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 101,
+		to = 117
+	},
+	dragon_king_boss_layerX_talkLoop = {
+		layer_from = 1,
+		layer_to = 30,
+		layer_prefix = "dragon_king_boss_layer%i",
+		from = 45,
+		to = 53
+	},
+	dragon_king_boss_particle_run = {
+		from = 1,
+		prefix = "dragon_king_boss_particle",
+		to = 12
+	},
+	mogwai_attack = {
+		from = 50,
+		prefix = "mogwai",
+		to = 81
+	},
+	mogwai_death = {
+		from = 82,
+		prefix = "mogwai",
+		to = 95
+	},
+	mogwai_idle = {
+		from = 1,
+		prefix = "mogwai",
+		to = 1
+	},
+	mogwai_multiply = {
+		from = 96,
+		prefix = "mogwai",
+		to = 125
+	},
+	mogwai_spawn = {
+		from = 126,
+		prefix = "mogwai",
+		to = 137
+	},
+	mogwai_walk = {
+		from = 2,
+		prefix = "mogwai",
+		to = 17
+	},
+	mogwai_walkDown = {
+		from = 18,
+		prefix = "mogwai",
+		to = 33
+	},
+	mogwai_walkUp = {
+		from = 34,
+		prefix = "mogwai",
+		to = 49
+	},
+	nian_attack = {
+		from = 50,
+		prefix = "nian",
+		to = 70
+	},
+	nian_death = {
+		from = 71,
+		prefix = "nian",
+		to = 89
+	},
+	nian_idle = {
+		from = 1,
+		prefix = "nian",
+		to = 1
+	},
+	nian_regen_effect_healing_run = {
+		from = 1,
+		prefix = "nian_regen_effect_healing",
+		to = 40
+	},
+	nian_regen_effect_ripple_run = {
+		from = 1,
+		prefix = "nian_regen_effect_ripple",
+		to = 40
+	},
+	nian_walk = {
+		from = 2,
+		prefix = "nian",
+		to = 17
+	},
+	nian_walkDown = {
+		from = 18,
+		prefix = "nian",
+		to = 33
+	},
+	nian_walkUp = {
+		from = 34,
+		prefix = "nian",
+		to = 49
+	},
+	taoist_stove_coin_run = {
+		from = 1,
+		prefix = "taoist_stove_coin",
+		to = 36
+	},
+	taoist_stove_fx_run = {
+		from = 1,
+		prefix = "taoist_stove_fx",
+		to = 49
+	},
+	taoist_stove_layerX_cooldown = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "taoist_stove_layer%i",
+		from = 1,
+		to = 30
+	},
+	taoist_stove_layerX_ready = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "taoist_stove_layer%i",
+		from = 31,
+		to = 54
+	},
+	taoist_stove_layerX_shoot = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "taoist_stove_layer%i",
+		from = 55,
+		to = 78
+	},
+	taoist_stove_particle_run = {
+		from = 1,
+		prefix = "taoist_stove_particle",
+		to = 8
+	},
+	taoist_stove_soul_run = {
+		from = 1,
+		prefix = "taoist_stove_soul",
+		to = 8
+	},
 	frozen_heart_attack = {
 		from = 104,
 		prefix = "frozen_heart",
