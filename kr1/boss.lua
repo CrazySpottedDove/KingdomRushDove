@@ -5598,7 +5598,7 @@ tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(50, 0)
 tt.health.hp_max = 7000
 tt.health.ignore_delete_after = true
-tt.health_bar.offset = v(0, 110)
+tt.health_bar.offset = v(0, 120)
 tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.info.i18n_key = "ENEMY_BOSS_POLYX_ENCYC"
 tt.info.portrait = "kr4_info_portraits_enemies_0068"
@@ -5666,7 +5666,7 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].flip_x = true
 tt.ui.click_rect = r(-48, 0, 96, 115)
 tt.unit.hit_offset = v(0, 45)
-tt.unit.mod_offset = v(0, 55)
+tt.unit.mod_offset = v(0, 45)
 tt.unit.head_offset = v(-38, 105)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_THORN)
@@ -5675,6 +5675,7 @@ tt.melee.attacks[1].animation = "melee"
 tt.melee.attacks[1].cooldown = 2
 tt.melee.attacks[1].damage_min = 300
 tt.melee.attacks[1].damage_max = 370
+tt.melee.attacks[1].damage_type = DAMAGE_PHYSICAL
 tt.melee.attacks[1].damage_radius = 50
 tt.melee.attacks[1].count = 20
 tt.melee.attacks[1].hit_time = 0.33
@@ -5712,9 +5713,9 @@ for i, name in ipairs({"enemy_lord_of_afterlife", "enemy_lord_of_afterlife_2"}) 
 	tt.unit.blood_color = BLOOD_NONE
 	tt.unit.can_explode = false
 	tt.unit.can_disintegrate = false
-	tt.unit.hit_offset = v(0, 32)
-	tt.unit.mod_offset = v(0, 32)
-	tt.unit.head_offset = v(0, 60)
+	tt.unit.hit_offset = v(0, 35)
+	tt.unit.mod_offset = v(0, 35)
+	tt.unit.head_offset = v(0, 55)
 	tt.unit.size = UNIT_SIZE_LARGE
 	tt.vis.bans = bor(F_BLOCK, F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 end
@@ -5802,9 +5803,9 @@ tt.ui.click_rect = r(-40, 0, 80, 105)
 tt.unit.blood_color = BLOOD_NONE
 tt.unit.can_explode = false
 tt.unit.can_disintegrate = false
-tt.unit.hit_offset = v(0, 50)
-tt.unit.mod_offset = v(0, 50)
-tt.unit.head_offset = v(0, 105)
+tt.unit.hit_offset = v(0, 35)
+tt.unit.mod_offset = v(0, 35)
+tt.unit.head_offset = v(0, 90)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 
@@ -5825,9 +5826,9 @@ tt.render.sprites[1].angles = {
 	walk = {"walk", "walkUp", "walkDown"}
 }
 tt.ui.click_rect = r(-24, 0, 48, 48)
-tt.unit.hit_offset = v(0, 24)
-tt.unit.mod_offset = v(0, 25)
-tt.unit.head_offset = v(0, 48)
+tt.unit.hit_offset = v(0, 14)
+tt.unit.mod_offset = v(0, 13)
+tt.unit.head_offset = v(0, 43)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_THORN)
 tt.render.sprites[2] = CC("sprite")
@@ -5874,9 +5875,9 @@ tt.render.sprites[1].angles = {
 	walk = {"walk", "walkUp", "walkDown"}
 }
 tt.ui.click_rect = r(-24, 0, 48, 46)
-tt.unit.hit_offset = v(0, 24)
-tt.unit.mod_offset = v(0, 25)
-tt.unit.head_offset = v(0, 46)
+tt.unit.hit_offset = v(0, 15)
+tt.unit.mod_offset = v(0, 12)
+tt.unit.head_offset = v(0, 28)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_THORN)
 tt.render.sprites[2] = CC("sprite")
@@ -5891,6 +5892,7 @@ tt.melee.attacks[1] = CC("area_attack")
 tt.melee.attacks[1].animation = "special"
 tt.melee.attacks[1].damage_min = 184
 tt.melee.attacks[1].damage_max = 272
+tt.melee.attacks[1].damage_type = DAMAGE_PHYSICAL
 tt.melee.attacks[1].damage_radius = 60
 tt.melee.attacks[1].count = 8
 tt.melee.attacks[1].hit_time = 0.63
@@ -5918,9 +5920,9 @@ tt.render.sprites[1].angles = {
 	walk = {"walk"}
 }
 tt.ui.click_rect = r(-24, 0, 48, 55)
-tt.unit.hit_offset = v(0, 24)
-tt.unit.mod_offset = v(0, 25)
-tt.unit.head_offset = v(0, 55)
+tt.unit.hit_offset = v(0, 19)
+tt.unit.mod_offset = v(0, 16)
+tt.unit.head_offset = v(0, 28)
 tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_THORN)
 tt.render.sprites[2] = CC("sprite")
@@ -5934,6 +5936,13 @@ tt.render.sprites[3].prefix = "kr4_hh_malik_layer2"
 tt.render.sprites[3].anchor = v(0.5, 0.34)
 tt.render.sprites[3].draw_order = 2
 AC(tt, "melee")
+tt.melee.attacks[1] = CC("area_attack")
+tt.melee.attacks[1].count = 8
+tt.melee.attacks[1].damage_radius = 60
+tt.melee.attacks[1].damage_type = DAMAGE_PHYSICAL
+tt.melee.attacks[1].hit_fx = "fx_kr4_hh_malik_attack_decal"
+tt.melee.attacks[1].hit_fx_offset = v(30, 10)
+tt.melee.attacks[1].hit_fx_flip = true
 tt.melee.attacks[1].animation = "melee"
 tt.melee.attacks[1].damage_min = 172
 tt.melee.attacks[1].damage_max = 216
@@ -5948,3 +5957,487 @@ tt.ranged.attacks[1].cooldown = 4.5
 tt.ranged.attacks[1].shoot_time = 0.59
 tt.ranged.attacks[1].min_range = 50
 tt.ranged.attacks[1].max_range = 490
+
+local function pirate_add_layers(t, prefix, count, anchor, offset)
+	t.animation_group = "layers"
+
+	for i = 1, count do
+		if i > 1 then
+			t.render.sprites[i] = CC("sprite")
+		end
+		t.render.sprites[i].prefix = prefix .. i
+		t.render.sprites[i].anchor = anchor
+		t.render.sprites[i].offset = offset or v(0, 0)
+		t.render.sprites[i].animated = true
+		t.render.sprites[i].group = t.animation_group
+		t.render.sprites[i].name = "walk"
+		t.render.sprites[i].draw_order = i
+	end
+	return count
+end
+
+local function pirate_shadow(t, name, anchor)
+	local shadow = CC("sprite")
+	shadow.name = name
+	shadow.animated = false
+	shadow.z = Z_DECALS + 1
+	shadow.is_shadow = true
+	shadow.ignore_start = true
+	shadow.anchor = v(0.5, anchor)
+	t.render.sprites[#t.render.sprites + 1] = shadow
+end
+
+tt = RT("enemy_black_corsair", "boss")
+tt.health.hp_max = 13000
+tt.motion.max_speed = 9
+tt.info.portrait = "kr4_info_portraits_enemies_0117"
+tt.health_bar.offset = v(0, 60)
+tt.render.sprites[1].anchor = v(0.5, 0.321)
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walkUp", "walkDown"}
+}
+tt.unit.hit_offset = v(0, 15)
+tt.unit.mod_offset = v(0, 12)
+tt.unit.head_offset = v(0, 40)
+tt.ui.click_rect = r(-30, 0, 60, 60)
+tt.enemy.lives_cost = 20
+tt.health.dead_lifetime = 14
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.boss_pirate.update
+tt.pirate = {
+	skill = scripts.boss_pirate.black_corsair
+}
+tt.render.sprites[1].prefix = "kr4_p_blackcorsair"
+pirate_shadow(tt, "kr4_p_blackcorsair_shadow", 0.321)
+tt.enemy.gold = 35
+tt.enemy.melee_slot = v(30, 0)
+AC(tt, "melee")
+tt.melee.attacks[1].animation = "attack"
+tt.melee.attacks[1].cooldown = 0.4
+tt.melee.attacks[1].damage_min = 150
+tt.melee.attacks[1].damage_max = 190
+tt.melee.attacks[1].hit_time = 0.166
+tt.melee.attacks[1].damage_type = DAMAGE_TRUE
+tt.melee.attacks[1].sound = "group_pirates_black_corsair_melee"
+tt.sound_events.death = "kr4_enemies_pirates_black_corsair_death"
+tt.melee.attacks[1].hit_times = {0.166, 0.432, 0.698}
+tt.melee.attacks[1].type = "area"
+tt.melee.attacks[1].damage_radius = 45
+tt.melee.attacks[1].count = 3
+tt.melee.attacks[1].vis_bans = bor(F_ENEMY, F_FLYING)
+tt.pirate.reinforcements = {{
+	hp = 0.8,
+	event = "PointD"
+}, {
+	hp = 0.65,
+	event = "PointC"
+}, {
+	hp = 0.55,
+	event = "PointB"
+}, {
+	hp = 0.4,
+	event = "PointB"
+}, {
+	hp = 0.3,
+	event = "PointA"
+}}
+tt.pirate.cannons = {
+	cooldown = 13,
+	warning_time = 5,
+	radius = 45,
+	damage_min = 200,
+	damage_max = 300,
+	max_count = 8,
+	animation = "signal",
+	cast_time = 0.266
+}
+tt.pirate.boss_death = {
+	loop_animation = "deathLoop"
+}
+
+tt = RT("enemy_macaque", "boss")
+tt.health.hp_max = 10000
+tt.motion.max_speed = 6
+tt.info.portrait = "kr4_info_portraits_enemies_0124"
+tt.health_bar.offset = v(0, 100)
+tt.render.sprites[1].anchor = v(0.5, 0.315)
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walkUp", "walkDown"}
+}
+tt.unit.hit_offset = v(0, 45)
+tt.unit.mod_offset = v(0, 45)
+tt.unit.head_offset = v(0, 45)
+tt.ui.click_rect = r(-50, 0, 100, 100)
+tt.enemy.lives_cost = 20
+tt.enemy.gold = 35
+tt.health.dead_lifetime = 14
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.boss_pirate.update
+tt.pirate = {
+	skill = scripts.boss_pirate.macaque
+}
+tt.render.sprites[1].prefix = "kr4_p_boss_macaque_ship_layer1"
+tt.sound_events.death = "krv_sfx_monkeys_boss_death"
+tt.render.sprites[1].angles.walk = {"walk", "walk", "walk"}
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.enemy.melee_slot = nil
+pirate_add_layers(tt, "kr4_p_boss_macaque_ship_layer", 9, v(0.5, 0.315), v(0, 0))
+tt.pirate.captain_sprites = {10, 11, 12}
+for i = 1, 3 do
+	local sid = 9 + i
+	tt.render.sprites[sid] = CC("sprite")
+	tt.render.sprites[sid].prefix = "kr4_p_boss_macaque_unit_layer" .. i
+	tt.render.sprites[sid].animated = true
+	tt.render.sprites[sid].name = "idle"
+	tt.render.sprites[sid].ignore_start = true
+	tt.render.sprites[sid].anchor = v(0.5, 0.315)
+	tt.render.sprites[sid].offset = v(0, 0)
+	tt.render.sprites[sid].draw_order = sid
+end
+pirate_shadow(tt, "kr4_p_boss_macaque_ship_shadow", 0.315)
+tt.pirate.stomp = {
+	radius = 35,
+	cooldown = 0.1,
+	mod = "mod_macaque_stomp"
+}
+tt.pirate.spawn_apemate = {
+	first_cooldown = 30,
+	cooldown = 22,
+	ahead_nodes = 25,
+	safe_nodes_to_exit = 55,
+	animation = "summon",
+	cast_time = 0.466,
+	sprite_ids = {10, 11, 12}
+}
+tt.pirate.fruit = {
+	cooldown = 25,
+	duration = 3,
+	animation = "attack",
+	cast_time = 1.8,
+	sprite_ids = {10, 11, 12}
+}
+tt.pirate.tower_block = {
+	first_cooldown = 15,
+	cooldown = 25,
+	radius = 10000,
+	duration = 5,
+	max_count = 2,
+	mod = "boss_macaque_block_tower",
+	animation = "cannon",
+	cast_time = 0.8,
+	sprite_ids = {10, 11, 12}
+}
+
+tt = RT("enemy_deep_king_throne", "boss")
+tt.health.hp_max = 9500
+tt.motion.max_speed = 10
+tt.info.portrait = "kr4_info_portraits_enemies_0135"
+tt.health_bar.offset = v(0, 85)
+tt.render.sprites[1].anchor = v(0.5, 0.25)
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walkUp", "walkDown"}
+}
+tt.unit.hit_offset = v(0, 32)
+tt.unit.mod_offset = v(0, 32)
+tt.unit.head_offset = v(0, 48)
+tt.ui.click_rect = r(-42, 0, 85, 85)
+tt.enemy.lives_cost = 20
+tt.enemy.gold = 35
+tt.health.dead_lifetime = 14
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.boss_pirate.update
+tt.pirate = {
+	skill = scripts.boss_pirate.deep_king
+}
+tt.render.sprites[1].prefix = "kr4_p_boss_deep_king_unit_layer1"
+tt.sound_events.death = "krv_sharks_megalodon_death"
+tt.enemy.melee_slot = v(38, 0)
+pirate_add_layers(tt, "kr4_p_boss_deep_king_unit_layer", 3, v(0.5, 0.4828), v(0, 0))
+pirate_shadow(tt, "kr4_p_boss_deep_king_unit_shadow", 0.4828)
+tt.pirate.spawn_animation = "spawn"
+tt.pirate.spawn_sound = "krv_sfx_sharks_boss_appear"
+AC(tt, "melee")
+tt.melee.attacks[1].animation = "attack"
+tt.melee.attacks[1].cooldown = 2
+tt.melee.attacks[1].damage_min = 1500
+tt.melee.attacks[1].damage_max = 1500
+tt.melee.attacks[1].hit_time = 0.266
+tt.melee.attacks[1].damage_type = DAMAGE_TRUE
+tt.melee.attacks[1].type = "area"
+tt.melee.attacks[1].damage_radius = 50
+tt.melee.attacks[1].count = 99
+tt.melee.attacks[1].fn_filter = scripts.enemy_pirate.blockers_only
+tt.melee.attacks[1].mod = "mod_shark_lifesteal_75"
+tt.pirate.spawn_sharks = {
+	cooldown = 15,
+	safe_nodes_to_exit = 45,
+	animation = "summon",
+	cast_time = 0.4
+}
+tt.pirate.destroy_tower = {
+	cooldown = 20,
+	radius = 150,
+	hidden_time = 1.5,
+	animation = "abiltyIn",
+	return_animation = "abiltyOut"
+}
+tt.pirate.phase_thresholds = {0.75, 0.45}
+tt.pirate.phase_paths = {5, 3}
+
+tt = RT("enemy_flying_ghost_ship", "boss")
+tt.health.hp_max = 15500
+tt.motion.max_speed = 9
+tt.info.portrait = "kr4_info_portraits_enemies_0136"
+tt.health_bar.offset = v(0, 175)
+tt.render.sprites[1].anchor = v(0.5, 0.2)
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walkUp", "walkDown"}
+}
+tt.unit.hit_offset = v(0, 80)
+tt.unit.mod_offset = v(0, 90)
+tt.unit.head_offset = v(0, 140)
+tt.ui.click_rect = r(-87, 0, 175, 175)
+tt.enemy.lives_cost = 999
+tt.health.dead_lifetime = 14
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.boss_pirate.update
+tt.pirate = {
+	skill = scripts.boss_pirate.ghost_ship
+}
+tt.render.sprites[1].prefix = "kr4_p_boss_ghost_ship_layer1"
+tt.sound_events.death = "krv_ghost_captain_death"
+tt.render.sprites[1].angles.walk = {"walk", "walk", "walk"}
+tt.enemy.melee_slot = nil
+tt.unit.can_explode = false
+tt.unit.hide_after_death = true
+tt.unit.show_blood_pool = false
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK, F_THORN)
+tt.vis.flags = bor(F_ENEMY, F_FLYING, F_BOSS)
+pirate_add_layers(tt, "kr4_p_boss_ghost_ship_layer", 8, v(0.5, 0.2), v(0, 0))
+tt.pirate.ship_decorations = {9, 10, 11}
+for i, name in ipairs({"kr4_p_boss_ghost_remos_back", "kr4_p_boss_ghost_tail_flag", "kr4_p_boss_ghost_remos_front"}) do
+	local sprite = CC("sprite")
+	sprite.prefix = name
+	sprite.name = "run"
+	sprite.anchor = v(0.5, 0.2)
+	sprite.animated = true
+	sprite.ignore_start = true
+	sprite.draw_order = i == 3 and 9 or i - 3
+	if i == 2 then
+		sprite.scale = v(2, 2)
+	end
+	tt.render.sprites[8 + i] = sprite
+end
+pirate_shadow(tt, "kr4_p_boss_ghost_ship_shadow", 0.5)
+AC(tt, "melee")
+tt.melee.attacks[1].disabled = true
+tt.melee.attacks[1].damage_min = 11
+tt.melee.attacks[1].damage_max = 22
+tt.melee.attacks[1].cooldown = 1.5
+tt.melee.attacks[1].hit_time = 0.4
+tt.pirate.spawn_animation = "spawn"
+tt.pirate.ghost_barrage = {
+	cooldown = 5.5,
+	min_range = 0,
+	max_range = 125,
+	radius = 40,
+	damage_min = 11,
+	damage_max = 22,
+	shots = 7,
+	max_rounds = 6,
+	animation = "attack",
+	cast_time = 0
+}
+tt.pirate.disable_power = {
+	cooldown = 14,
+	duration_min = 4,
+	duration_max = 8,
+	animation = "ability",
+	cast_time = 0.3333
+}
+local shield = CC("sprite")
+shield.name = "kr4_p_boss_ghost_ship_shield_layer1_run"
+shield.scale = v(2, 2)
+shield.offset = v(0, 65)
+shield.draw_order = 10
+shield.ignore_start = true
+shield.hidden = true
+table.insert(tt.render.sprites, shield)
+tt.pirate.fog_shield = #tt.render.sprites
+tt.pirate.boss_death = {
+	animation = "death",
+	loop_animation = "deathLoop",
+	taunt_animation = "deathTaunt",
+	delay = 0.5,
+	max_time = 5
+}
+tt.health.on_damage = scripts.enemy_ghost_ship.on_damage
+
+tt = RT("enemy_black_corsair_last_stage", "enemy_black_corsair")
+tt.health.hp_max = 6800
+tt.enemy.gold = 0
+tt.vis.flags = bor(F_ENEMY, F_BOSS)
+tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
+tt.pirate.cannons = nil
+tt.pirate.reinforcements = nil
+tt.pirate.boss_death = nil
+tt.pirate.death_cage = {
+	template = "blackthorne_prisoner_box_small",
+	pos = v(602, 635),
+	flip_x = true,
+	delay = 1
+}
+tt.melee.attacks[1].cooldown = 0.4
+tt.melee.attacks[1].damage_min = 85
+tt.melee.attacks[1].damage_max = 120
+tt.melee.attacks[1].damage_type = DAMAGE_TRUE
+
+tt = RT("enemy_boss_macaque_last_stage", "enemy_macaque")
+tt.enemy.gold = 0
+tt.health.hp_max = 5500
+tt.motion.max_speed = 6
+tt.vis.flags = bor(F_ENEMY, F_BOSS)
+tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
+tt.pirate.death_cage = {
+	template = "blackthorne_prisoner_box_big",
+	pos = v(646, 626),
+	flip_x = false,
+	delay = 1
+}
+tt.pirate.spawn_apemate.first_cooldown = 20
+tt.pirate.spawn_apemate.cooldown = 75
+tt.pirate.spawn_apemate.safe_nodes_to_exit = 35
+tt.pirate.fruit.cooldown = 12
+tt.pirate.fruit.duration = 1.1
+tt.pirate.tower_block = nil
+
+tt = RT("enemy_deep_king_throne_last_stage", "enemy_deep_king_throne")
+tt.enemy.gold = 0
+tt.health.hp_max = 5225
+tt.vis.flags = bor(F_ENEMY, F_BOSS)
+tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
+for i = 1, 3 do
+	tt.render.sprites[i].prefix = "kr4_p_boss_deep_king_unit_layer" .. i
+end
+tt.pirate.death_cage = {
+	template = "blackthorne_prisoner_box_big",
+	pos = v(715, 599),
+	flip_x = true,
+	delay = 1
+}
+tt.pirate.spawn_sharks.cooldown = 40
+tt.pirate.spawn_sharks.safe_nodes_to_exit = 40
+tt.pirate.destroy_tower.cooldown = 28
+tt.pirate.destroy_tower.start_ready = true
+tt.pirate.destroy_tower.hidden_time = 3.5
+tt.pirate.phase_thresholds = nil
+tt.pirate.phase_paths = nil
+tt.pirate.spawn_animation = nil
+tt.pirate.spawn_sound = nil
+tt.melee.attacks[1].cooldown = 1.5
+
+tt = RT("enemy_flying_ghost_ship_last_stage", "enemy_flying_ghost_ship")
+tt.health.hp_max = 8525
+tt.motion.max_speed = 8
+tt.vis.flags = bor(F_ENEMY, F_FLYING, F_BOSS)
+tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
+tt.pirate.fog_shield = nil
+tt.pirate.spawn_animation = nil
+tt.pirate.boss_death.loop_animation = nil
+tt.pirate.boss_death.taunt_animation = nil
+tt.pirate.death_cage = {
+	template = "blackthorne_prisoner_box_small",
+	pos = v(768, 575),
+	flip_x = true,
+	delay = 1
+}
+
+tt = RT("enemy_blackthorne", "boss")
+tt.health.hp_max = 15000
+tt.motion.max_speed = 5
+tt.info.portrait = "kr4_info_portraits_enemies_0137"
+tt.health_bar.offset = v(0, 65)
+tt.render.sprites[1].anchor = v(0.5, 0.2)
+tt.render.sprites[1].angles = {
+	walk = {"walk", "walkUp", "walkDown"}
+}
+tt.unit.hit_offset = v(0, 16)
+tt.unit.mod_offset = v(0, 19)
+tt.unit.head_offset = v(0, 28)
+tt.ui.click_rect = r(-32, 0, 65, 65)
+tt.enemy.lives_cost = 20
+tt.health.dead_lifetime = 14
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.main_script.insert = scripts.enemy_basic.insert
+tt.main_script.update = scripts.boss_pirate.update
+tt.pirate = {
+	skill = scripts.boss_pirate.blackthorne
+}
+tt.render.sprites[1].prefix = "kr4_p_boss_blackthorne_unit"
+pirate_shadow(tt, "kr4_p_boss_blackthorne_unit_shadow", 0.2)
+tt.enemy.melee_slot = v(30, 0)
+AC(tt, "melee")
+tt.melee.attacks[1].animation = "attackA"
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].damage_min = 75
+tt.melee.attacks[1].damage_max = 115
+tt.melee.attacks[1].hit_time = 0.266
+tt.melee.attacks[1].sound = "group_pirates_blackthorne_melee"
+tt.pirate.cluster_bomb = {
+	cooldown = 5,
+	min_range = 50,
+	max_range = 200,
+	search_radius = 70,
+	min_count = 2,
+	count = 7,
+	bullet = "enemy_blackthorne_cluster_bomb",
+	fragment = "enemy_blackthorne_cluster_fragment",
+	animation = "shoot",
+	cast_time = 0.333
+}
+tt.pirate.fly = {
+	cooldown = 15,
+	duration = 3,
+	factor = 4,
+	invulnerable_time = 0.5,
+	safe_nodes_to_exit = 60,
+	animation_in = "flyInit",
+	animation = "flyWalk",
+	animation_out = "flyEnd",
+	delay_other_skills = 7
+}
+tt.pirate.steal_gold = {
+	cooldown = 12,
+	min_gold = 350,
+	animation = "tiefIn",
+	loop_animation = "tiefLoop",
+	out_animation = "tiefOut",
+	cast_time = 0.3,
+	loop_time = 5,
+	delay_other_skills = 7,
+	parrot_pos = v(262, 30)
+}
+tt.pirate.kraken = {
+	cooldown = 30,
+	delay = 3,
+	radius = 150,
+	max_towers = 3,
+	animation = "summonOut",
+	cast_time = 0.5,
+	delay_other_skills = 7
+}
+tt.pirate.death_cage = {
+	template = "blackthorne_prisoner_box_small",
+	offset = v(0, -17),
+	delay = 0.8
+}
+tt.pirate.boss_death = {
+	loop_animation = "deathLoop"
+}
+tt.render.sprites[1].angles.flyInit = {"flyInit", "flyInitUp", "flyInitDown"}
+tt.render.sprites[1].angles.flyWalk = {"flyWalk", "flyWalkUp", "flyWalkDown"}
+tt.render.sprites[1].angles.flyEnd = {"flyEnd", "flyEndUp", "flyEndDown"}

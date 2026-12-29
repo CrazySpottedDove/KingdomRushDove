@@ -473,5 +473,135 @@ return {
 		template_name = "enemy_malik",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0110",
 		portrait = "kr4_encyclopedia_creeps_0086"
+	},
+	{
+		template_name = "enemy_bucaneer",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0140",
+		portrait = "kr4_encyclopedia_creeps_0107"
+	},
+	{
+		template_name = "enemy_freebooter",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0141",
+		portrait = "kr4_encyclopedia_creeps_0108"
+	},
+	{
+		template_name = "enemy_corsair",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0142",
+		portrait = "kr4_encyclopedia_creeps_0109"
+	},
+	{
+		template_name = "enemy_boatswain",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0143",
+		portrait = "kr4_encyclopedia_creeps_0110"
+	},
+	{
+		template_name = "enemy_bomber_parrot",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0144",
+		portrait = "kr4_encyclopedia_creeps_0111"
+	},
+	{
+		template_name = "enemy_rushing_monkey",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0145",
+		portrait = "kr4_encyclopedia_creeps_0112"
+	},
+	{
+		template_name = "enemy_filibusters",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0146",
+		portrait = "kr4_encyclopedia_creeps_0113"
+	},
+	{
+		template_name = "enemy_boom_baboon",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0147",
+		portrait = "kr4_encyclopedia_creeps_0114"
+	},
+	{
+		template_name = "enemy_great_macaw",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0148",
+		portrait = "kr4_encyclopedia_creeps_0115"
+	},
+	{
+		template_name = "enemy_apemate",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0149",
+		portrait = "kr4_encyclopedia_creeps_0116"
+	},
+	{
+		template_name = "enemy_tailblade",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0150",
+		portrait = "kr4_encyclopedia_creeps_0117"
+	},
+	{
+		template_name = "enemy_lemonshark",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0151",
+		portrait = "kr4_encyclopedia_creeps_0118"
+	},
+	{
+		template_name = "enemy_bullshark_dasher",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0152",
+		portrait = "kr4_encyclopedia_creeps_0119"
+	},
+	{
+		template_name = "enemy_tigershark_rager",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0153",
+		portrait = "kr4_encyclopedia_creeps_0120"
+	},
+	{
+		template_name = "enemy_hammermage",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0154",
+		portrait = "kr4_encyclopedia_creeps_0121"
+	},
+	{
+		template_name = "enemy_risen_cutthroat",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0155",
+		portrait = "kr4_encyclopedia_creeps_0122"
+	},
+	{
+		template_name = "enemy_corpse_recruiter",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0156",
+		portrait = "kr4_encyclopedia_creeps_0123"
+	},
+	{
+		template_name = "enemy_ghostly_barge",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0157",
+		portrait = "kr4_encyclopedia_creeps_0124"
+	},
+	{
+		template_name = "enemy_cursed_sailor",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0158",
+		portrait = "kr4_encyclopedia_creeps_0125"
+	},
+	{
+		template_name = "enemy_hanged_captain",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0159",
+		portrait = "kr4_encyclopedia_creeps_0126"
+	},
+	{
+		template_name = "enemy_megalodon",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0161",
+		portrait = "kr4_encyclopedia_creeps_0127"
+	},
+	{
+		template_name = "enemy_black_corsair",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0111",
+		portrait = "kr4_encyclopedia_creeps_0087"
+	},
+	{
+		template_name = "enemy_macaque",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0112",
+		portrait = "kr4_encyclopedia_creeps_0088"
+	},
+	{
+		template_name = "enemy_deep_king_throne",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0113",
+		portrait = "kr4_encyclopedia_creeps_0089"
+	},
+	{
+		template_name = "enemy_flying_ghost_ship",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0114",
+		portrait = "kr4_encyclopedia_creeps_0090"
+	},
+	{
+		template_name = "enemy_blackthorne",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0115",
+		portrait = "kr4_encyclopedia_creeps_0091"
 	}
 }

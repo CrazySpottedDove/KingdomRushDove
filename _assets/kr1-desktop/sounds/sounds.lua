@@ -1,4 +1,385 @@
 return {
+	krv_monkey_boss_start_stage = {
+		files = {"krv_monkey_boss_start_stage_op2_v3.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	["bomb_hit_sound"] = {
+		files = {"kr4_bomb_hit.ogg"},
+		gain = 0.35,
+		source_group = "SFX"
+	},
+	["group_ghosts-corpse-recruiter-ranged"] = {
+		files = {"krv_sfx_ghosts-corpse-recruiter-resurrect_var1_v1.ogg", "krv_sfx_ghosts-corpse-recruiter-resurrect_var2_v1.ogg", "krv_sfx_ghosts-corpse-recruiter-resurrect_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_ghosts-ghosts-rising"] = {
+		files = {"krv_sfx_ghosts-ghosts-rising_var1_v1.ogg", "krv_sfx_ghosts-ghosts-rising_var2_v1.ogg", "krv_sfx_ghosts-ghosts-rising_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_monkeys_boss_spit"] = {
+		files = {"krv_sfx_monkeys_boss_spit_var1_v1.ogg", "krv_sfx_monkeys_boss_spit_var2_v1.ogg", "krv_sfx_monkeys_boss_spit_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_pirates_black_corsair_melee"] = {
+		files = {"jw_sfx_pirates_black_corsair_melee_attack_var1_v1.ogg", "jw_sfx_pirates_black_corsair_melee_attack_var2_v1.ogg", "jw_sfx_pirates_black_corsair_melee_attack_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_pirates_blackthorne_melee"] = {
+		files = {"jw_sfx_pirates_blackthorne_melee_attack_var1_v1.ogg", "jw_sfx_pirates_blackthorne_melee_attack_var2_v1.ogg", "jw_sfx_pirates_blackthorne_melee_attack_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_pirates_bomber_parrot_death"] = {
+		files = {"jw_sfx_pirates_bomber_parrot_death_var1_v1.ogg", "jw_sfx_pirates_bomber_parrot_death_var2_v1.ogg", "jw_sfx_pirates_bomber_parrot_death_var3_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_pirates_filibusters_fall_off"] = {
+		files = {"jw_sfx_monkeys_fillbuster_fall_off_var1_woPuff_v1.ogg", "jw_sfx_monkeys_fillbuster_fall_off_var2_woPuff_v1.ogg", "jw_sfx_monkeys_fillbuster_fall_off_var3_woPuff_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_sharks_boss_callUnits"] = {
+		files = {"krv_sfx_sharks_boss_callUnits_op1_v1.ogg", "krv_sfx_sharks_boss_callUnits_op2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_sharks_bullshark_dasher_dig_in"] = {
+		files = {"krv_sfx_sharks_bullshark_dasher_dig_in_var1_v1.ogg", "krv_sfx_sharks_bullshark_dasher_dig_in_var2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_sharks_bullshark_dasher_dig_out"] = {
+		files = {"krv_sfx_sharks_bullshark_dasher_dig_out_var1_v1.ogg", "krv_sfx_sharks_bullshark_dasher_dig_out_var2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["group_sharks_splash_spawns"] = {
+		files = {"krv_sfx_sharks_spawn.ogg", "krv_sfx_sharks_spawn.ogg", "krv_sfx_sharks_spawn.ogg"},
+		gain = 0.2,
+		source_group = "SFX"
+	},
+	["haunted_skeleton_death"] = {
+		files = {"Sound_EnemySkeletonBreak2.ogg"},
+		gain = 1,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_apemate_buff"] = {
+		files = {"jw_sfx_monkeys_apemate_buff_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_baboon_explotion"] = {
+		files = {"jw_sfx_monkeys_baboon_explotion_scream_op1_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_black_corsair_death"] = {
+		files = {"jw_sfx_pirates_black_corsair_death_op1_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_black_corsair_spawn"] = {
+		files = {"jw_sfx_pirates_black_corsair_spawn_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_boatswain_melee"] = {
+		files = {"jw_sfx_pirates_boatswain_melee_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_bomber_parrot_bomb_throw"] = {
+		files = {"jw_sfx_pirates_bomber_parrot_bomb_throw_op1_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_enemies_pirates_corsair_heal"] = {
+		files = {"jw_fx_pirates_corsair_heal_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["kr4_level40_pirates_sfx_lightning_op1"] = {
+		files = {"kr4_level40_pirates_sfx_lightning_op1.ogg"},
+		gain = 0.17,
+		source_group = "SFX"
+	},
+	["kr4_level40_pirates_sfx_lightning_op2"] = {
+		files = {"kr4_level40_pirates_sfx_lightning_op2.ogg"},
+		gain = 0.17,
+		source_group = "SFX"
+	},
+	["kr4_level40_pirates_sfx_lightning_op3"] = {
+		files = {"kr4_level40_pirates_sfx_lightning_op3.ogg"},
+		gain = 0.17,
+		source_group = "SFX"
+	},
+	["kr4_level41_pirates_sfx_barrel_explotion"] = {
+		files = {"kr4_level41_pirates_sfx_barrel_explotion.ogg"},
+		gain = 0.35,
+		source_group = "SFX"
+	},
+	["kr4_pirates_sfx_blackthorne_gold_steal"] = {
+		files = {"kr4_pirates_sfx_blackthorne_gold_steal.ogg"},
+		gain = 1,
+		source_group = "SFX"
+	},
+	["kr4_pirates_sfx_chicken_explotion"] = {
+		files = {"kr4_pirates_sfx_chicken_explotion.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_ghost_captain_death"] = {
+		files = {"krv_ghost_captain_death_v1.ogg"},
+		gain = 1,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_founding_gold"] = {
+		files = {"krv_sfx_achievement_pirates_founding_gold_op1_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_garfio_cocodrille"] = {
+		files = {"krv_sfx_achievement_pirates_garfio_cocodrille_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_garfio_lookout_cocodrille"] = {
+		files = {"krv_sfx_achievement_pirates_garfio_lookout_cocodrille_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_monkey_dance"] = {
+		files = {"krv_sfx_achievement_pirates_monkey_dance_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_shark_bite"] = {
+		files = {"krv_sfx_achievement_pirates_shark_bite_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_achievement_pirates_shark_swim"] = {
+		files = {"krv_sfx_achievement_pirates_shark_swim_v1.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_blackthrone-teletransport-bosses_teleport-in"] = {
+		files = {"krv_sfx_blackthrone-teletransport-bosses_teleport-in_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_blackthrone-teletransport-bosses_teleport-out"] = {
+		files = {"krv_sfx_blackthrone-teletransport-bosses_teleport-out_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_blackthrone_kraken-towerkill-cast"] = {
+		files = {"krv_sfx_blackthrone_kraken-towerkill-cast_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_blackthrone_kraken-towerkill-towerDestroy"] = {
+		files = {"krv_sfx_blackthrone_kraken-towerkill-towerDestroy_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_bucaneer_attack"] = {
+		files = {"krv_sfx_bucaneer_attack.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_bucaneer_explotion"] = {
+		files = {"krv_sfx_bucaneer_explotion.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_falling-cage-on-deathBoss"] = {
+		files = {"krv_sfx_falling-cage-on-deathBoss_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_ghost_captain_power_block"] = {
+		files = {"krv_sfx_ghost_captain_power_block_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_ghosts-corpse-recruiter-resurrect"] = {
+		files = {"krv_sfx_ghosts-corpse-recruiter-resurrect_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_ghosts-hanged-captain-fog"] = {
+		files = {"krv_sfx_ghosts-hanged-captain-fog_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkey_apemate_death"] = {
+		files = {"krv_sfx_monkey_apemate_death_op2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkeys_boss_apemate_summon_op2"] = {
+		files = {"krv_sfx_monkeys_boss_apemate_summon_op2_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkeys_boss_bananade_fall"] = {
+		files = {"krv_sfx_monkeys_boss_bananade_fall_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkeys_boss_bananade_shot"] = {
+		files = {"krv_sfx_monkeys_boss_bananade_shot_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkeys_boss_death"] = {
+		files = {"krv_sfx_monkeys_boss_death.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_monkeys_waterfall"] = {
+		files = {"krv_sfx_monkeys_waterfall_v2.ogg"},
+		gain = 0.5,
+		source_group = "SFX"
+	},
+	["krv_sfx_sharks_boss_appear"] = {
+		files = {"krv_sfx_sharks_boss_appear_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_sharks_boss_tower_instakill"] = {
+		files = {"krv_sfx_sharks_boss_tower_instakill_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sfx_sharks_hammerhead_tower_stun"] = {
+		files = {"krv_sfx_sharks_hammerhead_tower_stun_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sharks_hammerhead_unit_stun"] = {
+		files = {"krv_sharks_hammerhead_unit_stun_v1.ogg"},
+		gain = 0.7,
+		source_group = "SFX"
+	},
+	["krv_sharks_megalodon_death"] = {
+		files = {"krv_sfx_sharks_megalodon_death.ogg"},
+		gain = 0.45,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_038 = {
+		files = {"KRV_Pirates_Constru_v2.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_038 = {
+		files = {"KRV_Pirates_Combat_v2.ogg"},
+		gain = 0.12,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_038 = {
+		files = {"KRV_Pirates_BossBv2.ogg"},
+		gain = 0.25,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_039 = {
+		files = {"KRV_Pirates_Constru_v2.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_039 = {
+		files = {"KRV_Pirates_Combat_v2.ogg"},
+		gain = 0.12,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_039 = {
+		files = {"KRV_Pirates_BossBv2.ogg"},
+		gain = 0.25,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_040 = {
+		files = {"KRV_Pirates_Constru_v2.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_040 = {
+		files = {"KRV_Pirates_Combat_v2.ogg"},
+		gain = 0.12,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_040 = {
+		files = {"KRV_Pirates_BossBv2.ogg"},
+		gain = 0.25,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_041 = {
+		files = {"KRV_Pirates_Constru_v2.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_041 = {
+		files = {"KRV_Pirates_Combat_v2.ogg"},
+		gain = 0.12,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_041 = {
+		files = {"KRV_Pirates_BossBv2.ogg"},
+		gain = 0.25,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_042 = {
+		files = {"KRV_Pirates_Constru_v2.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_042 = {
+		files = {"KRV_Pirates_Combat_v2.ogg"},
+		gain = 0.12,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_042 = {
+		files = {"KRV_Pirates_BossBv2.ogg"},
+		gain = 0.25,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	kr4_enemies_sandstorm_assassin_instakill = {
 		files = {"kr4_sfx_assassin_instakill_v1.ogg"},
 		gain = 0.7,
@@ -841,13 +1222,6 @@ return {
 		stream = true,
 		source_group = "MUSIC"
 	},
-	MusicBossFight_kr4_032 = {
-		files = {"Dinos_Battle.ogg"},
-		gain = 0.15,
-		loop = true,
-		stream = true,
-		source_group = "MUSIC"
-	},
 	kr4_dark_army_blazing_mage_attack_loop = {
 		files = {"kr4_dark_army_blazing_mage_attack_loop.ogg"},
 		gain = 0.5,
@@ -970,13 +1344,6 @@ return {
 	MusicBattle_kr4_029 = {
 		files = {"Tutorial_Guerra.ogg"},
 		gain = 0.15,
-		loop = true,
-		stream = true,
-		source_group = "MUSIC"
-	},
-	MusicBossFight_kr4_029 = {
-		files = {"Enanos_Boss_Fight.ogg"},
-		gain = 0.2,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"

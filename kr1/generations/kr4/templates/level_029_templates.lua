@@ -133,7 +133,6 @@ tt.main_script.update = function(this, store)
 	for _, boss in ipairs(bosses) do
 		simulation:queue_insert_entity(boss)
 	end
-	S:queue("MusicBossFight_kr4_029")
 	signal.emit("boss_fight_start", bosses[1])
 	U.y_wait_unconditional(store, 1)
 	for _, effect in ipairs(effects) do

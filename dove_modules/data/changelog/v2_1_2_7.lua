@@ -19,4 +19,8 @@ return {{
 	date = "2026-12-29",
 	author = "CrazySpottedDove",
 	message = "feat: 初步移植战锤支线"
+}, {
+	date = "2026-12-29",
+	author = "CrazySpottedDove",
+	message = "feat: 初步移植海盗王支线"
 }}

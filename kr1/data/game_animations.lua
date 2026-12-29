@@ -1,4 +1,2087 @@
 return {
+	kr4_p_BlackCorsair_run = {
+		prefix = "kr4_p_blackcorsair",
+		from = 1,
+		to = 14
+	},
+	kr4_p_BlackCorsair_signal = {
+		prefix = "kr4_p_blackcorsair",
+		from = 147,
+		to = 170
+	},
+	kr4_p_achievement_cofre_idle = {
+		prefix = "kr4_p_achievement_cofre",
+		from = 1,
+		to = 1
+	},
+	kr4_p_achievement_cofre_tap = {
+		prefix = "kr4_p_achievement_cofre",
+		from = 2,
+		to = 29
+	},
+	kr4_p_achievement_mono_death = {
+		prefix = "kr4_p_achievement_mono",
+		from = 22,
+		to = 29
+	},
+	kr4_p_achievement_mono_idle = {
+		prefix = "kr4_p_achievement_mono",
+		from = 1,
+		to = 1
+	},
+	kr4_p_achievement_mono_tap = {
+		prefix = "kr4_p_achievement_mono",
+		from = 2,
+		to = 21
+	},
+	kr4_p_achievement_tiburon_idle = {
+		prefix = "kr4_p_achievement_tiburon",
+		from = 1,
+		to = 26
+	},
+	kr4_p_achievement_tiburon_splash_run = {
+		prefix = "kr4_p_achievement_tiburon_splash",
+		from = 1,
+		to = 61
+	},
+	kr4_p_achievement_tiburon_tap_one = {
+		prefix = "kr4_p_achievement_tiburon",
+		from = 27,
+		to = 67
+	},
+	kr4_p_achievement_tiburon_tap_two = {
+		prefix = "kr4_p_achievement_tiburon",
+		from = 68,
+		to = 136
+	},
+	kr4_p_apemate_attack = {
+		prefix = "kr4_p_apemate",
+		from = 139,
+		to = 172
+	},
+	kr4_p_apemate_buff = {
+		prefix = "kr4_p_apemate",
+		from = 173,
+		to = 212
+	},
+	kr4_p_apemate_death = {
+		prefix = "kr4_p_apemate",
+		from = 104,
+		to = 138
+	},
+	kr4_p_apemate_hit_run = {
+		prefix = "kr4_p_apemate_hit",
+		from = 1,
+		to = 19
+	},
+	kr4_p_apemate_idle = {
+		prefix = "kr4_p_apemate",
+		from = 1,
+		to = 1
+	},
+	kr4_p_apemate_modifierDecal_run = {
+		prefix = "kr4_p_apemate_modifierDecal",
+		from = 1,
+		to = 18
+	},
+	kr4_p_apemate_modifier_run = {
+		prefix = "kr4_p_apemate_modifier",
+		from = 1,
+		to = 16
+	},
+	kr4_p_apemate_projectile = {
+		prefix = "kr4_p_apemate",
+		from = 213,
+		to = 217
+	},
+	kr4_p_apemate_spawn = {
+		prefix = "kr4_p_apemate",
+		from = 218,
+		to = 236
+	},
+	kr4_p_apemate_walk = {
+		prefix = "kr4_p_apemate",
+		from = 2,
+		to = 35
+	},
+	kr4_p_apemate_walkDown = {
+		prefix = "kr4_p_apemate",
+		from = 36,
+		to = 69
+	},
+	kr4_p_apemate_walkUp = {
+		prefix = "kr4_p_apemate",
+		from = 70,
+		to = 103
+	},
+	kr4_p_blackcorsair_attack = {
+		prefix = "kr4_p_blackcorsair",
+		from = 111,
+		to = 146
+	},
+	kr4_p_blackcorsair_death = {
+		prefix = "kr4_p_blackcorsair",
+		from = 233,
+		to = 283
+	},
+	kr4_p_blackcorsair_deathLoop = {
+		prefix = "kr4_p_blackcorsair",
+		from = 284,
+		to = 296
+	},
+	kr4_p_blackcorsair_effect_run = {
+		prefix = "kr4_p_blackcorsair_effect",
+		from = 1,
+		to = 22
+	},
+	kr4_p_blackcorsair_idle = {
+		prefix = "kr4_p_blackcorsair",
+		from = 1,
+		to = 14
+	},
+	kr4_p_blackcorsair_jumpDown = {
+		prefix = "kr4_p_blackcorsair",
+		from = 223,
+		to = 232
+	},
+	kr4_p_blackcorsair_jumpIn = {
+		prefix = "kr4_p_blackcorsair",
+		from = 171,
+		to = 198
+	},
+	kr4_p_blackcorsair_jumpLoopDown = {
+		prefix = "kr4_p_blackcorsair",
+		from = 211,
+		to = 222
+	},
+	kr4_p_blackcorsair_jumpLoopUp = {
+		prefix = "kr4_p_blackcorsair",
+		from = 199,
+		to = 210
+	},
+	kr4_p_blackcorsair_signal = {
+		prefix = "kr4_p_blackcorsair",
+		from = 147,
+		to = 170
+	},
+	kr4_p_blackcorsair_summon = {
+		prefix = "kr4_p_blackcorsair",
+		from = 147,
+		to = 170
+	},
+	kr4_p_blackcorsair_taunt = {
+		prefix = "kr4_p_blackcorsair",
+		from = 297,
+		to = 308
+	},
+	kr4_p_blackcorsair_walk = {
+		prefix = "kr4_p_blackcorsair",
+		from = 15,
+		to = 46
+	},
+	kr4_p_blackcorsair_walkDown = {
+		prefix = "kr4_p_blackcorsair",
+		from = 47,
+		to = 78
+	},
+	kr4_p_blackcorsair_walkUp = {
+		prefix = "kr4_p_blackcorsair",
+		from = 79,
+		to = 110
+	},
+	kr4_p_blackthorne_skill_kill_tower_run = {
+		prefix = "kr4_p_blackthorne_skill_kill_tower",
+		from = 1,
+		to = 53
+	},
+	kr4_p_blackthorne_skill_stun_tower_bubbles_close = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_bubbles",
+		from = 57,
+		to = 57
+	},
+	kr4_p_blackthorne_skill_stun_tower_bubbles_loop = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_bubbles",
+		from = 56,
+		to = 56
+	},
+	kr4_p_blackthorne_skill_stun_tower_bubbles_open = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_bubbles",
+		from = 1,
+		to = 55
+	},
+	kr4_p_blackthorne_skill_stun_tower_close = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower",
+		from = 64,
+		to = 86
+	},
+	kr4_p_blackthorne_skill_stun_tower_decal_close = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_decal",
+		from = 72,
+		to = 98
+	},
+	kr4_p_blackthorne_skill_stun_tower_decal_loop = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_decal",
+		from = 56,
+		to = 71
+	},
+	kr4_p_blackthorne_skill_stun_tower_decal_open = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower_decal",
+		from = 1,
+		to = 55
+	},
+	kr4_p_blackthorne_skill_stun_tower_loop = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower",
+		from = 56,
+		to = 63
+	},
+	kr4_p_blackthorne_skill_stun_tower_open = {
+		prefix = "kr4_p_blackthorne_skill_stun_tower",
+		from = 1,
+		to = 55
+	},
+	kr4_p_boat_sail_run = {
+		prefix = "kr4_p_boat_sail",
+		from = 1,
+		to = 24
+	},
+	kr4_p_boatswain_attack = {
+		prefix = "kr4_p_boatswain",
+		from = 84,
+		to = 110
+	},
+	kr4_p_boatswain_death = {
+		prefix = "kr4_p_boatswain",
+		from = 111,
+		to = 133
+	},
+	kr4_p_boatswain_idle = {
+		prefix = "kr4_p_boatswain",
+		from = 1,
+		to = 1
+	},
+	kr4_p_boatswain_walk = {
+		prefix = "kr4_p_boatswain",
+		from = 2,
+		to = 29
+	},
+	kr4_p_boatswain_walkDown = {
+		prefix = "kr4_p_boatswain",
+		from = 30,
+		to = 57
+	},
+	kr4_p_boatswain_walkUp = {
+		prefix = "kr4_p_boatswain",
+		from = 58,
+		to = 83
+	},
+	kr4_p_boom_baboon_death = {
+		prefix = "kr4_p_boom_baboon",
+		from = 43,
+		to = 64
+	},
+	kr4_p_boom_baboon_idle = {
+		prefix = "kr4_p_boom_baboon",
+		from = 1,
+		to = 1
+	},
+	kr4_p_boom_baboon_walk = {
+		prefix = "kr4_p_boom_baboon",
+		from = 1,
+		to = 14
+	},
+	kr4_p_boom_baboon_walkDown = {
+		prefix = "kr4_p_boom_baboon",
+		from = 15,
+		to = 27
+	},
+	kr4_p_boom_baboon_walkUp = {
+		prefix = "kr4_p_boom_baboon",
+		from = 28,
+		to = 42
+	},
+	kr4_p_boss_blackthorne_parrot_coin_in = {
+		prefix = "kr4_p_boss_blackthorne_parrot_coin",
+		from = 1,
+		to = 14
+	},
+	kr4_p_boss_blackthorne_parrot_coin_loop = {
+		prefix = "kr4_p_boss_blackthorne_parrot_coin",
+		from = 15,
+		to = 24
+	},
+	kr4_p_boss_blackthorne_parrot_coin_out = {
+		prefix = "kr4_p_boss_blackthorne_parrot_coin",
+		from = 25,
+		to = 36
+	},
+	kr4_p_boss_blackthorne_projectile_ability_travel = {
+		prefix = "kr4_p_boss_blackthorne_projectile_ability",
+		from = 1,
+		to = 12
+	},
+	kr4_p_boss_blackthorne_projectile_basic_run = {
+		prefix = "kr4_p_boss_blackthorne_projectile_basic",
+		from = 13,
+		to = 23
+	},
+	kr4_p_boss_blackthorne_projectile_basic_travel = {
+		prefix = "kr4_p_boss_blackthorne_projectile_basic",
+		from = 1,
+		to = 12
+	},
+	kr4_p_boss_blackthorne_projectile_small_travel = {
+		prefix = "kr4_p_boss_blackthorne_projectile_small",
+		from = 1,
+		to = 4
+	},
+	kr4_p_boss_blackthorne_spawn_charge_in = {
+		prefix = "kr4_p_boss_blackthorne_spawn_charge",
+		from = 1,
+		to = 8
+	},
+	kr4_p_boss_blackthorne_spawn_charge_loop = {
+		prefix = "kr4_p_boss_blackthorne_spawn_charge",
+		from = 9,
+		to = 38
+	},
+	kr4_p_boss_blackthorne_spawn_charge_out = {
+		prefix = "kr4_p_boss_blackthorne_spawn_charge",
+		from = 39,
+		to = 51
+	},
+	kr4_p_boss_blackthorne_spawn_explosion_run = {
+		prefix = "kr4_p_boss_blackthorne_spawn_explosion",
+		from = 1,
+		to = 18
+	},
+	kr4_p_boss_blackthorne_spawn_portal_in = {
+		prefix = "kr4_p_boss_blackthorne_spawn_portal",
+		from = 1,
+		to = 8
+	},
+	kr4_p_boss_blackthorne_spawn_portal_loop = {
+		prefix = "kr4_p_boss_blackthorne_spawn_portal",
+		from = 9,
+		to = 24
+	},
+	kr4_p_boss_blackthorne_spawn_portal_out = {
+		prefix = "kr4_p_boss_blackthorne_spawn_portal",
+		from = 25,
+		to = 35
+	},
+	kr4_p_boss_blackthorne_unit_ability = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 33,
+		to = 70
+	},
+	kr4_p_boss_blackthorne_unit_attackA = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 155,
+		to = 181
+	},
+	kr4_p_boss_blackthorne_unit_attackB = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 182,
+		to = 208
+	},
+	kr4_p_boss_blackthorne_unit_attackC = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 209,
+		to = 235
+	},
+	kr4_p_boss_blackthorne_unit_death = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 365,
+		to = 400
+	},
+	kr4_p_boss_blackthorne_unit_deathFly = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 567,
+		to = 604
+	},
+	kr4_p_boss_blackthorne_unit_deathLoop = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 401,
+		to = 430
+	},
+	kr4_p_boss_blackthorne_unit_flyEnd = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 289,
+		to = 300
+	},
+	kr4_p_boss_blackthorne_unit_flyEndDown = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 321,
+		to = 332
+	},
+	kr4_p_boss_blackthorne_unit_flyEndUp = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 353,
+		to = 364
+	},
+	kr4_p_boss_blackthorne_unit_flyInit = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 269,
+		to = 278
+	},
+	kr4_p_boss_blackthorne_unit_flyInitDown = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 301,
+		to = 310
+	},
+	kr4_p_boss_blackthorne_unit_flyInitUp = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 333,
+		to = 342
+	},
+	kr4_p_boss_blackthorne_unit_flyWalk = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 279,
+		to = 288
+	},
+	kr4_p_boss_blackthorne_unit_flyWalkDown = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 311,
+		to = 320
+	},
+	kr4_p_boss_blackthorne_unit_flyWalkUp = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 343,
+		to = 352
+	},
+	kr4_p_boss_blackthorne_unit_idle = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 1,
+		to = 4
+	},
+	kr4_p_boss_blackthorne_unit_shoot = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 236,
+		to = 268
+	},
+	kr4_p_boss_blackthorne_unit_summonInEnd = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 485,
+		to = 493
+	},
+	kr4_p_boss_blackthorne_unit_summonInInit = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 431,
+		to = 436
+	},
+	kr4_p_boss_blackthorne_unit_summonInLoop = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 437,
+		to = 484
+	},
+	kr4_p_boss_blackthorne_unit_summonOut = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 494,
+		to = 538
+	},
+	kr4_p_boss_blackthorne_unit_taunt = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 5,
+		to = 32
+	},
+	kr4_p_boss_blackthorne_unit_tiefIn = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 539,
+		to = 548
+	},
+	kr4_p_boss_blackthorne_unit_tiefLoop = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 549,
+		to = 560
+	},
+	kr4_p_boss_blackthorne_unit_tiefOut = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 561,
+		to = 566
+	},
+	kr4_p_boss_blackthorne_unit_walk = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 71,
+		to = 98
+	},
+	kr4_p_boss_blackthorne_unit_walkDown = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 127,
+		to = 154
+	},
+	kr4_p_boss_blackthorne_unit_walkUp = {
+		prefix = "kr4_p_boss_blackthorne_unit",
+		from = 99,
+		to = 126
+	},
+	kr4_p_boss_deep_king_block_tower_layerX_run = {
+		layer_from = 1,
+		layer_to = 6,
+		layer_prefix = "kr4_p_boss_deep_king_block_tower_layer%i",
+		from = 1,
+		to = 45
+	},
+	kr4_p_boss_deep_king_throne_layerX_idle = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_boss_deep_king_throne_layer%i",
+		from = 51,
+		to = 68
+	},
+	kr4_p_boss_deep_king_throne_layerX_out = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_boss_deep_king_throne_layer%i",
+		from = 87,
+		to = 146
+	},
+	kr4_p_boss_deep_king_throne_layerX_spawn = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_boss_deep_king_throne_layer%i",
+		from = 1,
+		to = 50
+	},
+	kr4_p_boss_deep_king_throne_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_boss_deep_king_throne_layer%i",
+		from = 69,
+		to = 86
+	},
+	kr4_p_boss_deep_king_unit_layerX_SpawnOut = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 261,
+		to = 304
+	},
+	kr4_p_boss_deep_king_unit_layerX_abiltyIn = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 114,
+		to = 150
+	},
+	kr4_p_boss_deep_king_unit_layerX_abiltyLoop = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 151,
+		to = 152
+	},
+	kr4_p_boss_deep_king_unit_layerX_abiltyOut = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 153,
+		to = 179
+	},
+	kr4_p_boss_deep_king_unit_layerX_attack = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 87,
+		to = 113
+	},
+	kr4_p_boss_deep_king_unit_layerX_death = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 305,
+		to = 326
+	},
+	kr4_p_boss_deep_king_unit_layerX_idle = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 1,
+		to = 2
+	},
+	kr4_p_boss_deep_king_unit_layerX_spawn = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 1,
+		to = 45
+	},
+	kr4_p_boss_deep_king_unit_layerX_summon = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 180,
+		to = 215
+	},
+	kr4_p_boss_deep_king_unit_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 216,
+		to = 235
+	},
+	kr4_p_boss_deep_king_unit_layerX_walk = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 3,
+		to = 30
+	},
+	kr4_p_boss_deep_king_unit_layerX_walkDown = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 59,
+		to = 86
+	},
+	kr4_p_boss_deep_king_unit_layerX_walkUp = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_deep_king_unit_layer%i",
+		from = 31,
+		to = 58
+	},
+	kr4_p_boss_dwarf_coins_run = {
+		prefix = "kr4_p_boss_dwarf_coins",
+		from = 1,
+		to = 10
+	},
+	kr4_p_boss_ghost_cannon_explosion_run = {
+		prefix = "kr4_p_boss_ghost_cannon_explosion",
+		from = 1,
+		to = 28
+	},
+	kr4_p_boss_ghost_remos_back_run = {
+		prefix = "kr4_p_boss_ghost_remos_back",
+		from = 1,
+		to = 50
+	},
+	kr4_p_boss_ghost_remos_front_run = {
+		prefix = "kr4_p_boss_ghost_remos_front",
+		from = 1,
+		to = 50
+	},
+	kr4_p_boss_ghost_ship_explosion_run = {
+		prefix = "kr4_p_boss_ghost_ship_explosion",
+		from = 1,
+		to = 23
+	},
+	kr4_p_boss_ghost_ship_layerX_ability = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 57,
+		to = 84
+	},
+	kr4_p_boss_ghost_ship_layerX_attack = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 29,
+		to = 56
+	},
+	kr4_p_boss_ghost_ship_layerX_death = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 121,
+		to = 212
+	},
+	kr4_p_boss_ghost_ship_layerX_deathLoop = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 213,
+		to = 213
+	},
+	kr4_p_boss_ghost_ship_layerX_deathTaunt = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 214,
+		to = 233
+	},
+	kr4_p_boss_ghost_ship_layerX_idle = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 1,
+		to = 28
+	},
+	kr4_p_boss_ghost_ship_layerX_spawn = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 85,
+		to = 120
+	},
+	kr4_p_boss_ghost_ship_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 234,
+		to = 261
+	},
+	kr4_p_boss_ghost_ship_layerX_walk = {
+		layer_from = 1,
+		layer_to = 8,
+		layer_prefix = "kr4_p_boss_ghost_ship_layer%i",
+		from = 1,
+		to = 28
+	},
+	kr4_p_boss_ghost_ship_shield_layer1_run = {
+		prefix = "kr4_p_boss_ghost_ship_shield_layer1",
+		from = 1,
+		to = 12
+	},
+	kr4_p_boss_ghost_ship_vfx_death = {
+		prefix = "kr4_p_boss_ghost_ship_vfx",
+		from = 37,
+		to = 128
+	},
+	kr4_p_boss_ghost_ship_vfx_spawn = {
+		prefix = "kr4_p_boss_ghost_ship_vfx",
+		from = 1,
+		to = 36
+	},
+	kr4_p_boss_ghost_tail_flag_run = {
+		prefix = "kr4_p_boss_ghost_tail_flag",
+		from = 1,
+		to = 39
+	},
+	kr4_p_boss_ghost_ui_block_in = {
+		prefix = "kr4_p_boss_ghost_ui_block",
+		from = 1,
+		to = 18
+	},
+	kr4_p_boss_ghost_ui_block_out = {
+		prefix = "kr4_p_boss_ghost_ui_block",
+		from = 21,
+		to = 40
+	},
+	kr4_p_boss_ghost_ui_block_run = {
+		prefix = "kr4_p_boss_ghost_ui_block",
+		from = 19,
+		to = 20
+	},
+	kr4_p_boss_ghost_unit_idle = {
+		prefix = "kr4_p_boss_ghost_unit",
+		from = 1,
+		to = 28
+	},
+	kr4_p_boss_ghost_unit_taunt = {
+		prefix = "kr4_p_boss_ghost_unit",
+		from = 29,
+		to = 56
+	},
+	kr4_p_boss_macaque_ability = {
+		prefix = "kr4_p_boss_macaque",
+		from = 112,
+		to = 168
+	},
+	kr4_p_boss_macaque_attack = {
+		prefix = "kr4_p_boss_macaque",
+		from = 63,
+		to = 111
+	},
+	kr4_p_boss_macaque_block_tower_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_boss_macaque_block_tower_layer%i",
+		from = 22,
+		to = 22
+	},
+	kr4_p_boss_macaque_block_tower_layerX_in = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_boss_macaque_block_tower_layer%i",
+		from = 1,
+		to = 21
+	},
+	kr4_p_boss_macaque_block_tower_layerX_out = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_boss_macaque_block_tower_layer%i",
+		from = 23,
+		to = 43
+	},
+	kr4_p_boss_macaque_idleIn = {
+		prefix = "kr4_p_boss_macaque",
+		from = 1,
+		to = 42
+	},
+	kr4_p_boss_macaque_idleLoop = {
+		prefix = "kr4_p_boss_macaque",
+		from = 43,
+		to = 46
+	},
+	kr4_p_boss_macaque_idleOut = {
+		prefix = "kr4_p_boss_macaque",
+		from = 169,
+		to = 184
+	},
+	kr4_p_boss_macaque_ship_layerX_death = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "kr4_p_boss_macaque_ship_layer%i",
+		from = 33,
+		to = 72
+	},
+	kr4_p_boss_macaque_ship_layerX_idle = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "kr4_p_boss_macaque_ship_layer%i",
+		from = 1,
+		to = 32
+	},
+	kr4_p_boss_macaque_ship_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "kr4_p_boss_macaque_ship_layer%i",
+		from = 73,
+		to = 80
+	},
+	kr4_p_boss_macaque_ship_layerX_walk = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "kr4_p_boss_macaque_ship_layer%i",
+		from = 1,
+		to = 32
+	},
+	kr4_p_boss_macaque_taunt = {
+		prefix = "kr4_p_boss_macaque",
+		from = 47,
+		to = 62
+	},
+	kr4_p_boss_macaque_unit_layerX_attack = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_macaque_unit_layer%i",
+		from = 78,
+		to = 136
+	},
+	kr4_p_boss_macaque_unit_layerX_cannon = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_macaque_unit_layer%i",
+		from = 137,
+		to = 194
+	},
+	kr4_p_boss_macaque_unit_layerX_idle = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_macaque_unit_layer%i",
+		from = 1,
+		to = 28
+	},
+	kr4_p_boss_macaque_unit_layerX_summon = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_p_boss_macaque_unit_layer%i",
+		from = 29,
+		to = 77
+	},
+	kr4_p_bucaneer_attack = {
+		prefix = "kr4_p_bucaneer",
+		from = 62,
+		to = 88
+	},
+	kr4_p_bucaneer_attackArea = {
+		prefix = "kr4_p_bucaneer",
+		from = 89,
+		to = 112
+	},
+	kr4_p_bucaneer_death = {
+		prefix = "kr4_p_bucaneer",
+		from = 113,
+		to = 134
+	},
+	kr4_p_bucaneer_hit_run = {
+		prefix = "kr4_p_bucaneer_hit",
+		from = 1,
+		to = 23
+	},
+	kr4_p_bucaneer_idle = {
+		prefix = "kr4_p_bucaneer",
+		from = 1,
+		to = 1
+	},
+	kr4_p_bucaneer_modifier_run = {
+		prefix = "kr4_p_bucaneer_modifier",
+		from = 1,
+		to = 20
+	},
+	kr4_p_bucaneer_proy_travel = {
+		prefix = "kr4_p_bucaneer_proy",
+		from = 1,
+		to = 5
+	},
+	kr4_p_bucaneer_walk = {
+		prefix = "kr4_p_bucaneer",
+		from = 2,
+		to = 21
+	},
+	kr4_p_bucaneer_walkDown = {
+		prefix = "kr4_p_bucaneer",
+		from = 22,
+		to = 41
+	},
+	kr4_p_bucaneer_walkUp = {
+		prefix = "kr4_p_bucaneer",
+		from = 42,
+		to = 61
+	},
+	kr4_p_bullshark_attack = {
+		prefix = "kr4_p_bullshark",
+		from = 74,
+		to = 94
+	},
+	kr4_p_bullshark_buriedIn = {
+		prefix = "kr4_p_bullshark",
+		from = 95,
+		to = 114
+	},
+	kr4_p_bullshark_buriedOut = {
+		prefix = "kr4_p_bullshark",
+		from = 151,
+		to = 182
+	},
+	kr4_p_bullshark_buriedWalk = {
+		prefix = "kr4_p_bullshark",
+		from = 115,
+		to = 126
+	},
+	kr4_p_bullshark_buriedWalkDown = {
+		prefix = "kr4_p_bullshark",
+		from = 139,
+		to = 150
+	},
+	kr4_p_bullshark_buriedWalkUp = {
+		prefix = "kr4_p_bullshark",
+		from = 127,
+		to = 138
+	},
+	kr4_p_bullshark_death = {
+		prefix = "kr4_p_bullshark",
+		from = 183,
+		to = 207
+	},
+	kr4_p_bullshark_idle = {
+		prefix = "kr4_p_bullshark",
+		from = 1,
+		to = 1
+	},
+	kr4_p_bullshark_spawn = {
+		prefix = "kr4_p_bullshark",
+		from = 208,
+		to = 233
+	},
+	kr4_p_bullshark_walk = {
+		prefix = "kr4_p_bullshark",
+		from = 2,
+		to = 25
+	},
+	kr4_p_bullshark_walkDown = {
+		prefix = "kr4_p_bullshark",
+		from = 26,
+		to = 49
+	},
+	kr4_p_bullshark_walkUp = {
+		prefix = "kr4_p_bullshark",
+		from = 50,
+		to = 73
+	},
+	kr4_p_bullsharksplash_run = {
+		prefix = "kr4_p_bullshark_splash",
+		from = 1,
+		to = 23
+	},
+	kr4_p_cannon_sign_run = {
+		prefix = "kr4_p_cannonsign",
+		from = 1,
+		to = 27
+	},
+	kr4_p_captain_fog_run = {
+		prefix = "kr4_p_captain_fog",
+		from = 1,
+		to = 64
+	},
+	kr4_p_corpse_recruiter_attack = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 109,
+		to = 144
+	},
+	kr4_p_corpse_recruiter_death = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 183,
+		to = 205
+	},
+	kr4_p_corpse_recruiter_decal_run = {
+		prefix = "kr4_p_corpse_recruiter_decal",
+		from = 1,
+		to = 14
+	},
+	kr4_p_corpse_recruiter_idle = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 1,
+		to = 18
+	},
+	kr4_p_corpse_recruiter_projectil_hit = {
+		prefix = "kr4_p_corpse_recruiter_porjectile",
+		from = 13,
+		to = 22
+	},
+	kr4_p_corpse_recruiter_projectil_travel = {
+		prefix = "kr4_p_corpse_recruiter_porjectile",
+		from = 1,
+		to = 12
+	},
+	kr4_p_corpse_recruiter_shoot = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 73,
+		to = 108
+	},
+	kr4_p_corpse_recruiter_summon = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 145,
+		to = 182
+	},
+	kr4_p_corpse_recruiter_walk = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 19,
+		to = 36
+	},
+	kr4_p_corpse_recruiter_walkDown = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 37,
+		to = 54
+	},
+	kr4_p_corpse_recruiter_walkUp = {
+		prefix = "kr4_p_corpse_recruiter",
+		from = 55,
+		to = 72
+	},
+	kr4_p_corsair_attack = {
+		prefix = "kr4_p_corsair",
+		from = 73,
+		to = 95
+	},
+	kr4_p_corsair_death = {
+		prefix = "kr4_p_corsair",
+		from = 128,
+		to = 145
+	},
+	kr4_p_corsair_heal = {
+		prefix = "kr4_p_corsair",
+		from = 96,
+		to = 127
+	},
+	kr4_p_corsair_idle = {
+		prefix = "kr4_p_corsair",
+		from = 1,
+		to = 1
+	},
+	kr4_p_corsair_walk = {
+		prefix = "kr4_p_corsair",
+		from = 2,
+		to = 25
+	},
+	kr4_p_corsair_walkDown = {
+		prefix = "kr4_p_corsair",
+		from = 26,
+		to = 49
+	},
+	kr4_p_corsair_walkUp = {
+		prefix = "kr4_p_corsair",
+		from = 50,
+		to = 72
+	},
+	kr4_p_cuzor_death = {
+		prefix = "kr4_p_cuzor",
+		from = 65,
+		to = 88
+	},
+	kr4_p_cuzor_idle = {
+		prefix = "kr4_p_cuzor",
+		from = 1,
+		to = 16
+	},
+	kr4_p_cuzor_walk = {
+		prefix = "kr4_p_cuzor",
+		from = 17,
+		to = 32
+	},
+	kr4_p_cuzor_walkDown = {
+		prefix = "kr4_p_cuzor",
+		from = 33,
+		to = 48
+	},
+	kr4_p_cuzor_walkUp = {
+		prefix = "kr4_p_cuzor",
+		from = 49,
+		to = 64
+	},
+	kr4_p_decal_one_boatswain_run = {
+		prefix = "kr4_p_decal_one_boatswain",
+		from = 1,
+		to = 12
+	},
+	kr4_p_decal_two_boatswain_run = {
+		prefix = "kr4_p_decal_two_boatswain",
+		from = 1,
+		to = 32
+	},
+	kr4_p_filibusters_one_attack = {
+		prefix = "kr4_p_filibusters_one",
+		from = 68,
+		to = 89
+	},
+	kr4_p_filibusters_one_death = {
+		prefix = "kr4_p_filibusters_one",
+		from = 90,
+		to = 102
+	},
+	kr4_p_filibusters_one_idle = {
+		prefix = "kr4_p_filibusters_one",
+		from = 1,
+		to = 1
+	},
+	kr4_p_filibusters_one_walk = {
+		prefix = "kr4_p_filibusters_one",
+		from = 2,
+		to = 23
+	},
+	kr4_p_filibusters_one_walkDown = {
+		prefix = "kr4_p_filibusters_one",
+		from = 46,
+		to = 67
+	},
+	kr4_p_filibusters_one_walkUp = {
+		prefix = "kr4_p_filibusters_one",
+		from = 24,
+		to = 45
+	},
+	kr4_p_filibusters_two_attack = {
+		prefix = "kr4_p_filibusters_two",
+		from = 68,
+		to = 89
+	},
+	kr4_p_filibusters_two_death = {
+		prefix = "kr4_p_filibusters_two",
+		from = 90,
+		to = 111
+	},
+	kr4_p_filibusters_two_idle = {
+		prefix = "kr4_p_filibusters_two",
+		from = 1,
+		to = 1
+	},
+	kr4_p_filibusters_two_walk = {
+		prefix = "kr4_p_filibusters_two",
+		from = 2,
+		to = 23
+	},
+	kr4_p_filibusters_two_walkDown = {
+		prefix = "kr4_p_filibusters_two",
+		from = 24,
+		to = 45
+	},
+	kr4_p_filibusters_two_walkUp = {
+		prefix = "kr4_p_filibusters_two",
+		from = 46,
+		to = 67
+	},
+	kr4_p_freebooter_attack = {
+		prefix = "kr4_p_freebooter",
+		from = 62,
+		to = 80
+	},
+	kr4_p_freebooter_death = {
+		prefix = "kr4_p_freebooter",
+		from = 81,
+		to = 98
+	},
+	kr4_p_freebooter_idle = {
+		prefix = "kr4_p_freebooter",
+		from = 1,
+		to = 1
+	},
+	kr4_p_freebooter_walk = {
+		prefix = "kr4_p_freebooter",
+		from = 2,
+		to = 21
+	},
+	kr4_p_freebooter_walkDown = {
+		prefix = "kr4_p_freebooter",
+		from = 22,
+		to = 41
+	},
+	kr4_p_freebooter_walkUp = {
+		prefix = "kr4_p_freebooter",
+		from = 42,
+		to = 61
+	},
+	kr4_p_garfio_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_garfio_layer%i",
+		from = 1,
+		to = 40
+	},
+	kr4_p_garfio_layerX_tap_One = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_garfio_layer%i",
+		from = 41,
+		to = 80
+	},
+	kr4_p_garfio_layerX_tap_Two = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_garfio_layer%i",
+		from = 81,
+		to = 122
+	},
+	kr4_p_garfio_layerX_tap_three = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_garfio_layer%i",
+		from = 123,
+		to = 192
+	},
+	kr4_p_ghostly_barge_layer1_death = {
+		prefix = "kr4_p_ghostly_barge_layer1",
+		from = 33,
+		to = 48
+	},
+	kr4_p_ghostly_barge_layer1_idle = {
+		prefix = "kr4_p_ghostly_barge_layer1",
+		from = 1,
+		to = 16
+	},
+	kr4_p_ghostly_barge_layer1_walk = {
+		prefix = "kr4_p_ghostly_barge_layer1",
+		from = 17,
+		to = 32
+	},
+	kr4_p_ghostly_barge_layer1_walkDown = {
+		prefix = "kr4_p_ghostly_barge_layer1",
+		from = 17,
+		to = 32
+	},
+	kr4_p_ghostly_barge_layer1_walkUp = {
+		prefix = "kr4_p_ghostly_barge_layer1",
+		from = 17,
+		to = 32
+	},
+	kr4_p_ghostly_barge_modifier_run = {
+		prefix = "kr4_p_ghostly_barge_modifier",
+		from = 1,
+		to = 16
+	},
+	kr4_p_great_macaw_death = {
+		prefix = "kr4_p_great_macaw",
+		from = 49,
+		to = 69
+	},
+	kr4_p_great_macaw_idle = {
+		prefix = "kr4_p_great_macaw",
+		from = 1,
+		to = 16
+	},
+	kr4_p_great_macaw_walk = {
+		prefix = "kr4_p_great_macaw",
+		from = 1,
+		to = 16
+	},
+	kr4_p_great_macaw_walkDown = {
+		prefix = "kr4_p_great_macaw",
+		from = 17,
+		to = 32
+	},
+	kr4_p_great_macaw_walkUp = {
+		prefix = "kr4_p_great_macaw",
+		from = 33,
+		to = 48
+	},
+	kr4_p_greensmoke_run = {
+		prefix = "kr4_p_greensmoke",
+		from = 1,
+		to = 21
+	},
+	kr4_p_greensmoke_trail_run = {
+		prefix = "kr4_p_smokegreen_trail",
+		from = 1,
+		to = 8
+	},
+	kr4_p_hammermage_attackMelee = {
+		prefix = "kr4_p_hammermage",
+		from = 74,
+		to = 94
+	},
+	kr4_p_hammermage_attackRange = {
+		prefix = "kr4_p_hammermage",
+		from = 95,
+		to = 118
+	},
+	kr4_p_hammermage_attackStun = {
+		prefix = "kr4_p_hammermage",
+		from = 119,
+		to = 149
+	},
+	kr4_p_hammermage_block = {
+		prefix = "kr4_p_hammermage",
+		from = 150,
+		to = 178
+	},
+	kr4_p_hammermage_death = {
+		prefix = "kr4_p_hammermage",
+		from = 179,
+		to = 218
+	},
+	kr4_p_hammermage_idle = {
+		prefix = "kr4_p_hammermage",
+		from = 1,
+		to = 1
+	},
+	kr4_p_hammermage_proyectile_hit = {
+		prefix = "kr4_p_hammermage_proyectile",
+		from = 9,
+		to = 14
+	},
+	kr4_p_hammermage_proyectile_travel = {
+		prefix = "kr4_p_hammermage_proyectile",
+		from = 1,
+		to = 8
+	},
+	kr4_p_hammermage_spawn = {
+		prefix = "kr4_p_hammermage",
+		from = 219,
+		to = 237
+	},
+	kr4_p_hammermage_tower_block_in = {
+		prefix = "kr4_p_hammermage_tower_block",
+		from = 1,
+		to = 22
+	},
+	kr4_p_hammermage_tower_block_loop = {
+		prefix = "kr4_p_hammermage_tower_block",
+		from = 23,
+		to = 60
+	},
+	kr4_p_hammermage_tower_block_out = {
+		prefix = "kr4_p_hammermage_tower_block",
+		from = 61,
+		to = 75
+	},
+	kr4_p_hammermage_walk = {
+		prefix = "kr4_p_hammermage",
+		from = 2,
+		to = 25
+	},
+	kr4_p_hammermage_walkDown = {
+		prefix = "kr4_p_hammermage",
+		from = 26,
+		to = 49
+	},
+	kr4_p_hammermage_walkUp = {
+		prefix = "kr4_p_hammermage",
+		from = 50,
+		to = 73
+	},
+	kr4_p_hammermageattack_run = {
+		prefix = "kr4_p_hammermage_attack",
+		from = 1,
+		to = 19
+	},
+	kr4_p_hanged_captain_attackArea = {
+		prefix = "kr4_p_hanged_captain",
+		from = 100,
+		to = 141
+	},
+	kr4_p_hanged_captain_attackMelee = {
+		prefix = "kr4_p_hanged_captain",
+		from = 142,
+		to = 187
+	},
+	kr4_p_hanged_captain_death = {
+		prefix = "kr4_p_hanged_captain",
+		from = 212,
+		to = 238
+	},
+	kr4_p_hanged_captain_decal_run = {
+		prefix = "kr4_p_hanged_captain_decal",
+		from = 1,
+		to = 22
+	},
+	kr4_p_hanged_captain_idle = {
+		prefix = "kr4_p_hanged_captain",
+		from = 1,
+		to = 24
+	},
+	kr4_p_hanged_captain_spawn = {
+		prefix = "kr4_p_hanged_captain",
+		from = 188,
+		to = 211
+	},
+	kr4_p_hanged_captain_walk = {
+		prefix = "kr4_p_hanged_captain",
+		from = 25,
+		to = 49
+	},
+	kr4_p_hanged_captain_walkDown = {
+		prefix = "kr4_p_hanged_captain",
+		from = 75,
+		to = 99
+	},
+	kr4_p_hanged_captain_walkUp = {
+		prefix = "kr4_p_hanged_captain",
+		from = 50,
+		to = 74
+	},
+	kr4_p_house_parrot_idle = {
+		prefix = "kr4_p_house_parrot",
+		from = 1,
+		to = 2
+	},
+	kr4_p_house_parrot_run = {
+		prefix = "kr4_p_house_parrot",
+		from = 3,
+		to = 25
+	},
+	kr4_p_lemonshark_attack = {
+		prefix = "kr4_p_lemonshark",
+		from = 62,
+		to = 80
+	},
+	kr4_p_lemonshark_death = {
+		prefix = "kr4_p_lemonshark",
+		from = 81,
+		to = 98
+	},
+	kr4_p_lemonshark_idle = {
+		prefix = "kr4_p_lemonshark",
+		from = 1,
+		to = 1
+	},
+	kr4_p_lemonshark_spawn = {
+		prefix = "kr4_p_lemonshark",
+		from = 99,
+		to = 114
+	},
+	kr4_p_lemonshark_walk = {
+		prefix = "kr4_p_lemonshark",
+		from = 2,
+		to = 21
+	},
+	kr4_p_lemonshark_walkDown = {
+		prefix = "kr4_p_lemonshark",
+		from = 22,
+		to = 41
+	},
+	kr4_p_lemonshark_walkUp = {
+		prefix = "kr4_p_lemonshark",
+		from = 42,
+		to = 61
+	},
+	kr4_p_megalodon_attack = {
+		prefix = "kr4_p_megalodon",
+		from = 87,
+		to = 126
+	},
+	kr4_p_megalodon_blood_run = {
+		prefix = "kr4_p_megalodon_blood",
+		from = 1,
+		to = 45
+	},
+	kr4_p_megalodon_death = {
+		prefix = "kr4_p_megalodon",
+		from = 127,
+		to = 171
+	},
+	kr4_p_megalodon_idle = {
+		prefix = "kr4_p_megalodon",
+		from = 1,
+		to = 2
+	},
+	kr4_p_megalodon_spawn = {
+		prefix = "kr4_p_megalodon",
+		from = 172,
+		to = 193
+	},
+	kr4_p_megalodon_walk = {
+		prefix = "kr4_p_megalodon",
+		from = 3,
+		to = 30
+	},
+	kr4_p_megalodon_walkDown = {
+		prefix = "kr4_p_megalodon",
+		from = 31,
+		to = 58
+	},
+	kr4_p_megalodon_walkUp = {
+		prefix = "kr4_p_megalodon",
+		from = 59,
+		to = 86
+	},
+	kr4_p_mode_stage5_veznans_prisoner_1_idle = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_1",
+		from = 45,
+		to = 45
+	},
+	kr4_p_mode_stage5_veznans_prisoner_1_run = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_1",
+		from = 1,
+		to = 45
+	},
+	kr4_p_mode_stage5_veznans_prisoner_2_idle = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_2",
+		from = 45,
+		to = 45
+	},
+	kr4_p_mode_stage5_veznans_prisoner_2_run = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_2",
+		from = 1,
+		to = 45
+	},
+	kr4_p_mode_stage5_veznans_prisoner_3_idle = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_3",
+		from = 1,
+		to = 1
+	},
+	kr4_p_mode_stage5_veznans_prisoner_3_run = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_3",
+		from = 1,
+		to = 45
+	},
+	kr4_p_mode_stage5_veznans_prisoner_4_run = {
+		prefix = "kr4_p_modes_stage5_veznans_prisioner_4",
+		from = 1,
+		to = 24
+	},
+	kr4_p_parrot_attack = {
+		prefix = "kr4_p_parrot",
+		from = 59,
+		to = 72
+	},
+	kr4_p_parrot_attackDown = {
+		prefix = "kr4_p_parrot",
+		from = 31,
+		to = 44
+	},
+	kr4_p_parrot_attackUp = {
+		prefix = "kr4_p_parrot",
+		from = 45,
+		to = 58
+	},
+	kr4_p_parrot_death = {
+		prefix = "kr4_p_parrot",
+		from = 73,
+		to = 102
+	},
+	kr4_p_parrot_idle = {
+		prefix = "kr4_p_parrot",
+		from = 1,
+		to = 10
+	},
+	kr4_p_parrot_twoDeath = {
+		prefix = "kr4_p_parrot",
+		from = 145,
+		to = 175
+	},
+	kr4_p_parrot_twoWalk = {
+		prefix = "kr4_p_parrot",
+		from = 103,
+		to = 116
+	},
+	kr4_p_parrot_twoWalkDown = {
+		prefix = "kr4_p_parrot",
+		from = 131,
+		to = 144
+	},
+	kr4_p_parrot_twoWalkUp = {
+		prefix = "kr4_p_parrot",
+		from = 117,
+		to = 130
+	},
+	kr4_p_parrot_walk = {
+		prefix = "kr4_p_parrot",
+		from = 1,
+		to = 10
+	},
+	kr4_p_parrot_walkDown = {
+		prefix = "kr4_p_parrot",
+		from = 21,
+		to = 30
+	},
+	kr4_p_parrot_walkUp = {
+		prefix = "kr4_p_parrot",
+		from = 11,
+		to = 20
+	},
+	kr4_p_parrotproy_travel = {
+		prefix = "kr4_p_parrot_proy",
+		from = 1,
+		to = 4
+	},
+	kr4_p_regenshark_run = {
+		prefix = "kr4_p_regen_sharks",
+		from = 1,
+		to = 26
+	},
+	kr4_p_risen_cutthroat_attack = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 99,
+		to = 124
+	},
+	kr4_p_risen_cutthroat_death = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 125,
+		to = 152
+	},
+	kr4_p_risen_cutthroat_idle = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 1,
+		to = 14
+	},
+	kr4_p_risen_cutthroat_spawn = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 153,
+		to = 170
+	},
+	kr4_p_risen_cutthroat_walk = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 15,
+		to = 41
+	},
+	kr4_p_risen_cutthroat_walkDown = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 42,
+		to = 70
+	},
+	kr4_p_risen_cutthroat_walkUp = {
+		prefix = "kr4_p_risen_cutthroat",
+		from = 71,
+		to = 98
+	},
+	kr4_p_rushing_monkey_death = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 39,
+		to = 56
+	},
+	kr4_p_rushing_monkey_idle = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 1,
+		to = 1
+	},
+	kr4_p_rushing_monkey_rollWalk = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 78,
+		to = 89
+	},
+	kr4_p_rushing_monkey_rollWalkDown = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 90,
+		to = 100
+	},
+	kr4_p_rushing_monkey_rollWalkUp = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 101,
+		to = 111
+	},
+	kr4_p_rushing_monkey_spawn = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 57,
+		to = 77
+	},
+	kr4_p_rushing_monkey_walk = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 2,
+		to = 14
+	},
+	kr4_p_rushing_monkey_walkDown = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 15,
+		to = 26
+	},
+	kr4_p_rushing_monkey_walkUp = {
+		prefix = "kr4_p_rushing_monkey",
+		from = 27,
+		to = 38
+	},
+	kr4_p_shadow_veznans_prisoner_box_big_run = {
+		prefix = "kr4_p_shadow_veznans_prisoner_box_big",
+		from = 1,
+		to = 94
+	},
+	kr4_p_shadow_veznans_prisoner_box_small_run = {
+		prefix = "kr4_p_shadow_veznans_prisoner_box_small",
+		from = 1,
+		to = 100
+	},
+	kr4_p_ship_blackcorsair_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_ship_blackcorsair_layer%i",
+		from = 1,
+		to = 14
+	},
+	kr4_p_ship_blackcorsair_layerX_idleShip = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_ship_blackcorsair_layer%i",
+		from = 63,
+		to = 76
+	},
+	kr4_p_ship_blackcorsair_layerX_signal = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_ship_blackcorsair_layer%i",
+		from = 15,
+		to = 62
+	},
+	kr4_p_ship_blackcorsair_layerX_signalShip = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_ship_blackcorsair_layer%i",
+		from = 77,
+		to = 124
+	},
+	kr4_p_ship_blackcorsair_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_p_ship_blackcorsair_layer%i",
+		from = 125,
+		to = 136
+	},
+	kr4_p_ship_cannons_blackcorsair_attack = {
+		prefix = "kr4_p_ship_cannons_blackcorsair",
+		from = 2,
+		to = 36
+	},
+	kr4_p_ship_cannons_blackcorsair_idle = {
+		prefix = "kr4_p_ship_cannons_blackcorsair",
+		from = 1,
+		to = 1
+	},
+	kr4_p_ship_cannonsback_blackcorsair_attack = {
+		prefix = "kr4_p_ship_cannonsback_blackcorsair",
+		from = 2,
+		to = 38
+	},
+	kr4_p_ship_cannonsback_blackcorsair_idle = {
+		prefix = "kr4_p_ship_cannonsback_blackcorsair",
+		from = 1,
+		to = 1
+	},
+	kr4_p_ship_escapes_blackcorsair_run = {
+		prefix = "kr4_p_ship_escapes_blackcorsair",
+		from = 113,
+		to = 126
+	},
+	kr4_p_ship_escapes_blackcorsair_start = {
+		prefix = "kr4_p_ship_escapes_blackcorsair",
+		from = 1,
+		to = 112
+	},
+	kr4_p_ship_motor_blackcorsair_run = {
+		prefix = "kr4_p_ship_motor_blackcorsair",
+		from = 111,
+		to = 119
+	},
+	kr4_p_ship_motor_blackcorsair_start = {
+		prefix = "kr4_p_ship_motor_blackcorsair",
+		from = 1,
+		to = 110
+	},
+	kr4_p_ship_vela_blackcorsair_run = {
+		prefix = "kr4_p_ship_vela_blackcorsair",
+		from = 1,
+		to = 16
+	},
+	kr4_p_ship_water_blackcorsair_run = {
+		prefix = "kr4_p_ship_water_blackcorsair",
+		from = 1,
+		to = 16
+	},
+	kr4_p_stage32_canon_explotion_run = {
+		prefix = "kr4_p_stage32_canon_explotion",
+		from = 1,
+		to = 23
+	},
+	kr4_p_stage37_prop_animado_barril01_run = {
+		prefix = "kr4_p_stage37_prop_animado_barril01",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_barril02_run = {
+		prefix = "kr4_p_stage37_prop_animado_barril02",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_flag_run = {
+		prefix = "kr4_p_stage37_prop_animado_flag",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_pollo01_explode = {
+		prefix = "kr4_p_stage37_prop_animado_pollo_death",
+		from = 1,
+		to = 30
+	},
+	kr4_p_stage37_prop_animado_pollo01_run = {
+		prefix = "kr4_p_stage37_prop_animado_pollo01",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_pollo02_explode = {
+		prefix = "kr4_p_stage37_prop_animado_pollo_death",
+		from = 1,
+		to = 30
+	},
+	kr4_p_stage37_prop_animado_pollo02_run = {
+		prefix = "kr4_p_stage37_prop_animado_pollo02",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_tabla01_run = {
+		prefix = "kr4_p_stage37_prop_animado_tabla01",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_tabla02_run = {
+		prefix = "kr4_p_stage37_prop_animado_tabla02",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_water_flag_run = {
+		prefix = "kr4_p_stage37_prop_animado_water_flag",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage37_prop_animado_watership_run = {
+		prefix = "kr4_p_stage37_prop_animado_watership",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage38_cannon_attack = {
+		prefix = "kr4_p_Stage38_canon_attack",
+		from = 1,
+		to = 17
+	},
+	kr4_p_stage38_cannon_explotion_run = {
+		prefix = "kr4_p_Stage38_canon_explotion",
+		from = 1,
+		to = 20
+	},
+	kr4_p_stage38_cannon_in = {
+		prefix = "kr4_p_Stage38_canon_in",
+		from = 1,
+		to = 30
+	},
+	kr4_p_stage38_cannon_palmer_explotion_run = {
+		prefix = "kr4_p_palmer_explotion",
+		from = 1,
+		to = 30
+	},
+	kr4_p_stage38_cannon_patch_open = {
+		prefix = "kr4_p_Stage38_canon",
+		from = 1,
+		to = 24
+	},
+	kr4_p_stage38_cannon_patch_run = {
+		prefix = "kr4_p_Stage38_canon",
+		from = 1,
+		to = 1
+	},
+	kr4_p_stage38_cannon_run = {
+		prefix = "kr4_p_Stage38_canon_in",
+		from = 1,
+		to = 1
+	},
+	kr4_p_stage38_cannon_smoke_run = {
+		prefix = "kr4_p_Stage38_canon_puff",
+		from = 1,
+		to = 15
+	},
+	kr4_p_stage38_water_details_run = {
+		prefix = "kr4_p_stage38_water_details",
+		from = 1,
+		to = 40
+	},
+	kr4_p_stage38_waterfall_run = {
+		prefix = "kr4_p_Stage38_waterfall",
+		from = 1,
+		to = 16
+	},
+	kr4_p_stage41_burst_burst = {
+		prefix = "kr4_p_stage_41_burst",
+		from = 1,
+		to = 22
+	},
+	kr4_p_stage41_gold_idle = {
+		prefix = "kr4_p_stage_41_gold",
+		from = 17,
+		to = 17
+	},
+	kr4_p_stage41_gold_run = {
+		prefix = "kr4_p_stage_41_gold",
+		from = 1,
+		to = 16
+	},
+	kr4_p_stage_40_fire_torch_idle = {
+		prefix = "kr4_p_stage_40_fire_torch",
+		from = 1,
+		to = 12
+	},
+	kr4_p_stage_40_lightning_flash = {
+		prefix = "kr4_p_stage_40_lightning",
+		from = 19,
+		to = 73
+	},
+	kr4_p_stage_40_lightning_idle = {
+		prefix = "kr4_p_stage_40_lightning",
+		from = 1,
+		to = 18
+	},
+	kr4_p_stage_40_lightning_lightning = {
+		prefix = "kr4_p_stage_40_lightning",
+		from = 74,
+		to = 102
+	},
+	kr4_p_stone_ball_death = {
+		prefix = "kr4_p_stone_ball",
+		from = 25,
+		to = 51
+	},
+	kr4_p_stone_ball_idle = {
+		prefix = "kr4_p_stone_ball",
+		from = 1,
+		to = 24
+	},
+	kr4_p_stone_ball_walk = {
+		prefix = "kr4_p_stone_ball",
+		from = 1,
+		to = 24
+	},
+	kr4_p_summonwater_run = {
+		prefix = "kr4_p_summonwater",
+		from = 1,
+		to = 15
+	},
+	kr4_p_tailblade_death = {
+		prefix = "kr4_p_tailblade",
+		from = 126,
+		to = 143
+	},
+	kr4_p_tailblade_dodge = {
+		prefix = "kr4_p_tailblade",
+		from = 110,
+		to = 125
+	},
+	kr4_p_tailblade_hit_run = {
+		prefix = "kr4_p_tailblade_hit",
+		from = 1,
+		to = 8
+	},
+	kr4_p_tailblade_idle = {
+		prefix = "kr4_p_tailblade",
+		from = 1,
+		to = 1
+	},
+	kr4_p_tailblade_melee = {
+		prefix = "kr4_p_tailblade",
+		from = 68,
+		to = 91
+	},
+	kr4_p_tailblade_range = {
+		prefix = "kr4_p_tailblade",
+		from = 92,
+		to = 109
+	},
+	kr4_p_tailblade_walk = {
+		prefix = "kr4_p_tailblade",
+		from = 2,
+		to = 23
+	},
+	kr4_p_tailblade_walkDown = {
+		prefix = "kr4_p_tailblade",
+		from = 24,
+		to = 45
+	},
+	kr4_p_tailblade_walkUp = {
+		prefix = "kr4_p_tailblade",
+		from = 46,
+		to = 67
+	},
+	kr4_p_tigershark_attack = {
+		prefix = "kr4_p_tigershark",
+		from = 50,
+		to = 85
+	},
+	kr4_p_tigershark_buff = {
+		prefix = "kr4_p_tigershark",
+		from = 86,
+		to = 108
+	},
+	kr4_p_tigershark_death = {
+		prefix = "kr4_p_tigershark",
+		from = 109,
+		to = 133
+	},
+	kr4_p_tigershark_idle = {
+		prefix = "kr4_p_tigershark",
+		from = 1,
+		to = 1
+	},
+	kr4_p_tigershark_spawn = {
+		prefix = "kr4_p_tigershark",
+		from = 134,
+		to = 148
+	},
+	kr4_p_tigershark_walk = {
+		prefix = "kr4_p_tigershark",
+		from = 2,
+		to = 17
+	},
+	kr4_p_tigershark_walkDown = {
+		prefix = "kr4_p_tigershark",
+		from = 18,
+		to = 33
+	},
+	kr4_p_tigershark_walkUp = {
+		prefix = "kr4_p_tigershark",
+		from = 34,
+		to = 49
+	},
+	kr4_p_tigersharkbuff_run = {
+		prefix = "kr4_p_tigershark_buff",
+		from = 1,
+		to = 16
+	},
+	kr4_p_veznans_prisoner_box_big_layerX_run = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_veznans_prisoner_box_big_layer%i",
+		from = 1,
+		to = 94
+	},
+	kr4_p_veznans_prisoner_box_small_layerX_run = {
+		layer_from = 1,
+		layer_to = 5,
+		layer_prefix = "kr4_p_veznans_prisoner_box_small_layer%i",
+		from = 1,
+		to = 100
+	},
+	kr4_p_water_sparks_loop = {
+		prefix = "kr4_p_water_sparks",
+		from = 1,
+		to = 40
+	},
+	kr4_p_water_sparks_run = {
+		prefix = "kr4_p_water_sparks",
+		from = 1,
+		to = 85
+	},
 	kr4_hh_aladdin_achievement_idle = {
 		prefix = "kr4_hh_aladdin_achievement",
 		from = 1,

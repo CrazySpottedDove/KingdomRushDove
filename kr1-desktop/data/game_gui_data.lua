@@ -679,6 +679,21 @@ return {
 	tower_menu_center_x = TOWER_MENU_CENTER_X,
 	tower_menu_center_y = TOWER_MENU_CENTER_Y,
 	power_button_block_styles = {
+		kr4_041_ghost = {
+			image = "kr4_p_boss_ghost_ui_block_0001",
+			animations = {
+				block = {
+					from = 1,
+					to = 18,
+					prefix = "kr4_p_boss_ghost_ui_block"
+				},
+				unblock = {
+					from = 21,
+					to = 40,
+					prefix = "kr4_p_boss_ghost_ui_block"
+				}
+			}
+		},
 		drow_queen = {
 			image = "malicia_powerNet_0001",
 			animations = {
