@@ -70,16 +70,8 @@ image_db.persistent_textures = table.to_map({
 	"go_towers_owl",
 	"go_stage128",
 	"tower_holders",
-	-- game_gui
-	"gui_common",
-	"gui_ico",
-	"gui_portraits",
-	-- "achievements",
-	"encyclopedia_creeps",
 	"gui_notifications",
-	"gui_notifications_bg",
-	"ballon"
--- TODO: view_options 不可加入该缓存列表，因为两个scene的scale不一样，目前暂未处理
+	"gui_notifications_bg"
 })
 -- 已加载的图片名称（无拓展名），为 map<string, {userdata(Image), number(width), number(height)}>
 image_db.db_images = {}
@@ -704,58 +696,39 @@ function image_db:queue_load_done()
 	return true
 end
 
----卸载一批已归零的图集组，只遍历一次 db_atlas
+---按归属组释放帧槽，包括名称被覆盖的帧。同一帧的多个别名只扣一次纹理引用。
 ---@param self table
 ---@param group_ids integer[]
 local function unload_group_batch(self, group_ids)
 	local groups = {}
+	local images = {}
 
 	for i = 1, #group_ids do
-		groups[group_ids[i]] = {
-			frames = {},
-			ids = {},
-			images = {}
-		}
+		groups[group_ids[i]] = true
 	end
 
-	for k, id in pairs(self.db_atlas) do
+	for name, id in pairs(self.db_atlas) do
+		if groups[get_frame(id).group_id] then
+			self.db_atlas[name] = nil
+		end
+	end
+
+	for id = 1, next_frame_slot do
 		local f = get_frame(id)
-		local group = f and groups[f.group_id]
-
-		if group then
-			group.frames[#group.frames + 1] = k
-
-			if not group.ids[id] then
-				group.ids[id] = true
-
-				local atlas_id = f.atlas_id
-				group.images[atlas_id] = (group.images[atlas_id] or 0) + 1
-			end
+		if groups[f.group_id] then
+			local atlas_id = f.atlas_id
+			images[atlas_id] = (images[atlas_id] or 0) + 1
+			free_frame_id(id)
 		end
 	end
 
-	for i = 1, #group_ids do
-		local group = groups[group_ids[i]]
-		local removed_images_count = 0
-
-		for atlas_id, count in pairs(group.images) do
-			local uses = (self.image_uses[atlas_id] or 0) - count
-
-			if uses <= 0 then
-				self.image_uses[atlas_id] = nil
-				self.db_images[atlas_names[atlas_id]] = nil
-				removed_images_count = removed_images_count + 1
-			else
-				self.image_uses[atlas_id] = uses
-			end
-		end
-
-		for _, k in ipairs(group.frames) do
-			self.db_atlas[k] = nil
-		end
-
-		for id in pairs(group.ids) do
-			free_frame_id(id)
+	for atlas_id, count in pairs(images) do
+		local uses = (self.image_uses[atlas_id] or 0) - count
+		if uses <= 0 then
+			self.image_uses[atlas_id] = nil
+			self.db_images[atlas_names[atlas_id]] = nil
+		else
+			self.image_uses[atlas_id] = uses
 		end
 	end
 end
@@ -791,7 +764,9 @@ end
 ---@return nil
 function image_db:unload_atlas(name, ref_scale)
 	local group_id = unload_atlas_uses_reference(self, name, ref_scale)
-	unload_group_batch(self, {group_id})
+	if group_id then
+		unload_group_batch(self, {group_id})
+	end
 end
 
 ---将图集组卸载请求加入队列，由 queue_unload_done 统一处理

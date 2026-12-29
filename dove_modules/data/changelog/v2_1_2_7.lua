@@ -35,4 +35,8 @@ return {{
 	date = "2026-12-30",
 	author = "CrazySpottedDove",
 	message = "refactor: 与魔改love2d接口做适配更新"
+}, {
+	date = "2026-12-30",
+	author = "CrazySpottedDove",
+	message = "fix: 修正地图和关卡切换时的界面缩放，回收同名覆盖的图集帧"
 }}
