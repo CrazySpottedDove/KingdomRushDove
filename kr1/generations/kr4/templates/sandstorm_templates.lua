@@ -122,11 +122,12 @@ tt.render.sprites[2].draw_order = 2
 tt.main_script.update = function(this, store)
 	local roof = this.roof
 	local start = store.tick_ts
+	local range = roof and math.random(175, 225) or 290
 	if roof then
 		U.y_animation_play_default(this, "spawn", nil, start)
 	end
 	while not store.waves_finished and (not roof or store.tick_ts - start < 10) do
-		local target = U.find_nearest_soldier(store.soldiers, this.pos, roof and 50 or 25, roof and 350 or 290, F_RANGED, 0)
+		local target = U.find_nearest_soldier(store.soldiers, this.pos, roof and 25 or 0, range, F_RANGED, 0)
 		if target and store.wave_group_number > 0 then
 			local flip = target.pos.x < this.pos.x
 			local shot = target.pos.y > this.pos.y and "shootUp" or "shootDown"
@@ -135,11 +136,17 @@ tt.main_script.update = function(this, store)
 			else
 				U.animation_start(this, shot, flip, store.tick_ts, false, 2)
 			end
-			U.y_wait_unconditional(store, roof and 0.43 or 0.25)
-			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", V.v(this.pos.x, this.pos.y + (roof and 10 or 42)))
+			U.y_wait_unconditional(store, roof and 0.43 or 0.4)
+			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", V.v(this.pos.x, this.pos.y + (roof and 5 or 42)))
+			if roof then
+				b.bullet.damage_min, b.bullet.damage_max = 10, 20
+			else
+				b.bullet.damage_min, b.bullet.damage_max = 14, 18
+				b.render.sprites[1].name = "kr4_hh_hammerhold_archer_arrow_travel"
+			end
 			b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
 			b.bullet.source_id, b.bullet.target_id = this.id, target.id
-			U.y_wait_unconditional(store, roof and 0.67 or 0.55)
+			U.y_wait_unconditional(store, roof and 0.47 + math.random() * 0.4 or 0.3)
 			U.animation_start_default(this, roof and "idleRight" or "idle", nil, store.tick_ts, true)
 		else
 			U.y_wait_unconditional(store, 0.2)

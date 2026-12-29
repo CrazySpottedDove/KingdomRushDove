@@ -442,5 +442,109 @@ return {
 	enemy_malik = {
 		icon = "kr4_info_portraits_enemies_0111",
 		layout = N_ENEMY
+	},
+	enemy_bucaneer = {
+		icon = "kr4_info_portraits_enemies_0112",
+		layout = N_ENEMY
+	},
+	enemy_freebooter = {
+		icon = "kr4_info_portraits_enemies_0113",
+		layout = N_ENEMY
+	},
+	enemy_corsair = {
+		icon = "kr4_info_portraits_enemies_0114",
+		layout = N_ENEMY
+	},
+	enemy_boatswain = {
+		icon = "kr4_info_portraits_enemies_0115",
+		layout = N_ENEMY
+	},
+	enemy_bomber_parrot = {
+		icon = "kr4_info_portraits_enemies_0116",
+		layout = N_ENEMY
+	},
+	enemy_rushing_monkey = {
+		icon = "kr4_info_portraits_enemies_0118",
+		layout = N_ENEMY
+	},
+	enemy_filibusters = {
+		icon = "kr4_info_portraits_enemies_0119",
+		layout = N_ENEMY
+	},
+	enemy_boom_baboon = {
+		icon = "kr4_info_portraits_enemies_0120",
+		layout = N_ENEMY
+	},
+	enemy_great_macaw = {
+		icon = "kr4_info_portraits_enemies_0123",
+		layout = N_ENEMY
+	},
+	enemy_apemate = {
+		icon = "kr4_info_portraits_enemies_0121",
+		layout = N_ENEMY
+	},
+	enemy_tailblade = {
+		icon = "kr4_info_portraits_enemies_0122",
+		layout = N_ENEMY
+	},
+	enemy_lemonshark = {
+		icon = "kr4_info_portraits_enemies_0125",
+		layout = N_ENEMY
+	},
+	enemy_bullshark_dasher = {
+		icon = "kr4_info_portraits_enemies_0128",
+		layout = N_ENEMY
+	},
+	enemy_tigershark_rager = {
+		icon = "kr4_info_portraits_enemies_0126",
+		layout = N_ENEMY
+	},
+	enemy_hammermage = {
+		icon = "kr4_info_portraits_enemies_0127",
+		layout = N_ENEMY
+	},
+	enemy_risen_cutthroat = {
+		icon = "kr4_info_portraits_enemies_0131",
+		layout = N_ENEMY
+	},
+	enemy_corpse_recruiter = {
+		icon = "kr4_info_portraits_enemies_0133",
+		layout = N_ENEMY
+	},
+	enemy_ghostly_barge = {
+		icon = "kr4_info_portraits_enemies_0130",
+		layout = N_ENEMY
+	},
+	enemy_cursed_sailor = {
+		icon = "kr4_info_portraits_enemies_0132",
+		layout = N_ENEMY
+	},
+	enemy_hanged_captain = {
+		icon = "kr4_info_portraits_enemies_0134",
+		layout = N_ENEMY
+	},
+	enemy_megalodon = {
+		icon = "kr4_info_portraits_enemies_0129",
+		layout = N_ENEMY
+	},
+	enemy_black_corsair = {
+		icon = "kr4_info_portraits_enemies_0117",
+		layout = N_ENEMY
+	},
+	enemy_macaque = {
+		icon = "kr4_info_portraits_enemies_0124",
+		layout = N_ENEMY
+	},
+	enemy_deep_king_throne = {
+		icon = "kr4_info_portraits_enemies_0135",
+		layout = N_ENEMY
+	},
+	enemy_flying_ghost_ship = {
+		icon = "kr4_info_portraits_enemies_0136",
+		layout = N_ENEMY
+	},
+	enemy_blackthorne = {
+		icon = "kr4_info_portraits_enemies_0137",
+		layout = N_ENEMY
 	}
 }

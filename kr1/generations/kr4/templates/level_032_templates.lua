@@ -237,7 +237,6 @@ tt.main_script.update = function(this, store)
 	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 7, 1, P:get_start_node(7)
 	boss.pos = P:node_pos(7, 1, boss.nav_path.ni)
 	simulation:queue_insert_entity(boss)
-	S:queue("MusicBossFight_kr4_032")
 	signal.emit("boss_fight_start", boss)
 	local start, index, cycle = store.tick_ts, 1, 0
 	U.y_animation_wait_default(this)

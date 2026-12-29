@@ -50867,9 +50867,9 @@ function scripts.enemy_twilight_scourger_kr6.update(this, store, script)
 	end
 end
 
-scripts.mod_twilight_scourger_lash_kr6 = {}
+scripts.mod_speed_damage_buff = {}
 
-function scripts.mod_twilight_scourger_lash_kr6.insert(this, store)
+function scripts.mod_speed_damage_buff.insert(this, store)
 	local m = this.modifier
 	local target = store.entities[m.target_id]
 	if not target or target.health.dead then
@@ -50878,14 +50878,17 @@ function scripts.mod_twilight_scourger_lash_kr6.insert(this, store)
 	m.ts = store.tick_ts
 	U.speed_mul(target, this.speed_factor)
 	SU.insert_unit_damage_factor_mul_buff(target, this.damage_factor)
-	local s = this.render.sprites[1]
-	s.ts = store.tick_ts
-	if target.unit.mod_offset then
-		s.offset.x, s.offset.y = s.offset.x + target.unit.mod_offset.x, s.offset.y + target.unit.mod_offset.y
+	if this.render then
+		local s = this.render.sprites[1]
+		s.ts = store.tick_ts
+		if not m.use_mod_offset and target.unit.mod_offset then
+			s.offset.x, s.offset.y = s.offset.x + target.unit.mod_offset.x, s.offset.y + target.unit.mod_offset.y
+		end
 	end
 	return true
 end
-function scripts.mod_twilight_scourger_lash_kr6.remove(this, store)
+
+function scripts.mod_speed_damage_buff.remove(this, store)
 	local target = store.entities[this.modifier.target_id]
 	if target then
 		U.speed_div(target, this.speed_factor)
@@ -53180,6 +53183,68 @@ function scripts.enemy_anurian.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.enemy_desert_eagle = {}
+
+function scripts.enemy_desert_eagle.update(this, store)
+	local sprite, unit, np = this.render.sprites[1], this.unit, this.nav_path
+	local next_check = store.tick_ts
+	local function set_height(y)
+		sprite.offset.y = y
+		U.change_health_bar_offset_run_time(this.health_bar, y + 20)
+		unit.hit_offset.y, unit.mod_offset.y, unit.head_offset.y = y + 5, y + 6, y + 32
+	end
+	U.speed_mul_self(this, math.random(63, 65) / 64)
+	this.sound_events.death = "kr4_enemies_sandstorm_eagle_death_" .. math.random(3)
+	S:queue("kr4_enemies_sandstorm_eagle_ambient_" .. math.random(2))
+	if this.from_falconeer then
+		set_height(28)
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			local target
+			if store.tick_ts >= next_check and P:is_node_valid(np.pi, np.ni) then
+				next_check = store.tick_ts + 0.15
+				local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 100, F_RANGED, F_FLYING)
+				if soldiers then
+					target = soldiers[math.random(#soldiers)]
+					next_check = store.tick_ts + 3
+				end
+			end
+			if target then
+				local origin = V.vclone(this.pos)
+				while not SU.enemy_interrupted(this) and store.entities[target.id] and not target.health.dead and U.is_inside_ellipse(target.pos, origin, 120) do
+					local dx, dy = target.pos.x - this.pos.x, target.pos.y - this.pos.y
+					local dist = math.sqrt(dx * dx + dy * dy)
+					if dist <= 20 and sprite.offset.y <= 5 then
+						U.animation_start_default(this, "attack", dx < 0, store.tick_ts, false)
+						if not SU.y_enemy_wait(store, this, 0.16) and not target.health.dead then
+							queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(7, 9), this.id, target.id))
+						end
+						SU.y_enemy_animation_wait(this)
+						break
+					end
+					local step = 50 * store.tick_length
+					local anim, flip = U.animation_name_with_direction(sprite, "walk", dx, dy)
+					U.animation_start_default(this, anim, flip, store.tick_ts, true)
+					if dist > 20 then
+						this.pos.x, this.pos.y = this.pos.x + dx / dist * step, this.pos.y + dy / dist * step
+					end
+					set_height(math.max(5, sprite.offset.y - step))
+					coroutine.yield()
+				end
+			else
+				if sprite.offset.y < 40 then
+					set_height(math.min(40, sprite.offset.y + 50 * store.tick_length))
+				end
+				SU.y_enemy_walk_step_default(store, this)
+			end
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
 scripts.enemy_kr4_sandstorm = {}
 
 function scripts.enemy_kr4_sandstorm.update(this, store)
@@ -53187,7 +53252,8 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 	local sprite = this.render.sprites[1]
 	local np = this.nav_path
 	local elephant = name == "enemy_war_elephant" or name == "enemy_elephant_lancer"
-	local next_check, next_action, next_block, stomp = 0, 0, 0, 0
+	local next_check, next_action, next_block = 0, 0, 0
+	local last_x, last_y = this.pos.x, this.pos.y
 	local dodge_node = 20
 	local targets, action, delay
 	if this.ambush then
@@ -53211,10 +53277,12 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 				rider.flip_x = sprite.flip_x
 				rider.offset.x = math.abs(rider.offset.x) * (sprite.flip_x and 1 or -1)
 			end
-			if ts >= stomp then
-				stomp = ts + 0.2
+			if last_x ~= this.pos.x or last_y ~= this.pos.y then
+				last_x, last_y = this.pos.x, this.pos.y
 				for _, unit in ipairs(U.find_soldiers_in_range(store.soldiers, this.pos, 0, 30, F_AREA, F_FLYING) or {}) do
-					queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 11, this.id, unit.id))
+					local mod = E:create_entity("mod_war_elephant_dot")
+					mod.modifier.source_id, mod.modifier.target_id = this.id, unit.id
+					simulation:queue_insert_entity(mod)
 				end
 			end
 		end
@@ -53261,9 +53329,6 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 		elseif name == "enemy_falconeer" then
 			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 235, 0, 0)
 			action, delay = "spawnEagle", 0.2
-		elseif name == "enemy_desert_eagle" then
-			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 100, F_RANGED, F_FLYING)
-			action, delay = "attack", 0.16
 		else
 			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 25, 250, F_RANGED, 0)
 			action, delay = "range", 0.5
@@ -53331,18 +53396,16 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 				elseif action == "spawnEagle" then
 					next_action = math.huge
 					S:queue("kr4_enemies_sandstorm_falconeer_bird")
-					local eagle = SU.insert_sprite(store, "enemy_desert_eagle", this.pos)
+					local eagle = SU.insert_sprite(store, "enemy_desert_eagle", v(this.pos.x + (sprite.flip_x and -5 or 5), this.pos.y))
+					eagle.from_falconeer = true
 					eagle.nav_path.pi, eagle.nav_path.spi, eagle.nav_path.ni = np.pi, np.spi, np.ni
 					sprite.angles.walk = {"aloneWalk", "aloneWalkUp", "aloneWalkDown"}
 					this.unit.death_animation = "aloneDeath"
-				elseif action == "attack" then
-					next_action = ts + 3
-					queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(7, 9), this.id, targets[1].id))
 				elseif action == "range" then
 					next_action = ts + 1.15
 					for i = 1, 2 do
 						local target = targets[math.min(i, #targets)]
-						local b = SU.insert_sprite(store, "bullet_kr4_hh_lancer", v(this.pos.x + this.render.sprites[i + 3].offset.x, this.pos.y + 70))
+						local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", v(this.pos.x + this.render.sprites[i + 3].offset.x, this.pos.y + 70))
 						b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
 						b.bullet.source_id, b.bullet.target_id = this.id, target.id
 					end
@@ -53379,6 +53442,2293 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 		this.render.sprites[i].hidden = true
 	end
 	SU.y_enemy_death(store, this)
+end
+
+local pirate_scenes = {}
+local untargetable = bor(F_BLOCK, F_RANGED, F_AREA, F_MOD)
+
+pirate_scenes.bosses = {
+	[38] = {
+		name = "BLACK_CORSAIR",
+		enemy = "enemy_black_corsair",
+		path = 3,
+		node = 16,
+		head = v(0, 60)
+	},
+	[39] = {
+		name = "MACAQUE",
+		enemy = "enemy_macaque",
+		path = 4,
+		node = 25,
+		head = v(0, 85)
+	},
+	[40] = {
+		name = "DEEP_KING",
+		enemy = "enemy_deep_king_throne",
+		path = 1,
+		head = v(0, 65)
+	},
+	[41] = {
+		name = "FLYING_GHOST_SHIP",
+		enemy = "enemy_flying_ghost_ship",
+		path = 8,
+		head = v(40, 145)
+	},
+	[42] = {
+		name = "BLACKTHORNE",
+		enemy = "enemy_blackthorne",
+		path = 10,
+		node = 65,
+		head = v(0, 55)
+	}
+}
+
+function pirate_scenes.play(store, point, action)
+	signal.emit("hide-gui")
+	local game = store.game_gui.game
+	local camera = game.camera
+	local previous = {camera.x, camera.y, camera.zoom}
+	local function pan(to)
+		U.y_ease_keys(store, {camera, camera, camera}, {"x", "y", "zoom"}, {camera.x, camera.y, camera.zoom}, to, 0.65, {"cubic-outin", "cubic-outin", "cubic-outin"}, function()
+			camera:clamp()
+			game:sync_visible_coords()
+		end)
+	end
+	local units, towers = {}, {}
+	for _, e in pairs(store.entities) do
+		if e.unit and e.health and not e.health.dead and (e.enemy or e.soldier) and not e.unit.ignore_stun then
+			SU.stun_inc(e)
+			units[#units + 1] = e
+		elseif e.tower and not e.tower_holder and e.tower.can_be_mod then
+			SU.tower_block_inc(e)
+			towers[#towers + 1] = e
+		end
+	end
+	pan({point.x * game.game_scale, (game.ref_h - point.y) * game.game_scale, math.max(camera.min_zoom, 1.45)})
+	action()
+	pan(previous)
+	for _, e in ipairs(units) do
+		SU.stun_dec(e)
+	end
+	for _, e in ipairs(towers) do
+		SU.tower_block_dec(e)
+	end
+	signal.emit("show-gui")
+end
+
+function pirate_scenes.say(store, point, name, phase, index)
+	shoutbox.show(store, {
+		text_key = string.format("ENEMY_%s_BOSSFIGHT_%s_TAUNT_%d", name, phase, index),
+		pos = point,
+		tail = "bottom-right",
+		duration = 2.5,
+		bg_color = {126, 44, 35, 255},
+		text_color = {255, 255, 255, 255}
+	})
+end
+
+function pirate_scenes.head(entity, offset)
+	local body = entity.render.sprites[1]
+	return v(entity.pos.x + (body.flip_x and -offset.x or offset.x), entity.pos.y + offset.y)
+end
+
+function pirate_scenes.dialogue(store, entity, offset, name, phase, animate)
+	for i = 1, 2 do
+		if store.game_outcome then
+			return
+		end
+		if animate then
+			animate()
+		end
+		pirate_scenes.say(store, pirate_scenes.head(entity, offset), name, phase, i)
+		U.y_wait(store, 3, function()
+			return store.game_outcome
+		end)
+	end
+end
+
+function pirate_scenes.pose(entity, animation, store, loop, flip)
+	for i, sprite in ipairs(entity.render.sprites) do
+		if sprite.animated and not sprite.ignore_start then
+			U.animation_start(entity, animation, flip, store.tick_ts, loop, i, true)
+		end
+	end
+end
+
+function pirate_scenes.animation_time(entity, animation)
+	local prefix = entity.render.sprites[1].prefix
+	return require("animation_db"):animation_duration(prefix and prefix .. "_" .. animation or animation) or 0
+end
+
+function pirate_scenes.arrive(store, entity, from, destination, seconds, height, track_head, animate)
+	local layers = {}
+	for i, sprite in ipairs(entity.render.sprites) do
+		if not sprite.is_shadow then
+			layers[i] = sprite.z
+			sprite.z = Z_OBJECTS_COVERS + 1
+		end
+	end
+	local start = store.tick_ts
+	repeat
+		local t = math.min(1, (store.tick_ts - start) / seconds)
+		entity.pos.x = from.x + (destination.x - from.x) * t
+		entity.pos.y = from.y + (destination.y - from.y) * t + math.sin(t * math.pi) * height
+		if animate then
+			animate(t)
+		end
+		local game = store.game_gui.game
+		local camera = game.camera
+		local point = pirate_scenes.head(entity, track_head)
+		camera.x = camera.x + 0.14 * (point.x * game.game_scale - camera.x)
+		camera.y = camera.y + 0.14 * ((game.ref_h - point.y) * game.game_scale - camera.y)
+		camera:clamp()
+		game:sync_visible_coords()
+		if t == 1 then
+			break
+		end
+		coroutine.yield()
+	until store.game_outcome
+	entity.pos.x, entity.pos.y = destination.x, destination.y
+	for i, z in pairs(layers) do
+		entity.render.sprites[i].z = z
+	end
+end
+
+local function pirate_nodes_to_exit(this)
+	local np = this.nav_path
+	return P:get_end_node(np.pi) - np.ni
+end
+
+local function branch_clamp_path_node(pi, ni)
+	local start_node = P:get_start_node(pi)
+	local end_node = P:get_end_node(pi)
+
+	if start_node <= end_node then
+		return km.clamp(start_node, end_node, ni)
+	else
+		return km.clamp(end_node, start_node, ni)
+	end
+end
+
+local function branch_path_dir(pi)
+	return P:get_start_node(pi) <= P:get_end_node(pi) and 1 or -1
+end
+
+local function branch_shift_path_node(nav_path, nodes)
+	local dir = nav_path.dir or 1
+
+	return branch_clamp_path_node(nav_path.pi, nav_path.ni + nodes * dir)
+end
+
+local function kr4_valid_enemy_soldier_target(e)
+	return not e.zeta_mechanism and not e.template_name:find("soldier_balloon", 1, true) and not e.template_name:find("zeppelin_hero", 1, true)
+end
+
+local function pirate_damage_soldiers(store, source, pos, radius, damage_min, damage_max, damage_type)
+	local targets = U.find_soldiers_in_range(store.soldiers, pos, 0, radius, 0, 0, kr4_valid_enemy_soldier_target)
+	for _, target in ipairs(targets or {}) do
+		queue_damage(store, E.assign_damage(damage_type, math.random(damage_min, damage_max), source.id, target.id))
+	end
+end
+
+local function pirate_level_spawn(template_name, pi, spi, ni)
+	local e = E:create_entity(template_name)
+	e.nav_path.pi = pi or 1
+	e.nav_path.spi = spi or 1
+	e.nav_path.dir = branch_path_dir(e.nav_path.pi)
+	e.nav_path.ni = ni or P:get_start_node(e.nav_path.pi)
+	e.nav_path.ni = branch_clamp_path_node(e.nav_path.pi, e.nav_path.ni)
+	e.pos = V.vclone(P:node_pos(e.nav_path.pi, e.nav_path.spi, e.nav_path.ni))
+	simulation:queue_insert_entity(e)
+	return e
+end
+
+local function pirate_spawn_on_path(this, name, offset)
+	local np = this.nav_path
+	return pirate_level_spawn(name, np.pi, np.spi, branch_shift_path_node(np, offset))
+end
+
+local function pirate_start_animation(this, animation, flip, ts, loop, sprite_ids, force_ts)
+	if not sprite_ids then
+		if this.animation_group then
+			U.animation_start_group(this, animation, flip, ts, loop, this.animation_group)
+			return
+		end
+		U.animation_start(this, animation, flip, ts, loop, nil, force_ts)
+		return
+	end
+	for _, sid in ipairs(sprite_ids) do
+		local sprite = this.render.sprites[sid]
+		if sprite then
+			local ignore_start = sprite.ignore_start
+			sprite.ignore_start = false
+			U.animation_start(this, animation, flip, ts, loop, sid, force_ts)
+			sprite.ignore_start = ignore_start
+			if sprite.zeta_attached_offset then
+				sprite.offset.x = (sprite.flip_x and -1 or 1) * sprite.zeta_attached_offset.x
+				sprite.offset.y = sprite.zeta_attached_offset.y
+			end
+		end
+	end
+end
+
+local function pirate_cannon_warning(store, pos, duration)
+	SU.insert_sprite(store, "fx_pirate_cannon_warning", pos).timed.duration = duration
+end
+
+local function pirate_play_cast(store, this, animation, cast_time, target, sprite_ids)
+	local animation_name, flip = animation, nil
+	if target and sprite_ids then
+		flip = target.pos.x < this.pos.x
+	elseif target then
+		animation_name, flip = U.animation_name_facing_point(this, animation_name, target.pos)
+	end
+	pirate_start_animation(this, animation_name, flip, store.tick_ts, false, sprite_ids)
+	return not SU.y_enemy_wait(store, this, cast_time)
+end
+
+local function pirate_play_full_animation(store, this, animation, target)
+	local flip
+	if target then
+		flip = target.pos.x < this.pos.x
+	end
+	pirate_start_animation(this, animation, flip, store.tick_ts, false)
+	return not SU.y_enemy_animation_wait(this)
+end
+
+scripts.pirate_bolt = {}
+
+function scripts.pirate_bolt.insert(this, store)
+	local b = this.bullet
+	b.speed.x, b.speed.y = V.normalize(b.to.x - b.from.x, b.to.y - b.from.y)
+	U.animation_start(this, "travel", nil, store.tick_ts, true, nil, true)
+	return true
+end
+
+scripts.blackthorne_cluster_controller = {}
+
+function scripts.blackthorne_cluster_controller.update(this, store)
+	for _ = 1, this.count do
+		local fragment = E:create_entity(this.fragment)
+		fragment.pos = V.vclone(this.pos)
+		fragment.bullet.from = V.vclone(this.pos)
+		fragment.bullet.to = V.v(this.pos.x + math.random(-70, 70), this.pos.y + math.random(-45, 45))
+		fragment.bullet.source_id = this.source_id
+		simulation:queue_insert_entity(fragment)
+	end
+	simulation:queue_remove_entity(this)
+end
+
+function scripts.captain_hit(this, store, damage, target)
+	target.pirate_captain_hit = damage
+	SU.spawn_fx("fx_pirate_captain_hit", target.pos, store)
+end
+
+function scripts.shark_hit(this, store, damage, target)
+	local heal = E:create_entity("mod_shark_lifesteal")
+	heal.modifier.source_id = this.id
+	heal.modifier.target_id = this.id
+	heal.heal = math.floor(damage.value * 0.3 + 0.5)
+	simulation:queue_insert_entity(heal)
+end
+
+scripts.mod_shark_lifesteal = {}
+
+function scripts.mod_shark_lifesteal.insert(this, store)
+	local source = store.entities[this.modifier.source_id]
+	if source and not source.health.dead then
+		U.heal(source, this.heal)
+		SU.spawn_fx("fx_pirate_shark_heal", source.pos, store)
+	end
+	return false
+end
+
+scripts.mod_pirate_tower_block = {}
+
+function scripts.mod_pirate_tower_block.update(this, store)
+	local m = this.modifier
+	local function tower_gone()
+		return not store.entities[m.target_id]
+	end
+
+	U.animation_start(this, "in", nil, store.tick_ts, false)
+	if not U.y_wait_conditional(store, 0.2, tower_gone) then
+		U.animation_start(this, this.loop_animation, nil, store.tick_ts, true)
+		if not U.y_wait_conditional(store, m.duration - 0.4, tower_gone) then
+			U.animation_start(this, "out", nil, store.tick_ts, false)
+			U.y_wait_unconditional(store, 0.2)
+		end
+	end
+	simulation:queue_remove_entity(this)
+end
+
+scripts.enemy_tailblade = {}
+
+function scripts.enemy_tailblade.on_damage(this, store, damage)
+	local source = damage.source_id and store.entities[damage.source_id]
+	local melee_source = source and source.soldier and table.contains(this.enemy.blockers, source.id)
+	if this.unit.is_stunned or this.health.dead or this.dodge.active or (this.dodge.cooldown and store.tick_ts - this.dodge.ts < this.dodge.cooldown) or not melee_source or band(damage.damage_type, DAMAGE_NO_DODGE) ~= 0 or math.random() > this.dodge.chance then
+		return true
+	end
+	this.dodge.ts = store.tick_ts
+	this.dodge.active = true
+	return false
+end
+
+scripts.enemy_ghost_ship = {}
+
+function scripts.enemy_ghost_ship.on_damage(this, store, damage)
+	return not this._pirate_fog_shield
+end
+
+scripts.enemy_pirate = {}
+scripts.boss_pirate = {}
+
+function scripts.enemy_pirate.blockers_only(this, store, attack, target)
+	return table.contains(this.enemy.blockers, target.id)
+end
+
+local function pirate_find_towers(store, pos, radius)
+	return table.filter(store.entities, function(_, e)
+		return e.tower and not e.tower_holder and not e.tower.destroy and U.is_inside_ellipse(e.pos, pos, radius)
+	end)
+end
+
+local function pirate_delay_skill(p, skill, now, delay)
+	local ready_ts = (skill.ts or p.spawn_ts) + skill.cooldown
+	skill.ts = math.max(ready_ts, now) + delay - skill.cooldown
+end
+
+local function pirate_reinforcements(store, event)
+	local groups = store.level.data.reinforcements[store.level_mode][event]
+	for _, cfg in ipairs(groups or {}) do
+		local spawner = E:create_entity("stage37_reinforcements")
+		spawner.config = cfg
+		store.pirate_pending = store.pirate_pending + 1
+		simulation:queue_insert_entity(spawner)
+	end
+end
+
+local function pirate_block_towers(store, this, p, now)
+	local tower_block_cooldown = p.tower_block.ts and p.tower_block.cooldown or p.tower_block.first_cooldown or p.tower_block.cooldown
+	if now - (p.tower_block.ts or p.spawn_ts) >= tower_block_cooldown then
+		local towers = pirate_find_towers(store, this.pos, p.tower_block.radius)
+		if towers and #towers > 0 then
+			p.tower_block.ts = now
+			S:queue("krv_sfx_sharks_hammerhead_tower_stun")
+			if not pirate_play_cast(store, this, p.tower_block.animation, p.tower_block.cast_time, towers[1], p.tower_block.sprite_ids) then
+				return true
+			end
+			for i, tower in ipairs(towers) do
+				if i > p.tower_block.max_count then
+					break
+				end
+				local m = E:create_entity(p.tower_block.mod)
+				m.modifier.source_id = this.id
+				m.modifier.target_id = tower.id
+				m.modifier.duration = p.tower_block.duration
+				simulation:queue_insert_entity(m)
+			end
+			return true
+		end
+	end
+end
+
+function scripts.enemy_pirate.rushing_monkey(store, this)
+	local p = this.pirate
+	local defenders = U.find_soldiers_in_range(store.soldiers, this.pos, 0, p.rush.radius, 0, F_FLYING, kr4_valid_enemy_soldier_target)
+	local wanted = defenders and pirate_nodes_to_exit(this) > (p.rush.safe_nodes_to_exit or 0) and p.rush.factor or 1
+	if wanted ~= (p._rush_factor or 1) then
+		U.speed_div(this, p._rush_factor or 1)
+		U.speed_mul(this, wanted)
+		p._rush_factor = wanted
+		this.render.sprites[1].angles.walk = wanted == 1 and {"walk", "walkUp", "walkDown"} or {"rollWalk", "rollWalkUp", "rollWalkDown"}
+	end
+end
+
+function scripts.enemy_pirate.tigershark_rager(store, this)
+	local p = this.pirate
+	if not this.unit.is_silenced and store.tick_ts - (p.rager.ts or p.spawn_ts) >= p.rager.cooldown then
+		p.rager.ts = store.tick_ts
+		local allies = U.find_enemies_in_range(store, this.pos, 0, p.rager.radius, 0, 0, function(e)
+			return e.id ~= this.id and e.template_name == this.template_name
+		end)
+		for i = 1, math.min(p.rager.count, allies and #allies or 0) do
+			local mod = E:create_entity("mod_tigershark_rager")
+			mod.modifier.source_id, mod.modifier.target_id = this.id, allies[i].id
+			simulation:queue_insert_entity(mod)
+		end
+	end
+end
+
+function scripts.enemy_pirate.risen_cutthroat(store, this)
+	local p = this.pirate
+	local active = this._in_pirate_fog and true or false
+	if active ~= (p._fog_speed_active or false) then
+		local factor = p.fog_speed / p._base_speed
+		U.speed_mul(this, (active and factor or 1 / factor))
+		p._fog_speed_active = active
+	end
+end
+
+function scripts.enemy_pirate.aura(store, this)
+	local p = this.pirate
+	local aura = p.stomp or p.armor_aura
+	if store.tick_ts - (aura.ts or p.spawn_ts) >= aura.cooldown then
+		aura.ts = store.tick_ts
+		local targets
+		if p.stomp then
+			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, aura.radius, F_AREA, F_FLYING, kr4_valid_enemy_soldier_target)
+		elseif this.enemy.can_do_magic then
+			targets = U.find_enemies_in_range(store, this.pos, 0, aura.radius, 0, 0, function(e)
+				return e.id ~= this.id
+			end)
+		end
+		for i, e in ipairs(targets or {}) do
+			if aura.max_count and i > aura.max_count then
+				break
+			end
+			local active, mods = U.has_modifiers(store, e, aura.mod)
+			if active then
+				mods[1].modifier.ts = store.tick_ts
+			else
+				local m = E:create_entity(aura.mod)
+				m.modifier.source_id, m.modifier.target_id = this.id, e.id
+				simulation:queue_insert_entity(m)
+			end
+		end
+	end
+end
+
+function scripts.enemy_pirate.boom_baboon(store, this)
+	if U.has_soldier_in_range(store.soldiers, this.pos, 0, this.pirate.proximity, 0, 0, kr4_valid_enemy_soldier_target) then
+		this.health.hp = 0
+		this.health.dead = true
+		return true
+	end
+end
+
+function scripts.enemy_pirate.corsair(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.heal.ts or p.spawn_ts) >= p.heal.cooldown and this.health.hp < this.health.hp_max * p.heal.health_trigger and #this.enemy.blockers == 0 then
+		p.heal.ts = now
+		if pirate_play_cast(store, this, p.heal.animation, p.heal.cast_time) then
+			U.heal(this, p.heal.amount)
+			S:queue("kr4_enemies_pirates_corsair_heal")
+		end
+		return true
+	end
+end
+
+function scripts.enemy_pirate.bomber_parrot(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if not p._bomb_used and now - (p.bomb.ts or p.spawn_ts) >= p.bomb.cooldown then
+		local target = U.find_nearest_soldier(store.soldiers, this.pos, p.bomb.min_range, p.bomb.max_range, F_RANGED, 0, kr4_valid_enemy_soldier_target)
+		if target then
+			p.bomb.ts = now
+			if pirate_play_cast(store, this, p.bomb.animation, p.bomb.shoot_time, target) then
+				local b = E:create_entity(p.bomb.bullet)
+				local animation_name, flip = U.animation_name_facing_point(this, p.bomb.animation, target.pos)
+				local offset = p.bomb.shoot_offsets and p.bomb.shoot_offsets[animation_name] or v(0, 0)
+				b.pos = V.v(this.pos.x + (flip and -offset.x or offset.x), this.pos.y + offset.y)
+				b.bullet.from = V.vclone(b.pos)
+				b.bullet.to = V.vclone(target.pos)
+				b.bullet.target_id = target.id
+				b.bullet.source_id = this.id
+				simulation:queue_insert_entity(b)
+				p._bomb_used = true
+				U.speed_mul(this, 1.5)
+				this.unit.death_animation = "twoDeath"
+				this.render.sprites[1].angles.walk = {"twoWalk", "twoWalkUp", "twoWalkDown"}
+			end
+			return true
+		end
+	end
+end
+
+function scripts.enemy_pirate.apemate(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.buff.ts or p.spawn_ts) >= p.buff.cooldown and pirate_nodes_to_exit(this) > 30 then
+		local allies = U.find_enemies_in_range(store, this.pos, 0, p.buff.radius, 0, bor(F_BOSS, F_MINIBOSS), function(e)
+			return e.id ~= this.id and not U.has_modifiers(store, e, p.buff.mod)
+		end)
+		if allies and #allies >= p.buff.min_count then
+			p.buff.ts = now
+			if not pirate_play_cast(store, this, p.buff.animation, p.buff.cast_time, allies[1]) then
+				return true
+			end
+			for i, e in ipairs(allies) do
+				if i > p.buff.max_count then
+					break
+				end
+				local m = E:create_entity(p.buff.mod)
+				m.modifier.source_id = this.id
+				m.modifier.target_id = e.id
+				m.modifier.duration = p.buff.duration
+				simulation:queue_insert_entity(m)
+			end
+			S:queue("kr4_enemies_pirates_apemate_buff")
+			return true
+		end
+	end
+end
+
+function scripts.enemy_pirate.bullshark_dasher(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.buried.ts or p.spawn_ts) >= p.buried.cooldown and pirate_nodes_to_exit(this) > p.buried.safe_nodes_to_exit and #this.enemy.blockers == 0 then
+		p.buried.ts = now
+		S:queue("group_sharks_bullshark_dasher_dig_in")
+		U.bans_add(this.vis, untargetable)
+		U.speed_mul(this, p.buried.factor)
+		if p.buried.animation_in and not pirate_play_full_animation(store, this, p.buried.animation_in) then
+			U.bans_remove(this.vis, untargetable)
+			U.speed_div(this, p.buried.factor)
+			return true
+		end
+		U.animation_start(this, p.buried.animation, nil, store.tick_ts, true, nil, true)
+		local ts = store.tick_ts
+		while not this.health.dead and store.tick_ts - ts < p.buried.duration do
+			SU.y_enemy_walk_step(store, this, p.buried.animation)
+		end
+		if not this.health.dead and p.buried.animation_out then
+			pirate_play_full_animation(store, this, p.buried.animation_out)
+		end
+		U.bans_remove(this.vis, untargetable)
+		U.speed_div(this, p.buried.factor)
+		if not this.health.dead then
+			local walk = this.render.sprites[1].angles and this.render.sprites[1].angles.walk
+			U.animation_start(this, walk and walk[1] or "walk", nil, store.tick_ts, true, nil, true)
+		end
+		S:queue("group_sharks_bullshark_dasher_dig_out")
+		return true
+	end
+end
+
+function scripts.enemy_pirate.hammermage(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.stun.ts or p.spawn_ts) >= p.stun.cooldown and #this.enemy.blockers > 0 then
+		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, p.stun.radius, F_BLOCK, F_FLYING, kr4_valid_enemy_soldier_target)
+		if targets and #targets >= (p.stun.min_count or 1) then
+			p.stun.ts = now
+			S:queue("krv_sharks_hammerhead_unit_stun")
+			if not pirate_play_cast(store, this, p.stun.animation, p.stun.cast_time, targets[1]) then
+				return true
+			end
+			for i, e in ipairs(targets) do
+				if i > (p.stun.max_count or #targets) then
+					break
+				end
+				local m = E:create_entity("mod_stun")
+				m.modifier.source_id = this.id
+				m.modifier.target_id = e.id
+				m.modifier.duration = p.stun.duration
+				simulation:queue_insert_entity(m)
+			end
+			return true
+		end
+	end
+	return pirate_block_towers(store, this, p, now)
+end
+
+function scripts.enemy_pirate.corpse_recruiter(store, this)
+	local recruit = this.pirate.recruit
+	local now = store.tick_ts
+	if now - (recruit.ts or this.pirate.spawn_ts) < recruit.cooldown or pirate_nodes_to_exit(this) <= recruit.safe_nodes_to_exit or #this.enemy.blockers > 0 then
+		return false
+	end
+
+	local corpses = {}
+	for _, e in pairs(store.entities) do
+		if e.template_name == "pirate_corpse_marker" and not e.reserved and not e.pending_removal and now < e.expires and U.is_inside_ellipse(e.pos, this.pos, recruit.radius) then
+			e.reserved = true
+			corpses[#corpses + 1] = e
+			if #corpses == recruit.max_count then
+				break
+			end
+		end
+	end
+	if #corpses == 0 then
+		return false
+	end
+
+	recruit.ts = now
+	S:queue("krv_sfx_ghosts-corpse-recruiter-resurrect")
+	local cast = pirate_play_cast(store, this, recruit.animation, recruit.cast_time, corpses[1])
+	for _, corpse in ipairs(corpses) do
+		corpse.reserved = false
+		if cast and not store.pirate_finale_complete and not corpse.pending_removal and store.tick_ts < corpse.expires then
+			local raised = pirate_level_spawn(corpse.raise_template, corpse.pi, corpse.spi, corpse.ni)
+			raised.pos = V.vclone(corpse.pos)
+			raised.enemy.gold = 0
+			simulation:queue_remove_entity(corpse)
+		end
+	end
+	return true
+end
+
+function scripts.enemy_pirate.hanged_captain(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.fog_spawn.ts or p.spawn_ts) >= p.fog_spawn.cooldown and pirate_nodes_to_exit(this) > p.fog_spawn.safe_nodes_to_exit and #this.enemy.blockers == 0 then
+		p.fog_spawn.ts = now
+		S:queue("krv_sfx_ghosts-hanged-captain-fog")
+		if not pirate_play_cast(store, this, p.fog_spawn.animation, p.fog_spawn.cast_time) then
+			return true
+		end
+		local qty = p.fog_spawn.qty or 1
+		for i = 1, qty do
+			local node_offset = (i - math.ceil(qty * 0.5)) * (p.fog_spawn.step_nodes or 0)
+			local ni = branch_shift_path_node(this.nav_path, node_offset)
+			local fog = E:create_entity("pirates_fog")
+			fog.pos = V.vclone(P:node_pos(this.nav_path.pi, this.nav_path.spi, ni))
+			fog.duration = p.fog_spawn.duration
+			fog.radius = p.fog_spawn.radius
+			simulation:queue_insert_entity(fog)
+		end
+		return true
+	end
+end
+
+function scripts.boss_pirate.black_corsair(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	local next_phase = (p._phase or 0) + 1
+	local group = p.reinforcements and p.reinforcements[next_phase]
+	if group and this.health.hp > 0 and this.health.hp <= this.health.hp_max * group.hp and now - (p.last_call or 0) >= 1 then
+		SU.spawn_fx("fx_pirate_corsair_summon", this.pos, store)
+		if pirate_play_cast(store, this, "summon", 0.4) then
+			p._phase, p.last_call = next_phase, now
+			pirate_reinforcements(store, group.event)
+		end
+		return true
+	end
+	if p.cannons and now - (p.cannons.ts or p.spawn_ts) >= p.cannons.cooldown and #this.enemy.blockers == 0 then
+		local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 10000, 0, F_FLYING, kr4_valid_enemy_soldier_target)
+		if soldiers then
+			p.cannons.ts = now
+			if not pirate_play_cast(store, this, p.cannons.animation, p.cannons.cast_time) then
+				return true
+			end
+			local zones = {}
+			for i = 1, math.min(p.cannons.max_count, #soldiers) do
+				zones[i] = V.vclone(soldiers[i].pos)
+				pirate_cannon_warning(store, zones[i], p.cannons.warning_time)
+			end
+			S:queue("special_cannon_shot")
+			local interrupted = U.y_wait(store, p.cannons.warning_time, function()
+				return this.health.dead
+			end)
+			if interrupted then
+				return true
+			end
+			for _, pos in ipairs(zones) do
+				pirate_damage_soldiers(store, this, pos, p.cannons.radius, p.cannons.damage_min, p.cannons.damage_max, DAMAGE_TRUE)
+				SU.spawn_fx("fx_kr4_explosion_fragment", pos, store)
+			end
+			S:queue("special_cannon_shot_explotion")
+			return true
+		end
+	end
+end
+
+function scripts.boss_pirate.macaque(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	local parent = this.render.sprites[1]
+	for _, sid in ipairs(p.captain_sprites) do
+		local sprite = this.render.sprites[sid]
+		sprite.flip_x = parent.flip_x
+		if not sprite.loop and U.animation_finished(this, sid) then
+			pirate_start_animation(this, "idle", parent.flip_x, store.tick_ts, true, p.captain_sprites, true)
+			break
+		end
+	end
+	scripts.enemy_pirate.aura(store, this)
+	if p.tower_block and pirate_block_towers(store, this, p, now) then
+		return true
+	end
+	if now - (p.spawn_apemate.ts or p.spawn_ts) >= (p.spawn_apemate.ts and p.spawn_apemate.cooldown or p.spawn_apemate.first_cooldown) and pirate_nodes_to_exit(this) > p.spawn_apemate.safe_nodes_to_exit then
+		p.spawn_apemate.ts = now
+		if not pirate_play_cast(store, this, p.spawn_apemate.animation, p.spawn_apemate.cast_time, nil, p.spawn_apemate.sprite_ids) then
+			return true
+		end
+		pirate_spawn_on_path(this, "enemy_apemate", p.spawn_apemate.ahead_nodes)
+		S:queue("krv_sfx_monkeys_boss_apemate_summon_op2")
+		return true
+	end
+
+	if now - (p.fruit.ts or p.spawn_ts) >= p.fruit.cooldown then
+		p.fruit.ts = now
+		if not pirate_play_cast(store, this, p.fruit.animation, p.fruit.cast_time, nil, p.fruit.sprite_ids) then
+			return true
+		end
+		SU.insert_sprite(store, "macaque_fruit_splash", v(512, 384)).timed.duration = p.fruit.duration
+		S:queue("group_monkeys_boss_spit")
+		return true
+	end
+end
+
+function scripts.boss_pirate.deep_king(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	local next_phase = (p._phase or 0) + 1
+	local threshold = p.phase_thresholds and p.phase_thresholds[next_phase]
+	if threshold and this.health.hp > 0 and this.health.hp <= this.health.hp_max * threshold then
+		p._phase = next_phase
+		local path = p.phase_paths[next_phase]
+		local ni = P:get_start_node(path)
+		local destination = P:node_pos(path, 1, ni)
+		local old_ignore_damage = this.health.ignore_damage
+		U.unblock_all(store, this)
+		U.bans_add(this.vis, untargetable)
+		this.health.ignore_damage = true
+		this.health_bar.hidden = true
+		SU.spawn_fx("stage39_deep_king_splash", this.pos, store)
+		pirate_start_animation(this, "SpawnOut", nil, now, false)
+		U.y_wait(store, pirate_scenes.animation_time(this, "SpawnOut"))
+
+		local throne = E:create_entity("stage39_deep_king_throne_scene")
+		throne.pos = v(442, 449)
+		pirate_scenes.pose(throne, "spawn", store, false)
+		simulation:queue_insert_entity(throne)
+		U.sprites_hide(this, nil, nil, true)
+		U.y_wait(store, pirate_scenes.animation_time(throne, "spawn"))
+		U.y_wait(store, 2.5)
+		pirate_scenes.pose(throne, "taunt", store, false)
+		pirate_scenes.say(store, v(492, 509), "DEEP_KING", "THRONE", next_phase)
+		U.y_wait(store, 3)
+		pirate_scenes.pose(throne, "idle", store, true)
+		U.y_wait(store, 1.5)
+		pirate_scenes.pose(throne, "out", store, false)
+		U.y_wait(store, pirate_scenes.animation_time(throne, "out"))
+		simulation:queue_remove_entity(throne)
+
+		this.nav_path.pi, this.nav_path.spi, this.nav_path.ni = path, 1, ni
+		this.nav_path.dir = branch_path_dir(path)
+		this.pos = V.vclone(destination)
+		U.set_destination(this, P:next_entity_node(this, store.tick_length))
+		U.sprites_show(this, nil, nil, true)
+		SU.spawn_fx("stage39_deep_king_splash", this.pos, store)
+		S:queue("krv_sfx_sharks_boss_appear")
+		pirate_start_animation(this, "spawn", nil, store.tick_ts, false)
+		U.y_wait(store, pirate_scenes.animation_time(this, "spawn"))
+		this.health_bar.hidden = nil
+		this.health.ignore_damage = old_ignore_damage
+		U.bans_remove(this.vis, untargetable)
+		return true
+	end
+	if now - (p.spawn_sharks.ts or p.spawn_ts) >= p.spawn_sharks.cooldown and pirate_nodes_to_exit(this) > (p.spawn_sharks.safe_nodes_to_exit or 0) and #this.enemy.blockers == 0 then
+		p.spawn_sharks.ts = now
+		S:queue("group_sharks_boss_callUnits")
+		if not pirate_play_cast(store, this, p.spawn_sharks.animation, p.spawn_sharks.cast_time) then
+			return true
+		end
+		local group = {}
+		for i = 1, 2 do
+			local roll = math.random()
+			group[i] = roll <= 0.1 and "enemy_hammermage" or roll <= 0.7 and "enemy_tigershark_rager" or "enemy_bullshark_dasher"
+		end
+		for i, name in ipairs(group) do
+			pirate_spawn_on_path(this, name, i * 10)
+		end
+		return true
+	end
+
+	local ready = p.destroy_tower.start_ready and not p.destroy_tower.ts or now - (p.destroy_tower.ts or p.spawn_ts) >= p.destroy_tower.cooldown
+	if ready and #this.enemy.blockers == 0 then
+		local towers = pirate_find_towers(store, this.pos, p.destroy_tower.radius or 10000)
+		if #towers > 0 then
+			p.destroy_tower.ts = now
+			S:queue("krv_sfx_sharks_boss_tower_instakill")
+			local target = towers[math.random(1, #towers)]
+			U.bans_add(this.vis, untargetable)
+			if not pirate_play_full_animation(store, this, p.destroy_tower.animation, target) then
+				U.bans_remove(this.vis, untargetable)
+				return true
+			end
+			U.sprites_hide(this, nil, nil, true)
+			this.health_bar.hidden = true
+			local interrupted = U.y_wait(store, p.destroy_tower.hidden_time, function()
+				return this.health.dead
+			end)
+			if not interrupted and store.entities[target.id] then
+				target.tower.destroy = true
+			end
+			U.sprites_show(this, nil, nil, true)
+			this.health_bar.hidden = nil
+			if not interrupted then
+				pirate_play_full_animation(store, this, p.destroy_tower.return_animation)
+			end
+			U.bans_remove(this.vis, untargetable)
+			return true
+		end
+	end
+end
+
+function scripts.boss_pirate.ghost_ship(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	local parent = this.render.sprites[1]
+	for _, sid in ipairs(p.ship_decorations) do
+		local sprite = this.render.sprites[sid]
+		sprite.flip_x, sprite.alpha = parent.flip_x, parent.alpha
+	end
+	if now - (p.ghost_barrage.ts or p.spawn_ts) >= p.ghost_barrage.cooldown then
+		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, p.ghost_barrage.min_range, p.ghost_barrage.max_range, 0, 0, kr4_valid_enemy_soldier_target)
+		if targets then
+			p.ghost_barrage.ts = now
+			if not pirate_play_cast(store, this, p.ghost_barrage.animation, p.ghost_barrage.cast_time, targets[1]) then
+				return true
+			end
+			pirate_start_animation(this, p.ghost_barrage.animation, nil, store.tick_ts, true)
+			local rounds = math.min(p.ghost_barrage.max_rounds, #targets)
+			for r = 1, rounds do
+				local pos = V.vclone(targets[km.zmod(r, #targets)].pos)
+				for _ = 1, p.ghost_barrage.shots do
+					if this.health.dead then
+						return true
+					end
+					pirate_damage_soldiers(store, this, pos, p.ghost_barrage.radius, p.ghost_barrage.damage_min, p.ghost_barrage.damage_max, DAMAGE_MAGICAL)
+					SU.spawn_fx("fx_enemy_ghost_barrage", pos, store)
+					U.y_wait(store, 0.08)
+				end
+			end
+			return true
+		end
+	end
+
+	if now - (p.disable_power.ts or p.spawn_ts) >= p.disable_power.cooldown then
+		p.disable_power.ts = now
+		S:queue("krv_sfx_ghost_captain_power_block")
+		if not pirate_play_cast(store, this, p.disable_power.animation, p.disable_power.cast_time) then
+			return true
+		end
+		signal.emit("block-random-power", math.random(p.disable_power.duration_min, p.disable_power.duration_max), "kr4_041_ghost", true)
+		return true
+	end
+end
+
+function scripts.boss_pirate.blackthorne(store, this)
+	local p = this.pirate
+	local now = store.tick_ts
+	if now - (p.cluster_bomb.ts or p.spawn_ts) >= p.cluster_bomb.cooldown and #this.enemy.blockers == 0 then
+		local target = U.find_nearest_soldier(store.soldiers, this.pos, p.cluster_bomb.min_range, p.cluster_bomb.max_range, 0, F_FLYING, function(e)
+			if not kr4_valid_enemy_soldier_target(e) then
+				return false
+			end
+
+			local near = U.find_soldiers_in_range(store.soldiers, e.pos, 0, p.cluster_bomb.search_radius, 0, F_FLYING, kr4_valid_enemy_soldier_target)
+			return near and #near >= p.cluster_bomb.min_count
+		end)
+		if target then
+			p.cluster_bomb.ts = now
+			if not pirate_play_cast(store, this, p.cluster_bomb.animation, p.cluster_bomb.cast_time, target) then
+				return true
+			end
+			local payload = E:create_entity("enemy_blackthorne_cluster_controller")
+			payload.source_id = this.id
+			payload.fragment = p.cluster_bomb.fragment
+			payload.count = p.cluster_bomb.count
+			local bomb = E:create_entity(p.cluster_bomb.bullet)
+			bomb.pos = V.v(this.pos.x, this.pos.y + 25)
+			bomb.bullet.from = V.vclone(bomb.pos)
+			bomb.bullet.to = V.vclone(target.pos)
+			bomb.bullet.source_id = this.id
+			bomb.bullet.hit_payload = payload
+			simulation:queue_insert_entity(bomb)
+			return true
+		end
+	end
+
+	if now - (p.fly.ts or p.spawn_ts) >= p.fly.cooldown and #this.enemy.blockers == 0 and pirate_nodes_to_exit(this) > p.fly.safe_nodes_to_exit then
+		p.fly.ts = now
+		pirate_delay_skill(p, p.steal_gold, now, p.fly.delay_other_skills)
+		S:queue("krv_sfx_blackthrone-teletransport-bosses_teleport-in")
+		U.bans_add(this.vis, untargetable)
+		U.speed_mul(this, p.fly.factor)
+		local next_pos = P:next_entity_node(this, store.tick_length)
+		local animation_in = p.fly.animation_in and next_pos and U.animation_name_facing_point(this, p.fly.animation_in, next_pos)
+		if animation_in and not pirate_play_full_animation(store, this, animation_in, {
+			pos = next_pos
+		}) then
+			U.bans_remove(this.vis, untargetable)
+			U.speed_div(this, p.fly.factor)
+			return true
+		end
+		local invulnerable_left = (p.fly.invulnerable_time or 0) - (store.tick_ts - now)
+		if invulnerable_left > 0 then
+			U.y_wait(store, invulnerable_left)
+		end
+		U.bans_remove(this.vis, bor(F_RANGED, F_AREA, F_MOD))
+		local old_hit, old_mod = this.unit.hit_offset, this.unit.mod_offset
+		U.flags_add(this.vis, F_FLYING)
+		this.unit.hit_offset, this.unit.mod_offset = v(0, 86), v(0, 89)
+		local ts = store.tick_ts
+		local flight_direction
+		while not this.health.dead and not this.unit.is_stunned and store.tick_ts - ts < p.fly.duration do
+			SU.y_enemy_walk_step(store, this, p.fly.animation)
+			flight_direction = this.render.sprites[1].name
+		end
+		U.flags_remove(this.vis, F_FLYING)
+		this.unit.hit_offset, this.unit.mod_offset = old_hit, old_mod
+		if not this.health.dead and not this.unit.is_stunned and p.fly.animation_out then
+			local suffix = flight_direction and flight_direction:match("^flyWalk(.*)$") or ""
+			pirate_play_full_animation(store, this, p.fly.animation_out .. (suffix or ""))
+		elseif this.health.dead then
+			p.death_in_flight = true
+		end
+		U.bans_remove(this.vis, F_BLOCK)
+		U.speed_div(this, p.fly.factor)
+		S:queue("krv_sfx_blackthrone-teletransport-bosses_teleport-out")
+		return true
+	end
+
+	if now - (p.steal_gold.ts or p.spawn_ts) >= p.steal_gold.cooldown and store.player_gold >= p.steal_gold.min_gold then
+		p.steal_gold.ts = now
+		pirate_delay_skill(p, p.fly, now, p.steal_gold.delay_other_skills)
+		if not pirate_play_cast(store, this, p.steal_gold.animation, p.steal_gold.cast_time) then
+			return true
+		end
+		local parrot = E:create_entity("blackthorne_coin_parrot")
+		parrot.pos = V.vclone(p.steal_gold.parrot_pos)
+		simulation:queue_insert_entity(parrot)
+		U.animation_start(this, p.steal_gold.loop_animation, nil, store.tick_ts, true, nil, true)
+		if U.y_wait(store, p.steal_gold.loop_time, function()
+			return this.health.dead or this.unit.is_stunned
+		end) then
+			return true
+		end
+		if p.steal_gold.out_animation then
+			pirate_play_full_animation(store, this, p.steal_gold.out_animation)
+		end
+		return true
+	end
+
+	if now - (p.kraken.ts or p.spawn_ts) >= p.kraken.cooldown then
+		local towers = pirate_find_towers(store, this.pos, p.kraken.radius or 10000)
+		if #towers > 0 then
+			p.kraken.ts = now
+			pirate_delay_skill(p, p.fly, now, p.kraken.delay_other_skills)
+			pirate_delay_skill(p, p.steal_gold, now, p.kraken.delay_other_skills)
+			S:queue("krv_sfx_blackthrone_kraken-towerkill-cast")
+			if not pirate_play_cast(store, this, p.kraken.animation, p.kraken.cast_time) then
+				return true
+			end
+			table.sort(towers, function(a, b)
+				return (a.tower.price or 0) > (b.tower.price or 0)
+			end)
+			local picked = table.slice(towers, 1, math.min(p.kraken.max_towers, #towers))
+			for _, tower in ipairs(picked) do
+				SU.tower_block_inc(tower)
+			end
+			local interrupted = U.y_wait(store, p.kraken.delay, function()
+				return this.health.dead
+			end)
+			if interrupted then
+				for _, tower in ipairs(picked) do
+					if store.entities[tower.id] then
+						SU.tower_block_dec(tower)
+					end
+				end
+				return true
+			end
+			if picked[1] and store.entities[picked[1].id] then
+				picked[1].tower.destroy = true
+				S:queue("krv_sfx_blackthrone_kraken-towerkill-towerDestroy")
+			end
+			for i = 2, #picked do
+				if store.entities[picked[i].id] then
+					SU.tower_block_dec(picked[i])
+				end
+			end
+			return true
+		end
+	end
+end
+
+local function pirate_spawn_animation(this, store)
+	local p = this.pirate
+	if p.spawn_sound then
+		S:queue(p.spawn_sound)
+	end
+	U.bans_add(this.vis, untargetable)
+	pirate_play_full_animation(store, this, p.spawn_animation)
+	U.bans_remove(this.vis, untargetable)
+end
+
+function scripts.enemy_pirate.spawn(this, store)
+	pirate_spawn_animation(this, store)
+	scripts.enemy_mixed.update(this, store)
+end
+
+function scripts.enemy_tailblade.update(this, store)
+	local attack = this.ranged.attacks[1]
+	local function ranged_break(store, entity)
+		if entity.health.dead or entity.health.hp <= 0 then
+			return true
+		end
+		if store.tick_ts - attack.ts < attack.cooldown * entity.unit.cooldown_factor then
+			return false
+		end
+		local targets = U.find_soldiers_in_range(store.soldiers, entity.pos, attack.min_range, attack.max_range, attack.vis_flags, attack.vis_bans)
+		if targets then
+			SU.y_enemy_range_attacks(store, entity, table.random(targets))
+		end
+		return true
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			this.dodge.active = false
+			SU.y_enemy_stun(store, this)
+		elseif this.dodge.active then
+			this.dodge.active = false
+			U.animation_start(this, this.dodge.animation, nil, store.tick_ts, false)
+			U.y_animation_wait(this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, nil, nil, ranged_break)
+			coroutine.yield()
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+local function pirate_check_skill(store, this)
+	return this.health.dead or this.health.hp <= 0 or this.pirate.skill(store, this)
+end
+
+local function pirate_fight(this, store)
+	local p = this.pirate
+	while this.pirate_entering do
+		coroutine.yield()
+	end
+	local check = p.skill and pirate_check_skill
+	p.spawn_ts = store.tick_ts
+	p._base_speed = this.motion.max_speed
+	if p.spawn_animation then
+		pirate_spawn_animation(this, store)
+	end
+
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, check, check)
+			coroutine.yield()
+		end
+	end
+end
+
+function scripts.enemy_pirate.update(this, store)
+	pirate_fight(this, store)
+	local p = this.pirate
+	if p.corpse then
+		local marker = SU.insert_sprite(store, "pirate_corpse_marker", this.pos)
+		marker.expires = store.tick_ts + marker.timed.duration
+		marker.pi = this.nav_path.pi
+		marker.spi = this.nav_path.spi
+		marker.ni = this.nav_path.ni
+		marker.raise_template = p.corpse
+	end
+	if p.death_damage then
+		S:queue("kr4_enemies_pirates_baboon_explotion")
+		SU.spawn_fx(p.death_fx, this.pos, store)
+		pirate_damage_soldiers(store, this, this.pos, p.death_damage.radius, p.death_damage.damage_min, p.death_damage.damage_max, p.death_damage.damage_type)
+	end
+	if p.death_spawns and not store.pirate_finale_complete and (not p.safe_nodes_to_exit or pirate_nodes_to_exit(this) > p.safe_nodes_to_exit) then
+		for i, name in ipairs(p.death_spawns) do
+			pirate_spawn_on_path(this, name, i - 1)
+		end
+	end
+	if p.remove_on_death then
+		U.sprites_hide(this, nil, nil, true)
+		simulation:queue_remove_entity(this)
+	else
+		SU.y_enemy_death(store, this)
+	end
+end
+
+local function pirate_drop_cage(this, cfg)
+	local cage = E:create_entity(cfg.template)
+	cage.pos = cfg.pos and V.vclone(cfg.pos) or v(this.pos.x + cfg.offset.x, this.pos.y + cfg.offset.y)
+	cage.delay = cfg.delay
+	for _, sprite in ipairs(cage.render.sprites) do
+		sprite.flip_x = cfg.flip_x or false
+	end
+	simulation:queue_insert_entity(cage)
+end
+
+function scripts.boss_pirate.update(this, store)
+	pirate_fight(this, store)
+	local p = this.pirate
+	for _, sid in ipairs(p.captain_sprites or p.ship_decorations or {}) do
+		this.render.sprites[sid].hidden = true
+	end
+	for _, sprite in ipairs(this.render.sprites) do
+		if sprite.is_shadow then
+			sprite.hidden = true
+		end
+	end
+	if this == store.pirate_final_boss then
+		local cfg = pirate_scenes.bosses[store.level_idx]
+		this.health_bar.hidden = true
+		this.ui.can_click = false
+		if this.sound_events.death then
+			S:queue(this.sound_events.death, this.sound_events.death_args)
+		end
+		pirate_scenes.play(store, pirate_scenes.head(this, cfg.head), function()
+			if p.death_cage then
+				pirate_drop_cage(this, p.death_cage)
+			end
+			local animation = p.death_in_flight and "deathFly" or this.unit.death_animation or "death"
+			pirate_start_animation(this, animation, nil, store.tick_ts, false)
+			if p.ship_decorations then
+				SU.spawn_fx("fx_pirate_ghost_ship_death", this.pos, store)
+			end
+			local span = pirate_scenes.animation_time(this, animation)
+			local loop = p.boss_death and p.boss_death.loop_animation
+			U.y_wait(store, math.min(span, 0.9))
+			pirate_scenes.dialogue(store, this, cfg.head, cfg.name, "END", function()
+				if loop and U.animation_finished(this, 1) then
+					local taunt = p.boss_death.taunt_animation
+					pirate_start_animation(this, taunt or loop, nil, store.tick_ts, not taunt)
+				end
+			end)
+		end)
+		this.health.death_finished_ts = store.tick_ts
+		store.pirate_finale_complete = true
+		LU.kill_all_enemies(store, true)
+		simulation:queue_remove_entity(this)
+		return
+	end
+	if p.death_cage then
+		pirate_drop_cage(this, p.death_cage)
+	end
+	if p.boss_death and p.boss_death.animation then
+		this.health_bar.hidden = true
+		this.ui.can_click = false
+		this.ui.z = -1
+		if this.sound_events.death then
+			S:queue(this.sound_events.death, this.sound_events.death_args)
+		end
+		pirate_start_animation(this, p.boss_death.animation, nil, store.tick_ts, false)
+		U.y_wait_conditional(store, p.boss_death.max_time, function()
+			return U.animation_finished_default(this)
+		end)
+		U.y_wait(store, p.boss_death.delay)
+		this.health.death_finished_ts = store.tick_ts
+		simulation:queue_remove_entity(this)
+	else
+		SU.y_enemy_death(store, this)
+	end
+end
+
+scripts.blackthorne_coin_parrot = {}
+
+function scripts.blackthorne_coin_parrot.update(this, store)
+	U.y_animation_play(this, "in", nil, store.tick_ts)
+	U.animation_start(this, "loop", nil, store.tick_ts, true)
+	local loop_time = this.loop_time
+	local steal_amount = this.steal_amount
+	local stolen = 0
+	local steal_ts = store.tick_ts
+	local sound_played = false
+
+	while store.tick_ts - steal_ts < loop_time do
+		if steal_amount > 0 then
+			local progress = km.clamp(0, 1, (store.tick_ts - steal_ts) / loop_time)
+			local expected = math.floor(steal_amount * progress)
+			local delta = math.min(store.player_gold or 0, expected - stolen)
+
+			if delta > 0 then
+				store.player_gold = math.max(0, (store.player_gold or 0) - delta)
+				stolen = stolen + delta
+				if this.steal_sound and not sound_played then
+					S:queue(this.steal_sound)
+					sound_played = true
+				end
+			end
+		end
+		coroutine.yield()
+	end
+
+	if steal_amount > stolen then
+		local delta = math.min(store.player_gold or 0, steal_amount - stolen)
+		if delta > 0 then
+			store.player_gold = math.max(0, (store.player_gold or 0) - delta)
+			if this.steal_sound and not sound_played then
+				S:queue(this.steal_sound)
+			end
+		end
+	end
+
+	U.y_animation_play(this, "out", nil, store.tick_ts)
+	simulation:queue_remove_entity(this)
+end
+
+scripts.blackthorne_prisoner_box = {}
+
+function scripts.blackthorne_prisoner_box.update(this, store)
+	if this.delay and this.delay > 0 then
+		U.sprites_hide(this, nil, nil, true)
+		U.y_wait(store, this.delay)
+		U.sprites_show(this, nil, nil, true)
+	end
+	if this.sound then
+		S:queue(this.sound)
+	end
+	for i, _ in ipairs(this.render.sprites) do
+		U.animation_start(this, "run", nil, store.tick_ts, false, i, true)
+	end
+end
+
+scripts.stage41_blackthorne_scene = {}
+
+function scripts.stage41_blackthorne_scene.update(this, store)
+	local function play(animation, loop, duration)
+		if this.cinematic or this.remove then
+			return
+		end
+		U.animation_start(this, animation, nil, store.tick_ts, loop)
+		if loop then
+			U.y_wait(store, duration or 0, function()
+				return this.cinematic or this.remove
+			end)
+		else
+			while not this.cinematic and not this.remove and not U.animation_finished(this) do
+				coroutine.yield()
+			end
+		end
+	end
+
+	play("idle", true, 0)
+
+	while not this.remove do
+		local action = this.action
+		this.action = nil
+		if not action and this.actions and #this.actions > 0 then
+			action = table.remove(this.actions, 1)
+		end
+		if action == "steal" then
+			play("tiefIn", false)
+			play("tiefLoop", true, this.loop_time or 5)
+			play("tiefOut", false)
+			play("idle", true, 0)
+		elseif action == "ability" then
+			play("ability", false)
+			play("idle", true, 0)
+		else
+			coroutine.yield()
+		end
+	end
+	simulation:queue_remove_entity(this)
+end
+
+scripts.stage37_reinforcements = {}
+
+function scripts.stage37_reinforcements.update(this, store)
+	local cfg = this.config
+	local house = store.pirate_houses[cfg.house]
+	local function finished()
+		return store.pirate_finale_complete or store.game_outcome
+	end
+	U.y_wait(store, cfg.delay, finished)
+	for index, group in ipairs(cfg.groups) do
+		if index > 1 then
+			U.y_wait(store, cfg.interval, finished)
+		end
+		local node = P:nearest_nodes(group.pos.x, group.pos.y, {cfg.path}, nil, true)[1]
+		for i = 1, group.count do
+			if i > 1 then
+				U.y_wait(store, group.interval, finished)
+			end
+			if finished() then
+				break
+			end
+			if house then
+				house.flash = true
+			else
+				SU.spawn_fx("fx_pirate_summon_water", group.pos, store)
+			end
+			local enemy = pirate_level_spawn(group.name, unpack(node))
+			enemy.motion.forced_waypoint = enemy.pos
+			enemy.pos = V.vclone(group.pos)
+			enemy.render.sprites[1].flip_x = group.flip
+		end
+	end
+	coroutine.yield()
+	store.pirate_pending = store.pirate_pending - 1
+	simulation:queue_remove_entity(this)
+end
+
+scripts.stage37_pirate_house = {}
+
+function scripts.stage37_pirate_house.update(this, store)
+	while true do
+		if this.flash then
+			this.flash = false
+			local start = store.tick_ts
+			U.animation_start(this, "run", nil, start, false, 2, true)
+			while store.tick_ts - start < 1.7 do
+				local elapsed = store.tick_ts - start
+				this.render.sprites[1].alpha = math.floor(255 * math.min(1, elapsed / 0.2, (1.7 - elapsed) / 0.2))
+				if not this.render.sprites[2].loop and U.animation_finished(this, 2) then
+					U.animation_start(this, "idle", nil, store.tick_ts, true, 2, true)
+				end
+				coroutine.yield()
+			end
+			this.render.sprites[1].alpha = 0
+		end
+		coroutine.yield()
+	end
+end
+
+scripts.stage40_lightning = {}
+
+function scripts.stage40_lightning.update(this, store)
+	while true do
+		U.y_wait(store, U.frandom(1, 8))
+		local animation = math.random() < 0.5 and "lightning" or "flash"
+		if animation == "lightning" and math.random() < 0.37 then
+			S:queue("kr4_level40_pirates_sfx_lightning_op" .. math.random(3))
+		end
+		U.y_animation_play(this, animation, nil, store.tick_ts)
+		U.animation_start(this, "idle", nil, store.tick_ts, true)
+	end
+end
+
+scripts.stage40_sun_rays = {}
+
+function scripts.stage40_sun_rays.update(this, store)
+	local sprite = this.render.sprites[1]
+	sprite.alpha = math.random(0, 40)
+	U.y_wait(store, U.frandom(0, 10))
+	while true do
+		local ts, alpha = store.tick_ts, sprite.alpha
+		while store.tick_ts - ts < 6 do
+			local t = (store.tick_ts - ts) / 3
+			sprite.alpha = t < 1 and alpha + (100 - alpha) * t or 100 * (2 - t)
+			coroutine.yield()
+		end
+		sprite.alpha = 0
+		U.y_wait(store, U.frandom(0.4, 5))
+	end
+end
+
+scripts.stage37_clickable_prop = {}
+
+function scripts.stage37_clickable_prop.update(this, store)
+	local flip_ts = this.flip_delay and store.tick_ts + U.frandom(3, 9)
+	for _, animation in ipairs(this.click_animations) do
+		while not this.ui.clicked do
+			if flip_ts and store.tick_ts >= flip_ts then
+				local sprite = this.render.sprites[1]
+				sprite.flip_x = not sprite.flip_x
+				flip_ts = store.tick_ts + U.frandom(3, 9)
+			end
+			coroutine.yield()
+		end
+		this.ui.clicked = false
+		if animation then
+			this.ui.can_click = false
+			S:queue(this.click_sounds[animation])
+			if animation == "tap_two" then
+				SU.spawn_fx("fx_pirate_shark_splash", this.pos, store)
+			end
+			pirate_scenes.pose(this, animation, store, false)
+			U.y_wait(store, pirate_scenes.animation_time(this, animation))
+			pirate_scenes.pose(this, this.idle_animation, store, true)
+			this.ui.can_click = true
+		end
+	end
+	this.ui.can_click = false
+	simulation:queue_remove_entity(this)
+end
+
+local function pirate_entity_sprite_name(e)
+	return e.render and e.render.sprites and e.render.sprites[1] and e.render.sprites[1].name
+end
+
+local function pirate_remove_scene_sprites(store, names)
+	for _, e in pairs(store.entities) do
+		local name = pirate_entity_sprite_name(e)
+		if name and names[name] then
+			simulation:queue_remove_entity(e)
+		end
+	end
+end
+
+local function pirate_open_grid(ranges)
+	for _, range in ipairs(ranges) do
+		for col = range[1], range[2] do
+			GR:set_cell(col, range[3], TERRAIN_LAND)
+		end
+	end
+	GR.waypoints_cache = {}
+end
+
+local function pirate_stage38_prepare_river(store)
+	store.pirate_river = {}
+	for i, cfg in ipairs(store.level.data.river_objects) do
+		local e = E:create_entity("decal")
+		e.pos = V.vclone(cfg.pos)
+		local sprite = e.render.sprites[1]
+		sprite.name = cfg.name
+		sprite.animated = cfg.animated or false
+		sprite.alpha = cfg.reveal and 0 or 255
+		sprite.z = cfg.z or Z_DECALS
+		sprite.flip_x = cfg.flip or false
+		if cfg.explode then
+			sprite.anchor = v(0.5, 0.28)
+		end
+		if cfg.animated then
+			sprite.ts = store.tick_ts - math.random()
+		end
+		simulation:queue_insert_entity(e)
+		store.pirate_river[i] = e
+	end
+	local holders = {}
+	for _, e in pairs(store.entities) do
+		if e.tower_holder and (e.tower.holder_id == "7" or e.tower.holder_id == "8") then
+			holders[#holders + 1] = e
+			e.tower_holder.blocked = true
+			e.ui.can_click = false
+			U.sprites_hide(e)
+		end
+	end
+	store.pirate_river_holders = holders
+	P:deactivate_path(4)
+end
+
+local function pirate_stage38_dry_river(store)
+	local start = store.tick_ts
+	local duration = 0
+	for _, cfg in ipairs(store.level.data.river_objects) do
+		duration = math.max(duration, cfg.delay + (cfg.duration or 0))
+	end
+	while store.tick_ts - start <= duration do
+		for i, e in pairs(store.pirate_river) do
+			local cfg = store.level.data.river_objects[i]
+			local elapsed = store.tick_ts - start - cfg.delay
+			if elapsed >= 0 then
+				if cfg.explode then
+					S:queue("bomb_hit_sound")
+					SU.spawn_fx("fx_pirate_palm_explosion", e.pos, store)
+					simulation:queue_remove_entity(e)
+					store.pirate_river[i] = nil
+				else
+					local alpha = math.min(255, math.floor(255 * elapsed / cfg.duration))
+					e.render.sprites[1].alpha = cfg.reveal and alpha or 255 - alpha
+				end
+			end
+		end
+		coroutine.yield()
+	end
+	for i, e in pairs(store.pirate_river) do
+		if store.level.data.river_objects[i].reveal then
+			e.render.sprites[1].alpha = 255
+		else
+			simulation:queue_remove_entity(e)
+		end
+	end
+	store.pirate_river = nil
+	pirate_open_grid(store.level.data.river_walkable)
+	for _, e in ipairs(store.pirate_river_holders) do
+		e.tower_holder.blocked = false
+		e.ui.can_click = true
+		U.sprites_show(e)
+	end
+	store.pirate_river_holders = nil
+end
+
+local function pirate_stage41_queue_action(scene, action)
+	if scene then
+		scene.actions = scene.actions or {}
+		table.insert(scene.actions, action)
+	end
+end
+
+local holder_steps = {
+	["11"] = 2,
+	["12"] = 1,
+	["13"] = 2
+}
+
+local function pirate_stage41_open_path(store, scene, step)
+	pirate_stage41_queue_action(scene, "ability")
+	pirate_open_grid(store.level.data.grid_open_ranges[step])
+	local positions = step == 1 and {v(90, 260), v(180, 270), v(228, 200), v(127, 210), v(70, 290), v(30, 210)} or {v(362, 535), v(300, 500), v(335, 461), v(400, 480), v(430, 445)}
+	for _, pos in ipairs(positions) do
+		local burst = E:create_entity("stage41_burst")
+		burst.pos = V.vclone(pos)
+		simulation:queue_insert_entity(burst)
+	end
+	S:queue("kr4_level41_pirates_sfx_barrel_explotion")
+	for _, e in pairs(store.entities) do
+		if e.tower_holder and holder_steps[e.tower.holder_id] == step then
+			e.tower_holder.blocked = false
+			e.ui.can_click = true
+			U.sprites_show(e)
+			SU.spawn_fx("stage41_burst", e.pos, store)
+		end
+	end
+	if step == 1 then
+		pirate_remove_scene_sprites(store, {
+			kr4_p_stage_41_mask03 = true
+		})
+	else
+		pirate_remove_scene_sprites(store, {
+			kr4_p_stage_41_mask04 = true
+		})
+	end
+end
+
+scripts.pirates_fog = {}
+
+local function pirate_fog_enter(this, target)
+	target._pirate_fogs = target._pirate_fogs or {}
+	if target._pirate_fogs[this.id] then
+		return
+	end
+	local first_fog = next(target._pirate_fogs) == nil
+	target._pirate_fogs[this.id] = true
+	target._in_pirate_fog = true
+	if first_fog and target.pirate.fog_shield then
+		target._pirate_fog_shield = true
+		target.render.sprites[target.pirate.fog_shield].hidden = false
+		U.bans_add(target.vis, bor(F_RANGED, F_AREA, F_MOD))
+	end
+end
+
+local function pirate_fog_leave(this, target)
+	target._pirate_fogs[this.id] = nil
+	if next(target._pirate_fogs) then
+		return
+	end
+	target._in_pirate_fog = nil
+	if target.pirate.fog_shield then
+		target._pirate_fog_shield = nil
+		target.render.sprites[target.pirate.fog_shield].hidden = true
+		U.bans_remove(target.vis, bor(F_RANGED, F_AREA, F_MOD))
+	end
+end
+
+local function pirate_fog_raise_dead(store, target)
+	if store.pirate_finale_complete or target._pirate_fog_raised or not target.soldier or not target.health.dead then
+		return
+	end
+	local raise_window = 2
+	if target.health.death_ts and store.tick_ts - target.health.death_ts > raise_window then
+		return
+	end
+	if not target.pirate_captain_hit or band(target.pirate_captain_hit.damage_result, DR_KILL) == 0 then
+		return
+	end
+	target._pirate_fog_raised = true
+	local nodes = P:nearest_nodes(target.pos.x, target.pos.y, nil, nil, true)
+	if not nodes or #nodes < 1 then
+		return
+	end
+	local pi, spi, ni = unpack(nodes[1])
+	local raised = pirate_level_spawn("enemy_risen_cutthroat", pi, spi, ni)
+	raised.pos = V.vclone(target.pos)
+	raised.render.sprites[1].name = "spawn"
+	raised.enemy.gold = 0
+end
+
+function scripts.pirates_fog.update(this, store)
+	local start = store.tick_ts
+	local touched = {}
+	local sprite = this.render.sprites[1]
+	sprite.ts = start
+	while store.tick_ts - start < this.duration and not store.pirate_finale_complete do
+		local elapsed = store.tick_ts - start
+		sprite.alpha = math.floor(255 * math.min(1, elapsed / this.fade_in, (this.duration - elapsed) / 0.3))
+		for id, e in pairs(touched) do
+			if not store.entities[id] or e.health.dead or not U.is_inside_ellipse(e.pos, this.pos, this.radius) then
+				pirate_fog_leave(this, e)
+				touched[id] = nil
+			elseif e.pirate.fog_shield then
+				e.render.sprites[e.pirate.fog_shield].alpha = 202 + math.floor(52 * math.sin(store.tick_ts * math.pi))
+			end
+		end
+		for _, e in pairs(store.enemies) do
+			if e.pirate and (e.pirate.fog_speed or e.pirate.fog_shield) and not e.health.dead and not touched[e.id] and U.is_inside_ellipse(e.pos, this.pos, this.radius) then
+				touched[e.id] = e
+				pirate_fog_enter(this, e)
+			end
+		end
+		for _, e in pairs(store.soldiers) do
+			if e.pirate_captain_hit and e.health.dead and U.is_inside_ellipse(e.pos, this.pos, 40) then
+				pirate_fog_raise_dead(store, e)
+			end
+		end
+		U.y_wait(store, 0.1)
+	end
+	for _, e in pairs(touched) do
+		pirate_fog_leave(this, e)
+	end
+	simulation:queue_remove_entity(this)
+end
+
+scripts.stage37_pirate_ship = {}
+
+function scripts.stage37_pirate_ship.update(this, store)
+	if store.level_mode == GAME_MODE_IRON then
+		simulation:queue_remove_entity(this)
+		return
+	end
+	this.captain_aboard = store.level_mode == GAME_MODE_CAMPAIGN
+	pirate_scenes.pose(this, this.captain_aboard and "idle" or "idleShip", store, true)
+	while true do
+		if this.signal and not this.cinematic then
+			this.signal = false
+			pirate_scenes.pose(this, this.captain_aboard and "signal" or "signalShip", store, false)
+			U.animation_start(this, "attack", nil, store.tick_ts, false, 7)
+			U.animation_start(this, "attack", nil, store.tick_ts, false, 8)
+			while not this.cinematic and not U.animation_finished(this, 1) do
+				coroutine.yield()
+			end
+			if not this.cinematic then
+				pirate_scenes.pose(this, this.captain_aboard and "idle" or "idleShip", store, true)
+			end
+			U.animation_start(this, "idle", nil, store.tick_ts, true, 7, true)
+			U.animation_start(this, "idle", nil, store.tick_ts, true, 8, true)
+		end
+		coroutine.yield()
+	end
+end
+
+local function pirate_stage37_ship(store)
+	for _, e in pairs(store.entities) do
+		if e.template_name == "stage37_pirate_ship" then
+			return e
+		end
+	end
+end
+
+local cannon_schedule = {
+	[GAME_MODE_CAMPAIGN] = {
+		{20, 1},
+		{20, 1},
+		{18, 1},
+		{18, 1},
+		{16, 1},
+		{16, 1},
+		{15, 2},
+		{15, 2},
+		{14, 2},
+		{14, 2},
+		{12, 2},
+		{12, 2},
+		{10, 3},
+		{10, 3}
+	},
+	[GAME_MODE_HEROIC] = {{16, 1}, {16, 1}, {14, 2}, {14, 2}, {12, 2}, {12, 3}},
+	[GAME_MODE_IRON] = {}
+}
+
+local function pirate_controller_cannon(store, controller, count)
+	local soldiers = U.find_soldiers_in_range(store.soldiers, v(512, 384), 0, 2000, 0, 0, kr4_valid_enemy_soldier_target)
+	if not soldiers then
+		return
+	end
+	local zones = {}
+	for i = 1, math.min(count, #soldiers) do
+		local soldier = table.remove(soldiers, math.random(#soldiers))
+		zones[i] = V.vclone(soldier.pos)
+		pirate_cannon_warning(store, zones[i], 5)
+	end
+	local ship = pirate_stage37_ship(store)
+	if ship then
+		ship.signal = true
+	end
+	S:queue("special_cannon_shot")
+	U.y_wait(store, 5)
+	for _, pos in ipairs(zones) do
+		pirate_damage_soldiers(store, controller, pos, 45, 200, 300, DAMAGE_TRUE)
+		SU.spawn_fx("fx_kr4_explosion_fragment", pos, store)
+	end
+	S:queue("special_cannon_shot_explotion")
+end
+
+local function pirate_controller_macaque_cannon(store, controller, max_towers)
+	local towers = table.filter(store.entities, function(_, e)
+		return e.tower and not e.tower_holder and not e.tower.destroy
+	end)
+	if #towers < 1 then
+		return
+	end
+	S:queue("krv_sfx_monkeys_boss_bananade_shot")
+	for i = #towers, 2, -1 do
+		local j = math.random(1, i)
+		towers[i], towers[j] = towers[j], towers[i]
+	end
+	for i, tower in ipairs(towers) do
+		if i > max_towers then
+			break
+		end
+		local m = E:create_entity("boss_macaque_block_tower")
+		m.modifier.source_id = controller.id
+		m.modifier.target_id = tower.id
+		m.modifier.duration = 5
+		simulation:queue_insert_entity(m)
+	end
+	S:queue("krv_sfx_monkeys_boss_bananade_fall")
+end
+
+local macaque_cannon_campaign = {
+	[4] = {
+		first = 5,
+		cooldown = 18,
+		count = 5,
+		max_towers = 1
+	},
+	[9] = {
+		first = 5,
+		cooldown = 18,
+		count = 5,
+		max_towers = 2
+	},
+	[12] = {
+		first = 5,
+		cooldown = 18,
+		count = 5,
+		max_towers = 2
+	},
+	[14] = {
+		first = 5,
+		cooldown = 18,
+		count = 5,
+		max_towers = 3
+	}
+}
+
+local macaque_cannon_heroic = {
+	[1] = {
+		first = 30,
+		cooldown = 20,
+		count = 1,
+		max_towers = 1
+	},
+	[2] = {
+		first = 20,
+		cooldown = 20,
+		count = 2,
+		max_towers = 1
+	},
+	[3] = {
+		first = 15,
+		cooldown = 20,
+		count = 2,
+		max_towers = 2
+	},
+	[4] = {
+		first = 10,
+		cooldown = 15,
+		count = 3,
+		max_towers = 2
+	},
+	[5] = {
+		first = 5,
+		cooldown = 15,
+		count = 4,
+		max_towers = 3
+	},
+	[6] = {
+		first = 5,
+		cooldown = 15,
+		count = 5,
+		max_towers = 3
+	}
+}
+
+local macaque_ball_campaign = {
+	[4] = {{
+		first = 8,
+		cooldown = 9,
+		count = 2,
+		pi = 3,
+		spi = 2
+	}},
+	[6] = {{
+		first = 3,
+		cooldown = 29,
+		count = 2,
+		pi = 3,
+		spi = 2
+	}},
+	[9] = {{
+		first = 20,
+		cooldown = 24,
+		count = 2,
+		pi = 1,
+		spi = 3
+	}, {
+		first = 10,
+		cooldown = 24,
+		count = 2,
+		pi = 2,
+		spi = 2
+	}},
+	[13] = {{
+		first = 30,
+		cooldown = 25,
+		count = 2,
+		pi = 3,
+		spi = 2
+	}, {
+		first = 22,
+		cooldown = 25,
+		count = 2,
+		pi = 1,
+		spi = 3
+	}, {
+		first = 9,
+		cooldown = 25,
+		count = 2,
+		pi = 2,
+		spi = 2
+	}},
+	[14] = {{
+		first = 43,
+		cooldown = 1,
+		count = 1,
+		pi = 1,
+		spi = 1
+	}, {
+		first = 3,
+		cooldown = 1,
+		count = 1,
+		pi = 2,
+		spi = 1
+	}}
+}
+
+local blackthorne_miniboss_schedule = {
+	[5] = {{
+		key = "black_corsair",
+		delay = 5,
+		template = "enemy_black_corsair_last_stage",
+		pi = 1,
+		spi = 1,
+		ni = 38
+	}, {
+		key = "macaque",
+		delay = 57,
+		template = "enemy_boss_macaque_last_stage",
+		pi = 4,
+		spi = 1,
+		ni = 43
+	}},
+	[12] = {{
+		key = "deep_king",
+		delay = 3,
+		template = "enemy_deep_king_throne_last_stage",
+		pi = 6,
+		spi = 1,
+		ni = 11
+	}, {
+		key = "ghost_ship",
+		delay = 67,
+		template = "enemy_flying_ghost_ship_last_stage",
+		pi = 8,
+		spi = 1,
+		ni = 66
+	}}
+}
+
+local pirate_actors = {
+	[38] = {
+		head = v(27, 69),
+		idle = "idle",
+		taunt = "taunt"
+	},
+	[39] = {
+		template = "stage38_boss_macaque",
+		pos = v(787, 477),
+		head = v(0, 120),
+		idle = "idleLoop",
+		taunt = "taunt",
+		intro = "idleIn",
+		outro = "idleOut"
+	},
+	[40] = {
+		template = "stage39_deep_king_throne_scene",
+		pos = v(442, 449),
+		head = v(50, 60),
+		idle = "idle",
+		taunt = "taunt",
+		intro = "spawn",
+		outro = "out"
+	},
+	[42] = {
+		template = "stage41_blackthorne_scene",
+		pos = v(671, 546),
+		head = v(0, 60),
+		idle = "idle",
+		taunt = "taunt"
+	}
+}
+
+local function pirate_actor_dialogue(store, actor, level, phase)
+	local cfg = pirate_actors[level]
+	pirate_scenes.dialogue(store, actor, cfg.head, pirate_scenes.bosses[level].name, phase, function()
+		pirate_scenes.pose(actor, cfg.taunt, store, false)
+	end)
+	pirate_scenes.pose(actor, cfg.idle, store, true)
+end
+
+local function pirate_play_intro(store, actor, level)
+	local cfg = pirate_actors[level]
+	actor.cinematic = true
+	if cfg.intro then
+		U.sprites_hide(actor, nil, nil, true)
+	end
+	pirate_scenes.play(store, pirate_scenes.head(actor, cfg.head), function()
+		if cfg.intro then
+			U.sprites_show(actor, nil, nil, true)
+			local sound = level == 39 and "krv_monkey_boss_start_stage" or "krv_sfx_sharks_boss_appear"
+			S:queue(sound)
+			pirate_scenes.pose(actor, cfg.intro, store, false)
+			U.y_wait(store, pirate_scenes.animation_time(actor, cfg.intro))
+		end
+		pirate_actor_dialogue(store, actor, level, "INTRO")
+	end)
+	actor.cinematic = nil
+end
+
+local function pirate_finale(store, level, actor)
+	local cfg = pirate_scenes.bosses[level]
+	local actor_cfg = pirate_actors[level]
+	local path_start = P:get_start_node(cfg.path)
+	local destination = P:node_pos(cfg.path, 1, cfg.node or path_start)
+	local focus = actor and pirate_scenes.head(actor, actor_cfg.head) or v(destination.x, destination.y + 100)
+
+	S:stop_group("MUSIC")
+	S:queue("MusicBossFight_kr4_0" .. level)
+	if actor then
+		actor.cinematic = true
+	end
+	local boss, old_ignore_damage
+
+	pirate_scenes.play(store, focus, function()
+		if actor and level ~= 38 then
+			pirate_actor_dialogue(store, actor, level, "PREFIGHT")
+			if actor_cfg.outro then
+				pirate_scenes.pose(actor, actor_cfg.outro, store, false)
+				U.y_wait(store, pirate_scenes.animation_time(actor, actor_cfg.outro))
+			end
+		end
+		if store.game_outcome then
+			return
+		end
+
+		P:activate_path(cfg.path)
+		boss = pirate_level_spawn(cfg.enemy, cfg.path, 1, cfg.node or path_start)
+		store.pirate_final_boss = boss
+		boss.pirate_entering = true
+		boss.health.ignore_delete_after = true
+		old_ignore_damage = boss.health.ignore_damage
+		boss.health.ignore_damage = true
+		boss.health_bar.hidden = true
+		U.bans_add(boss.vis, untargetable)
+		local from = P:node_pos(cfg.path, 1, path_start)
+
+		if level == 38 then
+			if actor then
+				actor.captain_aboard = false
+				pirate_scenes.pose(actor, "idleShip", store, true)
+				actor.cinematic = nil
+			end
+			S:queue("kr4_enemies_pirates_black_corsair_spawn")
+			boss.pos = V.vclone(from)
+			pirate_start_animation(boss, "jumpIn", false, store.tick_ts, false)
+			U.y_wait(store, pirate_scenes.animation_time(boss, "jumpIn"))
+			local jump_animation = "jumpLoopUp"
+			pirate_start_animation(boss, jump_animation, false, store.tick_ts, true)
+			pirate_scenes.arrive(store, boss, from, destination, 1.2, 65, cfg.head, function(t)
+				if t >= 0.5 and jump_animation == "jumpLoopUp" then
+					jump_animation = "jumpLoopDown"
+					pirate_start_animation(boss, jump_animation, false, store.tick_ts, true)
+				end
+			end)
+			pirate_start_animation(boss, "jumpDown", false, store.tick_ts, false)
+			SU.spawn_fx("fx_pirate_corsair_smoke", destination, store)
+			U.y_wait(store, pirate_scenes.animation_time(boss, "jumpDown"))
+			pirate_scenes.dialogue(store, boss, cfg.head, cfg.name, "PREFIGHT", function()
+				pirate_start_animation(boss, "taunt", nil, store.tick_ts, false)
+			end)
+			pirate_start_animation(boss, "idle", nil, store.tick_ts, true)
+		elseif level == 39 then
+			if actor then
+				simulation:queue_remove_entity(actor)
+			end
+			boss.pos = V.vclone(from)
+			pirate_start_animation(boss, "walk", true, store.tick_ts, true)
+			pirate_start_animation(boss, "idle", true, store.tick_ts, true, boss.pirate.captain_sprites)
+			S:queue("krv_sfx_monkeys_waterfall")
+			pirate_stage38_dry_river(store)
+			pirate_scenes.arrive(store, boss, from, destination, 1.2, 18, cfg.head)
+		elseif level == 42 then
+			from = actor and V.vclone(actor.pos) or V.vclone(destination)
+			if actor then
+				actor.remove = true
+			end
+			boss.pos = V.vclone(from)
+			local flip = destination.x < from.x
+			pirate_start_animation(boss, "flyInitDown", flip, store.tick_ts, false)
+			U.y_wait(store, pirate_scenes.animation_time(boss, "flyInitDown"))
+			pirate_start_animation(boss, "flyWalkDown", flip, store.tick_ts, true)
+			pirate_scenes.arrive(store, boss, from, destination, 2.2, 60, cfg.head)
+			pirate_start_animation(boss, "flyEndDown", flip, store.tick_ts, false)
+			pirate_start_animation(boss, "idle", flip, store.tick_ts, true)
+		else
+			if actor then
+				simulation:queue_remove_entity(actor)
+			end
+			if level == 40 then
+				SU.spawn_fx("stage39_deep_king_splash", destination, store)
+			else
+				SU.spawn_fx("fx_pirate_ghost_ship_intro", destination, store)
+			end
+			local spawn = boss.pirate.spawn_animation
+			if boss.pirate.spawn_sound then
+				S:queue(boss.pirate.spawn_sound)
+			end
+			boss.pirate.spawn_animation = nil
+			for _, sid in ipairs(boss.pirate.ship_decorations or {}) do
+				boss.render.sprites[sid].hidden = true
+			end
+			local spawn_ts = store.tick_ts
+			pirate_start_animation(boss, spawn, nil, store.tick_ts, false)
+			U.y_wait(store, math.max(0, pirate_scenes.animation_time(boss, spawn) - (store.tick_ts - spawn_ts)))
+			for _, sid in ipairs(boss.pirate.ship_decorations or {}) do
+				boss.render.sprites[sid].hidden = false
+			end
+			if level == 41 then
+				pirate_scenes.dialogue(store, boss, cfg.head, cfg.name, "PREFIGHT", function()
+					pirate_start_animation(boss, "taunt", nil, store.tick_ts, false)
+				end)
+			end
+			pirate_start_animation(boss, level == 41 and "walk" or "idle", nil, store.tick_ts, true)
+		end
+	end)
+
+	if boss then
+		boss.health_bar.hidden = nil
+		boss.health.ignore_damage = old_ignore_damage
+		U.bans_remove(boss.vis, untargetable)
+		boss.pirate_entering = nil
+	end
+end
+
+scripts.pirates_stage_controller = {}
+
+function scripts.pirates_stage_controller.corsair(this, store, wave, last_wave)
+	if wave > last_wave then
+		if last_wave == 0 then
+			this.cannon_ts = store.tick_ts
+		end
+		pirate_reinforcements(store, wave)
+	end
+	local volley = cannon_schedule[store.level_mode][wave]
+	if volley and store.tick_ts - this.cannon_ts >= volley[1] then
+		this.cannon_ts = store.tick_ts
+		pirate_controller_cannon(store, this, volley[2])
+	end
+end
+
+function scripts.pirates_stage_controller.macaque(this, store, wave, actor)
+	local campaign = store.level_mode == GAME_MODE_CAMPAIGN
+	local elapsed = store.tick_ts - this.macaque_wave_ts
+	local cannon_schedule = campaign and macaque_cannon_campaign or (store.level_mode == GAME_MODE_HEROIC and macaque_cannon_heroic or nil)
+	local cannon_cfg = cannon_schedule and cannon_schedule[wave]
+	if cannon_cfg and this.macaque_cannon_count < cannon_cfg.count and elapsed >= cannon_cfg.first + this.macaque_cannon_count * cannon_cfg.cooldown then
+		this.macaque_cannon_count = this.macaque_cannon_count + 1
+		if actor then
+			pirate_scenes.pose(actor, "ability", store, false)
+		end
+		pirate_controller_macaque_cannon(store, this, cannon_cfg.max_towers)
+	end
+	local balls = campaign and macaque_ball_campaign[wave]
+	for i, cfg in ipairs(balls or {}) do
+		local count = this.macaque_ball_counts[i] or 0
+		if count < cfg.count and elapsed >= cfg.first + count * cfg.cooldown then
+			this.macaque_ball_counts[i] = count + 1
+			if actor then
+				pirate_scenes.pose(actor, "attack", store, false)
+			end
+			pirate_level_spawn("enemy_monkey_ball", cfg.pi, cfg.spi)
+		end
+	end
+	if actor and not actor.render.sprites[1].loop and U.animation_finished(actor) then
+		pirate_scenes.pose(actor, "idleLoop", store, true)
+	end
+end
+
+function scripts.pirates_stage_controller.ghost_ship(this, store)
+	local elapsed = store.tick_ts - this.fog_start
+	for i, trail in ipairs(store.level.data.fog_trails) do
+		local count = this.fog_nodes[i] or 0
+		local node = trail.first + count * trail.step
+		if node <= trail.last and elapsed >= trail.delay + count * trail.interval then
+			local fog = E:create_entity("pirates_fog")
+			fog.pos = V.vclone(P:node_pos(trail.path, 1, node))
+			fog.fade_in, fog.duration = 1, 99999
+			simulation:queue_insert_entity(fog)
+			this.fog_nodes[i] = count + 1
+		end
+	end
+end
+
+function scripts.pirates_stage_controller.blackthorne(this, store, wave, last_wave, actor)
+	local elapsed = store.tick_ts - this.blackthorne_wave_ts
+	for _, cfg in ipairs(blackthorne_miniboss_schedule[wave] or {}) do
+		if not this.blackthorne_minibosses[cfg.key] and elapsed >= cfg.delay then
+			this.blackthorne_minibosses[cfg.key] = true
+			local enemy = pirate_level_spawn(cfg.template, cfg.pi, cfg.spi, cfg.ni)
+			SU.spawn_fx("fx_pirate_miniboss_arrival", enemy.pos, store)
+			S:queue("krv_sfx_blackthrone-teletransport-bosses_teleport-out")
+		end
+	end
+	if wave > last_wave then
+		if wave >= 4 and not this.stage41_opened_first then
+			this.stage41_opened_first = true
+			pirate_stage41_open_path(store, actor, 1)
+		end
+		if wave >= 7 and not this.stage41_opened_second then
+			this.stage41_opened_second = true
+			pirate_stage41_open_path(store, actor, 2)
+		end
+	end
+	if wave > 0 and not this.boss_spawned and store.tick_ts >= this.next_steal and store.player_gold >= 350 then
+		this.next_steal = store.tick_ts + 40
+		pirate_stage41_queue_action(actor, "steal")
+		local parrot = E:create_entity("blackthorne_coin_parrot")
+		parrot.pos = v(170, 30)
+		simulation:queue_insert_entity(parrot)
+	end
+end
+
+function scripts.pirates_stage_controller.update(this, store)
+	local level = this.level
+	local campaign = store.level_mode == GAME_MODE_CAMPAIGN
+	local last_wave = 0
+	this.cannon_ts = store.tick_ts
+	this.macaque_wave_ts = store.tick_ts
+	this.macaque_cannon_count = 0
+	this.macaque_ball_counts = {}
+	this.fog_nodes = {}
+	this.blackthorne_wave_ts = store.tick_ts
+	this.blackthorne_minibosses = {}
+	local actor
+	local next_taunt = store.tick_ts + U.frandom(40, 60)
+	coroutine.yield()
+
+	if level == 42 then
+		local mask = E:create_entity("decal")
+		mask.pos = v(732, 323.5)
+		local sprite = mask.render.sprites[1]
+		sprite.name = campaign and "kr4_p_stage_41_ship_mask_03" or "kr4_p_stage_41_ship_mask_03_iron_and_heroic"
+		sprite.animated = false
+		sprite.anchor = v(0.5, 0)
+		sprite.z = Z_OBJECTS
+		sprite.sort_y_offset = campaign and 145 or 140
+		simulation:queue_insert_entity(mask)
+		if campaign then
+			for _, e in pairs(store.entities) do
+				if e.tower_holder and holder_steps[e.tower.holder_id] then
+					e.ui.can_click = false
+					e.tower_holder.blocked = true
+					U.sprites_hide(e)
+				end
+			end
+		else
+			pirate_open_grid(store.level.data.grid_open_ranges[1])
+			pirate_open_grid(store.level.data.grid_open_ranges[2])
+			pirate_remove_scene_sprites(store, {
+				kr4_p_stage_41_mask03 = true,
+				kr4_p_stage_41_mask04 = true
+			})
+		end
+	end
+	if level == 38 then
+		store.pirate_houses = {}
+		store.pirate_pending = 0
+		for i, pos in ipairs({v(752, 320), v(535, 488)}) do
+			local house = E:create_entity("stage37_pirate_house")
+			house.pos = pos
+			simulation:queue_insert_entity(house)
+			store.pirate_houses[i] = house
+		end
+	end
+	if level == 39 and campaign then
+		pirate_stage38_prepare_river(store)
+	end
+	if campaign and pirate_actors[level] then
+		local cfg = pirate_actors[level]
+		if cfg.template then
+			actor = E:create_entity(cfg.template)
+			actor.pos = V.vclone(cfg.pos)
+			simulation:queue_insert_entity(actor)
+		else
+			actor = pirate_stage37_ship(store)
+		end
+		if actor then
+			pirate_play_intro(store, actor, level)
+		end
+	end
+
+	if campaign then
+		store.wave_spawn_thread = store.level.wave_thread
+	end
+	while true do
+		local wave = store.wave_group_number or 0
+		if level == 39 and wave > last_wave then
+			this.macaque_wave_ts = store.tick_ts
+			this.macaque_cannon_count = 0
+			this.macaque_ball_counts = {}
+		end
+		if level == 42 and wave > last_wave then
+			this.blackthorne_wave_ts = store.tick_ts
+			if last_wave == 0 then
+				this.next_steal = store.tick_ts + 1
+			end
+		end
+		if campaign and wave >= 15 and not this.boss_spawned then
+			this.boss_spawned = true
+			pirate_finale(store, level, actor)
+			if level == 41 then
+				this.fog_start = store.tick_ts
+			end
+			actor = nil
+		end
+		if campaign and level >= 41 and wave == 14 and store.next_wave_group_ready and not LU.has_alive_enemies(store) then
+			store.send_next_wave = true
+		end
+		if actor and wave > 0 and store.tick_ts >= next_taunt then
+			local cfg = pirate_actors[level]
+			pirate_scenes.say(store, pirate_scenes.head(actor, cfg.head), pirate_scenes.bosses[level].name, "BATTLE", math.random(5))
+			next_taunt = store.tick_ts + U.frandom(40, 60)
+		end
+		if level == 38 then
+			scripts.pirates_stage_controller.corsair(this, store, wave, last_wave)
+		elseif level == 39 then
+			scripts.pirates_stage_controller.macaque(this, store, wave, actor)
+		elseif level == 41 and this.fog_start and not store.pirate_finale_complete then
+			scripts.pirates_stage_controller.ghost_ship(this, store)
+		elseif level == 42 and campaign then
+			scripts.pirates_stage_controller.blackthorne(this, store, wave, last_wave, actor)
+		end
+		last_wave = math.max(last_wave, wave)
+		coroutine.yield()
+	end
 end
 
 return scripts

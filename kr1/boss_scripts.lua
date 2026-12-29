@@ -16470,7 +16470,7 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 	local dodge_node = 65
 	local horns, horn = {78, 113, 153}, 1
 	local first, second = store.tick_ts + (mirage and 8 or alric and 1 or 12), store.tick_ts + (mirage and 14 or alric and 40 or 13)
-	local check, action, targets = 0
+	local check, action, targets = 0, nil, nil
 	local function ready()
 		local ts = store.tick_ts
 		if ts < check or this.health.dead then

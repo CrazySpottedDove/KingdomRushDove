@@ -41,6 +41,9 @@ end
 
 tt = E:register_t("fx_kr4_037_confetti", "fx")
 tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
+tt = E:register_t("fx_kr4_hh_malik_attack_decal", "fx")
+tt.render.sprites[1].name = "kr4_hh_malik_attack_decal_run"
+tt.render.sprites[1].z = Z_DECALS
 for _, name in ipairs({"malik_jump_decal", "malik_attack_ray_modifier", "malik_towerdestroction_ray", "malik_tower_explotion"}) do
 	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
 	tt.render.sprites[1].name = "kr4_hh_" .. name .. (name == "malik_tower_explotion" and "_start" or "_run")
