@@ -1,0 +1,266 @@
+local E = require("entity_db")
+local LU = require("level_utils")
+local P = require("path_db")
+local S = require("sound_db")
+local SU = require("script_utils")
+local U = require("utils")
+local V = require("lib.klua.vector")
+local signal = require("lib.hump.signal")
+local simulation = require("simulation")
+local v = V.v
+
+local tt = E:register_t("decal_kr4_bush_easter_egg", "decal_kr4_dino_click")
+tt.render.sprites[1].prefix = "kr4_bush_easter_egg"
+tt.random_run = true
+tt.ui.click_rect = V.r(-45, -30, 90, 64)
+tt.steps = {{"run", "bush_egg_break_var1"}, {"run", "bush_egg_break_var2"}, {"spawn", "bush_egg_break_var3", "bush_egg_spawn"}}
+
+tt = E:register_t("decal_kr4_special_moai", "decal_kr4_dino_click")
+tt.render.sprites[1].prefix = "kr4_special_moai"
+tt.ui.click_rect = V.r(-32, -42, 64, 84)
+tt.steps = {{"run"}}
+
+tt = E:register_t("decal_kr4_cueva_break", "decal")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_cueva_break"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+
+tt = E:register_t("decal_kr4_great_t_eaten_decal", "decal")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_eaten_decal"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_DECALS + 1
+
+tt = E:register_t("decal_kr4_great_t_meteor", "decal")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_meteor"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_EFFECTS
+
+tt = E:register_t("decal_kr4_great_t_fire", "decal")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_fire"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_DECALS + 1
+
+tt = E:register_t("fx_kr4_great_t_grietas", "fx")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_grietas"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_DECALS + 1
+
+for _, name in ipairs({"hit1", "hit2", "instakill", "meteor_explosion", "rugido_fx"}) do
+	tt = E:register_t("fx_kr4_great_t_" .. name, "fx")
+	tt.render.sprites[1].exo = true
+	tt.render.sprites[1].prefix = "kr4_great_t_" .. name
+	tt.render.sprites[1].name = "run"
+end
+
+tt = E:register_t("decal_kr4_great_t_heal", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_heal"
+tt.render.sprites[1].name = "start"
+tt.render.sprites[1].z = Z_EFFECTS
+tt.main_script.update = function(this, store)
+	local boss = this.target
+	this.pos = boss.pos
+	U.y_animation_play_default(this, "start", nil, store.tick_ts)
+	U.animation_start_default(this, "run", nil, store.tick_ts, true)
+	for i = 1, 40 do
+		if boss.health.dead or not store.entities[boss.id] then
+			break
+		end
+		U.heal(boss, 50)
+		U.y_wait_unconditional(store, 0.1)
+	end
+	U.y_animation_play_default(this, "end", nil, store.tick_ts)
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_great_t_rugido_decal", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_rugido_decal"
+tt.render.sprites[1].name = "spawn"
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+E:add_comps(tt, "ui")
+tt.ui.can_select = false
+tt.ui.click_rect = V.r(-35, -10, 70, 90)
+tt.main_script.update = function(this, store)
+	local tower = this.tower_target
+	SU.tower_block_inc(tower)
+	local until_ts = store.tick_ts + 10
+	U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+	while not this.ui.clicked and not this.source.health.dead and store.entities[tower.id] and store.tick_ts < until_ts do
+		coroutine.yield()
+	end
+	this.ui.can_click = false
+	U.animation_start_default(this, "out", nil, store.tick_ts, false)
+	U.y_wait_unconditional(store, 0.33)
+	SU.tower_block_dec(tower)
+	U.y_animation_wait_default(this)
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_great_t_proyectile", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_proyectile"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_EFFECTS
+tt.main_script.update = function(this, store)
+	local target = this.target
+	SU.y_fly_to(this, store, target.pos, 0.6, 85)
+	SU.insert_sprite(store, "fx_kr4_great_t_hit2", target.pos)
+	SU.insert_sprite(store, "fx_kr4_great_t_grietas", target.pos)
+	U.queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(125, 150), this.source_id, target.id))
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_great_t_meteor_shadow", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_meteor_shadow"
+tt.render.sprites[1].name = "run"
+tt.render.sprites[1].z = Z_DECALS + 1
+tt.render.sprites[1].alpha = 125
+tt.main_script.update = function(this, store)
+	U.y_wait_unconditional(store, this.delay + 0.5)
+	local dx = math.random(0, 1) == 0 and 200 or -200
+	local meteor = SU.insert_sprite(store, "decal_kr4_great_t_meteor", v(this.pos.x + dx, this.pos.y + 900))
+	meteor.render.sprites[1].r = math.atan2(-900, -dx)
+	SU.y_fly_to(meteor, store, this.pos, 0.75, 0)
+	simulation:queue_remove_entity(meteor)
+	this.render.sprites[1].hidden = true
+	S:queue("kr4_enemies_boss_great_t_doomsday_explo")
+	SU.insert_sprite(store, "fx_kr4_great_t_meteor_explosion", this.pos)
+	local fire = SU.insert_sprite(store, "decal_kr4_great_t_fire", this.pos)
+	for i = 1, 30 do
+		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 60, 0, F_FLYING)
+		for _, target in ipairs(targets or {}) do
+			U.queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 8, this.source_id, target.id))
+		end
+		U.y_wait_unconditional(store, 0.1)
+	end
+	simulation:queue_remove_entity(fire)
+	simulation:queue_remove_entity(this)
+end
+
+local reinforcements = {
+	{0, 1, 1, "pterodactyl"},
+	{3, 1, 1, "pterodactyl"},
+	{5, 6, 2, "quarry_worker"},
+	{6, 1, 1, "pterodactyl"},
+	{8, 6, 2, "quarry_worker"},
+	{9, 1, 1, "charly"},
+	{11, 6, 2, "quarry_worker"},
+	{12, 1, 2, "charly"},
+	{12, 1, 3, "charly"},
+	{14, 6, 2, "quarry_worker"},
+	{15, 2, 2, "sulfur_alchemist"},
+	{15, 2, 3, "sulfur_alchemist"},
+	{15, 3, 2, "stonebeard_geomancer"},
+	{15, 3, 3, "stonebeard_geomancer"},
+	{17, 2, 1, "sulfur_alchemist"},
+	{17, 6, 2, "quarry_worker"},
+	{24, 1, 1, "pterodactyl"},
+	{24, 4, 1, "prehistoric_dwarf"},
+	{27, 1, 1, "pterodactyl"},
+	{30, 1, 1, "pterodactyl"},
+	{30, 6, 0, "charly"},
+	{33, 6, 0, "charly"},
+	{33, 3, 2, "stonebeard_geomancer"},
+	{33, 3, 3, "stonebeard_geomancer"},
+	{35, 5, 2, "quarry_worker"},
+	{36, 6, 0, "charly"},
+	{38, 5, 2, "quarry_worker"},
+	{39, 6, 0, "charly"},
+	{41, 5, 2, "quarry_worker"},
+	{42, 4, 1, "prehistoric_dwarf"},
+	{42, 6, 0, "charly"},
+	{44, 5, 2, "quarry_worker"},
+	{47, 5, 2, "quarry_worker"}
+}
+
+tt = E:register_t("decal_kr4_great_t_shaman", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_shaman"
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+E:add_comps(tt, "taunts")
+tt.taunts.shoutbox = {
+	tail = "side-left",
+	border_color = {145, 55, 35, 255}
+}
+for key, count in pairs({
+	INTRO = 2,
+	BATTLE = 5,
+	BOSSFIGHT = 1
+}) do
+	local set = E:clone_c("taunt_set")
+	set.format = key == "BOSSFIGHT" and "ENEMY_GREAT_T_BOSSFIGHT_START_%d" or "ENEMY_GREAT_T_" .. key .. "_TAUNT_%d"
+	set.end_idx = count
+	tt.taunts.sets[key] = set
+end
+tt.main_script.update = function(this, store)
+	local function speak(key, index, animation)
+		U.y_animation_play_default(this, animation .. "_start", nil, store.tick_ts)
+		U.animation_start_default(this, animation .. "_loop", nil, store.tick_ts, true)
+		SU.y_show_taunt_set(store, this.taunts, key, index, v(this.pos.x - 60, this.pos.y + 205), 2, true)
+		U.y_animation_play_default(this, animation .. "_end", nil, store.tick_ts)
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+	end
+	if not store.restarted then
+		U.y_wait_unconditional(store, 4)
+		speak("INTRO", 1, "speak1")
+		speak("INTRO", 2, "speak2")
+	end
+	local taunt = store.tick_ts + math.random(10, 20)
+	while not store.waves_finished or LU.has_alive_enemies(store) do
+		if store.wave_group_number > 0 and store.tick_ts >= taunt then
+			speak("BATTLE", nil, "speak1")
+			taunt = store.tick_ts + math.random(10, 20)
+		end
+		coroutine.yield()
+	end
+	for i = 1, 3 do
+		S:queue("stage_kr4_032_boss_entrance_hit_" .. i)
+		U.animation_start_default(this, "shake1", nil, store.tick_ts, false)
+		U.y_animation_play_default(this.cave, "grieta" .. i, nil, store.tick_ts)
+		U.animation_start_default(this.cave, "idle" .. (i + 1), nil, store.tick_ts, true)
+		U.y_animation_wait_default(this)
+	end
+	speak("BOSSFIGHT", 1, "speak")
+	S:queue("stage_kr4_032_boss_entrance_break")
+	U.animation_start_default(this, "shake2", nil, store.tick_ts, false)
+	U.y_animation_play_default(this.cave, "break", nil, store.tick_ts)
+	U.animation_start_default(this.cave, "idle5", nil, store.tick_ts, true)
+	local boss = E:create_entity("enemy_boss_great_t")
+	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 7, 1, P:get_start_node(7)
+	boss.pos = P:node_pos(7, 1, boss.nav_path.ni)
+	simulation:queue_insert_entity(boss)
+	S:queue("MusicBossFight_kr4_032")
+	signal.emit("boss_fight_start", boss)
+	local start, index, cycle = store.tick_ts, 1, 0
+	U.y_animation_wait_default(this)
+	this.render.sprites[1].hidden = true
+	while store.entities[boss.id] do
+		local event = reinforcements[index]
+		if cycle < 4 and not boss.health.dead and store.tick_ts - start >= cycle * 60 + event[1] then
+			local e = E:create_entity("enemy_" .. event[4])
+			e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = event[2], event[3] == 0 and math.random(1, 3) or event[3], 3
+			e.pos = P:node_pos(event[2], e.nav_path.spi, 3)
+			simulation:queue_insert_entity(e)
+			index = index + 1
+			if index > #reinforcements then
+				index, cycle = 1, cycle + 1
+			end
+		end
+		coroutine.yield()
+	end
+	signal.emit("boss_fight_end")
+	if boss.defeated then
+		signal.emit("boss-killed", boss)
+	end
+	LU.kill_all_enemies(store, true)
+	store.level.awaiting_boss = false
+	simulation:queue_remove_entity(this)
+end

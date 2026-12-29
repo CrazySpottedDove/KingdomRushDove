@@ -51666,7 +51666,7 @@ function scripts.enemy_stonebeard_geomancer.update(this, store)
 			SU.y_enemy_walk_step_default(store, this)
 		end
 	end
-	sprite.prefix = "stonebeard_geomancer"
+	sprite.prefix, sprite.name = "stonebeard_geomancer", this.unit.death_animation
 	SU.y_enemy_death(store, this)
 end
 
@@ -51935,6 +51935,132 @@ function scripts.enemy_winter_lord.update(this, store)
 	end
 	for i = 3, 8 do
 		sprites[i].hidden = true
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_pterodactyl_with_dwarf = {}
+
+function scripts.enemy_pterodactyl_with_dwarf.update(this, store)
+	local function drop()
+		local np = this.nav_path
+		return this.health.hp <= this.health.hp_max * 0.6 or P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= 40
+	end
+	while not this.health.dead and not drop() do
+		SU.y_enemy_walk_until_blocked(store, this, true, drop)
+		coroutine.yield()
+	end
+	if not this.health.dead then
+		U.animation_start_default(this, "dinolift", nil, store.tick_ts, false)
+		SU.y_enemy_wait(store, this, 17 / 30)
+	end
+	S:queue("prehistoric_dwarf_primordial_landing")
+	local node = P:nearest_nodes(this.pos.x, this.pos.y, nil, nil, true)[1]
+	local dwarf = E:create_entity("enemy_prehistoric_dwarf")
+	dwarf.nav_path.pi, dwarf.nav_path.spi, dwarf.nav_path.ni = node[1], node[2], node[3]
+	dwarf.pos = P:node_pos(node[1], node[2], node[3])
+	simulation:queue_insert_entity(dwarf)
+	local s = this.render.sprites[1]
+	s.angles.walk = {"noDwarfWalk", "noDwarfWalkUp", "noDwarfWalkDown"}
+	this.unit.death_animation = "noDwarfDeath"
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			U.animation_start_default(this, "noDwarfIdle", nil, store.tick_ts, true)
+		else
+			SU.y_enemy_walk_until_blocked(store, this, true)
+		end
+		coroutine.yield()
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_velociraptor = {}
+
+function scripts.enemy_velociraptor.update(this, store)
+	local next_meal = store.tick_ts
+	local function hungry()
+		local target = store.entities[this.enemy.blockers[1]]
+		local np = this.nav_path
+		return target and not target.hero and not target.health.dead and target.health.hp <= target.health.hp_max * 0.2 and store.tick_ts >= next_meal and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > 30 and band(target.vis.bans, F_INSTAKILL) == 0
+	end
+	if this.render.sprites[1].name == "spawn" then
+		S:queue("velociraptor_egg_spawn")
+		U.animation_start_default(this, "spawn", nil, store.tick_ts, false)
+		SU.y_enemy_animation_wait(this)
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		elseif hungry() then
+			local target = store.entities[this.enemy.blockers[1]]
+			local flip = target.pos.x < this.pos.x
+			next_meal = store.tick_ts + 6
+			S:queue("velociraptor_nice_meal_attack")
+			U.animation_start_default(this, "eat", flip, store.tick_ts, false)
+			if not SU.y_enemy_wait(store, this, 0.266) and SU.can_melee_blocker(store, this, target) then
+				U.queue_damage(store, E.assign_damage(DAMAGE_INSTAKILL, 1, this.id, target.id))
+				SU.insert_sprite(store, target.unit.size == UNIT_SIZE_LARGE and "fx_kr4_velociraptor_eat_big" or "fx_kr4_velociraptor_eat_small", this.pos, flip)
+				if not SU.y_enemy_animation_wait(this) then
+					U.animation_start_default(this, "lay", flip, store.tick_ts, false)
+					if not SU.y_enemy_wait(store, this, 0.6) then
+						S:queue("velociraptor_nice_meal_egg")
+						local pos, distance = this.pos, math.huge
+						for _, nest in ipairs(store.level.nests) do
+							local d = V.dist(this.pos.x, this.pos.y, nest.pos.x, nest.pos.y)
+							if d < distance then
+								pos, distance = nest.pos, d
+							end
+						end
+						SU.insert_sprite(store, "decal_kr4_velociraptor_egg", pos)
+						SU.y_enemy_animation_wait(this)
+					end
+				end
+			end
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, hungry, hungry)
+		end
+		coroutine.yield()
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_prehistoric_dwarf = {}
+
+function scripts.enemy_prehistoric_dwarf.update(this, store)
+	local check = store.tick_ts + 10
+	local targets
+	local function ready()
+		if store.tick_ts >= check and this.enemy.can_do_magic then
+			check = store.tick_ts + 0.2
+			targets = U.find_enemies_in_range(store, this.pos, 0, 200, F_MOD, 0, function(e)
+				return e.template_name == "enemy_velociraptor" and not e.warcry
+			end)
+			return targets and #targets >= 2
+		end
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, ready, ready)
+			if targets and #targets >= 2 and not SU.enemy_interrupted(this) then
+				check = store.tick_ts + 10
+				S:queue("prehistoric_dwarf_primordial_warcry")
+				U.animation_start_default(this, "warCry", targets[1].pos.x < this.pos.x, store.tick_ts, false)
+				if not SU.y_enemy_wait(store, this, 0.26) and this.enemy.can_do_magic then
+					for i = 1, math.min(5, #targets) do
+						local e = targets[i]
+						if not e.health.dead and not e.warcry then
+							e.warcry = SU.insert_sprite(store, "decal_kr4_prehistoric_dwarf_warcry", e.pos)
+							e.warcry.target = e
+						end
+					end
+					SU.y_enemy_animation_wait(this)
+				end
+			end
+			targets = nil
+		end
+		coroutine.yield()
 	end
 	SU.y_enemy_death(store, this)
 end

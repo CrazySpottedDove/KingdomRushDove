@@ -1,4 +1,299 @@
 return {
+	kr4_enemies_boss_great_t_roar = {
+		files = {"kr4_enemies_boss_great_t_roar.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_hit_melee = {
+		files = {"kr4_enemies_boss_great_t_hit_melee.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_hit_ranged = {
+		files = {"kr4_enemies_boss_great_t_hit_ranged.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_doomsday_explo = {
+		files = {"kr4_enemies_boss_great_t_doomsday_explo.ogg"},
+		gain = 0.4,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_doomsday_dance = {
+		files = {"kr4_enemies_boss_great_t_doomsday_dance.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_death = {
+		files = {"kr4_enemies_boss_great_t_death.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_boss_great_t_crunch = {
+		files = {"kr4_enemies_boss_great_t_crunch.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	carnivorous_plant_venom_shoot = {
+		files = {"kr4_dinos_carnivorous_plant_venom_shoot.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	carnivorous_plant_venom_impact = {
+		files = {"kr4_dinos_carnivorous_plant_venom_impact.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	carnivorous_plant_throw = {
+		files = {"kr4_dinos_carnivorous_plant_throw.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	carnivorous_plant_impact = {
+		files = {"kr4_dinos_carnivorous_plant_impact.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	carnivorous_plant_eating = {
+		files = {"kr4_dinos_carnivorous_plant_eating.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	bush_egg_spawn = {
+		files = {"kr4_dinos_bush_spawn.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	bush_egg_break_var1 = {
+		files = {"kr4_dinos_bush_egg_break_var1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	bush_egg_break_var2 = {
+		files = {"kr4_dinos_bush_egg_break_var2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	bush_egg_break_var3 = {
+		files = {"kr4_dinos_bush_egg_break_var3.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	velociraptor_speed_buff = {
+		files = {"kr4_dinos_velociraptor_speed_buff.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	velociraptor_nice_meal_egg = {
+		files = {"kr4_dinos_velociraptor_nice_meal_egg.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	velociraptor_nice_meal_attack = {
+		files = {"kr4_dinos_velociraptor_nice_meal_attack.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	velociraptor_egg_spawn = {
+		files = {"kr4_dinos_velociraptor_egg_spawn.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	prehistoric_dwarf_primordial_landing = {
+		files = {"kr4_dinos_prehistoric_dwarf_primordial_landing.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	prehistoric_dwarf_primordial_warcry = {
+		files = {"kr4_dinos_prehistoric_dwarf_primordial_warcry.ogg"},
+		gain = 0.6,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_030_dino_egg_puff = {
+		files = {"kr4_level29_easter_egg_dino_egg_puff.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_030_dino_egg_rooster = {
+		files = {"kr4_level29_easter_egg_dino_egg_rooster.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_030_dino_egg = {
+		files = {"kr4_level29_easter_egg_dino_egg.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_030_incredibles_hatch = {
+		files = {"kr4_level29_incredibles_hatch.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_030_incredibles_yell = {
+		files = {"kr4_level29_incredibles_yell.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_ambar_scream = {
+		files = {"kr4_level30_easter_egg_ambar_scream.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_ambar_break = {
+		files = {"kr4_level30_easter_egg_ambar_break.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_ambar_tap3 = {
+		files = {"kr4_level30_easter_egg_ambar_tap3.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_ambar_tap2 = {
+		files = {"kr4_level30_easter_egg_ambar_tap2.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_ambar_tap1 = {
+		files = {"kr4_level30_easter_egg_ambar_tap1.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_031_demogorgon = {
+		files = {"kr4_level30_demogorgon.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_032_boss_entrance_hit_1 = {
+		files = {"kr4_level31_entrance_break_1_hit1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_032_boss_entrance_hit_2 = {
+		files = {"kr4_level31_entrance_break_1_hit2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_032_boss_entrance_hit_3 = {
+		files = {"kr4_level31_entrance_break_1_hit3.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_032_boss_entrance_break = {
+		files = {"kr4_level31_entrance_break_2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	ambiental_sound_prehistoric_birds_var1 = {
+		files = {"kr4_dinos_ambiental_sound_prehistoric_birds_var1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	ambiental_sound_prehistoric_birds_var2 = {
+		files = {"kr4_dinos_ambiental_sound_prehistoric_birds_var2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	ambiental_sound_prehistoric_birds_var3 = {
+		files = {"kr4_dinos_ambiental_sound_prehistoric_birds_var3.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	ambiental_sound_prehistoric_birds_var4 = {
+		files = {"kr4_dinos_ambiental_sound_prehistoric_birds_var4.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_030 = {
+		files = {"Dinos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_030 = {
+		files = {"Dinos_Battle.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_031 = {
+		files = {"Dinos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_031 = {
+		files = {"Dinos_Battle.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_032 = {
+		files = {"Dinos_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_032 = {
+		files = {"Dinos_Battle.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_032 = {
+		files = {"Dinos_Battle.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	kr4_dark_army_blazing_mage_attack_loop = {
 		files = {"kr4_dark_army_blazing_mage_attack_loop.ogg"},
 		gain = 0.5,

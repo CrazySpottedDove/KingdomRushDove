@@ -17439,6 +17439,59 @@ tt.dps.damage_min = 10
 tt.dps.damage_max = 10
 tt.dps.damage_type = DAMAGE_TRUE
 
+tt = kr4_branch_enemy("charly", 230, 33, 8, 1, 30, 0.5, 92)
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_caveman"
+tt.render.sprites[2].name = "kr4_dino_asst_caveman_shadow"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 5
+tt.melee.attacks[1].damage_max = 7
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.33
+tt.health.armor = 0.2
+
+tt = kr4_branch_enemy("prehistoric_dwarf", 1700, 20, 85, 2, 46, 0.5, 89)
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_prehistoric_dwarf"
+tt.render.sprites[2].name = "kr4_dino_asst_enanopreh_shadow"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 120
+tt.melee.attacks[1].damage_max = 150
+tt.melee.attacks[1].cooldown = 1.5
+tt.melee.attacks[1].hit_time = 0.33
+tt.main_script.update = scripts.enemy_prehistoric_dwarf.update
+tt.melee.attacks[1].hit_fx = "fx_kr4_prehistoric_dwarf_hit"
+
+tt = kr4_branch_enemy("velociraptor", 170, 115, 14, 1, 42, 0.5, 88)
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_velociraptor"
+tt.render.sprites[2].name = "kr4_dino_asst_velocirraptor_shadow"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 25
+tt.melee.attacks[1].damage_max = 45
+tt.melee.attacks[1].cooldown = 0.75
+tt.melee.attacks[1].hit_time = 0.3
+tt.main_script.update = scripts.enemy_velociraptor.update
+
+tt = kr4_branch_enemy("pterodactyl", 130, 57, 10, 1, 98, 0.5, 90)
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_pterodactyl"
+tt.render.sprites[2].name = "kr4_dino_asst_pterodactyl_enano_shadow"
+tt.info.i18n_key = "ENEMY_PTERODACTYL"
+tt.main_script.update = scripts.enemy_passive.update
+tt.vis.flags = bor(F_ENEMY, F_FLYING)
+tt.vis.bans = bor(F_BLOCK, F_EAT, F_THORN)
+tt.unit.hit_offset.y = 70
+tt.unit.mod_offset.y = 70
+tt.ui.click_rect = r(-26, 46, 52, 52)
+tt.render.sprites[1].z = Z_FLYING_HEROES
+
+tt = RT("enemy_pterodactyl_with_dwarf", "enemy_pterodactyl")
+tt.health.hp_max = 150
+tt.motion.max_speed = 44
+tt.render.sprites[1].prefix = "kr4_pterodactyl_with_dwarf"
+tt.main_script.update = scripts.enemy_pterodactyl_with_dwarf.update
+
 local function halloween_enemy(name, prefix, hp, speed, gold, lives, height, anchor, portrait, sound, low, high, cooldown, hit)
 	local tt = kr4_branch_enemy(name, hp, speed, gold, lives, height, anchor, portrait)
 	tt.render.sprites[1].prefix = "kr4_" .. prefix

@@ -16131,6 +16131,138 @@ function scripts.raise_apex_shard(store, source, target)
 	end
 end
 
+scripts.enemy_boss_great_t = {}
+
+function scripts.enemy_boss_great_t.update(this, store)
+	this.health.ignore_damage = true
+	this.health_bar.hidden = true
+	U.y_animation_play_default(this, "spawn", true, store.tick_ts)
+	this.health_bar.hidden = false
+	this.health.ignore_damage = false
+	local start = store.tick_ts
+	local roar, rain, crunch, shot = start + 12, start + 12, start + 8, start + 4
+	local check, meal = 0, 1
+	local plants = store.level.plants
+	local triggers = {108, 74}
+	local action, target
+	local function ready()
+		local ts = store.tick_ts
+		if ts < check then
+			return false
+		end
+		check = ts + 0.15
+		local np = this.nav_path
+		local blocker = store.entities[this.enemy.blockers[1]]
+		if not blocker and plants[meal] and P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= triggers[meal] then
+			action, target = "instakill", plants[meal]
+			return true
+		end
+		if ts >= roar and this.enemy.can_do_magic then
+			action = "rugido"
+			return true
+		end
+		if ts >= rain then
+			for _, soldier in pairs(store.soldiers) do
+				if not soldier.health.dead then
+					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 150, 0, F_FLYING)
+					if group and #group >= 2 then
+						local x, y = 0, 0
+						for _, unit in ipairs(group) do
+							x, y = x + unit.pos.x, y + unit.pos.y
+						end
+						action, target = "doomsday", V.v(x / #group, y / #group)
+						return true
+					end
+				end
+			end
+		end
+		if blocker and ts >= crunch and band(blocker.vis.bans, F_INSTAKILL) == 0 and SU.can_melee_blocker(store, this, blocker) then
+			action, target = "instakill", blocker
+			return true
+		elseif not blocker and ts >= shot then
+			target = U.find_nearest_soldier(store.soldiers, this.pos, 220, 600, F_RANGED, F_FLYING)
+			if target then
+				action = "ranged"
+				return true
+			end
+		end
+		return false
+	end
+	while not this.health.dead do
+		action = nil
+		SU.y_enemy_mixed_walk_melee_ranged(store, this, false, ready, ready)
+		if action and not this.health.dead then
+			local ts = store.tick_ts
+			if action == "rugido" then
+				roar = ts + 12
+				S:queue("kr4_enemies_boss_great_t_roar")
+				U.animation_start_default(this, action, true, ts, false)
+				if not SU.y_enemy_wait(store, this, 0.77) then
+					SU.insert_sprite(store, "fx_kr4_great_t_rugido_fx", this.pos, true)
+					local shake = E:create_entity("aura_screen_shake")
+					shake.aura.amplitude, shake.aura.duration = 0.4, 0.97
+					simulation:queue_insert_entity(shake)
+					for _, tower in pairs(store.towers) do
+						if tower.tower.can_be_mod and not tower.tower_holder then
+							local block = SU.insert_sprite(store, "decal_kr4_great_t_rugido_decal", tower.pos)
+							block.tower_target, block.source = tower, this
+						end
+					end
+				end
+			elseif action == "doomsday" then
+				rain = ts + 12
+				S:queue("kr4_enemies_boss_great_t_doomsday_dance")
+				U.animation_start_default(this, action, true, ts, false)
+				if not SU.y_enemy_wait(store, this, 0.75) then
+					for i = 1, 8 do
+						local pos = V.v(target.x + math.random(-50, 50), target.y + math.random(-40, 40))
+						local meteor = SU.insert_sprite(store, "decal_kr4_great_t_meteor_shadow", pos)
+						meteor.delay = (i - 1) * 0.1
+						meteor.source_id = this.id
+					end
+				end
+			elseif action == "ranged" then
+				shot = ts + 4
+				local flip = target.pos.x < this.pos.x
+				U.animation_start_default(this, action, flip, ts, false)
+				if not SU.y_enemy_wait(store, this, 0.6) then
+					S:queue("kr4_enemies_boss_great_t_hit_ranged")
+					local rock = SU.insert_sprite(store, "decal_kr4_great_t_proyectile", V.v(this.pos.x + (flip and -55 or 55), this.pos.y + 70), flip)
+					rock.target, rock.source_id = target, this.id
+				end
+			else
+				local flip = target.pos.x < this.pos.x
+				U.animation_start_default(this, action, flip, ts, false)
+				if not SU.y_enemy_wait(store, this, 0.4) then
+					S:queue("kr4_enemies_boss_great_t_crunch")
+					SU.insert_sprite(store, "fx_kr4_great_t_instakill", target.pos, flip)
+					if target == plants[meal] then
+						meal = meal + 1
+						target.eaten = true
+						U.sprites_hide(target)
+						SU.insert_sprite(store, "decal_kr4_great_t_eaten_decal", target.pos)
+						local heal = SU.insert_sprite(store, "decal_kr4_great_t_heal", this.pos)
+						heal.target = this
+					else
+						crunch = ts + 8
+						U.queue_damage(store, E.assign_damage(DAMAGE_INSTAKILL, 1, this.id, target.id))
+					end
+				end
+			end
+			SU.y_enemy_animation_wait(this)
+		end
+		coroutine.yield()
+	end
+	this.health_bar.hidden = true
+	S:queue("kr4_enemies_boss_great_t_death")
+	LU.kill_all_enemies(store, true)
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, 6)
+	this.defeated = true
+	simulation:queue_remove_entity(this)
+end
+
 scripts.enemy_lord_of_afterlife = {}
 
 function scripts.enemy_lord_of_afterlife.update(this, store)
