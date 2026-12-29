@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 380,
 	groups = {{
 		interval = 0,
@@ -8,9 +8,25 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			spawns = {{
 				creep = "enemy_clockwork_spider",
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_clockwork_spider",
+				fixed_sub_path = 0,
 				interval = 400,
 				interval_next = 700,
-				max = 8,
+				max = 7,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
 				path = 3
 			}, {
@@ -18,7 +34,7 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				fixed_sub_path = 0,
 				interval = 100,
 				interval_next = 120,
-				max = 5,
+				max = 4,
 				max_same = 0,
 				path = 3
 			}, {
@@ -40,9 +56,17 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			}, {
 				creep = "enemy_tinbeard_gunman",
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
 				interval = 100,
 				interval_next = 900,
-				max = 8,
+				max = 7,
 				max_same = 0,
 				path = 3
 			}}
@@ -52,9 +76,25 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			spawns = {{
 				creep = "enemy_bruiser",
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
 				interval = 140,
 				interval_next = 140,
-				max = 12,
+				max = 11,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
 				path = 3
 			}, {
@@ -62,7 +102,15 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				fixed_sub_path = 0,
 				interval = 150,
 				interval_next = 200,
-				max = 10,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
 				path = 3
 			}, {
@@ -70,7 +118,7 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				fixed_sub_path = 0,
 				interval = 110,
 				interval_next = 0,
-				max = 15,
+				max = 14,
 				max_same = 0,
 				path = 3
 			}}
@@ -80,9 +128,25 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			spawns = {{
 				creep = "enemy_cyclopter_pilot",
 				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_cyclopter_pilot",
+				fixed_sub_path = 1,
 				interval = 160,
 				interval_next = 160,
-				max = 20,
+				max = 19,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_cyclopter_pilot",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
 				path = 1
 			}, {
@@ -90,7 +154,15 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				fixed_sub_path = 1,
 				interval = 170,
 				interval_next = 170,
-				max = 10,
+				max = 9,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_cyclopter_pilot",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
 				path = 1
 			}, {
@@ -98,7 +170,7 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				fixed_sub_path = 1,
 				interval = 130,
 				interval_next = 0,
-				max = 25,
+				max = 24,
 				max_same = 0,
 				path = 1
 			}}
@@ -109,9 +181,27 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 200,
 					interval_next = 200,
-					max = 8,
+					max = 7,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
 					path = 3
 				},
@@ -120,7 +210,7 @@ return require("kr1.generations.kr4.data.wave_timing"){
 					fixed_sub_path = 0,
 					interval = 170,
 					interval_next = 70,
-					max = 8,
+					max = 7,
 					max_same = 0,
 					path = 3
 				},
@@ -136,9 +226,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 150,
 					interval_next = 70,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				},
@@ -154,9 +253,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 150,
 					interval_next = 40,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				},
@@ -172,9 +280,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 150,
 					interval_next = 40,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				},
@@ -190,9 +307,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 120,
 					interval_next = 30,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				},
@@ -208,9 +334,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 100,
 					interval_next = 30,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				},
@@ -226,9 +361,18 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				{
 					creep = "enemy_chomp_bot",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 0,
 					interval = 100,
 					interval_next = 30,
-					max = 4,
+					max = 3,
 					max_same = 0,
 					path = 3
 				}

@@ -1,4 +1,1019 @@
 return {
+	frozen_heart_attack = {
+		from = 104,
+		prefix = "frozen_heart",
+		to = 135
+	},
+	frozen_heart_death = {
+		from = 136,
+		prefix = "frozen_heart",
+		to = 211
+	},
+	frozen_heart_fx_run = {
+		from = 1,
+		prefix = "frozen_heart_fx",
+		to = 23
+	},
+	frozen_heart_idle = {
+		from = 1,
+		prefix = "frozen_heart",
+		to = 1
+	},
+	frozen_heart_raise = {
+		from = 212,
+		prefix = "frozen_heart",
+		to = 223
+	},
+	frozen_heart_walk = {
+		from = 2,
+		prefix = "frozen_heart",
+		to = 35
+	},
+	frozen_heart_walkDown = {
+		from = 36,
+		prefix = "frozen_heart",
+		to = 69
+	},
+	frozen_heart_walkUp = {
+		from = 70,
+		prefix = "frozen_heart",
+		to = 103
+	},
+	frozen_soul_death = {
+		from = 16,
+		prefix = "frozen_soul",
+		to = 52
+	},
+	frozen_soul_idle = {
+		from = 1,
+		prefix = "frozen_soul",
+		to = 1
+	},
+	frozen_soul_respawn = {
+		from = 53,
+		prefix = "frozen_soul",
+		to = 129
+	},
+	frozen_soul_walk = {
+		from = 2,
+		prefix = "frozen_soul",
+		to = 15
+	},
+	ice_reaper_attack = {
+		from = 74,
+		prefix = "ice_reaper",
+		to = 112
+	},
+	ice_reaper_death = {
+		from = 113,
+		prefix = "ice_reaper",
+		to = 166
+	},
+	ice_reaper_idle = {
+		from = 1,
+		prefix = "ice_reaper",
+		to = 1
+	},
+	ice_reaper_raise = {
+		from = 167,
+		prefix = "ice_reaper",
+		to = 203
+	},
+	ice_reaper_walk = {
+		from = 2,
+		prefix = "ice_reaper",
+		to = 25
+	},
+	ice_reaper_walkDown = {
+		from = 26,
+		prefix = "ice_reaper",
+		to = 49
+	},
+	ice_reaper_walkUp = {
+		from = 50,
+		prefix = "ice_reaper",
+		to = 73
+	},
+	snow_golem_attack = {
+		from = 122,
+		prefix = "snow_golem",
+		to = 164
+	},
+	snow_golem_bomb_explotion_run = {
+		from = 1,
+		prefix = "snow_golem_bomb_explotion",
+		to = 36
+	},
+	snow_golem_death = {
+		from = 165,
+		prefix = "snow_golem",
+		to = 218
+	},
+	snow_golem_idle = {
+		from = 1,
+		prefix = "snow_golem",
+		to = 1
+	},
+	snow_golem_idleGolem = {
+		from = 219,
+		prefix = "snow_golem",
+		to = 219
+	},
+	snow_golem_idleGolem_over = {
+		from = 219,
+		prefix = "snow_golem",
+		to = 219
+	},
+	snow_golem_preSpawn_over = {
+		from = 265,
+		prefix = "snow_golem",
+		to = 300
+	},
+	snow_golem_preSpawn = {
+		from = 265,
+		prefix = "snow_golem",
+		to = 300
+	},
+	snow_golem_raise = {
+		from = 220,
+		prefix = "snow_golem",
+		to = 264
+	},
+	snow_golem_walk = {
+		from = 2,
+		prefix = "snow_golem",
+		to = 41
+	},
+	snow_golem_walkDown = {
+		from = 42,
+		prefix = "snow_golem",
+		to = 81
+	},
+	snow_golem_walkUp = {
+		from = 82,
+		prefix = "snow_golem",
+		to = 121
+	},
+	stage_kr4_021_achievement_find_the_capt_layer1_idle = {
+		from = 1,
+		prefix = "stage_kr4_021_achievement_find_the_capt_layer1",
+		to = 1
+	},
+	stage_kr4_021_achievement_find_the_capt_layer1_run = {
+		from = 1,
+		prefix = "stage_kr4_021_achievement_find_the_capt_layer1",
+		to = 14
+	},
+	stage_kr4_021_achievement_find_the_capt_layer2_idle = {
+		from = 1,
+		prefix = "stage_kr4_021_achievement_find_the_capt_layer2",
+		to = 1
+	},
+	stage_kr4_021_achievement_find_the_capt_layer2_run = {
+		from = 1,
+		prefix = "stage_kr4_021_achievement_find_the_capt_layer2",
+		to = 14
+	},
+	stage_kr4_022_achievement_the_thing_layer1_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer1_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer1_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer1_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer1_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer1_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer1_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer1",
+		to = 207
+	},
+	stage_kr4_022_achievement_the_thing_layer2_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer2_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer2_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer2_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer2_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer2_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer2_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer2",
+		to = 207
+	},
+	stage_kr4_022_achievement_the_thing_layer3_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer3_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer3_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer3_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer3_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer3_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer3_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer3",
+		to = 207
+	},
+	stage_kr4_022_achievement_the_thing_layer4_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer4_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer4_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer4_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer4_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer4_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer4_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer4",
+		to = 207
+	},
+	stage_kr4_022_achievement_the_thing_layer5_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer5_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer5_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer5_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer5_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer5_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer5_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer5",
+		to = 207
+	},
+	stage_kr4_022_achievement_the_thing_layer6_bark = {
+		from = 108,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 145
+	},
+	stage_kr4_022_achievement_the_thing_layer6_death = {
+		from = 146,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 180
+	},
+	stage_kr4_022_achievement_the_thing_layer6_dig = {
+		from = 37,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 107
+	},
+	stage_kr4_022_achievement_the_thing_layer6_idle = {
+		from = 1,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 1
+	},
+	stage_kr4_022_achievement_the_thing_layer6_sniff = {
+		from = 2,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 36
+	},
+	stage_kr4_022_achievement_the_thing_layer6_thingDeath = {
+		from = 208,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 224
+	},
+	stage_kr4_022_achievement_the_thing_layer6_thingLoop = {
+		from = 181,
+		prefix = "stage_kr4_022_achievement_the_thing_layer6",
+		to = 207
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_idle = {
+		from = 3,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 3
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_idleDown = {
+		from = 1,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 1
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_idleQuarter = {
+		from = 2,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 2
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_walk = {
+		from = 76,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 100
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_walkDown = {
+		from = 4,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 27
+	},
+	stage_kr4_023_achievement_ski_yeti_ski_walkQuarter = {
+		from = 28,
+		prefix = "stage_kr4_023_achievement_ski_yeti_ski",
+		to = 75
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer1_death = {
+		from = 65,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer1",
+		to = 111
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer1_eat = {
+		from = 11,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer1",
+		to = 64
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer1_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer1",
+		to = 10
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer2_death = {
+		from = 65,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer2",
+		to = 111
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer2_eat = {
+		from = 11,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer2",
+		to = 64
+	},
+	stage_kr4_023_achievement_ski_yeti_yeti_layer2_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_achievement_ski_yeti_yeti_layer2",
+		to = 10
+	},
+	stage_kr4_023_stage_22_ice_explotion_run = {
+		from = 1,
+		prefix = "stage_kr4_023_stage_22_ice_explotion",
+		to = 16
+	},
+	stage_kr4_023_stage_22_ice_vertical_run = {
+		from = 1,
+		prefix = "stage_kr4_023_stage_22_ice_vertical",
+		to = 13
+	},
+	stage_kr4_023_stage_22_modes_goblin1_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_stage_22_modes_goblin1",
+		to = 1
+	},
+	stage_kr4_023_stage_22_modes_goblin1_run = {
+		from = 2,
+		prefix = "stage_kr4_023_stage_22_modes_goblin1",
+		to = 24
+	},
+	stage_kr4_023_stage_22_modes_goblin2_layer1_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_stage_22_modes_goblin2_layer1",
+		to = 1
+	},
+	stage_kr4_023_stage_22_modes_goblin2_layer1_run = {
+		from = 2,
+		prefix = "stage_kr4_023_stage_22_modes_goblin2_layer1",
+		to = 52
+	},
+	stage_kr4_023_stage_22_modes_goblin2_layer2_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_stage_22_modes_goblin2_layer2",
+		to = 1
+	},
+	stage_kr4_023_stage_22_modes_goblin2_layer2_run = {
+		from = 2,
+		prefix = "stage_kr4_023_stage_22_modes_goblin2_layer2",
+		to = 52
+	},
+	stage_kr4_023_winter_queen_freeze_run = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_freeze",
+		to = 9
+	},
+	stage_kr4_023_winter_queen_icecube_run = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_icecube",
+		to = 28
+	},
+	stage_kr4_023_winter_queen_layer1_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer1_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer1_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer1_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer1_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer1_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer1_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer1_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer1_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer1_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer1",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer2_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer2_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer2_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer2_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer2_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer2_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer2_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer2_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer2_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer2_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer2",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer3_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer3_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer3_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer3_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer3_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer3_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer3_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer3_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer3_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer3_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer3",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer4_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer4_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer4_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer4_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer4_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer4_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer4_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer4_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer4_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer4_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer4",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer5_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer5_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer5_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer5_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer5_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer5_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer5_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer5_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer5_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer5_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer5",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer6_attack = {
+		from = 27,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 65
+	},
+	stage_kr4_023_winter_queen_layer6_death = {
+		from = 92,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 173
+	},
+	stage_kr4_023_winter_queen_layer6_freeze = {
+		from = 66,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 91
+	},
+	stage_kr4_023_winter_queen_layer6_idle = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 26
+	},
+	stage_kr4_023_winter_queen_layer6_throne = {
+		from = 174,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 174
+	},
+	stage_kr4_023_winter_queen_layer6_idleBreak = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 1
+	},
+	stage_kr4_023_winter_queen_layer6_taunt = {
+		from = 179,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 188
+	},
+	stage_kr4_023_winter_queen_layer6_tauntIn = {
+		from = 175,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 178
+	},
+	stage_kr4_023_winter_queen_layer6_tauntOut = {
+		from = 189,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 190
+	},
+	stage_kr4_023_winter_queen_layer6_walk = {
+		from = 1,
+		prefix = "stage_kr4_023_winter_queen_layer6",
+		to = 26
+	},
+	winter_lord_attack = {
+		from = 146,
+		prefix = "winter_lord",
+		to = 175
+	},
+	winter_lord_death = {
+		from = 176,
+		prefix = "winter_lord",
+		to = 225
+	},
+	winter_lord_fisical_shield_layer1_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer1",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer1_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer1",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer1_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer1",
+		to = 103
+	},
+	winter_lord_fisical_shield_layer2_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer2",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer2_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer2",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer2_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer2",
+		to = 103
+	},
+	winter_lord_fisical_shield_layer3_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer3",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer3_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer3",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer3_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer3",
+		to = 103
+	},
+	winter_lord_fisical_shield_layer4_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer4",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer4_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer4",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer4_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer4",
+		to = 103
+	},
+	winter_lord_fisical_shield_layer5_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer5",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer5_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer5",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer5_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer5",
+		to = 103
+	},
+	winter_lord_fisical_shield_layer6_in = {
+		from = 1,
+		prefix = "winter_lord_fisical_shield_layer6",
+		to = 32
+	},
+	winter_lord_fisical_shield_layer6_loop = {
+		from = 33,
+		prefix = "winter_lord_fisical_shield_layer6",
+		to = 89
+	},
+	winter_lord_fisical_shield_layer6_out = {
+		from = 90,
+		prefix = "winter_lord_fisical_shield_layer6",
+		to = 103
+	},
+	winter_lord_hit_run = {
+		from = 1,
+		prefix = "winter_lord_hit",
+		to = 10
+	},
+	winter_lord_idle = {
+		from = 1,
+		prefix = "winter_lord",
+		to = 1
+	},
+	winter_lord_magic_shield_layer1_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer1",
+		to = 24
+	},
+	winter_lord_magic_shield_layer1_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer1",
+		to = 83
+	},
+	winter_lord_magic_shield_layer1_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer1",
+		to = 101
+	},
+	winter_lord_magic_shield_layer2_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer2",
+		to = 24
+	},
+	winter_lord_magic_shield_layer2_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer2",
+		to = 83
+	},
+	winter_lord_magic_shield_layer2_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer2",
+		to = 101
+	},
+	winter_lord_magic_shield_layer3_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer3",
+		to = 24
+	},
+	winter_lord_magic_shield_layer3_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer3",
+		to = 83
+	},
+	winter_lord_magic_shield_layer3_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer3",
+		to = 101
+	},
+	winter_lord_magic_shield_layer4_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer4",
+		to = 24
+	},
+	winter_lord_magic_shield_layer4_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer4",
+		to = 83
+	},
+	winter_lord_magic_shield_layer4_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer4",
+		to = 101
+	},
+	winter_lord_magic_shield_layer5_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer5",
+		to = 24
+	},
+	winter_lord_magic_shield_layer5_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer5",
+		to = 83
+	},
+	winter_lord_magic_shield_layer5_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer5",
+		to = 101
+	},
+	winter_lord_magic_shield_layer6_in = {
+		from = 1,
+		prefix = "winter_lord_magic_shield_layer6",
+		to = 24
+	},
+	winter_lord_magic_shield_layer6_loop = {
+		from = 25,
+		prefix = "winter_lord_magic_shield_layer6",
+		to = 83
+	},
+	winter_lord_magic_shield_layer6_out = {
+		from = 84,
+		prefix = "winter_lord_magic_shield_layer6",
+		to = 101
+	},
+	winter_lord_modifier_run = {
+		from = 1,
+		prefix = "winter_lord_modifier",
+		to = 20
+	},
+	winter_lord_walk = {
+		from = 2,
+		prefix = "winter_lord",
+		to = 49
+	},
+	winter_lord_walkDown = {
+		from = 50,
+		prefix = "winter_lord",
+		to = 97
+	},
+	winter_lord_walkUp = {
+		from = 98,
+		prefix = "winter_lord",
+		to = 145
+	},
 	amphiptere_death = {
 		from = 114,
 		prefix = "amphiptere",
@@ -4528,6 +5543,11 @@ return {
 		from = 57,
 		to = 127
 	},
+	apex_shard_spawnBullet = {
+		prefix = "apex_shard",
+		from = 82,
+		to = 127
+	},
 	apex_shard_walk = {
 		prefix = "apex_shard",
 		from = 2,
@@ -4703,7 +5723,7 @@ return {
 		from = 5,
 		to = 12
 	},
-	ice_witch_bolt_travel = {
+	ice_witch_bolt_flying = {
 		prefix = "ice_witch_bolt",
 		from = 1,
 		to = 4

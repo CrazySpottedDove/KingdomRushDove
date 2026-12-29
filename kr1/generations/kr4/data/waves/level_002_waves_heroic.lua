@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 250,
 	groups = {{
 		interval = 800,
@@ -6,21 +6,37 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
-				interval_next = 120,
-				max = 8
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 40,
+				interval_next = 120,
+				max = 7,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 40,
 				interval_next = 80,
-				max = 8
+				max = 7,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -29,21 +45,37 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
-				interval_next = 120,
-				max = 14
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 40,
+				interval_next = 120,
+				max = 13,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 40,
 				interval_next = 80,
-				max = 14
+				max = 13,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -52,37 +84,53 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
-				interval_next = 120,
-				max = 10
-			}, {
-				interval = 20,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 40,
+				interval_next = 120,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 20,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
 				interval = 10,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_bruiser",
-				path = 3,
 				interval_next = 120,
-				max = 28
-			}, {
-				interval = 20,
+				max = 27,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 20,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}}
 	}, {
@@ -91,53 +139,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_warhammer_guard",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 1
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 40,
-				max = 1
-			}, {
-				interval = 20,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_bruiser",
-				path = 3,
-				interval_next = 40,
-				max = 35
-			}, {
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_warhammer_guard",
-				path = 2,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_warhammer_guard",
-				path = 3,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 20,
 				interval_next = 40,
-				max = 1
+				max = 34,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 2
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 40,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -146,69 +202,85 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 20,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_bruiser",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 20,
 				interval_next = 120,
-				max = 20
-			}, {
-				interval = 30,
+				max = 19,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 1
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 40,
-				max = 1
-			}, {
-				interval = 20,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_bruiser",
-				path = 3,
-				interval_next = 40,
-				max = 27
-			}, {
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_warhammer_guard",
-				path = 1,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 30,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_warhammer_guard",
-				path = 2,
-				interval_next = 0,
-				max = 1
+				path = 3
 			}, {
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_warhammer_guard",
-				path = 3,
+				creep = "enemy_bruiser",
+				fixed_sub_path = 0,
+				interval = 20,
 				interval_next = 40,
-				max = 1
+				max = 26,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 2
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 40,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -217,21 +289,37 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 300,
-				max = 10
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 30,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 30,
+				interval_next = 300,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 30,
 				interval_next = 80,
-				max = 15
+				max = 14,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}}

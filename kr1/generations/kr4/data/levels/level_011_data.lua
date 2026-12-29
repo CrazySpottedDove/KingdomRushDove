@@ -33,6 +33,23 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_CAMPAIGN,
+			pos = v(412, 296),
+			["tower.default_rally_pos"] = v(317, 282),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_HEROIC,
+			pos = v(412, 296),
+			["tower.default_rally_pos"] = v(317, 282),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_IRON,
 			pos = v(412, 296),
 			["tower.default_rally_pos"] = v(317, 282),
 			["ui.nav_mesh_id"] = "3",
@@ -54,6 +71,23 @@ return {
 		},
 		{
 			template = "tower_holder_blocked_kr4_ice",
+			editor_game_mode = GAME_MODE_CAMPAIGN,
+			pos = v(551, 535),
+			["tower.default_rally_pos"] = v(642, 520),
+			["ui.nav_mesh_id"] = "6",
+			["tower.holder_id"] = "6"
+		},
+		{
+			template = "tower_holder_blocked_kr4_ice",
+			editor_game_mode = GAME_MODE_HEROIC,
+			pos = v(551, 535),
+			["tower.default_rally_pos"] = v(642, 520),
+			["ui.nav_mesh_id"] = "6",
+			["tower.holder_id"] = "6"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_IRON,
 			pos = v(551, 535),
 			["tower.default_rally_pos"] = v(642, 520),
 			["ui.nav_mesh_id"] = "6",
@@ -61,6 +95,23 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_CAMPAIGN,
+			pos = v(400, 555),
+			["tower.default_rally_pos"] = v(327, 467),
+			["ui.nav_mesh_id"] = "7",
+			["tower.holder_id"] = "7"
+		},
+		{
+			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_HEROIC,
+			pos = v(400, 555),
+			["tower.default_rally_pos"] = v(327, 467),
+			["ui.nav_mesh_id"] = "7",
+			["tower.holder_id"] = "7"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_IRON,
 			pos = v(400, 555),
 			["tower.default_rally_pos"] = v(327, 467),
 			["ui.nav_mesh_id"] = "7",
@@ -103,6 +154,23 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_CAMPAIGN,
+			pos = v(610, 253),
+			["tower.default_rally_pos"] = v(705, 254),
+			["ui.nav_mesh_id"] = "13",
+			["tower.holder_id"] = "13"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_HEROIC,
+			pos = v(610, 253),
+			["tower.default_rally_pos"] = v(705, 254),
+			["ui.nav_mesh_id"] = "13",
+			["tower.holder_id"] = "13"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_IRON,
 			pos = v(610, 253),
 			["tower.default_rally_pos"] = v(705, 254),
 			["ui.nav_mesh_id"] = "13",
@@ -274,21 +342,8 @@ return {
 			["render.sprites[1].z"] = Z_DECALS
 		}
 	},
-	troll_huts = {},
 	level_mode_overrides = {
-		[2] = {
-			troll_huts = {
-				["13"] = true,
-				["3"] = true
-			}
-		},
 		[3] = {
-			troll_huts = {
-				["13"] = true,
-				["3"] = true,
-				["6"] = true,
-				["7"] = true
-			},
 			locked_hero = false,
 			locked_towers = {},
 			max_upgrade_level = 6

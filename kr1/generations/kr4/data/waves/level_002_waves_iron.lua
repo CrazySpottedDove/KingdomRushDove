@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 240,
 	groups = {{
 		interval = 0,
@@ -7,274 +7,319 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
-					interval = 12,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 600,
-					max = 10
-				},
-				{
-					interval = 12,
-					max_same = 0,
 					fixed_sub_path = 0,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 120,
-					max = 10
-				},
-				{
-					interval = 40,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 2,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 40,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 3,
-					interval_next = 120,
-					max = 1
-				},
-				{
-					interval = 12,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 12,
 					interval_next = 600,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 12,
+					interval_next = 120,
+					max = 9,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 120,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 12,
+					interval_next = 600,
+					max = 9,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
 					interval = 15,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_bruiser",
-					path = 3,
 					interval_next = 40,
-					max = 12
+					max = 11,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 600,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 20,
-					max_same = 0,
+					creep = "enemy_bruiser",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
 					creep = "enemy_bruiser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 20,
 					interval_next = 100,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warhammer_guard",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 60,
-					max = 1
-				},
-				{
-					interval = 20,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
 					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 20,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 20,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 20,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 20,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 2,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 1,
-					interval_next = 0,
-					max = 1
-				},
-				{
-					interval = 20,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 20,
-					max = 1
-				},
-				{
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 2,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
+					creep = "enemy_bruiser",
 					fixed_sub_path = 1,
-					creep = "enemy_warhammer_guard",
-					path = 3,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 20,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 20,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 20,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 20,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 20,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}}

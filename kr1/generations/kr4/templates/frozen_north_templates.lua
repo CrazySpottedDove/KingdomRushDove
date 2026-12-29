@@ -159,5 +159,5 @@ tt.taunts.sets.battle.format = "ENEMY_VIKING_BOSS_TAUNT_%d"
 tt.taunts.sets.battle.end_idx = 6
 
 tt = E:register_t("mod_kr4_blizzard", "mod_svell_druid_tower_frost")
-tt.required_clicks = 3
+tt.blizzard = true
 tt.sound_events.remove = "ice_break"

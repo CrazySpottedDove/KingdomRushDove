@@ -43,6 +43,76 @@ return {
 			"MusicBattle_kr4_019"
 		}
 	},
+	sounds_stage_kr4_021 = {
+		sounds = {
+			"MusicBattlePrep_kr4_021",
+			"MusicBattle_kr4_021",
+			"stage_kr4_021_captainachievement",
+			"ice_break",
+			"barbarians_apex_shard_spawn",
+			"barbarians_druid_death",
+			"barbarians_druid_towerfreeze",
+			"barbarians_frost_giant_attack",
+			"barbarians_frost_giant_death",
+			"barbarians_ice_witch_summon",
+			"ice_frozen_heart_death",
+			"ice_frozen_soul_rebirth",
+			"ice_snow_golem_awake",
+			"ice_snow_golem_plane",
+			"ice_snow_golem_tremble_loop",
+			"ice_winter_lord_gems_shield",
+			"ice_winter_lord_stone_shield"
+		}
+	},
+	sounds_stage_kr4_022 = {
+		sounds = {
+			"MusicBattlePrep_kr4_022",
+			"MusicBattle_kr4_022",
+			"stage_kr4_022_thethingachievement_dogbarks",
+			"stage_kr4_022_thethingachievement_tentacles_loop",
+			"stage_kr4_022_thethingachievement_tentacles_loopend",
+			"stage_kr4_022_thethingachievement_tentacles_loopstart",
+			"ice_break",
+			"barbarians_apex_shard_spawn",
+			"barbarians_druid_death",
+			"barbarians_druid_towerfreeze",
+			"barbarians_frost_giant_attack",
+			"barbarians_frost_giant_death",
+			"barbarians_ice_witch_summon",
+			"ice_frozen_heart_death",
+			"ice_frozen_soul_rebirth",
+			"ice_snow_golem_awake",
+			"ice_snow_golem_plane",
+			"ice_snow_golem_tremble_loop",
+			"ice_winter_lord_gems_shield",
+			"ice_winter_lord_stone_shield"
+		}
+	},
+	sounds_stage_kr4_023 = {
+		sounds = {
+			"MusicBattlePrep_kr4_023",
+			"MusicBattle_kr4_023",
+			"MusicBossFight_kr4_023",
+			"stage_kr4_023_winterqueen_awake",
+			"stage_kr4_023_winterqueen_death",
+			"stage_kr4_023_winterqueen_stingattack",
+			"stage_kr4_023_winterqueen_towerfreeze",
+			"ice_break",
+			"barbarians_apex_shard_spawn",
+			"barbarians_druid_death",
+			"barbarians_druid_towerfreeze",
+			"barbarians_frost_giant_attack",
+			"barbarians_frost_giant_death",
+			"barbarians_ice_witch_summon",
+			"ice_frozen_heart_death",
+			"ice_frozen_soul_rebirth",
+			"ice_snow_golem_awake",
+			"ice_snow_golem_plane",
+			"ice_snow_golem_tremble_loop",
+			"ice_winter_lord_gems_shield",
+			"ice_winter_lord_stone_shield"
+		}
+	},
 	sounds_stage_kr4_020 = {
 		sounds = {
 			"kr4_frog_chaser_jump",

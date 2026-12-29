@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 900,
 	groups = {{
 		interval = 800,
@@ -6,73 +6,137 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 120,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 120,
-				max = 6
-			}, {
-				interval = 120,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_northern_huntress",
-				path = 3,
-				interval_next = 400,
-				max = 3
-			}, {
-				interval = 120,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 120,
-				max = 6
-			}, {
-				interval = 120,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 120,
+				max = 5,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_huntress",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 120,
 				interval_next = 400,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 120,
+				max = 5,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 400,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 4,
 			spawns = {{
-				interval = 120,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 120,
-				max = 6
-			}, {
-				interval = 120,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_northern_huntress",
-				path = 3,
-				interval_next = 400,
-				max = 3
-			}, {
-				interval = 120,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 120,
-				max = 6
-			}, {
-				interval = 120,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 120,
+				max = 5,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_huntress",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 120,
 				interval_next = 400,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 120,
+				max = 5,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 400,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -82,103 +146,112 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
+					creep = "enemy_glacial_wolf",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_glacial_wolf",
+					fixed_sub_path = 0,
 					interval = 90,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_glacial_wolf",
-					path = 3,
 					interval_next = 100,
-					max = 30
+					max = 29,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
@@ -186,103 +259,112 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 3,
 			spawns = {
 				{
+					creep = "enemy_blue_wyvern",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_blue_wyvern",
+					fixed_sub_path = 0,
 					interval = 220,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_blue_wyvern",
-					path = 3,
 					interval_next = 320,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 220,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 220,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 220,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 220,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_blue_wyvern",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 220,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}}
@@ -293,193 +375,202 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
+					creep = "enemy_glacial_wolf",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_glacial_wolf",
+					fixed_sub_path = 0,
 					interval = 75,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_glacial_wolf",
-					path = 3,
 					interval_next = 80,
-					max = 30
+					max = 29,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
@@ -487,274 +578,409 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 4,
 			spawns = {
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_northern_huntress",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 2
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
+					creep = "enemy_northern_wildling",
 					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}}
@@ -765,455 +991,480 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
-					interval = 80,
-					max_same = 0,
+					creep = "enemy_glacial_wolf",
 					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 80,
 					interval_next = 80,
-					max = 30
+					max = 29,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 250,
-				max_same = 0,
+				creep = "enemy_blue_wyvern",
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 250,
 				interval_next = 320,
-				max = 8
-			}, {
-				interval = 0,
+				max = 7,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 250,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 250,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 250,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 4,
 			spawns = {{
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 60,
 				interval_next = 60,
-				max = 30
+				max = 29,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -1222,41 +1473,73 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
-				interval_next = 60,
-				max = 20
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 25,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 60,
+				interval_next = 60,
+				max = 19,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 25,
 				interval_next = 320,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
-				interval_next = 70,
-				max = 20
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 25,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 60,
+				interval_next = 70,
+				max = 19,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 25,
 				interval_next = 320,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -1265,553 +1548,593 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
-				interval_next = 90,
-				max = 20
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 45,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 90,
+				interval_next = 90,
+				max = 19,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 45,
 				interval_next = 320,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 80,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_glacial_wolf",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 90,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_blue_wyvern",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_blue_wyvern",
+				fixed_sub_path = 0,
+				interval = 90,
 				interval_next = 320,
-				max = 30
+				max = 29,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 300,
 			path_index = 4,
 			spawns = {{
-				interval = 70,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_huntress",
-				path = 3,
-				interval_next = 40,
-				max = 20
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 40,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_huntress",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 70,
+				interval_next = 40,
+				max = 19,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 40,
 				interval_next = 50,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}}

@@ -116,7 +116,7 @@ function tower_utils.upgrade_tower(store, e, upgrade_to)
 		end
 	end
 
-	local ne = E:create_entity(upgrade_to)
+	local ne = E:create_entity(e.tower_holder and e.tower_holder.unblock_to or upgrade_to)
 
 	ne.pos = V.vclone(e.pos)
 	ne.tower.holder_id = e.tower.holder_id

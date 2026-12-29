@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 1150,
 	groups = {{
 		interval = 800,
@@ -6,45 +6,69 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 1500,
 			path_index = 1,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_nanoq_warbear",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 110,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_glacial_wolf",
-				path = 3,
-				interval_next = 70,
-				max = 15
-			}, {
-				interval = 90,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_glacial_wolf",
-				path = 3,
+				interval = 0,
 				interval_next = 0,
-				max = 10
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 110,
+				interval_next = 70,
+				max = 14,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 90,
+				interval_next = 0,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 110,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 110,
 				interval_next = 70,
-				max = 25
+				max = 24,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -53,164 +77,225 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 500,
 			path_index = 1,
 			spawns = {{
-				interval = 580,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_apex_stalker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 580,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 800,
 			path_index = 2,
 			spawns = {{
-				interval = 120,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_glacial_wolf",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 20
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 120,
+				interval_next = 0,
+				max = 19,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 5
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_northern_huntress",
-					path = 2,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 4,
 					max_same = 0,
-					fixed_sub_path = 1,
+					path = 3
+				},
+				{
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 300,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 5
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_northern_huntress",
-					path = 2,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 4,
 					max_same = 0,
-					fixed_sub_path = 1,
+					path = 3
+				},
+				{
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 300,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 5
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_northern_huntress",
-					path = 2,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 4,
 					max_same = 0,
-					fixed_sub_path = 1,
+					path = 3
+				},
+				{
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 300,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
-					interval_next = 50,
-					max = 5
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_northern_huntress",
-					path = 2,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 50,
+					max = 4,
 					max_same = 0,
-					fixed_sub_path = 1,
+					path = 3
+				},
+				{
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
+				},
+				{
+					creep = "enemy_northern_huntress",
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 300,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_northern_wildling",
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 50,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_huntress",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_huntress",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}}
@@ -220,37 +305,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 350,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 12
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_ice_witch",
+				fixed_sub_path = 0,
+				interval = 350,
+				interval_next = 0,
+				max = 11,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 500,
 			path_index = 3,
 			spawns = {{
-				interval = 500,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 500,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 2000,
 			path_index = 4,
 			spawns = {{
-				interval = 80,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 80,
 				interval_next = 40,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -260,344 +369,360 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 600,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 600,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 600,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 600,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 400,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				}
 			}
 		}, {
 			delay = 300,
 			path_index = 3,
 			spawns = {{
-				interval = 750,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 750,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 700,
 			path_index = 4,
 			spawns = {{
-				interval = 350,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_berserker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 10
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_berserker",
+				fixed_sub_path = 0,
+				interval = 350,
+				interval_next = 0,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -606,467 +731,475 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_leap_dragon",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 20
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_leap_dragon",
+				fixed_sub_path = 0,
+				interval = 200,
+				interval_next = 0,
+				max = 19,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 650,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 650,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 550,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 550,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 400,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				}
 			}
 		}}
@@ -1076,736 +1209,797 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 1200,
 			path_index = 1,
 			spawns = {{
-				interval = 400,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_apex_stalker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 8
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 400,
+				interval_next = 0,
+				max = 7,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 250,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
 					interval = 350,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_leap_dragon",
-					path = 3,
 					interval_next = 450,
-					max = 2
-				},
-				{
-					interval = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_ice_witch",
-					path = 1,
-					interval_next = 250,
-					max = 1
+					path = 3
 				},
 				{
+					creep = "enemy_ice_witch",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 250,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
 					interval = 350,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_leap_dragon",
-					path = 3,
 					interval_next = 450,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 250,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 300,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
-					path = 3,
-					interval_next = 450,
-					max = 2
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_ice_witch",
-					path = 1,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_ice_witch",
-					path = 3,
-					interval_next = 250,
-					max = 1
-				},
-				{
-					interval = 300,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 300,
 					interval_next = 450,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_ice_witch",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 250,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 300,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_leap_dragon",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
+					interval = 300,
 					interval_next = 450,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_ice_witch",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_ice_witch",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 250,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_leap_dragon",
+					fixed_sub_path = 0,
+					interval = 300,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
 			delay = 800,
 			path_index = 4,
 			spawns = {{
-				interval = 400,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_berserker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 10
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_berserker",
+				fixed_sub_path = 0,
+				interval = 400,
+				interval_next = 0,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 750,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 750,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 650,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 650,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 50,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_northern_wildling",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 70,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_valkyrie",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 650,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 1
 				}
 			}
 		}}

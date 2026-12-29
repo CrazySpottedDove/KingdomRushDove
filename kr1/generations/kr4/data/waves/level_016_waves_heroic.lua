@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 1700,
 	groups = {{
 		interval = 800,
@@ -6,49 +6,81 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 20
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_footman",
+				fixed_sub_path = 0,
+				interval = 150,
+				interval_next = 0,
+				max = 19,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 300,
 			path_index = 3,
 			spawns = {{
-				interval = 600,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 600,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 300,
 			path_index = 4,
 			spawns = {{
-				interval = 600,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 600,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 5,
 			spawns = {{
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 20
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_footman",
+				fixed_sub_path = 0,
+				interval = 150,
+				interval_next = 0,
+				max = 19,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -57,49 +89,81 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 375,
 			path_index = 2,
 			spawns = {{
-				interval = 375,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_griffin_bombardier",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 8
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_griffin_bombardier",
+				fixed_sub_path = 0,
+				interval = 375,
+				interval_next = 0,
+				max = 7,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 110,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 30
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_footman",
+				fixed_sub_path = 0,
+				interval = 110,
+				interval_next = 0,
+				max = 29,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 4,
 			spawns = {{
-				interval = 500,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_banner_bearer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_banner_bearer",
+				fixed_sub_path = 0,
+				interval = 500,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 5,
 			spawns = {{
-				interval = 170,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_guardian_eagle",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 15
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_guardian_eagle",
+				fixed_sub_path = 0,
+				interval = 170,
+				interval_next = 0,
+				max = 14,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -107,194 +171,322 @@ return require("kr1.generations.kr4.data.wave_timing"){
 		waves = {{
 			delay = 0,
 			path_index = 2,
-			spawns = {{
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_arcane_magus",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_arcane_magus",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_arcane_magus",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_arcane_magus",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_arcane_magus",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}
+			}
 		}, {
 			delay = 0,
 			path_index = 3,
-			spawns = {{
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_devoted_priest",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_devoted_priest",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_devoted_priest",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_devoted_priest",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 150,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_devoted_priest",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_devoted_priest",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_devoted_priest",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_devoted_priest",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_devoted_priest",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_elite_footman",
+					fixed_sub_path = 0,
+					interval = 150,
+					interval_next = 150,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_devoted_priest",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}
+			}
 		}, {
 			delay = 100,
 			path_index = 4,
 			spawns = {{
-				interval = 1000,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_griffin_bombardier",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_griffin_bombardier",
+				fixed_sub_path = 0,
+				interval = 1000,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 5,
 			spawns = {{
-				interval = 1000,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_paladin",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_paladin",
+				fixed_sub_path = 0,
+				interval = 1000,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -303,113 +495,209 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 1300.0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_paladin",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 4
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_paladin",
+				fixed_sub_path = 0,
+				interval = 1300,
+				interval_next = 0,
+				max = 3,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 1200,
-				max = 5
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 1200,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 50,
 				interval_next = 40,
-				max = 5
-			}, {
-				interval = 50,
+				max = 4,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_musketeer",
-				path = 3,
-				interval_next = 1200,
-				max = 5
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_musketeer",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 1200,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 40,
-				max = 5
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 40,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_musketeer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_musketeer",
+				fixed_sub_path = 0,
+				interval = 50,
 				interval_next = 1200,
-				max = 5
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 800,
 			path_index = 4,
 			spawns = {{
-				interval = 2000.0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_high_sorcerer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_high_sorcerer",
+				fixed_sub_path = 0,
+				interval = 2000,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 5,
 			spawns = {{
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 1200,
-				max = 5
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_elite_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 1200,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 50,
 				interval_next = 40,
-				max = 5
-			}, {
-				interval = 50,
+				max = 4,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_musketeer",
-				path = 3,
-				interval_next = 1200,
-				max = 5
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_musketeer",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 1200,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_elite_footman",
-				path = 3,
-				interval_next = 40,
-				max = 5
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_elite_footman",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 40,
+				max = 4,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_musketeer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_musketeer",
+				fixed_sub_path = 0,
+				interval = 50,
 				interval_next = 1200,
-				max = 5
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -418,113 +706,137 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 400,
 			path_index = 2,
 			spawns = {{
-				interval = 1500,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_high_sorcerer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 3
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_high_sorcerer",
+				fixed_sub_path = 0,
+				interval = 1500,
+				interval_next = 0,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 200,
 			path_index = 3,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_banner_bearer",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_banner_bearer",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_banner_bearer",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_banner_bearer",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_arcane_magus",
-				path = 3,
-				interval_next = 300,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_banner_bearer",
-				path = 3,
+				interval = 0,
 				interval_next = 300,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_banner_bearer",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 300,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 4,
 			spawns = {{
-				interval = 80,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_footman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 50
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_footman",
+				fixed_sub_path = 0,
+				interval = 80,
+				interval_next = 0,
+				max = 49,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 400,
 			path_index = 5,
 			spawns = {{
-				interval = 1500,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_high_sorcerer",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 3
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_high_sorcerer",
+				fixed_sub_path = 0,
+				interval = 1500,
+				interval_next = 0,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -534,249 +846,373 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 2,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
 					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
-				},
-				{
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
+					path = 3
 				},
 				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
+					path = 3
 				},
 				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
 			delay = 300,
 			path_index = 3,
 			spawns = {{
-				interval = 550,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_paladin",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 6
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_paladin",
+				fixed_sub_path = 0,
+				interval = 550,
+				interval_next = 0,
+				max = 5,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 300,
 			path_index = 4,
 			spawns = {{
-				interval = 350,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_devoted_priest",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 10
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_devoted_priest",
+				fixed_sub_path = 0,
+				interval = 350,
+				interval_next = 0,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 5,
 			spawns = {
 				{
-					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
-					max_same = 0,
 					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
-				},
-				{
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
+					path = 3
 				},
 				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
-				},
-				{
-					interval = 50,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_musketeer",
-					path = 3,
-					interval_next = 400,
-					max = 2
+					path = 3
 				},
 				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
-					interval_next = 100,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_tower_shield_knight",
-					path = 3,
 					interval_next = 100,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
 				},
 				{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_musketeer",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
 					interval_next = 400,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_tower_shield_knight",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 100,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_musketeer",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}}

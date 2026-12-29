@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 1000,
 	groups = {{
 		interval = 800,
@@ -6,57 +6,105 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 70,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 100,
-				max = 8
-			}, {
-				interval = 70,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 70,
+				interval_next = 100,
+				max = 7,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_huntress",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 70,
 				interval_next = 350,
-				max = 3
-			}, {
-				interval = 60,
+				max = 2,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_wildling",
-				path = 3,
-				interval_next = 100,
-				max = 8
-			}, {
-				interval = 60,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_wildling",
+				fixed_sub_path = 0,
+				interval = 60,
+				interval_next = 100,
+				max = 7,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_northern_huntress",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_northern_huntress",
+				fixed_sub_path = 0,
+				interval = 60,
 				interval_next = 200,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 85,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_glacial_wolf",
-				path = 3,
-				interval_next = 85,
-				max = 20
-			}, {
-				interval = 40,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_glacial_wolf",
-				path = 3,
+				interval = 0,
 				interval_next = 0,
-				max = 5
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 85,
+				interval_next = 85,
+				max = 19,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 40,
+				interval_next = 0,
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -65,41 +113,73 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 650,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 550,
-				max = 3
-			}, {
-				interval = 550,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
+				interval = 0,
 				interval_next = 0,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 650,
+				interval_next = 550,
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 550,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 500,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_apex_stalker",
-				path = 3,
-				interval_next = 300,
-				max = 6
-			}, {
-				interval = 300,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_apex_stalker",
-				path = 3,
+				interval = 0,
 				interval_next = 0,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 500,
+				interval_next = 300,
+				max = 5,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 300,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -108,37 +188,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 650,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 650,
 				interval_next = 100,
-				max = 5
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 420,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_ice_witch",
+				fixed_sub_path = 0,
+				interval = 420,
 				interval_next = 100,
-				max = 6
+				max = 5,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 900,
 			path_index = 3,
 			spawns = {{
-				interval = 720,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_apex_stalker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 720,
 				interval_next = 100,
-				max = 4
+				max = 3,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -147,61 +251,109 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 550,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 550,
 				interval_next = 100,
-				max = 5
+				max = 4,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 360,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_ice_witch",
+				fixed_sub_path = 0,
+				interval = 360,
 				interval_next = 100,
-				max = 8
+				max = 7,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_glacial_wolf",
-				path = 3,
-				interval_next = 100,
-				max = 10
-			}, {
-				interval = 240,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_apex_stalker",
-				path = 3,
-				interval_next = 200,
-				max = 2
-			}, {
-				interval = 90,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_glacial_wolf",
-				path = 3,
-				interval_next = 100,
-				max = 10
-			}, {
-				interval = 240,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 90,
+				interval_next = 100,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_apex_stalker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 240,
 				interval_next = 200,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_glacial_wolf",
+				fixed_sub_path = 0,
+				interval = 90,
+				interval_next = 100,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 240,
+				interval_next = 200,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -210,181 +362,189 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 500,
 			path_index = 1,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 500,
 			path_index = 2,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 3
+			}, {
 				creep = "enemy_ice_witch",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_ice_witch",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 600,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 370,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_apex_stalker",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 6
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_apex_stalker",
+				fixed_sub_path = 0,
+				interval = 370,
+				interval_next = 0,
+				max = 5,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -393,173 +553,173 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 500,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 1,
-				creep = "enemy_nanoq_warbear",
-				path = 2,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 500,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 0,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 0,
-				creep = "enemy_nanoq_warbear",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
 				interval = 0,
+				interval_next = 500,
+				max = 1,
 				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 500,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_nanoq_warbear",
 				fixed_sub_path = 1,
-				creep = "enemy_nanoq_warbear",
-				path = 2,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 500,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 800,
 			path_index = 3,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 700,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 700,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 700,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_nanoq_warbear",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 700,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}}

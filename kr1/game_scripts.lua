@@ -51764,6 +51764,144 @@ function scripts.enemy_glacial_wolf.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.enemy_frozen_soul = {}
+
+function scripts.enemy_frozen_soul.update(this, store)
+	local np = this.nav_path
+	local ts = store.tick_ts
+	local function revive()
+		return this.revive_after and store.tick_ts - ts >= this.revive_after and this.enemy.can_do_magic and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > this.safe_nodes
+	end
+	while not this.health.dead do
+		if revive() then
+			S:queue("ice_frozen_soul_rebirth")
+			U.animation_start_default(this, "respawn", nil, store.tick_ts, false)
+			if not U.y_wait(store, 1.8, function()
+				return this.health.dead
+			end) then
+				local heart = E:create_entity("enemy_frozen_heart")
+				heart.nav_path = table.deepclone(np)
+				heart.pos = V.vclone(this.pos)
+				heart.render.sprites[1].name = "raise"
+				simulation:queue_insert_entity(heart)
+				this.health.ignore_damage = true
+				this.health_bar.hidden = true
+				this.vis.bans = F_ALL
+				while not U.animation_finished_default(this) do
+					coroutine.yield()
+				end
+				SU.fade_out_entity(store, this, 2, 0.3)
+				U.y_wait_unconditional(store, 2.3)
+				simulation:queue_remove_entity(this)
+				return
+			end
+		else
+			SU.y_enemy_walk_until_blocked(store, this, true, revive)
+			coroutine.yield()
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_ice_reaper = {}
+
+function scripts.enemy_ice_reaper.update(this, store)
+	local killed = this.track_kills.killed
+	local function raise()
+		while #killed > 0 do
+			local target = store.entities[table.remove(killed)]
+			if target and target.soldier and not target.hero and band(target.health.last_damage_types, DAMAGE_NO_SPAWNS) == 0 and this.enemy.can_do_magic and not this.health.dead then
+				scripts.raise_apex_shard(store, this, target)
+			end
+		end
+		return false
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, raise, raise)
+			coroutine.yield()
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_winter_lord = {}
+
+function scripts.enemy_winter_lord.update(this, store)
+	local physical = true
+	local ts = store.tick_ts
+	local sprites = this.render.sprites
+	local function swap()
+		if store.tick_ts - ts >= this.swap_interval and this.enemy.can_do_magic then
+			ts = store.tick_ts
+			physical = not physical
+			local delta = physical and 0.85 or -0.85
+			SU.armor_inc_self(this, delta)
+			SU.magic_armor_inc_self(this, -delta)
+			S:queue(physical and "ice_winter_lord_stone_shield" or "ice_winter_lord_gems_shield")
+			local prefix = physical and "winter_lord_fisical_shield_layer" or "winter_lord_magic_shield_layer"
+			for i = 3, 8 do
+				local s = sprites[i]
+				s.prefix = prefix .. (i - 2)
+				s.name, s.ts, s.loop, s.runs = "in", ts, false, 0
+			end
+		end
+		for i = 3, 8 do
+			local s = sprites[i]
+			s.flip_x = sprites[1].flip_x
+			if s.name == "in" and s.runs > 0 then
+				s.name, s.ts, s.loop = "loop", store.tick_ts, true
+			end
+		end
+		return false
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, swap, swap)
+			coroutine.yield()
+		end
+	end
+	for i = 3, 8 do
+		sprites[i].hidden = true
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.decal_apex_shard_projectile = {}
+
+function scripts.decal_apex_shard_projectile.update(this, store)
+	local np = this.nav_path
+	np.ni = math.min(np.ni + math.random(0, 1), #P:path(np.pi, np.spi))
+	local from = V.vclone(this.pos)
+	local to = P:node_pos(np.pi, np.spi, np.ni)
+	local duration = fts(20)
+	local speed = SU.initial_parabola_speed(from, to, duration, -900)
+	local ts = store.tick_ts
+	while store.tick_ts - ts < duration do
+		local t = store.tick_ts - ts
+		this.pos.x, this.pos.y = SU.position_in_parabola(t, from, speed, -900)
+		this.render.sprites[1].r = math.atan2(speed.y - 900 * t, speed.x)
+		coroutine.yield()
+	end
+	local shard = E:create_entity("enemy_apex_shard")
+	shard.nav_path = np
+	shard.pos = to
+	shard.main_script.update = scripts.decal_apex_shard_projectile.land
+	simulation:queue_insert_entity(shard)
+	simulation:queue_remove_entity(this)
+end
+
+function scripts.decal_apex_shard_projectile.land(this, store)
+	this.health_bar.hidden = true
+	U.y_animation_play_default(this, "spawnBullet", nil, store.tick_ts)
+	this.health_bar.hidden = false
+	return scripts.enemy_mixed.update(this, store)
+end
+
 scripts.enemy_apex_stalker = {}
 
 function scripts.enemy_apex_stalker.update(this, store)
@@ -51872,6 +52010,12 @@ function scripts.enemy_charge_kr4.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.mod_ice_witch_freeze = {}
+
+function scripts.mod_ice_witch_freeze.insert(this, store)
+	return math.random() < 0.5 and scripts.mod_freeze.insert(this, store)
+end
+
 scripts.enemy_northern_caster = {}
 
 function scripts.enemy_northern_caster.update(this, store)
@@ -51889,6 +52033,10 @@ function scripts.enemy_northern_caster.update(this, store)
 			return false
 		end
 
+		local np = this.nav_path
+		if a.safe_nodes and (#this.enemy.blockers > 0 or P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= a.safe_nodes) then
+			return false
+		end
 		if ranged and ranged.hold_advance and U.has_soldier_in_range(store.soldiers, this.pos, ranged.min_range, ranged.max_range, ranged.vis_flags, ranged.vis_bans) then
 			a.ts = store.tick_ts - a.cooldown + 0.2
 
@@ -51898,7 +52046,7 @@ function scripts.enemy_northern_caster.update(this, store)
 		local targets
 		if a.type == "mod" then
 			local towers = U.find_towers_in_range(store.towers, this.pos, a, function(tower)
-				return not tower.tower_holder and not tower.tower.destroy
+				return not tower.tower_holder and not tower.tower.destroy and tower.tower.can_be_mod
 			end)
 			if towers then
 				targets = {towers[1]}
@@ -51926,7 +52074,7 @@ function scripts.enemy_northern_caster.update(this, store)
 		local an, af = U.animation_name_facing_point(this, a.animation, targets[1] == this and this.motion.dest or targets[1].pos)
 		U.animation_start_default(this, an, af, store.tick_ts, false)
 		S:queue(a.sound)
-		if U.y_wait_conditional(store, a.cast_time, interrupted) then
+		if U.y_wait_conditional(store, a.cast_time, interrupted) or not this.enemy.can_do_magic then
 			return true
 		end
 
@@ -52011,25 +52159,31 @@ function scripts.mod_svell_druid_tower_frost.update(this, store)
 		return this.remove or not store.entities[m.target_id]
 	end
 
-	U.animation_start_default(this, "start", nil, store.tick_ts, false)
+	local start_ts = store.tick_ts
+	U.animation_start_default(this, "start", nil, start_ts, false)
 	if not U.y_wait_conditional(store, this.unblock_delay, interrupted) then
-		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
-		m.ts = store.tick_ts
 		local clicks = 0
-
-		while not interrupted() and clicks < this.required_clicks and store.tick_ts - m.ts < m.duration do
+		local expires = (this.blizzard and store.tick_ts or start_ts) + m.duration
+		while not interrupted() and clicks < this.required_clicks and store.tick_ts < expires do
 			this.pos.x, this.pos.y = target.pos.x, target.pos.y + this.y_offset
-
+			if not this.render.sprites[1].loop and U.animation_finished_default(this) then
+				U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+			end
 			if this.ui.clicked then
 				this.ui.clicked = nil
 				clicks = clicks + 1
 				SU.insert_sprite(store, this.tap_fx, this.pos)
 			end
-
 			coroutine.yield()
 		end
 		if not interrupted() then
-			U.y_animation_play_default(this, "end", nil, store.tick_ts)
+			if this.blizzard then
+				U.y_animation_play_default(this, "end", nil, store.tick_ts)
+			else
+				local fx = SU.insert_sprite(store, "fx", this.pos)
+				fx.render.sprites = this.render.sprites
+				U.animation_start_default(fx, "end", nil, store.tick_ts, false)
+			end
 		end
 	end
 

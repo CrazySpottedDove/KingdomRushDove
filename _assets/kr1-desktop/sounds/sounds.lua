@@ -125,6 +125,151 @@ return {
 		stream = true,
 		source_group = "MUSIC"
 	},
+	ice_frozen_heart_death = {
+		files = {"kr4_ice_frozen_heart_death.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_frozen_soul_rebirth = {
+		files = {"kr4_ice_frozen_soul_rebirth.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_snow_golem_plane = {
+		files = {"kr4_ice_snow_golem_plane.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_snow_golem_tremble_loop = {
+		files = {"kr4_ice_snow_golem_tremble_loop.ogg"},
+		gain = 1,
+		loop = true,
+		source_group = "SFX"
+	},
+	ice_snow_golem_awake = {
+		files = {"kr4_ice_snow_golem_awake.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_winter_lord_gems_shield = {
+		files = {"kr4_ice_winter_lord_gems_shield.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	ice_winter_lord_stone_shield = {
+		files = {"kr4_ice_winter_lord_stone_shield.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_021 = {
+		files = {"Hielo_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_021 = {
+		files = {"Hielo_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_021_captainachievement = {
+		files = {"kr4_level20_captainachievement.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_022 = {
+		files = {"Hielo_Exploracion_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_022 = {
+		files = {"Hielo_Guerra_Variacion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_022_thethingachievement_dogbarks = {
+		files = {"kr4_level21_thethingachievement_dogbarks.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_022_thethingachievement_tentacles_loop = {
+		files = {"kr4_level21_thethingachievement_tentacles_loop.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_022_thethingachievement_tentacles_loopend = {
+		files = {"kr4_level21_thethingachievement_tentacles_loopend.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_022_thethingachievement_tentacles_loopstart = {
+		files = {"kr4_level21_thethingachievement_tentacles_loopstart.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_023 = {
+		files = {"Hielo_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_023 = {
+		files = {"Sapos_Guerra_Variacion.ogg"},
+		gain = 0.4,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_023 = {
+		files = {"Hielo_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	stage_kr4_023_winterqueen_awake = {
+		files = {"kr4_level22_winterqueen_awake.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_023_winterqueen_death = {
+		files = {"kr4_level22_winterqueen_death.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_023_winterqueen_stingattack = {
+		files = {"kr4_level22_winterqueen_stingattack.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_023_winterqueen_towerfreeze = {
+		files = {"kr4_level22_winterqueen_towerfreeze.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
 	MusicBattlePrep_kr4_020 = {
 		files = {"Sapos_Exploracion.ogg"},
 		gain = 0.3,

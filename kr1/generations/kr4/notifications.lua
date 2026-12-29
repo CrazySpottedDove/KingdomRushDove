@@ -1,4 +1,28 @@
 return {
+	enemy_winter_queen = {
+		icon = "kr4_info_portraits_enemies_0074",
+		layout = N_ENEMY
+	},
+	enemy_winter_lord = {
+		icon = "kr4_alert_creep_notxt_0055",
+		layout = N_ENEMY
+	},
+	enemy_ice_reaper = {
+		icon = "kr4_alert_creep_notxt_0053",
+		layout = N_ENEMY
+	},
+	enemy_frozen_soul = {
+		icon = "kr4_info_portraits_enemies_0070",
+		layout = N_ENEMY
+	},
+	enemy_frozen_heart = {
+		icon = "kr4_alert_creep_notxt_0051",
+		layout = N_ENEMY
+	},
+	enemy_snow_golem = {
+		icon = "kr4_info_portraits_enemies_0072",
+		layout = N_ENEMY
+	},
 	enemy_chaser = {
 		icon = "kr4_alert_creep_notxt_0045",
 		layout = N_ENEMY

@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 1360,
 	groups = {
 		{
@@ -7,13 +7,21 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 15
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 0,
+					max = 14,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -23,25 +31,41 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 80,
 					interval_next = 80,
-					max = 12
+					max = 11,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 150,
 				path_index = 2,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 100,
 					interval_next = 80,
-					max = 8
+					max = 7,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -51,37 +75,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 100,
 				path_index = 1,
 				spawns = {{
-					interval = 120,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 120,
 					interval_next = 80,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 100,
 				path_index = 2,
 				spawns = {{
-					interval = 120,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 120,
 					interval_next = 80,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 400,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 400,
 					interval_next = 80,
-					max = 3
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -91,37 +139,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 100,
 					interval_next = 80,
-					max = 15
+					max = 14,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 400,
 				path_index = 2,
 				spawns = {{
-					interval = 900,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 900,
 					interval_next = 80,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 300,
 				path_index = 3,
 				spawns = {{
-					interval = 500,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 500,
 					interval_next = 80,
-					max = 3
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -131,25 +203,41 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 250,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 4
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 250,
+					interval_next = 0,
+					max = 3,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 200,
 				path_index = 4,
 				spawns = {{
-					interval = 70,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 15
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 70,
+					interval_next = 0,
+					max = 14,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -159,49 +247,81 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 600,
 				path_index = 1,
 				spawns = {{
-					interval = 220,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 220,
 					interval_next = 80,
-					max = 3
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 90,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 0,
+					interval = 90,
 					interval_next = 80,
-					max = 12
+					max = 11,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 400,
 				path_index = 3,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 0,
+					interval = 100,
 					interval_next = 80,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 250,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 250,
 					interval_next = 80,
-					max = 4
+					max = 3,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -211,37 +331,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 220,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 4
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 220,
+					interval_next = 0,
+					max = 3,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 130,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 0,
+					interval = 130,
 					interval_next = 80,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 130,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 0,
+					interval = 130,
 					interval_next = 80,
-					max = 10
+					max = 9,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -251,73 +395,121 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 45,
 				path_index = 1,
 				spawns = {{
-					interval = 95,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 5
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 95,
+					interval_next = 0,
+					max = 4,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 1,
 				spawns = {{
-					interval = 95,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 5
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 95,
+					interval_next = 0,
+					max = 4,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 1,
 				spawns = {{
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
 					interval = 95,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_chaser",
-					path = 3,
 					interval_next = 0,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 7
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 6,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 7
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 6,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 7
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 6,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -327,13 +519,21 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 85,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 14
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 85,
+					interval_next = 0,
+					max = 13,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -343,49 +543,81 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 120,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 6
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 120,
+					interval_next = 0,
+					max = 5,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 60,
 				path_index = 2,
 				spawns = {{
-					interval = 120,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 6
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 120,
+					interval_next = 0,
+					max = 5,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 500,
 				path_index = 3,
 				spawns = {{
-					interval = 50,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 10
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 0,
+					max = 9,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 600,
 				path_index = 3,
 				spawns = {{
-					interval = 200,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_infuser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 200,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
 				}}
 			}}
 		},
@@ -395,37 +627,61 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 6
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 100,
+					interval_next = 0,
+					max = 5,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 150,
 				path_index = 3,
 				spawns = {{
-					interval = 175,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_infuser",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 175,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 600,
 				path_index = 2,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 8
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 80,
+					interval_next = 0,
+					max = 7,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -435,85 +691,141 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 75,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 8
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 75,
+					interval_next = 0,
+					max = 7,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 75,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 8
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 75,
+					interval_next = 0,
+					max = 7,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 75,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 8
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 75,
+					interval_next = 0,
+					max = 7,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 150,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 4
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 150,
+					interval_next = 0,
+					max = 3,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 90,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_amphiptere",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 12
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 1,
+					interval = 90,
+					interval_next = 0,
+					max = 11,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 90,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 12
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 1,
+					interval = 90,
+					interval_next = 0,
+					max = 11,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 200,
 				path_index = 3,
 				spawns = {{
-					interval = 180,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_infuser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 5
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 180,
+					interval_next = 0,
+					max = 4,
+					max_same = 0,
+					path = 1
 				}}
 			}}
 		},
@@ -523,129 +835,193 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 4
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 80,
+					interval_next = 0,
+					max = 3,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 280,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
+					creep = "enemy_infuser",
 					fixed_sub_path = 0,
-					creep = "enemy_infuser",
-					path = 3,
+					interval = 0,
 					interval_next = 0,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 0,
+					interval = 80,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 40,
 				path_index = 2,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 2,
-					interval_next = 80,
-					max = 2
-				}, {
-					interval = 80,
-					max_same = 0,
 					fixed_sub_path = 1,
-					creep = "enemy_infuser",
-					path = 2,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 80,
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 3,
-					interval_next = 80,
-					max = 2
-				}, {
-					interval = 80,
-					max_same = 0,
 					fixed_sub_path = 1,
-					creep = "enemy_infuser",
-					path = 3,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 80,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 40,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 2
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 2,
-					interval_next = 80,
-					max = 2
-				}, {
-					interval = 80,
-					max_same = 0,
 					fixed_sub_path = 1,
-					creep = "enemy_infuser",
-					path = 2,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 80,
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 3,
-					interval_next = 80,
-					max = 2
-				}, {
-					interval = 80,
-					max_same = 0,
 					fixed_sub_path = 1,
-					creep = "enemy_infuser",
-					path = 3,
+					interval = 0,
 					interval_next = 0,
-					max = 1
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 80,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -655,97 +1031,161 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 2,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_amphiptere",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 10
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 9,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_amphiptere",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 10
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 9,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_amphiptere",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 10
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_amphiptere",
+					fixed_sub_path = 1,
+					interval = 60,
+					interval_next = 0,
+					max = 9,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 30,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 12
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 0,
+					interval = 30,
+					interval_next = 0,
+					max = 11,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 60,
 				path_index = 3,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_infuser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 0,
+					interval = 80,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		},
@@ -755,73 +1195,121 @@ return require("kr1.generations.kr4.data.wave_timing"){
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 11
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 10,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 11
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 10,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 4,
 				spawns = {{
-					interval = 80,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_chaser",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 11
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_chaser",
+					fixed_sub_path = 1,
+					interval = 80,
+					interval_next = 0,
+					max = 10,
+					max_same = 0,
+					path = 3
 				}}
 			}, {
 				delay = 150,
 				path_index = 3,
 				spawns = {{
-					interval = 180,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_infuser",
-					path = 1,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 3
+					max = 1,
+					max_same = 0,
+					path = 1
+				}, {
+					creep = "enemy_infuser",
+					fixed_sub_path = 1,
+					interval = 180,
+					interval_next = 0,
+					max = 2,
+					max_same = 0,
+					path = 1
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 2,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 6
+					max = 1,
+					max_same = 0,
+					path = 2
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 100,
+					interval_next = 0,
+					max = 5,
+					max_same = 0,
+					path = 2
 				}}
 			}, {
 				delay = 0,
 				path_index = 3,
 				spawns = {{
-					interval = 100,
-					max_same = 0,
-					fixed_sub_path = 1,
 					creep = "enemy_warden",
-					path = 3,
+					fixed_sub_path = 1,
+					interval = 0,
 					interval_next = 0,
-					max = 6
+					max = 1,
+					max_same = 0,
+					path = 3
+				}, {
+					creep = "enemy_warden",
+					fixed_sub_path = 1,
+					interval = 100,
+					interval_next = 0,
+					max = 5,
+					max_same = 0,
+					path = 3
 				}}
 			}}
 		}

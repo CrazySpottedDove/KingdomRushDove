@@ -1,4 +1,4 @@
-return require("kr1.generations.kr4.data.wave_timing"){
+return {
 	cash = 650,
 	groups = {{
 		interval = 0,
@@ -7,124 +7,178 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			path_index = 1,
 			spawns = {
 				{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 60,
-					max = 5
-				},
-				{
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_sulfur_alchemist",
-					path = 1,
-					interval_next = 260,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 60,
 					interval_next = 60,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_sulfur_alchemist",
-					path = 1,
 					interval_next = 260,
-					max = 1
-				},
-				{
-					interval = 60,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 60,
-					max = 5
+					path = 1
 				},
 				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_sulfur_alchemist",
-					path = 1,
-					interval_next = 260,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 60,
 					interval_next = 60,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
 				},
 				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
 					interval = 0,
-					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_sulfur_alchemist",
-					path = 1,
 					interval_next = 260,
-					max = 1
-				},
-				{
-					interval = 60,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 0,
-					creep = "enemy_bruiser",
-					path = 3,
-					interval_next = 60,
-					max = 5
+					path = 1
 				},
 				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
 					interval = 0,
+					interval_next = 0,
+					max = 1,
 					max_same = 0,
-					fixed_sub_path = 1,
-					creep = "enemy_sulfur_alchemist",
-					path = 1,
-					interval_next = 260,
-					max = 1
+					path = 3
 				},
 				{
-					interval = 60,
-					max_same = 0,
-					fixed_sub_path = 0,
 					creep = "enemy_bruiser",
-					path = 3,
+					fixed_sub_path = 0,
+					interval = 60,
 					interval_next = 60,
-					max = 5
+					max = 4,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 260,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 60,
+					max = 4,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 260,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 60,
+					max = 4,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 260,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_bruiser",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 60,
+					max = 4,
+					max_same = 0,
+					path = 3
 				}
 			}
 		}, {
-			delay = 1400.0,
+			delay = 1400,
 			path_index = 3,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 1000,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 1
+			}, {
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}}
 	}, {
@@ -132,154 +186,258 @@ return require("kr1.generations.kr4.data.wave_timing"){
 		waves = {{
 			delay = 0,
 			path_index = 1,
-			spawns = {{
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 3
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 500,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 80,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 80,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 80,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 80,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 60,
+					interval_next = 80,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 1
+				}
+			}
 		}, {
 			delay = 950,
 			path_index = 2,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_stonebeard_geomancer",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_cyclopter_pilot",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 16
+				max = 1,
+				max_same = 0,
+				path = 2
+			}, {
+				creep = "enemy_cyclopter_pilot",
+				fixed_sub_path = 1,
+				interval = 200,
+				interval_next = 0,
+				max = 15,
+				max_same = 0,
+				path = 2
 			}}
 		}, {
 			delay = 500,
 			path_index = 4,
 			spawns = {{
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 320,
-				max = 3
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 60,
 				interval_next = 320,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 320,
-				max = 3
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 60,
 				interval_next = 320,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 60,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 60,
 				interval_next = 320,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 60,
+				interval_next = 320,
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 60,
+				interval_next = 320,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -287,162 +445,250 @@ return require("kr1.generations.kr4.data.wave_timing"){
 		waves = {{
 			delay = 0,
 			path_index = 1,
-			spawns = {{
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 4
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 450,
-				max = 1
-			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 4
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 450,
-				max = 1
-			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 4
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 450,
-				max = 1
-			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 4
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 450,
-				max = 1
-			}, {
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 4
-			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_sulfur_alchemist",
-				path = 1,
-				interval_next = 450,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 80,
+					max = 3,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 80,
+					max = 3,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 80,
+					max = 3,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 80,
+					max = 3,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 1
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_warhammer_guard",
+					fixed_sub_path = 0,
+					interval = 50,
+					interval_next = 80,
+					max = 3,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_sulfur_alchemist",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 450,
+					max = 1,
+					max_same = 0,
+					path = 1
+				}
+			}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
-				interval_next = 550,
-				max = 3
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 90,
 				interval_next = 550,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 90,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 90,
 				interval_next = 550,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 90,
+				interval_next = 550,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
-			delay = 1500.0,
+			delay = 1500,
 			path_index = 3,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 1
+			}, {
 				creep = "enemy_smokebeard_engineer",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 950,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 2
+			}, {
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 1
-			}, {
-				interval = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 1,
+				path = 1
+			}, {
 				creep = "enemy_smokebeard_engineer",
-				path = 2,
-				interval_next = 1100.0,
-				max = 1
+				fixed_sub_path = 1,
+				interval = 0,
+				interval_next = 1100,
+				max = 1,
+				max_same = 0,
+				path = 2
 			}}
 		}, {
 			delay = 900,
 			path_index = 4,
 			spawns = {{
-				interval = 1600,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_stonebeard_geomancer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_stonebeard_geomancer",
+				fixed_sub_path = 1,
+				interval = 1600,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}}
 	}, {
@@ -451,105 +697,177 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 50,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 10
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
-				creep = "enemy_sulfur_alchemist",
-				path = 3,
-				interval_next = 1000,
-				max = 3
-			}, {
-				interval = 50,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
 				max_same = 0,
-				fixed_sub_path = 0,
+				path = 3
+			}, {
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 80,
-				max = 10
-			}, {
-				interval = 50,
-				max_same = 0,
 				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 80,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
 				creep = "enemy_sulfur_alchemist",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_sulfur_alchemist",
+				fixed_sub_path = 0,
+				interval = 50,
 				interval_next = 1000,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 80,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_sulfur_alchemist",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_sulfur_alchemist",
+				fixed_sub_path = 0,
+				interval = 50,
+				interval_next = 1000,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
-			delay = 1400.0,
+			delay = 1400,
 			path_index = 2,
 			spawns = {{
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 900,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}, {
-				interval = 0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_smokebeard_engineer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 900,
-				max = 1
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}, {
 			delay = 0,
 			path_index = 3,
 			spawns = {{
-				interval = 100,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
-				interval_next = 630,
-				max = 3
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 100,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 100,
 				interval_next = 630,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 100,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
-				interval_next = 630,
-				max = 3
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 100,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_tinbeard_gunman",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 100,
 				interval_next = 630,
-				max = 3
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 100,
+				interval_next = 630,
+				max = 2,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_tinbeard_gunman",
+				fixed_sub_path = 0,
+				interval = 100,
+				interval_next = 630,
+				max = 2,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 1000,
 			path_index = 4,
 			spawns = {{
-				interval = 1100.0,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_stonebeard_geomancer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 2
+				max = 1,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_stonebeard_geomancer",
+				fixed_sub_path = 1,
+				interval = 1100,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 1
 			}}
 		}}
 	}, {
@@ -558,97 +876,177 @@ return require("kr1.generations.kr4.data.wave_timing"){
 			delay = 0,
 			path_index = 1,
 			spawns = {{
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 400,
-				max = 10
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 35,
 				interval_next = 400,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 400,
-				max = 10
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 35,
 				interval_next = 400,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 35,
+				interval_next = 400,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 35,
+				interval_next = 400,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 200,
 			path_index = 2,
 			spawns = {{
-				interval = 360,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_sulfur_alchemist",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 0,
 				interval_next = 0,
-				max = 10
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_sulfur_alchemist",
+				fixed_sub_path = 0,
+				interval = 360,
+				interval_next = 0,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 800,
 			path_index = 3,
 			spawns = {{
-				interval = 400,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_stonebeard_geomancer",
-				path = 1,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 8
+				max = 1,
+				max_same = 0,
+				path = 1
+			}, {
+				creep = "enemy_stonebeard_geomancer",
+				fixed_sub_path = 1,
+				interval = 400,
+				interval_next = 0,
+				max = 7,
+				max_same = 0,
+				path = 1
 			}}
 		}, {
 			delay = 0,
 			path_index = 4,
 			spawns = {{
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 400,
-				max = 10
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 35,
 				interval_next = 400,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
-				interval_next = 400,
-				max = 10
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
 			}, {
-				interval = 35,
-				max_same = 0,
-				fixed_sub_path = 0,
 				creep = "enemy_warhammer_guard",
-				path = 3,
+				fixed_sub_path = 0,
+				interval = 35,
 				interval_next = 400,
-				max = 10
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 35,
+				interval_next = 400,
+				max = 9,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 0,
+				interval_next = 0,
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_warhammer_guard",
+				fixed_sub_path = 0,
+				interval = 35,
+				interval_next = 400,
+				max = 9,
+				max_same = 0,
+				path = 3
 			}}
 		}}
 	}, {
@@ -656,195 +1054,323 @@ return require("kr1.generations.kr4.data.wave_timing"){
 		waves = {{
 			delay = 600,
 			path_index = 1,
-			spawns = {{
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 400,
-				max = 1
-			}, {
-				interval = 130,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 130,
-				max = 3
-			}, {
-				interval = 200,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 500,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 400,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 130,
+					interval_next = 130,
+					max = 2,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 500,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}
+			}
 		}, {
 			delay = 0,
 			path_index = 2,
 			spawns = {{
-				interval = 150,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_chomp_bot",
-				path = 3,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 20
+				max = 1,
+				max_same = 0,
+				path = 3
+			}, {
+				creep = "enemy_chomp_bot",
+				fixed_sub_path = 1,
+				interval = 150,
+				interval_next = 0,
+				max = 19,
+				max_same = 0,
+				path = 3
 			}}
 		}, {
 			delay = 250,
 			path_index = 3,
 			spawns = {{
-				interval = 480,
-				max_same = 0,
-				fixed_sub_path = 1,
 				creep = "enemy_smokebeard_engineer",
-				path = 2,
+				fixed_sub_path = 1,
+				interval = 0,
 				interval_next = 0,
-				max = 3
+				max = 1,
+				max_same = 0,
+				path = 2
+			}, {
+				creep = "enemy_smokebeard_engineer",
+				fixed_sub_path = 1,
+				interval = 480,
+				interval_next = 0,
+				max = 2,
+				max_same = 0,
+				path = 2
 			}}
 		}, {
 			delay = 800,
 			path_index = 4,
-			spawns = {{
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 180,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 350,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 180,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 350,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 180,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 350,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 180,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 350,
-				max = 1
-			}, {
-				interval = 140,
-				max_same = 0,
-				fixed_sub_path = 1,
-				creep = "enemy_chomp_bot",
-				path = 3,
-				interval_next = 140,
-				max = 2
-			}, {
-				interval = 180,
-				max_same = 0,
-				fixed_sub_path = 0,
-				creep = "enemy_smokebeard_engineer",
-				path = 3,
-				interval_next = 350,
-				max = 1
-			}}
+			spawns = {
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 350,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 350,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 350,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 350,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 0,
+					interval_next = 0,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_chomp_bot",
+					fixed_sub_path = 1,
+					interval = 140,
+					interval_next = 140,
+					max = 1,
+					max_same = 0,
+					path = 3
+				},
+				{
+					creep = "enemy_smokebeard_engineer",
+					fixed_sub_path = 0,
+					interval = 0,
+					interval_next = 350,
+					max = 1,
+					max_same = 0,
+					path = 3
+				}
+			}
 		}}
 	}}
 }
