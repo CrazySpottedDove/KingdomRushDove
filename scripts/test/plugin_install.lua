@@ -21,7 +21,7 @@ if not love then
 end
 
 local fs, update = love.filesystem, love.update
-local open = fs.openFile or fs.newFile
+local open = fs.openFile
 local selected
 
 love.window.showFileDialog = function(kind, callback, options)
@@ -300,7 +300,7 @@ local checks = coroutine.create(function()
 	assert(view._download_spinner.hidden and manual.enabled)
 	local hash_check = view._hash_check
 	view._hash_check = function(self, entry, version, hashes)
-		assert(hashes["data/large"] == love.data.encode("string", "hex", love.data.hash("sha256", payload)))
+		assert(hashes["data/large"] == love.data.encode("string", "hex", love.data.hash("string", "sha256", payload)))
 		return true, {
 			changed = {"data/1"},
 			deleted = {}

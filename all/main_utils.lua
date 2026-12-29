@@ -176,9 +176,7 @@ function mu.apply_fps(fps)
 	DRAW_FPS = tonumber(fps)
 	TICK_LENGTH = 1 / DRAW_FPS
 
-	if love.system.setTargetFrameRate then
-		love.system.setTargetFrameRate(DRAW_FPS)
-	end
+	love.system.setTargetFrameRate(DRAW_FPS)
 end
 
 function mu.apply_params(params, game_name, game_target, game_platform)
@@ -187,12 +185,11 @@ function mu.apply_params(params, game_name, game_target, game_platform)
 
 	-- 测试模式不重置窗口：conf.lua 已经把窗口建成不可见。
 	if not IS_ANDROID and not params.test then
-		love.window.setMode(params.width, params.height, {
+		love.window.updateMode(params.width, params.height, {
 			centered = false,
 			fullscreen = params.fullscreen,
 			vsync = params.vsync,
-			msaa = params.msaa,
-			highdpi = params.highdpi
+			msaa = params.msaa
 		})
 	elseif IS_ANDROID and not params.test then
 		local w, h = love.window.getDesktopDimensions()

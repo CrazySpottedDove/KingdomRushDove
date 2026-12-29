@@ -1,5 +1,5 @@
 local FS = love.filesystem
-local open = FS.openFile or FS.newFile
+local open = FS.openFile
 local zip = require("lib.zip")
 local gitignore = require("dove_modules.gitignore")
 local sync = {}
@@ -159,7 +159,7 @@ function sync.compute_hashes(dir, opts)
 					local data = FS.read(full_path)
 
 					if data then
-						local hash_data = love.data.hash("sha256", data)
+						local hash_data = love.data.hash("string", "sha256", data)
 
 						hashes[rel_path] = love.data.encode("string", "hex", hash_data)
 						sizes[rel_path] = #data

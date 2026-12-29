@@ -4990,7 +4990,7 @@ local function get_clean_page_frame()
 	G.setCanvas()
 	G.pop()
 
-	local image = G.newImage(canvas:newImageData())
+	local image = G.newImage(G.readbackTexture(canvas))
 
 	canvas:release()
 
@@ -5255,7 +5255,7 @@ local function analyze_thumb_sprite(name)
 		love.graphics.present()
 	end
 
-	local data = canvas:newImageData()
+	local data = G.readbackTexture(canvas)
 
 	canvas:release()
 
@@ -5434,7 +5434,7 @@ local function get_thumb_frame(kind)
 			love.graphics.present()
 		end
 
-		borders[state] = G.newImage(canvas:newImageData())
+		borders[state] = G.newImage(G.readbackTexture(canvas))
 
 		canvas:release()
 	end
@@ -5485,13 +5485,13 @@ function EncyclopediaView:create_thumb_cell(kind, sprite_name, pos)
 
 		-- 1) 内容：拉伸填充内框，统一 clip 到内框开口，绝不溢出
 		if info and content_quad then
-			G.stencil(function()
-				G.rectangle("fill", frame.inner_x, frame.inner_y, frame.inner_w, frame.inner_h)
-			end)
-			G.setStencilTest("greater", 0)
+			G.clear(false, true, false)
+			G.setStencilMode("draw")
+			G.rectangle("fill", frame.inner_x, frame.inner_y, frame.inner_w, frame.inner_h)
+			G.setStencilMode("test")
 			G.setColor(1, 1, 1, pa)
 			G.draw(info.image, content_quad, frame.inner_x, frame.inner_y, 0, frame.inner_w / content_w, frame.inner_h / content_h)
-			G.setStencilTest()
+			G.setStencilMode()
 		end
 
 		-- 2) 纯色边框（中心透明），alpha 跟随父级淡出

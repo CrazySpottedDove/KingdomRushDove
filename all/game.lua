@@ -1265,36 +1265,42 @@ function game:draw_dark_foreground(rox, roy, gs)
 	G.translate(rox, roy)
 	G.scale(gs, gs)
 	-- 直接在当前渲染目标（通常是屏幕）上使用 stencil，避免在 Canvas 上做 stencil 的兼容问题
-	love.graphics.stencil(function()
-		-- 绘制圆形遮罩（将这些区域从遮罩中抠出）
-		if self.store and self.store.lights then
-			for _, l in pairs(self.store.lights) do
-				local _, uy = game_gui:g2u(l.pos)
+	G.clear(false, true, false)
+	G.setStencilMode("draw")
+	-- 绘制圆形遮罩（将这些区域从遮罩中抠出）
+	if self.store and self.store.lights then
+		for _, l in pairs(self.store.lights) do
+			local _, uy = game_gui:g2u(l.pos)
 
-				love.graphics.circle("fill", l.pos.x, uy, l.radius)
-			end
+			G.circle("fill", l.pos.x, uy, l.radius)
 		end
+	end
 
-		local x, y = game_gui.window:get_mouse_position()
-		local ux, uy = game_gui.window:screen_to_view(x, y)
-		local gx = game_gui:u2g(vec_2(ux, uy))
+	local x, y = game_gui.window:get_mouse_position()
+	local ux, uy = game_gui.window:screen_to_view(x, y)
+	local gx = game_gui:u2g(vec_2(ux, uy))
 
-		love.graphics.circle("fill", gx, uy, 50)
-	end, "replace", 1)
+	G.circle("fill", gx, uy, 50)
 	-- 仅在 stencil 值为 0 的区域绘制暗色覆盖层（被抠出的圆形保持亮）
-	love.graphics.setStencilTest("equal", 0)
+	G.setStencilMode("test", 0)
 	G.setColor(0, 0, 0.2, 0.1176)
 	-- 覆盖一个足够大的矩形，注意使用相对于 push() 的坐标
 	G.rectangle("fill", -rox - 20, -roy - 20, 2000, 1100)
 	-- 恢复默认
-	love.graphics.setStencilTest()
+	G.setStencilMode()
 	G.setColor(1, 1, 1, 1)
 	G.pop()
 end
 
 -- 构建某条路径的三角形 Mesh（带每顶点 PathDistance），并缓存
 function game:_build_path_mesh(path_ids, thickness)
-	local vertex_format = {{"VertexPosition", "float", 2}, {"VertexTexCoord", "float", 2}}
+	local vertex_format = {{
+		location = 0,
+		format = "floatvec2"
+	}, {
+		location = 1,
+		format = "floatvec2"
+	}}
 	local vertices = {}
 
 	local function add_quad(p0, p1, d0, d1, t)

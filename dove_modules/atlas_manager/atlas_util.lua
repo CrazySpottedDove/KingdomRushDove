@@ -217,7 +217,7 @@ function util.load_source_preview(dds_key, dds_dir, png_dir, expected_w, expecte
 		G.draw(img, 0, 0)
 		G.setBlendMode("alpha", "alphamultiply")
 		G.setCanvas()
-		local idata = canvas:newImageData()
+		local idata = G.readbackTexture(canvas)
 		canvas:release()
 		-- BC3/DXT5 stores garbage RGB for fully transparent pixels; zero them out
 		idata:mapPixel(function(x, y, r, g, b, a)
@@ -255,7 +255,7 @@ function util.extract_frame_pixels(atlas_img, f_quad, tex_w, tex_h)
 	G.draw(atlas_img, quad, 0, 0)
 	G.setBlendMode("alpha", "alphamultiply")
 	G.setCanvas()
-	local idata = canvas:newImageData()
+	local idata = G.readbackTexture(canvas)
 	canvas:release()
 	atlas_img:setFilter(prev_min, prev_mag)
 	return idata

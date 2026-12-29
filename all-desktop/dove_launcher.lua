@@ -747,7 +747,7 @@ local function keep_scroll_list_state(list)
 
 		draw(self)
 		G.setColor(r, g, b, a)
-		G.setStencilTest()
+		G.setStencilMode()
 	end
 end
 
@@ -1894,7 +1894,7 @@ function screen:build_settings()
 		local seen = {}
 		local _, _, flags = love.window.getMode()
 
-		for _, mode in ipairs(love.window.getFullscreenModes(flags.display)) do
+		for _, mode in ipairs(love.window.getFullscreenModes(flags.displayindex)) do
 			local name = mode.width .. " × " .. mode.height
 
 			if not seen[name] then
