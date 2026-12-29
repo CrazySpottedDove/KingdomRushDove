@@ -463,7 +463,21 @@ function sound_db:queue(id, options)
 		opts = table.merge(sd, options, true)
 	end
 
-	self.request_queue[#self.request_queue + 1] = _get_req(id, opts, self.ts)
+	local queue = self.request_queue
+	local n = #queue
+	if sd.limit_to_group and not options then
+		local max = self.source_groups[sd.source_group].max_sources
+		if max > 0 and n >= max then
+			local i = n
+			while i > n - max and queue[i].id == id and queue[i].options == sd do
+				i = i - 1
+			end
+			if i == n - max then
+				return
+			end
+		end
+	end
+	queue[n + 1] = _get_req(id, opts, self.ts)
 end
 
 -- 声音终止队列，有两种请求：{id}和{gid}，分别表示停止指定声音ID和停止指定声音组的所有声音
