@@ -17,11 +17,6 @@ for i = 1, 2 do
 	s.anchor.y = 0.19
 	tt.render.sprites[i] = s
 end
-tt.render.sprites[3] = E:clone_c("sprite")
-tt.render.sprites[3].name = "taoist_stove_coin_run"
-tt.render.sprites[3].anchor.y = 0.19
-tt.render.sprites[3].offset.y = 10
-tt.render.sprites[3].z = Z_OBJECTS + 1
 tt.main_script.update = function(this, store)
 	while true do
 		while not this.ui.clicked do
@@ -29,7 +24,6 @@ tt.main_script.update = function(this, store)
 		end
 		this.ui.clicked = nil
 		this.ui.can_click = false
-		this.render.sprites[3].hidden = true
 		local ready = store.tick_ts + 60
 		U.animation_start_group(this, "shoot", nil, store.tick_ts, false, 1)
 		S:queue("stage_kr4_024_magicstove_absortion")
@@ -45,13 +39,13 @@ tt.main_script.update = function(this, store)
 				soul.destination = this.pos
 			end
 			U.y_wait_unconditional(store, 0.3)
+			SU.insert_sprite(store, "fx_kr4_024_stove_coin", this.pos)
 			S:queue("stage_kr4_024_magicstove_coins")
 		end
 		U.y_animation_wait_group(this, 1)
 		U.animation_start_group(this, "cooldown", nil, store.tick_ts, true, 1)
 		U.y_wait_unconditional(store, ready - store.tick_ts)
 		U.animation_start_group(this, "ready", nil, store.tick_ts, true, 1)
-		this.render.sprites[3].hidden = false
 		this.ui.can_click = true
 	end
 end
@@ -59,6 +53,12 @@ end
 tt = E:register_t("fx_kr4_024_stove", "fx")
 tt.render.sprites[1].name = "taoist_stove_fx_run"
 tt.render.sprites[1].z = Z_DECALS + 2
+
+tt = E:register_t("fx_kr4_024_stove_coin", "fx")
+tt.render.sprites[1].name = "taoist_stove_coin_run"
+tt.render.sprites[1].anchor.y = 0.19
+tt.render.sprites[1].offset.y = 10
+tt.render.sprites[1].z = Z_OBJECTS + 1
 
 tt = E:register_t("fx_kr4_024_soul", "decal_scripted")
 tt.render.sprites[1].name = "taoist_stove_soul_run"
