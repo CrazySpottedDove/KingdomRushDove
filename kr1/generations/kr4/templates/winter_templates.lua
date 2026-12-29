@@ -7,8 +7,11 @@ local V = require("lib.klua.vector")
 local simulation = require("simulation")
 
 local tt = E:register_t("tower_holder_kr4_winter", "tower_holder_blocked_kr4_ice")
-E:add_comps(tt, "main_script")
-tt.tower_holder.unblock_price = 200
+E:add_comps(tt, "main_script", "user_selection")
+tt.tower.type = "kr4_winter_golem"
+tt.tower_action = {
+	cost = 200
+}
 tt.tower.can_hover = true
 tt.tower.menu_offset = V.v(0, 18)
 tt.render.sprites[1].animated = true
@@ -19,10 +22,12 @@ tt.render.sprites[1].offset.y = 12
 tt.ui.click_rect = V.r(-32, 2, 64, 48)
 tt.sound_events.remove = nil
 
-local strike = E:register_t("tower_holder_kr4_winter_strike", "tower_holder_kr4_winter")
-tt.tower_holder.unblock_to = strike.template_name
-tt.main_script.remove = function(this, store)
+local fly_time = 1.3
+local fall_time = 0.65
+
+local function stop_trembling(this, store)
 	if this.trembling then
+		this.trembling = false
 		store.level.trembling = store.level.trembling - 1
 		if store.level.trembling == 0 then
 			S:stop("ice_snow_golem_tremble_loop")
@@ -30,40 +35,53 @@ tt.main_script.remove = function(this, store)
 	end
 	return true
 end
+
+tt.main_script.remove = stop_trembling
 tt.main_script.update = function(this, store)
-	while store.wave_group_number < this.wake_wave do
+	local wake_ts = math.huge
+	local sprite = this.render.sprites[1]
+	while true do
+		if this.user_selection.in_progress then
+			this.user_selection.in_progress = false
+			if store.player_gold >= this.tower_action.cost then
+				store.player_gold = store.player_gold - this.tower_action.cost
+				this.tower_action.active = true
+				break
+			end
+		end
+		if wake_ts == math.huge and store.wave_group_number >= this.wake_wave then
+			wake_ts = store.tick_ts + 10
+		end
+		if store.tick_ts >= wake_ts then
+			break
+		elseif not this.trembling and store.tick_ts >= wake_ts - 1.2 then
+			this.trembling = true
+			store.level.trembling = store.level.trembling + 1
+			if store.level.trembling == 1 then
+				S:queue("ice_snow_golem_tremble_loop")
+			end
+			sprite._orig_name = nil
+			U.animation_start_default(this, "preSpawn", nil, store.tick_ts, false)
+		end
 		coroutine.yield()
 	end
-	U.y_wait_unconditional(store, 8.8)
-	this.trembling = true
-	store.level.trembling = store.level.trembling + 1
-	if store.level.trembling == 1 then
-		S:queue("ice_snow_golem_tremble_loop")
-	end
-	this.render.sprites[1]._orig_name = nil
-	U.animation_start_default(this, "preSpawn", nil, store.tick_ts, false)
-	U.y_wait_unconditional(store, 1.2)
-	if not this.pending_removal then
-		this.ui.can_click = false
+	this.ui.can_click = false
+	this.ui.can_select = false
+	this.tower.can_hover = false
+	sprite._orig_name = nil
+	if not this.tower_action.active then
 		local golem = E:create_entity("enemy_snow_golem")
-		golem.pos = V.v(this.pos.x, this.pos.y + this.render.sprites[1].offset.y)
+		golem.pos = V.v(this.pos.x, this.pos.y + sprite.offset.y)
 		local node = P:nearest_nodes(golem.pos.x, golem.pos.y, nil, nil, true)[1]
 		local path = golem.nav_path
 		path.pi, path.spi, path.ni = node[1], node[2], node[3]
 		golem.motion.forced_waypoint = P:node_pos(path.pi, path.spi, path.ni)
 		simulation:queue_insert_entity(golem)
 		simulation:queue_remove_entity(this)
+		return
 	end
-end
-
-local fly_time = 1.3
-local fall_time = 0.65
-strike.tower_holder.unblock_price = 0
-strike.tower.hide_dust = true
-strike.tower.can_hover = false
-strike.ui.can_click = false
-strike.ui.can_select = false
-strike.main_script.update = function(this, store)
+	stop_trembling(this, store)
+	U.animation_start_default(this, "idleGolem", nil, store.tick_ts, true)
 	S:queue("ice_snow_golem_plane")
 	SU.insert_sprite(store, "decal_kr4_winter_plane", this.pos, true)
 	U.y_wait_unconditional(store, fly_time)

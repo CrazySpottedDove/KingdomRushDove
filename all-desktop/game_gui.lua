@@ -8540,6 +8540,12 @@ function TowerMenu:update(dt)
 				else
 					c:enable()
 				end
+			elseif c.item_props.action == "tw_repair" then
+				if e.repair.active or store.player_gold < e.repair.cost then
+					c:disable()
+				else
+					c:enable()
+				end
 			elseif c.item_props.action == "upgrade_power" then
 				local power = e.powers[c.item_props.action_arg]
 				local price = TU.get_power_price(e, power, store)
