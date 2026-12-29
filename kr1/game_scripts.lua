@@ -51764,6 +51764,40 @@ function scripts.enemy_glacial_wolf.update(this, store)
 	SU.y_enemy_death(store, this)
 end
 
+scripts.enemy_mogwai = {}
+
+function scripts.enemy_mogwai.update(this, store)
+	if this.template_name ~= "enemy_mogwai" then
+		S:queue("kr4_mogwai_reproduction")
+		U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
+	end
+	local function multiply()
+		return this.duplicate and this.water_zone and this.water_zone ~= this.spawn_zone and this.enemy.can_do_magic
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif multiply() then
+			U.animation_start_default(this, "multiply", nil, store.tick_ts, false)
+			if not U.y_wait(store, 0.5, function()
+				return this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic
+			end) then
+				local child = E:create_entity(this.duplicate)
+				child.spawn_zone = this.water_zone
+				child.nav_path = table.deepclone(this.nav_path)
+				child.nav_path.ni = math.max(1, child.nav_path.ni - 2)
+				simulation:queue_insert_entity(child)
+				this.duplicate = nil
+				U.y_animation_wait(this)
+			end
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, multiply, multiply)
+		end
+		coroutine.yield()
+	end
+	SU.y_enemy_death(store, this)
+end
+
 scripts.enemy_frozen_soul = {}
 
 function scripts.enemy_frozen_soul.update(this, store)

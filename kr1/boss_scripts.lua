@@ -16131,6 +16131,131 @@ function scripts.raise_apex_shard(store, source, target)
 	end
 end
 
+scripts.enemy_dragon_king = {}
+
+local function dragon_spit(this, store, dead)
+	local target = this.targets[this.next_target]
+	this.next_target = this.next_target % #this.targets + 1
+	this.next_spit = store.tick_ts + 6
+	U.animation_start_group(this, "attack", nil, store.tick_ts, false, 1)
+	if U.y_wait(store, 0.3, dead) then
+		return
+	end
+	S:queue("stage_kr4_026_dragonking_waterballspit")
+	if U.y_wait(store, 0.1, dead) then
+		return
+	end
+	local bolt = SU.insert_sprite(store, "fx_kr4_026_waterball", V.v(this.pos.x - 3, this.pos.y + 120))
+	bolt.destination = P:node_pos(target[1], 1, target[2])
+	U.y_animation_wait_default(this)
+	U.animation_start_group(this, "idle", nil, store.tick_ts, true, 1)
+end
+
+function scripts.enemy_dragon_king.intro(this, store)
+	local function speak(set, index)
+		U.animation_start_group(this, "talkLoop", nil, store.tick_ts, true, 1)
+		SU.y_show_taunt_set(store, this.taunts, set, index, V.v(130, 415), set == "BATTLE" and 3 or 2, true)
+		U.animation_start_group(this, "idle", nil, store.tick_ts, true, 1)
+	end
+	if not store.restarted then
+		signal.emit("hide-gui")
+		signal.emit("start-cinematic")
+		speak("INTRO", 1)
+		speak("INTRO", 2)
+		U.y_wait_unconditional(store, 0.75)
+		signal.emit("end-cinematic")
+		signal.emit("show-gui")
+	end
+	while store.wave_group_number == 0 do
+		coroutine.yield()
+	end
+	local taunt = store.tick_ts + math.random(40, 60)
+	while store.wave_group_number < 16 do
+		if this.water_waves[store.wave_group_number] and store.tick_ts >= this.next_spit then
+			dragon_spit(this, store)
+		elseif store.tick_ts >= taunt then
+			speak("BATTLE")
+			taunt = store.tick_ts + math.random(40, 60)
+		end
+		coroutine.yield()
+	end
+	speak("BOSSFIGHT", 1)
+	local boss = E:create_entity("enemy_dragon_king")
+	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 6, 3, 5
+	boss.pos = V.vclone(this.pos)
+	boss.targets = this.targets
+	boss.next_target = this.next_target
+	boss.next_spit = this.next_spit
+	simulation:queue_remove_entity(this)
+	simulation:queue_insert_entity(boss)
+	S:queue("MusicBossFight_kr4_026")
+	signal.emit("boss_fight_start", boss)
+end
+
+function scripts.enemy_dragon_king.update(this, store)
+	local np = this.nav_path
+	local move = store.tick_ts
+	local function dead()
+		return this.health.dead
+	end
+	while not this.health.dead do
+		if store.tick_ts >= move then
+			move = store.tick_ts + 35
+			for i = 31, 34 do
+				this.render.sprites[i].hidden = false
+			end
+			S:queue("stage_kr4_026_dragonking_movement_dive")
+			U.animation_start_group(this, "out", nil, store.tick_ts, false, 1)
+			U.animation_start_group(this, "outTail", nil, store.tick_ts, false, 2)
+			if U.y_wait(store, 1.5, dead) then
+				break
+			end
+			if np.ni >= 140 then
+				store.lives = 0
+				return
+			end
+			np.ni = math.min(140, np.ni + 25)
+			local dest = P:node_pos(np.pi, np.spi, np.ni)
+			local start = V.vclone(this.pos)
+			local ts = store.tick_ts
+			S:queue("stage_kr4_026_dragonking_movement_loop")
+			U.animation_start_group(this, "inSlide", nil, ts, true, 2)
+			while not this.health.dead and store.tick_ts - ts < 1.5 do
+				local t = (store.tick_ts - ts) / 1.5
+				this.pos.x = start.x + (dest.x - start.x) * t
+				this.pos.y = start.y + (dest.y - start.y) * t
+				coroutine.yield()
+			end
+			S:stop("stage_kr4_026_dragonking_movement_loop")
+			if this.health.dead then
+				break
+			end
+			this.pos.x, this.pos.y = dest.x, dest.y
+			S:queue("stage_kr4_026_dragonking_movement_emerge")
+			U.animation_start_group(this, "in", nil, store.tick_ts, false, 1)
+			U.animation_start_group(this, "inHead", nil, store.tick_ts, false, 2)
+			U.y_animation_wait(this, 31)
+			for i = 31, 34 do
+				this.render.sprites[i].hidden = true
+			end
+			U.animation_start_group(this, "idle", nil, store.tick_ts, true, 1)
+		elseif store.tick_ts >= this.next_spit then
+			dragon_spit(this, store, dead)
+		end
+		coroutine.yield()
+	end
+	signal.emit("boss_fight_end")
+	store.force_next_wave = true
+	for i = 31, 34 do
+		this.render.sprites[i].hidden = false
+	end
+	U.animation_start_default(this, "death", nil, store.tick_ts, false)
+	U.y_wait_unconditional(store, 3.7)
+	simulation:queue_remove_entity(this)
+	signal.emit("boss-killed", this)
+	store.level.dragon_defeated = true
+end
+
 scripts.enemy_winter_queen = {}
 
 function scripts.enemy_winter_queen.update(this, store)

@@ -310,5 +310,21 @@ return {
 	enemy_war_wagon = {
 		icon = "kr4_alert_creep_notxt_0043",
 		layout = N_ENEMY
+	},
+	enemy_mogwai = {
+		icon = "kr4_alert_creep_notxt_0056",
+		layout = N_ENEMY
+	},
+	enemy_nian = {
+		icon = "kr4_alert_creep_notxt_0057",
+		layout = N_ENEMY
+	},
+	enemy_carnival_dragon_head = {
+		icon = "kr4_alert_creep_notxt_0058",
+		layout = N_ENEMY
+	},
+	enemy_dragon_king = {
+		icon = "kr4_info_portraits_enemies_0087",
+		layout = N_ENEMY
 	}
 }

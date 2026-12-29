@@ -308,5 +308,25 @@ return {
 		template_name = "enemy_winter_queen",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0105",
 		portrait = "kr4_encyclopedia_creeps_0081"
+	},
+	{
+		template_name = "enemy_mogwai",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0079",
+		portrait = "kr4_encyclopedia_creeps_0070"
+	},
+	{
+		template_name = "enemy_nian",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0080",
+		portrait = "kr4_encyclopedia_creeps_0071"
+	},
+	{
+		template_name = "enemy_carnival_dragon_head",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0081",
+		portrait = "kr4_encyclopedia_creeps_0072"
+	},
+	{
+		template_name = "enemy_dragon_king",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0107",
+		portrait = "kr4_encyclopedia_creeps_0083"
 	}
 }
