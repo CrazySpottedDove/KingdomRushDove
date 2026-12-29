@@ -10331,7 +10331,8 @@ function scripts.enemy_screecher_bat.update(this, store)
 					end)
 
 					if targets then
-						for _, t in ipairs(targets) do
+						for i = 1, math.min(a.max_targets or #targets, #targets) do
+							local t = targets[i]
 							local m = E:create_entity(a.mod)
 
 							m.modifier.source_id = this.id
@@ -51831,6 +51832,39 @@ function scripts.enemy_frozen_soul.update(this, store)
 			end
 		else
 			SU.y_enemy_walk_until_blocked(store, this, true, revive)
+			coroutine.yield()
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_lich = {}
+
+function scripts.enemy_lich.update(this, store)
+	local np = this.nav_path
+	local ts = store.tick_ts
+	local function summon()
+		return store.tick_ts - ts >= 10 and this.enemy.can_do_magic and #this.enemy.blockers == 0 and P:nodes_to_defend_point(np.pi, np.spi, np.ni) > 40
+	end
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif summon() then
+			ts = store.tick_ts
+			U.animation_start_default(this, "special", nil, ts, false)
+			if not U.y_wait(store, 0.5, function()
+				return this.health.dead or this.unit.is_stunned or not this.enemy.can_do_magic
+			end) then
+				local e = E:create_entity("enemy_haunted_skeleton")
+				e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = np.pi, math.random(1, 3), math.max(1, np.ni - 4)
+				e.pos = P:node_pos(e.nav_path.pi, e.nav_path.spi, e.nav_path.ni)
+				e.enemy.gold = 0
+				e.render.sprites[1].name = "raise"
+				simulation:queue_insert_entity(e)
+				U.y_animation_wait(this, 1)
+			end
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, summon, nil, summon)
 			coroutine.yield()
 		end
 	end

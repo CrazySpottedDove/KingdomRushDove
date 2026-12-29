@@ -1,4 +1,45 @@
 return {
+	sounds_stage_kr4_027 = {
+		sounds = {"MusicBattlePrep_kr4_027", "MusicBattle_kr4_027", "kr4_dark_army_blazing_mage_attack_loop", "kr4_dark_army_blazing_mage_attack_loopstart", "kr4_dark_army_blazing_mage_attack_loopend", "kr4_haunted_skeleton_death", "kr4_puff_death_sound", "dwarves_sulfur_alchemist_death"}
+	},
+	sounds_stage_kr4_028 = {
+		sounds = {
+			"MusicBattlePrep_kr4_028",
+			"MusicBattle_kr4_028",
+			"kr4_dark_army_blazing_mage_attack_loop",
+			"kr4_dark_army_blazing_mage_attack_loopstart",
+			"kr4_dark_army_blazing_mage_attack_loopend",
+			"kr4_screecher_bat_attack",
+			"kr4_corrosive_soul_death",
+			"kr4_haunted_skeleton_death",
+			"kr4_puff_death_sound",
+			"stage_kr4_028_gillman_jump",
+			"stage_kr4_028_gillman_appear",
+			"stage_kr4_028_girl_drinking",
+			"dwarves_sulfur_alchemist_death",
+			"kr4_frog_erudite_shot"
+		}
+	},
+	sounds_stage_kr4_029 = {
+		sounds = {
+			"MusicBattlePrep_kr4_029",
+			"MusicBattle_kr4_029",
+			"MusicBossFight_kr4_029",
+			"kr4_dark_army_blazing_mage_attack_loop",
+			"kr4_dark_army_blazing_mage_attack_loopstart",
+			"kr4_dark_army_blazing_mage_attack_loopend",
+			"kr4_screecher_bat_attack",
+			"kr4_corrosive_soul_death",
+			"kr4_haunted_skeleton_death",
+			"kr4_puff_death_sound",
+			"stage_kr4_029_ghostsummon_part1",
+			"stage_kr4_029_ghostsummon_part2",
+			"stage_kr4_029_blackburn_armourpieces",
+			"stage_kr4_029_blackburn_achievement",
+			"dwarves_sulfur_alchemist_death",
+			"kr4_frog_erudite_shot"
+		}
+	},
 	sounds_stage_kr4_024 = {
 		sounds = {
 			"MusicBattlePrep_kr4_024",

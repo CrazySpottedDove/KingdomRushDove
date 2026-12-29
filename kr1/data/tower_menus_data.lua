@@ -73,6 +73,19 @@ return {
 		tt_title = _("SPECIAL_REPAIR_HOLDER_UNDERGROUND_NAME"),
 		tt_desc = _("SPECIAL_REPAIR_HOLDER_UNDERGROUND_DESCRIPTION")
 	})}},
+	kr4_roots_holder = {{M(tpl.unblock, {
+		image = "main_icons_0037",
+		action_arg = "tower_holder_kr4_wasteland",
+		tt_title = _("HOLDER_ROOTS_LANDS_BLOCKED_NAME"),
+		tt_desc = _("HOLDER_ROOTS_LANDS_BLOCKED_DESC")
+	})}},
+	kr4_roots = {{M(tpl.buy_attack, {
+		action = "tw_custom_close",
+		action_arg = "",
+		image = "main_icons_0037",
+		tt_title = _("TOOLTIP_TOWER_ROOTS_HALLOWEEN_PAY_TITLE"),
+		tt_desc = _("TOOLTIP_TOWER_ROOTS_HALLOWEEN_PAY_DESCRIPTION")
+	})}},
 	stage_204_crane = {{M(tpl.buy_attack, {
 		check = "main_icons_0019",
 		action = "tw_repair",

@@ -328,5 +328,45 @@ return {
 		template_name = "enemy_dragon_king",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0107",
 		portrait = "kr4_encyclopedia_creeps_0083"
+	},
+	{
+		template_name = "enemy_kr4_ghost",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0072",
+		portrait = "kr4_encyclopedia_creeps_0063"
+	},
+	{
+		template_name = "enemy_haunted_skeleton",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0073",
+		portrait = "kr4_encyclopedia_creeps_0064"
+	},
+	{
+		template_name = "enemy_werewolf_db",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0074",
+		portrait = "kr4_encyclopedia_creeps_0065"
+	},
+	{
+		template_name = "enemy_bone_carrier",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0075",
+		portrait = "kr4_encyclopedia_creeps_0066"
+	},
+	{
+		template_name = "enemy_corrosive_soul",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0076",
+		portrait = "kr4_encyclopedia_creeps_0067"
+	},
+	{
+		template_name = "enemy_kr4_screecher_bat",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0077",
+		portrait = "kr4_encyclopedia_creeps_0068"
+	},
+	{
+		template_name = "enemy_lich",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0078",
+		portrait = "kr4_encyclopedia_creeps_0069"
+	},
+	{
+		template_name = "enemy_lord_of_afterlife",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0108",
+		portrait = "kr4_encyclopedia_creeps_0084"
 	}
 }

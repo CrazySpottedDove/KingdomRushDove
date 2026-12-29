@@ -326,5 +326,37 @@ return {
 	enemy_dragon_king = {
 		icon = "kr4_info_portraits_enemies_0087",
 		layout = N_ENEMY
+	},
+	enemy_kr4_ghost = {
+		icon = "kr4_info_portraits_enemies_0080",
+		layout = N_ENEMY
+	},
+	enemy_haunted_skeleton = {
+		icon = "kr4_info_portraits_enemies_0081",
+		layout = N_ENEMY
+	},
+	enemy_werewolf_db = {
+		icon = "kr4_info_portraits_enemies_0084",
+		layout = N_ENEMY
+	},
+	enemy_bone_carrier = {
+		icon = "kr4_info_portraits_enemies_0079",
+		layout = N_ENEMY
+	},
+	enemy_corrosive_soul = {
+		icon = "kr4_info_portraits_enemies_0078",
+		layout = N_ENEMY
+	},
+	enemy_kr4_screecher_bat = {
+		icon = "kr4_info_portraits_enemies_0083",
+		layout = N_ENEMY
+	},
+	enemy_lich = {
+		icon = "kr4_info_portraits_enemies_0082",
+		layout = N_ENEMY
+	},
+	enemy_lord_of_afterlife = {
+		icon = "kr4_info_portraits_enemies_0086",
+		layout = N_ENEMY
 	}
 }

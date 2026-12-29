@@ -1,4 +1,578 @@
 return {
+	kr4_bone_carrier_attack = {
+		from = 129,
+		prefix = "kr4_bone_carrier",
+		to = 160
+	},
+	kr4_bone_carrier_death = {
+		from = 161,
+		prefix = "kr4_bone_carrier",
+		to = 230
+	},
+	kr4_bone_carrier_idle = {
+		from = 1,
+		prefix = "kr4_bone_carrier",
+		to = 30
+	},
+	kr4_bone_carrier_modifier_init = {
+		from = 1,
+		prefix = "kr4_bone_carrier_modifier",
+		to = 9
+	},
+	kr4_bone_carrier_modifier_loop = {
+		from = 10,
+		prefix = "kr4_bone_carrier_modifier",
+		to = 10
+	},
+	kr4_bone_carrier_walk = {
+		from = 31,
+		prefix = "kr4_bone_carrier",
+		to = 60
+	},
+	kr4_bone_carrier_walkDown = {
+		from = 61,
+		prefix = "kr4_bone_carrier",
+		to = 94
+	},
+	kr4_bone_carrier_walkUp = {
+		from = 95,
+		prefix = "kr4_bone_carrier",
+		to = 128
+	},
+	kr4_corrosive_soul_attack = {
+		from = 56,
+		prefix = "kr4_corrosive_soul",
+		to = 84
+	},
+	kr4_corrosive_soul_death = {
+		from = 85,
+		prefix = "kr4_corrosive_soul",
+		to = 119
+	},
+	kr4_corrosive_soul_fx_run = {
+		from = 1,
+		prefix = "kr4_corrosive_soul_fx",
+		to = 14
+	},
+	kr4_corrosive_soul_idle = {
+		from = 1,
+		prefix = "kr4_corrosive_soul",
+		to = 1
+	},
+	kr4_corrosive_soul_walk = {
+		from = 2,
+		prefix = "kr4_corrosive_soul",
+		to = 19
+	},
+	kr4_corrosive_soul_walkDown = {
+		from = 20,
+		prefix = "kr4_corrosive_soul",
+		to = 37
+	},
+	kr4_corrosive_soul_walkUp = {
+		from = 38,
+		prefix = "kr4_corrosive_soul",
+		to = 55
+	},
+	kr4_ghost_death = {
+		from = 91,
+		prefix = "kr4_ghost",
+		to = 118
+	},
+	kr4_ghost_idle = {
+		from = 1,
+		prefix = "kr4_ghost",
+		to = 1
+	},
+	kr4_ghost_walk = {
+		from = 1,
+		prefix = "kr4_ghost",
+		to = 30
+	},
+	kr4_ghost_walkDown = {
+		from = 61,
+		prefix = "kr4_ghost",
+		to = 90
+	},
+	kr4_ghost_walkUp = {
+		from = 31,
+		prefix = "kr4_ghost",
+		to = 60
+	},
+	kr4_haunted_skeleton_attack = {
+		from = 87,
+		prefix = "kr4_haunted_skeleton",
+		to = 108
+	},
+	kr4_haunted_skeleton_death = {
+		from = 109,
+		prefix = "kr4_haunted_skeleton",
+		to = 131
+	},
+	kr4_haunted_skeleton_idle = {
+		from = 1,
+		prefix = "kr4_haunted_skeleton",
+		to = 14
+	},
+	kr4_haunted_skeleton_modifier_damage_fx_run = {
+		from = 1,
+		prefix = "kr4_haunted_skeleton_modifier_damage_fx",
+		to = 24
+	},
+	kr4_haunted_skeleton_raise = {
+		from = 132,
+		prefix = "kr4_haunted_skeleton",
+		to = 157
+	},
+	kr4_haunted_skeleton_walk = {
+		from = 15,
+		prefix = "kr4_haunted_skeleton",
+		to = 38
+	},
+	kr4_haunted_skeleton_walkDown = {
+		from = 39,
+		prefix = "kr4_haunted_skeleton",
+		to = 62
+	},
+	kr4_haunted_skeleton_walkUp = {
+		from = 63,
+		prefix = "kr4_haunted_skeleton",
+		to = 86
+	},
+	kr4_lich_attack = {
+		from = 76,
+		prefix = "kr4_lich",
+		to = 103
+	},
+	kr4_lich_death = {
+		from = 178,
+		prefix = "kr4_lich",
+		to = 214
+	},
+	kr4_lich_idle = {
+		from = 1,
+		prefix = "kr4_lich",
+		to = 1
+	},
+	kr4_lich_ray_hit_fx_run = {
+		from = 1,
+		prefix = "kr4_lich_ray_hit_fx",
+		to = 6
+	},
+	kr4_lich_ray_travel = {
+		from = 1,
+		prefix = "kr4_lich_ray",
+		to = 14
+	},
+	kr4_lich_shoot = {
+		from = 104,
+		prefix = "kr4_lich",
+		to = 139
+	},
+	kr4_lich_special = {
+		from = 140,
+		prefix = "kr4_lich",
+		to = 177
+	},
+	kr4_lich_walk = {
+		from = 1,
+		prefix = "kr4_lich",
+		to = 24
+	},
+	kr4_lich_walkDown = {
+		from = 25,
+		prefix = "kr4_lich",
+		to = 50
+	},
+	kr4_lich_walkUp = {
+		from = 51,
+		prefix = "kr4_lich",
+		to = 75
+	},
+	kr4_screecher_bat_attack = {
+		from = 43,
+		prefix = "kr4_screecher_bat",
+		to = 71
+	},
+	kr4_screecher_bat_death = {
+		from = 72,
+		prefix = "kr4_screecher_bat",
+		to = 96
+	},
+	kr4_screecher_bat_idle = {
+		from = 1,
+		prefix = "kr4_screecher_bat",
+		to = 1
+	},
+	kr4_screecher_bat_stun_modifier_loop = {
+		from = 1,
+		prefix = "kr4_screecher_bat_stun_modifier",
+		to = 15
+	},
+	kr4_screecher_bat_walk = {
+		from = 1,
+		prefix = "kr4_screecher_bat",
+		to = 14
+	},
+	kr4_screecher_bat_walkDown = {
+		from = 15,
+		prefix = "kr4_screecher_bat",
+		to = 28
+	},
+	kr4_screecher_bat_walkUp = {
+		from = 29,
+		prefix = "kr4_screecher_bat",
+		to = 42
+	},
+	kr4_werewolf_attack = {
+		from = 49,
+		prefix = "kr4_werewolf",
+		to = 72
+	},
+	kr4_werewolf_death = {
+		from = 73,
+		prefix = "kr4_werewolf",
+		to = 94
+	},
+	kr4_werewolf_idle = {
+		from = 1,
+		prefix = "kr4_werewolf",
+		to = 1
+	},
+	kr4_werewolf_walk = {
+		from = 2,
+		prefix = "kr4_werewolf",
+		to = 16
+	},
+	kr4_werewolf_walkDown = {
+		from = 33,
+		prefix = "kr4_werewolf",
+		to = 48
+	},
+	kr4_werewolf_walkUp = {
+		from = 17,
+		prefix = "kr4_werewolf",
+		to = 32
+	},
+	lord_head_1_flash = {
+		from = 25,
+		prefix = "lord_head_1",
+		to = 48
+	},
+	lord_head_1_fx_run = {
+		from = 1,
+		prefix = "lord_head_1_fx",
+		to = 48
+	},
+	lord_head_1_run = {
+		from = 1,
+		prefix = "lord_head_1",
+		to = 24
+	},
+	lord_head_2_flash = {
+		from = 25,
+		prefix = "lord_head_2",
+		to = 48
+	},
+	lord_head_2_fx_run = {
+		from = 1,
+		prefix = "lord_head_2_fx",
+		to = 48
+	},
+	lord_head_2_run = {
+		from = 1,
+		prefix = "lord_head_2",
+		to = 24
+	},
+	lord_of_afterlife_1_death = {
+		from = 112,
+		prefix = "lord_of_afterlife_1",
+		to = 163
+	},
+	lord_of_afterlife_1_idle = {
+		from = 94,
+		prefix = "lord_of_afterlife_1",
+		to = 94
+	},
+	lord_of_afterlife_1_spawn = {
+		from = 1,
+		prefix = "lord_of_afterlife_1",
+		to = 93
+	},
+	lord_of_afterlife_1_walk = {
+		from = 94,
+		prefix = "lord_of_afterlife_1",
+		to = 111
+	},
+	lord_of_afterlife_2_death = {
+		from = 112,
+		prefix = "lord_of_afterlife_2",
+		to = 163
+	},
+	lord_of_afterlife_2_idle = {
+		from = 94,
+		prefix = "lord_of_afterlife_2",
+		to = 94
+	},
+	lord_of_afterlife_2_spawn = {
+		from = 1,
+		prefix = "lord_of_afterlife_2",
+		to = 93
+	},
+	lord_of_afterlife_2_walk = {
+		from = 94,
+		prefix = "lord_of_afterlife_2",
+		to = 111
+	},
+	lord_of_afterlife_effect_2_run = {
+		from = 1,
+		prefix = "lord_of_afterlife_effect_2",
+		to = 23
+	},
+	lord_of_afterlife_effect_run = {
+		from = 1,
+		prefix = "lord_of_afterlife_effect",
+		to = 23
+	},
+	roots_cloud_tower_run = {
+		from = 1,
+		prefix = "roots_cloud_tower",
+		to = 42
+	},
+	roots_fog_tower_run = {
+		from = 1,
+		prefix = "roots_fog_tower",
+		to = 32
+	},
+	roots_holder_back_idle = {
+		from = 1,
+		prefix = "roots_holder_back",
+		to = 1
+	},
+	roots_holder_back_in = {
+		from = 2,
+		prefix = "roots_holder_back",
+		to = 26
+	},
+	roots_holder_back_out = {
+		from = 27,
+		prefix = "roots_holder_back",
+		to = 49
+	},
+	roots_holder_front_idle = {
+		from = 1,
+		prefix = "roots_holder_front",
+		to = 24
+	},
+	roots_holder_front_in = {
+		from = 25,
+		prefix = "roots_holder_front",
+		to = 49
+	},
+	roots_holder_front_out = {
+		from = 50,
+		prefix = "roots_holder_front",
+		to = 72
+	},
+	roots_tower_back_idle = {
+		from = 1,
+		prefix = "roots_tower_back",
+		to = 1
+	},
+	roots_tower_back_in = {
+		from = 2,
+		prefix = "roots_tower_back",
+		to = 26
+	},
+	roots_tower_back_out = {
+		from = 27,
+		prefix = "roots_tower_back",
+		to = 49
+	},
+	roots_tower_front_idle = {
+		from = 1,
+		prefix = "roots_tower_front",
+		to = 1
+	},
+	roots_tower_front_in = {
+		from = 2,
+		prefix = "roots_tower_front",
+		to = 26
+	},
+	roots_tower_front_out = {
+		from = 27,
+		prefix = "roots_tower_front",
+		to = 48
+	},
+	stage_26_paper_run = {
+		from = 1,
+		prefix = "stage_26_paper",
+		to = 36
+	},
+	stage_26_slender_man_appear = {
+		from = 1,
+		prefix = "stage_26_slender_man",
+		to = 16
+	},
+	stage_26_slender_man_dissapear = {
+		from = 106,
+		prefix = "stage_26_slender_man",
+		to = 121
+	},
+	stage_26_slender_man_goOut = {
+		from = 61,
+		prefix = "stage_26_slender_man",
+		to = 91
+	},
+	stage_26_slender_man_hide = {
+		from = 42,
+		prefix = "stage_26_slender_man",
+		to = 60
+	},
+	stage_26_slender_man_loop = {
+		from = 17,
+		prefix = "stage_26_slender_man",
+		to = 42
+	},
+	stage_26_slender_man_loopOut = {
+		from = 92,
+		prefix = "stage_26_slender_man",
+		to = 106
+	},
+	stage_27_gill_man_all_layerX_attack = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 159,
+		to = 203
+	},
+	stage_27_gill_man_all_layerX_back = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 50,
+		to = 67
+	},
+	stage_27_gill_man_all_layerX_drink = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 19,
+		to = 49
+	},
+	stage_27_gill_man_all_layerX_hide = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 152,
+		to = 157
+	},
+	stage_27_gill_man_all_layerX_hold = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 158,
+		to = 158
+	},
+	stage_27_gill_man_all_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 1,
+		to = 2
+	},
+	stage_27_gill_man_all_layerX_loop = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 134,
+		to = 151
+	},
+	stage_27_gill_man_all_layerX_prep = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 3,
+		to = 18
+	},
+	stage_27_gill_man_all_layerX_sale = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "stage_27_gill_man_all_layer%i",
+		from = 68,
+		to = 133
+	},
+	stage_27_ripple_run = {
+		from = 1,
+		prefix = "stage_27_ripple",
+		to = 30
+	},
+	stage_28_eyes_init = {
+		from = 1,
+		prefix = "stage_28_eyes",
+		to = 24
+	},
+	stage_28_eyes_loop = {
+		from = 25,
+		prefix = "stage_28_eyes",
+		to = 50
+	},
+	stage_28_modifier_tower_loop = {
+		from = 1,
+		prefix = "stage_28_modifier_tower",
+		to = 52
+	},
+	swamp_bubble_run = {
+		from = 1,
+		prefix = "Stage_26_swamp_bubble",
+		to = 33
+	},
+	veznan_crystal_hit_end_run = {
+		from = 1,
+		prefix = "veznan_crystal_hit_end",
+		to = 8
+	},
+	veznan_crystal_hit_start_run = {
+		from = 1,
+		prefix = "veznan_crystal_hit_start",
+		to = 8
+	},
+	veznan_crystal_layerX_cooldown = {
+		layer_from = 1,
+		layer_to = 11,
+		layer_prefix = "veznan_crystal_layer%i",
+		from = 2,
+		to = 61
+	},
+	veznan_crystal_layerX_ready = {
+		layer_from = 1,
+		layer_to = 11,
+		layer_prefix = "veznan_crystal_layer%i",
+		from = 1,
+		to = 1
+	},
+	veznan_crystal_layerX_shoot = {
+		layer_from = 1,
+		layer_to = 11,
+		layer_prefix = "veznan_crystal_layer%i",
+		from = 62,
+		to = 65
+	},
+	veznan_crystal_ray_in = {
+		from = 1,
+		prefix = "veznan_crystal_ray",
+		to = 3
+	},
+	veznan_crystal_ray_out = {
+		from = 11,
+		prefix = "veznan_crystal_ray",
+		to = 19
+	},
+	veznan_crystal_ray_travel = {
+		from = 4,
+		prefix = "veznan_crystal_ray",
+		to = 10
+	},
 	Stage_25_reflejos_agua_run = {
 		from = 1,
 		prefix = "Stage_25_reflejos_agua",

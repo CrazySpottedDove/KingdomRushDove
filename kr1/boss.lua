@@ -5643,6 +5643,43 @@ tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 tt.teleports = {{92, 3, 97}, {117, 2, 122}}
 
+for i, name in ipairs({"enemy_lord_of_afterlife", "enemy_lord_of_afterlife_2"}) do
+	tt = RT(name, "boss")
+	tt.enemy.gold = 0
+	tt.enemy.lives_cost = 999
+	tt.health.hp_max = 3000
+	tt.health.armor = i == 1 and 1 or 0
+	tt.health.magic_armor = i == 2 and 1 or 0
+	tt.health.immune_to = i == 1 and DAMAGE_PHYSICAL_GROUP or DAMAGE_MAGICAL_GROUP
+	tt.health_bar.offset = v(0, 60)
+	tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+	tt.info.i18n_key = "ENEMY_LORD_OF_AFTERLIFE"
+	tt.info.portrait = i == 1 and "kr4_info_portraits_enemies_0085" or "kr4_info_portraits_enemies_0086"
+	tt.main_script.insert = scripts.enemy_basic.insert
+	tt.main_script.update = scripts.enemy_lord_of_afterlife.update
+	tt.motion.max_speed = 8
+	tt.render.sprites[1].prefix = "lord_of_afterlife_" .. i
+	tt.render.sprites[1].name = "spawn"
+	tt.render.sprites[1].angles = {
+		walk = {"walk"}
+	}
+	tt.render.sprites[1].anchor = v(0.5, 0.133)
+	tt.render.sprites[2] = CC("sprite")
+	tt.render.sprites[2].animated = false
+	tt.render.sprites[2].name = "lord_of_afterlife_" .. i .. "_shadow"
+	tt.render.sprites[2].anchor = v(0.5, 0.133)
+	tt.render.sprites[2].z = Z_DECALS + 1
+	tt.ui.click_rect = r(-26, 0, 52, 65)
+	tt.unit.blood_color = BLOOD_NONE
+	tt.unit.can_explode = false
+	tt.unit.can_disintegrate = false
+	tt.unit.hit_offset = v(0, 32)
+	tt.unit.mod_offset = v(0, 32)
+	tt.unit.head_offset = v(0, 60)
+	tt.unit.size = UNIT_SIZE_LARGE
+	tt.vis.bans = bor(F_BLOCK, F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
+end
+
 tt = RT("enemy_dragon_king", "boss")
 tt.enemy.gold = 0
 tt.enemy.lives_cost = 999

@@ -1,4 +1,137 @@
 return {
+	kr4_dark_army_blazing_mage_attack_loop = {
+		files = {"kr4_dark_army_blazing_mage_attack_loop.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_dark_army_blazing_mage_attack_loopstart = {
+		files = {"kr4_dark_army_blazing_mage_attack_loopstart.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_dark_army_blazing_mage_attack_loopend = {
+		files = {"kr4_dark_army_blazing_mage_attack_loopend.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_screecher_bat_attack = {
+		files = {"kro_sfx_bitteringrancor_screecher-scream[op5].ogg"},
+		gain = 0.4,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_corrosive_soul_death = {
+		files = {"Sound_EnemyRocketeer.ogg"},
+		gain = 0.6,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_haunted_skeleton_death = {
+		files = {"Sound_EnemySkeletonBreak2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_puff_death_sound = {
+		files = {"kr4_puff_death.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_028_gillman_jump = {
+		files = {"kr4_level27_gillman_jump.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_028_gillman_appear = {
+		files = {"kr4_level27_gillman_appear.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_028_girl_drinking = {
+		files = {"kr4_level27_girl_drinking.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_029_ghostsummon_part1 = {
+		files = {"kr4_level28_ghostsummon_part1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_029_ghostsummon_part2 = {
+		files = {"kr4_level28_ghostsummon_part2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_029_blackburn_armourpieces = {
+		files = {"kr4_level28_blackburn_armourpieces.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage_kr4_029_blackburn_achievement = {
+		files = {"kr4_level28_blackburn_achievement.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_027 = {
+		files = {"Tutorial_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_027 = {
+		files = {"Tutorial_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_028 = {
+		files = {"Tutorial_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_028 = {
+		files = {"Tutorial_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_029 = {
+		files = {"Tutorial_Exploracion.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_029 = {
+		files = {"Tutorial_Guerra.ogg"},
+		gain = 0.15,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_029 = {
+		files = {"Enanos_Boss_Fight.ogg"},
+		gain = 0.2,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	stage_kr4_024_magicstove_absortion = {
 		files = {"kr4_level23_magicstove_absortion.ogg"},
 		gain = 1,
