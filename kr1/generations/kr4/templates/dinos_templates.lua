@@ -6,7 +6,15 @@ local U = require("utils")
 local V = require("lib.klua.vector")
 local simulation = require("simulation")
 
-local tt = E:register_t("controller_kr4_dinos_ambience")
+local tt = E:get_template("enemy_warhammer_guard")
+tt.motion.max_speed = 33
+tt.melee.attacks[1].hit_time = 0.33
+
+tt = E:get_template("bullet_tinbeard_gunman")
+tt.bullet.damage_min = 10
+tt.bullet.damage_max = 16
+
+tt = E:register_t("controller_kr4_dinos_ambience")
 E:add_comps(tt, "main_script")
 tt.main_script.update = function(this, store)
 	while true do

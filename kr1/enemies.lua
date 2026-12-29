@@ -16609,6 +16609,7 @@ tt.heal_range = 150
 tt.heal_hp_threshold = 0.75
 
 tt = RT("bullet_sulfur_alchemist", "arrow")
+tt.sound_events.insert = "stage_kr4_010_weapon_release"
 tt.bullet.damage_min = 16
 tt.bullet.damage_max = 24
 tt.bullet.damage_type = DAMAGE_PHYSICAL
@@ -16630,10 +16631,14 @@ tt.bullet.miss_fx = "fx_sulfur_alchemist_heal_hit"
 tt.render.sprites[1].name = "sulfur_alchemist_projectile_heal"
 
 tt = RT("fx_sulfur_alchemist_poison_hit", "fx")
+AC(tt, "sound_events")
+tt.sound_events.insert = "dwarves_sulfur_alchemist_hit"
 tt.render.sprites[1].name = "sulfur_alchemist_projectile_hit_run"
 tt.render.sprites[1].z = Z_EFFECTS
 
 tt = RT("fx_sulfur_alchemist_heal_hit", "fx")
+AC(tt, "sound_events")
+tt.sound_events.insert = "dwarves_sulfur_alchemist_acid"
 tt.render.sprites[1].name = "sulfur_alchemist_projectile_heal_hit_run"
 tt.render.sprites[1].z = Z_EFFECTS
 
@@ -17235,6 +17240,9 @@ tt.render.sprites[2].name = "frost_giant_shadow"
 tt.render.sprites[2].anchor = v(0.5, 0.21)
 tt.render.sprites[2].z = Z_DECALS + 1
 tt.sound_events.death = "barbarians_frost_giant_death"
+tt.sound_events.death_args = {
+	delay = 0.2
+}
 tt.ui.click_rect = r(-35, 0, 70, 64)
 tt.unit.hit_offset = v(0, 26)
 tt.unit.mod_offset = v(0, 28)
@@ -17386,12 +17394,24 @@ tt = winter_enemy("snow_golem", 2500, 13, 25, 2, 47, 0.25, 72, v(0, 17), v(0, 17
 tt.health.armor = 0.2
 tt.render.sprites[1].name = "raise"
 tt.sound_events.raise = "ice_snow_golem_awake"
+tt.melee.attacks[1].sound = "barbarians_frost_giant_attack"
+tt.melee.attacks[1].hit_fx = "fx_frost_giant_hit"
+tt.melee.attacks[1].hit_fx_offset = v(55, 5)
 
 tt = winter_enemy("frozen_heart", 1000, 13, 0, 2, 44, 0.275, 69, v(0, 18), v(0, 19), v(0, 43), 35, 45, 1, 0.5)
 AC(tt, "death_spawns")
 tt.death_spawns.name = "enemy_frozen_soul"
 tt.death_spawns.delay = 1
 tt.sound_events.death = "ice_frozen_heart_death"
+tt.sound_events.death_args = {
+	delay = 0.6
+}
+tt.melee.attacks[1].hit_fx = "fx_kr4_frozen_heart_hit"
+tt.melee.attacks[1].hit_fx_offset = v(33, 0)
+
+tt = RT("fx_kr4_frozen_heart_hit", "fx")
+tt.render.sprites[1].name = "frozen_heart_fx_run"
+tt.render.sprites[1].z = Z_DECALS + 1
 
 tt = winter_enemy("frozen_soul", 180, 18, 90, 1, 37, 0.222, 70, v(0, 19), v(0, 11), v(0, 38))
 tt.motion.invulnerable = true
@@ -17419,6 +17439,8 @@ tt = winter_enemy("winter_lord", 900, 30, 100, 1, 43, 0.15, 73, v(0, 18), v(0, 2
 tt.health.armor = 0.85
 tt.main_script.update = scripts.enemy_winter_lord.update
 tt.melee.attacks[1].mod = "mod_kr4_winter_lord"
+tt.melee.attacks[1].hit_fx = "fx_kr4_winter_lord_hit"
+tt.melee.attacks[1].hit_fx_offset = v(36, 20)
 tt.swap_interval = 15
 for i = 1, 6 do
 	local s = CC("sprite")
@@ -17429,6 +17451,10 @@ for i = 1, 6 do
 	s.z = Z_OBJECTS + 1
 	tt.render.sprites[i + 2] = s
 end
+
+tt = RT("fx_kr4_winter_lord_hit", "fx")
+tt.render.sprites[1].name = "winter_lord_hit_run"
+tt.render.sprites[1].z = Z_EFFECTS
 
 tt = RT("mod_kr4_winter_lord", "modifier")
 AC(tt, "render", "dps")
@@ -17524,7 +17550,7 @@ tt.health.armor = 0.8
 tt.death_heal = 200
 tt.unit.size = UNIT_SIZE_LARGE
 
-tt = halloween_enemy("werewolf_db", "werewolf", 560, 50, 35, 1, 34, 0.171, 84, v(0, 14), v(0, 17), v(0, 32), "DeathHuman", 40, 60, 1, 0.466)
+tt = halloween_enemy("werewolf_db", "werewolf", 560, 50, 35, 1, 34, 0.171, 84, v(0, 14), v(0, 17), v(0, 32), "common_enemie_dead", 40, 60, 1, 0.466)
 AC(tt, "regen")
 tt.health.magic_armor = 0.25
 tt.regen.cooldown = 1
@@ -18033,6 +18059,10 @@ tt.timed_attacks.list[1].max_range = 90
 tt.timed_attacks.list[1].max_targets = 3
 tt.timed_attacks.list[1].heal_factor = 0.15
 tt.timed_attacks.list[1].fx = "fx_devoted_priest_heal"
+tt.timed_attacks.list[1].sound = "enemy_healing_sound"
+tt.timed_attacks.list[1].sound_args = {
+	delay = 0.25
+}
 tt.ui.click_rect = r(-22, 0, 44, 30)
 tt.unit.hit_offset = v(0, 12)
 tt.unit.mod_offset = v(0, 13)
@@ -18335,12 +18365,12 @@ tt.timed_attacks.list[1].animation = "special"
 tt.timed_attacks.list[1].cast_time = 0.5
 tt.timed_attacks.list[1].cooldown = 20
 tt.timed_attacks.list[1].sound = "linirea_high_sorcerer_sheepspell"
-tt.timed_attacks.list[1].entity = "enemy_high_sorcerer_sheep_fast"
+tt.timed_attacks.list[1].ray = "ray_kr4_high_sorcerer"
+tt.timed_attacks.list[1].shoot_offset = v(0, 66)
 tt.timed_attacks.list[1].max_range = 150
 tt.timed_attacks.list[1].nodes_limit = 50
 tt.timed_attacks.list[1].vis_flags = F_POLYMORPH
 tt.timed_attacks.list[1].vis_bans = bor(F_HERO, F_FLYING)
-tt.timed_attacks.list[1].damage_type = bor(DAMAGE_TRUE, DAMAGE_INSTAKILL, DAMAGE_NO_SPAWNS, DAMAGE_NO_DODGE)
 tt.ui.click_rect = r(-34, 0, 68, 69)
 tt.unit.hit_offset = v(0, 28)
 tt.unit.mod_offset = v(0, 31)
@@ -18520,6 +18550,28 @@ tt.ui.click_rect = r(-22, 0, 44, 26)
 tt.unit.hit_offset = v(0, 10)
 tt.unit.mod_offset = v(0, 11)
 tt.unit.head_offset = v(0, 26)
+
+tt = RT("ray_kr4_high_sorcerer", "bullet")
+tt.image_width = 276 * 32 / 45
+tt.track_target = true
+tt.main_script.update = scripts.ray_simple.update
+tt.render.sprites[1].name = "high_sorcerer_ray_travel"
+tt.render.sprites[1].anchor = v(0, 0.5)
+tt.render.sprites[1].loop = false
+tt.bullet.hit_time = 0.3
+tt.bullet.damage_type = DAMAGE_NONE
+tt.bullet.mod = "mod_kr4_high_sorcerer"
+
+tt = RT("mod_kr4_high_sorcerer", "modifier")
+tt.main_script.insert = scripts.enemy_linirea_caster.polymorph
+tt.damage_type = bor(DAMAGE_TRUE, DAMAGE_INSTAKILL, DAMAGE_NO_SPAWNS, DAMAGE_NO_DODGE)
+tt.entity = "enemy_high_sorcerer_sheep_fast"
+
+tt = RT("fx_kr4_high_sorcerer_smoke", "fx")
+tt.render.sprites[1].name = "high_sorcerer_smoke_run"
+tt.render.sprites[1].anchor.y = 0.22
+tt.render.sprites[1].sort_y_offset = 2
+tt.render.sprites[1].z = Z_OBJECTS
 
 tt = RT("enemy_high_sorcerer_sheep_fast", "enemy")
 tt.enemy.gold = 0
@@ -20056,6 +20108,7 @@ tt.render.sprites[1].z = Z_OBJECTS + 1
 tt.main_script.update = scripts.enemy_anurian.shield
 
 tt = kr4_branch_enemy("legionnaire", 280, 36, 7, 1, 30, 0.2, 93, v(0, 10), v(0, 12), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_legionnaire"
 tt.render.sprites[2].name = "kr4_hh_hammerhold_soldier_shadow"
 AC(tt, "melee")
@@ -20065,6 +20118,7 @@ tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].hit_time = 0.3
 
 tt = kr4_branch_enemy("legion_archer", 140, 39, 12, 1, 30, 0.2, 94, v(0, 12), v(0, 11), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_legion_archer"
 tt.render.sprites[2].name = "kr4_hh_legion_archer_shadow"
 tt.main_script.insert = scripts.enemy_basic_with_random_range.insert
@@ -20090,7 +20144,7 @@ tt.render.sprites[2].name = "kr4_hh_camel_rider_shadow"
 AC(tt, "death_spawns")
 tt.death_spawns.name = "enemy_legionnaire"
 tt.death_spawns.delay = 0.37
-tt.sound_events.death = "kr4_enemies_sandstorm_camel_rider_death_1"
+tt.sound_events.death = "group_sandstorm_camel_rider_death"
 AC(tt, "melee")
 tt.melee.attacks[1].damage_min = 35
 tt.melee.attacks[1].damage_max = 50
@@ -20098,6 +20152,7 @@ tt.melee.attacks[1].cooldown = 1.3
 tt.melee.attacks[1].hit_time = 0.5
 
 tt = kr4_branch_enemy("legion_nomad", 270, 60, 5, 1, 30, 0.19, 97, v(0, 15), v(0, 11), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_nomad"
 tt.render.sprites[1].angles.throw = {"throwRight", "throwUp", "throwDown"}
 tt.render.sprites[2].name = "kr4_hh_nomad_shadow"
@@ -20144,6 +20199,7 @@ tt.ranged.attacks[1].min_range = 50
 tt.ranged.attacks[1].max_range = 120
 
 tt = kr4_branch_enemy("falconeer", 360, 36, 30, 1, 42, 0.2, 98, v(0, 17), v(0, 14), v(0, 36))
+tt.sound_events.death = "common_enemie_dead"
 tt.health.armor = 0.4
 tt.render.sprites[1].prefix = "kr4_hh_falconeer"
 tt.render.sprites[2].name = "kr4_hh_falconeer_shadow"
@@ -20186,6 +20242,7 @@ tt.ranged.attacks[1].min_range = 45
 tt.ranged.attacks[1].max_range = 175
 
 tt = kr4_branch_enemy("assassin", 500, 50, 35, 1, 34, 0.08, 103, v(0, 15), v(0, 12), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_assasin"
 tt.render.sprites[2].name = "kr4_hh_assasin_shadow"
 AC(tt, "dodge")
@@ -20281,6 +20338,7 @@ tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].hit_time = 0.3
 
 tt = kr4_branch_enemy("hammerhold_citizen", 30, 39, 12, 1, 30, 0.125, 106, v(0, 12), v(0, 11), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_citizen_merchant"
 tt.render.sprites[2].name = "kr4_hh_citizen_merchant_shadow"
 tt.main_script.insert = scripts.enemy_basic_with_random_range.insert
@@ -20303,6 +20361,7 @@ tt.ranged.attacks[1].max_range_variance = 75
 tt.ranged.attacks[1].hold_advance = true
 
 tt = kr4_branch_enemy("hammerhold_citizen_rugmerchant", 40, 39, 12, 1, 32, 0.08, 104, v(0, 12), v(0, 11), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_citizen_rugmerchant"
 tt.render.sprites[2].name = "kr4_hh_citizen_rugmerchant_shadow"
 tt.info.i18n_key = "ENEMY_CITIZEN_RUGMERCHANT"
@@ -20313,6 +20372,7 @@ tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].hit_time = 0.3
 
 tt = kr4_branch_enemy("hammerhold_citizen_snakecharmer", 40, 39, 12, 1, 32, 0.09, 105, v(0, 12), v(0, 11), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.render.sprites[1].prefix = "kr4_hh_citizen_snakecharmer"
 tt.render.sprites[2].name = "kr4_hh_citizen_snakecharmer_shadow"
 tt.info.i18n_key = "ENEMY_CITIZEN_SNAKECHARMER"
@@ -20328,14 +20388,22 @@ tt.render.sprites[2].name = "kr4_hh_sand_warrior_shadow"
 tt.render.sprites[1].angles.walk = {"walk"}
 tt.render.sprites[1].name = "raise"
 tt.sound_events.raise = "alric_sandwarrior_spawn"
-tt.sound_events.death = "alric_sandwarrior_death1"
+tt.sound_events.death = "group_sandstorm_alric_sandwarrior_death"
+tt.sound_events.death_args = {
+	delay = 1.13
+}
 AC(tt, "melee")
 tt.melee.attacks[1].damage_min = 52
 tt.melee.attacks[1].damage_max = 76
 tt.melee.attacks[1].cooldown = 0.5
 tt.melee.attacks[1].hit_time = 0.46
 
+tt = RT("fx_kr4_hh_arrow_hit", "fx_blood_splat")
+tt.sound_events.insert = "group_arrow_hit_sound"
+
 tt = RT("bullet_kr4_hh_arrow", "arrow")
+tt.sound_events.insert = "stage_kr4_010_weapon_release"
+tt.bullet.hit_blood_fx = "fx_kr4_hh_arrow_hit"
 tt.bullet.damage_min = 8
 tt.bullet.damage_max = 12
 tt.bullet.flight_time = 0.5
@@ -20492,8 +20560,10 @@ tt.bullet.damage_flags = F_AREA
 tt.bullet.flight_time = fts(16)
 tt.main_script.insert = scripts.enemy_bomb.insert
 tt.main_script.update = scripts.enemy_bomb.update
-tt.render.sprites[1].name = "kr4_p_parrot_proy_0001"
-tt.render.sprites[1].animated = false
+tt.bullet.hit_fx = "fx_kr4_explosion_fragment"
+tt.bullet.rotation_speed = math.rad(1080)
+tt.render.sprites[1].name = "kr4_p_parrotproy_travel"
+tt.render.sprites[1].animated = true
 tt.sound_events.insert = "kr4_enemies_pirates_bomber_parrot_bomb_throw"
 tt.sound_events.hit = "bomb_hit_sound"
 
@@ -20512,6 +20582,7 @@ tt.render.sprites[1].prefix = "kr4_p_tailblade_hit"
 tt.render.sprites[1].name = "run"
 
 tt = kr4_branch_enemy("freebooter", 300, 45, 16, 1, 30, 0.2, 113, v(0, 10), v(0, 12), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {}
 tt.render.sprites[1].prefix = "kr4_p_freebooter"
@@ -20552,6 +20623,7 @@ tt.ranged.attacks[1].vis_bans = bor(F_ENEMY)
 tt.pirate.corpse = "enemy_risen_cutthroat"
 
 tt = kr4_branch_enemy("corsair", 430, 35, 45, 1, 34, 0.2, 114, v(0, 10), v(0, 12), v(0, 28))
+tt.sound_events.death = "common_enemie_dead"
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.corsair
@@ -20630,6 +20702,7 @@ tt.enemy.melee_slot = v(28, 0)
 tt.pirate.corpse = "enemy_hanged_captain"
 
 tt = kr4_branch_enemy("rushing_monkey", 80, 60, 7, 1, 24, 0.12, 118, v(0, 13), v(0, 12), v(0, 20))
+tt.sound_events.death = "group_pirates_filibusters_fall_off"
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.rushing_monkey
@@ -20659,6 +20732,7 @@ tt.melee.attacks[1].damage_min = 20
 tt.melee.attacks[1].damage_max = 30
 tt.melee.attacks[1].hit_time = 0.2
 tt.pirate.death_spawns = {"enemy_filibusters_mini", "enemy_rushing_monkey"}
+tt.pirate.spawn_delay = 0.033
 
 tt = kr4_branch_enemy("filibusters_mini", 160, 39, 22, 1, 41, 0.196, 119, v(0, 18), v(0, 20), v(0, 32))
 tt.info.i18n_key = "ENEMY_FILIBUSTERS"
@@ -20675,6 +20749,7 @@ tt.melee.attacks[1].damage_min = 10
 tt.melee.attacks[1].damage_max = 20
 tt.melee.attacks[1].hit_time = 0.2
 tt.pirate.death_spawns = {"enemy_rushing_monkey"}
+tt.pirate.spawn_delay = 0.066
 
 tt = kr4_branch_enemy("boom_baboon", 350, 60, 30, 1, 60, 0.28, 120, v(0, 30), v(0, 30), v(0, 50))
 tt.main_script.update = scripts.enemy_pirate.update
@@ -20693,8 +20768,10 @@ tt.pirate.death_damage = {
 	damage_type = DAMAGE_TRUE
 }
 tt.pirate.death_spawns = {"enemy_rushing_monkey"}
-tt.pirate.death_fx = "fx_kr4_explosion_fragment"
-tt.pirate.remove_on_death = true
+tt.pirate.death_fx = "fx_kr4_baboon_explosion"
+tt.pirate.spawn_delay = 0.066
+tt.pirate.safe_nodes_to_exit = 50
+tt.sound_events.death = "group_sandstorm_camel_rider_death"
 
 tt = kr4_branch_enemy("tailblade", 400, 75, 40, 1, 30, 0.384615, 122, v(0, 15), v(0, 11), v(0, 28))
 tt.main_script.insert = scripts.enemy_basic_with_random_range.insert
@@ -20742,6 +20819,8 @@ tt.vis.flags = bor(tt.vis.flags, F_FLYING)
 tt.vis.bans = bor(tt.vis.bans, F_BLOCK, F_THORN)
 tt.pirate.death_spawns = {"enemy_rushing_monkey"}
 tt.pirate.safe_nodes_to_exit = 50
+tt.pirate.spawn_delay = 0.133
+tt.pirate.spawn_sound = "prehistoric_dwarf_primordial_landing"
 
 tt = kr4_branch_enemy("apemate", 2000, 13, 125, 2, 55, 0.24, 121, v(-10, 18), v(-10, 18), v(10, 45))
 tt.main_script.update = scripts.enemy_pirate.update
@@ -20783,6 +20862,13 @@ tt.render.sprites[2] = nil
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.aura
+}
+tt.sound_events.death = "krv_sfx_monkeys_monkeyball_break"
+tt.pirate.death_damage = {
+	radius = 50,
+	damage_min = 50,
+	damage_max = 100,
+	damage_type = DAMAGE_PHYSICAL
 }
 tt.render.sprites[1].prefix = "kr4_p_stone_ball"
 tt.render.sprites[1].angles.walk = {"walk", "walk", "walk"}
@@ -20827,7 +20913,14 @@ tt = RT("fx_enemy_corpse_recruiter_projectile_hit", "fx")
 tt.render.sprites[1].prefix = "kr4_p_corpse_recruiter_projectil"
 tt.render.sprites[1].name = "hit"
 
+tt = RT("fx_enemy_ghost_muzzle", "fx")
+tt.render.sprites[1].name = "kr4_p_boss_ghost_cannon_explosion_run"
+tt.render.sprites[1].offset.y = 95
+
 tt = RT("fx_enemy_ghost_barrage", "fx")
+tt.render.sprites[1].scale = v(2.01, 2.01)
+tt.render.sprites[1].anchor.y = 0.2
+tt.render.sprites[1].sort_y_offset = 2
 tt.render.sprites[1].prefix = "kr4_p_boss_ghost_ship_explosion"
 tt.render.sprites[1].name = "run"
 
@@ -20848,6 +20941,24 @@ tt.render.sprites[1].name = "travel"
 tt.render.sprites[1].animated = true
 tt.sound_events.insert = nil
 tt.sound_events.hit = "bomb_hit_sound"
+
+tt = RT("enemy_apemate_projectile", "bomb")
+tt.main_script.insert = scripts.enemy_bomb.insert
+tt.main_script.update = scripts.enemy_bomb.update
+tt.bullet.damage_bans = F_ALL
+tt.bullet.flight_time = fts(30)
+tt.bullet.hit_fx = "fx_apemate_hit"
+tt.bullet.hit_decal = nil
+tt.bullet.pop = nil
+tt.render.sprites[1].name = "kr4_p_apemate_projectile"
+tt.render.sprites[1].animated = true
+tt.sound_events.insert = "stage_kr4_010_weapon_release"
+tt.sound_events.hit = nil
+
+tt = RT("fx_apemate_hit", "fx")
+tt.render.sprites[1].name = "kr4_p_apemate_hit_run"
+tt.render.sprites[1].anchor.y = 0.1
+tt.render.sprites[1].sort_y_offset = 2
 
 tt = RT("fx_enemy_blackthorne_cluster_break", "fx")
 tt.render.sprites[1].prefix = "kr4_p_boss_blackthorne_projectile_basic"
@@ -20897,6 +21008,7 @@ tt.main_script.insert = scripts.mod_tower_stun.insert
 tt.main_script.update = scripts.mod_pirate_tower_block.update
 tt.main_script.remove = scripts.mod_tower_stun.remove
 tt.loop_animation = "idle"
+tt.block_sound = "krv_sfx_monkeys_boss_bananade_fall"
 for i = 1, 2 do
 	if i > 1 then
 		tt.render.sprites[i] = CC("sprite")
@@ -21021,6 +21133,10 @@ tt.pirate.spawn_animation = "spawn"
 tt.pirate.spawn_sound = "group_sharks_splash_spawns"
 AC(tt, "melee")
 tt.melee.attacks[1].animation = "attackMelee"
+tt.melee.attacks[1].sound = "dwarves_mechadwarf_impact"
+tt.melee.attacks[1].sound_args = {
+	delay = 0.18
+}
 tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].damage_min = 10
 tt.melee.attacks[1].damage_max = 25
@@ -21066,6 +21182,9 @@ tt.render.sprites[1].prefix = "kr4_p_megalodon"
 tt.render.sprites[2].name = "kr4_p_megalodon_shadow"
 tt.render.sprites[2].hide_during_death = true
 tt.sound_events.death = "krv_sharks_megalodon_death"
+tt.sound_events.death_args = {
+	delay = 0.9333
+}
 tt.enemy.melee_slot = v(35, 0)
 tt.vis.flags = bor(F_ENEMY, F_MINIBOSS)
 tt.pirate.spawn_animation = "spawn"
@@ -21084,6 +21203,7 @@ tt.melee.attacks[1].count = 99
 tt.melee.attacks[1].vis_bans = bor(F_ENEMY, F_FLYING)
 tt.melee.attacks[1].fn_filter = scripts.enemy_pirate.blockers_only
 tt.melee.attacks[1].mod = "mod_shark_lifesteal_100"
+tt.melee.attacks[1].sound = "group_sharks_boss_melee_instakill"
 
 tt = kr4_branch_enemy("risen_cutthroat", 200, 35, 13, 1, 33, 0.294, 131, v(0, 13), v(0, 12), v(0, 29))
 tt.main_script.update = scripts.enemy_pirate.update
@@ -21140,6 +21260,7 @@ tt.pirate.recruit = {
 }
 
 tt = kr4_branch_enemy("cursed_sailor", 100, 60, 25, 1, 65, 0.19, 132, v(0, 47), v(0, 48), v(0, 56))
+tt.sound_events.death = "kr4_puff_death_sound"
 tt.main_script.update = scripts.enemy_passive.update
 tt.render.sprites[1].prefix = "kr4_p_cuzor"
 tt.render.sprites[2].name = "kr4_p_cuzor_shadow"

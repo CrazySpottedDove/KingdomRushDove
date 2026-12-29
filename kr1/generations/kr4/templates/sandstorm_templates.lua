@@ -124,6 +124,7 @@ tt.main_script.update = function(this, store)
 	local start = store.tick_ts
 	local range = roof and math.random(175, 225) or 290
 	if roof then
+		S:queue("roof_archer_spawn")
 		U.y_animation_play_default(this, "spawn", nil, start)
 	end
 	while not store.waves_finished and (not roof or store.tick_ts - start < 10) do
@@ -153,6 +154,7 @@ tt.main_script.update = function(this, store)
 		end
 	end
 	if roof then
+		S:queue("roof_archer_out")
 		U.y_animation_play_default(this, "out", nil, store.tick_ts)
 		simulation:queue_remove_entity(this)
 	end

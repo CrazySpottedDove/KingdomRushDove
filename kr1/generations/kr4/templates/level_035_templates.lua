@@ -47,8 +47,8 @@ tt.main_script.update = function(this, store)
 		S:queue("level_34_sarcophagus_open" .. math.random(2))
 		U.y_animation_play_default(this, "open", nil, store.tick_ts)
 		U.animation_start_default(this, "loop", nil, store.tick_ts, true)
-		for i = 1, 5 do
-			U.y_wait_unconditional(store, 2.7)
+		for i = 1, store.level_mode == GAME_MODE_IRON and 4 or 5 do
+			U.y_wait_unconditional(store, 2)
 			local spi = (i - 1) % 3 + 1
 			local pos = P:node_pos(node[1], spi, node[3])
 			local e = SU.insert_sprite(store, "hero_isfet_mummy", pos)
@@ -57,7 +57,8 @@ tt.main_script.update = function(this, store)
 			e.nav_rally.pos:copy(pos)
 			e.default_rally_pos = V.vclone(pos)
 			e.owner_id = this.id
-			e.health.hp_max, e.health.hp = 90, 90
+			e.health.hp_max, e.health.hp = 180, 180
+			e.spawn_sound_delay = 0.1
 		end
 		S:queue("level_34_sarcophagus_close")
 		U.y_animation_play_default(this, "close", nil, store.tick_ts)

@@ -35,8 +35,8 @@ tt.main_script.update = function(this, store)
 				local target = targets[i]
 				target.enemy.gold = math.floor(target.enemy.gold * 0.5)
 				U.queue_damage(store, E.assign_damage(DAMAGE_INSTAKILL, target.health.hp, this.id, target.id))
-				local soul = SU.insert_sprite(store, "fx_kr4_024_soul", target.pos)
-				soul.destination = this.pos
+				SU.insert_sprite(store, "fx_kr4_024_soul", target.pos)
+				SU.insert_sprite(store, "decal_kr4_024_stove_projectile", target.pos).destination = this.pos
 			end
 			U.y_wait_unconditional(store, 0.3)
 			SU.insert_sprite(store, "fx_kr4_024_stove_coin", this.pos)
@@ -60,16 +60,29 @@ tt.render.sprites[1].anchor.y = 0.19
 tt.render.sprites[1].offset.y = 10
 tt.render.sprites[1].z = Z_OBJECTS + 1
 
-tt = E:register_t("fx_kr4_024_soul", "decal_scripted")
+tt = E:register_t("fx_kr4_024_soul", "fx")
 tt.render.sprites[1].name = "taoist_stove_soul_run"
+
+tt = E:register_t("fx_kr4_024_stove_particle", "fx")
+tt.render.sprites[1].name = "taoist_stove_particle_run"
+tt.render.sprites[1].z = Z_EFFECTS - 1
+
+tt = E:register_t("decal_kr4_024_stove_projectile", "decal_scripted")
+tt.render.sprites[1].animated = false
+tt.render.sprites[1].name = "taoist_stove_proyectile"
 tt.render.sprites[1].z = Z_EFFECTS
 tt.main_script.update = function(this, store)
 	local start = V.vclone(this.pos)
 	local ts = store.tick_ts
+	local particle_ts = ts
 	while store.tick_ts - ts < 0.6 do
 		local t = (store.tick_ts - ts) / 0.6
 		this.pos.x = start.x + (this.destination.x - start.x) * t
 		this.pos.y = start.y + (this.destination.y + 25 - start.y) * t + 160 * t * (1 - t)
+		if store.tick_ts >= particle_ts then
+			SU.insert_sprite(store, "fx_kr4_024_stove_particle", this.pos)
+			particle_ts = store.tick_ts + 0.018
+		end
 		coroutine.yield()
 	end
 	S:queue("stage_kr4_024_magicstove_hit")
