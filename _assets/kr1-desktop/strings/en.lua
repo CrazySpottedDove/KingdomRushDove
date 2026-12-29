@@ -8156,6 +8156,8 @@ return {
 	TOWER_KNIGHTS_SPECIAL = "When badly wounded, the knights become briefly invulnerable and unleash a desperate counterattack in melee.",
 	TOWER_KR4_017_TAR_DESC = "Pay gold to extinguish the fire immediately. It will extinguish by itself after 40 seconds.",
 	TOWER_KR4_017_TAR_NAME = "Extinguish Fire",
+	TOWER_KR4_WINTER_GOLEM_DESC = "Call a goblin plane to destroy the Snow Golem before it wakes up.",
+	TOWER_KR4_WINTER_GOLEM_NAME = "Bomb the Snow Golem",
 	TOWER_LIGHT_PRIESTESS_DESCRIPTION = "Under their prayers and holy magic, no ally faces death and no enemy leaves unscathed.",
 	TOWER_LIGHT_PRIESTESS_EXTRA = "Every holy word I chant grants my comrades the power of rebirth… soothing wounds and restoring calm. In the most chaotic of times, I spread angelic wings to shepherd the faithful and banish despair from their hearts.",
 	TOWER_LIGHT_PRIESTESS_NAME = "LIGHT PRIESTESS",

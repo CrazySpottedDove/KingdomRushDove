@@ -209,7 +209,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -8159,6 +8159,8 @@ return {
 	TOWER_KNIGHTS_SPECIAL = "当生命值过低时，骑士们进入短暂的无敌状态，在近战中发起最后的殊死反击。",
 	TOWER_KR4_017_TAR_DESC = "用金子立即灭火。40秒后便会熄灭。",
 	TOWER_KR4_017_TAR_NAME = "灭火",
+	TOWER_KR4_WINTER_GOLEM_DESC = "召唤哥布林飞机，在雪傀儡苏醒前将其炸毁。",
+	TOWER_KR4_WINTER_GOLEM_NAME = "轰炸雪傀儡",
 	TOWER_LIGHT_PRIESTESS_DESCRIPTION = "在她们的祈祷与神圣魔法之下，没有同伴会遭受死亡的威胁，也没有敌人能毫发无伤地离开。",
 	TOWER_LIGHT_PRIESTESS_EXTRA = "我吟唱的每一句圣言当赋予战友重生的力量……抚慰创伤，恢复平静，在最混乱的时光下，我携天使般羽翼统御神职，驱离心中的绝望。",
 	TOWER_LIGHT_PRIESTESS_NAME = "光明女祭司",
