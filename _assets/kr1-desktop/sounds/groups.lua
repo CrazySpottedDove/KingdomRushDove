@@ -1,4 +1,88 @@
 return {
+	enemies_terrain_8 = {
+		sounds = {
+			"kr4_enemies_sandstorm_assassin_instakill",
+			"kr4_enemies_sandstorm_magic_carpet_attack_preparation",
+			"kr4_enemies_sandstorm_magic_carpet_attack",
+			"kr4_enemies_sandstorm_magic_carpet_death",
+			"kr4_enemies_sandstorm_dijinni_lamp",
+			"kr4_enemies_sandstorm_dijinni_spawn",
+			"kr4_enemies_sandstorm_dijinni_polymorph_towers",
+			"kr4_enemies_sandstorm_dijinni_polymorph_units",
+			"kr4_enemies_sandstorm_dijinni_polymorph_goat_1",
+			"kr4_enemies_sandstorm_dijinni_polymorph_goat_2",
+			"kr4_enemies_sandstorm_falconeer_bird",
+			"kr4_enemies_sandstorm_eagle_ambient_1",
+			"kr4_enemies_sandstorm_eagle_ambient_2",
+			"kr4_enemies_sandstorm_eagle_death_1",
+			"kr4_enemies_sandstorm_eagle_death_2",
+			"kr4_enemies_sandstorm_eagle_death_3",
+			"kr4_enemies_sandstorm_camel_rider_death_1",
+			"kr4_enemies_sandstorm_camel_rider_death_2",
+			"kr4_enemies_sandstorm_camel_rider_death_3",
+			"kr4_enemies_sandstorm_sand_mysthic_attack_1",
+			"kr4_enemies_sandstorm_sand_mysthic_attack_2",
+			"kr4_enemies_sandstorm_sand_mysthic_heal",
+			"kr4_enemies_sandstorm_sand_mysthic_death",
+			"kr4_enemies_sandstorm_nomad_spawn",
+			"kr4_enemies_sandstorm_nomad_dodge",
+			"kr4_enemies_sandstorm_elephant_death",
+			"kr4_enemies_sandstorm_elephant_drums",
+			"kr4_enemies_sandstorm_elephant_ambient_1",
+			"kr4_enemies_sandstorm_elephant_ambient_2",
+			"special_malagar_appear",
+			"special_malagar_disappear"
+		}
+	},
+	sounds_stage_kr4_033 = {
+		sounds = {"MusicBattlePrep_kr4_033", "MusicBattle_kr4_033", "special_cannon_shot", "special_cannon_shot_explotion", "special_blacksmith_tap_hammer", "special_blacksmith_tap_throw", "special_blacksmith_unlock", "special_correcaminos_unlock_bite", "special_correcaminos_unlock_leaves"}
+	},
+	sounds_stage_kr4_034 = {
+		sounds = {"MusicBattlePrep_kr4_034", "MusicBattle_kr4_034", "MusicBossFight_kr4_034", "mirage_special_nomad_spawn", "mirage_special_clones", "mirage_special_teleport", "special_aladdin_tap", "special_aladdin_unlock_part1", "special_aladdin_unlock_part2"}
+	},
+	sounds_stage_kr4_035 = {
+		sounds = {
+			"MusicBattlePrep_kr4_035",
+			"MusicBattle_kr4_035",
+			"MusicBossFight_kr4_035",
+			"shatra_intro",
+			"shatra_abduction",
+			"shatra_abduction_death",
+			"shatra_deathray",
+			"shatra_death",
+			"shatra_ship_in",
+			"shatra_ship_out",
+			"level_34_sarcophagus_open1",
+			"level_34_sarcophagus_open2",
+			"level_34_sarcophagus_close"
+		}
+	},
+	sounds_stage_kr4_036 = {
+		sounds = {"MusicBattlePrep_kr4_036", "MusicBattle_kr4_036", "MusicBossFight_kr4_036", "alric_fury_attack", "alric_twister", "alric_sandwarrior_twister", "alric_sandwarrior_death1", "alric_sandwarrior_death2", "alric_sandwarrior_spawn"}
+	},
+	sounds_stage_kr4_037 = {
+		sounds = {
+			"MusicBattlePrep_kr4_037",
+			"MusicBattle_kr4_037",
+			"MusicBossFight_kr4_037",
+			"malik_melee_attack",
+			"malik_ranged_attack",
+			"malik_jump_charge",
+			"malik_jump_hit",
+			"malik_tower_destroy_oneshot",
+			"malik_death_hammerfall",
+			"malik_death_body_fall",
+			"malik_pre_fight",
+			"malik_sitted_taunt_bolt",
+			"malik_sitted_taunt_laught",
+			"stage36_veznan_crowd_v1",
+			"stage36_veznan_crowd_v2",
+			"stage36_veznan_crowd_v3",
+			"stage36_malik_crowd_v1",
+			"stage36_malik_crowd_v2",
+			"stage36_malik_crowd_v3"
+		}
+	},
 	sounds_stage_kr4_030 = {
 		sounds = {
 			"MusicBattlePrep_kr4_030",

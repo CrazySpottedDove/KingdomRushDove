@@ -1,0 +1,326 @@
+local P = require("path_db")
+local signal = require("lib.hump.signal")
+local shoutbox = require("shoutbox")
+local E = require("entity_db")
+local S = require("sound_db")
+local SU = require("script_utils")
+local U = require("utils")
+local V = require("lib.klua.vector")
+local simulation = require("simulation")
+
+local tt = E:register_t("decal_kr4_hh_malagar", "decal_scripted")
+E:add_comps(tt, "ui")
+tt.ui.can_select = false
+tt.ui.click_rect = V.r(-21, -15, 42, 50)
+tt.render.sprites[1].prefix = "kr4_hh_special_malagar"
+tt.render.sprites[1].name = "idle"
+tt.render.sprites[1].z = Z_OBJECTS_COVERS
+tt.steps = {"run"}
+tt.sounds = {{{"special_malagar_appear", 0}, {"special_malagar_disappear", 1.2}}}
+tt.main_script.update = function(this, store)
+	local move = store.tick_ts + math.random(5, 8)
+	repeat
+		for i, animation in ipairs(this.steps) do
+			while not this.ui.clicked do
+				if this.moving and store.tick_ts >= move then
+					U.y_animation_play_default(this, "moving", nil, store.tick_ts)
+					U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+					move = store.tick_ts + math.random(5, 8)
+				end
+				coroutine.yield()
+			end
+			this.ui.clicked = nil
+			local special = this.blacksmith and math.random() < 0.1
+			for _, sound in ipairs(this.sounds[special and 2 or i]) do
+				S:queue(sound[1], {
+					delay = sound[2]
+				})
+			end
+			U.y_animation_play_default(this, special and "special" or animation, nil, store.tick_ts)
+			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+		end
+	until not this.blacksmith
+	simulation:queue_remove_entity(this)
+end
+
+for _, name in ipairs({"sand_mysthic_healing", "sand_mysthic_healing_modifier", "sand_mysthic_ray_explosion", "magic_carpet_explosion", "war_elephant_drummer_decal", "djini_polymorph_unit_effect"}) do
+	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
+	tt.render.sprites[1].name = "kr4_hh_" .. name .. "_run"
+end
+
+tt = E:register_t("decal_kr4_hh_drummer_buff", "decal_scripted")
+tt.render.sprites[1].name = "kr4_hh_war_elephant_drummer_buff_unit_run"
+tt.main_script.update = function(this, store)
+	local e = this.target
+	this.pos = e.pos
+	U.speed_mul(e, 1.5)
+	for i = 1, 4 do
+		if e.health.dead then
+			break
+		end
+		U.heal(e, 15)
+		U.y_wait_unconditional(store, 0.5)
+	end
+	U.speed_div(e, 1.5)
+	e.drummer_buff = nil
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_hh_sand_tower", "decal_scripted")
+tt.render.sprites[1].prefix = "kr4_hh_djini_sand_tower"
+tt.render.sprites[1].name = "start"
+tt.main_script.update = function(this, store)
+	local tower = this.target
+	SU.tower_block_inc(tower)
+	U.sprites_hide(tower)
+	U.y_animation_play_default(this, "start", nil, store.tick_ts)
+	U.animation_start_default(this, "loop", nil, store.tick_ts, true)
+	U.y_wait(store, 10, function()
+		return not store.entities[tower.id]
+	end)
+	U.y_animation_play_default(this, "end", nil, store.tick_ts)
+	U.sprites_show(tower)
+	SU.tower_block_dec(tower)
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_hh_sheep", "decal_scripted")
+tt.render.sprites[1].prefix = "kr4_hh_desert_sheep"
+tt.render.sprites[1].name = "idle"
+tt.render.sprites[1].anchor = V.v(0.5, 0.33)
+tt.main_script.update = function(this, store)
+	local e = this.target
+	if math.random() < 0.5 then
+		this.render.sprites[1].prefix = "kr4_hh_high_sorcerer_ostrich"
+	end
+	SU.stun_inc(e)
+	U.unblock_target(store, e)
+	U.sprites_hide(e)
+	e.health_bar.hidden = true
+	SU.insert_sprite(store, "fx_kr4_hh_djini_polymorph_unit_effect", e.pos)
+	local start = store.tick_ts
+	U.y_wait(store, 15, function()
+		return e.health.dead or not store.entities[e.id] or this.source.health.dead and store.tick_ts - start >= 5
+	end)
+	SU.stun_dec(e)
+	e.polymorphed = nil
+	if not e.health.dead then
+		U.sprites_show(e)
+		e.health_bar.hidden = false
+		SU.insert_sprite(store, "fx_kr4_hh_djini_polymorph_unit_effect", e.pos)
+	end
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("decal_kr4_hh_archer", "decal_scripted")
+tt.render.sprites[1].prefix = "kr4_hh_hammerhold_archer_tower"
+tt.render.sprites[1].name = "idle"
+tt.render.sprites[2] = E:clone_c("sprite")
+tt.render.sprites[2].prefix = "kr4_hh_hammerhold_archer_tower_shooter"
+tt.render.sprites[2].name = "idle"
+tt.render.sprites[2].draw_order = 2
+tt.main_script.update = function(this, store)
+	local roof = this.roof
+	local start = store.tick_ts
+	if roof then
+		U.y_animation_play_default(this, "spawn", nil, start)
+	end
+	while not store.waves_finished and (not roof or store.tick_ts - start < 10) do
+		local target = U.find_nearest_soldier(store.soldiers, this.pos, roof and 50 or 25, roof and 350 or 290, F_RANGED, 0)
+		if target and store.wave_group_number > 0 then
+			local flip = target.pos.x < this.pos.x
+			local shot = target.pos.y > this.pos.y and "shootUp" or "shootDown"
+			if roof then
+				U.animation_start_default(this, shot .. (flip and "Left" or "Right"), false, store.tick_ts, false)
+			else
+				U.animation_start(this, shot, flip, store.tick_ts, false, 2)
+			end
+			U.y_wait_unconditional(store, roof and 0.43 or 0.25)
+			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", V.v(this.pos.x, this.pos.y + (roof and 10 or 42)))
+			b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
+			b.bullet.source_id, b.bullet.target_id = this.id, target.id
+			U.y_wait_unconditional(store, roof and 0.67 or 0.55)
+			U.animation_start_default(this, roof and "idleRight" or "idle", nil, store.tick_ts, true)
+		else
+			U.y_wait_unconditional(store, 0.2)
+		end
+	end
+	if roof then
+		U.y_animation_play_default(this, "out", nil, store.tick_ts)
+		simulation:queue_remove_entity(this)
+	end
+end
+
+local function speak(store, actor, key, count, color, x, y, tail)
+	for i = 1, count do
+		shoutbox.show(store, {
+			text_key = key .. (count == 1 and math.random(5) or i),
+			pos = V.v(actor.pos.x + x, actor.pos.y + y),
+			tail = tail,
+			duration = 2.5,
+			bg_color = color,
+			text_color = {255, 255, 255, 255}
+		})
+		U.y_wait_unconditional(store, 2.5)
+	end
+end
+
+local function seated_taunt(store, actor, key, count)
+	U.y_animation_play_default(actor, "sitTauntIn", nil, store.tick_ts)
+	U.animation_start_default(actor, "sitTauntLoop", nil, store.tick_ts, true)
+	U.y_wait_unconditional(store, 0.3)
+	speak(store, actor, "ENEMY_MALIK_" .. key, count, {165, 70, 16, 255}, 15, 90, "bottom-left")
+	U.y_animation_play_default(actor, "sitTauntEnd", nil, store.tick_ts)
+	U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
+end
+
+local function teleport(store, actor, entering)
+	S:queue("mirage_special_teleport")
+	SU.insert_sprite(store, entering and "fx_kr4_hh_mirage_smoke_in" or "fx_kr4_hh_mirage_smoke_out", actor.pos)
+	U.y_animation_play_default(actor, entering and "goIn" or "goOut", true, store.tick_ts)
+	if entering then
+		U.animation_start_default(actor, "idle", true, store.tick_ts, true)
+	else
+		simulation:queue_remove_entity(actor)
+	end
+end
+
+tt = E:register_t("controller_kr4_hh_boss")
+E:add_comps(tt, "main_script", "pos")
+tt.main_script.update = function(this, store)
+	local malik = this.boss == "malik"
+	local alric = this.boss == "alric"
+	local actor = this.actor
+	local red = {157, 42, 32, 255}
+	if actor then
+		signal.emit("hide-gui")
+		signal.emit("start-cinematic")
+		if malik then
+			seated_taunt(store, actor, "INTRO_TAUNT_", 2)
+		else
+			teleport(store, actor, true)
+			speak(store, actor, "ENEMY_MIRAGE_INTRO_TAUNT_", 2, red, -30, 40, "bottom-right")
+			teleport(store, actor, false)
+		end
+		signal.emit("end-cinematic")
+		signal.emit("show-gui")
+		U.y_wait_unconditional(store, 0.75)
+		store.wave_spawn_thread = this.wave_thread
+	end
+	local taunt, gesture = store.tick_ts + math.random(10, 20), store.tick_ts + math.random(7, 15)
+	while store.wave_group_number < 15 do
+		if malik and store.tick_ts >= taunt then
+			seated_taunt(store, actor, "BATTLE_TAUNT_", 1)
+			taunt, gesture = store.tick_ts + math.random(10, 20), gesture + 5
+		elseif malik and store.tick_ts >= gesture then
+			local angry = math.random(2) == 1
+			S:queue(angry and "malik_sitted_taunt_bolt" or "malik_sitted_taunt_laught", {
+				delay = angry and 0.1 or 0.16
+			})
+			U.y_animation_play_default(actor, angry and "sitAngry" or "sitLaugh", nil, store.tick_ts)
+			U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
+			gesture, taunt = store.tick_ts + math.random(7, 15), taunt + 5
+		end
+		coroutine.yield()
+	end
+	local pi = this.path
+	local ni = malik and 45 or alric and 65 or 55
+	local pos = P:node_pos(pi, 1, ni)
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
+	if malik then
+		seated_taunt(store, actor, "PRE_FIGHT_TAUNT_", 2)
+		S:queue("malik_pre_fight", {
+			delay = 0.866
+		})
+		U.y_animation_play_default(actor, "sitJump", nil, store.tick_ts)
+	elseif alric then
+		actor = SU.insert_sprite(store, "decal_kr4_036_alric", P:node_pos(pi, 1, 34))
+		S:queue("alric_twister", {
+			delay = 2
+		})
+		U.y_animation_play_default(actor, "twisterInit", nil, store.tick_ts)
+		U.animation_start_default(actor, "twisterWalk", false, store.tick_ts, true)
+		local start, x, y = store.tick_ts, actor.pos.x, actor.pos.y
+		while store.tick_ts - start < 2 do
+			local t = (store.tick_ts - start) / 2
+			actor.pos.x, actor.pos.y = x + (pos.x - x) * t, y + (pos.y - y) * t
+			coroutine.yield()
+		end
+		actor.pos:copy(pos)
+		U.y_animation_play_default(actor, "twisterOut", nil, store.tick_ts)
+		U.y_animation_play_default(actor, "tauntIn", nil, store.tick_ts)
+		U.animation_start_default(actor, "tauntLoop", nil, store.tick_ts, true)
+		speak(store, actor, "ENEMY_ALRIC_BOSSFIGHT_INTRO_TAUNT_", 2, red, 30, 40, "bottom-left")
+		U.y_animation_play_default(actor, "tauntOut", nil, store.tick_ts)
+	else
+		actor = SU.insert_sprite(store, "decal_kr4_034_mirage", pos)
+		teleport(store, actor, true)
+		speak(store, actor, "ENEMY_MIRAGE_BOSSFIGHT_INTRO_TAUNT_", 2, red, -30, 40, "bottom-right")
+	end
+	simulation:queue_remove_entity(actor)
+	local boss = SU.insert_sprite(store, "enemy_" .. this.boss, pos, this.boss == "mirage_path")
+	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = pi, 1, ni
+	boss.reinforcements = this.reinforcements
+	S:queue("MusicBossFight_kr4_" .. this.stage)
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	signal.emit("boss_fight_start", boss)
+	coroutine.yield()
+	while store.entities[boss.id] and not boss.health.dead do
+		coroutine.yield()
+	end
+	signal.emit("boss_fight_end")
+	while store.entities[boss.id] and not boss.defeated do
+		coroutine.yield()
+	end
+	if boss.defeated then
+		signal.emit("boss-killed", boss)
+	end
+	store.level.awaiting_boss = false
+	simulation:queue_remove_entity(this)
+end
+
+tt = E:register_t("controller_kr4_hh_ambush")
+E:add_comps(tt, "main_script", "pos")
+tt.main_script.update = function(this, store)
+	local wave, start, index = 0, store.tick_ts, 1
+	local spawns = {}
+	while not store.level.boss_defeated and (index <= #this.schedule or #spawns > 0) do
+		local ts = store.tick_ts
+		if wave ~= store.wave_group_number then
+			wave, start = store.wave_group_number, ts
+		end
+		local event = this.schedule[index]
+		while event and event[1] <= wave and (event[1] < wave or event[2] <= ts - start) do
+			if event[5] then
+				spawns[#spawns + 1] = {
+					event = event,
+					ts = ts,
+					index = 1
+				}
+			else
+				SU.insert_sprite(store, "decal_kr4_036_roof", V.v(event[3], event[4]))
+			end
+			index = index + 1
+			event = this.schedule[index]
+		end
+		for i = #spawns, 1, -1 do
+			local batch = spawns[i]
+			if ts >= batch.ts then
+				local cfg, n = batch.event, batch.index
+				local name = this.nomads and "legion_nomad" or n <= cfg[9] and "hammerhold_citizen_rugmerchant" or n <= cfg[9] + cfg[10] and "hammerhold_citizen_snakecharmer" or "hammerhold_citizen"
+				local e = SU.insert_sprite(store, "enemy_" .. name, V.v(cfg[3] + math.random(-4, 4), cfg[4] + math.random(-4, 4)), cfg[11])
+				e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = cfg[5], cfg[6], cfg[7]
+				e.ambush = this.nomads
+				if n == cfg[12] then
+					table.remove(spawns, i)
+				else
+					batch.ts, batch.index = ts + cfg[8], n + 1
+				end
+			end
+		end
+		coroutine.yield()
+	end
+	simulation:queue_remove_entity(this)
+end

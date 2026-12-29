@@ -1,4 +1,1539 @@
 return {
+	kr4_hh_aladdin_achievement_idle = {
+		prefix = "kr4_hh_aladdin_achievement",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_aladdin_achievement_moving = {
+		prefix = "kr4_hh_aladdin_achievement",
+		from = 1,
+		to = 19
+	},
+	kr4_hh_aladdin_achievement_special = {
+		prefix = "kr4_hh_aladdin_achievement",
+		from = 55,
+		to = 205
+	},
+	kr4_hh_aladdin_achievement_touch = {
+		prefix = "kr4_hh_aladdin_achievement",
+		from = 20,
+		to = 54
+	},
+	kr4_hh_alric_attack = {
+		prefix = "kr4_hh_alric",
+		from = 99,
+		to = 130
+	},
+	kr4_hh_alric_deathIn = {
+		prefix = "kr4_hh_alric",
+		from = 325,
+		to = 364
+	},
+	kr4_hh_alric_deathLoop = {
+		prefix = "kr4_hh_alric",
+		from = 365,
+		to = 394
+	},
+	kr4_hh_alric_idle = {
+		prefix = "kr4_hh_alric",
+		from = 1,
+		to = 14
+	},
+	kr4_hh_alric_sandwarrior_attack = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 113,
+		to = 143
+	},
+	kr4_hh_alric_sandwarrior_death = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 144,
+		to = 203
+	},
+	kr4_hh_alric_sandwarrior_idle = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 32,
+		to = 32
+	},
+	kr4_hh_alric_sandwarrior_raise = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 1,
+		to = 31
+	},
+	kr4_hh_alric_sandwarrior_twisterInit = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 33,
+		to = 61
+	},
+	kr4_hh_alric_sandwarrior_twisterOut = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 91,
+		to = 112
+	},
+	kr4_hh_alric_sandwarrior_walk = {
+		prefix = "kr4_hh_sand_warrior",
+		from = 62,
+		to = 90
+	},
+	kr4_hh_alric_special = {
+		prefix = "kr4_hh_alric",
+		from = 131,
+		to = 180
+	},
+	kr4_hh_alric_summon = {
+		prefix = "kr4_hh_alric",
+		from = 181,
+		to = 218
+	},
+	kr4_hh_alric_tauntIn = {
+		prefix = "kr4_hh_alric",
+		from = 298,
+		to = 305
+	},
+	kr4_hh_alric_tauntLoop = {
+		prefix = "kr4_hh_alric",
+		from = 306,
+		to = 313
+	},
+	kr4_hh_alric_tauntOut = {
+		prefix = "kr4_hh_alric",
+		from = 314,
+		to = 324
+	},
+	kr4_hh_alric_twisterInit = {
+		prefix = "kr4_hh_alric",
+		from = 219,
+		to = 246
+	},
+	kr4_hh_alric_twisterOut = {
+		prefix = "kr4_hh_alric",
+		from = 276,
+		to = 297
+	},
+	kr4_hh_alric_twisterWalk = {
+		prefix = "kr4_hh_alric",
+		from = 247,
+		to = 275
+	},
+	kr4_hh_alric_twisterWalkDown = {
+		prefix = "kr4_hh_alric",
+		from = 247,
+		to = 275
+	},
+	kr4_hh_alric_twisterWalkUp = {
+		prefix = "kr4_hh_alric",
+		from = 247,
+		to = 275
+	},
+	kr4_hh_alric_walk = {
+		prefix = "kr4_hh_alric",
+		from = 15,
+		to = 42
+	},
+	kr4_hh_alric_walkDown = {
+		prefix = "kr4_hh_alric",
+		from = 43,
+		to = 70
+	},
+	kr4_hh_alric_walkUp = {
+		prefix = "kr4_hh_alric",
+		from = 71,
+		to = 98
+	},
+	kr4_hh_assasin_attack = {
+		prefix = "kr4_hh_assasin",
+		from = 2,
+		to = 29
+	},
+	kr4_hh_assasin_death = {
+		prefix = "kr4_hh_assasin",
+		from = 77,
+		to = 91
+	},
+	kr4_hh_assasin_dodge = {
+		prefix = "kr4_hh_assasin",
+		from = 62,
+		to = 76
+	},
+	kr4_hh_assasin_idle = {
+		prefix = "kr4_hh_assasin",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_assasin_instakill = {
+		prefix = "kr4_hh_assasin",
+		from = 30,
+		to = 61
+	},
+	kr4_hh_assasin_walk = {
+		prefix = "kr4_hh_assasin",
+		from = 92,
+		to = 107
+	},
+	kr4_hh_assasin_walkDown = {
+		prefix = "kr4_hh_assasin",
+		from = 108,
+		to = 123
+	},
+	kr4_hh_assasin_walkUp = {
+		prefix = "kr4_hh_assasin",
+		from = 124,
+		to = 139
+	},
+	kr4_hh_blacksmith_achievement_worker_run = {
+		prefix = "kr4_hh_blacksmith_achievement_worker",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_blacksmith_achievement_worker_special = {
+		prefix = "kr4_hh_blacksmith_achievement_worker",
+		from = 2,
+		to = 62
+	},
+	kr4_hh_boat_sail_run = {
+		prefix = "kr4_hh_boat_sail",
+		from = 1,
+		to = 24
+	},
+	kr4_hh_camel_rider_attack = {
+		prefix = "kr4_hh_camel_rider",
+		from = 44,
+		to = 72
+	},
+	kr4_hh_camel_rider_death = {
+		prefix = "kr4_hh_camel_rider",
+		from = 73,
+		to = 96
+	},
+	kr4_hh_camel_rider_idle = {
+		prefix = "kr4_hh_camel_rider",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_camel_rider_walk = {
+		prefix = "kr4_hh_camel_rider",
+		from = 2,
+		to = 15
+	},
+	kr4_hh_camel_rider_walkDown = {
+		prefix = "kr4_hh_camel_rider",
+		from = 16,
+		to = 29
+	},
+	kr4_hh_camel_rider_walkUp = {
+		prefix = "kr4_hh_camel_rider",
+		from = 30,
+		to = 43
+	},
+	kr4_hh_citizen_merchant_death = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 113,
+		to = 136
+	},
+	kr4_hh_citizen_merchant_idle = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_citizen_merchant_melee = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 85,
+		to = 112
+	},
+	kr4_hh_citizen_merchant_proyectile_smoke_run = {
+		prefix = "kr4_hh_citizen_merchant_proyectile_smoke",
+		from = 1,
+		to = 15
+	},
+	kr4_hh_citizen_merchant_range = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 62,
+		to = 84
+	},
+	kr4_hh_citizen_merchant_walk = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_citizen_merchant_walkDown = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_citizen_merchant_walkUp = {
+		prefix = "kr4_hh_citizen_merchant",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_citizen_rugmerchant_attack = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 62,
+		to = 84
+	},
+	kr4_hh_citizen_rugmerchant_death = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 85,
+		to = 102
+	},
+	kr4_hh_citizen_rugmerchant_idle = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_citizen_rugmerchant_walk = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_citizen_rugmerchant_walkDown = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_citizen_rugmerchant_walkUp = {
+		prefix = "kr4_hh_citizen_rugmerchant",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_citizen_snakecharmer_attack = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 62,
+		to = 112
+	},
+	kr4_hh_citizen_snakecharmer_death = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 113,
+		to = 130
+	},
+	kr4_hh_citizen_snakecharmer_idle = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_citizen_snakecharmer_walk = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_citizen_snakecharmer_walkDown = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_citizen_snakecharmer_walkUp = {
+		prefix = "kr4_hh_citizen_snakecharmer",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_coyote_achievement_coyote_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_coyote_achievement_coyote_layer%i",
+		from = 1,
+		to = 94
+	},
+	kr4_hh_coyote_achievement_coyote_layerX_special = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_coyote_achievement_coyote_layer%i",
+		from = 95,
+		to = 242
+	},
+	kr4_hh_croud_HM_down_run = {
+		prefix = "kr4_hh_croud_HM_down",
+		from = 1,
+		to = 11
+	},
+	kr4_hh_croud_HM_left_run = {
+		prefix = "kr4_hh_croud_HM_left",
+		from = 1,
+		to = 11
+	},
+	kr4_hh_croud_HM_right_run = {
+		prefix = "kr4_hh_croud_HM_right",
+		from = 1,
+		to = 11
+	},
+	kr4_hh_croud_confetti_hm_run = {
+		prefix = "kr4_hh_croud_confetti_hm",
+		from = 1,
+		to = 35
+	},
+	kr4_hh_croud_confetti_vez_run = {
+		prefix = "kr4_hh_croud_confetti_vez",
+		from = 1,
+		to = 35
+	},
+	kr4_hh_croud_vez_down_run = {
+		prefix = "kr4_hh_croud_vez_down",
+		from = 1,
+		to = 11
+	},
+	kr4_hh_croud_vez_left_run = {
+		prefix = "kr4_hh_croud_vez_left",
+		from = 1,
+		to = 12
+	},
+	kr4_hh_croud_vez_right_run = {
+		prefix = "kr4_hh_croud_vez_right",
+		from = 1,
+		to = 12
+	},
+	kr4_hh_dafpunk_goblins_layerX_run = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_dafpunk_goblins_layer%i",
+		from = 1,
+		to = 15
+	},
+	kr4_hh_desert_eagle_attack = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 43,
+		to = 52
+	},
+	kr4_hh_desert_eagle_death = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 53,
+		to = 64
+	},
+	kr4_hh_desert_eagle_idle = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 1,
+		to = 14
+	},
+	kr4_hh_desert_eagle_walk = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 1,
+		to = 14
+	},
+	kr4_hh_desert_eagle_walkDown = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 29,
+		to = 42
+	},
+	kr4_hh_desert_eagle_walkUp = {
+		prefix = "kr4_hh_desert_eagle",
+		from = 15,
+		to = 28
+	},
+	kr4_hh_desert_sheep_eat = {
+		prefix = "kr4_hh_desert_sheep",
+		from = 14,
+		to = 60
+	},
+	kr4_hh_desert_sheep_idle = {
+		prefix = "kr4_hh_desert_sheep",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_desert_sheep_walk = {
+		prefix = "kr4_hh_desert_sheep",
+		from = 2,
+		to = 13
+	},
+	kr4_hh_djini_death = {
+		prefix = "kr4_hh_djini",
+		from = 162,
+		to = 192
+	},
+	kr4_hh_djini_idle = {
+		prefix = "kr4_hh_djini",
+		from = 2,
+		to = 26
+	},
+	kr4_hh_djini_lamp_smoke_run = {
+		prefix = "kr4_hh_genie_smoke",
+		from = 1,
+		to = 29
+	},
+	kr4_hh_djini_lamp_spawn_run = {
+		prefix = "kr4_hh_djini_lamp_spawn",
+		from = 1,
+		to = 84
+	},
+	kr4_hh_djini_polimorph = {
+		prefix = "kr4_hh_djini",
+		from = 78,
+		to = 118
+	},
+	kr4_hh_djini_politower = {
+		prefix = "kr4_hh_djini",
+		from = 119,
+		to = 161
+	},
+	kr4_hh_djini_polymorph_unit_effect_run = {
+		prefix = "kr4_hh_djini_polymorph_unit_effect",
+		from = 1,
+		to = 21
+	},
+	kr4_hh_djini_sand_tower_end = {
+		prefix = "kr4_hh_djini_sand_tower",
+		from = 22,
+		to = 43
+	},
+	kr4_hh_djini_sand_tower_loop = {
+		prefix = "kr4_hh_djini_sand_tower",
+		from = 22,
+		to = 22
+	},
+	kr4_hh_djini_sand_tower_start = {
+		prefix = "kr4_hh_djini_sand_tower",
+		from = 1,
+		to = 21
+	},
+	kr4_hh_djini_spawn = {
+		prefix = "kr4_hh_djini",
+		from = 193,
+		to = 214
+	},
+	kr4_hh_djini_walk = {
+		prefix = "kr4_hh_djini",
+		from = 2,
+		to = 26
+	},
+	kr4_hh_djini_walkDown = {
+		prefix = "kr4_hh_djini",
+		from = 27,
+		to = 52
+	},
+	kr4_hh_djini_walkUp = {
+		prefix = "kr4_hh_djini",
+		from = 53,
+		to = 77
+	},
+	kr4_hh_falconeer_aloneAttack = {
+		prefix = "kr4_hh_falconeer",
+		from = 138,
+		to = 156
+	},
+	kr4_hh_falconeer_aloneDeath = {
+		prefix = "kr4_hh_falconeer",
+		from = 157,
+		to = 191
+	},
+	kr4_hh_falconeer_aloneIdle = {
+		prefix = "kr4_hh_falconeer",
+		from = 87,
+		to = 87
+	},
+	kr4_hh_falconeer_aloneWalk = {
+		prefix = "kr4_hh_falconeer",
+		from = 88,
+		to = 103
+	},
+	kr4_hh_falconeer_aloneWalkDown = {
+		prefix = "kr4_hh_falconeer",
+		from = 104,
+		to = 120
+	},
+	kr4_hh_falconeer_aloneWalkUp = {
+		prefix = "kr4_hh_falconeer",
+		from = 121,
+		to = 137
+	},
+	kr4_hh_falconeer_death = {
+		prefix = "kr4_hh_falconeer",
+		from = 192,
+		to = 224
+	},
+	kr4_hh_falconeer_idle = {
+		prefix = "kr4_hh_falconeer",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_falconeer_spawnEagle = {
+		prefix = "kr4_hh_falconeer",
+		from = 52,
+		to = 86
+	},
+	kr4_hh_falconeer_walk = {
+		prefix = "kr4_hh_falconeer",
+		from = 2,
+		to = 17
+	},
+	kr4_hh_falconeer_walkDown = {
+		prefix = "kr4_hh_falconeer",
+		from = 18,
+		to = 34
+	},
+	kr4_hh_falconeer_walkUp = {
+		prefix = "kr4_hh_falconeer",
+		from = 35,
+		to = 51
+	},
+	kr4_hh_hammerhold_archer_arrow_travel = {
+		prefix = "kr4_hh_hammerhold_archer_arrow",
+		from = 1,
+		to = 4
+	},
+	kr4_hh_hammerhold_archer_tower_idle = {
+		prefix = "kr4_hh_hammerhold_archer_tower",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_hammerhold_archer_tower_shooter_idle = {
+		prefix = "kr4_hh_hammerhold_archer_tower_shooter",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_hammerhold_archer_tower_shooter_idleUp = {
+		prefix = "kr4_hh_hammerhold_archer_tower_shooter",
+		from = 23,
+		to = 23
+	},
+	kr4_hh_hammerhold_archer_tower_shooter_shootDown = {
+		prefix = "kr4_hh_hammerhold_archer_tower_shooter",
+		from = 2,
+		to = 22
+	},
+	kr4_hh_hammerhold_archer_tower_shooter_shootUp = {
+		prefix = "kr4_hh_hammerhold_archer_tower_shooter",
+		from = 24,
+		to = 43
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_idleLeft = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 81,
+		to = 81
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_idleRight = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 37,
+		to = 37
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_idleUp = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 60,
+		to = 60
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_idleUpLeft = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 103,
+		to = 103
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_out = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 124,
+		to = 148
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_shootDownLeft = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 82,
+		to = 102
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_shootDownRight = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 38,
+		to = 59
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_shootUpLeft = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 104,
+		to = 123
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_shootUpRight = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 61,
+		to = 80
+	},
+	kr4_hh_hammerhold_roofarcher_layerX_spawn = {
+		layer_from = 1,
+		layer_to = 3,
+		layer_prefix = "kr4_hh_archer_roof_layer%i",
+		from = 1,
+		to = 36
+	},
+	kr4_hh_high_sorcerer_ostrich_eat = {
+		prefix = "kr4_hh_desert_ostrich",
+		from = 17,
+		to = 68
+	},
+	kr4_hh_high_sorcerer_ostrich_idle = {
+		prefix = "kr4_hh_desert_ostrich",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_high_sorcerer_ostrich_walk = {
+		prefix = "kr4_hh_desert_ostrich",
+		from = 2,
+		to = 16
+	},
+	kr4_hh_legion_archer_arrow_travel = {
+		prefix = "kr4_hh_legion_archer_arrow",
+		from = 1,
+		to = 4
+	},
+	kr4_hh_legion_archer_attack = {
+		prefix = "kr4_hh_legion_archer",
+		from = 62,
+		to = 80
+	},
+	kr4_hh_legion_archer_death = {
+		prefix = "kr4_hh_legion_archer",
+		from = 104,
+		to = 121
+	},
+	kr4_hh_legion_archer_idle = {
+		prefix = "kr4_hh_legion_archer",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_legion_archer_range = {
+		prefix = "kr4_hh_legion_archer",
+		from = 81,
+		to = 103
+	},
+	kr4_hh_legion_archer_walk = {
+		prefix = "kr4_hh_legion_archer",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_legion_archer_walkDown = {
+		prefix = "kr4_hh_legion_archer",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_legion_archer_walkUp = {
+		prefix = "kr4_hh_legion_archer",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_legionnaire_attack = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 62,
+		to = 80
+	},
+	kr4_hh_legionnaire_death = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 81,
+		to = 98
+	},
+	kr4_hh_legionnaire_idle = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_legionnaire_walk = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_legionnaire_walkDown = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_legionnaire_walkUp = {
+		prefix = "kr4_hh_hammerhold_soldier",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_magic_carpet_attack = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 40,
+		to = 101
+	},
+	kr4_hh_magic_carpet_death = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 102,
+		to = 120
+	},
+	kr4_hh_magic_carpet_explosion_run = {
+		prefix = "kr4_hh_magic_carpet_explosion",
+		from = 1,
+		to = 24
+	},
+	kr4_hh_magic_carpet_idle = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 1,
+		to = 13
+	},
+	kr4_hh_magic_carpet_trail_run = {
+		prefix = "kr4_hh_magic_carpet_trail",
+		from = 1,
+		to = 12
+	},
+	kr4_hh_magic_carpet_walk = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 1,
+		to = 13
+	},
+	kr4_hh_magic_carpet_walkDown = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 14,
+		to = 26
+	},
+	kr4_hh_magic_carpet_walkUp = {
+		prefix = "kr4_hh_magic_carpet_layer1",
+		from = 27,
+		to = 39
+	},
+	kr4_hh_malik_attack_decal_run = {
+		prefix = "kr4_hh_malik_attack_floor_decal",
+		from = 1,
+		to = 27
+	},
+	kr4_hh_malik_attack_ray_modifier_run = {
+		prefix = "kr4_hh_malik_attack_ray_modifier",
+		from = 1,
+		to = 6
+	},
+	kr4_hh_malik_attack_ray_travel = {
+		prefix = "kr4_hh_malik_attack_ray",
+		from = 1,
+		to = 20
+	},
+	kr4_hh_malik_layerX_death = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 570,
+		to = 602
+	},
+	kr4_hh_malik_layerX_deathEnd = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 637,
+		to = 669
+	},
+	kr4_hh_malik_layerX_deathLoop = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 603,
+		to = 636
+	},
+	kr4_hh_malik_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_malik_layerX_idleWalk = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 237,
+		to = 237
+	},
+	kr4_hh_malik_layerX_jumpLand = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 432,
+		to = 460
+	},
+	kr4_hh_malik_layerX_jumpLaunch = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 389,
+		to = 424
+	},
+	kr4_hh_malik_layerX_jumpTravel = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 425,
+		to = 431
+	},
+	kr4_hh_malik_jump_decal_run = {
+		prefix = "kr4_hh_malik_jump_decal",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_malik_layerX_melee = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 290,
+		to = 343
+	},
+	kr4_hh_malik_layerX_range = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 344,
+		to = 388
+	},
+	kr4_hh_malik_layerX_sitAngry = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 2,
+		to = 57
+	},
+	kr4_hh_malik_layerX_sitJump = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 180,
+		to = 236
+	},
+	kr4_hh_malik_layerX_sitLaugh = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 111,
+		to = 179
+	},
+	kr4_hh_malik_layerX_sitTauntEnd = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 98,
+		to = 110
+	},
+	kr4_hh_malik_layerX_sitTauntIn = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 58,
+		to = 63
+	},
+	kr4_hh_malik_layerX_sitTauntLoop = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 64,
+		to = 97
+	},
+	kr4_hh_malik_layerX_special = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 461,
+		to = 525
+	},
+	kr4_hh_malik_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 526,
+		to = 569
+	},
+	kr4_hh_malik_tower_explotion_loop = {
+		prefix = "kr4_hh_malik_towerdestroction_explotion",
+		from = 50,
+		to = 50
+	},
+	kr4_hh_malik_tower_explotion_start = {
+		prefix = "kr4_hh_malik_towerdestroction_explotion",
+		from = 1,
+		to = 50
+	},
+	kr4_hh_malik_towerdestroction_ray_run = {
+		prefix = "kr4_hh_malik_towerdestroction_ray",
+		from = 1,
+		to = 16
+	},
+	kr4_hh_malik_layerX_walk = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_malik_layer%i",
+		from = 238,
+		to = 289
+	},
+	kr4_hh_mirage_attack = {
+		prefix = "kr4_hh_mirage",
+		from = 72,
+		to = 96
+	},
+	kr4_hh_mirage_back_light_run = {
+		prefix = "kr4_hh_mirage_back_light",
+		from = 1,
+		to = 15
+	},
+	kr4_hh_mirage_clon_attack = {
+		prefix = "kr4_hh_mirage_clon",
+		from = 2,
+		to = 25
+	},
+	kr4_hh_mirage_clon_death = {
+		prefix = "kr4_hh_mirage_clon",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_mirage_clon_idle = {
+		prefix = "kr4_hh_mirage_clon",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_mirage_copies = {
+		prefix = "kr4_hh_mirage",
+		from = 141,
+		to = 183
+	},
+	kr4_hh_mirage_death = {
+		prefix = "kr4_hh_mirage",
+		from = 304,
+		to = 349
+	},
+	kr4_hh_mirage_deathLoop = {
+		prefix = "kr4_hh_mirage",
+		from = 350,
+		to = 376
+	},
+	kr4_hh_mirage_decal_run = {
+		prefix = "kr4_hh_mirage_decal",
+		from = 1,
+		to = 15
+	},
+	kr4_hh_mirage_dodgeIn = {
+		prefix = "kr4_hh_mirage",
+		from = 56,
+		to = 71
+	},
+	kr4_hh_mirage_dodgeOut = {
+		prefix = "kr4_hh_mirage",
+		from = 51,
+		to = 55
+	},
+	kr4_hh_mirage_goIn = {
+		prefix = "kr4_hh_mirage",
+		from = 26,
+		to = 50
+	},
+	kr4_hh_mirage_goOut = {
+		prefix = "kr4_hh_mirage",
+		from = 2,
+		to = 25
+	},
+	kr4_hh_mirage_hit_run = {
+		prefix = "kr4_hh_mirage_hit",
+		from = 1,
+		to = 6
+	},
+	kr4_hh_mirage_horn = {
+		prefix = "kr4_hh_mirage",
+		from = 97,
+		to = 140
+	},
+	kr4_hh_mirage_idle = {
+		prefix = "kr4_hh_mirage",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_mirage_rangeAttack = {
+		prefix = "kr4_hh_mirage",
+		from = 244,
+		to = 273
+	},
+	kr4_hh_mirage_rangeAttackUp = {
+		prefix = "kr4_hh_mirage",
+		from = 274,
+		to = 303
+	},
+	kr4_hh_mirage_skill_decal_sand_run = {
+		prefix = "kr4_hh_mirage_skill_decal_sand",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_mirage_skill_decal_smoke_run = {
+		prefix = "kr4_hh_mirage_skill_decal_smoke",
+		from = 1,
+		to = 22
+	},
+	kr4_hh_mirage_smoke_in_run = {
+		prefix = "kr4_hh_mirage_smoke",
+		from = 33,
+		to = 52
+	},
+	kr4_hh_mirage_smoke_out_run = {
+		prefix = "kr4_hh_mirage_smoke",
+		from = 1,
+		to = 32
+	},
+	kr4_hh_mirage_walk = {
+		prefix = "kr4_hh_mirage",
+		from = 184,
+		to = 203
+	},
+	kr4_hh_mirage_walkDown = {
+		prefix = "kr4_hh_mirage",
+		from = 224,
+		to = 243
+	},
+	kr4_hh_mirage_walkUp = {
+		prefix = "kr4_hh_mirage",
+		from = 204,
+		to = 223
+	},
+	kr4_hh_nomad_attack = {
+		prefix = "kr4_hh_nomad",
+		from = 139,
+		to = 173
+	},
+	kr4_hh_nomad_death = {
+		prefix = "kr4_hh_nomad",
+		from = 174,
+		to = 198
+	},
+	kr4_hh_nomad_idle = {
+		prefix = "kr4_hh_nomad",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_nomad_shadowIn = {
+		prefix = "kr4_hh_nomad",
+		from = 55,
+		to = 72
+	},
+	kr4_hh_nomad_shadowOut = {
+		prefix = "kr4_hh_nomad",
+		from = 50,
+		to = 54
+	},
+	kr4_hh_nomad_spawn = {
+		prefix = "kr4_hh_nomad",
+		from = 200,
+		to = 243
+	},
+	kr4_hh_nomad_throwDown = {
+		prefix = "kr4_hh_nomad",
+		from = 95,
+		to = 116
+	},
+	kr4_hh_nomad_throwRight = {
+		prefix = "kr4_hh_nomad",
+		from = 73,
+		to = 94
+	},
+	kr4_hh_nomad_throwUp = {
+		prefix = "kr4_hh_nomad",
+		from = 117,
+		to = 138
+	},
+	kr4_hh_nomad_walk = {
+		prefix = "kr4_hh_nomad",
+		from = 2,
+		to = 17
+	},
+	kr4_hh_nomad_walkDown = {
+		prefix = "kr4_hh_nomad",
+		from = 18,
+		to = 33
+	},
+	kr4_hh_nomad_walkUp = {
+		prefix = "kr4_hh_nomad",
+		from = 34,
+		to = 49
+	},
+	kr4_hh_sand_mysthic_attack = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 62,
+		to = 82
+	},
+	kr4_hh_sand_mysthic_death = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 178,
+		to = 226
+	},
+	kr4_hh_sand_mysthic_heal = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 118,
+		to = 177
+	},
+	kr4_hh_sand_mysthic_healing_modifier_run = {
+		prefix = "kr4_hh_sand_mysthic_healing_modifier",
+		from = 1,
+		to = 24
+	},
+	kr4_hh_sand_mysthic_healing_run = {
+		prefix = "kr4_hh_sand_mysthic_healing",
+		from = 1,
+		to = 25
+	},
+	kr4_hh_sand_mysthic_idle = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_sand_mysthic_range = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 83,
+		to = 117
+	},
+	kr4_hh_sand_mysthic_ray_explosion_run = {
+		prefix = "kr4_hh_sand_mysthic_ray_explosion",
+		from = 1,
+		to = 20
+	},
+	kr4_hh_sand_mysthic_ray_hit_run = {
+		prefix = "kr4_hh_sand_mysthic_ray_hit",
+		from = 1,
+		to = 20
+	},
+	kr4_hh_sand_mysthic_ray_travel = {
+		prefix = "kr4_hh_sand_mysthic_ray_projectile",
+		from = 1,
+		to = 13
+	},
+	kr4_hh_sand_mysthic_walk = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 2,
+		to = 21
+	},
+	kr4_hh_sand_mysthic_walkDown = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 22,
+		to = 41
+	},
+	kr4_hh_sand_mysthic_walkUp = {
+		prefix = "kr4_hh_sand_mysthic",
+		from = 42,
+		to = 61
+	},
+	kr4_hh_shatra_layerX_action = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 118,
+		to = 141
+	},
+	kr4_hh_shatra_layerX_actionDeath = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 258,
+		to = 281
+	},
+	kr4_hh_shatra_layerX_death = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 160,
+		to = 231
+	},
+	kr4_hh_shatra_layerX_idle = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 2,
+		to = 2
+	},
+	kr4_hh_shatra_layerX_idleDeath = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 232,
+		to = 244
+	},
+	kr4_hh_shatra_layerX_idleFight = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 89,
+		to = 117
+	},
+	kr4_hh_shatra_ship_layerX_ab_run = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "kr4_hh_shatra_ship_layer%i",
+		from = 150,
+		to = 300
+	},
+	kr4_hh_shatra_ship_layerX_dr_run = {
+		layer_from = 1,
+		layer_to = 4,
+		layer_prefix = "kr4_hh_shatra_ship_layer%i",
+		from = 1,
+		to = 149
+	},
+	kr4_hh_shatra_layerX_spawn = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 1,
+		to = 88
+	},
+	kr4_hh_shatra_layerX_taunt = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 142,
+		to = 159
+	},
+	kr4_hh_shatra_layerX_tauntDeath = {
+		layer_from = 1,
+		layer_to = 7,
+		layer_prefix = "kr4_hh_shatra_layer%i",
+		from = 245,
+		to = 257
+	},
+	kr4_hh_special_malagar_idle = {
+		prefix = "kr4_hh_special_malagar",
+		from = 1,
+		to = 24
+	},
+	kr4_hh_special_malagar_run = {
+		prefix = "kr4_hh_special_malagar",
+		from = 25,
+		to = 105
+	},
+	kr4_hh_stage32_blacksmith_layerX_cast = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_blacksmith_achievement_layer%i",
+		from = 19,
+		to = 107
+	},
+	kr4_hh_stage32_blacksmith_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_blacksmith_achievement_layer%i",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_stage32_blacksmith_layerX_special = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_blacksmith_achievement_layer%i",
+		from = 108,
+		to = 219
+	},
+	kr4_hh_stage32_camp_flag_run = {
+		prefix = "kr4_hh_camp_flag",
+		from = 1,
+		to = 27
+	},
+	kr4_hh_stage32_canon_explotion_run = {
+		prefix = "kr4_hh_stage32_canon_explotion",
+		from = 1,
+		to = 23
+	},
+	kr4_hh_stage32_canon_idle = {
+		prefix = "kr4_hh_stage32_canon",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_stage32_canon_run = {
+		prefix = "kr4_hh_stage32_canon",
+		from = 2,
+		to = 30
+	},
+	kr4_hh_stage32_canon_sign_run = {
+		prefix = "kr4_hh_stage32_canon_sign",
+		from = 1,
+		to = 64
+	},
+	kr4_hh_stage32_canon_target_run = {
+		prefix = "kr4_hh_stage32_canon_target",
+		from = 1,
+		to = 10
+	},
+	kr4_hh_stage32_firepit_run = {
+		prefix = "kr4_hh_firepit",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_33_stage32_firepit_run = {
+		prefix = "kr4_hh_33_firepit",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_stage32_ships_flag_run = {
+		prefix = "kr4_hh_ships_flag",
+		from = 1,
+		to = 15
+	},
+	kr4_hh_stage34_sarcophagus_layerX_close = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_sarcophagus_tower_layer%i",
+		from = 19,
+		to = 28
+	},
+	kr4_hh_stage34_sarcophagus_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_sarcophagus_tower_layer%i",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_stage34_sarcophagus_layerX_loop = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_sarcophagus_tower_layer%i",
+		from = 18,
+		to = 18
+	},
+	kr4_hh_stage34_sarcophagus_layerX_open = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_sarcophagus_tower_layer%i",
+		from = 1,
+		to = 18
+	},
+	kr4_hh_stage35_fountain_run = {
+		prefix = "kr4_hh_deco_fountain",
+		from = 1,
+		to = 16
+	},
+	kr4_hh_tower_hammerhold_barrack_layerX_close = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_hammerhold_barrack_layer%i",
+		from = 19,
+		to = 31
+	},
+	kr4_hh_tower_hammerhold_barrack_layerX_idle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_hammerhold_barrack_layer%i",
+		from = 2,
+		to = 2
+	},
+	kr4_hh_tower_hammerhold_barrack_layerX_open = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_hammerhold_barrack_layer%i",
+		from = 3,
+		to = 18
+	},
+	kr4_hh_tower_hammerhold_barrack_layerX_openIdle = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_hammerhold_barrack_layer%i",
+		from = 18,
+		to = 18
+	},
+	kr4_hh_tower_hammerhold_barrack_layerX_openclose = {
+		layer_from = 1,
+		layer_to = 2,
+		layer_prefix = "kr4_hh_hammerhold_barrack_layer%i",
+		from = 3,
+		to = 32
+	},
+	kr4_hh_war_elephant_archer_mount_idle = {
+		prefix = "kr4_hh_war_elephant_archer_mount_layer1",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_war_elephant_archer_unit_idle = {
+		prefix = "kr4_hh_war_elephant_archer_unit_layer1",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_war_elephant_archer_unit_range = {
+		prefix = "kr4_hh_war_elephant_archer_unit_layer1",
+		from = 2,
+		to = 24
+	},
+	kr4_hh_war_elephant_archers_death = {
+		prefix = "kr4_hh_war_elephant_archers",
+		from = 35,
+		to = 71
+	},
+	kr4_hh_war_elephant_archers_idle = {
+		prefix = "kr4_hh_war_elephant_archers",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_war_elephant_archers_walk = {
+		prefix = "kr4_hh_war_elephant_archers",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_war_elephant_archers_walkDown = {
+		prefix = "kr4_hh_war_elephant_archers",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_war_elephant_archers_walkUp = {
+		prefix = "kr4_hh_war_elephant_archers",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_war_elephant_drummer_buff_unit_run = {
+		prefix = "kr4_hh_war_elephant_drummer_buff_unit",
+		from = 1,
+		to = 20
+	},
+	kr4_hh_war_elephant_drummer_death = {
+		prefix = "kr4_hh_war_elephant_drummer",
+		from = 35,
+		to = 71
+	},
+	kr4_hh_war_elephant_drummer_decal_run = {
+		prefix = "kr4_hh_war_elephant_drummer_decal",
+		from = 1,
+		to = 20
+	},
+	kr4_hh_war_elephant_drummer_idle = {
+		prefix = "kr4_hh_war_elephant_drummer",
+		from = 1,
+		to = 1
+	},
+	kr4_hh_war_elephant_drummer_only_idle = {
+		prefix = "kr4_hh_war_elephant_drummer_only_layer1",
+		from = 1,
+		to = 25
+	},
+	kr4_hh_war_elephant_drummer_only_playIn = {
+		prefix = "kr4_hh_war_elephant_drummer_only_layer1",
+		from = 26,
+		to = 33
+	},
+	kr4_hh_war_elephant_drummer_only_playLoop = {
+		prefix = "kr4_hh_war_elephant_drummer_only_layer1",
+		from = 34,
+		to = 61
+	},
+	kr4_hh_war_elephant_drummer_only_playOut = {
+		prefix = "kr4_hh_war_elephant_drummer_only_layer1",
+		from = 62,
+		to = 71
+	},
+	kr4_hh_war_elephant_drummer_walk = {
+		prefix = "kr4_hh_war_elephant_drummer",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_war_elephant_drummer_walkDown = {
+		prefix = "kr4_hh_war_elephant_drummer",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_war_elephant_drummer_walkUp = {
+		prefix = "kr4_hh_war_elephant_drummer",
+		from = 1,
+		to = 34
+	},
+	kr4_hh_water_sparks_loop = {
+		prefix = "kr4_hh_water_sparks",
+		from = 1,
+		to = 40
+	},
+	kr4_hh_water_sparks_run = {
+		prefix = "kr4_hh_water_sparks",
+		from = 1,
+		to = 85
+	},
+	kr4_hh_33_water_sparks_run = {
+		prefix = "kr4_hh_33_water_sparks",
+		from = 1,
+		to = 85
+	},
 	kr4_bone_carrier_attack = {
 		from = 129,
 		prefix = "kr4_bone_carrier",

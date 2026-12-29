@@ -20048,3 +20048,339 @@ tt.render.sprites[1].anchor = v(0.5, 0.25)
 tt.render.sprites[1].name = "in"
 tt.render.sprites[1].z = Z_OBJECTS + 1
 tt.main_script.update = scripts.enemy_anurian.shield
+
+tt = kr4_branch_enemy("legionnaire", 280, 36, 7, 1, 30, 0.2, 93)
+tt.render.sprites[1].prefix = "kr4_hh_legionnaire"
+tt.render.sprites[2].name = "kr4_hh_hammerhold_soldier_shadow"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 14
+tt.melee.attacks[1].damage_max = 22
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.3
+
+tt = kr4_branch_enemy("legion_archer", 140, 39, 12, 1, 30, 0.2, 94)
+tt.render.sprites[1].prefix = "kr4_hh_legion_archer"
+tt.render.sprites[2].name = "kr4_hh_legion_archer_shadow"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 8
+tt.melee.attacks[1].damage_max = 12
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.3
+AC(tt, "ranged")
+tt.ranged.attacks[1].animation = "range"
+tt.ranged.attacks[1].bullet = "bullet_kr4_hh_arrow"
+tt.ranged.attacks[1].bullet_start_offset = {v(5, 17)}
+tt.ranged.attacks[1].cooldown = 0.8
+tt.ranged.attacks[1].shoot_time = 0.3
+tt.ranged.attacks[1].min_range = 25
+tt.ranged.attacks[1].max_range = 175
+
+tt = kr4_branch_enemy("camel_rider", 410, 60, 35, 2, 60, 0.3, 95)
+tt.render.sprites[1].prefix = "kr4_hh_camel_rider"
+tt.render.sprites[2].name = "kr4_hh_camel_rider_shadow"
+AC(tt, "death_spawns")
+tt.death_spawns.name = "enemy_legionnaire"
+tt.death_spawns.delay = 0.37
+tt.sound_events.death = "kr4_enemies_sandstorm_camel_rider_death_1"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 35
+tt.melee.attacks[1].damage_max = 50
+tt.melee.attacks[1].cooldown = 1.3
+tt.melee.attacks[1].hit_time = 0.5
+
+tt = kr4_branch_enemy("legion_nomad", 270, 60, 5, 1, 30, 0.19, 97)
+tt.render.sprites[1].prefix = "kr4_hh_nomad"
+tt.render.sprites[2].name = "kr4_hh_nomad_shadow"
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 16
+tt.melee.attacks[1].damage_max = 24
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.53
+AC(tt, "ranged")
+tt.ranged.attacks[1].animation = "throwRight"
+tt.ranged.attacks[1].bullet = "bullet_kr4_hh_knife"
+tt.ranged.attacks[1].bullet_start_offset = {v(5, 16)}
+tt.ranged.attacks[1].cooldown = 1.2
+tt.ranged.attacks[1].shoot_time = 0.35
+tt.ranged.attacks[1].min_range = 25
+tt.ranged.attacks[1].max_range = 125
+
+tt = kr4_branch_enemy("djini", 1350, 22, 60, 2, 48, 0.315, 96)
+tt.health.magic_armor = 0.9
+tt.render.sprites[1].prefix = "kr4_hh_djini"
+tt.render.sprites[2].name = "kr4_hh_djini_shadow"
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+
+tt = kr4_branch_enemy("magic_carpet", 320, 40, 25, 1, 72, 0.23, 99)
+tt.health.magic_armor = 0.5
+tt.render.sprites[1].prefix = "kr4_hh_magic_carpet"
+tt.render.sprites[2].name = "kr4_hh_magic_carpet_shadow"
+tt.vis.flags = bor(F_ENEMY, F_FLYING)
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.unit.blood_color = BLOOD_NONE
+tt.sound_events.death = "kr4_enemies_sandstorm_magic_carpet_death"
+AC(tt, "ranged")
+tt.ranged.attacks[1].animation = "attack"
+tt.ranged.attacks[1].bullet = "bullet_kr4_hh_carpet"
+tt.ranged.attacks[1].bullet_start_offset = {v(0, 50)}
+tt.ranged.attacks[1].cooldown = 4
+tt.ranged.attacks[1].shoot_time = 1.64
+tt.ranged.attacks[1].min_range = 0
+tt.ranged.attacks[1].max_range = 120
+
+tt = kr4_branch_enemy("falconeer", 360, 36, 30, 1, 42, 0.2, 98)
+tt.health.armor = 0.4
+tt.render.sprites[1].prefix = "kr4_hh_falconeer"
+tt.render.sprites[2].name = "kr4_hh_falconeer_shadow"
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+AC(tt, "melee")
+tt.melee.attacks[1].animation = "aloneAttack"
+tt.melee.attacks[1].damage_min = 30
+tt.melee.attacks[1].damage_max = 45
+tt.melee.attacks[1].cooldown = 1.5
+tt.melee.attacks[1].hit_time = 0.3
+
+tt = kr4_branch_enemy("desert_eagle", 60, 70, 0, 1, 50, 0.45, 110)
+tt.render.sprites[1].prefix = "kr4_hh_desert_eagle"
+tt.render.sprites[2].name = "kr4_hh_desert_eagle_shadow"
+tt.vis.flags = bor(F_ENEMY, F_FLYING)
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.unit.blood_color = BLOOD_NONE
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+tt.sound_events.death = "kr4_enemies_sandstorm_eagle_death_1"
+
+tt = kr4_branch_enemy("sand_mysthic", 550, 27, 45, 1, 37, 0.2, 100)
+tt.health.magic_armor = 0.6
+tt.render.sprites[1].prefix = "kr4_hh_sand_mysthic"
+tt.render.sprites[2].name = "kr4_hh_sand_mysthic_shadow"
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+tt.sound_events.death = "kr4_enemies_sandstorm_sand_mysthic_death"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 10
+tt.melee.attacks[1].damage_max = 16
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.4
+AC(tt, "ranged")
+tt.ranged.attacks[1].animation = "range"
+tt.ranged.attacks[1].bullet = "bullet_kr4_hh_sand"
+tt.ranged.attacks[1].bullet_start_offset = {v(12, 41)}
+tt.ranged.attacks[1].cooldown = 2
+tt.ranged.attacks[1].shoot_time = 0.59
+tt.ranged.attacks[1].min_range = 45
+tt.ranged.attacks[1].max_range = 175
+
+tt = kr4_branch_enemy("assassin", 500, 50, 35, 1, 34, 0.08, 103)
+tt.render.sprites[1].prefix = "kr4_hh_assasin"
+tt.render.sprites[2].name = "kr4_hh_assasin_shadow"
+AC(tt, "dodge")
+tt.dodge.chance = 0.15
+tt.dodge.silent = true
+AC(tt, "melee")
+tt.melee.attacks[2] = CC("melee_attack")
+tt.melee.attacks[1].animation = "instakill"
+tt.melee.attacks[1].chance = 0.15
+tt.melee.attacks[1].damage_type = DAMAGE_INSTAKILL
+tt.melee.attacks[1].vis_bans = bor(F_HERO, F_BOSS)
+tt.melee.attacks[1].hit_time = 0.46
+tt.melee.attacks[1].cooldown = 0.45
+tt.melee.attacks[1].sound = "kr4_enemies_sandstorm_assassin_instakill"
+tt.melee.attacks[2].damage_min = 26
+tt.melee.attacks[2].damage_max = 38
+tt.melee.attacks[2].cooldown = 0.5
+tt.melee.attacks[2].hit_time = 0.3
+
+tt = kr4_branch_enemy("war_elephant", 2800, 10, 225, 3, 90, 0.1, 102)
+tt.health.armor = 0.8
+tt.render.sprites[1].prefix = "kr4_hh_war_elephant_drummer"
+tt.render.sprites[2].name = "kr4_hh_war_elephant_drummer_shadow"
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.bans = bor(tt.vis.bans, F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT)
+tt.unit.can_explode = false
+tt.render.sprites[3] = CC("sprite")
+tt.render.sprites[3].prefix = "kr4_hh_war_elephant_drummer_only"
+tt.render.sprites[3].name = "idle"
+tt.render.sprites[3].anchor = v(0.5, 0.1)
+tt.render.sprites[3].offset = v(-16, 68)
+tt.render.sprites[3].ignore_start = true
+tt.render.sprites[3].draw_order = 3
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+tt.sound_events.death = "kr4_enemies_sandstorm_elephant_death"
+
+tt = kr4_branch_enemy("elephant_lancer", 2800, 10, 225, 3, 90, 0.1, 101)
+tt.health.armor = 0.8
+tt.render.sprites[1].prefix = "kr4_hh_war_elephant_archers"
+tt.render.sprites[2].name = "kr4_hh_war_elephant_archers_shadow"
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
+tt.unit.size = UNIT_SIZE_LARGE
+tt.vis.bans = bor(tt.vis.bans, F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT)
+tt.unit.can_explode = false
+tt.render.sprites[3] = CC("sprite")
+tt.render.sprites[3].prefix = "kr4_hh_war_elephant_archer_mount"
+tt.render.sprites[3].name = "idle"
+tt.render.sprites[3].anchor = v(0.5, 0.1)
+tt.render.sprites[3].offset = v(-21, 53)
+tt.render.sprites[3].ignore_start = true
+tt.render.sprites[3].draw_order = 3
+tt.render.sprites[4] = CC("sprite")
+tt.render.sprites[4].prefix = "kr4_hh_war_elephant_archer_unit"
+tt.render.sprites[4].name = "idle"
+tt.render.sprites[4].anchor = v(0.5, 0.1)
+tt.render.sprites[4].offset = v(-27, 56)
+tt.render.sprites[4].ignore_start = true
+tt.render.sprites[4].draw_order = 4
+tt.render.sprites[5] = CC("sprite")
+tt.render.sprites[5].prefix = "kr4_hh_war_elephant_archer_unit"
+tt.render.sprites[5].name = "idle"
+tt.render.sprites[5].anchor = v(0.5, 0.1)
+tt.render.sprites[5].offset = v(-10, 56)
+tt.render.sprites[5].ignore_start = true
+tt.render.sprites[5].draw_order = 5
+tt.main_script.update = scripts.enemy_kr4_sandstorm.update
+tt.sound_events.death = "kr4_enemies_sandstorm_elephant_death"
+
+tt = kr4_branch_enemy("mirage_clon", 300, 36, 7, 1, 37, 0.15, 107)
+tt.render.sprites[1].prefix = "kr4_hh_mirage_clon"
+tt.render.sprites[2].name = "kr4_hh_mirage_shadow"
+tt.info.i18n_key = "ENEMY_MIRAGE_PATH"
+tt.render.sprites[1].angles.walk = {"idle"}
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 76
+tt.melee.attacks[1].damage_max = 92
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.3
+
+tt = kr4_branch_enemy("hammerhold_citizen", 30, 39, 12, 1, 30, 0.125, 106)
+tt.render.sprites[1].prefix = "kr4_hh_citizen_merchant"
+tt.render.sprites[2].name = "kr4_hh_citizen_merchant_shadow"
+tt.info.i18n_key = "ENEMY_CITIZEN_MERCHANT"
+AC(tt, "melee")
+tt.melee.attacks[1].animation = "melee"
+tt.melee.attacks[1].damage_min = 8
+tt.melee.attacks[1].damage_max = 12
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.43
+AC(tt, "ranged")
+tt.ranged.attacks[1].animation = "range"
+tt.ranged.attacks[1].bullet = "bullet_kr4_hh_pot"
+tt.ranged.attacks[1].bullet_start_offset = {v(5, 17)}
+tt.ranged.attacks[1].cooldown = 0.7
+tt.ranged.attacks[1].shoot_time = 0.42
+tt.ranged.attacks[1].min_range = 100
+tt.ranged.attacks[1].max_range = 280
+tt.ranged.attacks[1].hold_advance = true
+
+tt = kr4_branch_enemy("hammerhold_citizen_rugmerchant", 40, 39, 12, 1, 32, 0.08, 104)
+tt.render.sprites[1].prefix = "kr4_hh_citizen_rugmerchant"
+tt.render.sprites[2].name = "kr4_hh_citizen_rugmerchant_shadow"
+tt.info.i18n_key = "ENEMY_CITIZEN_RUGMERCHANT"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 8
+tt.melee.attacks[1].damage_max = 12
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 0.3
+
+tt = kr4_branch_enemy("hammerhold_citizen_snakecharmer", 40, 39, 12, 1, 32, 0.09, 105)
+tt.render.sprites[1].prefix = "kr4_hh_citizen_snakecharmer"
+tt.render.sprites[2].name = "kr4_hh_citizen_snakecharmer_shadow"
+tt.info.i18n_key = "ENEMY_CITIZEN_SNAKECHARMER"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 8
+tt.melee.attacks[1].damage_max = 12
+tt.melee.attacks[1].cooldown = 1
+tt.melee.attacks[1].hit_time = 1.06
+
+tt = kr4_branch_enemy("alric_sandwarrior", 350, 65, 35, 1, 38, 0.28, 109)
+tt.render.sprites[1].prefix = "kr4_hh_alric_sandwarrior"
+tt.render.sprites[2].name = "kr4_hh_sand_warrior_shadow"
+tt.render.sprites[1].angles.walk = {"walk"}
+tt.render.sprites[1].name = "raise"
+tt.sound_events.raise = "alric_sandwarrior_spawn"
+tt.sound_events.death = "alric_sandwarrior_death1"
+AC(tt, "melee")
+tt.melee.attacks[1].damage_min = 52
+tt.melee.attacks[1].damage_max = 76
+tt.melee.attacks[1].cooldown = 0.5
+tt.melee.attacks[1].hit_time = 0.46
+
+tt = RT("bullet_kr4_hh_arrow", "arrow")
+tt.bullet.damage_min = 14
+tt.bullet.damage_max = 18
+tt.bullet.flight_time = 0.5
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_legion_archer_arrow_travel"
+tt.render.sprites[1].animated = true
+
+tt = RT("bullet_kr4_hh_pot", "arrow")
+tt.bullet.damage_min = 8
+tt.bullet.damage_max = 12
+tt.bullet.flight_time = 0.5
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_legion_archer_arrow_travel"
+tt.render.sprites[1].animated = true
+tt.bullet.hit_fx = "fx_kr4_hh_citizen_merchant_proyectile_smoke"
+
+tt = RT("bullet_kr4_hh_knife", "arrow")
+tt.bullet.damage_min = 16
+tt.bullet.damage_max = 24
+tt.bullet.flight_time = 0.2
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_nomad_proyectile"
+tt.render.sprites[1].animated = false
+
+tt = RT("bullet_kr4_hh_kunai", "arrow")
+tt.bullet.damage_min = 150
+tt.bullet.damage_max = 190
+tt.bullet.flight_time = 0.2
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_mirage_kunai"
+tt.render.sprites[1].animated = false
+tt.bullet.hit_fx = "fx_kr4_hh_mirage_hit"
+
+tt = RT("bullet_kr4_hh_bolt", "arrow")
+tt.bullet.damage_min = 390
+tt.bullet.damage_max = 480
+tt.bullet.flight_time = 0.2
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_malik_attack_ray_travel"
+tt.render.sprites[1].animated = true
+tt.bullet.damage_type = DAMAGE_MAGICAL
+tt.bullet.hit_fx = "fx_kr4_hh_malik_attack_ray_modifier"
+tt.sound_events.insert = "malik_ranged_attack"
+
+tt = RT("bullet_kr4_hh_sand", "bullet_griffin_bombardier")
+tt.bullet.damage_min = 220
+tt.bullet.damage_max = 260
+tt.bullet.flight_time = 0.5
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_sand_mysthic_ray_travel"
+tt.render.sprites[1].animated = true
+tt.bullet.damage_radius = 95
+tt.bullet.hit_fx = "fx_kr4_hh_sand_mysthic_ray_explosion"
+tt.sound_events.insert = "kr4_enemies_sandstorm_sand_mysthic_attack_1"
+
+tt = RT("bullet_kr4_hh_carpet", "bullet_griffin_bombardier")
+tt.bullet.damage_min = 48
+tt.bullet.damage_max = 72
+tt.bullet.flight_time = 0.5
+tt.bullet.pop = nil
+tt.bullet.miss_decal = nil
+tt.render.sprites[1].name = "kr4_hh_magic_carpet_projectile"
+tt.render.sprites[1].animated = false
+tt.bullet.damage_radius = 60
+tt.bullet.hit_fx = "fx_kr4_hh_magic_carpet_explosion"
+tt.sound_events.insert = "kr4_enemies_sandstorm_magic_carpet_attack"
+
+tt = RT("bullet_kr4_hh_lancer", "bullet_kr4_hh_arrow")
+tt.bullet.damage_min = 8
+tt.bullet.damage_max = 12

@@ -1,4 +1,558 @@
 return {
+	kr4_enemies_sandstorm_assassin_instakill = {
+		files = {"kr4_sfx_assassin_instakill_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_magic_carpet_attack_preparation = {
+		files = {"kr4_sfx_carpet_attack-preparation_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_magic_carpet_attack = {
+		files = {"kr4_sfx_carpet_attack_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_magic_carpet_death = {
+		files = {"kr4_sfx_carpet_death_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_lamp = {
+		files = {"kr4_sfx_djinn_lamp_v1.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_spawn = {
+		files = {"kr4_sfx_djinn_spawn_v1.ogg"},
+		gain = 0.4,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_polymorph_towers = {
+		files = {"kr4_sfx_djinn_polymorph_towers_v2.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_polymorph_units = {
+		files = {"kr4_sfx_djinn_polymorph_units_v2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_polymorph_goat_1 = {
+		files = {"kr4_sfx_djini_polymorph_animals_goat_var1_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_dijinni_polymorph_goat_2 = {
+		files = {"kr4_sfx_djini_polymorph_animals_goat_var2_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_falconeer_bird = {
+		files = {"kr4_sfx_falconner_bird_command_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_eagle_ambient_1 = {
+		files = {"kr4_sfx_eagle_ambient_var1.ogg"},
+		gain = 0.3,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_eagle_ambient_2 = {
+		files = {"kr4_sfx_eagle_ambient_var2.ogg"},
+		gain = 0.3,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_eagle_death_1 = {
+		files = {"kr4_sfx_desert_eagle_death_var1_v2.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_eagle_death_2 = {
+		files = {"kr4_sfx_desert_eagle_death_var2_v2.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_eagle_death_3 = {
+		files = {"kr4_sfx_desert_eagle_death_var3_v2.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_camel_rider_death_1 = {
+		files = {"kr4_sfx_cammel_death_var1_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_camel_rider_death_2 = {
+		files = {"kr4_sfx_cammel_death_var2_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_camel_rider_death_3 = {
+		files = {"kr4_sfx_cammel_death_var3_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_sand_mysthic_attack_1 = {
+		files = {"kr4_sfx_sand_mystic_attack_var1_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_sand_mysthic_attack_2 = {
+		files = {"kr4_sfx_sand_mystic_attack_var2_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_sand_mysthic_heal = {
+		files = {"kr4_sfx_sand_mystic_heal_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_sand_mysthic_death = {
+		files = {"kr4_sfx_sand_mystic_death_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_nomad_spawn = {
+		files = {"kr4_sfx_nomad_spawn_var1_v2.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_nomad_dodge = {
+		files = {"kr4_sfx_mirage_dodge_v2.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_elephant_death = {
+		files = {"kr4_sfx_elephant_death_v1.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_elephant_drums = {
+		files = {"kr4_sfx_elephant_buff_v2_LOOP_withTail.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_elephant_ambient_1 = {
+		files = {"kr4_sfx_elephant_ambient_var1.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	kr4_enemies_sandstorm_elephant_ambient_2 = {
+		files = {"kr4_sfx_elephant_ambient_var2.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_malagar_appear = {
+		files = {"kr4_sfx_achievement_malagar_appear_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_malagar_disappear = {
+		files = {"kr4_sfx_achievement_malagar_disappear_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_cannon_shot = {
+		files = {"kr4_sfx_dlc_cannon_shoot_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_cannon_shot_explotion = {
+		files = {"kr4_sfx_dlc_cannon_explosion_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_blacksmith_tap_hammer = {
+		files = {"kr4_sfx_achievement_blacksmith_tap_hammer_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_blacksmith_tap_throw = {
+		files = {"kr4_sfx_achievement_blacksmith_tap_throw_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_blacksmith_unlock = {
+		files = {"kr4_sfx_achievement_blacksmith_unlock_v1.ogg"},
+		gain = 1.2,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_correcaminos_unlock_bite = {
+		files = {"kr4_sfx_achievement_correcaminos_unlock_bite_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_correcaminos_unlock_leaves = {
+		files = {"kr4_sfx_achievement_correcaminos_unlock_leaves_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	mirage_special_nomad_spawn = {
+		files = {"kr4_sfx_mirage_nomad_spawn_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	mirage_special_clones = {
+		files = {"kr4_sfx_mirage_clones_v2.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	mirage_special_teleport = {
+		files = {"kr4_sfx_mirage_teleport_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_aladdin_tap = {
+		files = {"kr4_sfx_achievement_aladdin_tap_v1.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_aladdin_unlock_part1 = {
+		files = {"kr4_sfx_achievement_aladdin_unlock_part1_v1.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	special_aladdin_unlock_part2 = {
+		files = {"kr4_sfx_achievement_aladdin_unlock_part2_v1.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_intro = {
+		files = {"kr4_sfx_shatra_intro_v2.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_abduction = {
+		files = {"kr4_sfx_shatra_abduction_v1.ogg"},
+		gain = 1.3,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_abduction_death = {
+		files = {"kr4_sfx_shatra_death_abduction_v2.ogg"},
+		gain = 0.9,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_deathray = {
+		files = {"kr4_sfx_shatra_deathray_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_death = {
+		files = {"kr4_sfx_shatra_death_explosions_v2.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_ship_in = {
+		files = {"kr4_sfx_shatra_omnispawn_appear_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	shatra_ship_out = {
+		files = {"kr4_sfx_shatra_omnispawn_disappear_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	level_34_sarcophagus_open1 = {
+		files = {"kr4_sfx_mummies_spawn_op1-open_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	level_34_sarcophagus_open2 = {
+		files = {"kr4_sfx_mummies_spawn-open_op2_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	level_34_sarcophagus_close = {
+		files = {"kr4_sfx_mummies_spawn-close_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_fury_attack = {
+		files = {"kr4_sfx_alric_fury_attack_v2.ogg"},
+		gain = 1.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_twister = {
+		files = {"kr4_sfx_alric_tornado_v2.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_sandwarrior_twister = {
+		files = {"kr4_sfx_alric_sand_soldier_tornado_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_sandwarrior_death1 = {
+		files = {"kr4_sfx_alric_sand_soldier_death_var1_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_sandwarrior_death2 = {
+		files = {"kr4_sfx_alric_sand_soldier_death_var2_v1.ogg"},
+		gain = 1,
+		loop = false,
+		source_group = "SFX"
+	},
+	alric_sandwarrior_spawn = {
+		files = {"kr4_sfx_alric_sand_soldier_spawn_v1.ogg"},
+		gain = 0.6,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_melee_attack = {
+		files = {"kr4_sfx_malik_melee_attack_v1.ogg"},
+		gain = 0.4,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_ranged_attack = {
+		files = {"kr4_sfx_malik_ranged_attack_v1.ogg"},
+		gain = 0.6,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_jump_charge = {
+		files = {"kr4_sfx_malik_jump_charge-jump_v1.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_jump_hit = {
+		files = {"kr4_sfx_malik_jump_hit_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_tower_destroy_oneshot = {
+		files = {"kr4_sfx_malik_tower_destroy_oneShot_v2.ogg"},
+		gain = 0.8,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_death_hammerfall = {
+		files = {"kr4_sfx_malik_death_hammerFall_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_death_body_fall = {
+		files = {"kr4_sfx_malik_death_bodyFall_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_pre_fight = {
+		files = {"kr4_sfx_malik_pre_fight_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_sitted_taunt_bolt = {
+		files = {"kr4_sfx_malik_sitted_taunt_bolts_v1.ogg"},
+		gain = 0.5,
+		loop = false,
+		source_group = "SFX"
+	},
+	malik_sitted_taunt_laught = {
+		files = {"kr4_sfx_malik_sitted_taunt_laugh_v1.ogg"},
+		gain = 0.6,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_veznan_crowd_v1 = {
+		files = {"kr4_sfx_hinchada_veznan_var1_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_veznan_crowd_v2 = {
+		files = {"kr4_sfx_hinchada_veznan_var2_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_veznan_crowd_v3 = {
+		files = {"kr4_sfx_hinchada_veznan_var3_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_malik_crowd_v1 = {
+		files = {"kr4_sfx_hinchada_hammerhold_var1_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_malik_crowd_v2 = {
+		files = {"kr4_sfx_hinchada_hammerhold_var2_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	stage36_malik_crowd_v3 = {
+		files = {"kr4_sfx_hinchada_hammerhold_var3_v1.ogg"},
+		gain = 0.7,
+		loop = false,
+		source_group = "SFX"
+	},
+	MusicBattlePrep_kr4_033 = {
+		files = {"Sandstorm_Exploracion.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_033 = {
+		files = {"Sandstorm_Guerra.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_034 = {
+		files = {"Sandstorm_Exploracion.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_034 = {
+		files = {"Sandstorm_Guerra.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_034 = {
+		files = {"Sandstorm_Boss.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_035 = {
+		files = {"Sandstorm_Exploracion.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_035 = {
+		files = {"Sandstorm_Guerra.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_035 = {
+		files = {"Sandstorm_Boss.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_036 = {
+		files = {"Sandstorm_Exploracion.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_036 = {
+		files = {"Sandstorm_Guerra.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_036 = {
+		files = {"Sandstorm_Boss.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattlePrep_kr4_037 = {
+		files = {"Sandstorm_Exploracion.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBattle_kr4_037 = {
+		files = {"Sandstorm_Guerra.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
+	MusicBossFight_kr4_037 = {
+		files = {"Sandstorm_Boss.ogg"},
+		gain = 0.08,
+		loop = true,
+		stream = true,
+		source_group = "MUSIC"
+	},
 	kr4_enemies_boss_great_t_roar = {
 		files = {"kr4_enemies_boss_great_t_roar.ogg"},
 		gain = 0.7,

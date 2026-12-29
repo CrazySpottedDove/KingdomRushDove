@@ -103,6 +103,20 @@ return {
 		tt_title = _("TOWER_KR4_WINTER_GOLEM_NAME"),
 		tt_desc = _("TOWER_KR4_WINTER_GOLEM_DESC")
 	})}},
+	kr4_033_cannon = {{M(tpl.buy_attack, {
+		action = "tw_custom_close",
+		action_arg = "",
+		image = "main_icons_0037",
+		tt_title = _("TOWER_KR4_033_CANNON_NAME"),
+		tt_desc = _("TOWER_KR4_033_CANNON_DESC")
+	})}},
+	kr4_035_sarcophagus = {{M(tpl.buy_attack, {
+		action = "tw_custom_close",
+		action_arg = "",
+		image = "main_icons_0002",
+		tt_title = _("TOWER_KR4_035_SARCOPHAGUS_NAME"),
+		tt_desc = _("TOWER_KR4_035_SARCOPHAGUS_DESC")
+	})}},
 	kr4_017_tar = {{M(tpl.buy_attack, {
 		action = "tw_custom_close",
 		action_arg = "",
