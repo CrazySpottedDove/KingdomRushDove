@@ -2829,13 +2829,13 @@ local function draw_info_bar_portrait(self)
 
 	G.push()
 	G.translate(center.x, center.y)
-	G.stencil(function()
-		G.circle("fill", 0, 0, diameter * 0.5)
-	end)
-	G.setStencilTest("greater", 0)
+	G.clear(false, true, false)
+	G.setStencilMode("draw")
+	G.circle("fill", 0, 0, diameter * 0.5)
+	G.setStencilMode("test")
 	G.scale(scale, scale)
 	G.draw(self.image, ss.quad, -content_w * 0.5, -content_h * 0.5, 0, ref_scale)
-	G.setStencilTest()
+	G.setStencilMode()
 	G.pop()
 end
 

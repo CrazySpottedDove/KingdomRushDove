@@ -301,7 +301,7 @@ function font_db:create_text_image(text, size, alignment, font_name, font_size, 
 
 	G.setCanvas()
 
-	local image_data = c:newImageData()
+	local image_data = G.readbackTexture(c)
 	local image = G.newImage(image_data)
 
 	return image

@@ -72,7 +72,7 @@ local function file_md5_hex(data)
 	if not data or data == "" then
 		return nil
 	end
-	local ok, h = pcall(love.data.hash, "md5", data)
+	local ok, h = pcall(love.data.hash, "string", "md5", data)
 	if ok and h then
 		local ok_hex, hex = pcall(love.data.encode, "string", "hex", h)
 		return ok_hex and hex or h
@@ -3047,7 +3047,7 @@ function atlas_manager:_resample_idata(idata, new_w, new_h)
 	G.draw(img, 0, 0, 0, new_w / src_w, new_h / src_h)
 	G.setBlendMode("alpha", "alphamultiply")
 	G.setCanvas()
-	local out = canvas:newImageData()
+	local out = G.readbackTexture(canvas)
 	canvas:release()
 	return out
 end

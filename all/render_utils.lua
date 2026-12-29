@@ -4,627 +4,159 @@ local EXO = require("all.exoskeleton")
 local G = love.graphics
 local RU = {}
 
-RU.BATCHES_COUNT = 30
-RU.BATCH_SIZE = 90
-RU.batches = {}
-RU.bi = 1
-RU.frustum_culling_enabled = IS_ANDROID
-
--- magic number
--- 0.00392156862745098: 1 / 255
+local batch, white
+local atlas, texture, shader, shader_args
+local lr, lg, lb, la
+local INV_255 = 1 / 255
 
 function RU.init()
-	local temp_canvas = G.newCanvas(2, 2)
+	batch = G.newMultiSpriteBatch(256, "stream")
+	lr, lg, lb, la = nil, nil, nil, nil
+	local pixel = love.image.newImageData(1, 1)
+	pixel:setPixel(0, 0, 1, 1, 1, 1)
+	white = G.newTexture(pixel)
+end
 
-	for i = 1, RU.BATCHES_COUNT do
-		table.insert(RU.batches, G.newSpriteBatch(temp_canvas, RU.BATCH_SIZE, "stream"))
+local function flush()
+	if batch:getCount() > 0 then
+		G.draw(batch)
+		batch:clear()
 	end
+end
 
-	RU.bi = 1
-	RU.last_texture = nil
-
-	if RU.frustum_culling_enabled then
-		-- 安卓专用渲染函数：视锥体剔除
-		function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
-			local current_atlas, lr, lg, lb, la
-			local r, g, b, a = 1, 1, 1, 255
-			local batch_count = 0
-			local last_idx = start_idx
-			local BATCH_SIZE = RU.BATCH_SIZE
-			local batches = RU.batches
-			local bi = RU.bi
-			local bi_count = #batches
-			local batch = batches[bi]
-			local last_texture = RU.last_texture
-			local current_shader
-
-			batch:clear()
-			if last_texture then
-				batch:setTexture(last_texture)
+local function add(f, ss, alpha, x, y, angle, sx, sy, ox, oy, kx, ky)
+	if shader ~= f._shader or (shader and shader_args ~= f.shader_args) then
+		flush()
+		shader, shader_args = f._shader, f.shader_args
+		G.setShader(shader)
+		if shader and shader_args then
+			for k, v in pairs(shader_args) do
+				shader:send(k, v)
 			end
-			G.setColor(1, 1, 1, 1)
-
-			-- 预取剔除边界
-			local cull_left, cull_right, cull_top, cull_bottom
-			if cull_bounds then
-				cull_left, cull_right = cull_bounds.left, cull_bounds.right
-				cull_top, cull_bottom = cull_bounds.top, cull_bounds.bottom
-			end
-
-			for i = start_idx, #frames do
-				local f = frames[i]
-				if max_z <= f.z then
-					break
-				end
-				last_idx = i
-
-				if not f.hidden then
-					if f.exo_frame then
-						local exo = EXO:get_exo_by_frame(f.exo_frame)
-						local exo_buf = exo.floats
-						local exo_base = f.exo_frame.base
-						local exo_count = f.exo_frame.count
-						local exo_hidden = f.exo_hidden
-						local f_sx = f.flip_x and -1 or 1
-						local f_sy = f.flip_y and -1 or 1
-						local flipf = f_sx * f_sy
-						local render_base_x = f.pos.x + f.offset.x
-						local render_base_y = REF_H - (f.pos.y + f.offset.y)
-
-						for part_idx = 0, exo_count - 1 do
-							local o = exo_base + part_idx * 10
-							do
-								-- local part_type, part_name_idx, alpha, x, y, sx, sy, rotation, kx, ky = part[1], part[2], part[3], part[4], part[5], part[6], part[7], part[8], part[9], part[10]
-
-								if not (exo_hidden and exo_hidden[part_idx + 1]) then
-									local part_name_idx, x, y, sx, sy, rotation = exo_buf[o + 1], exo_buf[o + 3], exo_buf[o + 4], exo_buf[o + 5], exo_buf[o + 6], exo_buf[o + 7]
-									if exo_buf[o] == 8 then
-										sx = sx * f_sx
-										sy = sy * f_sy
-
-										local p_x_s = x * f_sx
-										local p_y_s = y * f_sy
-
-										if f.scale then
-											sy = sy * f.scale.y
-											sx = sx * f.scale.x
-											p_x_s = p_x_s * f.scale.x
-											p_y_s = p_y_s * f.scale.y
-										end
-
-										if f.r ~= 0 then
-											local cr = math.cos(-f.r)
-											local sr = math.sin(-f.r)
-											local p_x = p_x_s * cr - p_y_s * sr
-											local p_y = p_x_s * sr + p_y_s * cr
-
-											x = p_x + render_base_x
-											y = -p_y + f.pos.y + f.offset.y
-										else
-											x = p_x_s + render_base_x
-											y = -p_y_s + f.pos.y + f.offset.y
-										end
-
-										if not f.last_attach_point_xform then
-											f.last_attach_point_xform = {}
-										end
-
-										if not f.last_attach_point_xform[part_name_idx] then
-											f.last_attach_point_xform[part_name_idx] = {}
-										end
-
-										local l = f.last_attach_point_xform[part_name_idx]
-
-										l.x, l.y = x, y
-										l.r = -f.r + rotation * flipf
-										l.sx, l.sy = sx, sy
-
-										goto label_6_0
-									end
-
-									-- local part_name, pox, poy = exo.parts[part_name_idx][1], exo.parts[part_name_idx][2], exo.parts[part_name_idx][3]
-									local ss = I:s(exo.parts[part_name_idx][1])
-
-									-- 计算最终渲染坐标
-									local ref_scale = ss.ref_scale
-									sx = sx * f_sx * ref_scale
-									sy = sy * f_sy * ref_scale
-
-									local p_x_s = x * f_sx
-									local p_y_s = y * f_sy
-
-									if f.scale then
-										sy = sy * f.scale.y
-										sx = sx * f.scale.x
-										p_x_s = p_x_s * f.scale.x
-										p_y_s = p_y_s * f.scale.y
-									end
-
-									if f.r ~= 0 then
-										local cr = math.cos(-f.r)
-										local sr = math.sin(-f.r)
-										local p_x = p_x_s * cr - p_y_s * sr
-										local p_y = p_x_s * sr + p_y_s * cr
-
-										x = p_x + render_base_x
-										y = p_y + render_base_y
-									else
-										x = p_x_s + render_base_x
-										y = p_y_s + render_base_y
-									end
-
-									-- 视锥体剔除：直接用渲染坐标比较
-									local visible = true
-
-									if cull_bounds then
-										visible = not (x + ss.size[0] * math.abs(sx) * 0.5 < cull_left or x - ss.size[0] * math.abs(sx) * 0.5 > cull_right or y + ss.size[1] * math.abs(sy) * 0.5 < cull_top or y - ss.size[1] * math.abs(sy) * 0.5 > cull_bottom)
-									end
-
-									if visible then
-										if batch_count == BATCH_SIZE or f._shader ~= current_shader or ss.atlas and ss.atlas ~= current_atlas then
-											if batch_count > 0 then
-												G.draw(batch)
-
-												bi = bi % bi_count + 1
-												batch = batches[bi]
-											end
-											batch:clear()
-											lr, lg, lb, la = nil, nil, nil, nil -- 重置颜色状态
-											if ss.atlas then
-												current_atlas = ss.atlas
-												last_texture = I:i(ss.atlas)
-											end
-
-											if last_texture then
-												batch:setTexture(last_texture)
-											end
-											batch_count = 0
-											if f._shader ~= current_shader then
-												G.setShader(f._shader)
-
-												if f.shader_args then
-													for k, v in pairs(f.shader_args) do
-														f._shader:send(k, v)
-													end
-												end
-
-												current_shader = f._shader
-											end
-										end
-
-										if f.color then
-											r, g, b = f.color[1] * 0.00392156862745098, f.color[2] * 0.00392156862745098, f.color[3] * 0.00392156862745098
-										else
-											r, g, b = 1, 1, 1
-										end
-
-										a = f.alpha * exo_buf[o + 2]
-										if a ~= la or r ~= lr or g ~= lg or b ~= lb then
-											batch:setColor(r, g, b, a * 0.00392156862745098)
-											lr, lg, lb, la = r, g, b, a
-										end
-
-										batch:add(ss.quad, x, y, -f.r + rotation * flipf, sx, sy, 0.5 * ss.size[0] - ss.trim[0] - exo.parts[part_name_idx][2] / ref_scale, 0.5 * ss.size[1] - ss.trim[1] - exo.parts[part_name_idx][3] / ref_scale, exo_buf[o + 8], exo_buf[o + 9])
-										batch_count = batch_count + 1
-									end
-
-									::label_6_0::
-								end
-							end
-						end
-					elseif f.ss then
-						-- 普通sprite
-						local ss = f.ss
-
-						-- 渲染坐标
-						-- local final_x = f.pos.x + f.offset.x
-						-- local final_y = REF_H - (f.pos.y + f.offset.y)
-						local x = f.pos.x + f.offset.x
-						local y = REF_H - (f.pos.y + f.offset.y)
-						-- 视锥体剔除
-						local visible = true
-						local ref_scale = ss.ref_scale
-						local sy = (f.flip_y and -1 or 1) * ref_scale
-						local sx = (f.flip_x and -1 or 1) * ref_scale
-						if f.scale then
-							sy = sy * f.scale.y
-							sx = sx * f.scale.x
-						end
-
-						if cull_bounds then
-							-- local ref_scale = ss.ref_scale
-							-- local sx_abs = math.abs(f.scale and f.scale.x or 1) * ref_scale
-							-- local sy_abs = math.abs(f.scale and f.scale.y or 1) * ref_scale
-							-- local w, h = ss.size[0] * sx_abs, ss.size[1] * sy_abs
-							-- local hw, hh = w * 0.5, h * 0.5
-							-- visible = not (final_x + hw < cull_left or final_x - hw > cull_right or final_y + hh < cull_top or final_y - hh > cull_bottom)
-							visible = not (x + ss.size[0] * math.abs(sx) * 0.5 < cull_left or x - ss.size[0] * math.abs(sx) * 0.5 > cull_right or y + ss.size[1] * math.abs(sy) * 0.5 < cull_top or y - ss.size[1] * math.abs(sy) * 0.5 > cull_bottom)
-						end
-
-						if visible then
-							if batch_count == BATCH_SIZE or f._shader ~= current_shader or ss.atlas and ss.atlas ~= current_atlas then
-								if batch_count > 0 then
-									G.draw(batch)
-
-									bi = bi % bi_count + 1
-									batch = batches[bi]
-								end
-								batch:clear()
-								lr, lg, lb, la = nil, nil, nil, nil -- 重置颜色状态
-								if ss.atlas then
-									current_atlas = ss.atlas
-									last_texture = I:i(ss.atlas)
-								end
-
-								if last_texture then
-									batch:setTexture(last_texture)
-								end
-								batch_count = 0
-								if f._shader ~= current_shader then
-									G.setShader(f._shader)
-
-									if f.shader_args then
-										for k, v in pairs(f.shader_args) do
-											f._shader:send(k, v)
-										end
-									end
-
-									current_shader = f._shader
-								end
-							end
-
-							if f.color then
-								r, g, b = f.color[1] * 0.00392156862745098, f.color[2] * 0.00392156862745098, f.color[3] * 0.00392156862745098
-							else
-								r, g, b = 1, 1, 1
-							end
-							a = f.alpha
-							if a ~= la or r ~= lr or g ~= lg or b ~= lb then
-								batch:setColor(r, g, b, a * 0.00392156862745098)
-								lr, lg, lb, la = r, g, b, a
-							end
-
-							-- batch:add(RU.frame_draw_params(f))
-							batch:add(ss.quad, x, y, -f.r, sx, sy, f.anchor.x * ss.size[0] - ss.trim[0], (1 - f.anchor.y) * ss.size[1] - ss.trim[1], f.kx, f.ky)
-							batch_count = batch_count + 1
-						end
-					end
-				end
-			end
-
-			if batch_count > 0 then
-				G.draw(batch)
-				bi = bi % bi_count + 1
-				batch = batches[bi]
-			end
-
-			G.setColor(1, 1, 1, 1)
-			if current_shader then
-				G.setShader()
-			end
-			RU.bi = bi
-			RU.last_texture = last_texture
-			return last_idx
-		end
-	else
-		-- 桌面端原版本
-		function RU.draw_frames_range(frames, start_idx, max_z)
-			local current_atlas, lr, lg, lb, la
-			local r, g, b, a = 1, 1, 1, 255
-			local batch_count = 0
-			local BATCH_SIZE = RU.BATCH_SIZE
-			local last_idx = start_idx
-			local batches = RU.batches
-			local bi = RU.bi
-			local bi_count = #batches
-			local batch = batches[bi]
-			local last_texture = RU.last_texture
-			local current_shader
-
-			batch:clear()
-
-			if last_texture then
-				batch:setTexture(last_texture)
-			end
-
-			G.setColor(1, 1, 1, 1)
-
-			for i = start_idx, #frames do
-				local f = frames[i]
-
-				if max_z <= f.z then
-					break
-				end
-
-				last_idx = i
-
-				if f.hidden then
-				-- block empty
-				elseif f.exo_frame then
-					local exo = EXO:get_exo_by_frame(f.exo_frame)
-					local exo_buf = exo.floats
-					local exo_base = f.exo_frame.base
-					local exo_count = f.exo_frame.count
-					local exo_hidden = f.exo_hidden
-					local f_sx = f.flip_x and -1 or 1
-					local f_sy = f.flip_y and -1 or 1
-					local flipf = f_sx * f_sy
-					local render_base_x = f.pos.x + f.offset.x
-					local render_base_y = REF_H - (f.pos.y + f.offset.y)
-
-					for part_idx = 0, exo_count - 1 do
-						local o = exo_base + part_idx * 10
-						do
-							-- local part_type, part_name_idx, alpha, x, y, sx, sy, rotation, kx, ky = part[1], part[2], part[3], part[4], part[5], part[6], part[7], part[8], part[9], part[10]
-
-							if exo_hidden and exo_hidden[part_idx + 1] then
-							-- block empty
-							else
-								local part_name_idx, x, y, sx, sy, rotation = exo_buf[o + 1], exo_buf[o + 3], exo_buf[o + 4], exo_buf[o + 5], exo_buf[o + 6], exo_buf[o + 7]
-								if exo_buf[o] == 8 then
-									sx = sx * f_sx
-									sy = sy * f_sy
-
-									local p_x_s = x * f_sx
-									local p_y_s = y * f_sy
-
-									if f.scale then
-										sy = sy * f.scale.y
-										sx = sx * f.scale.x
-										p_x_s = p_x_s * f.scale.x
-										p_y_s = p_y_s * f.scale.y
-									end
-
-									if f.r ~= 0 then
-										local cr = math.cos(-f.r)
-										local sr = math.sin(-f.r)
-										local p_x = p_x_s * cr - p_y_s * sr
-										local p_y = p_x_s * sr + p_y_s * cr
-
-										x = p_x + render_base_x
-										y = -p_y + f.pos.y + f.offset.y
-									else
-										x = p_x_s + render_base_x
-										y = -p_y_s + f.pos.y + f.offset.y
-									end
-
-									if not f.last_attach_point_xform then
-										f.last_attach_point_xform = {}
-									end
-
-									if not f.last_attach_point_xform[part_name_idx] then
-										f.last_attach_point_xform[part_name_idx] = {}
-									end
-
-									local l = f.last_attach_point_xform[part_name_idx]
-
-									l.x, l.y = x, y
-									l.r = -f.r + rotation * flipf
-									l.sx, l.sy = sx, sy
-
-									goto label_6_0
-								end
-
-								-- local part_name, pox, poy = exo.parts[part_name_idx][1], exo.parts[part_name_idx][2], exo.parts[part_name_idx][3]
-								local ss = I:s(exo.parts[part_name_idx][1])
-
-								if batch_count == BATCH_SIZE or f._shader ~= current_shader or ss.atlas and ss.atlas ~= current_atlas then
-									if batch_count > 0 then
-										G.draw(batch)
-
-										bi = bi % bi_count + 1
-										batch = batches[bi]
-									end
-
-									batch:clear()
-
-									lr, lg, lb, la = nil, nil, nil, nil
-
-									if ss.atlas then
-										current_atlas = ss.atlas
-										last_texture = I:i(ss.atlas)
-									end
-
-									if last_texture then
-										batch:setTexture(last_texture)
-									end
-
-									batch_count = 0
-
-									if f._shader ~= current_shader then
-										G.setShader(f._shader)
-
-										if f.shader_args then
-											for k, v in pairs(f.shader_args) do
-												f._shader:send(k, v)
-											end
-										end
-
-										current_shader = f._shader
-									end
-								end
-
-								if f.color then
-									r, g, b = f.color[1] * 0.00392156862745098, f.color[2] * 0.00392156862745098, f.color[3] * 0.00392156862745098
-								else
-									r, g, b = 1, 1, 1
-								end
-
-								a = f.alpha * exo_buf[o + 2]
-
-								if a ~= la or r ~= lr or g ~= lg or b ~= lb then
-									batch:setColor(r, g, b, a * 0.00392156862745098)
-
-									lr, lg, lb, la = r, g, b, a
-								end
-
-								local ref_scale = ss.ref_scale
-								sx = sx * f_sx * ref_scale
-								sy = sy * f_sy * ref_scale
-
-								local p_x_s = x * f_sx
-								local p_y_s = y * f_sy
-
-								if f.scale then
-									sy = sy * f.scale.y
-									sx = sx * f.scale.x
-									p_x_s = p_x_s * f.scale.x
-									p_y_s = p_y_s * f.scale.y
-								end
-
-								-- 暂无任何纹理使用 textureRotated，这个实际上是属于补丁，我们先禁用
-								-- if ss.textureRotated then
-								-- 	r = r - math.pi / 2
-								-- 	ox = 0.5 * ss.size[1] - ss.trim[4] + poy / ref_scale
-								-- 	oy = 0.5 * ss.size[0] - ss.trim[0] - pox / ref_scale
-								-- 	-- sy = xf.sx * (f.flip_y and -1 or 1) * ref_scale
-								-- 	-- sx = xf.sy * (f.flip_x and -1 or 1) * ref_scale
-								-- 	sy = sx * (f.flip_y and -1 or 1) * ref_scale
-								-- 	sx = sy * (f.flip_x and -1 or 1) * ref_scale
-
-								-- 	if f.scale then
-								-- 		sy = sy * f.scale.x
-								-- 		sx = sx * f.scale.y
-								-- 	end
-								-- end
-
-								if f.r ~= 0 then
-									local cr = math.cos(-f.r)
-									local sr = math.sin(-f.r)
-									local p_x = p_x_s * cr - p_y_s * sr
-									local p_y = p_x_s * sr + p_y_s * cr
-
-									x = p_x + render_base_x
-									y = p_y + render_base_y
-								else
-									x = p_x_s + render_base_x
-									y = p_y_s + render_base_y
-								end
-
-								batch:add(ss.quad, x, y, -f.r + rotation * flipf, sx, sy, 0.5 * ss.size[0] - ss.trim[0] - exo.parts[part_name_idx][2] / ref_scale, 0.5 * ss.size[1] - ss.trim[1] - exo.parts[part_name_idx][3] / ref_scale, exo_buf[o + 8], exo_buf[o + 9])
-								batch_count = batch_count + 1
-							end
-						end
-
-						::label_6_0::
-					end
-				elseif f.ss then
-					local ss = f.ss
-
-					if batch_count == BATCH_SIZE or f._shader ~= current_shader or ss.atlas and ss.atlas ~= current_atlas then
-						if batch_count > 0 then
-							G.draw(batch)
-
-							bi = bi % bi_count + 1
-							batch = batches[bi]
-						end
-
-						batch:clear()
-
-						lr, lg, lb, la = nil, nil, nil, nil
-
-						if ss.atlas then
-							current_atlas = ss.atlas
-							last_texture = I:i(ss.atlas)
-						end
-
-						if last_texture then
-							batch:setTexture(last_texture)
-						end
-
-						batch_count = 0
-
-						if f._shader ~= current_shader then
-							G.setShader(f._shader)
-
-							if f.shader_args then
-								for k, v in pairs(f.shader_args) do
-									f._shader:send(k, v)
-								end
-							end
-
-							current_shader = f._shader
-						end
-					end
-
-					if f.color then
-						r, g, b = f.color[1] * 0.00392156862745098, f.color[2] * 0.00392156862745098, f.color[3] * 0.00392156862745098
-					else
-						r, g, b = 1, 1, 1
-					end
-
-					a = f.alpha
-
-					if a ~= la or r ~= lr or g ~= lg or b ~= lb then
-						batch:setColor(r, g, b, a * 0.00392156862745098)
-
-						lr, lg, lb, la = r, g, b, a
-					end
-
-					local ss = f.ss
-					local ref_scale = ss.ref_scale
-					local sy = (f.flip_y and -1 or 1) * ref_scale
-					local sx = (f.flip_x and -1 or 1) * ref_scale
-					if f.scale then
-						sy = sy * f.scale.y
-						sx = sx * f.scale.x
-					end
-					batch:add(ss.quad, f.pos.x + f.offset.x, REF_H - (f.pos.y + f.offset.y), -f.r, sx, sy, f.anchor.x * ss.size[0] - ss.trim[0], (1 - f.anchor.y) * ss.size[1] - ss.trim[1], f.kx, f.ky)
-
-					batch_count = batch_count + 1
-				end
-			end
-
-			if batch_count > 0 then
-				G.draw(batch)
-
-				bi = bi % bi_count + 1
-				batch = batches[bi]
-			end
-
-			G.setColor(1, 1, 1, 1)
-
-			if current_shader then
-				G.setShader()
-			end
-
-			RU.bi = bi
-			RU.last_texture = last_texture
-
-			return last_idx
 		end
 	end
+
+	local name = ss.atlas
+	if name ~= atlas then
+		atlas = name
+		if name then
+			texture = I:i(name)
+		else
+			texture = white
+		end
+	end
+
+	local r, g, b = 255, 255, 255
+	local color = f.color
+	if color then
+		r, g, b = color[1], color[2], color[3]
+	end
+	if alpha ~= la or r ~= lr or g ~= lg or b ~= lb then
+		batch:setColor(r * INV_255, g * INV_255, b * INV_255, alpha * INV_255)
+		lr, lg, lb, la = r, g, b, alpha
+	end
+	batch:add(texture, ss.quad, x, y, angle, sx, sy, ox, oy, kx, ky)
+end
+
+local function visible(bounds, ss, x, y, sx, sy)
+	local hw = ss.size[0] * math.abs(sx) * 0.5
+	local hh = ss.size[1] * math.abs(sy) * 0.5
+	return x + hw >= bounds.left and x - hw <= bounds.right and y + hh >= bounds.top and y - hh <= bounds.bottom
+end
+
+function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
+	local last_idx = start_idx - 1
+	atlas, texture = nil, white
+	G.setColor(1, 1, 1, 1)
+
+	for i = start_idx, #frames do
+		local f = frames[i]
+		if max_z <= f.z then
+			break
+		end
+		last_idx = i
+
+		if not f.hidden and (f.exo_frame or f.ss) then
+			local base_x = f.pos.x + f.offset.x
+			local base_y = f.pos.y + f.offset.y
+			local flip_x = f.flip_x and -1 or 1
+			local flip_y = f.flip_y and -1 or 1
+			local scale_x, scale_y = flip_x, flip_y
+			if f.scale then
+				scale_x = scale_x * f.scale.x
+				scale_y = scale_y * f.scale.y
+			end
+
+			local frame = f.exo_frame
+			if frame then
+				local exo = EXO:get_exo_by_frame(frame)
+				local buf = exo.floats
+				local flip = flip_x * flip_y
+				local cr, sr
+				if f.r ~= 0 then
+					cr, sr = math.cos(-f.r), math.sin(-f.r)
+				end
+
+				for index = 0, frame.count - 1 do
+					if not (f.exo_hidden and f.exo_hidden[index + 1]) then
+						local o = frame.base + index * 10
+						local id = buf[o + 1]
+						local dx, dy = buf[o + 3] * scale_x, buf[o + 4] * scale_y
+						if cr then
+							dx, dy = dx * cr - dy * sr, dx * sr + dy * cr
+						end
+						local angle = -f.r + buf[o + 7] * flip
+						if buf[o] == 8 then
+							local points = f.last_attach_point_xform
+							if not points then
+								points = {}
+								f.last_attach_point_xform = points
+							end
+							local point = points[id]
+							if not point then
+								point = {}
+								points[id] = point
+							end
+							point.x, point.y = base_x + dx, base_y - dy
+							point.r = angle
+							point.sx, point.sy = buf[o + 5] * scale_x, buf[o + 6] * scale_y
+						else
+							local part = exo.parts[id]
+							local ss = I:s(part[1])
+							local ref = ss.ref_scale
+							local sx, sy = buf[o + 5] * ref * scale_x, buf[o + 6] * ref * scale_y
+							local x, y = base_x + dx, REF_H - base_y + dy
+							if not cull_bounds or visible(cull_bounds, ss, x, y, sx, sy) then
+								local ox = 0.5 * ss.size[0] - ss.trim[0] - part[2] / ref
+								local oy = 0.5 * ss.size[1] - ss.trim[1] - part[3] / ref
+								add(f, ss, f.alpha * buf[o + 2], x, y, angle, sx, sy, ox, oy, buf[o + 8], buf[o + 9])
+							end
+						end
+					end
+				end
+			else
+				local ss = f.ss
+				local x, y = base_x, REF_H - base_y
+				local sx, sy = scale_x * ss.ref_scale, scale_y * ss.ref_scale
+				if not cull_bounds or visible(cull_bounds, ss, x, y, sx, sy) then
+					local ox = f.anchor.x * ss.size[0] - ss.trim[0]
+					local oy = (1 - f.anchor.y) * ss.size[1] - ss.trim[1]
+					add(f, ss, f.alpha, x, y, -f.r, sx, sy, ox, oy, f.kx, f.ky)
+				end
+			end
+		end
+	end
+
+	flush()
+	if shader then
+		G.setShader()
+	end
+	atlas, texture, shader, shader_args = nil, nil, nil, nil
+	return last_idx
 end
 
 function RU.destroy()
-	RU.batches = {}
-	RU.last_texture = nil
-end
-
---- get frame draw params(已被内联)
----@param f table sprite
----@return userdata quad, number x, number y, number r, number sx, number sy, number ox, number oy
----@note 要绘画的quad, x坐标, y坐标, 旋转弧度, x缩放, y缩放, x原点偏移, y原点偏移
--- function RU.frame_draw_params(f)
--- 	local ss = f.ss
--- 	local ref_scale = ss.ref_scale
--- 	local sy = (f.flip_y and -1 or 1) * ref_scale
--- 	local sx = (f.flip_x and -1 or 1) * ref_scale
-
--- 	if f.scale then
--- 		sy = sy * f.scale.y
--- 		sx = sx * f.scale.x
--- 	end
-
--- 	return ss.quad, f.pos.x + f.offset.x, REF_H - (f.pos.y + f.offset.y), -f.r, sx, sy, f.anchor.x * ss.size[0] - ss.trim[0], (1 - f.anchor.y) * ss.size[1] - ss.trim[1]
--- end
-
-function RU.add_batches(count)
-	local temp_canvas = G.newCanvas(2, 2)
-
-	for i = 1, count do
-		table.insert(RU.batches, G.newSpriteBatch(temp_canvas, RU.BATCH_SIZE, "stream"))
-	end
+	batch, white = nil, nil
 end
 
 return RU

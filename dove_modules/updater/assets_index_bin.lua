@@ -23,7 +23,7 @@ local function r64(s, pos)
 end
 
 local function hash_string(s)
-	return love.data.hash("sha256", s)
+	return love.data.hash("string", "sha256", s)
 end
 
 function M.hash_string(s)

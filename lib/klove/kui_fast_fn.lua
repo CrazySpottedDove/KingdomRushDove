@@ -1,6 +1,19 @@
 local G = love.graphics
 local I = require("lib.klove.image_db")
+
+local function begin_clip(view)
+	G.clear(false, true, false)
+	G.setStencilMode("draw")
+	if view.clip_fn then
+		view.clip_fn()
+	else
+		G.rectangle("fill", 0, 0, view.size.x, view.size.y)
+	end
+	G.setStencilMode("test")
+end
+
 local M = {
+	begin_clip = begin_clip,
 	-- 空 update 实现
 	update_empty = function(self, dt)
 	end,
@@ -89,20 +102,13 @@ local M = {
 		G.translate(-self.anchor.x, -self.anchor.y)
 
 		if self.clip then
-			if not self.clip_fn then
-				self.clip_fn = function()
-					G.rectangle("fill", 0, 0, self.size.x, self.size.y)
-				end
-			end
-
-			G.stencil(self.clip_fn)
-			G.setStencilTest("greater", 0)
+			begin_clip(self)
 		end
 
 		self:_draw_self()
 
 		if self.clip then
-			G.setStencilTest()
+			G.setStencilMode()
 		end
 
 		if self._focused then

@@ -591,14 +591,7 @@ function KView:draw()
 	G.translate(-self.anchor.x, -self.anchor.y)
 
 	if self.clip then
-		if not self.clip_fn then
-			self.clip_fn = function()
-				G.rectangle("fill", 0, 0, self.size.x, self.size.y)
-			end
-		end
-
-		G.stencil(self.clip_fn)
-		G.setStencilTest("greater", 0)
+		KF.begin_clip(self)
 	end
 
 	self:_draw_self()
@@ -613,7 +606,7 @@ function KView:draw()
 	end
 
 	if self.clip then
-		G.setStencilTest()
+		G.setStencilMode()
 	end
 
 	if self._focused then
@@ -1019,20 +1012,16 @@ function KStaticView:draw()
 	if not self.canvas_cache_dirty then
 		G.draw(self.canvas_cache)
 	else
-		G.setCanvas(self.canvas_cache)
+		G.setCanvas({
+			self.canvas_cache,
+			stencil = true
+		})
 		G.clear()
 		G.push()
 		G.origin()
 
 		if self.clip then
-			if not self.clip_fn then
-				self.clip_fn = function()
-					G.rectangle("fill", 0, 0, self.size.x, self.size.y)
-				end
-			end
-
-			G.stencil(self.clip_fn)
-			G.setStencilTest("greater", 0)
+			KF.begin_clip(self)
 		end
 
 		self:_draw_self()
@@ -1049,7 +1038,7 @@ function KStaticView:draw()
 		end
 
 		if self.clip then
-			G.setStencilTest()
+			G.setStencilMode()
 		end
 
 		if self._focused then
@@ -1103,7 +1092,10 @@ function KVirtualStaticView:draw()
 	if not self.canvas_cache_dirty then
 		G.draw(self.canvas_cache)
 	else
-		G.setCanvas(self.canvas_cache)
+		G.setCanvas({
+			self.canvas_cache,
+			stencil = true
+		})
 		G.clear()
 		G.push()
 		G.origin()

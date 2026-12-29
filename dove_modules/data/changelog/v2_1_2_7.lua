@@ -31,4 +31,8 @@ return {{
 	date = "2026-12-29",
 	author = "CrazySpottedDove",
 	message = "fix: 修正四代支线的部分细节问题"
+}, {
+	date = "2026-12-30",
+	author = "CrazySpottedDove",
+	message = "refactor: 与魔改love2d接口做适配更新"
 }}

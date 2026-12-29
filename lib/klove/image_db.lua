@@ -104,7 +104,10 @@ image_db.queue_load_total_images = 0
 image_db.queue_load_done_images = 0
 
 -- by dove
-image_db.supportedformats = love.graphics.getImageFormats()
+image_db.supportedformats = love.graphics.getTextureFormats({
+	canvas = false,
+	readable = true
+})
 
 -- 帧数据使用紧凑 FFI 数组存储；atlas/group 使用数字 id，需要字符串时通过注册表还原。
 -- 结构体字段读取在 LuaJIT 中会直接转成 Lua number；trim/size 为 0-based C 数组。

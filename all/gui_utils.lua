@@ -44,7 +44,7 @@ function GU.measure_sprite_content(ss)
 		G.setCanvas(prev_canvas)
 		G.pop()
 
-		local data = canvas:newImageData()
+		local data = G.readbackTexture(canvas)
 
 		canvas:release()
 

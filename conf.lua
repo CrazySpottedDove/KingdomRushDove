@@ -5,22 +5,23 @@ function love.conf(t)
 	t.modules.video = false
 	t.accelerometerjoystick = false
 	t.console = true
+	t.identity = require("version").identity
+	love.filesystem.setIdentity(t.identity, true)
+	local ok, settings = require("all.storage_io_generic"):load_file("settings.lua")
+	t.highdpi = ok and settings.highdpi or false
+	t.window.usedpiscale = jit.os ~= "Windows"
 
 	-- 命令行测试（love . -test ...）：窗口不可见，避免打断正在全屏游玩的本体
-	local a = rawget(_G, "arg") or {}
-
-	for _, v in pairs(a) do
-		if v == "-test" then
-			-- LÖVE 11.5 的 conf.lua 不支持 t.window.visible（那是 12 的特性，已被 liblove 忽略），
-			-- 所以改用「无边框 + 尺寸很小 + 丢到屏幕外」，尽量不占用户桌面。
+	for _, v in pairs(arg) do
+		if v == "-highdpi" then
+			t.highdpi = true
+		elseif v == "-test" then
 			t.window.width = 320
 			t.window.height = 240
 			t.window.borderless = true
 			t.window.x = -32000
 			t.window.y = -32000
 			t.window.vsync = 0
-
-			break
 		end
 	end
 end

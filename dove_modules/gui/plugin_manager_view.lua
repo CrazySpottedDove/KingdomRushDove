@@ -3825,7 +3825,7 @@ function PluginManagerView:_cover_url(entry, pack, site)
 end
 
 local function cover_filename(url)
-	return love.data.encode("string", "hex", love.data.hash("sha256", url)) .. ".cover"
+	return love.data.encode("string", "hex", love.data.hash("string", "sha256", url)) .. ".cover"
 end
 
 function PluginManagerView:_cover_work(request, job)
@@ -3896,7 +3896,7 @@ function PluginManagerView:_load_cover(request)
 		return image_data
 	end
 
-	local revision = love.data.encode("string", "hex", love.data.hash("sha256", request.key))
+	local revision = love.data.encode("string", "hex", love.data.hash("string", "sha256", request.key))
 	local headers = {}
 
 	if image_data then
