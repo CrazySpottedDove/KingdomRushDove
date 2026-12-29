@@ -2,7 +2,7 @@ local E=require("entity_db")
 local LU=require("level_utils")
 local V=require("lib.klua.vector")
 local simulation=require("simulation")
-local level={init=require("kr1.generations.kr4.frozen_north"),pending_ships=0}
+local level={pending_ships=0}
 local wildling={"enemy_northern_wildling",1}
 local wildling_left={"enemy_northern_wildling",2}
 local wildling_right={"enemy_northern_wildling",3}

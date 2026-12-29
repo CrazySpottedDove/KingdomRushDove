@@ -7,7 +7,7 @@ local V=require("lib.klua.vector")
 local scripts=require("game_scripts")
 local signal=require("lib.hump.signal")
 local simulation=require("simulation")
-local level={init=require("kr1.generations.kr4.frozen_north")}
+local level={}
 function level:update(store)
 local bounds=store.world_bounds
 local snow=E:create_entity("ps_stage_snow")

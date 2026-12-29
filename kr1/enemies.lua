@@ -16980,7 +16980,7 @@ tt.melee.attacks[1].damage_max = 18
 tt.melee.attacks[1].hit_time = 0.266
 tt.motion.max_speed = 24
 tt.ranged.attacks[1].animation = "shoot"
-tt.ranged.attacks[1].shoot_time = 0.36
+tt.ranged.attacks[1].shoot_time = 0.4
 tt.ranged.attacks[1].bullet = "bullet_ice_witch"
 tt.ranged.attacks[1].bullet_start_offset = {v(6, 21)}
 tt.ranged.attacks[1].cooldown = 2
@@ -16999,30 +16999,29 @@ tt.render.sprites[2].z = Z_DECALS + 1
 tt.sound_events.death = nil
 tt.timed_attacks.list[1] = CC("spawn_attack")
 tt.timed_attacks.list[1].animation = "summon"
-tt.timed_attacks.list[1].cast_time = 0.5
+tt.timed_attacks.list[1].cast_time = 0.7
+tt.timed_attacks.list[1].safe_nodes = 40
 tt.timed_attacks.list[1].cooldown = 8
 tt.timed_attacks.list[1].sound = "barbarians_ice_witch_summon"
 tt.timed_attacks.list[1].entity = "enemy_apex_shard"
-tt.timed_attacks.list[1].node_offset = -2
+tt.timed_attacks.list[1].node_offset = 5
 tt.ui.click_rect = r(-22, 0, 44, 34)
 tt.unit.hit_offset = v(0, 14)
 tt.unit.mod_offset = v(0, 15)
 tt.unit.head_offset = v(0, 34)
 
-tt = RT("bullet_ice_witch", "arrow")
-tt.bullet.damage_min = 15
-tt.bullet.damage_max = 20
-tt.bullet.pop = nil
+tt = RT("bullet_ice_witch", "bolt_enemy")
+tt.bullet.damage_min = 30
+tt.bullet.damage_max = 42
 tt.bullet.damage_type = DAMAGE_MAGICAL
-tt.bullet.flight_time = fts(18)
-tt.bullet.hit_blood_fx = nil
 tt.bullet.hit_fx = "fx_ice_witch_bolt_hit"
-tt.bullet.miss_decal = nil
-tt.bullet.miss_fx = "fx_ice_witch_bolt_hit"
-tt.bullet.mod = "mod_kr4_ice_freeze"
-tt.render.sprites[1].name = "ice_witch_bolt_travel"
-tt.render.sprites[1].animated = true
+tt.bullet.mod = "mod_ice_witch_freeze"
+tt.render.sprites[1].prefix = "ice_witch_bolt"
 tt.sound_events.insert = nil
+
+tt = RT("mod_ice_witch_freeze", "mod_kr4_ice_freeze")
+tt.modifier.duration = 1
+tt.main_script.insert = scripts.mod_ice_witch_freeze.insert
 
 tt = RT("fx_ice_witch_bolt_hit", "fx")
 tt.render.sprites[1].name = "ice_witch_bolt_hit"
@@ -17040,7 +17039,7 @@ tt.main_script.update = scripts.enemy_apex_stalker.update
 tt.melee.attacks[1].cooldown = 0.5
 tt.melee.attacks[1].damage_min = 20
 tt.melee.attacks[1].damage_max = 25
-tt.melee.attacks[1].hit_time = 0.3
+tt.melee.attacks[1].hit_times = {fts(9), fts(15)}
 tt.motion.max_speed = 65
 tt.render.sprites[1].prefix = "apex_stalker"
 tt.render.sprites[1].anchor = v(0.5, 0.3)
@@ -17055,10 +17054,17 @@ tt.ui.click_rect = r(-22, 0, 44, 37)
 tt.unit.hit_offset = v(0, 15)
 tt.unit.mod_offset = v(0, 16)
 tt.unit.head_offset = v(0, 37)
-tt.death_spawns.name = "enemy_apex_shard"
-tt.death_spawns.concurrent_with_death = true
+tt.death_spawns.name = "decal_apex_shard_projectile"
+tt.death_spawns.delay = 0.4
 tt.death_spawns.no_spawn_damage_types = bor(DAMAGE_INSTAKILL, DAMAGE_DISINTEGRATE, DAMAGE_FX_EXPLODE)
 tt.heal_on_kill = 225
+
+tt = RT("decal_apex_shard_projectile", "decal_scripted")
+AC(tt, "nav_path")
+tt.main_script.update = scripts.decal_apex_shard_projectile.update
+tt.render.sprites[1].name = "apex_shard_proyectile"
+tt.render.sprites[1].animated = false
+tt.render.sprites[1].z = Z_OBJECTS
 
 tt = RT("enemy_apex_shard", "enemy")
 AC(tt, "melee")
@@ -17071,7 +17077,7 @@ tt.info.portrait = "kr4_info_portraits_enemies_0053"
 tt.melee.attacks[1].cooldown = 0.5
 tt.melee.attacks[1].damage_min = 12
 tt.melee.attacks[1].damage_max = 18
-tt.melee.attacks[1].hit_time = 0.3
+tt.melee.attacks[1].hit_times = {fts(9), fts(15)}
 tt.motion.max_speed = 80
 tt.render.sprites[1].prefix = "apex_shard"
 tt.render.sprites[1].anchor = v(0.5, 0.35)
@@ -17254,9 +17260,9 @@ tt.melee.attacks[1].damage_max = 30
 tt.melee.attacks[1].hit_time = 0.47
 tt.motion.max_speed = 20
 tt.ranged.attacks[1].animation = "attackRanged"
-tt.ranged.attacks[1].shoot_time = 0.4
+tt.ranged.attacks[1].shoot_time = fts(36)
 tt.ranged.attacks[1].bullet = "bullet_svell_druid"
-tt.ranged.attacks[1].bullet_start_offset = {v(6, 24)}
+tt.ranged.attacks[1].bullet_start_offset = {v(6, 20)}
 tt.ranged.attacks[1].cooldown = 3
 tt.ranged.attacks[1].max_range = 175
 tt.ranged.attacks[1].min_range = 50
@@ -17272,7 +17278,7 @@ tt.render.sprites[2].z = Z_DECALS + 1
 tt.sound_events.death = "barbarians_druid_death"
 tt.timed_attacks.list[1] = CC("mod_attack")
 tt.timed_attacks.list[1].animation = "special"
-tt.timed_attacks.list[1].cast_time = 0.5
+tt.timed_attacks.list[1].cast_time = 0.63
 tt.timed_attacks.list[1].cooldown = 12
 tt.timed_attacks.list[1].sound = "barbarians_druid_towerfreeze"
 tt.timed_attacks.list[1].mod = "mod_svell_druid_tower_frost"
@@ -17285,11 +17291,12 @@ tt.unit.mod_offset = v(0, 14)
 tt.unit.head_offset = v(0, 33)
 
 tt = RT("bullet_svell_druid", "arrow")
-tt.bullet.damage_min = 20
-tt.bullet.damage_max = 30
+tt.bullet.damage_min = 35
+tt.bullet.damage_max = 50
 tt.bullet.pop = nil
-tt.bullet.damage_type = DAMAGE_MAGICAL
-tt.bullet.flight_time = fts(18)
+tt.bullet.damage_type = DAMAGE_PHYSICAL
+tt.bullet.flight_time = fts(22)
+tt.bullet.rotation_speed = math.rad(550)
 tt.bullet.hit_blood_fx = nil
 tt.bullet.hit_fx = "fx_svell_druid_proyectile_hit"
 tt.bullet.miss_decal = nil
@@ -17306,12 +17313,12 @@ tt.render.sprites[1].name = "svell_druid_special_effect_run"
 
 tt = RT("mod_svell_druid_tower_frost", "modifier")
 AC(tt, "render", "ui")
-tt.modifier.duration = 6
+tt.modifier.duration = 4
 tt.main_script.insert = scripts.mod_svell_druid_tower_frost.insert
 tt.main_script.update = scripts.mod_svell_druid_tower_frost.update
 tt.main_script.remove = scripts.mod_svell_druid_tower_frost.remove
-tt.required_clicks = 1
-tt.unblock_delay = 0.25
+tt.required_clicks = 3
+tt.unblock_delay = 0.33
 tt.y_offset = 20
 tt.ui.can_click = true
 tt.ui.can_select = nil
@@ -17330,6 +17337,102 @@ tt = RT("fx_svell_druid_tower_frost_tap", "fx")
 tt.render.sprites[1].name = "svell_druid_tower_frost_tap_effect_run"
 tt.render.sprites[1].anchor = v(0.5, 0.133)
 tt.render.sprites[1].z = Z_OBJECTS + 2
+
+tt = RT("enemy_apex_shard_gold", "enemy_apex_shard")
+tt.info.i18n_key = "ENEMY_APEX_SHARD"
+tt.enemy.gold = 6
+
+local function winter_enemy(name, hp, speed, gold, lives, height, anchor, portrait, low, high, cooldown, hit)
+	local tt = RT("enemy_" .. name, "enemy")
+	tt.enemy.gold = gold
+	tt.enemy.lives_cost = lives
+	tt.enemy.melee_slot = v(lives == 2 and 25 or 20, 0)
+	tt.health.hp_max = hp
+	tt.health_bar.offset = v(0, height)
+	tt.info.portrait = string.format("kr4_info_portraits_enemies_%04d", portrait)
+	tt.motion.max_speed = speed
+	tt.render.sprites[1].prefix = name
+	tt.render.sprites[1].anchor = v(0.5, anchor)
+	tt.render.sprites[1].angles.walk = name == "frozen_soul" and {"walk"} or {"walk", "walkUp", "walkDown"}
+	tt.render.sprites[2] = CC("sprite")
+	tt.render.sprites[2].animated = false
+	tt.render.sprites[2].name = name .. "_shadow"
+	tt.render.sprites[2].anchor = v(0.5, anchor)
+	tt.render.sprites[2].z = Z_DECALS + 1
+	tt.ui.click_rect = r(-height / 2, 0, height, height)
+	tt.unit.hit_offset = v(0, height * 0.42)
+	tt.unit.mod_offset = v(0, height * 0.45)
+	tt.unit.head_offset = v(0, height)
+	tt.unit.blood_color = BLOOD_NONE
+	tt.sound_events.death = nil
+	if name ~= "frozen_soul" then
+		AC(tt, "melee")
+		local a = tt.melee.attacks[1]
+		a.damage_min, a.damage_max = low, high
+		a.cooldown, a.hit_time = cooldown, hit
+	end
+	return tt
+end
+
+tt = winter_enemy("snow_golem", 2500, 13, 25, 2, 47, 0.25, 72, 60, 120, 2, 0.533)
+tt.health.armor = 0.2
+tt.render.sprites[1].name = "raise"
+tt.sound_events.raise = "ice_snow_golem_awake"
+
+tt = winter_enemy("frozen_heart", 1000, 13, 0, 2, 44, 0.275, 69, 35, 45, 1, 0.5)
+AC(tt, "death_spawns")
+tt.death_spawns.name = "enemy_frozen_soul"
+tt.death_spawns.delay = 1
+tt.sound_events.death = "ice_frozen_heart_death"
+
+tt = winter_enemy("frozen_soul", 180, 18, 90, 1, 37, 0.222, 70)
+tt.motion.invulnerable = true
+tt.main_script.update = scripts.enemy_frozen_soul.update
+tt.health.armor = 0.85
+tt.vis.bans = bor(tt.vis.bans, F_BLOCK, F_STUN, F_POISON, F_POLYMORPH)
+tt.revive_after = 8
+tt.safe_nodes = 60
+
+tt = RT("enemy_frozen_soul_only", "enemy_frozen_soul")
+tt.info.i18n_key = "ENEMY_FROZEN_SOUL"
+tt.health.hp_max = 200
+tt.health.armor = 1
+tt.motion.max_speed = 24
+tt.enemy.gold = 26
+tt.revive_after = nil
+
+tt = winter_enemy("ice_reaper", 450, 50, 55, 1, 38, 0.116, 71, 50, 70, 0.5)
+tt.melee.attacks[1].hit_times = {fts(13), fts(26)}
+AC(tt, "track_kills")
+tt.health.magic_armor = 0.6
+tt.main_script.update = scripts.enemy_ice_reaper.update
+
+tt = winter_enemy("winter_lord", 900, 30, 100, 1, 43, 0.15, 73, 50, 70, 3, 0.466)
+tt.health.armor = 0.85
+tt.main_script.update = scripts.enemy_winter_lord.update
+tt.melee.attacks[1].mod = "mod_kr4_winter_lord"
+tt.swap_interval = 15
+for i = 1, 6 do
+	local s = CC("sprite")
+	s.prefix = "winter_lord_fisical_shield_layer" .. i
+	s.name = "loop"
+	s.anchor = v(0.5, 0.15)
+	s.ignore_start = true
+	s.z = Z_OBJECTS + 1
+	tt.render.sprites[i + 2] = s
+end
+
+tt = RT("mod_kr4_winter_lord", "modifier")
+AC(tt, "render", "dps")
+tt.modifier.duration = 3
+tt.main_script.insert = scripts.mod_dps.insert
+tt.main_script.update = scripts.mod_dps.update
+tt.render.sprites[1].name = "winter_lord_modifier_run"
+tt.render.sprites[1].z = Z_EFFECTS
+tt.dps.damage_every = 0.5
+tt.dps.damage_min = 10
+tt.dps.damage_max = 10
+tt.dps.damage_type = DAMAGE_TRUE
 
 tt = RT("enemy_footman", "enemy")
 AC(tt, "melee")

@@ -16119,4 +16119,71 @@ function scripts.enemy_boss_anurian.update(this, store)
 	this.defeated = true
 end
 
+function scripts.raise_apex_shard(store, source, target)
+	local np = source.nav_path
+	local ni = P:nearest_node_with_nav_path_info(target.pos, np)
+	if P:nodes_to_defend_point(np.pi, np.spi, ni) > 50 then
+		local shard = E:create_entity("enemy_apex_shard")
+		shard.nav_path = table.deepclone(np)
+		shard.nav_path.ni = ni
+		shard.pos = V.vclone(target.pos)
+		simulation:queue_insert_entity(shard)
+	end
+end
+
+scripts.enemy_winter_queen = {}
+
+function scripts.enemy_winter_queen.update(this, store)
+	local a = this.freeze
+	local next_cast, next_check = 0, 0
+	local raised = {}
+	local function cast()
+		if store.tick_ts < next_check or this.health.dead then
+			return false
+		end
+		next_check = store.tick_ts + 0.2
+		for _, soldier in pairs(store.soldiers) do
+			if soldier.health.dead and not soldier.hero and not raised[soldier.id] and U.is_inside_ellipse(soldier.pos, this.pos, 125) then
+				raised[soldier.id] = true
+				scripts.raise_apex_shard(store, this, soldier)
+			end
+		end
+		if store.tick_ts < next_cast or not this.enemy.can_do_magic then
+			return false
+		end
+		local towers = U.find_towers_in_range(store.towers, this.pos, a, function(t)
+			return not t.tower_holder and not t.tower.destroy and t.tower.can_be_mod
+		end)
+		if not towers then
+			return false
+		end
+		next_cast = store.tick_ts + a.cooldown
+		U.animation_start_default(this, "freeze", towers[1].pos.x < this.pos.x, store.tick_ts, false)
+		S:queue("stage_kr4_023_winterqueen_towerfreeze")
+		if not SU.y_enemy_wait(store, this, a.cast_time) and this.enemy.can_do_magic then
+			for i = 1, math.min(a.max_targets, #towers) do
+				local target = towers[i]
+				if store.entities[target.id] and not target.pending_removal then
+					local m = E:create_entity("mod_kr4_023_freeze")
+					m.modifier.source_id = this.id
+					m.modifier.target_id = target.id
+					simulation:queue_insert_entity(m)
+					SU.insert_sprite(store, "fx_kr4_023_freeze", target.pos)
+				end
+			end
+			SU.y_enemy_animation_wait(this)
+		end
+		return true
+	end
+	while not this.health.dead do
+		SU.y_enemy_mixed_walk_melee_ranged(store, this, false, cast, cast)
+		coroutine.yield()
+	end
+	this.health_bar.hidden = true
+	S:queue("stage_kr4_023_winterqueen_death")
+	U.animation_start_default(this, "death", nil, store.tick_ts, false)
+	U.y_wait_unconditional(store, 3.7)
+	this.defeated = true
+end
+
 return scripts

@@ -2,7 +2,7 @@ local E=require("entity_db")
 local LU=require("level_utils")
 local simulation=require("simulation")
 local signal=require("lib.hump.signal")
-local level={bones_collected=0,init=require("kr1.generations.kr4.frozen_north")}
+local level={bones_collected=0}
 local storms={[GAME_MODE_CAMPAIGN]={{2,0,15},{6,0,15},{9,0,40},{12,0,15},{14,0,15},{15,0,30},{15,30,15}},[GAME_MODE_HEROIC]={{3,0,40},{4,0,15},{4,15,15},{5,0,15},{5,15,15},{6,0,15},{6,15,15},{6,30,15},{6,45,40}},[GAME_MODE_IRON]={{1,0,800}}}
 function level:update(store)
 if store.level_mode==GAME_MODE_CAMPAIGN then

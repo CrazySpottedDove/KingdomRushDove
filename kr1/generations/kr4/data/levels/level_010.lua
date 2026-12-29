@@ -4,7 +4,7 @@ local U=require("utils")
 local V=require("lib.klua.vector")
 local signal=require("lib.hump.signal")
 local simulation=require("simulation")
-local level={init=require("kr1.generations.kr4.frozen_north")}
+local level={}
 function level:update(store)
 local viking
 if store.level_mode==GAME_MODE_CAMPAIGN then

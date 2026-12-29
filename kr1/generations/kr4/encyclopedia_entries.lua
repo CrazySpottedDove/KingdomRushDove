@@ -278,5 +278,35 @@ return {
 		template_name = "enemy_boss_anurian",
 		thumbnail = "kr4_encyclopedia_creep_thumbs_0104",
 		portrait = "kr4_encyclopedia_creeps_0080"
+	},
+	{
+		template_name = "enemy_snow_golem",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0067",
+		portrait = "kr4_encyclopedia_creeps_0058"
+	},
+	{
+		template_name = "enemy_frozen_heart",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0068",
+		portrait = "kr4_encyclopedia_creeps_0059"
+	},
+	{
+		template_name = "enemy_frozen_soul",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0069",
+		portrait = "kr4_encyclopedia_creeps_0060"
+	},
+	{
+		template_name = "enemy_ice_reaper",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0070",
+		portrait = "kr4_encyclopedia_creeps_0061"
+	},
+	{
+		template_name = "enemy_winter_lord",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0071",
+		portrait = "kr4_encyclopedia_creeps_0062"
+	},
+	{
+		template_name = "enemy_winter_queen",
+		thumbnail = "kr4_encyclopedia_creep_thumbs_0105",
+		portrait = "kr4_encyclopedia_creeps_0081"
 	}
 }
