@@ -7,7 +7,7 @@ local version = {
 	bundle_id = "com.ironhidegames.kingdomrush.standalone",
 	build = is_build,
 	bundle_keywords = "-standalone",
-	id = "2.1.2.6",
+	id = "2.1.2.7",
 	branch = "master"
 }
 
