@@ -23,4 +23,8 @@ return {{
 	date = "2026-12-29",
 	author = "CrazySpottedDove",
 	message = "feat: 初步移植海盗王支线"
+}, {
+	date = "2026-12-29",
+	author = "CrazySpottedDove",
+	message = "fix: 修正炼丹炉特效和支线分关"
 }}
