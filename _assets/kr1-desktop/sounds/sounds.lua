@@ -3394,7 +3394,6 @@ return {
 		source_group = "DEATH"
 	},
 	DeathEplosion = {
-		limit_to_group = true,
 		files = {"Sound_EnemyExplode1.ogg"},
 		gain = 0.4,
 		loop = false,

@@ -54,5 +54,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "perf: 按声道上限合并群杀时连续的同一爆炸死亡音效请求"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "refactor: 调整按声道上限合并的不当实现"
 	}
 }

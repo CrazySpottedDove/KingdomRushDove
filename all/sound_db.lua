@@ -463,21 +463,7 @@ function sound_db:queue(id, options)
 		opts = table.merge(sd, options, true)
 	end
 
-	local queue = self.request_queue
-	local n = #queue
-	if sd.limit_to_group and not options then
-		local max = self.source_groups[sd.source_group].max_sources
-		if max > 0 and n >= max then
-			local i = n
-			while i > n - max and queue[i].id == id and queue[i].options == sd do
-				i = i - 1
-			end
-			if i == n - max then
-				return
-			end
-		end
-	end
-	queue[n + 1] = _get_req(id, opts, self.ts)
+	self.request_queue[#self.request_queue + 1] = _get_req(id, opts, self.ts)
 end
 
 -- 声音终止队列，有两种请求：{id}和{gid}，分别表示停止指定声音ID和停止指定声音组的所有声音
@@ -666,12 +652,12 @@ function sound_db:update(dt)
 	end
 
 	-- 回收已停止的声音源
-	if not self.paused then
-		for gid, group_active_sources in pairs(self.active_sources) do
-			for i = #group_active_sources, 1, -1 do
-				if not group_active_sources[i].source:isPlaying() then
-					table.remove(group_active_sources, i)
-				end
+	for _, group in pairs(self.active_sources) do
+		for i = #group, 1, -1 do
+			local voice = group[i]
+			voice.started_as = nil
+			if not self.paused and not voice.source:isPlaying() then
+				table.remove(group, i)
 			end
 		end
 	end
@@ -801,8 +787,19 @@ function sound_db:play(request)
 	end
 end
 
--- 在指定的声音源池中找到最早将要停止的声音源，返回其索引位置
-local function soon_to_stop_source(group_active_sources)
+---选择剩余时间最短的音源替换。本轮刚启动的同一音效已占满整组时，无需重播。
+local function select_voice_to_replace(group_active_sources, request)
+	local identical = true
+	for _, voice in ipairs(group_active_sources) do
+		if voice.started_as ~= request.options or voice.id ~= request.id then
+			identical = false
+			break
+		end
+	end
+	if identical then
+		return nil
+	end
+
 	local mtp = 1000000000
 	local pos = 1
 
@@ -846,7 +843,6 @@ function sound_db:_play(request, source_pool)
 	end
 
 	local max = self.source_groups[opts.source_group].max_sources
-	local source
 
 	if max == 0 then
 		log.error(_("SOUND_DB_MAX_SOURCES_ZERO"), opts.source_group)
@@ -854,19 +850,16 @@ function sound_db:_play(request, source_pool)
 		return
 	end
 
-	if #active_list < max then
-		source = get_or_create_source(source_pool)
-	else
-		local ste_idx = soon_to_stop_source(active_list)
-		local ste_ast = active_list[ste_idx]
-
-		ste_ast.source:stop()
-
-		table.remove(active_list, ste_idx)
-
-		source = get_or_create_source(source_pool)
+	if #active_list >= max then
+		local index = select_voice_to_replace(active_list, request)
+		if not index then
+			return
+		end
+		active_list[index].source:stop()
+		table.remove(active_list, index)
 	end
 
+	local source = get_or_create_source(source_pool)
 	local vol = opts.gain or 1
 	local ref_vol = vol
 	local group_gain = sound_db.group_gains[opts.source_group]
@@ -895,6 +888,9 @@ function sound_db:_play(request, source_pool)
 			ref_vol = ref_vol
 		}
 
+		if not (opts.mode or opts.loop or opts.seek or opts.ref_counted) then
+			ast.started_as = opts
+		end
 		active_list[#active_list + 1] = ast
 	else
 		log.error("source:play() failed! source: %s sound_id: %s", tostring(source), request.id)
