@@ -2,7 +2,7 @@ if not love then
 	local pipe = assert(io.popen("mktemp -d /tmp/krd-update-XXXXXXXX"))
 	local tmp = assert(pipe:read())
 	pipe:close()
-	local sources = "all/file_utils.lua lib/klua/*.lua lib/hump/*.lua lib/json.lua lib/zip.lua lib/utf8_utils.lua dove_modules/network.lua dove_modules/file_worker.lua dove_modules/gitignore.lua dove_modules/updater/*.lua"
+	local sources = "all/file_utils.lua lib/klua/*.lua lib/hump/*.lua lib/json.lua lib/utf8_utils.lua dove_modules/network.lua dove_modules/file_worker.lua dove_modules/gitignore.lua dove_modules/updater/*.lua"
 	local status = os.execute(("cp --parents %s %q && cp scripts/test/updater.lua %q/main.lua && cd %q && XDG_DATA_HOME=%q SDL_VIDEODRIVER=offscreen ALSOFT_DRIVERS=null EGL_PLATFORM=surfaceless GALLIUM_DRIVER=llvmpipe timeout 20s \"${LOVE:-love}\" ."):format(sources, tmp, tmp, tmp, tmp))
 	local passed = os.remove(tmp .. "/passed")
 	local files = assert(io.popen("find " .. tmp .. " -depth"))
@@ -23,7 +23,6 @@ function love.errorhandler(message)
 end
 
 local fs = love.filesystem
-local zip = require("lib.zip")
 local json = require("lib.json")
 local network = require("dove_modules.network")
 local FU = require("all.file_utils")
@@ -60,7 +59,7 @@ function network.request(url, options)
 			commits = {{
 				message = "test"
 			}},
-			added_or_modified_files = {"src/sample.lua", "https.so", "https.dll"},
+			added_or_modified_files = {"src/sample.lua", version},
 			deleted_files = {"obsolete"},
 			target_commit_hash = new
 		})
@@ -99,16 +98,89 @@ end
 local manager = require("dove_modules.updater.update_manager")
 local attempt = 1
 
+local function check_script_update()
+	local sync = require("dove_modules.updater.update_files").sync
+	local function hex(data)
+		return love.data.encode("string", "hex", hash(data))
+	end
+	local roots = {
+		src = true
+	}
+	local bundle = cache .. "/bundle_code.zip"
+	local archive = fs.getSource() .. "/scripts.zip"
+	local info = {
+		script_roots = roots,
+		script_bundle = bundle,
+		added_or_modified_files = {"src/sample.lua", "loose.txt"},
+		added_or_modified_assets = {},
+		deleted_files = {"src/gone.lua"},
+		target_commit_hash = new
+	}
+	local opts = {
+		on_progress = function()
+			return true
+		end
+	}
+	assert(fs.createDirectory("base/src") and fs.createDirectory(cache))
+	assert(fs.write("base/src/keep.lua", "keep"))
+	assert(fs.write("base/src/gone.lua", "gone"))
+	assert(fs.write("base/src/sample.lua", "original"))
+	assert(FU.write_file("scripts.zip", assert(fs.createZip("base"))))
+	assert(fs.mountZip(archive, "mounted_scripts"))
+	assert(fs.createDirectory("delta/src"))
+	assert(fs.write("delta/src/sample.lua", "updated") and fs.write("delta/loose.txt", "loose"))
+	assert(fs.write(bundle, assert(fs.createZip("delta"))))
+	assert(not sync.stage_bundle(cache, {"src/missing.lua"}, roots))
+	assert(sync.stage_bundle(cache, info.added_or_modified_files, roots))
+	assert(not fs.getInfo(cache .. "/code/src/sample.lua"))
+	assert(sync.commit(cache, info, opts))
+	assert(fs.read("mounted_scripts/src/sample.lua") == "original")
+	assert(fs.unmount(archive))
+	local hashes = assert(fs.getZipHashes(archive))
+	assert(hashes["src/keep.lua"] == hex("keep") and hashes["src/sample.lua"] == hex("updated"))
+	assert(not hashes["src/gone.lua"] and not hashes["loose.txt"] and fs.read("loose.txt") == "loose")
+	assert(fs.read(version) == new and not fs.getInfo("src/sample.lua"))
+	info.script_bundle = nil
+	info.added_or_modified_files = {}
+	info.deleted_files = {"src/sample.lua"}
+	assert(sync.commit(cache, info, opts))
+	assert(not fs.validateZip(archive)["src/sample.lua"])
+	info.added_or_modified_files = {"src/fallback.lua"}
+	info.deleted_files = {}
+	info.target_commit_hash = old
+	assert(fs.createDirectory(cache .. "/code/src"))
+	assert(fs.write(cache .. "/code/src/fallback.lua", "fallback"))
+	assert(sync.commit(cache, info, opts))
+	assert(fs.getZipHashes(archive)["src/fallback.lua"] == hex("fallback"))
+	info.script_bundle = bundle
+	info.target_commit_hash = new
+	info.deleted_files = {version}
+	assert(not sync.commit(cache, info, opts))
+	assert(fs.read(version) == old and fs.getZipHashes(archive)["src/fallback.lua"] == hex("fallback"))
+	info.added_or_modified_files = {}
+	local replace = fs.replaceFile
+	fs.replaceFile = function()
+		return false
+	end
+	assert(not sync.commit(cache, info, opts))
+	fs.replaceFile = replace
+	assert(fs.read(version) == old and not fs.getInfo(version .. ".tmp"))
+	info.target_commit_hash = "invalid"
+	assert(not sync.commit(cache, info, opts) and fs.read(version) == old)
+	assert(fs.remove(bundle))
+end
+
 function love.load()
 	assert(fs.getWorkingDirectory():match("^/tmp/krd%-update%-"))
+	check_script_update()
 	assert(FU.write_file(version, old))
 	assert(FU.write_file("obsolete", "old"))
 	assert(fs.createDirectory("code/src"))
 	assert(fs.write("code/src/sample.lua", "sample"))
-	bundles.code = assert(zip.create_from_dir("code"))
+	bundles.code = assert(fs.createZip("code"))
 	assert(fs.createDirectory("assets/test"))
 	assert(fs.write("assets/" .. path, "oops"))
-	bundles.assets = assert(zip.create_from_dir("assets"))
+	bundles.assets = assert(fs.createZip("assets"))
 	assert(fs.createDirectory(cache))
 	assert(fs.write(cache .. "/bundle_assets_1.zip.part", bundles.assets:sub(1, 5)))
 	assert(fs.createDirectory("tmp/update_old/nested"))
@@ -131,7 +203,7 @@ function love.update(dt)
 		assert(resumed and fs.read(version) == old and fs.getInfo("obsolete"))
 		assert(not fs.getInfo("tmp/update_old") and not fs.getInfo(cache .. "/assets/" .. path))
 		assert(fs.write("assets/" .. path, payload))
-		bundles.assets = assert(zip.create_from_dir("assets"))
+		bundles.assets = assert(fs.createZip("assets"))
 		attempt = 2
 		manager:init({
 			update_enabled = true,
@@ -141,7 +213,6 @@ function love.update(dt)
 		assert(dialog.title == "UPDATER_UI_UPGRADE_COMPLETE", dialog.message)
 		assert(fs.read(version) == new and not fs.getInfo("obsolete"))
 		assert(fs.read("_assets/" .. path) == payload and fs.read("src/sample.lua") == "sample")
-		assert(not fs.getInfo("https.so.pending") and not fs.getInfo("https.so") and not fs.getInfo("https.dll"))
 		assert(not fs.getInfo(cache))
 		require("dove_modules.file_worker").stop()
 		assert(FU.write_file("passed", "ok"))

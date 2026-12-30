@@ -1,6 +1,4 @@
 local FS = love.filesystem
-local open = FS.openFile
-local zip = require("lib.zip")
 local gitignore = require("dove_modules.gitignore")
 local sync = {}
 local FW = {
@@ -103,25 +101,11 @@ function sync.unzip(path, target, opts)
 		return false, target
 	end
 
-	local file, err = open(path, "r")
+	return FS.extractZip(FS.getSaveDirectory() .. "/" .. path, target, opts.on_progress)
+end
 
-	if not file then
-		return false, err
-	end
-
-	local ok, result, reason = pcall(zip.unzip_reader, file:getSize(), function(offset, length)
-		if file:seek(offset) then
-			return file:read(length)
-		end
-	end, target, opts)
-
-	file:close()
-
-	if not ok then
-		return false, result
-	end
-
-	return result, reason
+function sync.zip(dir, files, opts)
+	return FS.createZip(dir, files, opts.extra, opts.on_progress)
 end
 
 function sync.compute_hashes(dir, opts)
@@ -324,6 +308,10 @@ end
 
 function FW.move(src, dst)
 	return FW.run(module_name, "move", {src, dst})
+end
+
+function FW.zip(dir, files, opts)
+	return FW.run(module_name, "zip", {dir, files}, opts or {})
 end
 
 function FW.unzip(path, target, opts)

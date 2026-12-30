@@ -455,7 +455,7 @@ local function download_to_lovefs_chunked(url_base, file_param, fs_path, commit)
 	return download_chunked(url, fs_path)
 end
 
--- 解压 zip 到目标目录（使用 lib/zip.lua），返回是否成功
+---将更新包解压到缓存目录。
 local function extract_zip(zip_path, dest_dir)
 	ui_state.current_speed = 0
 	ui_state.bytes_total = 0
@@ -684,7 +684,11 @@ local function upgrade_new_version_bundled(info)
 		return download_missing(added_or_modified, "code")
 	end
 
-	-- 3. 解压到缓存
+	if version.script_roots and FW.run(update_files, "stage_bundle", {update_cache_dir, added_or_modified, version.script_roots}) then
+		info.script_bundle = zip_path
+		return true
+	end
+
 	local extracted = extract_zip(zip_path, update_cache_dir .. "/code")
 	if not extracted then
 		log_error(_("UPDATER_UI_ERR_CODE_BUNDLE_EXTRACT_FALLBACK"))
@@ -796,7 +800,7 @@ local function check_update()
 	if resp_json and resp_json.commits and #resp_json.commits > 0 then
 		local files = resp_json.added_or_modified_files or {}
 		for i = #files, 1, -1 do
-			if files[i] == "https.dll" or files[i] == "https.so" then
+			if files[i] == "current_version_commit_hash.txt" then
 				table.remove(files, i)
 			end
 		end
@@ -891,6 +895,8 @@ local function do_update()
 	-- 4. 【关键】所有下载完成后，统一提交更改
 	-- 构建完整的更新信息
 	local commit_info = {
+		script_roots = version.script_roots,
+		script_bundle = update_response.script_bundle,
 		added_or_modified_files = update_response.added_or_modified_files or {},
 		added_or_modified_assets = added_or_modified_assets,
 		asset_index = asset_index,

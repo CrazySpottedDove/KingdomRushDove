@@ -13,7 +13,6 @@ local configer = require("dove_modules.configer")
 local plugin_paths = require("plugin_paths")
 local plugin_main = require("plugin.plugin_main")
 local markdown_view = require("dove_modules.gui.markdown_view")
-local zip = require("lib.zip")
 local FW = require("dove_modules.file_worker")
 local plugin_file = require("dove_modules.plugin_file")
 local gitignore = require("dove_modules.gitignore")
@@ -363,76 +362,6 @@ local function is_deprecated(item)
 	return item and item.deprecated == true
 end
 
-local function merge_missing_or_mismatch_fields(local_cfg, remote_cfg)
-	if type(local_cfg) ~= "table" or type(remote_cfg) ~= "table" then
-		return
-	end
-
-	for k, remote_v in pairs(remote_cfg) do
-		local local_v = local_cfg[k]
-
-		if local_v == nil or type(local_v) ~= type(remote_v) then
-			local_cfg[k] = table.deepclone(remote_v)
-		elseif type(remote_v) == "table" then
-			merge_missing_or_mismatch_fields(local_v, remote_v)
-		end
-	end
-end
-
-local preserved_keys = table.to_map({"__default_config", "key_label_map", "key_order_list", "__config_ui", "branch"})
-
--- 提取配置中的默认数值（排除保留字段本身）
-local function extract_default_config(cfg)
-	local default = {}
-
-	for k, v in pairs(cfg or {}) do
-		if not preserved_keys[k] then
-			default[k] = table.deepclone(v)
-		end
-	end
-
-	return default
-end
-
--- 依据 __default_config 合并远端新配置到本地旧配置：
--- 若本地某条配置与旧的默认配置相同（用户未自定义），且新版本默认值已变化，则采用新版本默认值；
--- 用户自定义过的字段则保留本地值；本地新增字段也保留。
--- 旧版本插件没有 __default_config 记录时，沿用 merge_missing_or_mismatch_fields 策略保留用户配置。
-local function merge_plugin_config_with_defaults(preserved_local_cfg, remote_cfg)
-	local old_default = preserved_local_cfg and preserved_local_cfg.__default_config
-	local new_default = extract_default_config(remote_cfg)
-	local result
-
-	if type(old_default) ~= "table" then
-		-- 本地不存在默认配置数据：无法判断用户是否自定义，保留本地配置并补充新增字段
-		result = table.deepclone(preserved_local_cfg or {})
-
-		merge_missing_or_mismatch_fields(result, remote_cfg)
-	else
-		result = table.deepclone(remote_cfg)
-
-		for k, v in pairs(preserved_local_cfg) do
-			if not preserved_keys[k] then
-				local previous = old_default[k]
-
-				if previous == nil then
-					-- 用户新增字段，保留
-					result[k] = table.deepclone(v)
-				elseif type(v) == type(previous) and v ~= previous and (type(v) ~= "table" or not table.deepequal(v, previous)) then
-					-- 用户自定义过，保留用户值。这里注意先比较类型，如果类型不同，可能是插件的配置项类型发生了改变，此时应该使用新的配置项。
-					result[k] = table.deepclone(v)
-				end
-			-- 其余：用户未修改，采用新版本默认值
-			end
-		end
-	end
-
-	result.__config_ui = table.deepclone(remote_cfg.__config_ui)
-	result.__default_config = new_default
-
-	return result
-end
-
 -- 本地配置文件缺少 __default_config 记录时，自动生成并保存
 local function ensure_default_config_recorded(config_path)
 	local cfg = plugin_paths.load_lua_table(config_path)
@@ -445,7 +374,7 @@ local function ensure_default_config_recorded(config_path)
 		return
 	end
 
-	cfg.__default_config = extract_default_config(cfg)
+	cfg.__default_config = plugin_paths.extract_default_config(cfg)
 
 	storage:write_lua(config_path, cfg)
 end
@@ -1949,19 +1878,25 @@ end
 ---@param entry string 插件 entry（唯一标识）
 function PluginManagerView:_delete_local_plugin(entry)
 	local plugin_data = self.local_by_entry[entry]
-	local dir = plugin_paths.plugin_dir(entry)
-
-	if plugin_data then
-		self._pending.deleted[entry] = plugin_data
+	local archive = plugin_paths.archive(entry)
+	local dir = archive or plugin_paths.plugin_dir(entry)
+	if archive and not plugin_paths.unmount(entry) then
+		return false, string.format(_("PLUGIN_MGR_ERR_DELETE_FAILED"), dir)
 	end
-
 	if not FW.remove_dir(dir) then
+		if archive then
+			plugin_paths.mount(entry, archive)
+		end
 		self._unsaved_changes = self:_check_unsaved()
 
 		return false, string.format(_("PLUGIN_MGR_ERR_DELETE_FAILED"), dir)
 	end
 
+	if archive then
+		plugin_paths.set_state(entry, nil)
+	end
 	if plugin_data then
+		self._pending.deleted[entry] = plugin_data
 		self._pending.plugins[entry] = nil
 
 		table.removeobject(self.local_plugins, plugin_data)
@@ -2276,22 +2211,6 @@ function PluginManagerView:_download_zip(item, task)
 	})
 end
 
-local function parse_install_config(path, source)
-	local chunk = source and load(source, "@" .. path, "t", {
-		_ = _
-	})
-
-	if not chunk then
-		return nil
-	end
-
-	local ok, cfg = pcall(chunk)
-
-	if ok and type(cfg) == "table" then
-		return cfg
-	end
-end
-
 ---@param lines string[]
 ---@param action string
 ---@param on_drop function|nil
@@ -2324,13 +2243,23 @@ function PluginManagerView:_confirm_install(lines, action, on_drop)
 	return confirmed
 end
 
----从商店或手动解压的临时目录安装一个插件。
+---从临时 ZIP 安装插件，保留已有目录安装的工作流。
 ---@param stage string
 ---@param item table|nil
 ---@param task table|nil
 ---@return boolean, string|nil
 function PluginManagerView:_install_package(stage, item, task)
-	local package_info, err = plugin_file.inspect(stage, item and item.entry)
+	local expected = item and item.entry
+	local package_info, err = FW.run("dove_modules.plugin_file", "inspect_zip", {stage, expected})
+	if package_info and package_info.backup and not plugin_paths.archive(package_info.entry) then
+		local extracted = "tmp/plugin_store_stage"
+		if not FW.unzip(stage, extracted, {
+			clean = true
+		}) then
+			return false, _("PLUGIN_MGR_ERR_INVALID_ZIP")
+		end
+		package_info, err = plugin_file.inspect(extracted, expected)
+	end
 
 	if self._cancel_requested or task and task.cancelled then
 		return false, "cancelled"
@@ -2343,7 +2272,7 @@ function PluginManagerView:_install_package(stage, item, task)
 	local dir, entry = package_info.dir, package_info.entry
 	local target = plugin_paths.plugin_dir(entry)
 	local current = self.local_by_entry[entry]
-	local replacing = package_info.backup ~= nil
+	local replacing = package_info.backup ~= nil or plugin_paths.archive(entry) ~= nil
 
 	if replacing and not (current or self._broken_entries[entry]) then
 		return false, _("PLUGIN_MGR_ERR_INSTALL_CONFLICT")
@@ -2366,7 +2295,7 @@ function PluginManagerView:_install_package(stage, item, task)
 		end
 	end
 
-	local cfg = parse_install_config(dir .. "/config.lua", package_info.metadata)
+	local cfg = plugin_paths.parse_install_config(dir .. "/config.lua", package_info.metadata)
 
 	if not cfg or cfg.entry ~= entry then
 		return false, string.format(_("PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE"), entry)
@@ -2384,6 +2313,7 @@ function PluginManagerView:_install_package(stage, item, task)
 
 	if current then
 		cfg.enabled = current.config.enabled
+		cfg.priority = current.config.priority
 	end
 
 	cfg.last_used_at = os.time()
@@ -2393,7 +2323,11 @@ function PluginManagerView:_install_package(stage, item, task)
 	local preserved, pending
 
 	if package_info.saved then
-		preserved = parse_install_config(config_path, package_info.saved)
+		if plugin_paths.archive(entry) then
+			preserved = plugin_paths.load_plugin_config(entry)
+		else
+			preserved = plugin_paths.parse_install_config(config_path, package_info.saved)
+		end
 
 		if not preserved then
 			return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), config_path)
@@ -2401,7 +2335,7 @@ function PluginManagerView:_install_package(stage, item, task)
 	end
 
 	if package_info.staged then
-		local defaults = parse_install_config(staged_path, package_info.staged)
+		local defaults = plugin_paths.parse_install_config(staged_path, package_info.staged)
 
 		if not defaults then
 			return false, string.format(_("PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG"), entry)
@@ -2410,27 +2344,34 @@ function PluginManagerView:_install_package(stage, item, task)
 		local edits = self:_get_pending_config(entry)
 
 		if edits then
-			pending = merge_plugin_config_with_defaults(edits, defaults)
+			pending = plugin_paths.merge_config(edits, defaults)
 		end
 
-		if preserved then
-			preserved = merge_plugin_config_with_defaults(preserved, defaults)
-		else
-			preserved = defaults
-			preserved.__default_config = preserved.__default_config or extract_default_config(defaults)
-		end
+		preserved = plugin_paths.merge_config(preserved, defaults)
 	end
 
 	self:_set_file_commit(task, true)
 
-	local installed, failure = plugin_file.install({
-		path = dir,
-		target = target,
-		backup = package_info.backup,
-		metadata = persistence.serialize_to_string(cfg),
-		staged_path = staged_path,
-		config = preserved and persistence.serialize_to_string(preserved)
-	})
+	local installed, failure
+	if package_info.archive then
+		coroutine.yield()
+		installed, failure = plugin_file.install_zip(package_info, {
+			enabled = cfg.enabled == true,
+			priority = cfg.priority,
+			last_used_at = cfg.last_used_at,
+			config_hash = package_info.staged and plugin_paths.config_hash(package_info.staged),
+			config = package_info.staged and preserved
+		})
+	else
+		installed, failure = plugin_file.install({
+			path = dir,
+			target = target,
+			backup = package_info.backup,
+			metadata = persistence.serialize_to_string(cfg),
+			staged_path = staged_path,
+			config = preserved and persistence.serialize_to_string(preserved)
+		})
+	end
 
 	if not installed then
 		if failure == "metadata" then
@@ -2438,7 +2379,7 @@ function PluginManagerView:_install_package(stage, item, task)
 		elseif failure == "config" then
 			return false, string.format(_("PLUGIN_MGR_ERR_WRITE_LOCAL_CONFIG"), config_path)
 		elseif failure == "restore" then
-			return false, string.format(_("PLUGIN_MGR_ERR_INSTALL_RESTORE"), package_info.backup)
+			return false, string.format(_("PLUGIN_MGR_ERR_INSTALL_RESTORE"), package_info.backup or entry)
 		end
 
 		return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
@@ -2512,14 +2453,13 @@ function PluginManagerView:manual_install(path)
 			return true
 		end
 
-		local stage = "tmp/plugin_manual_stage"
+		local stage = "tmp/plugin_manual_stage.zip"
 		if not FW.remove_dir(stage) then
 			return false, _("PLUGIN_MGR_ERR_INSTALL_MOVE")
 		end
 
 		local last_yield = love.timer.getTime()
-		local ok, err = plugin_file.extract(selected, stage, {
-			ignore_case = love.system.getOS() == "Windows",
+		local ok, err = plugin_file.copy_package(selected, stage, {
 			on_progress = function(done, total)
 				if not self._cancel_requested and love.timer.getTime() - last_yield > 1 / 60 then
 					self:_set_status(status, 100 * done / total)
@@ -2541,6 +2481,7 @@ function PluginManagerView:manual_install(path)
 		end
 
 		FW.remove_dir(stage)
+		FW.remove_dir("tmp/plugin_store_stage")
 
 		if err == "cancelled" then
 			self._cancel_requested = false
@@ -2608,18 +2549,10 @@ function PluginManagerView:_install_plugin(item, is_update, task)
 		return false, err
 	end
 
-	local stage = "tmp/plugin_store_stage"
-
-	self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN"), item.name or item.entry), 90)
-
-	local ok, install_err = self:_extract_store_zip(zip_path, stage, task)
-
-	if ok then
-		self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), item.name or item.entry), 98)
-		ok, install_err = self:_install_package(stage, item, task)
-	end
-
-	FW.remove_dir(stage)
+	self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_INSTALLING_PLUGIN"), item.name or item.entry), 90)
+	local ok, install_err = self:_install_package(zip_path, item, task)
+	FW.remove_dir(zip_path)
+	FW.remove_dir("tmp/plugin_store_stage")
 
 	if not task and ok then
 		self:_set_file_commit(task, false)
@@ -2709,16 +2642,24 @@ function PluginManagerView:_install_or_update_item(item, task)
 			return self._cancel_requested or task and task.cancelled
 		end
 
-		local dir_info, hash_err = FW.compute_hashes(target_dir, opts)
-
-		if not dir_info then
-			return false, hash_err
+		local archive = plugin_paths.archive(entry)
+		local dir_info, hash_err
+		if archive then
+			dir_info, hash_err = FW.run("dove_modules.plugin_file", "hash_zip", {archive})
+		else
+			dir_info, hash_err = FW.compute_hashes(target_dir, opts)
 		end
 
 		if self._cancel_requested or task and task.cancelled then
 			return false, "cancelled"
 		end
 
+		if not dir_info then
+			if archive then
+				return self:_install_plugin(item, true, task)
+			end
+			return false, hash_err
+		end
 		local item_branch = item.branch or branch
 		local hash_ok, hash_resp = self:_hash_check(entry, item.version or "", dir_info.hashes, get_platform(), "download", item_branch)
 
@@ -2738,7 +2679,23 @@ function PluginManagerView:_install_or_update_item(item, task)
 				return false, "cancelled"
 			end
 
-			if patch_path then
+			if patch_path and archive then
+				self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_APPLYING_DELTA"), item.name or item.entry), 90)
+				local ok = FW.run("dove_modules.plugin_file", "merge_zip", {archive, patch_path, changed, deleted})
+				if ok then
+					ok = self:_install_package(patch_path, item, task)
+				end
+				FW.remove_dir(patch_path)
+				if not ok or not task then
+					self:_set_file_commit(task, false)
+				end
+				if self._cancel_requested or task and task.cancelled then
+					return false, "cancelled"
+				end
+				if ok then
+					return true
+				end
+			elseif patch_path then
 				local _unused, local_cfg_saved = self:_preserve_local_config(entry)
 
 				self:_set_file_phase(task, string.format(_("PLUGIN_MGR_STATUS_APPLYING_DELTA"), item.name or item.entry), 90)
@@ -3111,7 +3068,7 @@ function PluginManagerView:_restore_local_config(entry, local_cfg)
 	end
 
 	if new_cfg then
-		local_cfg = merge_plugin_config_with_defaults(local_cfg, new_cfg)
+		local_cfg = plugin_paths.merge_config(local_cfg, new_cfg)
 	end
 
 	storage:write_lua(path, local_cfg)
@@ -3289,7 +3246,9 @@ function PluginManagerView:_render_local_list()
 
 			local actions = {}
 
-			if self._developer_mode and cfg.by == self._developer_config.account then
+			local is_own = own and not plugin_paths.archive(cfg.entry)
+
+			if is_own then
 				actions[#actions + 1] = {
 					text = _("PLUGIN_MGR_BTN_UPLOAD"),
 					on_press = function()
@@ -3299,8 +3258,6 @@ function PluginManagerView:_render_local_list()
 			end
 
 			-- 作者自己的插件：本地视图不提供删除入口，防止误删
-			local is_own = self._developer_mode and cfg and cfg.by == self._developer_config.account
-
 			if not is_own then
 				actions[#actions + 1] = {
 					text = _("PLUGIN_MGR_BTN_DELETE"),
@@ -4587,68 +4544,19 @@ end
 function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, deleted, changed_bytes)
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PATCH_PREPARING"), entry, #changed, (changed_bytes or 0) / 1048576), 25)
 
-	local tmp = "tmp/plugin_patch/" .. entry
-
-	FW.remove_dir("tmp/plugin_patch")
-	FS.createDirectory("tmp")
-	FS.createDirectory("tmp/plugin_patch")
-	FS.createDirectory(tmp)
-
-	for _, rel_path in ipairs(changed) do
-		local src = plugin_paths.plugin_dir(plugin_data.config.entry) .. "/" .. rel_path
-		local dst = tmp .. "/" .. rel_path
-		local parent = dst:match("^(.*/)")
-
-		if parent and not FS.getInfo(parent, "directory") then
-			local parts = {}
-
-			for seg in parent:gmatch("[^/]+") do
-				parts[#parts + 1] = seg
-
-				local p = table.concat(parts, "/")
-
-				if not FS.getInfo(p, "directory") then
-					FS.createDirectory(p)
-				end
-			end
-		end
-
-		local data = FS.read(src)
-
-		if data then
-			FS.write(dst, data)
-		end
-
-		if self._cancel_requested then
-			return false, "cancelled"
-		end
-
-		coroutine.yield()
-	end
-
-	FS.write(tmp .. "/_patch_manifest.json", json.encode({
-		deleted = deleted
-	}))
-
-	local patch_data, patch_err = zip.create_from_dir(tmp, {
-		on_progress = function(done, total, phase)
-			if self._cancel_requested then
-				return false
-			end
-
-			if phase == "read" then
-				local percent = 30 + 10 * (done - 1) / math.max(total, 1)
-
-				self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), percent)
-			end
-
-			coroutine.yield()
-
-			return true
+	local patch_data, patch_err = FW.zip(plugin_paths.plugin_dir(entry), changed, {
+		extra = {
+			["_patch_manifest.json"] = json.encode({
+				deleted = deleted
+			})
+		},
+		cancelled = function()
+			return self._cancel_requested
+		end,
+		on_progress = function(done, total)
+			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 30 + 10 * done / total)
 		end
 	})
-
-	FW.remove_dir("tmp/plugin_patch")
 
 	if not patch_data then
 		if patch_err == "cancelled" then
@@ -4918,24 +4826,12 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 	-- 全量上传（增量不可用或变更量过大时回落）
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 20)
 
-	local zip_data, zip_err = zip.create_from_dir(plugin_paths.plugin_dir(plugin_data.config.entry), {
-		include = function(path)
-			return dir_info.hashes[path] ~= nil
+	local zip_data, zip_err = FW.zip(plugin_paths.plugin_dir(entry), table.keys(dir_info.hashes), {
+		cancelled = function()
+			return self._cancel_requested
 		end,
-		on_progress = function(done, total, phase)
-			if self._cancel_requested then
-				return false
-			end
-
-			if phase == "read" then
-				local percent = 20 + 20 * (done - 1) / math.max(total, 1)
-
-				self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), percent)
-			end
-
-			coroutine.yield()
-
-			return true
+		on_progress = function(done, total)
+			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 20 + 20 * done / total)
 		end
 	})
 
@@ -5373,7 +5269,7 @@ function PluginManagerView:save()
 				cfg.last_used_at = now
 			end
 
-			local wok = storage:write_lua(plugin_paths.metadata_path(entry), out)
+			local wok = plugin_paths.write_lua_table(plugin_paths.metadata_path(entry), out)
 
 			if not wok then
 				saved = false
@@ -5390,7 +5286,7 @@ function PluginManagerView:save()
 
 			if plugin_data then
 				local cfg_path = plugin_paths.plugin_config_path(plugin_data.config.entry)
-				local wok = storage:write_lua(cfg_path, info.config)
+				local wok = plugin_paths.write_lua_table(cfg_path, info.config)
 
 				if not wok then
 					saved = false

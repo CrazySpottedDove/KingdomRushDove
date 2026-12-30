@@ -36,7 +36,6 @@ end
 
 local checks = coroutine.create(function()
 	local FW = require("dove_modules.file_worker")
-	local zip = require("lib.zip")
 	assert(FW.write("tree/nested/data", "first"))
 	assert(FW.append("tree/nested/data", " second"))
 	assert(FW.write("tree/cover.png", "cover"))
@@ -48,7 +47,7 @@ local checks = coroutine.create(function()
 	local info = assert(FW.compute_hashes("moved"))
 	assert(info.hashes["cover.png"] and info.hashes[".backup/data"] and info.hashes["_patch_manifest.json"])
 	assert(info.sizes["nested/data"] == 12)
-	assert(FW.write("archive.zip", assert(zip.create_from_dir("moved"))))
+	assert(FW.write("archive.zip", assert(fs.createZip("moved"))))
 	local progressed = false
 	assert(FW.unzip("archive.zip", "output", {
 		on_progress = function(done, total)
@@ -58,6 +57,29 @@ local checks = coroutine.create(function()
 	}))
 	assert(progressed and fs.getInfo("archive.zip") and fs.read("output/nested/data") == "first second")
 	assert(FW.remove_dir("output") and not fs.getInfo("output"))
+	do
+		local extra = {
+			["_patch_manifest.json"] = '{"deleted":["old"]}',
+			["空.txt"] = ""
+		}
+		local delta = assert(FW.zip("moved", {"nested/data"}, {
+			extra = extra
+		}))
+		assert(FW.write("delta.zip", delta))
+		assert(FW.unzip("delta.zip", "filtered"))
+		assert(fs.read("filtered/nested/data") == "first second" and not fs.getInfo("filtered/cover.png"))
+		assert(fs.read("filtered/_patch_manifest.json") == extra["_patch_manifest.json"] and fs.read("filtered/空.txt") == "")
+		assert(fs.createZip("moved", {}, {
+			["_patch_manifest.json"] = "{}"
+		}))
+		assert(not fs.createZip("moved", {"missing"}))
+		assert(not fs.createZip("moved", {"nested/data", "nested/data"}))
+		assert(not fs.createZip("moved", {"../tree/cover.png"}))
+		local _, err = fs.createZip("moved", nil, nil, function()
+			return false
+		end)
+		assert(err == "cancelled")
+	end
 	FW.stop()
 
 	local launcher = require("dove_launcher")
@@ -75,7 +97,8 @@ local checks = coroutine.create(function()
 	assert(fs.write("fixture/插件/config.lua", 'return {entry="demo", enabled=false}'))
 	assert(fs.write("fixture/插件/demo.lua", "return {}"))
 	assert(fs.write("fixture/插件/demo_config.lua", "return {value=1}"))
-	assert(fs.write("root.bin", assert(zip.create_from_dir("fixture/插件"))))
+	assert(fs.write("fixture/插件/cover.png", "cover"))
+	assert(fs.write("root.bin", assert(fs.createZip("fixture/插件"))))
 
 	assert(fs.write("fixture/插件/config.lua", 'return {entry="demo", enabled=true}'))
 	assert(fs.write("fixture/插件/demo.lua", "return {version = 2}"))
@@ -87,6 +110,7 @@ local checks = coroutine.create(function()
 	local unsafe, count = fs.read("wrapped.zip"):gsub("插件/marker%.txt", "../../escaped.txt")
 	assert(count == 2)
 	assert(fs.write("unsafe.zip", unsafe))
+	assert(not FW.unzip("unsafe.zip", "unsafe") and not fs.getInfo("escaped.txt"))
 	assert(fs.write("invalid.zip", "not a zip"))
 
 	launcher:show_config_confirm()
@@ -143,7 +167,7 @@ local checks = coroutine.create(function()
 		end
 
 		assert(prompted == (action ~= nil), view._status_text)
-		assert(not fs.getInfo("tmp/plugin_manual_stage"))
+		assert(not fs.getInfo("tmp/plugin_manual_stage.zip"))
 		return assert(view._task_result, view._status_text).ok
 	end
 
@@ -151,7 +175,7 @@ local checks = coroutine.create(function()
 	assert(install("root.bin", "install"))
 	assert(view.local_by_entry.demo and not view.local_by_entry.demo.config.enabled)
 
-	assert(fs.write("plugins/demo/cover.png", "cover"))
+	assert(fs.getInfo("plugins/demo.zip", "file") and fs.read("plugins/demo/cover.png") == "cover")
 	view:_handle_upload_plugin({
 		config = {
 			entry = "demo",
@@ -204,7 +228,48 @@ local checks = coroutine.create(function()
 	assert(config.value == 42 and config.added and not view.local_by_entry.demo.config.enabled)
 	assert(fs.read("plugins/demo/demo.lua") == "return {version = 2}")
 	assert(fs.read("plugins/demo/marker.txt") == "marker")
-	assert(not fs.getInfo("tmp/plugin_backup_demo"))
+	assert(not fs.getInfo("plugins/demo.zip.krd-rollback"))
+	assert(require("demo.demo_config").value == 42)
+	assert(paths.unmount("demo"))
+	assert(FW.move("plugins/demo.zip", "plugins/demo.zip.krd-rollback"))
+	assert(#paths.list_plugin_entries(true) == 0 and not fs.getInfo("plugins/demo"))
+	assert(paths.list_plugin_entries()[1] == "demo")
+	assert(require("demo.demo_config").value == 42 and not paths.load_plugin("demo").config.enabled)
+	assert(paths.unmount("demo"))
+	assert(fs.write("fixture/插件/demo_config.lua", "return {value=3, added=false, extra=7}"))
+	local replacement = assert(fs.createZip("fixture/插件"))
+	assert(fs.write("plugins/demo.zip", replacement))
+	assert(#paths.list_plugin_entries(true) == 0 and not fs.getInfo("plugins/demo"))
+	assert(paths.list_plugin_entries()[1] == "demo")
+	config = require("plugins.demo.demo_config")
+	assert(config.value == 42 and config.added == false and config.extra == 7)
+	assert(not paths.load_plugin("demo").config.enabled)
+	assert(paths.unmount("demo") and fs.remove("plugins/demo.zip"))
+	assert(#paths.list_plugin_entries() == 0)
+	local state_path = "plugins/plugin_states.lua"
+	local saved = assert(fs.load(state_path))().demo
+	assert(saved.enabled == nil and saved.config.value == 42)
+	assert(fs.write("plugins/demo.zip", replacement))
+	assert(paths.list_plugin_entries()[1] == "demo" and not paths.load_plugin("demo").config.enabled)
+	assert(require("demo.demo_config").value == 42)
+	assert(paths.unmount("demo"))
+	assert(fs.write("fixture/插件/config.lua", 'return {entry="wrong",enabled=true}'))
+	assert(fs.remove("fixture/插件/demo_config.lua"))
+	assert(fs.write("plugins/demo.zip", assert(fs.createZip("fixture/插件"))))
+	assert(paths.list_plugin_entries()[1] == "demo" and not paths.load_plugin("demo"))
+	assert(assert(fs.load(state_path))().demo.config.value == 42)
+	assert(fs.write("plugins/demo.zip", replacement))
+	assert(fs.createDirectory("plugins/legacy"))
+	assert(fs.write("plugins/legacy/config.lua", 'return {entry="legacy",enabled=true}'))
+	assert(fs.write("plugins/legacy/legacy.lua", "return {}"))
+	assert(fs.createDirectory("legacy"))
+	assert(fs.write("legacy/config.lua", 'return {entry="legacy",enabled=false}'))
+	assert(fs.write("legacy/legacy.lua", "return {updated=true}"))
+	assert(fs.write("legacy.zip", assert(fs.createZip("legacy"))))
+	view:_reload_local_plugins()
+	assert(install("legacy.zip", "install"))
+	assert(not fs.getInfo("plugins/legacy.zip") and paths.load_plugin("legacy").config.enabled)
+	assert(fs.read("plugins/legacy/legacy.lua") == "return {updated=true}")
 	assert(fs.createDirectory("store/data"))
 	assert(fs.write("store/config.lua", 'return {entry="sample", name="Sample", version="1.0", enabled=false}'))
 	assert(fs.write("store/sample.lua", "return {}"))
@@ -214,6 +279,15 @@ local checks = coroutine.create(function()
 
 	local payload = string.rep("0123456789", 240000)
 	assert(fs.write("store/data/large", payload))
+	do
+		local compressed = assert(FW.zip("store", {"data/large"}))
+		assert(fs.write("large.zip", compressed))
+		local ok, err = fs.extractZip(fs.getSaveDirectory() .. "/large.zip", "cancelled", function(done)
+			return done == 0
+		end)
+		assert(not ok and err == "cancelled" and not fs.getInfo("cancelled/data/large"))
+		assert(FW.unzip("large.zip", "roundtrip") and fs.read("roundtrip/data/large") == payload)
+	end
 	local packed = os.execute(('cd %q && zip -0qr ../store.zip .'):format(fs.getSaveDirectory() .. "/store"))
 	assert(packed == 0 or packed == true)
 	local data = assert(fs.read("store.zip"))
@@ -303,13 +377,13 @@ local checks = coroutine.create(function()
 		assert(hashes["data/large"] == love.data.encode("string", "hex", love.data.hash("string", "sha256", payload)))
 		return true, {
 			changed = {"data/1"},
-			deleted = {}
+			deleted = {"data/2"}
 		}
 	end
 	assert(fs.createDirectory("patch/data"))
 	assert(fs.write("patch/data/1", "updated"))
 	assert(fs.write("patch/_patch_manifest.json", '{"deleted":["data/2"]}'))
-	data = assert(zip.create_from_dir("patch"))
+	data = assert(fs.createZip("patch"))
 	local update_task = view:_enqueue_download({
 		entry = "sample",
 		name = "Sample",
@@ -342,7 +416,34 @@ local checks = coroutine.create(function()
 		coroutine.yield()
 	end
 	assert(frames > 0 and view._task_result.ok and manual.enabled)
-	assert(not view.local_by_entry.sample and not fs.getInfo("plugins/sample"))
+	assert(not view.local_by_entry.sample and not fs.getInfo("plugins/sample") and not fs.getInfo("plugins/sample.zip"))
+	assert(paths.unmount("demo"))
+	assert(fs.write("plugins/legacy.zip", fs.read("legacy.zip")))
+	assert(fs.write("plugins/drop.ZIP", fs.read("store.zip")))
+	assert(fs.write("plugins/sample.zip", fs.read("store.zip")))
+	local fresh = assert(fs.load("plugin/all/plugin_paths.lua"))()
+	local replace, writes = fs.replaceFile, 0
+	fs.replaceFile = function(src, dst)
+		writes = writes + 1
+		return replace(src, dst)
+	end
+	local enabled = fresh.list_plugin_entries(true)
+	assert(#enabled == 1 and enabled[1] == "legacy" and not fresh.archive("legacy"))
+	assert(fresh.load_plugin("legacy").config.enabled and writes == 1)
+	assert(not assert(fs.load(state_path))().sample.enabled)
+	assert(fresh.unmount("sample"))
+	assert(#fresh.list_plugin_entries(true) == 1 and not fs.getInfo("plugins/sample") and writes == 1)
+	fs.replaceFile = replace
+	assert(fs.write(state_path, "return {"))
+	fresh = assert(fs.load("plugin/all/plugin_paths.lua"))()
+	assert(#fresh.list_plugin_entries(true) == 1 and fresh.load_plugin("legacy").config.enabled)
+	assert(fs.read(state_path .. ".invalid") == "return {")
+	assert(not assert(fs.load(state_path))().demo.enabled)
+	assert(fresh.unmount("demo") and fresh.unmount("sample"))
+	assert(fs.write(state_path, "return {demo={enabled=true},sample=42}"))
+	fresh = assert(fs.load("plugin/all/plugin_paths.lua"))()
+	assert(#fresh.list_plugin_entries(true) == 2)
+	assert(fresh.load_plugin("demo").config.enabled and not fresh.load_plugin("sample").config.enabled)
 	view:hide()
 	assert(#view._pack_confirm_layer._buttons == 3)
 	view:keypressed("escape", false)

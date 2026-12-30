@@ -206,7 +206,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
 }
 
 return {
@@ -6020,7 +6020,7 @@ return {
 	PLUGIN_MGR_ERR_INSTALL_CONFLICT = "An existing folder or backup prevents a safe installation.",
 	PLUGIN_MGR_ERR_INSTALL_MOVE = "Cannot write to the plugin folder. Check free space and files in use.",
 	PLUGIN_MGR_ERR_INSTALL_RESTORE = "Restore failed. The original plugin is in %s in your save folder.",
-	PLUGIN_MGR_ERR_INVALID_ZIP = "Cannot extract this ZIP. Check the file, encryption and available space.",
+	PLUGIN_MGR_ERR_INVALID_ZIP = "Cannot process the plugin ZIP. Make sure the file is complete and unencrypted and that you have enough free space.",
 	PLUGIN_MGR_ERR_LOGIN = "Login failed: %s",
 	PLUGIN_MGR_ERR_LOGIN_HTTP = "Login failed: HTTP %s %s",
 	PLUGIN_MGR_ERR_LOGIN_PARSE = "Failed to parse the login response",
@@ -6122,7 +6122,7 @@ return {
 	PLUGIN_MGR_STATUS_BATCH_QUERYING = "Querying the store… (%d/%d)",
 	PLUGIN_MGR_STATUS_CANCELLED = "Cancelled",
 	PLUGIN_MGR_STATUS_CANCELLING = "Cancelling",
-	PLUGIN_MGR_STATUS_CHECKING_ZIP = "Extracting and checking the plugin ZIP…",
+	PLUGIN_MGR_STATUS_CHECKING_ZIP = "Checking the plugin ZIP…",
 	PLUGIN_MGR_STATUS_COMPRESSING = "Compressing plugin: %s",
 	PLUGIN_MGR_STATUS_COMPUTING_HASH = "Computing file hash: %s",
 	PLUGIN_MGR_STATUS_COMPUTING_HASH_PROGRESS = "Computing file hashes: %s (%d files processed, %.1f MB)",
@@ -6142,7 +6142,6 @@ return {
 	PLUGIN_MGR_STATUS_DOWNLOADING_PATCH_PROGRESS = "Downloading patch: %s  %.1f%%%s",
 	PLUGIN_MGR_STATUS_DOWNLOADING_PROGRESS = "Downloading plugin: %s  %.1f%%%s",
 	PLUGIN_MGR_STATUS_DOWNLOAD_RETRYING = "Download interrupted; retrying (%d/%d, %.0f%%)",
-	PLUGIN_MGR_STATUS_EXTRACTING_PLUGIN = "Extracting plugin: %s",
 	PLUGIN_MGR_STATUS_FAILED = "Failed",
 	PLUGIN_MGR_STATUS_FETCHING_DETAILS = "Fetching plugin details: %s",
 	PLUGIN_MGR_STATUS_FETCHING_PACK_DETAILS = "Fetching pack details: %s",
