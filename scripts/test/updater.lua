@@ -10,7 +10,7 @@ if not love then
 		assert(os.remove(path))
 	end
 	files:close()
-	assert(status == 0 and passed, "updater test failed")
+	assert((status == 0 or status == true) and passed, "updater test failed")
 	print("updater tests passed")
 	return
 end
@@ -60,16 +60,18 @@ function network.request(url, options)
 			commits = {{
 				message = "test"
 			}},
-			added_or_modified_files = {"src/sample.lua", "https.so"},
+			added_or_modified_files = {"src/sample.lua", "https.so", "https.dll"},
 			deleted_files = {"obsolete"},
 			target_commit_hash = new
 		})
-	elseif url:find("file?file=https.so&commit=" .. new, 1, true) then
-		body = "library"
 	elseif url:find("assets_index.bin", 1, true) then
 		body = index
 	elseif options.method == "POST" then
 		local kind = assert(url:match("bundle/(%w+)$"))
+		if kind == "code" then
+			local files = json.decode(options.data).files
+			assert(#files == 1 and files[1] == "src/sample.lua")
+		end
 		body = json.encode({
 			bundle_id = kind,
 			size = #bundles[kind]
@@ -139,7 +141,8 @@ function love.update(dt)
 		assert(dialog.title == "UPDATER_UI_UPGRADE_COMPLETE", dialog.message)
 		assert(fs.read(version) == new and not fs.getInfo("obsolete"))
 		assert(fs.read("_assets/" .. path) == payload and fs.read("src/sample.lua") == "sample")
-		assert(fs.read("https.so.pending") == "library" and not fs.getInfo(cache))
+		assert(not fs.getInfo("https.so.pending") and not fs.getInfo("https.so") and not fs.getInfo("https.dll"))
+		assert(not fs.getInfo(cache))
 		require("dove_modules.file_worker").stop()
 		assert(FU.write_file("passed", "ok"))
 		love.event.quit()

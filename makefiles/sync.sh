@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source makefiles/_excludes.sh
+
 # 资源目录
 WINDOWS_DIR="$1"
 FULL="$2"
@@ -37,7 +39,7 @@ if [ -f "$LAST_SYNC_COMMIT_FILE" ]; then
         fi
     else
     # 如果不同，则本次将原有 SYNC_LIST_FILE 中的记录和本次变动的文件都同步，然后用本次记录覆盖原有 SYNC_LIST_FILE
-        cat "$SYNC_LIST_FILE" | xargs -I{} cp --parents "{}" "$WINDOWS_DIR"
+        sync_game_files "$SYNC_LIST_FILE" "$WINDOWS_DIR"
         mv $TMP_SYNC_LIST_FILE "$SYNC_LIST_FILE"
     fi
     echo "将要同步的文件:"
@@ -48,5 +50,5 @@ else
     git ls-files --others --exclude-standard >> $SYNC_LIST_FILE
     sort $SYNC_LIST_FILE | uniq > $TMP_SYNC_LIST_FILE && mv $TMP_SYNC_LIST_FILE $SYNC_LIST_FILE
 fi
-cat "$SYNC_LIST_FILE" | xargs -I{} cp --parents "{}" "$WINDOWS_DIR"
+sync_game_files "$SYNC_LIST_FILE" "$WINDOWS_DIR"
 git rev-parse HEAD > "$LAST_SYNC_COMMIT_FILE"

@@ -122,13 +122,12 @@ AUDIO_BGM_SKIP_KBPS="${AUDIO_BGM_SKIP_KBPS:-144}"
 AUDIO_CACHE_KEY="cache_dir=$AUDIO_CACHE_DIR|q_sfx=$AUDIO_Q_SFX|q_bgm=$AUDIO_Q_BGM|bgm_min_duration=$AUDIO_BGM_MIN_DURATION|sfx_skip_kbps=$AUDIO_SFX_SKIP_KBPS|bgm_skip_kbps=$AUDIO_BGM_SKIP_KBPS"
 
 CACHE_KEY_FILE="$CACHE_DIR/.cache_key"
-LOVE_FILE="../Application/love-android/app/src/embed/assets/game.love"
-LOVE_ANDROID="../Application/love-android"
-OUTPUT_RAW="app/build/outputs/apk/embedNoRecord/release/app-embed-noRecord-release.apk"
+ENGINE_DIR="${KRD_ENGINE_DIR:-$HOME/CrazySpottedDove/KingdomRushDove-Love2d}"
+SIGNING="${KRD_ANDROID_SIGNING:-$HOME/.config/KingdomRushDove/android-signing.properties}"
+LOVE_FILE="$VERSION_DIR/game.love"
 LOVE_FINGERPRINT_FILE=".versions/.love_input_fingerprint"
 
 # 自动生成安卓 versionCode / versionName（单调递增，防止覆盖安装被系统拒绝）
-LOVE_GRADLE_PROPERTIES="$LOVE_ANDROID/gradle.properties"
 compute_version_code() {
 	local vid="$1" major minor patch build
 
@@ -149,10 +148,9 @@ else
 	version_code="$(date +%s)"
 fi
 
-if [ -f "$LOVE_GRADLE_PROPERTIES" ]; then
-	sed -i "s/^app.version_code=.*/app.version_code=$version_code/" "$LOVE_GRADLE_PROPERTIES"
-	sed -i "s/^app.version_name=.*/app.version_name=$current_id/" "$LOVE_GRADLE_PROPERTIES"
-	echo "Android versionCode=$version_code versionName=$current_id -> $LOVE_GRADLE_PROPERTIES"
+if [ ! -f "$SIGNING" ]; then
+    echo "Missing Android signing properties at $SIGNING" >&2
+    exit 1
 fi
 
 mkdir -p "$CACHE_DIR"
@@ -171,6 +169,7 @@ calc_love_fingerprint() {
         echo "audio_compress=$AUDIO_COMPRESS_MODE|$AUDIO_CACHE_KEY"
         # .love 直接打包的源文件（排除项需与 zip 保持一致）
         find . \
+            -path "./love_env" -prune -o \
             -path "./.git" -prune -o \
             -path "./.versions" -prune -o \
             -path "./tmp" -prune -o \
@@ -257,8 +256,6 @@ if [ "$rebuild_love" -eq 1 ]; then
         "run.bat"
         "launch.bat"
         "存档位置.lnk"
-        "https.dll"
-        "https.so"
         "docs/*"
         "all/librender_sort.so"
         "all/librender_sort.dll"
@@ -448,11 +445,9 @@ else
     echo "Reusing existing .love -> $LOVE_FILE"
 fi
 
-cd $LOVE_ANDROID
-
-./gradlew assembleEmbedNoRecordRelease
-
-mv "$OUTPUT_RAW" "$OUTPUT_FINAL"
+python3 "$ENGINE_DIR/build.py" android --game "$LOVE_FILE" --release -j "$JOBS" \
+    --signing "$SIGNING" --version-code "$version_code" --version-name "$current_id"
+cp "$ENGINE_DIR/dist/release/android/app-embed-noRecord-release.apk" "$OUTPUT_FINAL"
 
 if [ "$NO_UPLOAD_MODE" = "1" ]; then
     echo "Build complete, skipping upload as per argument."

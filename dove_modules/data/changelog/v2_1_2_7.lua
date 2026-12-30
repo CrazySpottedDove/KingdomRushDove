@@ -69,5 +69,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "refactor: 分离渲染和逻辑，添加on_tick_update系统钩子，固定逻辑步进，拆分渲染数据和动画数据，批量提交渲染批次"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "perf: 调整seek.lua写法以减少luajit trace数量；改为静态链接自研lua-https和luajit"
 	}
 }

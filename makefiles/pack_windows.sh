@@ -60,11 +60,8 @@ if [ ! -d "./love_env" ]; then
 fi
 
 # 将 love_env 复制并改名为 TOPDIR
-if cp -a ./love_env "$STAGE_DIR/$TOPDIR" 2>/dev/null; then
-    :
-else
-    cp -r ./love_env "$STAGE_DIR/$TOPDIR"
-fi
+source makefiles/_excludes.sh
+copy_windows_runtime "$STAGE_DIR/$TOPDIR"
 
 # 声明 DPI 感知，避免高缩放显示器下系统位图放大导致画面模糊
 python3 scripts/patch_love_dpi.py "$STAGE_DIR/$TOPDIR/love.exe"
@@ -74,7 +71,6 @@ DEST_DIR="$STAGE_DIR/$TOPDIR/KingdomRushDove"
 mkdir -p "$DEST_DIR"
 
 # 复制项目根目录到 DEST_DIR（自动从 .gitignore 生成排除列表）
-source makefiles/_excludes.sh
 GITIGNORE_ALLOW=(
     "_assets/all-desktop/cursors"
     "_assets/all-desktop/fonts"
@@ -95,7 +91,6 @@ GITIGNORE_ALLOW=(
     "KingdomRushDove版启动器*"
 )
 MANUAL_EXCLUDES=(
-    "https.so"
     "all/librender_sort.so"
 )
 COMMIT_HASH="$(git rev-parse --verify --quiet "$PACKAGE_BRANCH")"
@@ -122,7 +117,8 @@ echo "Creating archive -> $ARCHIVE_DIR"
 (
     cd "$STAGE_DIR"
     # 打包改名后的目录 TOPDIR，这样解压后顶层就是 KingdomRushDove-Windows-v9.1.6
-    7z a -tzip -mx9 -mmt=on "../$(basename "$ARCHIVE_DIR")" "$TOPDIR" >/dev/null
+    7z a -tzip -mx9 -mmt=on package.zip "$TOPDIR" >/dev/null
+    mv package.zip "../$(basename "$ARCHIVE_DIR")"
 )
 
 # 移回到 .versions 下的最终 zip（cd 子shell里已写到 .versions）

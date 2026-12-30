@@ -18,21 +18,6 @@ local FW = require("dove_modules.file_worker")
 local utf8_util = require("lib.utf8_utils")
 local version = require("version")
 
-local HTTPS_LIB_NAME = love.system.getOS() == "Windows" and "https.dll" or "https.so"
-
-do
-	local pending = io.open(HTTPS_LIB_NAME .. ".pending", "rb")
-	if pending then
-		pending:close()
-		os.remove(HTTPS_LIB_NAME .. ".backup")
-		os.rename(HTTPS_LIB_NAME, HTTPS_LIB_NAME .. ".backup")
-		if os.rename(HTTPS_LIB_NAME .. ".pending", HTTPS_LIB_NAME) then
-			os.remove(HTTPS_LIB_NAME .. ".backup")
-		else
-			os.rename(HTTPS_LIB_NAME .. ".backup", HTTPS_LIB_NAME)
-		end
-	end
-end
 local network = require("dove_modules.network")
 
 local branch = version.branch or "master"
@@ -719,7 +704,7 @@ local function commit_all_changes(info)
 	set_current_file("", 0, #assets + #code + #info.deleted_files)
 	update_progress(0, true)
 
-	local warnings, err = FW.run(update_files, "commit", {update_cache_dir, info, HTTPS_LIB_NAME}, {
+	local warnings, err = FW.run(update_files, "commit", {update_cache_dir, info}, {
 		on_progress = function(done, total)
 			local path = assets[done] or code[done - #assets] or info.deleted_files[done - #assets - #code]
 			set_current_file(path, done, total)
@@ -809,6 +794,12 @@ local function check_update()
 	end
 
 	if resp_json and resp_json.commits and #resp_json.commits > 0 then
+		local files = resp_json.added_or_modified_files or {}
+		for i = #files, 1, -1 do
+			if files[i] == "https.dll" or files[i] == "https.so" then
+				table.remove(files, i)
+			end
+		end
 		update_response = resp_json
 		return true
 	end
