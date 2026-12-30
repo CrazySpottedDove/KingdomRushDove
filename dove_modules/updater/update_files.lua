@@ -52,7 +52,7 @@ function sync.missing(dir, files)
 	return missing
 end
 
-function sync.commit(dir, info, https_lib, opts)
+function sync.commit(dir, info, opts)
 	local assets = info.added_or_modified_assets
 	local code = info.added_or_modified_files
 	local total = #assets + #code + #info.deleted_files
@@ -79,8 +79,6 @@ function sync.commit(dir, info, https_lib, opts)
 				return false, "资源校验失败: " .. path
 			end
 			target = "_assets/" .. path
-		elseif path:match("[^/\\]+$") == https_lib then
-			target = https_lib .. ".pending"
 		end
 
 		local parent = target:match("(.+)[/\\]")

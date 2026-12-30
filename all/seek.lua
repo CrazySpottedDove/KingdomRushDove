@@ -40,17 +40,65 @@ function seek.set_grid_params(params)
 	_rows = params.rows
 	_cell_size_factor = params.cell_size_factor
 end
-local ceil = math.ceil
+
 local floor = math.floor
 local max = math.max
 local min = math.min
 
-local function _x_to_col(x)
-	return floor((x - _x_min) * _cell_size_factor) + 1
+--- 逐格读取当前的 ID 数组，保留过滤回调对后续网格的修改。
+local function next_enemy(area)
+	local base = area.base
+	local col = area.col
+	local index = area.index
+	while base < area.limit do
+		for i = col, area.last_col do
+			local cell = id_arrays[base + i]
+			local size = index == 0 and cell.size or area.size
+			for j = index, size - 1 do
+				local e = entities[cell.array[j]]
+				local x, y = e.pos.x, e.pos.y
+				if area.hit_offset then
+					x = x + e.unit.hit_offset.x
+					y = y + e.unit.hit_offset.y
+				end
+				local dx = x - area.x
+				local dy = (y - area.y) * _aspect_inv
+				local dist2 = dx * dx + dy * dy
+				if dist2 <= area.radius2 then
+					area.base = base
+					area.col = i
+					area.index = j + 1
+					area.size = size
+					return e, dist2
+				end
+			end
+			index = 0
+		end
+		base = base + _cols
+		col = area.first_col
+	end
 end
 
-local function _y_to_row(y)
-	return floor((y - _y_min) * _cell_size_factor) + 1
+local function enemies_in_range(origin, range, hit_offset)
+	local x, y = origin.x, origin.y
+	local radius2 = range * range
+	if hit_offset then
+		range = range + 100
+	end
+	local first_col = max(0, floor((x - range - _x_min) * _cell_size_factor))
+	local b = range * _aspect
+	return next_enemy, {
+		x = x,
+		y = y,
+		radius2 = radius2,
+		hit_offset = hit_offset,
+		index = 0,
+		base = max(0, floor((y - b - _y_min) * _cell_size_factor)) * _cols,
+		limit = min(_rows, floor((y + b - _y_min) * _cell_size_factor) + 1) * _cols,
+		col = first_col,
+		first_col = first_col,
+		last_col = min(_cols - 1, floor((x + range - _x_min) * _cell_size_factor))
+	}
 end
 
 local function enemy_filter_simple(e, flags, bans)
@@ -119,83 +167,32 @@ local function foremost_enemy_flying_preference_cmp(e1, e2)
 	return P:nodes_to_goal(p1.pi, p1.spi, p1.ni) < P:nodes_to_goal(p2.pi, p2.spi, p2.ni)
 end
 
-function seek.find_enemies_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
+local function find_enemies_in_range_filter_off(origin, range, flags, bans)
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
 
+seek.find_enemies_in_range_filter_off = find_enemies_in_range_filter_off
+
 function seek.find_crowdest_enemy_in_range_filter_off(origin, range, flags, bans, radius, level)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
+	local result = find_enemies_in_range_filter_off(origin, range, flags, bans)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil
 	end
 
+	local count = #result
 	local check_count = min(count, level)
 	local candidate = nil
-	local radius_sq = radius * radius
-	local b_radius = radius * _aspect
 	local crowded_count = 0
 	local check_idx_upper = floor(count / check_count)
 	local check_idx_lower = 1
@@ -204,27 +201,8 @@ function seek.find_crowdest_enemy_in_range_filter_off(origin, range, flags, bans
 		check_idx_lower = check_idx_upper + 1
 		check_idx_upper = floor(count / check_count * (i + 1))
 		local e_count = 0
-		local e_x = e.pos.x
-		local e_y = e.pos.y
-		local e_min_col = max(1, _x_to_col(e_x - radius))
-		local e_max_col = min(_cols, _x_to_col(e_x + radius))
-		local e_min_row = max(1, _y_to_row(e_y - b_radius))
-		local e_max_row = min(_rows, _y_to_row(e_y + b_radius))
-		local e_index_base = (e_min_row - 1) * _cols - 1
-		for e_row = e_min_row, e_max_row do
-			for e_col = e_min_col, e_max_col do
-				local cell = id_arrays[e_index_base + e_col]
-				local array = cell.array
-				for j = 0, cell.size - 1 do
-					local entity = entities[array[j]]
-					local dx = entity.pos.x - e_x
-					local dy = (entity.pos.y - e_y) * _aspect_inv
-					if (dx * dx + dy * dy <= radius_sq) then
-						e_count = e_count + 1
-					end
-				end
-			end
-			e_index_base = e_index_base + _cols
+		for _ in enemies_in_range(e.pos, radius) do
+			e_count = e_count + 1
 		end
 		if e_count > crowded_count then
 			crowded_count = e_count
@@ -236,236 +214,83 @@ function seek.find_crowdest_enemy_in_range_filter_off(origin, range, flags, bans
 end
 
 function seek.find_enemies_in_range_filter_off_consider_hit_offset(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-
-	local r_outer_sq = range * range
-
-	-- 保证覆盖 unit.hit_offset 的范围
-	range = range + 100
-
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x + entity.unit.hit_offset.x - x
-				local dy = (entity.pos.y + entity.unit.hit_offset.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range, true) do
+		if enemy_filter_simple(entity, flags, bans) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
 
 function seek.find_enemies_in_range_filter_on_consider_hit_offset(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-
-	local r_outer_sq = range * range
-
-	-- 保证覆盖 unit.hit_offset 的范围
-	range = range + 100
-
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x + entity.unit.hit_offset.x - x
-				local dy = (entity.pos.y + entity.unit.hit_offset.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range, true) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
 
-function seek.find_enemies_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
+local function find_enemies_in_range_filter_on(origin, range, flags, bans, filter_fn)
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local id = array[i]
-				local entity = entities[id]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
+
+seek.find_enemies_in_range_filter_on = find_enemies_in_range_filter_on
 
 function seek.find_enemies_between_range_filter_off(origin, min_range, max_range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
 
 function seek.find_enemies_between_range_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return count ~= 0 and result or nil
 end
 
 function seek.find_foremost_enemy_in_range_filter_off(origin, range, prediction_time, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
+	local result = find_enemies_in_range_filter_off(origin, range, flags, bans)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil, nil, nil
 	end
 
@@ -475,83 +300,36 @@ function seek.find_foremost_enemy_in_range_filter_off(origin, range, prediction_
 end
 
 function seek.find_foremost_enemy_in_range_filter_on(origin, range, prediction_time, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
+	local result = find_enemies_in_range_filter_on(origin, range, flags, bans, filter_fn)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil, nil, nil
 	end
 
 	table.sort(result, foremost_enemy_cmp)
 
 	return result[1], result, calculate_enemy_ffe_pos(result[1], prediction_time)
+end
+
+local function find_enemies_between_range_allow_flying_filter_off(origin, min_range, max_range, flags, bans)
+	local count = 0
+	local r_inner_sq = min_range * min_range
+	local result = {}
+
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) then
+			count = count + 1
+			result[count] = entity
+		end
+	end
+
+	return count ~= 0 and result or nil
 end
 
 function seek.find_foremost_enemy_between_range_filter_off(origin, min_range, max_range, prediction_time, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
-	local r_inner_sq = min_range * min_range
-	local result = {}
+	local result = find_enemies_between_range_allow_flying_filter_off(origin, min_range, max_range, flags, bans)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil, nil, nil
 	end
 
@@ -560,42 +338,25 @@ function seek.find_foremost_enemy_between_range_filter_off(origin, min_range, ma
 	return result[1], result, calculate_enemy_ffe_pos(result[1], prediction_time)
 end
 
-function seek.find_foremost_enemy_between_range_filter_on(origin, min_range, max_range, prediction_time, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
+local function find_enemies_between_range_allow_flying_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
-	if count == 0 then
+	return count ~= 0 and result or nil
+end
+
+function seek.find_foremost_enemy_between_range_filter_on(origin, min_range, max_range, prediction_time, flags, bans, filter_fn)
+	local result = find_enemies_between_range_allow_flying_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
+
+	if not result then
 		return nil, nil, nil
 	end
 
@@ -611,48 +372,25 @@ end
 ---@param bans any
 ---@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
-						e_mocking = e_next_mocking
-						e_flying = e_next_flying
-						e_nodes_to_goal = e_next_nodes_to_goal
-						e = entity
-					end
-				end
+			if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
+				e_mocking = e_next_mocking
+				e_flying = e_next_flying
+				e_nodes_to_goal = e_next_nodes_to_goal
+				e = entity
 			end
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return e
@@ -663,162 +401,91 @@ end
 ---@param range any
 ---@param flags any
 ---@param bans any
----@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) then
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
-						e_mocking = e_next_mocking
-						e_flying = e_next_flying
-						e_nodes_to_goal = e_next_nodes_to_goal
-						e = entity
-					end
-				end
+			if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
+				e_mocking = e_next_mocking
+				e_flying = e_next_flying
+				e_nodes_to_goal = e_next_nodes_to_goal
+				e = entity
 			end
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return e
 end
 
 --- 返回范围内符合条件、离家最近的敌人
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
 ---@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_between_range_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
-						e_mocking = e_next_mocking
-						e_flying = e_next_flying
-						e_nodes_to_goal = e_next_nodes_to_goal
-						e = entity
-					end
-				end
+			if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
+				e_mocking = e_next_mocking
+				e_flying = e_next_flying
+				e_nodes_to_goal = e_next_nodes_to_goal
+				e = entity
 			end
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return e
 end
 
 --- 返回范围内符合条件、离家最近的敌人，在不需要 enemies 时调用，性能更优
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
----@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_between_range_filter_off(origin, min_range, max_range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
-						e_mocking = e_next_mocking
-						e_flying = e_next_flying
-						e_nodes_to_goal = e_next_nodes_to_goal
-						e = entity
-					end
-				end
+			if (not (e_mocking and not (e_next_mocking or e_next_flying))) and ((not (e_mocking or e_flying) and e_next_mocking) or e_nodes_to_goal > e_next_nodes_to_goal) then
+				e_mocking = e_next_mocking
+				e_flying = e_next_flying
+				e_nodes_to_goal = e_next_nodes_to_goal
+				e = entity
 			end
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return e
@@ -831,72 +498,49 @@ end
 ---@param bans any
 ---@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_with_flying_preference_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-
-					if e_flying and not e_next_flying then
-						goto not_accept
-					end
-
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-
-					if e_mocking and not (e_next_mocking or e_next_flying) then
-						goto not_accept
-					end
-
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if e_next_flying and not e_flying then
-						goto accept
-					end
-
-					if e_next_mocking and not (e_mocking or e_flying) then
-						goto accept
-					end
-
-					if e_nodes_to_goal < e_next_nodes_to_goal then
-						goto not_accept
-					end
-
-					::accept::
-
-					e_mocking = e_next_mocking
-					e_flying = e_next_flying
-					e_nodes_to_goal = e_next_nodes_to_goal
-					e = entity
-
-					::not_accept::
-				end
+			if e_flying and not e_next_flying then
+				goto not_accept
 			end
-		end
 
-		index_base = index_base + _cols
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+
+			if e_mocking and not (e_next_mocking or e_next_flying) then
+				goto not_accept
+			end
+
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
+
+			if e_next_flying and not e_flying then
+				goto accept
+			end
+
+			if e_next_mocking and not (e_mocking or e_flying) then
+				goto accept
+			end
+
+			if e_nodes_to_goal < e_next_nodes_to_goal then
+				goto not_accept
+			end
+
+			::accept::
+
+			e_mocking = e_next_mocking
+			e_flying = e_next_flying
+			e_nodes_to_goal = e_next_nodes_to_goal
+			e = entity
+
+			::not_accept::
+		end
 	end
 
 	return e
@@ -907,405 +551,266 @@ end
 ---@param range any
 ---@param flags any
 ---@param bans any
----@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_with_flying_preference_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) then
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-
-					if e_flying and not e_next_flying then
-						goto not_accept
-					end
-
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-
-					if e_mocking and not (e_next_mocking or e_next_flying) then
-						goto not_accept
-					end
-
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if e_next_flying and not e_flying then
-						goto accept
-					end
-
-					if e_next_mocking and not (e_mocking or e_flying) then
-						goto accept
-					end
-
-					if e_nodes_to_goal < e_next_nodes_to_goal then
-						goto not_accept
-					end
-
-					::accept::
-
-					e_mocking = e_next_mocking
-					e_flying = e_next_flying
-					e_nodes_to_goal = e_next_nodes_to_goal
-					e = entity
-
-					::not_accept::
-				end
+			if e_flying and not e_next_flying then
+				goto not_accept
 			end
-		end
 
-		index_base = index_base + _cols
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+
+			if e_mocking and not (e_next_mocking or e_next_flying) then
+				goto not_accept
+			end
+
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
+
+			if e_next_flying and not e_flying then
+				goto accept
+			end
+
+			if e_next_mocking and not (e_mocking or e_flying) then
+				goto accept
+			end
+
+			if e_nodes_to_goal < e_next_nodes_to_goal then
+				goto not_accept
+			end
+
+			::accept::
+
+			e_mocking = e_next_mocking
+			e_flying = e_next_flying
+			e_nodes_to_goal = e_next_nodes_to_goal
+			e = entity
+
+			::not_accept::
+		end
 	end
 
 	return e
 end
 
 --- 返回范围内符合条件、离家最近的敌人
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
 ---@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_with_flying_preference_between_range_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-
-					if e_flying and not e_next_flying then
-						goto not_accept
-					end
-
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-
-					if e_mocking and not (e_next_mocking or e_next_flying) then
-						goto not_accept
-					end
-
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if e_next_flying and not e_flying then
-						goto accept
-					end
-
-					if e_next_mocking and not (e_mocking or e_flying) then
-						goto accept
-					end
-
-					if e_nodes_to_goal < e_next_nodes_to_goal then
-						goto not_accept
-					end
-
-					::accept::
-
-					e_mocking = e_next_mocking
-					e_flying = e_next_flying
-					e_nodes_to_goal = e_next_nodes_to_goal
-					e = entity
-
-					::not_accept::
-				end
+			if e_flying and not e_next_flying then
+				goto not_accept
 			end
-		end
 
-		index_base = index_base + _cols
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+
+			if e_mocking and not (e_next_mocking or e_next_flying) then
+				goto not_accept
+			end
+
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
+
+			if e_next_flying and not e_flying then
+				goto accept
+			end
+
+			if e_next_mocking and not (e_mocking or e_flying) then
+				goto accept
+			end
+
+			if e_nodes_to_goal < e_next_nodes_to_goal then
+				goto not_accept
+			end
+
+			::accept::
+
+			e_mocking = e_next_mocking
+			e_flying = e_next_flying
+			e_nodes_to_goal = e_next_nodes_to_goal
+			e = entity
+
+			::not_accept::
+		end
 	end
 
 	return e
 end
 
 --- 返回范围内符合条件、离家最近的敌人，在不需要 enemies 时调用，性能更优
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
----@param filter_fn function(e, origin)
 function seek.detect_foremost_enemy_with_flying_preference_between_range_filter_off(origin, min_range, max_range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local e_mocking = false
 	local e_flying = false
 	local e_nodes_to_goal = 1000000
 	local e = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
+			local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
 
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) then
-					local e_next_flying = band(entity.vis.flags, F_FLYING) ~= 0
-
-					if e_flying and not e_next_flying then
-						goto not_accept
-					end
-
-					local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
-
-					if e_mocking and not (e_next_mocking or e_next_flying) then
-						goto not_accept
-					end
-
-					local p = entity.nav_path
-					local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
-
-					if e_next_flying and not e_flying then
-						goto accept
-					end
-
-					if e_next_mocking and not (e_mocking or e_flying) then
-						goto accept
-					end
-
-					if e_nodes_to_goal < e_next_nodes_to_goal then
-						goto not_accept
-					end
-
-					::accept::
-
-					e_mocking = e_next_mocking
-					e_flying = e_next_flying
-					e_nodes_to_goal = e_next_nodes_to_goal
-					e = entity
-
-					::not_accept::
-				end
+			if e_flying and not e_next_flying then
+				goto not_accept
 			end
-		end
 
-		index_base = index_base + _cols
+			local e_next_mocking = band(entity.vis.flags, F_MOCKING) ~= 0
+
+			if e_mocking and not (e_next_mocking or e_next_flying) then
+				goto not_accept
+			end
+
+			local p = entity.nav_path
+			local e_next_nodes_to_goal = P:nodes_to_goal(p.pi, p.spi, p.ni)
+
+			if e_next_flying and not e_flying then
+				goto accept
+			end
+
+			if e_next_mocking and not (e_mocking or e_flying) then
+				goto accept
+			end
+
+			if e_nodes_to_goal < e_next_nodes_to_goal then
+				goto not_accept
+			end
+
+			::accept::
+
+			e_mocking = e_next_mocking
+			e_flying = e_next_flying
+			e_nodes_to_goal = e_next_nodes_to_goal
+			e = entity
+
+			::not_accept::
+		end
 	end
 
 	return e
 end
 
 --- 在不需要区别敌人时使用，以最快的速度找到范围内的一个敌人，性能最佳
----@param store any
 ---@param origin any
 ---@param range any
 ---@param flags any
 ---@param bans any
 ---@param filter_fn any
 function seek.find_first_enemy_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					return entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			return entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return nil
 end
 
 --- 在不需要区别敌人时使用，以最快的速度找到范围内的一个敌人，性能最佳
----@param store any
 ---@param origin any
 ---@param range any
 ---@param flags any
 ---@param bans any
 function seek.find_first_enemy_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					return entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) then
+			return entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return nil
 end
 
 --- 在不需要区别敌人时使用，以最快的速度找到范围内的一个敌人，性能最佳
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
 ---@param filter_fn any
 function seek.find_first_enemy_between_range_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					return entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
+			return entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return nil
 end
 
 --- 在不需要区别敌人时使用，以最快的速度找到范围内的一个敌人，性能最佳
----@param store any
 ---@param origin any
----@param range any
+---@param min_range number
+---@param max_range number
 ---@param flags any
 ---@param bans any
 function seek.find_first_enemy_between_range_filter_off(origin, min_range, max_range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) then
-					return entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) then
+			return entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return nil
 end
 
+local function select_max_coverage(result, prediction_time, cover_range)
+	if not result then
+		return nil, nil, nil
+	end
+
+	table.sort(result, foremost_enemy_cmp)
+
+	local foremost_enemy = result[1]
+	local cover_range_sq = cover_range * cover_range
+	local ffe_pos = calculate_enemy_ffe_pos(foremost_enemy, prediction_time)
+	local best_ffe_pos = ffe_pos
+
+	for i = 2, #result do
+		local enemy = result[i]
+		local enemy_ffe_pos = calculate_enemy_ffe_pos(enemy, prediction_time)
+		local dx = enemy_ffe_pos.x - ffe_pos.x
+		local dy = enemy_ffe_pos.y - ffe_pos.y
+
+		if (dx * dx + dy * dy) <= cover_range_sq then
+			foremost_enemy = enemy
+			best_ffe_pos = enemy_ffe_pos
+		else
+			break
+		end
+	end
+
+	return foremost_enemy, result, best_ffe_pos
+end
+
 --- 找到范围内符合条件的、离家最近的、同时使得能够覆盖更多敌人的敌人及其预测位置
----@param store any
 ---@param origin any
 ---@param range any
 ---@param prediction_time number?
@@ -1314,397 +819,68 @@ end
 ---@param cover_range number
 ---@return table?, table?, table?
 function seek.find_foremost_enemy_with_max_coverage_in_range_filter_off(origin, range, prediction_time, flags, bans, cover_range)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
-		return nil, nil, nil
-	end
-
-	table.sort(result, foremost_enemy_cmp)
-
-	local foremost_enemy = result[1]
-	local cover_range_sq = cover_range * cover_range
-	local ffe_pos = calculate_enemy_ffe_pos(foremost_enemy, prediction_time)
-	local best_ffe_pos = ffe_pos
-
-	for i = 2, count do
-		local enemy = result[i]
-		local enemy_ffe_pos = calculate_enemy_ffe_pos(enemy, prediction_time)
-		local dx = enemy_ffe_pos.x - ffe_pos.x
-		local dy = enemy_ffe_pos.y - ffe_pos.y
-
-		if (dx * dx + dy * dy) <= cover_range_sq then
-			foremost_enemy = enemy
-			best_ffe_pos = enemy_ffe_pos
-		else
-			break
-		end
-	end
-
-	return foremost_enemy, result, best_ffe_pos
+	return select_max_coverage(find_enemies_in_range_filter_off(origin, range, flags, bans), prediction_time, cover_range)
 end
 
 function seek.find_foremost_enemy_with_max_coverage_in_range_filter_on(origin, range, prediction_time, flags, bans, cover_range, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
-		return nil, nil, nil
-	end
-
-	table.sort(result, foremost_enemy_cmp)
-
-	local foremost_enemy = result[1]
-	local cover_range_sq = cover_range * cover_range
-	local ffe_pos = calculate_enemy_ffe_pos(foremost_enemy, prediction_time)
-	local best_ffe_pos = ffe_pos
-
-	for i = 2, count do
-		local enemy = result[i]
-		local enemy_ffe_pos = calculate_enemy_ffe_pos(enemy, prediction_time)
-		local dx = enemy_ffe_pos.x - ffe_pos.x
-		local dy = enemy_ffe_pos.y - ffe_pos.y
-
-		if (dx * dx + dy * dy) <= cover_range_sq then
-			foremost_enemy = enemy
-			best_ffe_pos = enemy_ffe_pos
-		else
-			break
-		end
-	end
-
-	return foremost_enemy, result, best_ffe_pos
+	return select_max_coverage(find_enemies_in_range_filter_on(origin, range, flags, bans, filter_fn), prediction_time, cover_range)
 end
 
 function seek.find_foremost_enemy_with_max_coverage_between_range_filter_off(origin, min_range, max_range, prediction_time, flags, bans, cover_range)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
-	local r_inner_sq = min_range * min_range
-	local result = {}
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
-		return nil, nil, nil
-	end
-
-	table.sort(result, foremost_enemy_cmp)
-
-	local foremost_enemy = result[1]
-	local cover_range_sq = cover_range * cover_range
-	local ffe_pos = calculate_enemy_ffe_pos(foremost_enemy, prediction_time)
-	local best_ffe_pos = ffe_pos
-
-	for i = 2, count do
-		local enemy = result[i]
-		local enemy_ffe_pos = calculate_enemy_ffe_pos(enemy, prediction_time)
-		local dx = enemy_ffe_pos.x - ffe_pos.x
-		local dy = enemy_ffe_pos.y - ffe_pos.y
-
-		if (dx * dx + dy * dy) <= cover_range_sq then
-			foremost_enemy = enemy
-			best_ffe_pos = enemy_ffe_pos
-		else
-			break
-		end
-	end
-
-	return foremost_enemy, result, best_ffe_pos
+	return select_max_coverage(find_enemies_between_range_allow_flying_filter_off(origin, min_range, max_range, flags, bans), prediction_time, cover_range)
 end
 
 function seek.find_foremost_enemy_with_max_coverage_between_range_filter_on(origin, min_range, max_range, prediction_time, flags, bans, cover_range, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
-	local r_inner_sq = min_range * min_range
-	local result = {}
-
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (band(entity.vis.flags, F_FLYING) ~= 0 or dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
-		return nil, nil, nil
-	end
-
-	table.sort(result, foremost_enemy_cmp)
-
-	local foremost_enemy = result[1]
-	local cover_range_sq = cover_range * cover_range
-	local ffe_pos = calculate_enemy_ffe_pos(foremost_enemy, prediction_time)
-	local best_ffe_pos = ffe_pos
-
-	for i = 2, count do
-		local enemy = result[i]
-		local enemy_ffe_pos = calculate_enemy_ffe_pos(enemy, prediction_time)
-		local dx = enemy_ffe_pos.x - ffe_pos.x
-		local dy = enemy_ffe_pos.y - ffe_pos.y
-
-		if (dx * dx + dy * dy) <= cover_range_sq then
-			foremost_enemy = enemy
-			best_ffe_pos = enemy_ffe_pos
-		else
-			break
-		end
-	end
-
-	return foremost_enemy, result, best_ffe_pos
+	return select_max_coverage(find_enemies_between_range_allow_flying_filter_on(origin, min_range, max_range, flags, bans, filter_fn), prediction_time, cover_range)
 end
 
 function seek.find_biggest_enemy_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local max_hp = -1
 	local biggest_enemy = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and entity.health.hp > max_hp then
-					max_hp = entity.health.hp
-					biggest_enemy = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and entity.health.hp > max_hp then
+			max_hp = entity.health.hp
+			biggest_enemy = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return biggest_enemy
 end
 
 function seek.find_biggest_enemy_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local max_hp = -1
 	local biggest_enemy = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) and entity.health.hp > max_hp then
-					max_hp = entity.health.hp
-					biggest_enemy = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) and entity.health.hp > max_hp then
+			max_hp = entity.health.hp
+			biggest_enemy = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return biggest_enemy
 end
 
 function seek.find_biggest_enemy_between_range_filter_on(origin, min_range, max_range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - max_range))
-	local max_col = min(_cols, _x_to_col(x + max_range))
-	local b = max_range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = max_range * max_range
 	local r_inner_sq = min_range * min_range
 	local max_hp = -1
 	local biggest_enemy = nil
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-				local dist2 = dx * dx + dy * dy
-
-				if (dist2 <= r_outer_sq) and (dist2 >= r_inner_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) and entity.health.hp > max_hp then
-					max_hp = entity.health.hp
-					biggest_enemy = entity
-				end
-			end
+	for entity, dist2 in enemies_in_range(origin, max_range) do
+		if dist2 >= r_inner_sq and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) and entity.health.hp > max_hp then
+			max_hp = entity.health.hp
+			biggest_enemy = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return biggest_enemy
 end
 
 function seek.find_foremost_enemy_with_flying_preference_in_range_filter_on(origin, range, flags, bans, filter_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
+	local result = find_enemies_in_range_filter_on(origin, range, flags, bans, filter_fn)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) and filter_fn(entity, origin) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil, nil, nil
 	end
 
@@ -1714,39 +890,9 @@ function seek.find_foremost_enemy_with_flying_preference_in_range_filter_on(orig
 end
 
 function seek.find_foremost_enemy_with_flying_preference_in_range_filter_off(origin, range, flags, bans)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
-	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
-	local result = {}
+	local result = find_enemies_in_range_filter_off(origin, range, flags, bans)
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and enemy_filter_simple(entity, flags, bans) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
-		end
-
-		index_base = index_base + _cols
-	end
-
-	if count == 0 then
+	if not result then
 		return nil, nil, nil
 	end
 
@@ -1756,36 +902,14 @@ function seek.find_foremost_enemy_with_flying_preference_in_range_filter_off(ori
 end
 
 function seek.find_enemies_in_range_filter_override(origin, range, override_fn)
-	local x = origin.x
-	local y = origin.y
-	local min_col = max(1, _x_to_col(x - range))
-	local max_col = min(_cols, _x_to_col(x + range))
-	local b = range * _aspect
-	local min_row = max(1, _y_to_row(y - b))
-	local max_row = min(_rows, _y_to_row(y + b))
 	local count = 0
-	local index_base = (min_row - 1) * _cols - 1
-	local r_outer_sq = range * range
 	local result = {}
 
-	for _ = min_row, max_row do
-		for col = min_col, max_col do
-			local cell = id_arrays[index_base + col]
-			local array = cell.array
-
-			for i = 0, cell.size - 1 do
-				local entity = entities[array[i]]
-				local dx = entity.pos.x - x
-				local dy = (entity.pos.y - y) * _aspect_inv
-
-				if (dx * dx + dy * dy <= r_outer_sq) and override_fn(entity) then
-					count = count + 1
-					result[count] = entity
-				end
-			end
+	for entity in enemies_in_range(origin, range) do
+		if override_fn(entity) then
+			count = count + 1
+			result[count] = entity
 		end
-
-		index_base = index_base + _cols
 	end
 
 	return result

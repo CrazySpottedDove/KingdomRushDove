@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+RUNTIME_LIBS=(https.dll https.so lua-https.dll liblua-https.so lua51.dll luajit.dll libluajit.so libluajit-5.1.so.2)
+
+copy_windows_runtime() {
+    if rg -aiq 'lua51\.dll|luajit\.dll' love_env/love.exe love_env/love.dll; then
+        echo "请先将 love_env 更新为静态链接 LuaJIT 的 Release 引擎" >&2
+        exit 1
+    fi
+    rsync -a "${RUNTIME_LIBS[@]/#/--exclude=/}" ./love_env/ "$1/"
+}
+
+sync_game_files() {
+    rg -Fxv -f <(printf '%s\n' "${RUNTIME_LIBS[@]}") "$1" | xargs -r -I{} cp --parents "{}" "$2"
+}
+
 # 从 .gitignore 自动生成 rsync --exclude 参数
 gitignore_excludes() {
     [ ! -f .gitignore ] && return
@@ -22,6 +36,7 @@ gitignore_excludes() {
         echo "--exclude=$line"
     done < .gitignore
     echo "--exclude=.git/"
+    printf '%s\n' "${RUNTIME_LIBS[@]/#/--exclude=/}"
     for ex in "${MANUAL_EXCLUDES[@]}"; do
         echo "--exclude=$ex"
     done

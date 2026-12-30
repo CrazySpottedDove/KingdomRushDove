@@ -73,11 +73,8 @@ if [ ! -d "./love_env" ]; then
     exit 1
 fi
 
-if cp -a ./love_env "$STAGE_DIR/$TOPDIR" 2>/dev/null; then
-    :
-else
-    cp -r ./love_env "$STAGE_DIR/$TOPDIR"
-fi
+source makefiles/_excludes.sh
+copy_windows_runtime "$STAGE_DIR/$TOPDIR"
 
 # 声明 DPI 感知，避免高缩放显示器下系统位图放大导致画面模糊
 python3 scripts/patch_love_dpi.py "$STAGE_DIR/$TOPDIR/love.exe"
@@ -85,7 +82,6 @@ python3 scripts/patch_love_dpi.py "$STAGE_DIR/$TOPDIR/love.exe"
 DEST_DIR="$STAGE_DIR/$TOPDIR/KingdomRushDove"
 mkdir -p "$DEST_DIR"
 
-source makefiles/_excludes.sh
 GITIGNORE_ALLOW=(
     "_assets/all-desktop/cursors"
     "_assets/all-desktop/fonts"
@@ -106,7 +102,6 @@ GITIGNORE_ALLOW=(
     "KingdomRushDove版启动器*"
 )
 MANUAL_EXCLUDES=(
-    "https.so"
     "all/librender_sort.so"
 )
 COMMIT_HASH="$(git rev-parse --verify --quiet "$PACKAGE_BRANCH")"
@@ -229,6 +224,12 @@ Section "Install"
 
   Delete "\$INSTDIR\\$GAME_7Z"
   Delete "\$INSTDIR\\7za.exe"
+  StrCmp \$0 0 +2
+  Abort "游戏文件解压失败，请关闭游戏后重试。"
+  Delete "\$INSTDIR\\lua51.dll"
+  Delete "\$INSTDIR\\KingdomRushDove\\https.dll"
+  Delete "\$INSTDIR\\KingdomRushDove\\https.dll.pending"
+  Delete "\$INSTDIR\\KingdomRushDove\\https.so"
 
   SetOutPath "\$INSTDIR\\KingdomRushDove"
   CreateDirectory "\$SMPROGRAMS\\${SHORTCUT_NAME}"

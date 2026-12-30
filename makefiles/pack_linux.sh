@@ -42,6 +42,9 @@ if ! command -v rsync >/dev/null 2>&1; then
     exit 1
 fi
 
+ENGINE_DIR="${KRD_ENGINE_DIR:-$HOME/CrazySpottedDove/KingdomRushDove-Love2d}"
+python3 "$ENGINE_DIR/build.py" linux --release -j "${JOBS:-8}"
+
 # 临时打包目录（舞台目录）
 STAGE_DIR=".versions/_pack_tmp_${current_id}"
 rm -rf "$STAGE_DIR"
@@ -50,6 +53,14 @@ mkdir -p "$STAGE_DIR"
 # 将项目内容复制到 love_env/KingdomRushDove 目录
 DEST_DIR="$STAGE_DIR/$TOPDIR/KingdomRushDove"
 mkdir -p "$DEST_DIR"
+tar -xzf "$ENGINE_DIR/dist/release/linux.tar.gz" -C "$STAGE_DIR/$TOPDIR"
+cat > "$STAGE_DIR/$TOPDIR/run.sh" <<'EOF'
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/KingdomRushDove"
+exec ../bin/love . "$@"
+EOF
+chmod +x "$STAGE_DIR/$TOPDIR/run.sh"
 
 # 复制项目根目录到 DEST_DIR（自动从 .gitignore 生成排除列表）
 source makefiles/_excludes.sh
@@ -72,7 +83,6 @@ GITIGNORE_ALLOW=(
     "_assets/kr1-desktop/strings/zh-Hant.lua"
 )
 MANUAL_EXCLUDES=(
-    "https.dll"
     "run.bat"
     "launch.bat"
     "存档位置.lnk"
@@ -85,7 +95,8 @@ printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
 echo "Creating archive -> $ARCHIVE_DIR"
 (
     cd "$STAGE_DIR"
-    7z a -tzip -mx9 -mmt=on "../$(basename "$ARCHIVE_DIR")" "$TOPDIR" >/dev/null
+    7z a -tzip -mx9 -mmt=on package.zip "$TOPDIR" >/dev/null
+    mv package.zip "../$(basename "$ARCHIVE_DIR")"
 )
 
 # 移回到 .versions 下的最终 zip（cd 子shell里已写到 .versions）
