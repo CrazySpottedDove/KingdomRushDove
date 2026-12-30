@@ -1,6 +1,7 @@
 local systems_list = {
 	"level",
 	"tween",
+	"animation",
 	"render",
 	"tower",
 	"main_script",

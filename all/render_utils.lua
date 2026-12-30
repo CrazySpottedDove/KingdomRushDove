@@ -1,24 +1,38 @@
 -- chunkname: @./all/render_utils.lua
+local ffi = require("ffi")
 local I = require("lib.klove.image_db")
 local EXO = require("all.exoskeleton")
 local G = love.graphics
 local RU = {}
 
-local batch, white
-local atlas, texture, shader, shader_args
-local lr, lg, lb, la
+local Command = ffi.typeof([[
+	struct {
+		uint32_t frame;
+		float x, y, angle, sx, sy, ox, oy, kx, ky;
+		float r, g, b, a;
+	}
+]])
+local CAPACITY = 1024
 local INV_255 = 1 / 255
+local batch, buffer, commands, count
+local frame_ids, revision
+local shader, shader_args
 
 function RU.init()
 	batch = G.newMultiSpriteBatch(256, "stream")
-	lr, lg, lb, la = nil, nil, nil, nil
+	buffer = love.data.newByteData(CAPACITY * ffi.sizeof(Command))
+	commands = ffi.cast(ffi.typeof("$ *", Command), buffer:getFFIPointer())
+	count = 0
+	frame_ids, revision = {}, I.frame_revision
 	local pixel = love.image.newImageData(1, 1)
 	pixel:setPixel(0, 0, 1, 1, 1, 1)
-	white = G.newTexture(pixel)
+	I:add_image(HEALTH_BAR_FRAME_NAME, G.newTexture(pixel), HEALTH_BAR_FRAME_NAME, 1)
 end
 
 local function flush()
-	if batch:getCount() > 0 then
+	if count > 0 then
+		batch:addBuffer(buffer, count)
+		count = 0
 		G.draw(batch)
 		batch:clear()
 	end
@@ -36,26 +50,31 @@ local function add(f, ss, alpha, x, y, angle, sx, sy, ox, oy, kx, ky)
 		end
 	end
 
-	local name = ss.atlas
-	if name ~= atlas then
-		atlas = name
-		if name then
-			texture = I:i(name)
-		else
-			texture = white
-		end
+	if count == CAPACITY then
+		batch:addBuffer(buffer, count)
+		count = 0
 	end
 
-	local r, g, b = 255, 255, 255
+	local key = ss.id
+	local id = frame_ids[key]
+	if not id then
+		id = batch:registerFrame(I:i(ss.atlas), ss.quad)
+		frame_ids[key] = id
+	end
+
+	local cmd = commands[count]
+	cmd.frame = id
+	cmd.x, cmd.y, cmd.angle = x, y, angle
+	cmd.sx, cmd.sy, cmd.ox, cmd.oy = sx, sy, ox, oy
+	cmd.kx, cmd.ky = kx or 0, ky or 0
 	local color = f.color
 	if color then
-		r, g, b = color[1], color[2], color[3]
+		cmd.r, cmd.g, cmd.b = color[1] * INV_255, color[2] * INV_255, color[3] * INV_255
+	else
+		cmd.r, cmd.g, cmd.b = 1, 1, 1
 	end
-	if alpha ~= la or r ~= lr or g ~= lg or b ~= lb then
-		batch:setColor(r * INV_255, g * INV_255, b * INV_255, alpha * INV_255)
-		lr, lg, lb, la = r, g, b, alpha
-	end
-	batch:add(texture, ss.quad, x, y, angle, sx, sy, ox, oy, kx, ky)
+	cmd.a = alpha * INV_255
+	count = count + 1
 end
 
 local function visible(bounds, ss, x, y, sx, sy)
@@ -66,7 +85,10 @@ end
 
 function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
 	local last_idx = start_idx - 1
-	atlas, texture = nil, white
+	if revision ~= I.frame_revision then
+		batch:clearFrames()
+		frame_ids, revision = {}, I.frame_revision
+	end
 	G.setColor(1, 1, 1, 1)
 
 	for i = start_idx, #frames do
@@ -77,8 +99,9 @@ function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
 		last_idx = i
 
 		if not f.hidden and (f.exo_frame or f.ss) then
-			local base_x = f.pos.x + f.offset.x
-			local base_y = f.pos.y + f.offset.y
+			local pos = f._draw_pos or f.pos
+			local base_x = pos.x + f.offset.x
+			local base_y = pos.y + f.offset.y
 			local flip_x = f.flip_x and -1 or 1
 			local flip_y = f.flip_y and -1 or 1
 			local scale_x, scale_y = flip_x, flip_y
@@ -98,39 +121,23 @@ function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
 				end
 
 				for index = 0, frame.count - 1 do
-					if not (f.exo_hidden and f.exo_hidden[index + 1]) then
-						local o = frame.base + index * 10
+					local o = frame.base + index * 10
+					if buf[o] ~= 8 and not (f.exo_hidden and f.exo_hidden[index + 1]) then
 						local id = buf[o + 1]
 						local dx, dy = buf[o + 3] * scale_x, buf[o + 4] * scale_y
 						if cr then
 							dx, dy = dx * cr - dy * sr, dx * sr + dy * cr
 						end
 						local angle = -f.r + buf[o + 7] * flip
-						if buf[o] == 8 then
-							local points = f.last_attach_point_xform
-							if not points then
-								points = {}
-								f.last_attach_point_xform = points
-							end
-							local point = points[id]
-							if not point then
-								point = {}
-								points[id] = point
-							end
-							point.x, point.y = base_x + dx, base_y - dy
-							point.r = angle
-							point.sx, point.sy = buf[o + 5] * scale_x, buf[o + 6] * scale_y
-						else
-							local part = exo.parts[id]
-							local ss = I:s(part[1])
-							local ref = ss.ref_scale
-							local sx, sy = buf[o + 5] * ref * scale_x, buf[o + 6] * ref * scale_y
-							local x, y = base_x + dx, REF_H - base_y + dy
-							if not cull_bounds or visible(cull_bounds, ss, x, y, sx, sy) then
-								local ox = 0.5 * ss.size[0] - ss.trim[0] - part[2] / ref
-								local oy = 0.5 * ss.size[1] - ss.trim[1] - part[3] / ref
-								add(f, ss, f.alpha * buf[o + 2], x, y, angle, sx, sy, ox, oy, buf[o + 8], buf[o + 9])
-							end
+						local part = exo.parts[id]
+						local ss = I:s(part[1])
+						local ref = ss.ref_scale
+						local sx, sy = buf[o + 5] * ref * scale_x, buf[o + 6] * ref * scale_y
+						local x, y = base_x + dx, REF_H - base_y + dy
+						if not cull_bounds or visible(cull_bounds, ss, x, y, sx, sy) then
+							local ox = 0.5 * ss.size[0] - ss.trim[0] - part[2] / ref
+							local oy = 0.5 * ss.size[1] - ss.trim[1] - part[3] / ref
+							add(f, ss, f.alpha * buf[o + 2], x, y, angle, sx, sy, ox, oy, buf[o + 8], buf[o + 9])
 						end
 					end
 				end
@@ -151,12 +158,13 @@ function RU.draw_frames_range(frames, start_idx, max_z, cull_bounds)
 	if shader then
 		G.setShader()
 	end
-	atlas, texture, shader, shader_args = nil, nil, nil, nil
+	shader, shader_args = nil, nil
 	return last_idx
 end
 
 function RU.destroy()
-	batch, white = nil, nil
+	batch, buffer, commands, frame_ids = nil, nil, nil, nil
+	I:remove_image(HEALTH_BAR_FRAME_NAME)
 end
 
 return RU

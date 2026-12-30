@@ -593,6 +593,35 @@ function EXO:f(frame_name)
 	return exo_frame
 end
 
+--- 按逻辑坐标更新骨骼挂点，跳过绘制时也可用于瞄准与跟随。
+function EXO:update_attach_points(s, exo, pos)
+	local frame, buf = s.exo_frame, exo.floats
+	local sx, sy = s.flip_x and -1 or 1, s.flip_y and -1 or 1
+	local flip = sx * sy
+	if s.scale then
+		sx, sy = sx * s.scale.x, sy * s.scale.y
+	end
+	local x, y = pos.x + s.offset.x, pos.y + s.offset.y
+	local points = s.last_attach_point_xform or {}
+	s.last_attach_point_xform = points
+	for i = 0, frame.count - 1 do
+		local o = frame.base + i * 10
+		if buf[o] == 8 then
+			local id = buf[o + 1]
+			local point = points[id] or {}
+			points[id] = point
+			local dx, dy = buf[o + 3] * sx, buf[o + 4] * sy
+			if s.r ~= 0 then
+				local cr, sr = math.cos(-s.r), math.sin(-s.r)
+				dx, dy = dx * cr - dy * sr, dx * sr + dy * cr
+			end
+			point.x, point.y = x + dx, y - dy
+			point.r = -s.r + buf[o + 7] * flip
+			point.sx, point.sy = buf[o + 5] * sx, buf[o + 6] * sy
+		end
+	end
+end
+
 function EXO:get_last_attach_point_xform(entity, sprite_id, name)
 	local f = entity.render and entity.render.sprites[sprite_id]
 
@@ -625,7 +654,7 @@ end
 --- 读取 tracker.render.sprites[sprite_id] 的 track_sprite_id / track_attach_point，
 --- 从 target 对应 sprite 的挂点世界坐标写回 tracker.pos。
 --- KR6 引擎在渲染阶段自动做这件事，dove 未实现；脚本里每帧调用本方法即可。
---- 约定（调用者保证）：tracker / target 存在，且 target 对应 sprite 已完成渲染
+--- 约定（调用者保证）：tracker / target 存在，且 target 对应 sprite 已完成逻辑帧更新
 --- （exo_frame 与 last_attach_point_xform 就绪）。
 function EXO:track_attach_point(tracker, target, sprite_id)
 	local sp = tracker.render.sprites[sprite_id]

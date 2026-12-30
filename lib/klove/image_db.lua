@@ -75,6 +75,7 @@ image_db.persistent_textures = table.to_map({
 })
 -- 已加载的图片名称（无拓展名），为 map<string, {userdata(Image), number(width), number(height)}>
 image_db.db_images = {}
+image_db.frame_revision = 0
 -- 已加载的图集帧信息，map<frame_name, frame_id>。
 -- 插件不要直接写这个表，请使用 add_frame / add_frame_table / add_image / queue_load_image。
 image_db.db_atlas = {}
@@ -209,7 +210,16 @@ local function fill_frame(id, atlas_id, group_id, ref_scale, tx, ty, w, h, quad)
 	quads[id] = quad
 end
 
+local function store_image(self, name, image, w, h)
+	local previous = self.db_images[name]
+	if previous and previous[1] and previous[1] ~= image then
+		self.frame_revision = self.frame_revision + 1
+	end
+	self.db_images[name] = {image, w, h}
+end
+
 local function free_frame_id(id)
+	image_db.frame_revision = image_db.frame_revision + 1
 	local f = get_frame(id)
 	f.ref_scale = 1
 	f.atlas_id = 0
@@ -667,7 +677,7 @@ function image_db:queue_load_done()
 								self:add_image(info.sprite_name, im, info.group, info.scale)
 								self._queue_image_info[key] = nil
 							else
-								self.db_images[key] = {im, w, h}
+								store_image(self, key, im, w, h)
 							end
 
 							self.queue_load_done_images = self.queue_load_done_images + 1
@@ -825,7 +835,7 @@ function image_db:load_atlas_new(ref_scale, path, name, not_binary)
 
 		local key, im, w, h = load_image_file(self, fn, path)
 
-		self.db_images[key] = {im, w, h}
+		store_image(self, key, im, w, h)
 	end
 
 	self.progress = 1
@@ -848,7 +858,7 @@ function image_db:add_image(name, image, group, scale, single_use)
 	local id = alloc_frame_id()
 	fill_frame(id, atlas_id, group_id, scale, 0, 0, w, h, G.newQuad(0, 0, w, h, w, h))
 	self.db_atlas[name] = id
-	self.db_images[name] = {image, w, h}
+	store_image(self, name, image, w, h)
 	self.atlas_uses[group_id] = (self.atlas_uses[group_id] or 0) + 1
 	if single_use then
 		self.atlas_uses[group_id] = 1
@@ -897,7 +907,7 @@ function image_db:i(name)
 		if i[1] == nil and i[4] and i[5] then
 			local _, im, w, h = load_image_file(self, i[4], i[5])
 
-			self.db_images[name] = {im, w, h}
+			store_image(self, name, im, w, h)
 
 			return im, w, h
 		else

@@ -157,7 +157,8 @@ love.run()
 | `store.particle_systems` | 粒子系统索引 |
 | `store.entities_with_tween/timed/lights/ui` | 按组件类型的快速索引 |
 | `store.damage_queue` | 待结算伤害队列（通过 `queue_damage(store, d)` 写入） |
-| `store.render_frames` | 排序后的可渲染帧列表（由 sys.render 维护，渲染层消费） |
+| `store.animation_sprites` | `animation` 按逻辑步维护的实体精灵列表，独立于绘制顺序 |
+| `store.render_frames` | `render` 维护的绘制队列，从 `render_frames_start_idx` 起是有序可见帧。未注册 `render` 时为 nil |
 | `store.tick_ts` | 游戏累计时间（秒），暂停时不增长 |
 | `store.paused` / `store.step` | 暂停/单步模式 |
 | `store.speed_factor` | 游戏速度倍数 |
@@ -173,26 +174,25 @@ love.run()
 ```
 simulation:do_tick(dt)
   1. tick_ts += dt
-  2. 批量处理 pending_inserts（倒序，避免当帧递归）
+  2. 批量处理 pending_inserts（仅处理本步开始时已入队的实体）
      → on_insert（任意返回 false → 取消插入）
   3. 批量处理 pending_removals
      → on_remove（任意返回 false → 取消移除）
   4. 依次调用所有系统 on_update(dt, tick_ts, store)
+  5. 依次调用 on_tick_end(dt, tick_ts, store)
+     → tween → particle_system → animation → render（标记待刷新、按需清理）→ timed
 ```
+
+30 FPS 档每游戏秒推进 30 步，其他档推进 60 步。倍速改变每帧累积的游戏时间，自适应降帧仅调整显示频率。
+每个显示帧可以推进零步或多步，再调用一次 `simulation:render_update(dt)`，用于插值、排序和插件的 `on_render_update`。
+插件中需要在回溯重演时执行的逻辑应使用 `on_update` 或 `on_tick_end`。脚本读取 `entity.pos` 和 `sprite.pos` 始终得到逻辑位置。
 
 ### 4.4 系统执行顺序（`game.simulation_systems`）
 
 ```lua
-"level", "wave_spawn", "wave_spawn_tsv", "mod_lifecycle",  -- ECS 修饰器(modifier)生命周期，与插件系统无关
-"main_script", "events", "timed", "tween", "endless_patch",
-"health",           -- ★ 伤害结算核心
-"count_groups",
-"goal_line", "tower_upgrade", "game_upgrades",
-"particle_system",
-"render",           -- ★ 渲染帧维护与排序
-"sound_events", "seen_tracker", "spatial_index",
-"last_hook",        -- ★ 最后钩子，维护各分类索引
-"lights", "wave_generator"
+"level", "wave_spawn", "wave_spawn_tsv", "mod_lifecycle",
+"main_script", "events", "tween", "health", "count_groups", "tower",
+"particle_system", "animation", "render", "timed", "sound_events", "enemy", "last_hook"
 ```
 
 ---
@@ -215,9 +215,15 @@ d.xp_gain_factor  -- 英雄经验增益系数
 d.hooks           -- table of function(entity, damage, protection)，额外伤害结算逻辑
 ```
 
-### sys.render — 渲染帧排序
+### sys.animation — 逻辑动画
 
-排序键优先级：`z` → `sort_y`（越大越后绘制）→ `_draw_order`
+`animation:on_tick_end` 在本步脚本和补间完成后推进 `entity.render.sprites`，写入 `runs`、`frame_idx`、`sync_flag` 和 EXO 骨骼挂点。要在同一步读取结果，插件应将自己的 `on_tick_end` 排在 `animation` 之后。普通 `on_update` 总在这些回调之前运行。
+
+### sys.render — 显示帧准备
+
+`render:on_render_update` 为最新的逻辑步解析 `sprite.ss`、EXO 部件可见性和血条。插件若需要当前画面的帧数据，应将自己的 `on_render_update` 排在 `render` 之后。隐藏的血条保留在 `health_bar.frames`，显示时才加入绘制队列。
+
+每个显示帧按插值位置重新排序，依次比较 `z` 升序、`sort_y` 降序和 `_draw_order` 升序。
 
 Z 层级常量：
 
@@ -325,7 +331,7 @@ Windows/Linux/Android 分别使用 `librender_sort.dll`、`librender_sort.so`、
 
 ## 六、渲染架构要点
 
-- **render 系统**只拥有 sprites，frames 功能全部合并进 sprites，避免每帧大量拷贝开销（dove 版性能优化）。
+- **animation 和 render 系统**共享实体的精灵对象。动画列表和绘制队列只保存引用，插值位置写入 `_draw_pos`。
 - 绘制时坐标变换（摄像机）：`rox = -(camera.x * zoom - screen_w * 0.5)`，`gs = game_scale * zoom`。
 - Y 轴约定：世界坐标 Y 向上为正，屏幕绘制时做 `REF_H - world_y` 翻转。
 - `REF_W=1024, REF_H=768`，游戏参考分辨率。

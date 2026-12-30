@@ -4,7 +4,7 @@ local perf = require("dove_modules.perf.perf")
 
 timed.name = "timed"
 
-function timed:on_render_update(dt, ts, store)
+function timed:on_tick_end(dt, ts, store)
 	local entities = store.entities_with_timed
 
 	for _, e in pairs(entities) do

@@ -41,6 +41,7 @@ local commands = {
 		configure = game.configure,
 		click_next_wave = game.click_next_wave,
 		check_rewind = game.check_rewind,
+		check_clock = game.check_clock,
 		check_cinematic = game.check_cinematic,
 		check_swap = game.check_swap,
 		force_next_wave = game.force_next_wave,

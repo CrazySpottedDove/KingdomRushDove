@@ -34,7 +34,7 @@ end
 
 function session.run_until(harness, args)
 	local condition = conditions.resolve(args.condition)
-	local fps = (args.fps and tonumber(args.fps)) or DRAW_FPS
+	local fps = (args.fps and tonumber(args.fps)) or 1 / TICK_LENGTH
 	local max_ticks = tonumber(args.max_ticks) or (tonumber(args.max_sim_seconds) and tonumber(args.max_sim_seconds) * fps) or (60 * 60 * fps)
 	local load_timeout_ms = tonumber(args.load_timeout_ms) or 30000
 	local wall_timeout_ms = tonumber(args.timeout_ms)

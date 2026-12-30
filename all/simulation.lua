@@ -12,7 +12,12 @@ function simulation:init(store, system_names)
 
 	local d = store
 
-	d.tick_length = TICK_LENGTH -- 游戏的时间单位，可用于倍速调节。TICK_LENGTH 是恒定值，但是可以通过调整 tick_length 来实现倍速效果。
+	d.tick_length = TICK_LENGTH
+	d.render_lag = 0
+	d.render_state = nil
+	d.render_frames = nil
+	d.render_frames_count = 0
+	d.render_frames_start_idx = 1
 	d.tick_ts = 0
 	d.ts = 0
 	d.to = 0
@@ -35,6 +40,7 @@ function simulation:init(store, system_names)
 	self.systems_on_remove = {}
 	self.systems_on_remove_unconditional = {}
 	self.systems_on_update = {}
+	self.systems_on_tick_end = {}
 	self.systems_on_queue_unconditional = {}
 
 	local systems_order = {}
@@ -70,6 +76,10 @@ function simulation:init(store, system_names)
 
 		if s.on_update then
 			table.insert(self.systems_on_update, s)
+		end
+
+		if s.on_tick_end then
+			table.insert(self.systems_on_tick_end, s)
 		end
 	end
 
@@ -108,6 +118,7 @@ function simulation:init(store, system_names)
 	self.systems_on_remove = {}
 	self.systems_on_remove_unconditional = {}
 	self.systems_on_update = {}
+	self.systems_on_tick_end = {}
 	self.systems_on_render_update = {}
 	self.systems_on_queue_unconditional = {}
 
@@ -134,6 +145,10 @@ function simulation:init(store, system_names)
 
 		if s.on_update then
 			table.insert(self.systems_on_update, s)
+		end
+
+		if s.on_tick_end then
+			table.insert(self.systems_on_tick_end, s)
 		end
 
 		if s.on_render_update then
@@ -216,6 +231,10 @@ function simulation:do_tick(dt)
 
 	for i = 1, self.systems_on_update_count do
 		self.systems_on_update[i]:on_update(dt, d.tick_ts, d)
+	end
+
+	for i = 1, #self.systems_on_tick_end do
+		self.systems_on_tick_end[i]:on_tick_end(dt, d.tick_ts, d)
 	end
 end
 

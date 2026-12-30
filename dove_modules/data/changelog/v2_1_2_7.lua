@@ -64,5 +64,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "perf: 通过合并的coroutine.resumeWithStatus接口来避免重复通信，减少协程系统开销"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "refactor: 分离渲染和逻辑，添加on_tick_update系统钩子，固定逻辑步进，拆分渲染数据和动画数据，批量提交渲染批次"
 	}
 }

@@ -104,7 +104,7 @@ editor.plugin_required_exoskeletons = {}
 editor.ref_h = REF_H
 editor.ref_w = REF_W
 editor.ref_res = TEXTURE_SIZE_ALIAS.ipad
-editor.simulation_systems = {"editor_overrides", "editor_script", "render", "health", "last_hook"}
+editor.simulation_systems = {"editor_overrides", "editor_script", "animation", "render", "health", "last_hook"}
 
 local function mode_suffix(mode)
 	return GEU.mode_to_str(mode or GAME_MODE_CAMPAIGN)

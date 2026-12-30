@@ -232,6 +232,7 @@ game.simulation_systems = {
 	"count_groups",
 	"tower",
 	"particle_system",
+	"animation",
 	"render",
 	"timed",
 	"sound_events",
@@ -551,33 +552,42 @@ function game:update(dt)
 	local d = self.simulation.store
 	dt = adaptive_fps:update(dt)
 
-	d.dt = dt * d.speed_factor
-	d.ts = d.ts + d.dt
-	d.to = d.to + d.dt
-
-	-- gui 应不受时间倍率影响
-	d.to_gui = d.to_gui + dt
-
-	local updated = false
-
-	while d.to > d.tick_length do
-		d.to = d.to - d.tick_length
-		self.simulation:update(d.tick_length)
-		d.step = false
-		updated = true
+	if d.paused then
+		d.dt = 0
+		if d.step then
+			self.simulation:update(d.tick_length)
+			d.step = false
+			d.step_render = true
+			d.render_lag = 0
+		end
+	else
+		d.dt = dt * d.speed_factor
+		d.ts = d.ts + d.dt
+		d.to = d.to + d.dt
+		local step = d.tick_length
+		while d.to + 1e-12 >= step do
+			d.to = math.max(0, d.to - step)
+			self.simulation:update(step)
+			d.step = false
+			if d.paused then
+				d.to = d.to % step
+				d.step_render = true
+				break
+			end
+		end
+		d.render_lag = DRAW_FPS > 60 and DRAW_FPS * step > d.speed_factor and 1 - d.to / step or 0
 	end
 
-	while d.to_gui > adaptive_fps.tick_length do
+	self.simulation:render_update(dt)
+	d.step_render = false
+	d.to_gui = d.to_gui + dt
+	while d.to_gui >= adaptive_fps.tick_length do
 		d.to_gui = d.to_gui - adaptive_fps.tick_length
-		self.simulation:render_update(adaptive_fps.tick_length)
 		perf.start("game_gui:update")
 		self.game_gui:update(adaptive_fps.tick_length)
 		perf.stop("game_gui:update")
-		d.step_render = false
-		updated = true
 	end
-
-	return updated
+	return true
 end
 
 function game:keypressed(key, isrepeat)

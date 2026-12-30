@@ -166,6 +166,91 @@ function game.check_swap(harness)
 	}
 end
 
+local function send_wave(gui)
+	local flag = gui.wave_flags[1]
+	if IS_ANDROID then
+		flag:on_click()
+	end
+	flag:on_click()
+end
+
+--- 对照两种显示节奏下的完整逻辑轨迹，要求从已开启回溯的关卡起点运行。
+function game.check_clock(harness, args)
+	local g = util.require_game(harness)
+	local d = g.store
+	local rewind = require("dove_modules.time_rewind")
+	assert(rewind.enabled and d.tick_ts == 0)
+	local hz = DRAW_FPS == 30 and 30 or 60
+	local seconds = args.seconds or 20
+	local trace = require("dove_modules.test.rewind_trace").start(g.simulation)
+	local samples = 0
+	local function run(fps)
+		local current, previous = {}, {}
+		for i = 1, fps * seconds do
+			d.paused = false
+			if i == 5 * fps + 1 then
+				send_wave(g.game_gui)
+			end
+			local ts = d.tick_ts
+			g:update(1 / fps)
+			assert(d.tick_length == 1 / hz and math.abs(d.tick_ts - math.floor(i * hz / fps) / hz) < 1e-8, "clock drift at frame " .. i)
+			if fps > hz then
+				if ts ~= d.tick_ts then
+					for id, e in pairs(d.enemies) do
+						previous[id], current[id] = current[id], e.pos.x
+					end
+				end
+				if d.render_lag > 0 and d.render_lag < 1 then
+					for id, e in pairs(d.enemies) do
+						local s = e.render.sprites[1]
+						local from, to = previous[id], current[id]
+						if from and from ~= to and s._draw_pos and not s.hidden then
+							local x = to + (from - to) * d.render_lag
+							assert(math.abs(s._draw_pos.x - x) < 1e-8 and s.pos.x == to and e.pos.x == to)
+							samples = samples + 1
+							break
+						end
+					end
+				end
+			end
+			if args.draw and i % fps == 0 then
+				harness.director:draw()
+			end
+		end
+		assert(d.wave_group_number > 0)
+	end
+	run(DRAW_FPS)
+	assert(DRAW_FPS <= hz or samples > 0, "no interpolated movement")
+	trace:replay()
+	rewind_to(g, rewind, d.tick_ts)
+	trace:verify(seconds * hz)
+	local systems = g.simulation_systems
+	local logic = {}
+	for _, name in ipairs(systems) do
+		if name ~= "render" then
+			logic[#logic + 1] = name
+		end
+	end
+	g.simulation_systems = logic
+	trace:replay()
+	rewind_to(g, rewind, d.tick_ts)
+	g.simulation_systems = systems
+	assert(not d.render_frames and d.render_frames_count == 0)
+	trace:verify(seconds * hz)
+	trace:replay()
+	rewind_to(g, rewind, 0)
+	run(hz)
+	trace:verify(seconds * hz)
+	trace:stop()
+	return {
+		fps = DRAW_FPS,
+		logic = hz,
+		ticks = trace.ticks,
+		fields = trace.fields,
+		samples = samples
+	}
+end
+
 function game.check_cinematic(harness, args)
 	local g = util.require_game(harness)
 	local d = g.store
@@ -217,14 +302,14 @@ function game.check_cinematic(harness, args)
 			sent[i] = true
 		end
 		if sent[i] then
-			g.game_gui.wave_flags[1]:on_click()
+			send_wave(g.game_gui)
 		end
 		g:update(dt)
 	end
 	for i = 1, args.limit or 6000 do
 		advance(i)
 		total = i
-		if check.ticks > 0 then
+		if check.ticks > 0 and not times[check.ticks] then
 			times[check.ticks] = d.tick_ts
 			frames[check.ticks] = i
 		end
@@ -296,12 +381,17 @@ function game.check_rewind(harness, args)
 	if args.towers then
 		g.game_gui:build_random_towers()
 	end
-	g.game_gui.wave_flags[1]:on_click()
+	send_wave(g.game_gui)
 	assert(d.send_next_wave, "wave not sent")
 	local function frame_dt(i)
 		return args.deltas and args.deltas[(i - 1) % #args.deltas + 1] or args.dt or TICK_LENGTH
 	end
+	local function update_frame(i)
+		d.paused = args.stress and i % 360 >= 350 or false
+		g:update(i <= 120 and TICK_LENGTH or frame_dt(i))
+	end
 	local started = love.timer.getTime()
+	local last_tick_frame = 0
 	for i = 1, args.ticks do
 		if i == 100 then
 			g.game_gui:change_speed_factor(args.speed or 1)
@@ -311,11 +401,14 @@ function game.check_rewind(harness, args)
 				g.game_gui:change_speed_factor(({1, 2, 4, 8})[i / 240 % 4 + 1])
 			end
 			if d.next_wave_group_ready and g.game_gui.wave_flags[1] and not d.send_next_wave then
-				g.game_gui.wave_flags[1]:on_click()
+				send_wave(g.game_gui)
 			end
 		end
-		d.paused = args.stress and i % 360 >= 350 or false
-		g:update(i <= 120 and TICK_LENGTH or frame_dt(i))
+		local before = d.tick_ts
+		update_frame(i)
+		if before ~= d.tick_ts then
+			last_tick_frame = i
+		end
 	end
 	assert(d.wave_group_number > 0, "no wave")
 	local elapsed = love.timer.getTime() - started
@@ -330,6 +423,7 @@ function game.check_rewind(harness, args)
 	end
 	d.paused = false
 	local ts, target = d.tick_ts, check.ticks
+	local speed = d.speed_factor
 	local fps = require("dove_modules.perf.adaptive_fps")
 	local function schedule()
 		return string.format("fps=%.17g counter=%d to=%.17g to_gui=%.17g", fps.fps, fps.counter, d.to, d.to_gui)
@@ -348,6 +442,13 @@ function game.check_rewind(harness, args)
 	for _ = 1, args.repeats or 1 do
 		check:replay()
 		rewind_to(g, rewind, ts - (args.target_offset or 0))
+		if last_tick_frame < args.ticks then
+			g.game_gui:change_speed_factor(speed)
+			for i = last_tick_frame + 1, args.ticks do
+				update_frame(i)
+			end
+			d.paused = false
+		end
 		check:checkpoint(target)
 		check:verify(target)
 		assert(ts == d.tick_ts, "rewind time mismatch")

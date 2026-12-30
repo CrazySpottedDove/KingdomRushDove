@@ -72,7 +72,7 @@ function particle_system:on_remove_unconditional(entity, store)
 	end
 end
 
-function particle_system:on_render_update(dt, ts, store)
+function particle_system:on_tick_end(dt, ts, store)
 	perf.start("particle_system")
 	local particle_systems = store.particle_systems
 
@@ -146,8 +146,10 @@ function particle_system:on_render_update(dt, ts, store)
 				}
 
 				frames[ps.particle_count] = f
-				store.render_frames_count = store.render_frames_count + 1
-				store.render_frames[store.render_frames_count] = f
+				if store.render_frames then
+					store.render_frames_count = store.render_frames_count + 1
+					store.render_frames[store.render_frames_count] = f
+				end
 
 				if ps.track_id then
 					local factor = (i - 1) / count
@@ -247,16 +249,18 @@ function particle_system:on_render_update(dt, ts, store)
 					f.sort_y_offset = phase_interp(ps.sort_y_offsets, phase)
 				end
 
-				if ps.animated then
-					local to = ts - p.ts
+				if store.render_frames then
+					if ps.animated then
+						local to = ts - p.ts
 
-					if ps.animation_fps then
-						to = to * ps.animation_fps / FPS
+						if ps.animation_fps then
+							to = to * ps.animation_fps / FPS
+						end
+
+						f.ss = A:f(f.animation_name, to, ps.loop)
+					elseif not f.ss or f.ss.id ~= I.db_atlas[f.animation_name] then
+						f.ss = I:s(f.animation_name)
 					end
-
-					f.ss = A:f(f.animation_name, to, ps.loop)
-				elseif not f.ss or f.ss.id ~= I.db_atlas[f.animation_name] then
-					f.ss = I:s(f.animation_name)
 				end
 			end
 

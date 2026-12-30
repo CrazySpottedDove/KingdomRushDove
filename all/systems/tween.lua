@@ -265,7 +265,7 @@ function tween:on_insert_unconditional(entity, store)
 	end
 end
 
-function tween:on_render_update(dt, ts, store)
+function tween:on_tick_end(dt, ts, store)
 	perf.start("tween_system")
 	local entities = store.entities_with_tween
 

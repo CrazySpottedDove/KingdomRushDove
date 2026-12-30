@@ -5,9 +5,9 @@ local ffi = require("ffi")
 local FS = love.filesystem
 local ceil = math.ceil
 local floor = math.floor
+local FRAME_EPSILON = 1e-7
 local max = math.max
 local min = math.min
-local adaptive_fps = require("dove_modules.perf.adaptive_fps")
 local image_db = require("lib.klove.image_db")
 require("all.constants")
 
@@ -15,7 +15,6 @@ local animation_db = {}
 
 animation_db.db = {}
 animation_db.fps = FPS
--- animation_db.tick_length = TICK_LENGTH
 animation_db.missing_animations = {}
 animation_db.loaded = false
 -- 缺失动画时供渲染热路径复用的空 link（避免调用方判空）
@@ -253,10 +252,11 @@ function animation_db:build_link(def, animation_name)
 end
 
 --- 计算当前帧下标与已循环次数
-local function frame_index(len, time_offset, loop, fps)
-	local time_in_frames_plus_eps = time_offset * fps
-	local idx = loop and (floor(time_in_frames_plus_eps) % len + 1) or max(1, min(len, ceil(time_in_frames_plus_eps)))
-	local runs = max(0, floor((ceil(time_in_frames_plus_eps + (adaptive_fps.tick_length or 1 / fps) * fps) - 1) / len))
+local function frame_index(len, time_offset, loop, fps, dt)
+	local t = time_offset * fps
+	local idx = loop and (floor(t + FRAME_EPSILON) % len + 1) or max(1, min(len, ceil(t - FRAME_EPSILON)))
+	local next_frame = t + (dt or TICK_LENGTH or 1 / fps) * fps
+	local runs = max(0, floor((ceil(next_frame - FRAME_EPSILON) - 1) / len))
 
 	return idx, runs
 end
