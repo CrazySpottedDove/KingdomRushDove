@@ -59,5 +59,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "refactor: 调整按声道上限合并的不当实现"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "perf: 通过合并的coroutine.resumeWithStatus接口来避免重复通信，减少协程系统开销"
 	}
 }
