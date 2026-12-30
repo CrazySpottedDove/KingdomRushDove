@@ -2,14 +2,19 @@
 local version = require("version")
 require("all.constants")
 
-if love.system.getOS() == "Windows" then
+local windows = jit.os == "Windows"
+local shift_down = false
+if windows then
 	local ffi = require("ffi")
 	ffi.cdef[[
         typedef int BOOL;
         typedef unsigned long DWORD;
         BOOL SetConsoleOutputCP(DWORD wCodePageID);
         BOOL SetConsoleCP(DWORD wCodePageID);
+        short __stdcall GetAsyncKeyState(int vKey);
     ]]
+	local VK_SHIFT = 0x10
+	shift_down = ffi.load("user32").GetAsyncKeyState(VK_SHIFT) < 0
 	ffi.C.SetConsoleOutputCP(65001)
 	ffi.C.SetConsoleCP(65001)
 end
@@ -116,74 +121,6 @@ end
 
 local base_dir = norm_path(love.filesystem.getSourceBaseDirectory())
 
--- 统一定义所有搜索路径根目录
-local search_roots = {
-	"", -- 当前目录
-	"lib",
-	"all",
-	string.format("all-%s", KR_TARGET),
-	KR_GAME,
-	string.format("%s-%s", KR_GAME, KR_TARGET),
-	"_assets",
-	string.format("_assets/all-%s", KR_TARGET),
-	string.format("_assets/%s-%s", KR_GAME, KR_TARGET),
-	"plugin",
-	"plugin/all",
-	"plugins"
-}
-
--- 从 roots 生成 require 路径字符串
-local function build_require_paths(roots)
-	local paths = {"?.lua", "?/init.lua"}
-
-	for _, root in ipairs(roots) do
-		if root ~= "" then
-			table.insert(paths, root .. "/?.lua")
-			table.insert(paths, root .. "/?/init.lua")
-		end
-	end
-
-	return table.concat(paths, ";")
-end
-
-local require_paths = build_require_paths(search_roots)
-
--- 注册自定义 searcher
-do
-	local lfs = love.filesystem
-	local searchers = package.searchers or package.loaders
-
-	table.insert(searchers, 1, function(module_name)
-		local name = norm_path(module_name:gsub("%.", "/"))
-
-		-- 遍历所有根目录
-		for _, root in ipairs(search_roots) do
-			local base = (root == "" and "" or (root .. "/"))
-
-			-- 尝试 .lua 和 /init.lua
-			for _, pattern in ipairs({".lua", "/init.lua"}) do
-				local path = norm_path(base .. name .. pattern)
-				local info = lfs.getInfo(path)
-
-				if info and info.type == "file" then
-					local chunk, err = lfs.load(path)
-					if chunk then
-						return chunk
-					end
-					return nil, err
-				end
-			end
-		end
-
-		return nil
-	end)
-
-	-- 设置 love.filesystem 的搜索路径
-	if lfs.setRequirePath then
-		lfs.setRequirePath(require_paths)
-	end
-end
-
 -- 定义全局路径常量
 KR_FULLPATH_BASE = norm_path(base_dir .. "/src")
 KR_PATH_ROOT = ""
@@ -195,6 +132,18 @@ KR_PATH_GAME_TARGET = string.format("%s-%s", KR_GAME, KR_TARGET)
 KR_PATH_ASSETS_ROOT = "_assets"
 KR_PATH_ASSETS_ALL_TARGET = string.format("_assets/all-%s", KR_TARGET)
 KR_PATH_ASSETS_GAME_TARGET = string.format("_assets/%s-%s", KR_GAME, KR_TARGET)
+
+do
+	local paths = {"?.lua", "?/init.lua"}
+	for _, root in ipairs({"lib", KR_PATH_ALL, KR_PATH_ALL_TARGET, KR_PATH_GAME, KR_PATH_GAME_TARGET}) do
+		paths[#paths + 1] = root .. "/?.lua"
+		paths[#paths + 1] = root .. "/?/init.lua"
+	end
+	paths[#paths + 1] = "plugin/all/?.lua"
+	paths[#paths + 1] = "plugins/?.lua"
+	paths[#paths + 1] = "plugins/?/init.lua"
+	love.filesystem.setRequirePath(table.concat(paths, ";"))
+end
 
 local log = require("lib.klua.log")
 
@@ -214,9 +163,6 @@ log = log:new("main")
 
 local storage = require("all.storage")
 local F = require("lib.klove.font_db")
-
-F:init("_assets/all-desktop/fonts")
-F:load()
 
 local MU = require("main_utils")
 local i18n = require("i18n")
@@ -276,6 +222,7 @@ end
 local loader
 
 local function load_director()
+	love.filesystem.setRequireDirectoryCache(true)
 	local director = require("director")
 	main.handler = director
 	local plugins_enabled = not main.skip_plugins and require("plugin_paths").load_main_config().enabled == true
@@ -286,6 +233,7 @@ local function load_director()
 		main:finish_startup()
 	end
 	require("plugin.plugin_main"):init(director, plugins_enabled)
+	love.filesystem.setRequireDirectoryCache(false)
 end
 
 --- -test：不进入任何场景，只启动命令宿主。第一条命令决定去哪。
@@ -324,40 +272,60 @@ loader = {
 	}
 }
 
-function loader:load()
+function loader:prepare()
+	local params = main.params
 	local marker = love.filesystem.read(boot_marker)
 	main.recovering_startup = marker == "plugins"
-	if not main.params.test and marker == "launcher" then
+	if not params.test and marker == "launcher" then
 		main:finish_startup()
 	end
-	if main.params.test then
-		-- 测试模式：跳过 launcher / update_manager，
-		-- 只保留命令宿主。窗口不可见（conf.lua），静音，不重置窗口模式。
-		main.params.fullscreen = false
-		main.params.vsync = false
-		main.params.volume_fx = 0
-		main.params.volume_music = 0
-		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
+
+	if params.test then
+		params.fullscreen = false
+		params.vsync = false
+		params.volume_fx = 0
+		params.volume_music = 0
 		self.items = {"test"}
-	elseif main.params.tmp_restart and not marker and storage:load_lua("must_read.lua") then
-		MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
-		self.items = {"director"}
 	else
-		local launch_options = main.params.launch_options
-		self.items = {}
+		local accepted = storage:load_lua("must_read.lua")
+		local show_launcher = not params.launch_options.skip_settings or shift_down or love.keyboard.isDown("lshift", "rshift")
 		if marker then
-			main.params.tmp_restart = false
+			params.tmp_restart = false
 		end
-		if not storage:load_lua("must_read.lua") or not launch_options.skip_settings or marker or love.keyboard.isDown("lshift", "rshift") then
-			self.items[#self.items + 1] = "launcher"
+		if params.tmp_restart and accepted then
+			self.items = {"director"}
+		elseif not accepted or marker or show_launcher then
+			self.items = {"launcher", "update_manager", "director"}
 		else
-			MU.apply_params(main.params, KR_GAME, KR_TARGET, KR_PLATFORM)
+			self.items = {"update_manager", "director"}
 		end
-		self.items[#self.items + 1] = "update_manager"
-		self.items[#self.items + 1] = "director"
 	end
 
-	self:load_next()
+	if self.items[1] == "launcher" then
+		local w, h = 0, 0
+		local test_res = os.getenv("KRD_TEST_RESOLUTION")
+		if test_res then
+			local tw, th = test_res:match("^(%d+)x(%d+)$")
+			if tw then
+				w, h = tonumber(tw), tonumber(th)
+			end
+		end
+		local android = love.system.getOS() == "Android"
+		assert(love.window.setMode(w, h, {
+			centered = not android,
+			fullscreen = android,
+			usedpiscale = not windows,
+			vsync = false
+		}))
+	else
+		MU.apply_params(params, KR_GAME, KR_TARGET, KR_PLATFORM)
+		if windows and not params.test then
+			G.clear()
+			require("screen_loading"):draw_background(G.getDimensions())
+			G.setColor(1, 1, 1, 1)
+			G.present()
+		end
+	end
 end
 
 function loader:load_next()
@@ -372,50 +340,10 @@ function loader:load_next()
 end
 
 local function load(arg)
-	local w, h = love.window.getDesktopDimensions()
-	local test_res = os.getenv("KRD_TEST_RESOLUTION")
-
-	if test_res then
-		local tw, th = test_res:match("^(%d+)x(%d+)$")
-
-		if tw then
-			w, h = tonumber(tw), tonumber(th)
-		end
-	end
-
-	-- 测试模式（-test）：这里再 setMode 会把 conf.lua 建好的不可见窗口重新显示出来，
-	-- 抢走正在全屏游玩的本体的焦点。所以保留 conf.lua 创建的那个不可见窗口。
-	local is_test = false
-
-	for _, v in pairs(arg) do
-		if v == "-test" then
-			is_test = true
-
-			break
-		end
-	end
-
-	if is_test then
-		-- conf.lua 的窗口仍会被 WM 映射并短暂抢焦点；启动后立刻最小化。
+	if KRDOVE_TEST_MODE then
 		love.window.setPosition(-32000, -32000)
 		love.window.minimize()
-	elseif love.system.getOS() == "Android" then
-		-- 安卓端强制全屏游戏
-		love.window.setMode(w, h, {
-			centered = false,
-			vsync = false,
-			fullscreen = true
-		})
-	else
-		love.window.updateMode(w, h, {
-			centered = true,
-			vsync = false
-		})
 	end
-
-	-- 默认关闭系统文本输入（IME），避免非英文输入法拦截游戏快捷键
-	-- 需要输入文本时由 KWindow:set_responder 临时开启，输入结束自动恢复关闭
-	love.keyboard.setTextInput(false)
 
 	if love.filesystem.isFused() and not love.filesystem.getInfo(KR_PATH_ALL_TARGET) then
 		log.info("")
@@ -447,14 +375,8 @@ local function load(arg)
 
 	MU.basic_init()
 
-	-- 这里要检查 args 是否存在，不存在就不load了
-	local success, loaded_args = pcall(require, "args")
-	if success and loaded_args then
-		arg = table.append(arg, loaded_args, true)
-	end
-
-	if DEBUG then
-		require("debug_tools")
+	if love.filesystem.getInfo("args.lua", "file") then
+		arg = table.append(arg, require("args"), true)
 	end
 
 	MU.parse_args(arg, main.params)
@@ -473,6 +395,21 @@ local function load(arg)
 
 	main.log_output = MU.redirect_output(main.params)
 
+	if not main.params.test then
+		love.window.setTitle(version.title)
+		love.window.setIcon(love.image.newImageData(KR_PATH_ASSETS_GAME_TARGET .. "/icons/krdove.png"))
+	end
+
+	loader:prepare()
+	love.keyboard.setTextInput(false)
+
+	F:init("_assets/all-desktop/fonts")
+	F:load()
+
+	if DEBUG then
+		require("debug_tools")
+	end
+
 	if main.log_output then
 		log.error(MU.get_version_info(version))
 		log.error(MU.get_graphics_features())
@@ -485,12 +422,9 @@ local function load(arg)
 	-- 测试模式下不碰窗口标题/图标：窗口不可见，也没必要惊动窗口管理器
 	if not main.params.test then
 		love.window.setTitle(_("APP_TITLE") .. version.id)
-
-		-- icon switched to krdove
-		love.window.setIcon(love.image.newImageData(KR_PATH_ASSETS_GAME_TARGET .. "/icons/krdove.png"))
 	end
 
-	loader:load()
+	loader:load_next()
 end
 
 function love.update(dt)
@@ -844,7 +778,12 @@ local function strip_noise_from_trace(trace_string)
 	return table.concat(trace_lines, "\n")
 end
 
+local default_errorhandler = love.errorhandler
+
 function love.errorhandler(msg)
+	if not KRDOVE_TEST_MODE and not love.window.isOpen() then
+		return default_errorhandler(msg)
+	end
 	local last_log_msg = log.last_log_msgs and table.concat(log.last_log_msgs, "")
 	local trace = strip_noise_from_trace(debug.traceback())
 

@@ -17,7 +17,7 @@ local bit = require("bit")
 local band = bit.band
 
 require("all.constants")
-local timer = require("hump.timer").new()
+local timer = require("lib.hump.timer").new()
 require("all.game_editor_classes")
 
 local i18n = require("i18n")

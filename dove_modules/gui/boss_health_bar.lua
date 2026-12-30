@@ -1,6 +1,6 @@
 require("klove.kui")
 local class = require("middleclass")
-local timer = require("hump.timer"):new()
+local timer = require("lib.hump.timer"):new()
 local BossHealthBar = class("BossHealthBar", KView)
 local G = love.graphics
 local F = require("lib.klove.font_db")

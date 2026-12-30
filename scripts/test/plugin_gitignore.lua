@@ -1,4 +1,5 @@
 -- Run from the repository root: luajit scripts/test/plugin_gitignore.lua
+package.path = "./plugin/all/?.lua;" .. package.path
 local gitignore = require("dove_modules.gitignore")
 local function check(pattern, path, directory, expected)
 	local rules = {}

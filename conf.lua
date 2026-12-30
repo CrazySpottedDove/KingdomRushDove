@@ -4,18 +4,22 @@ function love.conf(t)
 	t.modules.joystick = false
 	t.modules.video = false
 	t.accelerometerjoystick = false
-	t.console = true
-	t.identity = require("version").identity
+	local version = require("version")
+	t.console = version.build ~= "RELEASE"
+	t.identity = version.identity
 	love.filesystem.setIdentity(t.identity, true)
 	local ok, settings = require("all.storage_io_generic"):load_file("settings.lua")
 	t.highdpi = ok and settings.highdpi or false
 	t.window.usedpiscale = jit.os ~= "Windows"
 
 	-- 命令行测试（love . -test ...）：窗口不可见，避免打断正在全屏游玩的本体
+	local test = false
 	for _, v in pairs(arg) do
 		if v == "-highdpi" then
 			t.highdpi = true
 		elseif v == "-test" then
+			test = true
+			t.console = true
 			t.window.width = 320
 			t.window.height = 240
 			t.window.borderless = true
@@ -23,5 +27,9 @@ function love.conf(t)
 			t.window.y = -32000
 			t.window.vsync = 0
 		end
+	end
+
+	if jit.os == "Windows" and not test then
+		t.window = false
 	end
 end

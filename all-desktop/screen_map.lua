@@ -23,7 +23,7 @@ local km = require("lib.klua.macros")
 local i18n = require("i18n")
 local storage = require("all.storage")
 local signal = require("lib.hump.signal")
-local timer = require("hump.timer").new()
+local timer = require("lib.hump.timer").new()
 local utf8 = require("utf8")
 local tower_data
 local configer = require("dove_modules.configer")

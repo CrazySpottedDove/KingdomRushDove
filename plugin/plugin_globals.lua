@@ -22,10 +22,10 @@ if IS_LOVE_11 then
 end
 
 require("klove.kui")
-require("klua.table")
+require("lib.klua.table")
 
 signal = require("lib.hump.signal")
-km = require("klua.macros")
+km = require("lib.klua.macros")
 SH = require("klove.shader_db")
 V = require("lib.klua.vector")
 class = require("middleclass")

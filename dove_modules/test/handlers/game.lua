@@ -587,7 +587,7 @@ function game.upgrade_tower(harness, args)
 
 	s.player_gold = math.max(s.player_gold or 0, 1000000)
 
-	local TU = require("tower_utils")
+	local TU = require("all.tower_utils")
 
 	TU.upgrade_tower(s, e, target)
 
@@ -610,7 +610,7 @@ function game.sell_tower(harness, args)
 		error("tower not found at holder: " .. tostring(args.holder_id))
 	end
 
-	require("tower_utils").sell_tower(s, e)
+	require("all.tower_utils").sell_tower(s, e)
 
 	return {
 		holder_id = args.holder_id,

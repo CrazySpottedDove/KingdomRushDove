@@ -4,7 +4,7 @@ local plugin_paths = {}
 
 plugin_paths.LOCAL_PLUGINS_DIR = "plugins"
 plugin_paths.MAIN_CONFIG_PATH = plugin_paths.LOCAL_PLUGINS_DIR .. "/plugin_main_config.lua"
-plugin_paths.DEFAULT_MAIN_CONFIG_MODULE = "plugin_main_config"
+plugin_paths.DEFAULT_MAIN_CONFIG_MODULE = "plugin.plugin_main_config"
 
 local function ensure_directory(path)
 	if FS.getInfo(path, "directory") then

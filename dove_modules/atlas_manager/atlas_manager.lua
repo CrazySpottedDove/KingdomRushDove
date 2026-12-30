@@ -7,7 +7,7 @@ local v = V.v
 local S = require("sound_db")
 local I = require("lib.klove.image_db")
 local SU = require("screen_utils")
-local file_utils = require("file_utils")
+local file_utils = require("all.file_utils")
 local atlas_binpack = require("dove_modules.atlas_manager.atlas_binpack")
 local atlas_util = require("dove_modules.atlas_manager.atlas_util")
 
