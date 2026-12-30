@@ -1,14 +1,30 @@
 -- chunkname: @./lib/klua/table.lua
-function table.keys(t)
-	local kk = {}
+local new_table = package.preload["table.new"] and require("table.new") or function()
+	return {}
+end
+
+local nkeys = table.nkeys or function(t)
 	local count = 0
 
-	for k, _ in pairs(t) do
+	for _ in pairs(t) do
 		count = count + 1
-		kk[count] = k
 	end
 
-	return kk
+	return count
+end
+
+if not table.keys then
+	function table.keys(t)
+		local kk = {}
+		local count = 0
+
+		for k in pairs(t) do
+			count = count + 1
+			kk[count] = k
+		end
+
+		return kk
+	end
 end
 
 function table.keyforobject(t, o)
@@ -30,14 +46,7 @@ function table.contains(t, o)
 end
 
 function table.isarray(t)
-	local count = 0
-	for _, _ in pairs(t) do
-		count = count + 1
-	end
-	if count == #t then
-		return true
-	end
-	return false
+	return nkeys(t) == #t
 end
 
 --- 检查数组中是否存在某个元素
@@ -111,14 +120,16 @@ function table.indexforobject(t, o)
 	return index
 end
 
-function table.clone(t)
-	local t2 = {}
+if not table.clone then
+	function table.clone(t)
+		local t2 = {}
 
-	for k, v in pairs(t) do
-		t2[k] = v
+		for k, v in pairs(t) do
+			t2[k] = v
+		end
+
+		return t2
 	end
-
-	return t2
 end
 
 if not table.deepclone then
@@ -202,8 +213,8 @@ function table.append(t1, t2, new)
 end
 
 function table.reverse(t1, deep)
-	local t2 = {}
 	local l_t1 = #t1
+	local t2 = new_table(l_t1, 0)
 
 	for i = 1, l_t1 do
 		local e_t1 = t1[l_t1 - i + 1]
@@ -215,16 +226,13 @@ function table.reverse(t1, deep)
 end
 
 function table.count(t, filter)
-	local ct = 0
+	if not filter then
+		return nkeys(t)
+	end
 
-	if filter then
-		for k, v in pairs(t) do
-			if filter(k, v) then
-				ct = ct + 1
-			end
-		end
-	else
-		for k, v in pairs(t) do
+	local ct = 0
+	for k, v in pairs(t) do
+		if filter(k, v) then
 			ct = ct + 1
 		end
 	end
@@ -319,7 +327,6 @@ end
 ---@param i1 any
 ---@param i2 any
 function table.slice(t, i1, i2)
-	local out = {}
 	local n = #t
 
 	i1 = i1 or 1
@@ -331,10 +338,11 @@ function table.slice(t, i1, i2)
 		i2 = n
 	end
 
-	if i1 < 1 or n < i1 then
+	if i1 < 1 or n < i1 or i2 < i1 then
 		return {}
 	end
 
+	local out = new_table(i2 - i1 + 1, 0)
 	local k = 1
 
 	for i = i1, i2 do
@@ -397,12 +405,14 @@ function table.tail(t)
 end
 
 --- 把表收集成新数组
-function table.collect(t)
-	local out = {}
-	for _, v in pairs(t) do
-		out[#out + 1] = v
+if not table.collect then
+	function table.collect(t)
+		local out = {}
+		for _, v in pairs(t) do
+			out[#out + 1] = v
+		end
+		return out
 	end
-	return out
 end
 
 --- 把数组收集成哈希表

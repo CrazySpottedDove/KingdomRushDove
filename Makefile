@@ -1,21 +1,30 @@
 MAKE_FILE_DIR:=makefiles
-WINDOWS_DIR:=$(shell cat $(MAKE_FILE_DIR)/.windows_kr_dove_dir)
-LOVE:=$(shell cat $(MAKE_FILE_DIR)/.love_dir)
-WINDOWS_DIR_WIN:=$(shell wslpath -w "$(WINDOWS_DIR)")
+KRD_ENGINE_DIR ?= $(HOME)/CrazySpottedDove/KingdomRushDove-Love2d
+WINDOWS_DIR:=$(file <$(MAKE_FILE_DIR)/.windows_kr_dove_dir)
+LOVE:=$(file <$(MAKE_FILE_DIR)/.love_dir)
+WINDOWS_DIR_WIN=$(shell wslpath -w "$(WINDOWS_DIR)")
 MAIN_VERSION_COMMIT_HASH_FILE := $(MAKE_FILE_DIR)/.main_version_commit_hash
 CURRENT_ID=$(shell awk -F'"' '/version\.id[ ]*=/ {print $$2}' "./version.lua" | head -n 1)
 .PHONY: all debug package repackage sync branch master index main_version_jump check-text organize_strings version_check android windows dev-windows dev-installer publish publish_retry compile compile_animations compile_atlas compile_exos compile_exos_check assets-commit assets-checkout
+.PHONY: sync-engine sync-full windows_quick installer installer_quick installer_build
 
-all: _examine_dir_map sync
-	cd "$(WINDOWS_DIR)" && $(LOVE) "$(WINDOWS_DIR_WIN)"
+all: sync
+	cd "$(WINDOWS_DIR)" && "$(LOVE)" "$(WINDOWS_DIR_WIN)"
+
+sync-engine:
+	@$(MAKE) -C "$(KRD_ENGINE_DIR)" windows RELEASE=1
+	@flock "$(KRD_ENGINE_DIR)/build/windows.lock" python3 $(MAKE_FILE_DIR)/sync_windows_runtime.py "$(KRD_ENGINE_DIR)" "$(LOVE)"
+
+sync sync-full: _examine_dir_map sync-engine
+windows dev-windows dev-installer windows_quick installer installer_quick installer_build publish: sync-engine
 
 _examine_dir_map:
 	@if [ ! -d "$(WINDOWS_DIR)" ]; then \
 		echo "错误: 目录 $(WINDOWS_DIR) 不存在，请创建该目录或修改 .windows_kr_dove_dir 文件中的路径。"; \
 		exit 1; \
 	fi
-	@if [ ! -f "$(LOVE)" ]; then \
-		echo "错误: LOVE 可执行文件 $(LOVE) 不存在，请检查 .love_dir 文件中的路径。"; \
+	@if [ -z "$(LOVE)" ]; then \
+		echo "请在 makefiles/.love_dir 中填写 Windows 版 love.exe 的路径。"; \
 		exit 1; \
 	fi
 
@@ -37,8 +46,8 @@ sync:
 sync-full:
 	@bash $(MAKE_FILE_DIR)/sync-full.sh "$(WINDOWS_DIR)"
 
-debug: _examine_dir_map sync
-	cd "$(WINDOWS_DIR)" && $(LOVE) "$(WINDOWS_DIR_WIN)" debug
+debug: sync
+	cd "$(WINDOWS_DIR)" && "$(LOVE)" "$(WINDOWS_DIR_WIN)" debug
 
 
 # 用于发布小的版本更新，使得更新器端可以在 master 分支上检查到最新更新
