@@ -13,7 +13,7 @@ require("klove.kui")
 local KF = require("lib.klove.kui_fast_fn")
 
 local kui_db = require("klove.kui_db")
-local timer = require("hump.timer"):new()
+local timer = require("lib.hump.timer"):new()
 local signal = require("lib.hump.signal")
 local class = require("middleclass")
 local bit = require("bit")

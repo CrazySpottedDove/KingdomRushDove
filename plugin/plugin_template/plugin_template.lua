@@ -12,11 +12,11 @@ end
 function hook.E.load(load, self)
 	load(self)
 
-	package.loaded.plugin_template_scripts = nil
-	package.loaded.plugin_template_templates = nil
+	package.loaded["plugin_template.plugin_template_scripts"] = nil
+	package.loaded["plugin_template.plugin_template_templates"] = nil
 
-	require("plugin_template_scripts")
-	require("plugin_template_templates")
+	require("plugin_template.plugin_template_scripts")
+	require("plugin_template.plugin_template_templates")
 end
 
 return hook

@@ -108,13 +108,9 @@ function screen:update(dt)
 	return true
 end
 
-function screen:draw()
+function screen:draw_background(w, h)
 	local g = love.graphics
-	local w, h = g.getDimensions()
 	local a = self.art_layout.bar_alpha
-	local old_font = g.getFont()
-	local font_percent = self.font_percent or old_font
-	local font_tip = self.font_tip or old_font
 
 	for y = 0, h do
 		local t = y / h
@@ -134,7 +130,7 @@ function screen:draw()
 		g.setColor(1, 1, 1, sprite_alpha)
 		g.draw(img, ss.quad, math.floor((w - sw) * 0.5), math.floor((h - sh) * 0.5), 0, scale, scale)
 	else
-		local dove = self.pixel_art_view
+		local dove = self.pixel_art_view or PixelArtView:new(require(self.pixel_arts[1]))
 		local native_w, native_h = dove:get_native_size()
 		dove.enable_bob = layout.enable_bob ~= false
 		dove.enable_glow = layout.enable_glow ~= false
@@ -154,7 +150,19 @@ function screen:draw()
 		dove.pixel_scale = scale
 		dove:draw_at(sprite_x, sprite_y, scale, sprite_alpha)
 	end
+end
 
+function screen:draw()
+	local g = love.graphics
+	local w, h = g.getDimensions()
+	local a = self.art_layout.bar_alpha
+	local old_font = g.getFont()
+	local font_percent = self.font_percent or old_font
+	local font_tip = self.font_tip or old_font
+
+	self:draw_background(w, h)
+
+	local layout = self.art_layout
 	local hide_bar = layout.hide_bar
 	local bar_w = math.floor(math.min(740, w * 0.68))
 	local bar_h = math.max(14, math.floor(h / 48))

@@ -9,8 +9,8 @@ local SU = require("screen_utils")
 local U = require("utils")
 local v = V.v
 local i18n = require("i18n")
-local timer = require("hump.timer").new()
-local timer_comic = require("hump.timer").new()
+local timer = require("lib.hump.timer").new()
+local timer_comic = require("lib.hump.timer").new()
 
 require("klove.kui")
 require("gg_views_custom")

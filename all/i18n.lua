@@ -29,7 +29,7 @@ i18n.locale_names = {
 }
 
 function i18n.load_locale(locale)
-	i18n.msgs[locale] = require("strings." .. locale)
+	i18n.msgs[locale] = require("_assets." .. KR_GAME .. "-" .. KR_TARGET .. ".strings." .. locale)
 	i18n.current_locale = locale
 end
 

@@ -1,17 +1,9 @@
 -- chunkname: @./plugin/plugin_main.lua
 local log = require("lib.klua.log"):new("plugin_main")
 local FS = love.filesystem
-local additional_paths = {"plugin/?.lua", "plugin/all/?.lua", "plugins/?.lua", "plugins/all/?.lua"}
 local plugin_paths = require("plugin_paths")
-
-FS.setRequirePath(table.concat(additional_paths, ";") .. ";" .. FS.getRequirePath())
-
-package.path = FS.getRequirePath()
-
 plugin_paths.ensure_storage_ready()
 
-local plugin_utils = require("plugin_utils")
-local hook_utils = require("hook_utils")
 local plugin_db = require("plugin_db")
 local plugin_main = {
 	loaded_plugins = {},
@@ -48,7 +40,7 @@ end
 plugin_main.load_plugin_module = load_plugin_module
 
 function plugin_main:init(director, load_plugins)
-	require("plugin_globals")
+	require("plugin.plugin_globals")
 	director:init(main.params)
 
 	if load_plugins ~= false and plugin_paths.load_main_config().enabled then

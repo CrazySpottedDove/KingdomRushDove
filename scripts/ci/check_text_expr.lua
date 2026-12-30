@@ -21,7 +21,7 @@
 --   6. 展开结果非空，且没有残留的 %$
 --   7. 代入的数字按 U.format_text_number 规则显示（整数原样 / 至多两位小数）
 
-package.path = './?.lua;./?/init.lua;./kr1/?.lua;./kr1/?/init.lua;./all/?.lua;./all/?/init.lua;./lib/?.lua;' .. './kr1-desktop/?.lua;./all-desktop/?.lua;./_assets/?.lua;./_assets/kr1-desktop/?.lua;' .. package.path
+package.path = './?.lua;./?/init.lua;./kr1/?.lua;./kr1/?/init.lua;./all/?.lua;./all/?/init.lua;./lib/?.lua;' .. './kr1-desktop/?.lua;./all-desktop/?.lua;' .. package.path
 
 -- ── 加载实体库（love 打桩见 scripts/ci/love_stub.lua）──
 V = require('lib.klua.vector')
@@ -410,7 +410,7 @@ for _, locale in ipairs(i18n.supported_locales) do
 	-- 表达式里的 _()/str() 等短名依赖当前语言包
 	i18n.load_locale(locale)
 
-	local strings = require('strings.' .. locale)
+	local strings = i18n.msgs[locale]
 
 	for key, value in pairs(strings) do
 		if type(value) == 'string' and value:find('%%%$') then

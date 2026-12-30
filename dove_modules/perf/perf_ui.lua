@@ -8,7 +8,6 @@ local perf_ui = {
 	w = 420,
 	max_rows = 24,
 	row_h = 18,
-	font = require("lib.klove.font_db"):f("msyh", 12),
 	entries = {},
 	total_ms = 0,
 	log_to_console = false,
@@ -173,6 +172,7 @@ function perf_ui.draw()
 	local lg = love.graphics
 	lg.push("all")
 
+	perf_ui.font = perf_ui.font or require("lib.klove.font_db"):f("msyh", 12)
 	lg.setFont(perf_ui.font)
 
 	local x, y, w = perf_ui.x, perf_ui.y, perf_ui.w

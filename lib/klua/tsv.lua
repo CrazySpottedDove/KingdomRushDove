@@ -3,7 +3,7 @@
 local log = require("lib.klua.log"):new("klog.tsv")
 local FS = love.filesystem
 
-require("klua.string")
+require("lib.klua.string")
 
 local tsv = {}
 

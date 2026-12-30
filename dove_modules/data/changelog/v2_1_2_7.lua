@@ -79,5 +79,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "perf: 使用原生table.deepclone实现，并添加gc锁机制"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "refactor: 统一部分模块加载路径（破坏性）"
 	}
 }
