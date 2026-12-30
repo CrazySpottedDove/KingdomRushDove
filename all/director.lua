@@ -972,6 +972,8 @@ function director:draw()
 	end
 end
 
+local gc = require("gc")
+
 function director:limit_fps()
 	if not (self.active_item and self.active_item.next_frame_ts) then
 		return
@@ -988,16 +990,10 @@ function director:limit_fps()
 		return
 	end
 
-	-- 在剩余时间内推进 GC
-	-- 预留 0.001 秒避免 gc 超时
-	local gc_stop_time = deadline - 0.001
-	while true do
-		if love.timer.getTime() > gc_stop_time then
-			break
-		end
-		if collectgarbage("step") then
-			break
-		end -- 本轮 GC 已经完成
+	-- 软限时 gc 推进，并由 gc 自行考虑是否过度 gc，什么时候真正开启 gc。
+	local remaining = deadline - current_ts - 0.001
+	if remaining > 0 then
+		gc.stepFor(remaining)
 	end
 
 	-- 最后 sleep 精确到下一帧

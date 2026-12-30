@@ -1,5 +1,6 @@
 -- chunkname: @./all/exoskeleton.lua
 local log = require("lib.klua.log"):new("exoskeleton")
+local gc = require("gc")
 local ffi = require("ffi")
 local FS = love.filesystem
 local A = require("animation_db")
@@ -205,6 +206,8 @@ local function unload_exo(self, exo_name)
 	end
 
 	local db_animation = A.db
+	gc.unpin(db_animation)
+	gc.unpin(self.exos)
 
 	for _, animation in ipairs(exo.animations) do
 		local name = exo.name .. "_" .. animation.name

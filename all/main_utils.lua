@@ -7,7 +7,7 @@ local i18n = require("i18n")
 local mu = {}
 
 function mu.basic_init()
-	collectgarbage("setpause", 100)
+	collectgarbage("setpause", 110)
 	collectgarbage("setstepmul", 100)
 	math.randomseed(os.time())
 	love.keyboard.setKeyRepeat(true)

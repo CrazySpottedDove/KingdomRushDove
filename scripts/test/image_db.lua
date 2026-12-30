@@ -56,6 +56,13 @@ love = {
 	}
 }
 
+package.preload.gc = package.preload.gc or function()
+	return {
+		unpin = function()
+		end
+	}
+end
+
 local db = require("lib.klove.image_db")
 for i = 1, 10 do
 	db:load_atlas_new(1, "atlas", "first", true)

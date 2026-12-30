@@ -10,6 +10,7 @@ typedef struct {
 local timed_ct = ffi.typeof("timed")
 
 ffi.metatype(timed_ct, {
+	__clone = true,
 	__index = {
 		clone = function(self)
 			return timed_ct(self.duration, self.runs, self.sprite_id)

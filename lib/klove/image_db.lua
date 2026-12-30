@@ -1,5 +1,6 @@
 -- chunkname: @./lib/klove/image_db.lua
 local log = require("lib.klua.log"):new("image_db")
+local gc = require("gc")
 local G = love.graphics
 local FS = love.filesystem
 local perf = require("dove_modules.perf.perf")
@@ -710,6 +711,7 @@ end
 ---@param self table
 ---@param group_ids integer[]
 local function unload_group_batch(self, group_ids)
+	gc.unpin(self.db_atlas)
 	local groups = {}
 	local images = {}
 

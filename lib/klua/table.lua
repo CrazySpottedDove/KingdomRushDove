@@ -121,20 +121,21 @@ function table.clone(t)
 	return t2
 end
 
-function table.deepclone(t)
-	if type(t) == "table" then
-		local out = {}
+if not table.deepclone then
+	function table.deepclone(t)
+		if type(t) == "table" then
+			local out = {}
 
-		for k, v in pairs(t) do
-			out[k] = table.deepclone(v)
+			for k, v in pairs(t) do
+				out[k] = table.deepclone(v)
+			end
+
+			return out
+		elseif type(t) == "cdata" and t.clone then
+			return t:clone()
+		else
+			return t
 		end
-
-		return out
-	-- 兼容 ffi 数据，如果 cdata 对象有 clone 方法，则调用它来克隆对象
-	elseif type(t) == "cdata" and t.clone then
-		return t:clone()
-	else
-		return t
 	end
 end
 
