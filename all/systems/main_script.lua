@@ -1,4 +1,5 @@
 local main_script = {}
+local resumeWithStatus = coroutine.resumeWithStatus
 
 local perf = require("dove_modules.perf.perf")
 
@@ -66,25 +67,21 @@ function main_script:on_update(dt, ts, store)
 			s.co = coroutine.create(s.update)
 		end
 
-		if s.co then
+		local co = s.co
+		if co then
 			store._dominant_entity = e
-			local success, err = coroutine.resume(s.co, e, store)
+			local status, err = resumeWithStatus(co, e, store)
 
-			if coroutine.status(s.co) == "dead" or (not success and err ~= nil) then
-				if not success and err ~= nil then
-					-- -- 安卓端逻辑：直接抛出错误，触发全局错误捕获机制，弹出错误提示框
-					-- if IS_ANDROID then
-					-- error("Error running " .. e.template_name .. " coro: " .. err .. debug.traceback(s.co))
-					-- else
-					log.error("Error running " .. e.template_name .. " coro: " .. err .. debug.traceback(s.co))
-					simulation:queue_remove_entity(e)
-					-- end
+			if status == "error" then
+				log.error("Error running " .. e.template_name .. " coro: " .. tostring(err) .. debug.traceback(co))
+				simulation:queue_remove_entity(e)
 
-					if LLDEBUGGER then
-						LLDEBUGGER.start()
-					end
+				if LLDEBUGGER then
+					LLDEBUGGER.start()
 				end
+			end
 
+			if status ~= "suspended" and s.co == co then
 				s.co = nil
 			end
 		end
