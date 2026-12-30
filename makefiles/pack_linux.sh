@@ -90,6 +90,7 @@ MANUAL_EXCLUDES=(
 )
 COMMIT_HASH="$(git rev-parse --verify master)"
 stage_package "$DEST_DIR" "$COMMIT_HASH"
+python3 makefiles/pack_scripts.py "$DEST_DIR"
 printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
 
 echo "Creating archive -> $ARCHIVE_DIR"

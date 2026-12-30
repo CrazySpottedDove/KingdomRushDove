@@ -1,6 +1,5 @@
 local FS = love.filesystem
 local ffi = require("ffi")
-local zip = require("lib.zip")
 local FW = require("dove_modules.file_worker")
 local json = require("lib.json")
 local paths = require("plugin_paths")
@@ -48,11 +47,10 @@ function plugin_file.pick(cancelled)
 end
 
 ---@param path string
----@param output_dir string
+---@param cache string
 ---@param options table
 ---@return boolean, string|nil
-function plugin_file.extract(path, output_dir, options)
-	local cache
+function plugin_file.copy_package(path, cache, options)
 	local file = FS.openNativeFile(path, "r")
 
 	if not file then
@@ -75,7 +73,6 @@ function plugin_file.extract(path, output_dir, options)
 			return false, "open"
 		end
 
-		cache = output_dir .. ".zip"
 		local output = FS.createDirectory("tmp") and FS.openFile(cache, "w")
 
 		if not output then
@@ -117,28 +114,36 @@ function plugin_file.extract(path, output_dir, options)
 			return false, failure or "write"
 		end
 
-		file = FS.openFile(cache, "r")
-		if not file then
-			FS.remove(cache)
-
-			return false, "open"
-		end
+		return true
 	end
 
-	local function read_at(offset, length)
-		if file:seek(offset) then
-			return file:read(length)
-		end
+	local output = FS.createDirectory("tmp") and FS.openFile(cache, "w")
+	if not output then
+		file:close()
+		return false, "write"
 	end
-
-	local ok, err, reason = zip.unzip_reader(size, read_at, output_dir, options)
+	local bytes, failure = 0, nil
+	while bytes < size do
+		local data = file:read(math.min(1024 * 1024, size - bytes))
+		if not data or #data == 0 then
+			failure = "open"
+		elseif not output:write(data) then
+			failure = "write"
+		elseif not options.on_progress(bytes + #data, size) then
+			failure = "cancelled"
+		end
+		if failure then
+			break
+		end
+		bytes = bytes + #data
+	end
 	file:close()
-
-	if cache then
+	local saved = output:close()
+	if failure or not saved then
 		FS.remove(cache)
+		return false, failure or "write"
 	end
-
-	return ok, reason or err
+	return true
 end
 
 local cover_pattern = "^cover%..+"
@@ -180,9 +185,7 @@ function plugin_file.sync.inspect(stage, expected)
 				id = source:match([=[%f[%w_]entry%s*=%s*["']([^"']+)["']]=]) or source:match([=[%[%s*["']entry["']%s*%]%s*=%s*["']([^"']+)["']]=])
 			end
 
-			local safe = id and id:lower() ~= "config" and not id:find('[<>:"/\\|?*%c]') and not id:find("^[. ]") and not id:find("[. ]$")
-
-			if safe and FS.getInfo(candidate .. "/" .. id .. ".lua", "file") then
+			if id and paths.valid_entry(id) and FS.getInfo(candidate .. "/" .. id .. ".lua", "file") then
 				if entry then
 					return false, "PLUGIN_MGR_ERR_MULTIPLE_PLUGINS"
 				end
@@ -220,6 +223,121 @@ function plugin_file.sync.inspect(stage, expected)
 		saved = FS.getInfo(saved, "file") and (FS.read(saved) or ""),
 		staged = FS.getInfo(staged, "file") and (FS.read(staged) or "")
 	}
+end
+
+function plugin_file.sync.inspect_zip(path, expected)
+	local root = FS.getSaveDirectory() .. "/"
+	local files = FS.validateZip(root .. path)
+	local stage = "tmp/plugin_inspect"
+	if not files or not FS.mountZip(root .. path, stage) then
+		return false, "PLUGIN_MGR_ERR_INVALID_ZIP"
+	end
+
+	local info, err = plugin_file.sync.inspect(stage, expected)
+	FS.unmount(root .. path)
+	if not info then
+		return false, err
+	end
+
+	if info.dir ~= stage then
+		local prefix = info.dir:sub(#stage + 2) .. "/"
+		local selected = {}
+		for name in pairs(files) do
+			if name:sub(1, #prefix) == prefix then
+				selected[name] = name:sub(#prefix + 1)
+			end
+		end
+		local temp = path .. ".root"
+		FS.remove(temp)
+		if not FS.mergeZip(nil, root .. path, root .. temp, {}, selected) or not FS.replaceFile(root .. temp, root .. path) then
+			FS.remove(temp)
+			return false, "PLUGIN_MGR_ERR_INSTALL_MOVE"
+		end
+	end
+	info.archive = path
+	return info
+end
+
+function plugin_file.sync.hash_zip(path)
+	local hashes, err = FS.getZipHashes(FS.getSaveDirectory() .. "/" .. path)
+	if not hashes then
+		return false, err
+	end
+	return {
+		hashes = hashes
+	}
+end
+
+function plugin_file.sync.merge_zip(archive, patch, changed, deleted)
+	local root = FS.getSaveDirectory() .. "/"
+	local stage = "tmp/plugin_delta"
+	local files = FS.validateZip(root .. patch)
+	if not files or not files["_patch_manifest.json"] or not FS.mountZip(root .. patch, stage) then
+		return false
+	end
+	local manifest = FS.read(stage .. "/_patch_manifest.json")
+	FS.unmount(root .. patch)
+	local removed = json.decode(manifest).deleted
+	if type(removed) ~= "table" or #removed ~= #deleted then
+		return false
+	end
+	for i, name in ipairs(deleted) do
+		if name ~= removed[i] then
+			return false
+		end
+	end
+	local selected = {}
+	for _, name in ipairs(changed) do
+		if not files[name] or name == "_patch_manifest.json" then
+			return false
+		end
+		selected[name] = name
+	end
+	local output = patch .. ".merged"
+	FS.remove(output)
+	if not FS.mergeZip(root .. archive, root .. patch, root .. output, deleted, selected) then
+		return false
+	end
+	if not FS.replaceFile(root .. output, root .. patch) then
+		FS.remove(output)
+		return false
+	end
+	return true
+end
+
+function plugin_file.install_zip(package, state)
+	local entry = package.entry
+	local previous = paths.archive(entry)
+	local target = previous or paths.plugin_dir(entry) .. ".zip"
+	local backup = target .. ".krd-rollback"
+	if previous then
+		if FS.getInfo(backup) or not paths.unmount(entry) then
+			return false, "move"
+		end
+		if not FW.sync.move(previous, backup) then
+			paths.mount(entry, previous)
+			return false, "move"
+		end
+	end
+
+	local moved = FW.sync.move(package.archive, target)
+	if moved and paths.mount(entry, target) and paths.set_state(entry, state) then
+		if previous then
+			FS.remove(backup)
+		end
+		return true
+	end
+	if moved then
+		paths.unmount(entry)
+		FS.remove(target)
+	end
+	if previous then
+		if not FW.sync.move(backup, previous) then
+			return false, "restore"
+		end
+		paths.mount(entry, previous)
+	end
+	return false, "move"
 end
 
 function plugin_file.sync.install(job)

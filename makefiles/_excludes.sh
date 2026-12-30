@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-RUNTIME_LIBS=(https.dll https.so lua-https.dll liblua-https.so lua51.dll luajit.dll libluajit.so libluajit-5.1.so.2)
+RUNTIME_LIBS=(lua51.dll luajit.dll libluajit.so libluajit-5.1.so.2)
 
 copy_windows_runtime() {
     if rg -aiq 'lua51\.dll|luajit\.dll' love_env/love.exe love_env/love.dll; then
@@ -10,7 +10,8 @@ copy_windows_runtime() {
 }
 
 sync_game_files() {
-    rg -Fxv -f <(printf '%s\n' "${RUNTIME_LIBS[@]}") "$1" | xargs -r -I{} cp --parents "{}" "$2"
+    rsync -a --ignore-missing-args --files-from="$1" --exclude-from=<(git check-ignore --stdin < "$1") \
+        "${RUNTIME_LIBS[@]/#/--exclude=/}" ./ "$2/"
 }
 
 # 从 .gitignore 自动生成 rsync --exclude 参数

@@ -48,6 +48,8 @@ client.log
 *:Zone.Identifier
 dlfmt
 love_env/
+/https.dll
+/https.so
 .dlfmt_cache.json
 client.exe
 client

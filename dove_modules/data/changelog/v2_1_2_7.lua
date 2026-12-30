@@ -84,5 +84,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "refactor: 统一部分模块加载路径（破坏性）"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "perf: 发布包和插件包改用压缩文件系统"
 	}
 }

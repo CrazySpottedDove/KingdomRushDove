@@ -14,6 +14,7 @@ local version = {
 local ok, build_info = pcall(require, "build_info")
 if ok and type(build_info) == "table" then
 	version.branch = build_info.branch or version.branch
+	version.script_roots = build_info.script_roots
 end
 
 return version

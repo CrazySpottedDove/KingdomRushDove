@@ -5,6 +5,9 @@ function love.conf(t)
 	t.modules.video = false
 	t.accelerometerjoystick = false
 	local version = require("version")
+	if version.script_roots then
+		love.filesystem.mountZip(love.filesystem.getSource() .. "/scripts.zip", "/")
+	end
 	t.console = version.build ~= "RELEASE"
 	t.identity = version.identity
 	love.filesystem.setIdentity(t.identity, true)

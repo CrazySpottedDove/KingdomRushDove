@@ -124,15 +124,13 @@ assert(not unfiltered[".backup/source.lua"], "root .backup must always be exclud
 assert(unfiltered["sub/cover.png"], "built-in exclusions must be root-only")
 assert(unfiltered["sub/.backup/source.lua"], "built-in exclusions must be root-only")
 
-local zip = require("lib.zip")
-local _, err = zip.create_from_dir("plugin", {
-	include = function(path)
-		return hashes[path] ~= nil
-	end,
-	on_progress = function(_, total, phase)
-		assert(phase == "read" and total == 8, "ZIP must use the filtered manifest")
-		return false
+require("lib.klua.table")
+function FS.createZip(dir, paths)
+	assert(dir == "plugin" and #paths == 8)
+	for _, path in ipairs(paths) do
+		assert(expected[path], path)
 	end
-})
-assert(err == "cancelled")
+	return "archive"
+end
+assert(FW.sync.zip("plugin", table.keys(hashes), {}) == "archive")
 print("plugin gitignore tests passed")

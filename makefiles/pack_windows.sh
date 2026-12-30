@@ -104,12 +104,10 @@ else
     stage_package "$DEST_DIR" ""
 fi
 printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
-cat > "$DEST_DIR/build_info.lua" <<EOF
-return {
-    branch = "$PACKAGE_BRANCH"
-}
-EOF
-if [ "$PACKAGE_BRANCH" = "dev" ]; then
+if [ "$PACKAGE_BRANCH" = "master" ]; then
+    python3 makefiles/pack_scripts.py "$DEST_DIR"
+else
+    echo 'return {branch="dev"}' > "$DEST_DIR/build_info.lua"
     echo "WARN: dev 包记录的是本地 dev commit；请确认该 commit 已推送到服务器 dev" >&2
 fi
 

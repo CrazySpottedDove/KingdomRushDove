@@ -184,7 +184,6 @@ calc_love_fingerprint() {
             -type f ! -name "*.dds" ! -name "*.exe" \
             ! -name "*.pyc" ! -name "*.pyo" \
             ! -name "client.log" ! -name "client" \
-            ! -name "https.dll" ! -name "https.so" \
             ! -name "run.bat" ! -name "launch.bat" \
             ! -name "存档位置.lnk" ! -name "dlfmt" \
             ! -name ".dlfmt_cache.json" ! -name "update.lua" \

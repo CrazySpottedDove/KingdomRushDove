@@ -38,7 +38,7 @@ end
 function plugin_db.check_get_available_plugins()
 	local plugins_datas = {}
 
-	for _, entry in ipairs(plugin_paths.list_plugin_entries()) do
+	for _, entry in ipairs(plugin_paths.list_plugin_entries(true)) do
 		local plugin_data = plugin_paths.load_plugin(entry)
 		-- 只有启用的插件会进入运行时列表
 		if plugin_data and plugin_data.config.enabled then
