@@ -17,11 +17,9 @@ local S = require("sound_db")
 local adaptive_fps = require("dove_modules.perf.adaptive_fps")
 local floor = math.floor
 local ceil = math.ceil
-local max = math.max
 local min = math.min
 local perf = require("dove_modules.perf.perf")
 local hook_utils = require("hook_utils")
-local PS = require("all.systems.particle_system")
 local render = require("all.systems.render")
 
 local time_rewind = {}
@@ -66,21 +64,6 @@ local pending_music
 -- 玩家在回溯期间的操作与重演派发的操作走的是同一条路（game:mousepressed 等），只能这样区分。
 local replaying = false
 local step_cursor
-local render_gaps
-local render_cursor
-local last_render
-local original_render
-
---- 只记录偏离每个逻辑步更新一次画面的区间，按上次与本次游戏时间成对存放。
-local function record_render(system, dt, ts, store)
-	if last_render + store.tick_length ~= ts then
-		local n = #render_gaps
-		render_gaps[n + 1] = last_render
-		render_gaps[n + 2] = ts
-	end
-	last_render = ts
-	return original_render(system, dt, ts, store)
-end
 
 -- 名字 -> 决定 id：本体与插件在载入时登记，调用点把 id 缓进局部变量（热路径不查字符串）
 time_rewind.kind = {}
@@ -280,231 +263,7 @@ local function rewind_draw(game)
 	time_rewind.progress_view:draw_progress()
 end
 
-local function rewind_particle_update(system, dt, ts, store)
-	for _, e in pairs(store.particle_systems) do
-		local ps = e.particle_system
-
-		if ps.track_id then
-			local target = store.entities[ps.track_id]
-
-			if target then
-				ps.last_pos.x, ps.last_pos.y = e.pos.x, e.pos.y
-				e.pos.x, e.pos.y = target.pos.x, target.pos.y
-
-				if ps.track_offset then
-					e.pos.x, e.pos.y = e.pos.x + ps.track_offset.x, e.pos.y + ps.track_offset.y
-				end
-			else
-				ps.emit = false
-				ps.source_lifetime = 0
-			end
-		end
-
-		if ps.emit_duration and ps.emit then
-			if not ps.emit_duration_ts then
-				ps.emit_duration_ts = ts
-			end
-
-			if ts - ps.emit_duration_ts > ps.emit_duration then
-				ps.emit = false
-			end
-		end
-
-		if ps.emit then
-			ps.emit_ts = ts
-		else
-			ps.emit_ts = ts + ps.ts_offset
-		end
-
-		if ps.source_lifetime and ts - ps.ts > ps.source_lifetime then
-			ps.emit = false
-
-			if ps.particle_count == 0 then
-				simulation:queue_remove_entity(e)
-			end
-		end
-	end
-end
-
-local EXO = require("all.exoskeleton")
 local ffi = require("ffi")
-local A = require("animation_db")
-local I = require("lib.klove.image_db")
-local table_clear = require("table.clear")
-
-local function apply_exo(s, exo_frame)
-	if exo_frame then
-		s.exo_frame = exo_frame
-		s.exo_hidden = nil
-		local exo = EXO:get_exo_by_frame(exo_frame)
-
-		if s.exo_hide_prefix then
-			local buf = exo.floats
-			local base = exo_frame.base
-			local hcount = exo_frame.count
-			local hidden = s.exo_hidden
-
-			if not hidden then
-				hidden = {}
-				s.exo_hidden = hidden
-			end
-
-			for k = 1, hcount do
-				hidden[k] = false
-			end
-
-			for i = 0, hcount - 1 do
-				local o = base + i * 10
-
-				if buf[o] == 1 then
-					local pname = exo.parts[buf[o + 1]][1]
-
-					hidden[i + 1] = false
-
-					for j = 1, #s.exo_hide_prefix do
-						if string.find(pname, s.exo_hide_prefix[j], 1, true) then
-							hidden[i + 1] = true
-
-							break
-						end
-					end
-				end
-			end
-		end
-	else
-		s.exo_frame = nil
-	end
-end
-
-local function rewind_render_update(self, dt, ts, store)
-	if store.render_frames_count > store.render_frames_ffi_cap then
-		store.render_frames_ffi_cap = store.render_frames_ffi_cap * 2
-		store.render_frames_ffi = ffi.new("RenderFrameFFI[" .. store.render_frames_ffi_cap .. "]")
-		store.render_frames_ffi_tmp = ffi.new("RenderFrameFFI[" .. store.render_frames_ffi_cap .. "]")
-	end
-
-	local render_frames = store.render_frames
-	local new_frames = store.render_frames_swapper
-	-- 必须保留该行！怀疑对象的写入更替引发了一些 GC 问题，导致性能暴跌。在清理后可以恢复正常
-	table_clear(new_frames)
-
-	local n = 0
-	local start_idx = 1
-
-	for i = 1, store.render_frames_count do
-		local s = render_frames[i]
-
-		if not s.marked_to_remove then
-			if s._render_e_id then
-				if s.ts > ts then
-					s.hidden = true
-					s._hidden_for_ts = true
-				elseif s._hidden_for_ts then
-					s.hidden = false
-					s._hidden_for_ts = false
-				end
-
-				do
-					local last_runs = s.runs
-
-					if s.animated then
-						local link = s._link
-
-						if link == nil or s._link_name ~= s.name or s._link_prefix ~= s.prefix then
-							local key = s.prefix and (s.prefix .. "_" .. s.name) or s.name
-							local a = A.db[key]
-
-							if a then
-								link = a.link
-
-								if not link then
-									link = A:build_link(a, key)
-								end
-
-								s._link_len = a[1]
-							else
-								if not A.missing_animations[key] then
-									log.error("animation %s not found", key)
-
-									A.missing_animations[key] = true
-								end
-
-								link = A.EMPTY_LINK
-								s._link_len = 0
-							end
-
-							s._link = link
-							s._link_name = s.name
-							s._link_prefix = s.prefix
-						end
-
-						local len = s._link_len
-						local runs, idx
-
-						if len > 0 then
-							local fps = s.fps or A.fps
-							local t = (ts - s.ts + s.time_offset) * fps
-
-							runs = max(0, floor((ceil(t + adaptive_fps.tick_length * fps) - 1) / len))
-
-							if s.loop then
-								idx = floor(t) % len + 1
-							else
-								idx = max(1, min(len, ceil(t)))
-							end
-						else
-							runs = 0
-							idx = 1
-						end
-
-						s.runs = runs
-						s.frame_idx = idx
-
-						local fn = link[idx]
-
-						if s.exo then
-							apply_exo(s, fn and fn.exo_name and fn or nil)
-						else
-							s.sync_flag = last_runs ~= runs
-							s.ss = fn
-						end
-					else
-						local fn = s.name
-
-						s.runs = 0
-						s.frame_idx = 1
-
-						if s.exo then
-							apply_exo(s, EXO:f(fn))
-						else
-							s.sync_flag = last_runs ~= s.runs
-							s.ss = I:s(fn)
-						end
-					end
-				end
-
-				if s.hide_after_runs and s.runs >= s.hide_after_runs then
-					s.hidden = true
-				end
-
-				local e = store.entities[s._render_e_id]
-
-				if s._track_e then
-					s.pos.x, s.pos.y = e.pos.x, e.pos.y
-				end
-			end
-
-			n = n + 1
-			new_frames[n] = s
-		end
-	end
-
-	store.render_frames = new_frames
-	store.render_frames_swapper = render_frames
-	store.render_frames_count = n + start_idx - 1
-	store.render_frames_start_idx = start_idx
-end
-
 local clock_size = 1024
 local clock_block = ffi.typeof([[
 	struct {
@@ -512,9 +271,10 @@ local clock_block = ffi.typeof([[
 		double ts[$];
 		double to[$];
 		double to_gui[$];
+		double fps[$];
 		int8_t counter[$];
 	}
-]], clock_size, clock_size, clock_size, clock_size, clock_size)
+]], clock_size, clock_size, clock_size, clock_size, clock_size, clock_size)
 local clocks, clock_count, original_update
 
 local function record_update(game, dt)
@@ -532,6 +292,7 @@ local function record_update(game, dt)
 		clock.ts[slot] = store.ts
 		clock.to[slot] = store.to
 		clock.to_gui[slot] = store.to_gui
+		clock.fps[slot] = adaptive_fps.fps
 		clock.counter[slot] = adaptive_fps.counter
 		clock_count = clock_count + 1
 	end
@@ -542,23 +303,18 @@ local record_decision = time_rewind.record_decision
 local wave_started = time_rewind.wave_started
 
 function time_rewind:reset(enabled)
-	if original_render then
-		hook_utils.SET_ORIGINAL(render, "on_render_update", original_render)
-		original_render = nil
+	if original_update then
 		hook_utils.SET_ORIGINAL(adaptive_fps.scene, "update", original_update)
 		original_update = nil
 	end
 	self.enabled = enabled
 	clocks = enabled and {} or nil
 	clock_count = 0
-	render_gaps = self.enabled and {} or nil
-	last_render = 0
 	adaptive_fps:reset_step_changes(self.enabled)
 	self.record_decision = self.enabled and record_decision or noop
 	self.wave_started = self.enabled and wave_started or noop
 	if self.enabled then
 		original_update = hook_utils.SET_ORIGINAL(adaptive_fps.scene, "update", record_update)
-		original_render = hook_utils.SET_ORIGINAL(render, "on_render_update", record_render)
 		self.seed = love.math.random(1, 2147483646)
 		math.randomseed(self.seed)
 	end
@@ -761,11 +517,8 @@ function time_rewind:start(game, target_time, before_action, pause_after)
 	end
 
 	step_cursor = 0
-	render_cursor = 1
-	self.render_end = last_render
-	last_render = 0
-	adaptive_fps.fps = 1 / TICK_LENGTH
-	adaptive_fps.tick_length = TICK_LENGTH
+	adaptive_fps.fps = DRAW_FPS
+	adaptive_fps.tick_length = 1 / DRAW_FPS
 
 	self.target_time, self.clock_cursor = self.resolve_time(target_time)
 	self.before_action = before_action
@@ -793,8 +546,6 @@ function time_rewind:start(game, target_time, before_action, pause_after)
 		{S, "stop_group", noop},
 		{S, "stop", noop},
 		{S, "stop_all", noop},
-		{PS, "on_render_update", rewind_particle_update},
-		{render, "on_render_update", rewind_render_update},
 		{game.game_gui, "change_speed_factor", noop},
 		{perf, "set_enabled", noop}
 	}
@@ -816,13 +567,12 @@ function time_rewind:start(game, target_time, before_action, pause_after)
 	end)
 end
 
---- 按原局逻辑步长推进一次，再按记录的画面更新时间推进动画。
+--- 用正常战斗的固定步推进，重演期间跳过绘制准备。
 function time_rewind:replay_step(game)
 	local store = game.simulation.store
 	local changes = adaptive_fps.step_changes
 	if step_cursor < adaptive_fps.step_count and changes[step_cursor].tick_ts <= store.tick_ts then
 		local change = changes[step_cursor]
-		store.tick_length = change.tick_length
 		adaptive_fps.fps = change.fps
 		adaptive_fps.tick_length = 1 / change.fps
 		store.speed_factor = change.speed_factor
@@ -844,22 +594,7 @@ function time_rewind:replay_step(game)
 	store.ts = store.ts + dt
 	simulation:update(dt)
 	store.step = false
-	local ts = store.tick_ts
-	if ts > self.render_end then
-		return
-	end
-	repeat
-		if render_gaps[render_cursor] == last_render then
-			if render_gaps[render_cursor + 1] > ts then
-				return
-			end
-			render_cursor = render_cursor + 2
-		end
-		simulation:render_update(adaptive_fps.tick_length)
-		game.game_gui:update(adaptive_fps.tick_length)
-		store.step_render = false
-		last_render = ts
-	until render_gaps[render_cursor + 1] ~= ts
+	game.game_gui:update(dt / store.speed_factor)
 end
 
 function time_rewind:finish(game)
@@ -877,9 +612,6 @@ function time_rewind:finish(game)
 	end
 
 	n_events = cursor - 1
-	for i = #render_gaps, render_cursor, -1 do
-		render_gaps[i] = nil
-	end
 	adaptive_fps.step_count = step_cursor
 	local slot = self.clock_cursor % clock_size
 	local block = floor(self.clock_cursor / clock_size) + 1
@@ -891,6 +623,8 @@ function time_rewind:finish(game)
 		store.to = clock.to[slot]
 		store.to_gui = clock.to_gui[slot]
 		adaptive_fps.counter = clock.counter[slot]
+		adaptive_fps.fps = clock.fps[slot]
+		adaptive_fps.tick_length = 1 / adaptive_fps.fps
 		clock_count = self.clock_cursor + 1
 	else
 		clock_count = self.clock_cursor
@@ -913,6 +647,10 @@ function time_rewind:finish(game)
 	self.state = STATE_IDLE
 	self.progress = 0
 	self:restore_defs()
+	store.render_lag = DRAW_FPS * store.tick_length > 1 and 1 - store.to / store.tick_length or 0
+	if store.render_frames then
+		render:on_render_update(0, store.tick_ts, store)
+	end
 
 	perf.set_enabled(configer.ui_settings().perf_enabled)
 

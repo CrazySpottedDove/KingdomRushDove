@@ -174,7 +174,7 @@ end
 
 function mu.apply_fps(fps)
 	DRAW_FPS = tonumber(fps)
-	TICK_LENGTH = 1 / DRAW_FPS
+	TICK_LENGTH = DRAW_FPS == 30 and 1 / 30 or 1 / 60
 
 	love.system.setTargetFrameRate(DRAW_FPS)
 end

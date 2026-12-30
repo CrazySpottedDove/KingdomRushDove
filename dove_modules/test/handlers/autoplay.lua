@@ -433,7 +433,7 @@ function autoplay.set_force_boss(harness, args)
 	}
 end
 
---- 固定步长推进一帧游戏内逻辑。不用 game:update，避免 adaptive_fps 改写固定 tick。
+--- 固定步长推进一次游戏逻辑。
 function autoplay.step_game(harness)
 	local game = util.require_game(harness)
 	local store = game.store

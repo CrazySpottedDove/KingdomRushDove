@@ -49,7 +49,8 @@ WSLg/D3D12 下 `canvas:newImageData()` 可能卡死；`scripts/test/autoplay.sh`
 |---|---|---|
 | `ping` | | 连通性检查 |
 | `status` / `snapshot` | | 当前场景、game.store、autoplay、log_errors 快照 |
-| `tick` | `n` | 固定步长推进 n 帧 |
+| `tick` | `n` | 推进 n 个逻辑步，30 FPS 时每步 1/30 秒，其余档位每步 1/60 秒 |
+| `check_clock` | `seconds`, `draw` | 开启时间回溯，进入 kr1 第一关后立即运行。对照设置帧率、普通回溯、移除 `render` 系统的回溯和逻辑频率下的逐步状态，检查高刷移动插值。默认 20 秒，`draw=true` 时每秒绘制一次 |
 | `run_until` | `condition`, 条件参数, `max_ticks`, `max_sim_seconds`, `load_timeout_ms`, `timeout_ms` | 推进到条件满足或超时 |
 | `set_render` | `enabled` | 是否调用 director:draw |
 | `wait` | `ms`, `pump` | 真实等待（可选同时推进） |

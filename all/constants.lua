@@ -392,7 +392,7 @@ HEALTH_BAR_COLORS = {
 	-- cyan，用于第二级额外血条，可覆盖在第一级上
 	fg2 = {0, 255, 255, 255}
 }
-HEALTH_BAR_CORNER_DOT_QUAD = {0, 0, 1, 1, 1024, 1024}
+HEALTH_BAR_FRAME_NAME = "__health_bar"
 BLOOD_NONE = nil
 BLOOD_RED = "red"
 BLOOD_GREEN = "green"

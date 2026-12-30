@@ -7737,11 +7737,15 @@ function scripts.boss_crocs.update(this, store)
 		return false
 	end
 
+	local last_walk_frame
 	local function break_fn()
 		if this.stomp_passive then
 			local a = this.render.sprites[1]
 
-			if a.name == "walk" and (a.frame_idx == 16 or a.frame_idx == 36) then
+			local frame = a.name == "walk" and a.frame_idx
+			local stomp = frame ~= last_walk_frame and (frame == 16 or frame == 36)
+			last_walk_frame = frame
+			if stomp then
 				local step_fx = E:create_entity(this.stomp_passive.step_fx)
 
 				step_fx.pos = V.vclone(this.pos)

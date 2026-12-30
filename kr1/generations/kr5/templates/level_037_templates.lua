@@ -253,6 +253,7 @@ controller_stage_37_dragon_boss_update = function(this, store, script)
 			return len
 		end
 		local L = approx_len(32)
+		local flapping = false
 		local u = 0
 		local destruccion_torre_ts
 		local did_pan_zoom = false
@@ -299,9 +300,12 @@ controller_stage_37_dragon_boss_update = function(this, store, script)
 				end
 			end
 			update_shadow()
-			if this.render.sprites[1].name == "walk" and this.render.sprites[1].frame_idx == 10 then
+			local s = this.render.sprites[1]
+			local flap = s.name == "walk" and s.frame_idx == 10
+			if flap and not flapping then
 				S:queue("Stage37Cinematic1Aleteo")
 			end
+			flapping = flap
 			coroutine.yield()
 		end
 		while V.dist(this.pos.x, this.pos.y, P3x, P3y) > 1 do

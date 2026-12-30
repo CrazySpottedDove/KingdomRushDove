@@ -34776,10 +34776,14 @@ function scripts.boss_bull_king.update(this, store)
 		return not did_destroy_path and this.nav_path.ni > destroy_path_ni
 	end
 
+	local last_walk_frame
 	local function break_fn()
 		local a = this.render.sprites[1]
 
-		if a.name == "walk" and (a.frame_idx == 22 or a.frame_idx == 61) then
+		local frame = a.name == "walk" and a.frame_idx
+		local stomp = frame ~= last_walk_frame and (frame == 22 or frame == 61)
+		last_walk_frame = frame
+		if stomp then
 			local shake = E:create_entity("aura_screen_shake")
 
 			shake.aura.amplitude = 0.3
