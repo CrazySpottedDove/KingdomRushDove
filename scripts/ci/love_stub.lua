@@ -48,6 +48,10 @@ local stub_fn = setmetatable({}, {
 	end
 })
 
+if not package.preload.gc then
+	table.insert(STUB_MODULES, 'gc')
+end
+
 for _, name in ipairs(STUB_MODULES) do
 	package.preload[name] = function()
 		return stub_fn

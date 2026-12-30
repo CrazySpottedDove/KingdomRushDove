@@ -74,5 +74,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "perf: 调整seek.lua写法以减少luajit trace数量；改为静态链接自研lua-https和luajit"
+	},
+	{
+		date = "2026-12-30",
+		author = "CrazySpottedDove",
+		message = "perf: 使用原生table.deepclone实现，并添加gc锁机制"
 	}
 }

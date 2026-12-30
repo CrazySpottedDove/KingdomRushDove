@@ -3,38 +3,32 @@ local log = require("lib.klua.log"):new("entity_db")
 
 require("lib.klua.table")
 
+local gc = require("gc")
 local copy = table.deepclone
-
-local function quickcopy(t)
-	local out = {}
-	for k, v in pairs(t) do
-		out[k] = copy(v)
-	end
-	return out
-end
 
 local entity_db = {
 	last_id = 1,
 	entities = {},
 	components = {},
-	components_cloner = require("all.component_cloner_generated"),
 	loaded = false
 }
 
 require("table.clear")
 
 function entity_db:Load()
+	gc.unpin(self.entities)
+	gc.unpin(self.components)
 	self.last_id = 1
 	self.loaded = true
 
 	table.clear(self.entities)
 	if not self.entities_backup then
 		self:load()
-		self.entities_backup = quickcopy(self.entities)
+		self.entities_backup = copy(self.entities)
 	else
 		-- 已有实体数据库备份时，直接拷贝即可。components 约定为只读数据，无需重复拷贝。
 		for k, v in pairs(self.entities_backup) do
-			self.entities[k] = quickcopy(v)
+			self.entities[k] = copy(v)
 		end
 	end
 end
@@ -207,7 +201,7 @@ function entity_db:register_t(name, base)
 	-- return nil
 	-- end
 
-	local t = base and quickcopy(self.entities[base]) or {}
+	local t = base and copy(self.entities[base]) or {}
 	t.template_name = name
 	self.entities[name] = t
 
@@ -250,19 +244,8 @@ function entity_db:clone_c(name)
 end
 
 function entity_db:add_comps(entity, ...)
-	for _, v in ipairs({...}) do
-		-- DEBUG USE
-		-- if entity[v] then
-		-- 	log.error("entity %s already has component %s", entity.template_name, v)
-		-- end
-
-		-- RELEASE VER
-		local cloner = self.components_cloner[v]
-		if cloner then
-			entity[v] = cloner(self.components[v])
-		else
-			entity[v] = copy(self.components[v])
-		end
+	for _, name in ipairs({...}) do
+		entity[name] = copy(self.components[name])
 	end
 end
 
@@ -280,7 +263,7 @@ function entity_db:create_entity(t)
 	-- 	return nil
 	-- end
 
-	local out = quickcopy(tpl)
+	local out = copy(tpl)
 
 	out.id = self.last_id
 	self.last_id = self.last_id + 1
@@ -319,7 +302,7 @@ function entity_db.assign_damage(damage_type, value, source_id, target_id)
 end
 
 function entity_db:clone_entity(e)
-	local out = quickcopy(e)
+	local out = copy(e)
 
 	out.id = self.last_id
 	self.last_id = self.last_id + 1

@@ -1,6 +1,7 @@
 -- chunkname: @./all/animation_db.lua
 local log = require("lib.klua.log"):new("animation_db")
 local ffi = require("ffi")
+local gc = require("gc")
 
 local FS = love.filesystem
 local ceil = math.ceil
@@ -334,6 +335,7 @@ end
 --- 释放某一局对局期间建立的 def.link 缓存。必须在 atlas 卸载之前调用，避免悬垂引用。
 --- exo def 由 EXO:unload 直接删除，故跳过。
 function animation_db:unlink()
+	gc.unpin(self.db)
 	for _, a in pairs(self.db) do
 		if not a.exo then
 			a.link = nil

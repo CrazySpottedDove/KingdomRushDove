@@ -15,6 +15,7 @@ local vec2_ct = ffi.typeof("vec2")
 --- @field x number
 --- @field y number
 ffi.metatype("vec2", {
+	__clone = true,
 	__index = {
 		len2 = function(self)
 			return self.x * self.x + self.y * self.y

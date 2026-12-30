@@ -16,6 +16,7 @@ local nav_path_ct = ffi.typeof("nav_path")
 --- @field ni integer = 1
 --- @field dir integer = 1
 ffi.metatype(nav_path_ct, {
+	__clone = true,
 	__index = {
 		clone = function(self)
 			return nav_path_ct(self.pi, self.spi, self.ni, self.dir)

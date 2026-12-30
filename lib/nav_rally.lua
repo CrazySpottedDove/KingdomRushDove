@@ -20,6 +20,7 @@ local nav_rally_ct = ffi.typeof("nav_rally")
 --- @field requires_node_nearby boolean = true
 --- @field new boolean = false
 ffi.metatype("nav_rally", {
+	__clone = true,
 	__index = {
 		clone = function(self)
 			return nav_rally_ct(self.pos, self.center, self.immune_to, self.requires_node_nearby, self.new)

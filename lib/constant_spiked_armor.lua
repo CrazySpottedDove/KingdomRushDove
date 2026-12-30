@@ -10,6 +10,7 @@ typedef struct {
 local constant_spiked_armor_ct = ffi.typeof("constant_spiked_armor")
 
 ffi.metatype(constant_spiked_armor_ct, {
+	__clone = true,
 	__index = {
 		clone = function(self)
 			return constant_spiked_armor_ct(self.value, self.damage_type)

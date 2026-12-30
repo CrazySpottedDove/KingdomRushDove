@@ -6,11 +6,13 @@ require("all.constants")
 
 local A = require("animation_db")
 local DI = require("difficulty")
+local gc = require("gc")
 local E = require("entity_db")
 local GR = require("grid_db")
 local GS = require("kr1.game_settings")
 local HEROES = require("heroes.registry")
 local GENS = require("generations.registry")
+local I = require("lib.klove.image_db")
 local P = require("path_db")
 local W = require("wave_db")
 local UP = require("kr1.upgrades")
@@ -232,6 +234,12 @@ function level:init_coroutined(store)
 	store.player_score = 0
 	store.game_outcome = nil
 	store.main_hero = nil
+
+	gc.pin(E.entities)
+	gc.pin(E.components)
+	gc.pin(EXO.exos)
+	gc.pin(A.db)
+	gc.pin(I.db_atlas)
 end
 
 function level:on_update(dt, ts, store)
