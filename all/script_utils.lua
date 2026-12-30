@@ -3739,6 +3739,7 @@ function SU.y_enemy_walk_step_default(store, this)
 	m.arrived = false
 
 	local dx, dy = m.dest.x - pos.x, m.dest.y - pos.y
+	local v_angle = math.atan2(dy, dx)
 	local an
 	local af = false
 	do
@@ -3758,7 +3759,7 @@ function SU.y_enemy_walk_step_default(store, this)
 					af = not af
 				end
 			else
-				local _angle = math.atan2(dy, dx) % 6.2831853071795862
+				local _angle = v_angle % 6.2831853071795862
 				local _coordinate_idx = 1
 				local _a1, _a2, _a3, _a4 = 45, 135, 225, 315
 				if _sprite.angles_custom and _sprite.angles_custom["walk"] then
@@ -3828,7 +3829,6 @@ function SU.y_enemy_walk_step_default(store, this)
 		m.speed.x, m.speed.y = 0, 0
 		m.arrived = true
 	else
-		local v_angle = math.atan2(dy, dx)
 		if this.heading then
 			this.heading.angle = v_angle
 		end

@@ -89,5 +89,10 @@ return {
 		date = "2026-12-30",
 		author = "CrazySpottedDove",
 		message = "perf: 发布包和插件包改用压缩文件系统"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "perf: 使用更多的原生table内存操作方法"
 	}
 }
