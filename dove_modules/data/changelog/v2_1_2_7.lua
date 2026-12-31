@@ -114,5 +114,10 @@ return {
 		date = "2026-12-31",
 		author = "CrazySpottedDove",
 		message = "feat: 支持在启动器中选择渲染后端"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "perf: 锁定手机端的逻辑帧率为30"
 	}
 }

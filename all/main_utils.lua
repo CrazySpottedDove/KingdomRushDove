@@ -39,6 +39,10 @@ function mu.parse_args(arg, params)
 		params.fps = argv("fps")
 	end
 
+	if has_arg("logic_hz") then
+		params.logic_hz = tonumber(argv("logic_hz"))
+	end
+
 	if has_arg("fullscreen") then
 		params.fullscreen = true
 	end
@@ -199,15 +203,16 @@ function mu.default_params(params, game_name, game_target, game_platform)
 	d("locale", "zh-Hans") -- 默认中文
 end
 
-function mu.apply_fps(fps)
+function mu.apply_fps(fps, logic_hz)
 	DRAW_FPS = tonumber(fps)
-	TICK_LENGTH = DRAW_FPS == 30 and 1 / 30 or 1 / 60
+	local default_hz = (IS_ANDROID or DRAW_FPS == 30) and 30 or 60
+	TICK_LENGTH = 1 / (logic_hz or default_hz)
 
 	love.system.setTargetFrameRate(DRAW_FPS)
 end
 
 function mu.apply_params(params, game_name, game_target, game_platform)
-	mu.apply_fps(params.fps)
+	mu.apply_fps(params.fps, params.logic_hz)
 	SOUND_POOL_SIZE_FACTOR = 1
 
 	-- 测试模式不重置窗口：conf.lua 已经把窗口建成不可见。

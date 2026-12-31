@@ -180,7 +180,7 @@ function game.check_clock(harness, args)
 	local d = g.store
 	local rewind = require("dove_modules.time_rewind")
 	assert(rewind.enabled and d.tick_ts == 0)
-	local hz = DRAW_FPS == 30 and 30 or 60
+	local hz = args.logic_hz or 1 / TICK_LENGTH
 	local seconds = args.seconds or 20
 	local trace = require("dove_modules.test.rewind_trace").start(g.simulation)
 	local samples = 0
