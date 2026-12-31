@@ -101,9 +101,7 @@ GITIGNORE_ALLOW=(
     "_assets/kr1-desktop/strings/zh-Hant.lua"
     "KingdomRushDove版启动器*"
 )
-MANUAL_EXCLUDES=(
-    "all/librender_sort.so"
-)
+MANUAL_EXCLUDES=()
 COMMIT_HASH="$(git rev-parse --verify --quiet "$PACKAGE_BRANCH")"
 if [ -z "$COMMIT_HASH" ]; then
     echo "ERROR: 本地没有 $PACKAGE_BRANCH 分支，无法写入 current_version_commit_hash.txt" >&2

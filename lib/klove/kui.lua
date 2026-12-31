@@ -47,6 +47,12 @@ function KMShaderDraw:shader_draw()
 	local ss = self._font_scale or self.class.font_scale or 1
 	local m = math.ceil((self.shader_margin or 0.2 * self.size.y) * ss)
 
+	local cache = self.canvas_cache
+	if cache and cache[self.text] then
+		G.draw(cache[self.text], -m / ss, -m / ss, 0, 1 / ss)
+		return
+	end
+
 	if not self.canvases then
 		self.canvases = {}
 
@@ -54,10 +60,8 @@ function KMShaderDraw:shader_draw()
 
 		self.canvases[1] = G.newCanvas(cw, ch)
 
-		if self.shaders then
-			for i = 1, #self.shaders do
-				self.canvases[i + 1] = G.newCanvas(cw, ch)
-			end
+		if self.shaders and #self.shaders > 0 then
+			self.canvases[2] = G.newCanvas(cw, ch)
 		end
 	end
 
@@ -98,8 +102,8 @@ function KMShaderDraw:shader_draw()
 
 			for i = 1, #self.shaders do
 				local sh = self.shaders and SH:get(self.shaders[i]) or nil
-				local in_ca = self.canvases[i]
-				local out_ca = self.canvases[i + 1]
+				local in_ca = self.canvases[1]
+				local out_ca = self.canvases[2]
 
 				G.push()
 				G.setScissor()
@@ -127,6 +131,7 @@ function KMShaderDraw:shader_draw()
 				end
 
 				G.draw(in_ca)
+				self.canvases[1], self.canvases[2] = out_ca, in_ca
 				G.setShader()
 				G.setCanvas()
 				G.pop()
@@ -139,7 +144,12 @@ function KMShaderDraw:shader_draw()
 		G.setColor_old(pr, pg, pb, pa)
 	end
 
-	G.draw(self.canvases[#self.canvases], -m / ss, -m / ss, 0, 1 / ss)
+	local canvas = self.canvases[1]
+	if cache then
+		cache[self.text] = canvas
+		self.canvases = nil
+	end
+	G.draw(canvas, -m / ss, -m / ss, 0, 1 / ss)
 end
 
 function KMShaderDraw:included(klass)
@@ -579,16 +589,7 @@ function KView:update(dt)
 end
 
 function KView:draw()
-	-- print(self, game and game.simulation and game.simulation.store and game.simulation.store.tick_ts)
-	local pr, pg, pb, pa = G.getColor()
-	local current_alpha = pa * self.alpha
-
-	G.setColor(1, 1, 1, current_alpha)
-	G.push()
-	-- 转移坐标系
-	G.scale(self.scale.x, self.scale.y)
-	G.rotate(-self.r)
-	G.translate(-self.anchor.x, -self.anchor.y)
+	G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 	if self.clip then
 		KF.begin_clip(self)
@@ -621,11 +622,13 @@ function KView:draw()
 	end
 
 	G.pop()
-	G.setColor(pr, pg, pb, pa)
 end
 
 function KView:_draw_self()
-	local pr, pg, pb, pa = G.getColor()
+	local pr, pg, pb, pa
+	if self.colors.background or self.colors.tint then
+		pr, pg, pb, pa = G.getColor()
+	end
 
 	if self.colors.background then
 		G.setColor(self.colors.background[1] / 255, self.colors.background[2] / 255, self.colors.background[3] / 255, self.colors.background[4] * pa / 255)
@@ -663,7 +666,9 @@ function KView:_draw_self()
 		G.draw(self.image, ss.quad, ss.trim[0] * ref_scale, ss.trim[1] * ref_scale, 0, ref_scale)
 	end
 
-	G.setColor(pr, pg, pb, pa)
+	if pa then
+		G.setColor(pr, pg, pb, pa)
+	end
 end
 
 function KView:_draw_children()
@@ -672,13 +677,17 @@ function KView:_draw_children()
 	for i = 1, #self.children do
 		local c = self.children[i]
 		if not c.hidden then
-			G.translate(c.pos.x - px, c.pos.y - py)
+			if c.pos.x ~= px or c.pos.y ~= py then
+				G.translate(c.pos.x - px, c.pos.y - py)
+			end
 			c:draw()
 			px, py = c.pos.x, c.pos.y
 		end
 	end
 
-	G.translate(-px, -py)
+	if px ~= 0 or py ~= 0 then
+		G.translate(-px, -py)
+	end
 end
 
 function KView:animation_frame(animation, time_offset, loop, fps)
@@ -999,15 +1008,7 @@ function KStaticView:draw()
 	-- 	return
 	-- end
 
-	local pr, pg, pb, pa = G.getColor()
-	local current_alpha = pa * self.alpha
-
-	G.setColor(1, 1, 1, current_alpha)
-	G.push()
-	-- 转移坐标系
-	G.scale(self.scale.x, self.scale.y)
-	G.rotate(-self.r)
-	G.translate(-self.anchor.x, -self.anchor.y)
+	G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 	if not self.canvas_cache_dirty then
 		G.draw(self.canvas_cache)
@@ -1060,7 +1061,6 @@ function KStaticView:draw()
 	end
 
 	G.pop()
-	G.setColor(pr, pg, pb, pa)
 end
 
 -- KVirtualView，只作为逻辑容器使用，不绘制自己，仅绘制孩子
@@ -1079,15 +1079,7 @@ function KVirtualStaticView:draw()
 	-- if self.hidden then
 	-- 	return
 	-- end
-	local pr, pg, pb, pa = G.getColor()
-	local current_alpha = pa * self.alpha
-
-	G.setColor(1, 1, 1, current_alpha)
-	G.push()
-	-- 转移坐标系
-	G.scale(self.scale.x, self.scale.y)
-	G.rotate(-self.r)
-	G.translate(-self.anchor.x, -self.anchor.y)
+	G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 	if not self.canvas_cache_dirty then
 		G.draw(self.canvas_cache)
@@ -1110,7 +1102,6 @@ function KVirtualStaticView:draw()
 	end
 
 	G.pop()
-	G.setColor(pr, pg, pb, pa)
 end
 
 KImageView = class("KImageView", KView)
@@ -1405,18 +1396,13 @@ end
 KWindow._update_core = KWindow.super.update
 
 function KWindow:update(dt)
-	local x, y = 0, 0
-	local button_1_down = false
-	local touches = love.touch.getTouches()
-
-	if touches and #touches > 0 then
-		x, y = love.touch.getPosition(touches[1])
-		x, y = x - self.origin.x, y - self.origin.y
-		button_1_down = true
-	else
-		x, y = self:get_mouse_position()
+	local x, y = love.touch.getFirstPosition()
+	local button_1_down = x ~= nil
+	if not button_1_down then
+		x, y = love.mouse.getPosition()
 		button_1_down = love.mouse.isDown(1)
 	end
+	x, y = x - self.origin.x, y - self.origin.y
 
 	local pmx, pmy = self._last_mouse_pos.x, self._last_mouse_pos.y
 

@@ -1,107 +1,11 @@
 local render = {}
 local perf = require("dove_modules.perf.perf")
-local A = require("animation_db")
 local I = require("lib.klove.image_db")
 local SH = require("klove.shader_db")
 local V = require("lib.klua.vector")
-local EXO = require("all.exoskeleton")
-local ffi = require("ffi")
+local RU = require("render_utils")
 
 require("all.constants")
-local table_clear = require("table.clear")
-
-ffi.cdef[[
-typedef struct {
-    float sort_y;
-    int z;
-    int draw_order;
-    int lua_index;
-} RenderFrameFFI;
-void ffi_sort(RenderFrameFFI* arr, RenderFrameFFI* tmp, int n);
-]]
-
-local lib_render_sort
-local libname
-
-if IS_ANDROID then
-	libname = "librender_sort_android.so"
-else
-	if jit and jit.os == "Windows" then
-		libname = "all/librender_sort.dll"
-	else
-		libname = "all/librender_sort.so"
-	end
-end
-
-local ok, lib = pcall(ffi.load, libname)
-
-if ok and lib then
-	lib_render_sort = lib
-else
-	local function cmp(a, b)
-		if a.z ~= b.z then
-			return a.z < b.z
-		end
-
-		if a.sort_y ~= b.sort_y then
-			return a.sort_y > b.sort_y
-		end
-
-		if a.draw_order ~= b.draw_order then
-			return a.draw_order < b.draw_order
-		end
-
-		return false
-	end
-
-	local function merge(arr, tmp, left, mid, right)
-		for i = left, right do
-			tmp[i] = arr[i]
-		end
-
-		local i, j, k = left, mid + 1, left
-
-		while i <= mid and j <= right do
-			if not cmp(tmp[j], tmp[i]) then
-				arr[k] = tmp[i]
-				i = i + 1
-			else
-				arr[k] = tmp[j]
-				j = j + 1
-			end
-
-			k = k + 1
-		end
-
-		while i <= mid do
-			arr[k] = tmp[i]
-			i = i + 1
-			k = k + 1
-		end
-
-		while j <= right do
-			arr[k] = tmp[j]
-			j = j + 1
-			k = k + 1
-		end
-	end
-
-	local function merge_sort(arr, tmp, left, right)
-		if left < right then
-			local mid = math.floor((left + right) / 2)
-
-			merge_sort(arr, tmp, left, mid)
-			merge_sort(arr, tmp, mid + 1, right)
-			merge(arr, tmp, left, mid, right)
-		end
-	end
-
-	lib_render_sort = {
-		ffi_sort = function(arr, tmp, n)
-			merge_sort(arr, tmp, 0, n - 1)
-		end
-	}
-end
 
 render.name = "render"
 local F = require("lib.klove.font_db")
@@ -115,11 +19,8 @@ function render:init(store)
 	store.render_frames_start_idx = 1
 	store.render_state = {
 		health_bars = {},
-		swapper = {},
 		cleanup_at = CLEANUP_INTERVAL,
-		capacity = 8192,
-		sorted = ffi.new("RenderFrameFFI[8192]"),
-		scratch = ffi.new("RenderFrameFFI[8192]")
+		refresh = true
 	}
 
 	self._hb_ss = I:s(HEALTH_BAR_FRAME_NAME)
@@ -139,6 +40,7 @@ function render:on_insert_unconditional(entity, store)
 			end
 		end
 
+		store.render_state.refresh = true
 		local render_frames = store.render_frames
 		local r = entity.render
 		local tracked = r._track_e_pos
@@ -146,8 +48,6 @@ function render:on_insert_unconditional(entity, store)
 		if tracked and DRAW_FPS > 60 then
 			draw_pos = {
 				source = tracked,
-				x = tracked.x,
-				y = tracked.y,
 				dx = 0,
 				dy = 0
 			}
@@ -159,7 +59,7 @@ function render:on_insert_unconditional(entity, store)
 				s._draw_pos = draw_pos
 			end
 
-			if s.shader then
+			if s.shader and not r._runtime_shaders then
 				s._shader = SH:get(s.shader)
 			end
 
@@ -203,6 +103,7 @@ end
 
 function render:on_remove_unconditional(entity, store)
 	if entity.render then
+		store.render_state.refresh = true
 		if entity.texts then
 			for i = 1, #entity.texts.list do
 				local t = entity.texts.list[i]
@@ -248,43 +149,6 @@ function render:on_render_update(dt, ts, store)
 
 	local state = store.render_state
 	if state.refresh then
-		state.refresh = false
-		local sprites = store.animation_sprites
-		for i = 1, store.animation_sprites_count do
-			local s = sprites[i]
-			if s.exo then
-				local frame = s.exo_frame
-				local prefixes = s.exo_hide_prefix
-				if frame and prefixes then
-					local exo = EXO:get_exo_by_frame(frame)
-					local buf = exo.floats
-					local hidden = s.exo_hidden or {}
-					s.exo_hidden = hidden
-					for k = 1, frame.count do
-						local o = frame.base + (k - 1) * 10
-						hidden[k] = false
-						if buf[o] == 1 then
-							local name = exo.parts[buf[o + 1]][1]
-							for p = 1, #prefixes do
-								if string.find(name, prefixes[p], 1, true) then
-									hidden[k] = true
-									break
-								end
-							end
-						end
-					end
-				else
-					s.exo_hidden = nil
-				end
-			elseif s.animated then
-				local a = s._animation
-				local link = a.link or A:build_link(a, s._link_name)
-				s.ss = link[s.frame_idx]
-			elseif not s.ss or s.ss.id ~= I.db_atlas[s.name] then
-				s.ss = I:s(s.name)
-			end
-		end
-
 		for _, e in pairs(state.health_bars) do
 			local hb = e.health_bar
 			local frames = hb.frames
@@ -319,61 +183,9 @@ function render:on_render_update(dt, ts, store)
 		end
 	end
 
-	if store.render_frames_count > state.capacity then
-		state.capacity = math.max(store.render_frames_count, state.capacity * 2)
-		state.sorted = ffi.new("RenderFrameFFI[" .. state.capacity .. "]")
-		state.scratch = ffi.new("RenderFrameFFI[" .. state.capacity .. "]")
-	end
-
-	local render_frames = store.render_frames
-	local render_frames_ffi = state.sorted
-	local new_frames = state.swapper
-	-- 必须保留该行！怀疑对象的写入更替引发了一些 GC 问题，导致性能暴跌。在清理后可以恢复正常
-	table_clear(new_frames)
-
-	local n = 0
-	local start_idx = 1
-
-	for i = 1, store.render_frames_count do
-		local s = render_frames[i]
-
-		if not s.marked_to_remove then
-			if s.hidden then
-				new_frames[start_idx] = s
-				start_idx = start_idx + 1
-			else
-				local pos = s._draw_pos
-				if pos then
-					pos.x = s.pos.x - pos.dx * store.render_lag
-					pos.y = s.pos.y - pos.dy * store.render_lag
-				else
-					pos = s.pos
-				end
-				local ffi_f = render_frames_ffi[n]
-				ffi_f.z = s.z
-				ffi_f.sort_y = s.sort_y or (s.sort_y_offset or 0) + pos.y
-				ffi_f.draw_order = s._draw_order
-				ffi_f.lua_index = i
-				n = n + 1
-			end
-		end
-	end
-
-	lib_render_sort.ffi_sort(render_frames_ffi, state.scratch, n)
-
-	local i = 0
-	while i < n do
-		local ffi_f = render_frames_ffi[i]
-		new_frames[i + start_idx] = render_frames[ffi_f.lua_index]
-		i = i + 1
-	end
-
-	store.render_frames = new_frames
-	state.swapper = render_frames
-	store.render_frames_count = n + start_idx - 1
-	store.render_frames_start_idx = start_idx
+	local n = RU.prepare_frames(store)
+	state.refresh = false
 	state.cleanup_at = store.render_frames_count + CLEANUP_INTERVAL
-
 	perf.set_frames(n)
 	perf.stop("render")
 end

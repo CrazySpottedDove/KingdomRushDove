@@ -86,7 +86,6 @@ MANUAL_EXCLUDES=(
     "run.bat"
     "launch.bat"
     "存档位置.lnk"
-    "all/librender_sort.dll"
 )
 COMMIT_HASH="$(git rev-parse --verify master)"
 stage_package "$DEST_DIR" "$COMMIT_HASH"

@@ -12,16 +12,19 @@ function Timer:update(dt)
 		return
 	end
 
-	local to_remove = {}
+	local to_remove = self.to_remove or {}
+	self.to_remove = nil
 
 	-- 快照所有 handle，避免回调中插入新 handle 导致 "invalid key to 'next'"
-	local handles = {}
+	local handles = self.handles or {}
+	self.handles = nil
 	for handle in pairs(self.functions) do
 		handles[#handles + 1] = handle
 	end
 
 	-- 每次更新时，遍历所有 active 的 handle，增加它们的时间，并调用它们的 during 函数
-	for _, handle in ipairs(handles) do
+	for i, handle in ipairs(handles) do
+		handles[i] = nil
 		handle.time = handle.time + dt
 
 		handle.during(dt, math.max(handle.limit - handle.time, 0))
@@ -44,7 +47,11 @@ function Timer:update(dt)
 
 	for i = 1, #to_remove do
 		self.functions[to_remove[i]] = nil
+		to_remove[i] = nil
 	end
+
+	self.handles = handles
+	self.to_remove = to_remove
 end
 
 --- 为指定时间段内的补间创建一个 handle

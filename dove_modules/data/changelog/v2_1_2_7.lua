@@ -99,5 +99,10 @@ return {
 		date = "2026-12-31",
 		author = "CrazySpottedDove",
 		message = "fix: 修正初步移植支线的一些未还原问题"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "perf: 插值帧计算操作移交引擎，并开放gui快速变换提交通道"
 	}
 }

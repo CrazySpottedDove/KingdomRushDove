@@ -222,9 +222,6 @@ mapfile -d '' dds_files < <(find "$DDS_ASSETS_DIR" -type f -name "*.dds" -print0
 dds_count=${#dds_files[@]}
 
 if [ "$rebuild_love" -eq 1 ]; then
-    # 生成 Android 专用渲染排序库，避免与 Linux 同名库混用
-    # bash makefiles/build_render_sort_android.sh
-
     pack_tmp_root=$(mktemp -d)
     trap 'rm -rf "$pack_tmp_root"' EXIT
     stage_dir="$pack_tmp_root/stage"
@@ -256,8 +253,6 @@ if [ "$rebuild_love" -eq 1 ]; then
         "launch.bat"
         "存档位置.lnk"
         "docs/*"
-        "all/librender_sort.so"
-        "all/librender_sort.dll"
         "Makefile"
         "makefiles/*"
         "scripts/*"

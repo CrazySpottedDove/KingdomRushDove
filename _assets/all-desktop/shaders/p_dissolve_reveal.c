@@ -26,16 +26,14 @@ extern number invert;         // 0 = revelar (noche), 1 = recortar (día): visib
 
 // Ruido determinístico (suma de senos): estable en precisión y replicable EXACTO
 // en Lua (scripts.nightfall_dissolve.front_noise). p ya viene escalado (bluv * noise_scale).
-float front_noise(vec2 p) {
+float apply_front_noise(vec2 p) {
     return clamp(0.5
         + 0.30 * sin(p.x * 2.1 + p.y * 1.3)
         + 0.20 * sin(p.x * 1.0 - p.y * 2.6 + 1.7), 0.0, 1.0);
 }
 
-vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
+vec4 apply_effect(vec4 tex, vec2 screen_coords)
 {
-    vec4 tex = Texel(texture, texture_coords) * color;
-
     // bg_rect sin setear (el update del driver lo carga 1-2 ticks despues del insert):
     // sin el, bluv/prog dan NaN y el resultado depende del GPU (en algunos dibuja la
     // noche completa un par de frames). No configurado = no revelado.
@@ -56,7 +54,7 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
     // progress along the reveal direction, remapped to 0..1 for any axis dir
     float prog = dot(bluv - vec2(0.5), normalize(dir)) + 0.5;
 
-    float n = front_noise(bluv * noise_scale);
+    float n = apply_front_noise(bluv * noise_scale);
 
     // remap so threshold=0 hides everything and threshold=1 shows everything,
     // independent of the noise offset
@@ -95,3 +93,10 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
 
     return vec4(prem / max(a, 1e-4), a);
 }
+
+#ifndef KRD_COMPOSE
+vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
+{
+    return apply_effect(Texel(texture, texture_coords) * color, screen_coords);
+}
+#endif

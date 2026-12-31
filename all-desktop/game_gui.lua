@@ -6893,7 +6893,7 @@ NotificationQueue = class("NotificationQueue", KView)
 function NotificationQueue:initialize(w, h)
 	NotificationQueue.super.initialize(self, V.v(w, h))
 
-	self.colors.background = {0, 0, 0, 0}
+	self.title_canvases = {}
 	self.space_y = 10
 end
 
@@ -6921,7 +6921,7 @@ function NotificationQueue:add(id, force)
 
 	U.mark_seen(game_gui.game.store, id)
 
-	local v_icon = NotificationIcon:new(n.icon, id, n.layout)
+	local v_icon = NotificationIcon:new(n.icon, id, n.layout, self.title_canvases)
 
 	v_icon.pos.y = #self.children * (v_icon.size.y + self.space_y)
 
@@ -6933,6 +6933,20 @@ function NotificationQueue:add(id, force)
 			signal.emit(unpack(s))
 		end
 	end
+end
+
+function NotificationQueue:_draw_children()
+	local _, bottom = G.inverseTransformPoint(0, G.getHeight())
+	local y = 0
+	for i = 1, #self.children do
+		local icon = self.children[i]
+		if not icon.hidden and icon.pos.y - icon.top_extent * icon.scale.y <= bottom then
+			G.translate(0, icon.pos.y - y)
+			icon:draw()
+			y = icon.pos.y
+		end
+	end
+	G.translate(0, -y)
 end
 
 function NotificationQueue:remove_icon(child)
@@ -6948,6 +6962,7 @@ function NotificationQueue:remove_icon(child)
 		end
 	end
 
+	timer:cancel(child.pulse)
 	self:remove_child(child)
 end
 
@@ -6965,7 +6980,7 @@ end
 
 NotificationIcon = class("NotificationIcon", KImageView)
 
-function NotificationIcon:initialize(image, notification_id, layout)
+function NotificationIcon:initialize(image, notification_id, layout, title_canvases)
 	NotificationIcon.super.initialize(self, image)
 
 	self.anchor = V.v(self.size.x * 0.5, self.size.y * 0.5)
@@ -7020,6 +7035,10 @@ function NotificationIcon:initialize(image, notification_id, layout)
 	title.fit_lines = 1
 	title.propagate_on_click = true
 
+	local style = title.font_size .. "/" .. title.size.x .. "/" .. title._font_scale
+	title_canvases[style] = title_canvases[style] or {}
+	title.canvas_cache = title_canvases[style]
+	self.top_extent = self.anchor.y - title.pos.y + title.size.y
 	self:add_child(title)
 	self:show()
 end
@@ -7027,11 +7046,13 @@ end
 function NotificationIcon:loop_tween()
 	local s = self.scale.x > 1 and 0.985 or 1.015
 
-	timer:tween(0.3, self.scale, {
+	self.pulse = timer:tween(0.3, self.scale, {
 		x = s,
 		y = s
 	}, "in-out-sine", function()
-		self:loop_tween()
+		if self.parent then
+			self:loop_tween()
+		end
 	end)
 end
 
