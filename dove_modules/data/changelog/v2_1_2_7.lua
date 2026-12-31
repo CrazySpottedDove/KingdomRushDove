@@ -94,5 +94,10 @@ return {
 		date = "2026-12-31",
 		author = "CrazySpottedDove",
 		message = "perf: 使用更多的原生table内存操作方法"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "fix: 修正初步移植支线的一些未还原问题"
 	}
 }

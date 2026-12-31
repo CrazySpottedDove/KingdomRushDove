@@ -53405,7 +53405,8 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing", this.pos)
 					if not targets[1].health.dead then
 						U.heal(targets[1], 180)
-						SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing_modifier", targets[1].pos)
+						local fx = SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing_modifier", targets[1].pos)
+						fx.render.sprites[1].offset = targets[1].unit.mod_offset
 					end
 				elseif action == "shadowOut" then
 					next_action = ts + 4
@@ -53496,7 +53497,8 @@ pirate_scenes.bosses = {
 		name = "FLYING_GHOST_SHIP",
 		enemy = "enemy_flying_ghost_ship",
 		path = 8,
-		head = v(40, 145)
+		head = v(40, 145),
+		death_head = v(0, 0)
 	},
 	[42] = {
 		name = "BLACKTHORNE",
@@ -53507,17 +53509,8 @@ pirate_scenes.bosses = {
 	}
 }
 
-function pirate_scenes.play(store, point, action)
+function pirate_scenes.play(store, action)
 	signal.emit("hide-gui")
-	local game = store.game_gui.game
-	local camera = game.camera
-	local previous = {camera.x, camera.y, camera.zoom}
-	local function pan(to)
-		U.y_ease_keys(store, {camera, camera, camera}, {"x", "y", "zoom"}, {camera.x, camera.y, camera.zoom}, to, 0.65, {"cubic-outin", "cubic-outin", "cubic-outin"}, function()
-			camera:clamp()
-			game:sync_visible_coords()
-		end)
-	end
 	local units, towers = {}, {}
 	for _, e in pairs(store.entities) do
 		if e.unit and e.health and not e.health.dead and (e.enemy or e.soldier) and not e.unit.ignore_stun then
@@ -53528,9 +53521,7 @@ function pirate_scenes.play(store, point, action)
 			towers[#towers + 1] = e
 		end
 	end
-	pan({point.x * game.game_scale, (game.ref_h - point.y) * game.game_scale, math.max(camera.min_zoom, 1.45)})
 	action()
-	pan(previous)
 	for _, e in ipairs(units) do
 		SU.stun_dec(e)
 	end
@@ -53544,10 +53535,7 @@ function pirate_scenes.say(store, point, name, phase, index)
 	shoutbox.show(store, {
 		text_key = string.format("ENEMY_%s_BOSSFIGHT_%s_TAUNT_%d", name, phase, index),
 		pos = point,
-		tail = "bottom-right",
-		duration = 2.5,
-		bg_color = {126, 44, 35, 255},
-		text_color = {255, 255, 255, 255}
+		duration = 2.5
 	})
 end
 
@@ -53584,10 +53572,10 @@ function pirate_scenes.animation_time(entity, animation)
 	return require("animation_db"):animation_duration(prefix and prefix .. "_" .. animation or animation) or 0
 end
 
-function pirate_scenes.arrive(store, entity, from, destination, seconds, height, track_head, animate)
+function pirate_scenes.arrive(store, entity, from, destination, seconds, height, animate)
 	local layers = {}
 	for i, sprite in ipairs(entity.render.sprites) do
-		if not sprite.is_shadow then
+		if not sprite.is_shadow and store.level_idx ~= 39 then
 			layers[i] = sprite.z
 			sprite.z = Z_OBJECTS_COVERS + 1
 		end
@@ -53600,13 +53588,6 @@ function pirate_scenes.arrive(store, entity, from, destination, seconds, height,
 		if animate then
 			animate(t)
 		end
-		local game = store.game_gui.game
-		local camera = game.camera
-		local point = pirate_scenes.head(entity, track_head)
-		camera.x = camera.x + 0.14 * (point.x * game.game_scale - camera.x)
-		camera.y = camera.y + 0.14 * ((game.ref_h - point.y) * game.game_scale - camera.y)
-		camera:clamp()
-		game:sync_visible_coords()
 		if t == 1 then
 			break
 		end
@@ -53774,7 +53755,8 @@ function scripts.mod_shark_lifesteal.insert(this, store)
 	local source = store.entities[this.modifier.source_id]
 	if source and not source.health.dead then
 		U.heal(source, this.heal)
-		SU.spawn_fx("fx_pirate_shark_heal", source.pos, store)
+		local fx = SU.spawn_fx("fx_pirate_shark_heal", source.pos, store)
+		fx.render.sprites[1].offset = source.unit.mod_offset
 	end
 	return false
 end
@@ -54103,7 +54085,7 @@ function scripts.enemy_pirate.corpse_recruiter(store, this)
 	local cast = pirate_play_cast(store, this, recruit.animation, recruit.cast_time, corpses[1])
 	for _, corpse in ipairs(corpses) do
 		corpse.reserved = false
-		if cast and not store.pirate_finale_complete and not corpse.pending_removal and store.tick_ts < corpse.expires then
+		if cast and not store.level.boss_defeated and not corpse.pending_removal and store.tick_ts < corpse.expires then
 			local raised = pirate_level_spawn(corpse.raise_template, corpse.pi, corpse.spi, corpse.ni)
 			raised.pos = V.vclone(corpse.pos)
 			raised.enemy.gold = 0
@@ -54559,7 +54541,8 @@ local function pirate_spawn_animation(this, store)
 		S:queue(p.spawn_sound)
 	end
 	U.bans_add(this.vis, untargetable)
-	pirate_play_full_animation(store, this, p.spawn_animation)
+	pirate_start_animation(this, p.spawn_animation, this.motion.dest.x < this.pos.x, store.tick_ts, false)
+	SU.y_enemy_animation_wait(this)
 	U.bans_remove(this.vis, untargetable)
 end
 
@@ -54628,6 +54611,10 @@ end
 
 function scripts.enemy_pirate.update(this, store)
 	pirate_fight(this, store)
+	if store.level.boss_defeated then
+		SU.y_enemy_death(store, this)
+		return
+	end
 	local p = this.pirate
 	if p.corpse then
 		local marker = SU.insert_sprite(store, "pirate_corpse_marker", this.pos)
@@ -54654,7 +54641,7 @@ function scripts.enemy_pirate.update(this, store)
 			})
 		end
 		U.y_wait_unconditional(store, p.spawn_delay)
-		if not store.pirate_finale_complete then
+		if not store.level.boss_defeated then
 			for _, name in ipairs(p.death_spawns) do
 				local child = pirate_spawn_on_path(this, name, 0)
 				child.pos:copy(this.pos)
@@ -54699,13 +54686,16 @@ function scripts.boss_pirate.update(this, store)
 		end
 	end
 	if this == store.pirate_final_boss then
+		store.level.boss_defeated = true
+		store.force_next_wave = true
+		LU.kill_all_enemies(store, true)
 		local cfg = pirate_scenes.bosses[store.level_idx]
 		this.health_bar.hidden = true
 		this.ui.can_click = false
 		if this.sound_events.death then
 			S:queue(this.sound_events.death, this.sound_events.death_args)
 		end
-		pirate_scenes.play(store, pirate_scenes.head(this, cfg.head), function()
+		pirate_scenes.play(store, function()
 			if p.death_cage then
 				pirate_drop_cage(this, p.death_cage)
 			end
@@ -54716,8 +54706,8 @@ function scripts.boss_pirate.update(this, store)
 			end
 			local span = pirate_scenes.animation_time(this, animation)
 			local loop = p.boss_death and p.boss_death.loop_animation
-			U.y_wait(store, math.min(span, 0.9))
-			pirate_scenes.dialogue(store, this, cfg.head, cfg.name, "END", function()
+			U.y_wait(store, span)
+			pirate_scenes.dialogue(store, this, cfg.death_head or cfg.head, cfg.name, "END", function()
 				if loop and U.animation_finished(this, 1) then
 					local taunt = p.boss_death.taunt_animation
 					pirate_start_animation(this, taunt or loop, nil, store.tick_ts, not taunt)
@@ -54725,8 +54715,7 @@ function scripts.boss_pirate.update(this, store)
 			end)
 		end)
 		this.health.death_finished_ts = store.tick_ts
-		store.pirate_finale_complete = true
-		LU.kill_all_enemies(store, true)
+		signal.emit("boss-killed", this)
 		simulation:queue_remove_entity(this)
 		return
 	end
@@ -54801,17 +54790,16 @@ scripts.blackthorne_prisoner_box = {}
 
 function scripts.blackthorne_prisoner_box.prisoner(this, store)
 	local idle = this.render.sprites[1].name
-	while not store.pirate_finale_complete do
+	while not store.level.boss_defeated do
 		U.animation_start(this, idle, nil, store.tick_ts, true)
 		U.y_wait(store, U.frandom(15, 20))
-		if store.pirate_finale_complete then
+		if store.level.boss_defeated then
 			break
 		end
 		U.animation_start(this, "taunt", nil, store.tick_ts, true)
 		shoutbox.show(store, {
 			text_key = this.taunt_key .. math.random(2),
 			pos = V.v(this.pos.x + this.taunt_offset.x, this.pos.y + this.taunt_offset.y),
-			tail = "bottom-right",
 			duration = 3.5
 		})
 		U.y_wait(store, 3.5)
@@ -54937,7 +54925,7 @@ function scripts.stage37_reinforcements.update(this, store)
 	local cfg = this.config
 	local house = store.pirate_houses[cfg.house]
 	local function finished()
-		return store.pirate_finale_complete or store.game_outcome
+		return store.level.boss_defeated or store.game_outcome
 	end
 	U.y_wait(store, cfg.delay, finished)
 	for index, group in ipairs(cfg.groups) do
@@ -55201,7 +55189,7 @@ local function pirate_fog_leave(this, target)
 end
 
 local function pirate_fog_raise_dead(store, target)
-	if store.pirate_finale_complete or target._pirate_fog_raised or not target.soldier or not target.health.dead then
+	if store.level.boss_defeated or target._pirate_fog_raised or not target.soldier or not target.health.dead then
 		return
 	end
 	local raise_window = 2
@@ -55228,7 +55216,7 @@ function scripts.pirates_fog.update(this, store)
 	local touched = {}
 	local sprite = this.render.sprites[1]
 	sprite.ts = start
-	while store.tick_ts - start < this.duration and not store.pirate_finale_complete do
+	while store.tick_ts - start < this.duration and not store.level.boss_defeated do
 		local elapsed = store.tick_ts - start
 		sprite.alpha = math.floor(255 * math.min(1, elapsed / this.fade_in, (this.duration - elapsed) / 0.3))
 		for id, e in pairs(touched) do
@@ -55570,7 +55558,7 @@ local function pirate_play_intro(store, actor, level)
 	if cfg.intro then
 		U.sprites_hide(actor, nil, nil, true)
 	end
-	pirate_scenes.play(store, pirate_scenes.head(actor, cfg.head), function()
+	pirate_scenes.play(store, function()
 		if cfg.intro then
 			U.sprites_show(actor, nil, nil, true)
 			local sound = level == 39 and "krv_monkey_boss_start_stage" or "krv_sfx_sharks_boss_appear"
@@ -55588,7 +55576,6 @@ local function pirate_finale(store, level, actor)
 	local actor_cfg = pirate_actors[level]
 	local path_start = P:get_start_node(cfg.path)
 	local destination = P:node_pos(cfg.path, 1, cfg.node or path_start)
-	local focus = actor and pirate_scenes.head(actor, actor_cfg.head) or v(destination.x, destination.y + 100)
 
 	S:stop_group("MUSIC")
 	S:queue("MusicBossFight_kr4_0" .. level)
@@ -55597,7 +55584,7 @@ local function pirate_finale(store, level, actor)
 	end
 	local boss, old_ignore_damage
 
-	pirate_scenes.play(store, focus, function()
+	pirate_scenes.play(store, function()
 		if actor and level ~= 38 then
 			pirate_actor_dialogue(store, actor, level, "PREFIGHT")
 			if actor_cfg.outro then
@@ -55635,7 +55622,7 @@ local function pirate_finale(store, level, actor)
 			local jump_animation = "jumpLoopUp"
 			local trail_ts = store.tick_ts
 			pirate_start_animation(boss, jump_animation, false, store.tick_ts, true)
-			pirate_scenes.arrive(store, boss, from, destination, 1.2, 65, cfg.head, function(t)
+			pirate_scenes.arrive(store, boss, from, destination, 1.2, 65, function(t)
 				if store.tick_ts >= trail_ts then
 					SU.insert_sprite(store, "fx_pirate_corsair_trail", boss.pos)
 					trail_ts = trail_ts + 0.1
@@ -55661,7 +55648,7 @@ local function pirate_finale(store, level, actor)
 			pirate_start_animation(boss, "idle", true, store.tick_ts, true, boss.pirate.captain_sprites)
 			S:queue("krv_sfx_monkeys_waterfall")
 			pirate_stage38_dry_river(store)
-			pirate_scenes.arrive(store, boss, from, destination, 1.2, 18, cfg.head)
+			pirate_scenes.arrive(store, boss, from, destination, 1.2, 18)
 		elseif level == 42 then
 			from = actor and V.vclone(actor.pos) or V.vclone(destination)
 			if actor then
@@ -55672,7 +55659,7 @@ local function pirate_finale(store, level, actor)
 			pirate_start_animation(boss, "flyInitDown", flip, store.tick_ts, false)
 			U.y_wait(store, pirate_scenes.animation_time(boss, "flyInitDown"))
 			pirate_start_animation(boss, "flyWalkDown", flip, store.tick_ts, true)
-			pirate_scenes.arrive(store, boss, from, destination, 2.2, 60, cfg.head)
+			pirate_scenes.arrive(store, boss, from, destination, 2.2, 60)
 			pirate_start_animation(boss, "flyEndDown", flip, store.tick_ts, false)
 			pirate_start_animation(boss, "idle", flip, store.tick_ts, true)
 		else
@@ -55725,7 +55712,7 @@ function scripts.pirates_stage_controller.corsair(this, store, wave, last_wave)
 		pirate_reinforcements(store, wave)
 	end
 	local volley = cannon_schedule[store.level_mode][wave]
-	if volley and not store.pirate_finale_complete and store.tick_ts - math.max(this.cannon_ts, store.pirate_ship.last_order_ts or 0) >= volley[1] then
+	if volley and store.tick_ts - math.max(this.cannon_ts, store.pirate_ship.last_order_ts or 0) >= volley[1] then
 		this.cannon_ts = store.tick_ts
 		local soldiers = U.find_soldiers_in_range(store.soldiers, v(512, 384), 0, 2000, 0, 0, kr4_valid_enemy_soldier_target)
 		if soldiers then
@@ -55752,6 +55739,9 @@ function scripts.pirates_stage_controller.macaque(this, store, wave, actor)
 				coroutine.yield()
 			end
 			U.y_wait_unconditional(store, 0.8)
+			if store.level.boss_defeated then
+				return
+			end
 			for i = 1, math.min(cannon_cfg.max_towers, #towers) do
 				local m = E:create_entity("boss_macaque_block_tower")
 				m.modifier.source_id = this.id
@@ -55819,6 +55809,14 @@ function scripts.pirates_stage_controller.blackthorne(this, store, wave, last_wa
 	end
 end
 
+function scripts.pirates_stage_controller.on_wave_end(self, store, wave)
+	if wave == 14 then
+		while LU.has_alive_enemies(store) do
+			coroutine.yield()
+		end
+	end
+end
+
 function scripts.pirates_stage_controller.update(this, store)
 	local level = this.level
 	local campaign = store.level_mode == GAME_MODE_CAMPAIGN
@@ -55836,13 +55834,13 @@ function scripts.pirates_stage_controller.update(this, store)
 
 	if level == 42 then
 		local mask = E:create_entity("decal")
-		mask.pos = v(732, 323.5)
+		mask.pos = v(734.5, 322.81)
 		local sprite = mask.render.sprites[1]
 		sprite.name = campaign and "kr4_p_stage_41_ship_mask_03" or "kr4_p_stage_41_ship_mask_03_iron_and_heroic"
 		sprite.animated = false
 		sprite.anchor = v(0.5, 0)
 		sprite.z = Z_OBJECTS
-		sprite.sort_y_offset = campaign and 145 or 140
+		sprite.sort_y_offset = campaign and -145 or -140
 		simulation:queue_insert_entity(mask)
 		if campaign then
 			store.pirate_tnt = {}
@@ -55898,9 +55896,13 @@ function scripts.pirates_stage_controller.update(this, store)
 	end
 
 	if campaign then
+		store.level.boss_defeated = false
+		if level >= 40 then
+			store.level.on_wave_end = scripts.pirates_stage_controller.on_wave_end
+		end
 		store.wave_spawn_thread = store.level.wave_thread
 	end
-	while true do
+	while not store.level.boss_defeated do
 		local wave = store.wave_group_number or 0
 		if level == 39 and wave > last_wave then
 			this.macaque_wave_ts = store.tick_ts
@@ -55921,9 +55923,6 @@ function scripts.pirates_stage_controller.update(this, store)
 			end
 			actor = nil
 		end
-		if campaign and level >= 41 and wave == 14 and store.next_wave_group_ready and not LU.has_alive_enemies(store) then
-			store.send_next_wave = true
-		end
 		if actor and wave > 0 and store.tick_ts >= next_taunt then
 			local cfg = pirate_actors[level]
 			pirate_scenes.say(store, pirate_scenes.head(actor, cfg.head), pirate_scenes.bosses[level].name, "BATTLE", math.random(5))
@@ -55933,7 +55932,7 @@ function scripts.pirates_stage_controller.update(this, store)
 			scripts.pirates_stage_controller.corsair(this, store, wave, last_wave)
 		elseif level == 39 then
 			scripts.pirates_stage_controller.macaque(this, store, wave, actor)
-		elseif level == 41 and this.fog_start and not store.pirate_finale_complete then
+		elseif level == 41 and this.fog_start then
 			scripts.pirates_stage_controller.ghost_ship(this, store)
 		elseif level == 42 and campaign then
 			scripts.pirates_stage_controller.blackthorne(this, store, wave, last_wave, actor)

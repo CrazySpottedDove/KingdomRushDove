@@ -1759,8 +1759,8 @@ return {
 	},
 	stage_kr4_022_thethingachievement_tentacles_loop = {
 		files = {"kr4_level21_thethingachievement_tentacles_loop.ogg"},
-		gain = 0.8,
-		loop = false,
+		gain = 0.4,
+		loop = true,
 		source_group = "SFX"
 	},
 	stage_kr4_022_thethingachievement_tentacles_loopend = {

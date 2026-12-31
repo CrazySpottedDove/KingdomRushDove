@@ -851,7 +851,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(977, 344),
+			pos = v(982.53, 343.03),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.216,
 			["render.sprites[1].name"] = "kr4_p_stage37_ship_pc",

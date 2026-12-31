@@ -214,6 +214,7 @@ return {
 			template = "decal",
 			pos = v(21, 402),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -82,
 			["render.sprites[1].name"] = "kr4_hh_mask_casas_medio_iz",
 			["render.sprites[1].animated"] = false
 		},
@@ -221,6 +222,7 @@ return {
 			template = "decal",
 			pos = v(100, 400),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -29,
 			["render.sprites[1].name"] = "kr4_hh_mask_statue",
 			["render.sprites[1].animated"] = false
 		},
@@ -228,6 +230,7 @@ return {
 			template = "decal",
 			pos = v(409, 387),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -30,
 			["render.sprites[1].name"] = "kr4_hh_mask_spawner_medio",
 			["render.sprites[1].animated"] = false
 		},
@@ -235,6 +238,7 @@ return {
 			template = "decal",
 			pos = v(614, 466),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -37,
 			["render.sprites[1].name"] = "kr4_hh_mask_genie",
 			["render.sprites[1].animated"] = false
 		},
@@ -242,6 +246,7 @@ return {
 			template = "decal",
 			pos = v(614, 466),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -37,
 			["render.sprites[1].name"] = "kr4_hh_mask_genie",
 			["render.sprites[1].animated"] = false
 		},
@@ -249,6 +254,7 @@ return {
 			template = "decal",
 			pos = v(872, 416),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -14,
 			["render.sprites[1].name"] = "kr4_hh_mask_boxes",
 			["render.sprites[1].animated"] = false
 		},
@@ -256,55 +262,61 @@ return {
 			template = "decal",
 			pos = v(987, 413),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -35,
 			["render.sprites[1].name"] = "kr4_hh_mask_casas_medio_der",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(158, 197),
+			pos = v(154.23, 194.88),
 			["render.sprites[1].z"] = Z_OBJECTS,
 			["render.sprites[1].name"] = "kr4_hh_mask_casas_abajo_iz",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(815, 198),
+			pos = v(819.2, 196.39),
 			["render.sprites[1].z"] = Z_OBJECTS,
 			["render.sprites[1].name"] = "kr4_hh_mask_casas_abajo_der",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(333, 145),
+			pos = v(331.22, 142.29),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -27,
 			["render.sprites[1].name"] = "kr4_hh_mask_casa_abajo_1",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(344, 18),
+			pos = v(342.34, 13.84),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -50,
 			["render.sprites[1].name"] = "kr4_hh_mask_casa_abajo_2",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(594, 184),
+			pos = v(595.18, 181.22),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -34,
 			["render.sprites[1].name"] = "kr4_hh_mask_casa_abajo_3",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(626, 89),
+			pos = v(627.55, 85.65),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -57,
 			["render.sprites[1].name"] = "kr4_hh_mask_casa_abajo_4",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(555, 5),
+			pos = v(555.74, 0.7),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -57,
 			["render.sprites[1].name"] = "kr4_hh_mask_casa_abajo_5",
 			["render.sprites[1].animated"] = false
 		},
@@ -312,20 +324,23 @@ return {
 			template = "decal",
 			pos = v(409, 387),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -36,
 			["render.sprites[1].name"] = "kr4_hh_mask_spawner_medio_mask",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(126, 641),
+			pos = v(121.11, 644.42),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -36,
 			["render.sprites[1].name"] = "kr4_hh_mask_spawner_medio_mask2",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(610, 676),
+			pos = v(610.86, 679.32),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y_offset"] = -40,
 			["render.sprites[1].name"] = "kr4_hh_mask_barrack",
 			["render.sprites[1].animated"] = false
 		},

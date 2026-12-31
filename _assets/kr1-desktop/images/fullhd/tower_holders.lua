@@ -1113,6 +1113,42 @@ return {
 		alias = {"terrains_holders_0045_over"},
 		ref_scale = 768 / 1080
 	},
+	["build_terrain_0046"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {386, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0046_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {578, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0046_over"},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0047"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {770, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {},
+		ref_scale = 768 / 1080
+	},
+	["build_terrain_0047_over"] = {
+		a_name = "tower_holders-kr4.dds",
+		a_size = {1152, 576},
+		f_quad = {962, 434, 188, 140},
+		size = {188, 140},
+		trim = {0, 0, 0, 0},
+		alias = {"terrains_holders_0047_over"},
+		ref_scale = 768 / 1080
+	},
 	kr4_terrain_ice_blocked_flag = {
 		a_name = "tower_holders-kr4.dds",
 		a_size = {1152, 576},

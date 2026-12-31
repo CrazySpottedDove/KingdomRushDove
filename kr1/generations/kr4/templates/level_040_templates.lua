@@ -13,7 +13,7 @@ for i = 1, 5 do
 	tt.render.sprites[i].name = "idle"
 	tt.render.sprites[i].animated = true
 	tt.render.sprites[i].anchor = v(0.5, 0.5)
-	tt.render.sprites[i].z = Z_OBJECTS + 2
+	tt.render.sprites[i].z = Z_OBJECTS
 	tt.render.sprites[i].draw_order = i
 end
 

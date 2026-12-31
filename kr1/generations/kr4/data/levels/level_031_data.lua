@@ -54,98 +54,98 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_cave",
-			pos = v(265, 287),
+			pos = v(265, 274),
 			["tower.default_rally_pos"] = v(249, 217),
 			["ui.nav_mesh_id"] = "1",
 			["tower.holder_id"] = "1"
 		},
 		{
 			template = "tower_holder_kr4_cave",
-			pos = v(387, 503),
+			pos = v(387, 490),
 			["tower.default_rally_pos"] = v(308, 440),
 			["ui.nav_mesh_id"] = "2",
 			["tower.holder_id"] = "2"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(372, 315),
+			pos = v(372, 302),
 			["tower.default_rally_pos"] = v(379, 414),
 			["ui.nav_mesh_id"] = "3",
 			["tower.holder_id"] = "3"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(411, 141),
+			pos = v(411, 128),
 			["tower.default_rally_pos"] = v(380, 214),
 			["ui.nav_mesh_id"] = "4",
 			["tower.holder_id"] = "4"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(451, 563),
+			pos = v(451, 550),
 			["tower.default_rally_pos"] = v(348, 595),
 			["ui.nav_mesh_id"] = "5",
 			["tower.holder_id"] = "5"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(521, 185),
+			pos = v(521, 172),
 			["tower.default_rally_pos"] = v(476, 247),
 			["ui.nav_mesh_id"] = "6",
 			["tower.holder_id"] = "6"
 		},
 		{
 			template = "tower_holder_kr4_cave",
-			pos = v(216, 401),
+			pos = v(216, 388),
 			["tower.default_rally_pos"] = v(218, 479),
 			["ui.nav_mesh_id"] = "7",
 			["tower.holder_id"] = "7"
 		},
 		{
 			template = "tower_holder_kr4_cave",
-			pos = v(160, 338),
+			pos = v(160, 325),
 			["tower.default_rally_pos"] = v(135, 266),
 			["ui.nav_mesh_id"] = "8",
 			["tower.holder_id"] = "8"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(661, 388),
+			pos = v(661, 375),
 			["tower.default_rally_pos"] = v(700, 469),
 			["ui.nav_mesh_id"] = "9",
 			["tower.holder_id"] = "9"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(565, 431),
+			pos = v(565, 418),
 			["tower.default_rally_pos"] = v(476, 457),
 			["ui.nav_mesh_id"] = "10",
 			["tower.holder_id"] = "10"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(629, 230),
+			pos = v(629, 217),
 			["tower.default_rally_pos"] = v(612, 300),
 			["ui.nav_mesh_id"] = "11",
 			["tower.holder_id"] = "11"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(778, 216),
+			pos = v(778, 203),
 			["tower.default_rally_pos"] = v(856, 170),
 			["ui.nav_mesh_id"] = "12",
 			["tower.holder_id"] = "12"
 		},
 		{
 			template = "tower_holder_kr4_dino",
-			pos = v(863, 376),
+			pos = v(863, 363),
 			["tower.default_rally_pos"] = v(865, 288),
 			["ui.nav_mesh_id"] = "13",
 			["tower.holder_id"] = "13"
 		},
 		{
 			template = "tower_holder_kr4_cave",
-			pos = v(197, 547),
+			pos = v(197, 534),
 			["tower.default_rally_pos"] = v(296, 528),
 			["ui.nav_mesh_id"] = "14",
 			["tower.holder_id"] = "14"

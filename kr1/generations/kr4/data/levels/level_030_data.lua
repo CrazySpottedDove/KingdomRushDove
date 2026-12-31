@@ -75,7 +75,26 @@ return {
 			["tower.holder_id"] = "5"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_cave",
+			pos = v(464, 229),
+			["tower.default_rally_pos"] = v(572, 233),
+			["ui.nav_mesh_id"] = "6",
+			["tower.holder_id"] = "6"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_cave",
+			pos = v(464, 229),
+			["tower.default_rally_pos"] = v(572, 233),
+			["ui.nav_mesh_id"] = "6",
+			["tower.holder_id"] = "6"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			["tower.terrain_style"] = TERRAIN_STYLE_KR4_CAVE,
+			["render.sprites[1].name"] = TERRAIN_STYLE_SPRITE_DICT[TERRAIN_STYLE_KR4_CAVE],
+			template = "tower_ignis_altar",
 			pos = v(464, 229),
 			["tower.default_rally_pos"] = v(572, 233),
 			["ui.nav_mesh_id"] = "6",

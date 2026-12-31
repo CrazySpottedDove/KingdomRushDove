@@ -212,7 +212,7 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_ice",
-			pos = v(220, 167),
+			pos = v(220, 162),
 			["tower.default_rally_pos"] = v(273, 158),
 			["ui.nav_mesh_id"] = "17",
 			["tower.holder_id"] = "17"

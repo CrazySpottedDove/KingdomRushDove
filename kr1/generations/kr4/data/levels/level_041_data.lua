@@ -109,7 +109,7 @@ return {
 			["tower.holder_id"] = "16"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
+			template = "tower_holder_kr4_pirates_dark",
 			pos = v(844, 491),
 			["tower.default_rally_pos"] = v(799, 557),
 			["ui.nav_mesh_id"] = "17",
@@ -123,7 +123,7 @@ return {
 			["tower.holder_id"] = "18"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
+			template = "tower_holder_kr4_pirates_dark",
 			pos = v(333, 425),
 			["tower.default_rally_pos"] = v(323, 506),
 			["ui.nav_mesh_id"] = "19",
@@ -137,7 +137,7 @@ return {
 			["tower.holder_id"] = "20"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
+			template = "tower_holder_kr4_pirates_dark",
 			pos = v(602, 199),
 			["tower.default_rally_pos"] = v(657, 265),
 			["ui.nav_mesh_id"] = "21",
@@ -151,14 +151,14 @@ return {
 			["tower.holder_id"] = "22"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
+			template = "tower_holder_kr4_pirates_dark",
 			pos = v(820, 337),
 			["tower.default_rally_pos"] = v(850, 410),
 			["ui.nav_mesh_id"] = "23",
 			["tower.holder_id"] = "23"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
+			template = "tower_holder_kr4_pirates_dark",
 			pos = v(751, 273),
 			["tower.default_rally_pos"] = v(744, 221),
 			["ui.nav_mesh_id"] = "24",
@@ -288,37 +288,33 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(512, 0),
-			["render.sprites[1].anchor.x"] = 0.5,
-			["render.sprites[1].anchor.y"] = 0,
+			pos = v(512, 384),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y"] = 0,
 			["render.sprites[1].name"] = "kr4_p_Stage_40_ship1",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(512, 1),
-			["render.sprites[1].anchor.x"] = 0.5,
-			["render.sprites[1].anchor.y"] = 0,
+			pos = v(512, 384),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y"] = 331,
 			["render.sprites[1].name"] = "kr4_p_Stage_40_ship2",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(512, 1),
-			["render.sprites[1].anchor.x"] = 0.5,
-			["render.sprites[1].anchor.y"] = 0,
+			pos = v(512, 384),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y"] = 561,
 			["render.sprites[1].name"] = "kr4_p_Stage_40_ship3",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(512, 1),
-			["render.sprites[1].anchor.x"] = 0.5,
-			["render.sprites[1].anchor.y"] = 0,
+			pos = v(512, 384),
 			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].sort_y"] = 80,
 			["render.sprites[1].name"] = "kr4_p_Stage_40_mask4",
 			["render.sprites[1].animated"] = false
 		},

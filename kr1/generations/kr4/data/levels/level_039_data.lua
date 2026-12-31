@@ -175,98 +175,98 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(173, 317),
+			pos = v(173, 304),
 			["tower.default_rally_pos"] = v(200, 400),
 			["ui.nav_mesh_id"] = "1",
 			["tower.holder_id"] = "1"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(556, 541),
+			pos = v(556, 528),
 			["tower.default_rally_pos"] = v(532, 491),
 			["ui.nav_mesh_id"] = "2",
 			["tower.holder_id"] = "2"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(647, 436),
+			pos = v(647, 423),
 			["tower.default_rally_pos"] = v(618, 486),
 			["ui.nav_mesh_id"] = "3",
 			["tower.holder_id"] = "3"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(382, 397),
+			pos = v(382, 384),
 			["tower.default_rally_pos"] = v(323, 453),
 			["ui.nav_mesh_id"] = "4",
 			["tower.holder_id"] = "4"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(531, 285),
+			pos = v(531, 272),
 			["tower.default_rally_pos"] = v(555, 224),
 			["ui.nav_mesh_id"] = "5",
 			["tower.holder_id"] = "5"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(444, 269),
+			pos = v(444, 256),
 			["tower.default_rally_pos"] = v(450, 207),
 			["ui.nav_mesh_id"] = "6",
 			["tower.holder_id"] = "6"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
-			pos = v(507, 420),
+			template = "tower_holder_kr4_pirates_grass",
+			pos = v(507, 407),
 			["tower.default_rally_pos"] = v(509, 344),
 			["ui.nav_mesh_id"] = "7",
 			["tower.holder_id"] = "7"
 		},
 		{
-			template = "tower_holder_kr4_pirates",
-			pos = v(290, 204),
+			template = "tower_holder_kr4_pirates_grass",
+			pos = v(290, 191),
 			["tower.default_rally_pos"] = v(243, 261),
 			["ui.nav_mesh_id"] = "8",
 			["tower.holder_id"] = "8"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(395, 525),
+			pos = v(395, 512),
 			["tower.default_rally_pos"] = v(400, 465),
 			["ui.nav_mesh_id"] = "9",
 			["tower.holder_id"] = "9"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(212, 461),
+			pos = v(212, 448),
 			["tower.default_rally_pos"] = v(221, 527),
 			["ui.nav_mesh_id"] = "10",
 			["tower.holder_id"] = "10"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(809, 329),
+			pos = v(809, 316),
 			["tower.default_rally_pos"] = v(845, 274),
 			["ui.nav_mesh_id"] = "11",
 			["tower.holder_id"] = "11"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(727, 315),
+			pos = v(727, 302),
 			["tower.default_rally_pos"] = v(727, 248),
 			["ui.nav_mesh_id"] = "12",
 			["tower.holder_id"] = "12"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(660, 173),
+			pos = v(660, 160),
 			["tower.default_rally_pos"] = v(654, 244),
 			["ui.nav_mesh_id"] = "13",
 			["tower.holder_id"] = "13"
 		},
 		{
 			template = "tower_holder_kr4_pirates",
-			pos = v(841, 203),
+			pos = v(841, 190),
 			["tower.default_rally_pos"] = v(840, 256),
 			["ui.nav_mesh_id"] = "14",
 			["tower.holder_id"] = "14"
@@ -367,28 +367,26 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(-170, 0),
-			["render.sprites[1].anchor.x"] = 0,
-			["render.sprites[1].anchor.y"] = 0,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			pos = v(512, 384),
+			["render.sprites[1].z"] = Z_OBJECTS_COVERS,
 			["render.sprites[1].name"] = "kr4_p_stage38_mask_1",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(832, 417),
+			pos = v(834.12, 417.02),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.3,
 			["render.sprites[1].z"] = Z_OBJECTS,
-			["render.sprites[1].sort_y_offset"] = 35,
+			["render.sprites[1].sort_y_offset"] = -35,
 			["render.sprites[1].name"] = "kr4_p_stage38_mask_2",
 			["render.sprites[1].animated"] = false
 		},
 		{
 			template = "decal",
-			pos = v(830, 495),
+			pos = v(834.12, 496.01),
 			["render.sprites[1].z"] = Z_OBJECTS,
-			["render.sprites[1].sort_y_offset"] = 35,
+			["render.sprites[1].sort_y_offset"] = -35,
 			["render.sprites[1].name"] = "kr4_p_stage38_mask_3",
 			["render.sprites[1].animated"] = false
 		},

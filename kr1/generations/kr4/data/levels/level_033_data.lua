@@ -21,70 +21,70 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(420, 322),
+			pos = v(420, 309),
 			["tower.default_rally_pos"] = v(415, 261),
 			["ui.nav_mesh_id"] = "1",
 			["tower.holder_id"] = "1"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(250, 350),
+			pos = v(250, 337),
 			["tower.default_rally_pos"] = v(271, 282),
 			["ui.nav_mesh_id"] = "2",
 			["tower.holder_id"] = "2"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(530, 211),
+			pos = v(530, 198),
 			["tower.default_rally_pos"] = v(549, 276),
 			["ui.nav_mesh_id"] = "3",
 			["tower.holder_id"] = "3"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(322, 222),
+			pos = v(322, 209),
 			["tower.default_rally_pos"] = v(322, 287),
 			["ui.nav_mesh_id"] = "4",
 			["tower.holder_id"] = "4"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(689, 426),
+			pos = v(689, 413),
 			["tower.default_rally_pos"] = v(656, 486),
 			["ui.nav_mesh_id"] = "5",
 			["tower.holder_id"] = "5"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(519, 403),
+			pos = v(519, 390),
 			["tower.default_rally_pos"] = v(499, 470),
 			["ui.nav_mesh_id"] = "6",
 			["tower.holder_id"] = "6"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(645, 305),
+			pos = v(645, 292),
 			["tower.default_rally_pos"] = v(661, 250),
 			["ui.nav_mesh_id"] = "7",
 			["tower.holder_id"] = "7"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(769, 218),
+			pos = v(769, 205),
 			["tower.default_rally_pos"] = v(848, 245),
 			["ui.nav_mesh_id"] = "8",
 			["tower.holder_id"] = "8"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(818, 336),
+			pos = v(818, 323),
 			["tower.default_rally_pos"] = v(756, 281),
 			["ui.nav_mesh_id"] = "9",
 			["tower.holder_id"] = "9"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(843, 501),
+			pos = v(843, 488),
 			["tower.default_rally_pos"] = v(850, 567),
 			["ui.nav_mesh_id"] = "10",
 			["tower.holder_id"] = "10"

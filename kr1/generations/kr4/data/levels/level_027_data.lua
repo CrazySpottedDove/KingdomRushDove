@@ -36,7 +36,24 @@ return {
 			["tower.holder_id"] = "2"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_wasteland",
+			pos = v(615, 457),
+			["tower.default_rally_pos"] = v(657, 542),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_wasteland",
+			pos = v(615, 457),
+			["tower.default_rally_pos"] = v(657, 542),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_archer_1",
 			pos = v(615, 457),
 			["tower.default_rally_pos"] = v(657, 542),
 			["ui.nav_mesh_id"] = "3",
@@ -254,7 +271,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(325, 321),
+			pos = v(323.13, 319.78),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
 			["render.sprites[1].name"] = "Stage_26_mask_1_1",
@@ -262,7 +279,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(400, 303),
+			pos = v(399.74, 301.07),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
 			["render.sprites[1].name"] = "Stage_26_mask_1",
@@ -270,7 +287,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(520, 233),
+			pos = v(521.36, 231.79),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
 			["render.sprites[1].name"] = "Stage_26_mask_2",

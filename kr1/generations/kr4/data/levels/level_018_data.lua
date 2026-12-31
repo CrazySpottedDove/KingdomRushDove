@@ -61,7 +61,24 @@ return {
 		},
 		{
 			pos = v(290, 458),
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_sapos",
+			["tower.default_rally_pos"] = v(350, 425),
+			["tower.holder_id"] = "5",
+			["ui.nav_mesh_id"] = "5"
+		},
+		{
+			pos = v(290, 458),
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_sapos",
+			["tower.default_rally_pos"] = v(350, 425),
+			["tower.holder_id"] = "5",
+			["ui.nav_mesh_id"] = "5"
+		},
+		{
+			pos = v(290, 458),
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_deep_devils",
 			["tower.default_rally_pos"] = v(350, 425),
 			["tower.holder_id"] = "5",
 			["ui.nav_mesh_id"] = "5"
@@ -391,35 +408,35 @@ return {
 			template = "decal"
 		},
 		{
-			pos = v(1004, 225),
+			pos = v(1009.02, 223.39),
 			["render.sprites[1].anchor"] = v(0.388, 0.084),
 			["render.sprites[1].name"] = "stage_kr4_018_Stage_17_mask_4",
 			["render.sprites[1].z"] = Z_OBJECTS,
 			template = "decal_static"
 		},
 		{
-			pos = v(1005, 513),
+			pos = v(1009.54, 514.16),
 			["render.sprites[1].anchor"] = v(0.368, 0.082),
 			["render.sprites[1].name"] = "stage_kr4_018_Stage_17_mask_3",
 			["render.sprites[1].z"] = Z_OBJECTS,
 			template = "decal_static"
 		},
 		{
-			pos = v(676, 685),
+			pos = v(676.49, 687.94),
 			["render.sprites[1].anchor"] = v(0.321, 0.084),
 			["render.sprites[1].name"] = "stage_kr4_018_Stage_17_mask_2",
 			["render.sprites[1].z"] = Z_OBJECTS,
 			template = "decal_static"
 		},
 		{
-			pos = v(235, 538),
+			pos = v(230.1, 539.97),
 			["render.sprites[1].anchor"] = v(0.42, 0.123),
 			["render.sprites[1].name"] = "stage_kr4_018_Stage_17_mask_1",
 			["render.sprites[1].z"] = Z_OBJECTS,
 			template = "decal_static"
 		},
 		{
-			pos = v(71, 411),
+			pos = v(64.47, 411.51),
 			["render.sprites[1].anchor"] = v(0.5, 0.2),
 			["render.sprites[1].name"] = "stage_kr4_018_Stage_17_mask_0",
 			["render.sprites[1].z"] = Z_OBJECTS,

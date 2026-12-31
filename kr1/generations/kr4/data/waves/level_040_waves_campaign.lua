@@ -1961,7 +1961,7 @@ return {
 			}}
 		},
 		{
-			interval = 400,
+			interval = 0,
 			waves = {{
 				delay = 1600,
 				path_index = 1,

@@ -31,12 +31,11 @@ tt.main_script.update = function(this, store)
 		U.y_animation_play_default(this, action, nil, store.tick_ts)
 	end
 	U.animation_start_default(this, "thingLoop", nil, store.tick_ts, true)
+	S:queue(prefix .. "tentacles_loop")
 	while not this.ui.clicked do
-		S:queue(prefix .. "tentacles_loop")
-		U.y_wait(store, 2, function()
-			return this.ui.clicked
-		end)
+		coroutine.yield()
 	end
+	S:stop(prefix .. "tentacles_loop")
 	this.ui.can_click = false
 	S:queue(prefix .. "tentacles_loopend")
 	U.y_animation_play_default(this, "thingDeath", nil, store.tick_ts)

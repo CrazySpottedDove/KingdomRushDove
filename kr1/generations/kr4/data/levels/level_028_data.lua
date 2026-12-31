@@ -120,13 +120,6 @@ return {
 			["tower.holder_id"] = "14"
 		},
 		{
-			template = "tower_holder_kr4_wasteland",
-			pos = v(137, 535),
-			["tower.default_rally_pos"] = v(149, 471),
-			["ui.nav_mesh_id"] = "15",
-			["tower.holder_id"] = "15"
-		},
-		{
 			["editor.r"] = 1.0921685650267206,
 			["editor.path_id"] = 1,
 			template = "editor_wave_flag",
@@ -221,7 +214,7 @@ return {
 		}
 	},
 	nav_mesh = {
-		{8, 15, nil, 13},
+		{8, nil, nil, 13},
 		{4, nil, 7, 10},
 		{6, 4, 10, 14},
 		{nil, nil, 2, 3},
@@ -234,8 +227,7 @@ return {
 		{12, 9, 13, nil},
 		{14, 9, 11, nil},
 		{11, 1, nil, nil},
-		{6, 3, 12, nil},
-		{8, nil, nil, 1}
+		{6, 3, 12, nil}
 	},
 	invalid_path_ranges = {},
 	level_mode_overrides = {nil, nil, {

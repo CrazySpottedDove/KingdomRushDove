@@ -17561,6 +17561,7 @@ tt.health.armor = 0.5
 tt.melee.attacks[1].damage_type = DAMAGE_TRUE
 
 tt = RT("enemy_kr4_screecher_bat", "enemy_screecher_bat")
+tt.health_bar.type = HEALTH_BAR_SIZE_SMALL
 tt.enemy.gold = 14
 tt.health.hp_max = 120
 tt.health_bar.offset.y = 80
@@ -19764,6 +19765,7 @@ tt.main_script.update = scripts.enemy_anurian.update
 tt.special = scripts.enemy_anurian.chaser
 
 tt = RT("enemy_warden", "enemy")
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 AC(tt, "melee")
 tt.enemy.gold = 55
 tt.enemy.lives_cost = 1
@@ -19825,6 +19827,7 @@ tt.render.sprites[2].z = Z_DECALS + 1
 tt.main_script.update = scripts.enemy_passive.update
 
 tt = RT("enemy_bullywags_golem", "enemy")
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 
 AC(tt, "melee")
 
@@ -19961,6 +19964,7 @@ tt.sources = {}
 tt.main_script.update = scripts.enemy_anurian.upgrade
 
 tt = RT("enemy_bullywags_erudite", "enemy")
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 AC(tt, "melee", "ranged")
 tt.enemy.gold = 60
 tt.enemy.melee_slot = v(20, 0)
@@ -20175,6 +20179,7 @@ tt.ranged.attacks[1].max_range_variance = 50
 tt.ranged.attacks[1].hold_advance = true
 
 tt = kr4_branch_enemy("djini", 1350, 22, 60, 2, 48, 0.315, 96, v(0, 25), v(0, 18), v(0, 50))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.health.magic_armor = 0.9
 tt.render.sprites[1].prefix = "kr4_hh_djini"
 tt.render.sprites[2].name = "kr4_hh_djini_shadow"
@@ -20533,12 +20538,16 @@ tt = RT("mod_shark_lifesteal_100", "mod_shark_lifesteal")
 tt.heal = 100
 
 tt = RT("enemy_bucaneer_projectile", "arrow")
+tt.bullet.rotation_speed = math.rad(300)
 tt.bullet.damage_min = 8
 tt.bullet.damage_max = 12
 tt.bullet.damage_type = DAMAGE_PHYSICAL
 tt.bullet.flight_time = fts(22)
 tt.bullet.mod = "mod_bucaneer_dot_ranged"
 tt.bullet.hit_fx = "fx_enemy_bucaneer_projectile_hit"
+tt.bullet.miss_fx = tt.bullet.hit_fx
+tt.bullet.miss_fx_water = tt.bullet.hit_fx
+tt.bullet.miss_decal = nil
 tt.render.sprites[1].prefix = "kr4_p_bucaneer_proy"
 tt.render.sprites[1].name = "travel"
 tt.render.sprites[1].animated = true
@@ -20678,6 +20687,7 @@ tt.pirate.bomb = {
 }
 
 tt = kr4_branch_enemy("boatswain", 2200, 18, 70, 2, 50, 0.31, 115, v(0, 23), v(0, 22), v(0, 42))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {}
 tt.render.sprites[1].prefix = "kr4_p_boatswain"
@@ -20823,6 +20833,7 @@ tt.pirate.spawn_delay = 0.133
 tt.pirate.spawn_sound = "prehistoric_dwarf_primordial_landing"
 
 tt = kr4_branch_enemy("apemate", 2000, 13, 125, 2, 55, 0.24, 121, v(-10, 18), v(-10, 18), v(10, 45))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.apemate
@@ -20858,6 +20869,7 @@ tt.pirate.buff = {
 }
 
 tt = kr4_branch_enemy("monkey_ball", 200, 45, 0, 1, 60, 0.2, 124, v(0, 23), v(0, 25), v(0, 42))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.render.sprites[2] = nil
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
@@ -21066,6 +21078,7 @@ tt.melee.attacks[1].hit_time = 0.3
 tt.melee.attacks[1].side_effect = scripts.shark_hit
 
 tt = kr4_branch_enemy("bullshark_dasher", 700, 24, 25, 1, 49, 0.384, 128, v(0, 17), v(0, 17), v(0, 37))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.bullshark_dasher
@@ -21095,6 +21108,7 @@ tt.pirate.buried = {
 }
 
 tt = kr4_branch_enemy("tigershark_rager", 550, 38, 50, 2, 40, 0.28, 126, v(0, 15), v(0, 16), v(0, 33))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.tigershark_rager
@@ -21120,6 +21134,7 @@ tt.pirate.rager = {
 }
 
 tt = kr4_branch_enemy("hammermage", 400, 18, 40, 2, 50, 0.348, 127, v(0, 17), v(0, 17), v(0, 35))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.hammermage
@@ -21176,6 +21191,7 @@ tt.pirate.tower_block = {
 }
 
 tt = kr4_branch_enemy("megalodon", 3500, 10, 250, 3, 100, 0.332, 129, v(0, 29), v(0, 29), v(0, 75))
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.main_script.update = scripts.enemy_pirate.spawn
 tt.pirate = {}
 tt.render.sprites[1].prefix = "kr4_p_megalodon"
@@ -21198,7 +21214,7 @@ tt.melee.attacks[1].hit_time = 0.4
 tt.melee.attacks[1].instakill = true
 tt.melee.attacks[1].type = "area"
 tt.melee.attacks[1].damage_type = DAMAGE_INSTAKILL
-tt.melee.attacks[1].damage_radius = 100
+tt.melee.attacks[1].damage_radius = math.huge
 tt.melee.attacks[1].count = 99
 tt.melee.attacks[1].vis_bans = bor(F_ENEMY, F_FLYING)
 tt.melee.attacks[1].fn_filter = scripts.enemy_pirate.blockers_only
@@ -21225,6 +21241,7 @@ tt.melee.attacks[1].hit_time = 0.2666
 tt.pirate.fog_speed = 80
 
 tt = kr4_branch_enemy("corpse_recruiter", 550, 35, 50, 1, 44, 0.221, 133, v(0, 16), v(0, 14), v(0, 35))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.corpse_recruiter
@@ -21274,6 +21291,7 @@ tt.vis.flags = bor(tt.vis.flags, F_FLYING)
 tt.vis.bans = bor(tt.vis.bans, F_BLOCK, F_THORN)
 
 tt = kr4_branch_enemy("hanged_captain", 1250, 15, 99, 2, 60, 0.235, 134, v(0, 20), v(0, 18), v(0, 50))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.hanged_captain
@@ -21305,6 +21323,7 @@ tt.pirate.fog_spawn = {
 }
 
 tt = kr4_branch_enemy("ghostly_barge", 600, 15, 60, 1, 92, 0.19, 130, v(0, 57), v(0, 60), v(0, 75))
+tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
 tt.main_script.update = scripts.enemy_pirate.update
 tt.pirate = {
 	skill = scripts.enemy_pirate.aura

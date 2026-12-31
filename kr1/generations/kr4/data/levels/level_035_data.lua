@@ -21,91 +21,91 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(350, 338),
+			pos = v(350, 325),
 			["tower.default_rally_pos"] = v(344, 284),
 			["ui.nav_mesh_id"] = "1",
 			["tower.holder_id"] = "1"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(218, 410),
+			pos = v(218, 397),
 			["tower.default_rally_pos"] = v(264, 346),
 			["ui.nav_mesh_id"] = "2",
 			["tower.holder_id"] = "2"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(621, 214),
+			pos = v(621, 201),
 			["tower.default_rally_pos"] = v(624, 160),
 			["ui.nav_mesh_id"] = "3",
 			["tower.holder_id"] = "3"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(501, 238),
+			pos = v(501, 225),
 			["tower.default_rally_pos"] = v(503, 176),
 			["ui.nav_mesh_id"] = "4",
 			["tower.holder_id"] = "4"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(751, 429),
+			pos = v(751, 416),
 			["tower.default_rally_pos"] = v(736, 373),
 			["ui.nav_mesh_id"] = "5",
 			["tower.holder_id"] = "5"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(275, 229),
+			pos = v(275, 216),
 			["tower.default_rally_pos"] = v(271, 169),
 			["ui.nav_mesh_id"] = "6",
 			["tower.holder_id"] = "6"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(697, 321),
+			pos = v(697, 308),
 			["tower.default_rally_pos"] = v(673, 262),
 			["ui.nav_mesh_id"] = "7",
 			["tower.holder_id"] = "7"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(785, 290),
+			pos = v(785, 277),
 			["tower.default_rally_pos"] = v(786, 230),
 			["ui.nav_mesh_id"] = "8",
 			["tower.holder_id"] = "8"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(393, 224),
+			pos = v(393, 211),
 			["tower.default_rally_pos"] = v(392, 162),
 			["ui.nav_mesh_id"] = "9",
 			["tower.holder_id"] = "9"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(826, 551),
+			pos = v(826, 538),
 			["tower.default_rally_pos"] = v(836, 615),
 			["ui.nav_mesh_id"] = "10",
 			["tower.holder_id"] = "10"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(281, 537),
+			pos = v(281, 524),
 			["tower.default_rally_pos"] = v(279, 605),
 			["ui.nav_mesh_id"] = "11",
 			["tower.holder_id"] = "11"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(291, 453),
+			pos = v(291, 440),
 			["tower.default_rally_pos"] = v(346, 408),
 			["ui.nav_mesh_id"] = "12",
 			["tower.holder_id"] = "12"
 		},
 		{
 			template = "tower_holder_kr4_sandstorm",
-			pos = v(723, 547),
+			pos = v(723, 534),
 			["tower.default_rally_pos"] = v(685, 599),
 			["ui.nav_mesh_id"] = "13",
 			["tower.holder_id"] = "13"
@@ -242,7 +242,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(19, 210),
+			pos = v(14.16, 207.33),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.07,
 			["render.sprites[1].z"] = Z_OBJECTS,
@@ -251,7 +251,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(985, 280),
+			pos = v(989.11, 276.9),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.2,
 			["render.sprites[1].z"] = Z_OBJECTS,

@@ -129,6 +129,7 @@ return {
 			"krv_sfx_sharks_hammerhead_tower_stun",
 			"krv_sharks_hammerhead_unit_stun",
 			"krv_sharks_megalodon_death",
+			"prehistoric_dwarf_primordial_landing",
 			"special_cannon_shot",
 			"special_cannon_shot_explotion"
 		}

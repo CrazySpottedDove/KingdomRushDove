@@ -66,23 +66,28 @@ tt.main_script.update = function(this, store)
 end
 
 tt = E:register_t("decal_kr4_026_pool", "decal_scripted")
-for i, cfg in ipairs({{0, 0, 1}, {34, 0, 0.7}, {22, 35, 0.8}}) do
+local pools = {{0.7, 1}, {0.5, 0.7}, {0.6, 0.8}}
+for i, cfg in ipairs(pools) do
 	local s = E:clone_c("sprite")
 	s.name = "dragon_king_boss_water_pool"
 	s.animated = false
 	s.z = Z_DECALS + 1
-	s.offset = V.v(cfg[1], cfg[2])
-	s.scale = V.v(cfg[3], cfg[3])
+	s.scale = V.v(cfg[1], cfg[1])
 	s.alpha = 0
 	tt.render.sprites[i] = s
 end
 tt.main_script.update = function(this, store)
 	local ts = store.tick_ts
 	local tick = ts
+	this.render.sprites[2].offset = V.v(math.random(2) == 1 and 34 or 18, 0)
+	this.render.sprites[3].offset = V.v(math.random(2) == 1 and 38 or 22, 35)
 	while store.tick_ts - ts < 8.4 do
 		for i, s in ipairs(this.render.sprites) do
 			local t = store.tick_ts - ts - (i - 1) * 0.2
-			s.alpha = 255 * math.max(0, math.min(1, t / 0.3, (8 - t) / 0.3))
+			local progress = math.max(0, math.min(1, t / 0.3))
+			local scale = pools[i][1] + (pools[i][2] - pools[i][1]) * progress
+			s.scale.x, s.scale.y = scale, scale
+			s.alpha = 255 * math.max(0, math.min(progress, (8 - t) / 0.3))
 		end
 		if store.tick_ts >= tick and tick < ts + 8 then
 			tick = tick + 0.2

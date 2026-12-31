@@ -107,7 +107,24 @@ return {
 			["tower.holder_id"] = "6"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_dino",
+			pos = v(430, 193),
+			["tower.default_rally_pos"] = v(408, 132),
+			["ui.nav_mesh_id"] = "7",
+			["tower.holder_id"] = "7"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_dino",
+			pos = v(430, 193),
+			["tower.default_rally_pos"] = v(408, 132),
+			["ui.nav_mesh_id"] = "7",
+			["tower.holder_id"] = "7"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_orc_warriors",
 			pos = v(430, 193),
 			["tower.default_rally_pos"] = v(408, 132),
 			["ui.nav_mesh_id"] = "7",
@@ -135,7 +152,24 @@ return {
 			["tower.holder_id"] = "10"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_dino",
+			pos = v(565, 474),
+			["tower.default_rally_pos"] = v(474, 530),
+			["ui.nav_mesh_id"] = "11",
+			["tower.holder_id"] = "11"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_dino",
+			pos = v(565, 474),
+			["tower.default_rally_pos"] = v(474, 530),
+			["ui.nav_mesh_id"] = "11",
+			["tower.holder_id"] = "11"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_orc_warriors",
 			pos = v(565, 474),
 			["tower.default_rally_pos"] = v(474, 530),
 			["ui.nav_mesh_id"] = "11",

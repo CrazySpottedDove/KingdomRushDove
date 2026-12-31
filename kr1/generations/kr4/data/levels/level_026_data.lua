@@ -35,7 +35,24 @@ return {
 			["tower.holder_id"] = "2"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_linirea",
+			pos = v(569, 477),
+			["tower.default_rally_pos"] = v(608, 562),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_linirea",
+			pos = v(569, 477),
+			["tower.default_rally_pos"] = v(608, 562),
+			["ui.nav_mesh_id"] = "3",
+			["tower.holder_id"] = "3"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_engineer_1",
 			pos = v(569, 477),
 			["tower.default_rally_pos"] = v(608, 562),
 			["ui.nav_mesh_id"] = "3",
@@ -84,7 +101,24 @@ return {
 			["tower.holder_id"] = "9"
 		},
 		{
+			editor_game_mode = GAME_MODE_CAMPAIGN,
 			template = "tower_holder_kr4_linirea",
+			pos = v(552, 277),
+			["tower.default_rally_pos"] = v(556, 213),
+			["ui.nav_mesh_id"] = "10",
+			["tower.holder_id"] = "10"
+		},
+		{
+			editor_game_mode = GAME_MODE_HEROIC,
+			template = "tower_holder_kr4_linirea",
+			pos = v(552, 277),
+			["tower.default_rally_pos"] = v(556, 213),
+			["ui.nav_mesh_id"] = "10",
+			["tower.holder_id"] = "10"
+		},
+		{
+			editor_game_mode = GAME_MODE_IRON,
+			template = "tower_engineer_1",
 			pos = v(552, 277),
 			["tower.default_rally_pos"] = v(556, 213),
 			["ui.nav_mesh_id"] = "10",
@@ -405,7 +439,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(173, 408),
+			pos = v(168.39, 408.88),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.1,
 			["render.sprites[1].z"] = Z_OBJECTS,
@@ -414,7 +448,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(165, 277),
+			pos = v(160.3, 274.87),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.1,
 			["render.sprites[1].z"] = Z_OBJECTS,
@@ -423,7 +457,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(239, 118),
+			pos = v(237.16, 114.98),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
 			["render.sprites[1].z"] = Z_OBJECTS,
@@ -432,7 +466,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(85, 459),
+			pos = v(79.64, 460.36),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
 			["render.sprites[1].z"] = Z_OBJECTS,
