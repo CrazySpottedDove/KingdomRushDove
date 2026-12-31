@@ -36,10 +36,14 @@ local frame_ids, revision
 local shader, shader_args
 local snapshot, states, capacity, current, visible_count
 
+function RU.new_command_buffer(capacity)
+	local data = love.data.newByteData(capacity * ffi.sizeof(Command))
+	return data, ffi.cast(ffi.typeof("$ *", Command), data:getFFIPointer())
+end
+
 function RU.init()
 	batch = G.newMultiSpriteBatch(CAPACITY, "stream")
-	buffer = love.data.newByteData(CAPACITY * ffi.sizeof(Command))
-	commands = ffi.cast(ffi.typeof("$ *", Command), buffer:getFFIPointer())
+	buffer, commands = RU.new_command_buffer(CAPACITY)
 	capacity, visible_count, current = 0, 0, nil
 	count = 0
 	frame_ids, revision = {}, I.frame_revision

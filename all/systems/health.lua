@@ -19,46 +19,26 @@ ffi.cdef[[
 typedef struct {
     float  x, y;
     float  vx, vy;
-    int    color_idx;
+    int    first_frame;
     float  font_scale;
     float  duration;
     float  ts;
-    int    alive;
-    int    digits_len;
     int    width;
 } Num;
 ]]
 
-local dnum_enabled = false
-local hnum_enabled = false
-
 local MAX_DNUMS = 300
-local dnum_pool = ffi.new("Num[?]", MAX_DNUMS)
-local dnum_digits = {}
-local dnum_write_cur = 0
-local dnum_on_applied_impl
-local num_draw_impl
-local dnum_atlas_quads
-local dnum_atlas_widths
-
-for i = 0, MAX_DNUMS - 1 do
-	dnum_pool[i].alive = 0
-	dnum_digits[i] = {}
-end
-
 local MAX_HNUMS = 100
-local hnum_pool = ffi.new("Num[?]", MAX_HNUMS)
-local hnum_digits = {}
-local hnum_write_cur = 0
-local hnum_on_applied_impl
 local HNUM_COLOR = 17
+local NUM_BATCH_CAP = 2048
+local num_pool = ffi.new("Num[?]", MAX_DNUMS + MAX_HNUMS)
+local num_text = {}
+local num_limit = 0
+local dnum_write_cur, hnum_write_cur
+local dnum_on_applied_impl
+local num_batch, num_buffer, num_commands, num_widths
+local last_tick, last_scale, last_x, last_y
 
-for i = 0, MAX_HNUMS - 1 do
-	hnum_pool[i].alive = 0
-	hnum_digits[i] = {}
-end
-
-local num_batch
 local num_palette = {
 	{0.00, 0.00, 0.00}, -- shadow
 	{1.00, 0.08, 0.08}, -- instakill/eat
@@ -78,9 +58,6 @@ local num_palette = {
 	{1.00, 0.88, 0.55}, -- default
 	{0.30, 1.00, 0.30} -- heal
 }
-
-local NUM_MAX_CHARS = 12
-local NUM_BATCH_CAP = (MAX_DNUMS + MAX_HNUMS) * NUM_MAX_CHARS * 2
 
 local function dnum_color_index(dtype)
 	if band(dtype, DAMAGE_INSTAKILL) ~= 0 or band(dtype, DAMAGE_EAT) ~= 0 then
@@ -129,9 +106,7 @@ local function dnum_display_params(damage, hp_max)
 	return font_scale * FONT_SCALE_FACTOR, duration, vy
 end
 
-local dnum_set_color = G.setColor
-
-local function dnum_build_atlas()
+local function num_build_atlas()
 	local font_size = 30
 	if IS_ANDROID then
 		font_size = math.ceil(font_size / love.window.getDPIScale())
@@ -151,7 +126,12 @@ local function dnum_build_atlas()
 	end
 
 	local canvas = G.newCanvas(atlas_w, h * color_count)
-	local quads = {}
+	num_batch = G.newSpriteBatch(canvas, NUM_BATCH_CAP, "stream")
+	num_buffer, num_commands = require("render_utils").new_command_buffer(NUM_BATCH_CAP)
+	for i = 0, NUM_BATCH_CAP - 1 do
+		local cmd = num_commands[i]
+		cmd.r, cmd.g, cmd.b = 1, 1, 1
+	end
 
 	G.push("all")
 	G.setCanvas(canvas)
@@ -161,13 +141,12 @@ local function dnum_build_atlas()
 		local p = num_palette[ci]
 		local y = (ci - 1) * h
 		local x = 0
-		dnum_set_color(p[1], p[2], p[3], 1)
-		quads[ci] = {}
+		G.setColor(p[1], p[2], p[3], 1)
 		for i = 0, 9 do
 			local c = tostring(i)
 			local w = widths[i]
 			G.print(c, x, y)
-			quads[ci][i] = G.newQuad(x, y, w, h, atlas_w, h * color_count)
+			num_batch:registerFrame(G.newQuad(x, y, w, h, atlas_w, h * color_count))
 			x = x + w
 		end
 	end
@@ -175,17 +154,32 @@ local function dnum_build_atlas()
 	G.setCanvas()
 	G.pop()
 
-	dnum_atlas_quads = quads
-	dnum_atlas_widths = widths
-	num_batch = G.newSpriteBatch(canvas, NUM_BATCH_CAP, "stream")
+	num_widths = widths
 end
 
-local function dnum_on_applied_disabled(store, d, target)
-	return
+local function num_disabled()
 end
 
-local function num_draw_disabled(g)
-	return
+local function num_spawn(slot, now, x, y, amount, color_idx, font_scale, duration, vy)
+	local n = num_pool[slot]
+	n.x = x + (love.math.random() - 0.5) * 20
+	n.y = REF_H - y - 20
+	n.vx = (love.math.random() - 0.5) * 8
+	n.vy = vy - love.math.random() * 8
+	n.first_frame = (color_idx - 1) * 10 + 1
+	n.font_scale = font_scale
+	n.duration = duration
+	n.ts = now
+
+	local txt = string.format("%.0f", math.ceil(amount))
+	local width = 0
+	for i = 1, #txt do
+		width = width + num_widths[string.byte(txt, i) - 48]
+	end
+	n.width = width
+	num_text[slot] = txt
+	num_limit = math.max(num_limit, slot + 1)
+	last_tick = nil
 end
 
 local function dnum_on_applied_enabled(store, d, target)
@@ -216,164 +210,7 @@ local function dnum_on_applied_enabled(store, d, target)
 	local slot = dnum_write_cur
 	dnum_write_cur = (dnum_write_cur + 1) % MAX_DNUMS
 
-	local n = dnum_pool[slot]
-	n.x = target.pos.x + (love.math.random() - 0.5) * 20
-	n.y = REF_H - world_y - 20
-	n.vx = (love.math.random() - 0.5) * 8
-	n.vy = vy - love.math.random() * 8
-	n.color_idx = color_idx
-	n.font_scale = font_scale
-	n.duration = duration
-	n.ts = store.tick_ts
-	n.alive = 1
-
-	local txt = string.format("%.0f", math.ceil(d.damage_applied))
-
-	local digits = dnum_digits[slot]
-	local len = #txt
-	local tw = 0
-	for i = 1, len do
-		local digit = string.byte(txt, i) - 48
-		digits[i] = digit
-
-		tw = tw + dnum_atlas_widths[digit]
-	end
-	n.digits_len = len
-	n.width = tw
-end
-
-local last_alpha = 1
-
-local function num_draw_enabled(g)
-	perf.start("number")
-	local now = g.store.tick_ts
-	local c = g.camera
-	local zoom = c.zoom
-	local gs = g.game_scale * zoom
-	local rox = -(c.x * zoom - g.screen_w * 0.5)
-	local roy = -(c.y * zoom - g.screen_h * 0.5)
-
-	if g.store.world_offset then
-		rox = rox + g.store.world_offset.x
-		roy = roy + g.store.world_offset.y
-	end
-
-	num_batch:clear()
-
-	if dnum_enabled then
-		for i = 0, MAX_DNUMS - 1 do
-			local n = dnum_pool[i]
-			if n.alive ~= 0 then
-				local t = now - n.ts
-				if t >= n.duration then
-					n.alive = 0
-				else
-					local remain = 1 - t / n.duration
-					local alpha = remain < 0.4 and (remain * 2.5) or 1
-
-					local wx = n.x + n.vx * t
-					local wy = n.y + n.vy * t + 12 * t * t
-					local sx = wx * gs + rox
-					local sy = wy * gs + roy
-					local fs = n.font_scale
-					if t < 0.12 then
-						fs = fs * (1.5 - t * 4.66)
-					end
-
-					local len = n.digits_len
-					local tw = n.width * fs
-					local sx_c = floor(sx - tw * 0.5)
-					local sy_f = floor(sy)
-					local cursor = sx_c
-					local digits = dnum_digits[i]
-					local shadow_quads = dnum_atlas_quads[1]
-					local color_quads = dnum_atlas_quads[n.color_idx]
-					if last_alpha ~= alpha then
-						num_batch:setColor(1, 1, 1, alpha)
-						last_alpha = alpha
-					end
-					for j = 1, len do
-						local digit = digits[j]
-						local cw = dnum_atlas_widths[digit]
-
-						num_batch:add(shadow_quads[digit], cursor + fs, sy_f + fs, 0, fs, fs)
-						num_batch:add(color_quads[digit], cursor, sy_f, 0, fs, fs)
-						cursor = cursor + cw * fs
-					end
-				end
-			end
-		end
-	end
-
-	if hnum_enabled then
-		for i = 0, MAX_HNUMS - 1 do
-			local n = hnum_pool[i]
-			if n.alive ~= 0 then
-				local t = now - n.ts
-				if t >= n.duration then
-					n.alive = 0
-				else
-					local remain = 1 - t / n.duration
-					local alpha = remain < 0.4 and (remain * 2.5) or 1
-
-					local wx = n.x + n.vx * t
-					local wy = n.y + n.vy * t + 12 * t * t
-					local sx = wx * gs + rox
-					local sy = wy * gs + roy
-					local fs = n.font_scale
-					if t < 0.12 then
-						fs = fs * (1.5 - t * 4.66)
-					end
-
-					local len = n.digits_len
-					local tw = n.width * fs
-					local sx_c = floor(sx - tw * 0.5)
-					local sy_f = floor(sy)
-					local cursor = sx_c
-					local digits = hnum_digits[i]
-					local shadow_quads = dnum_atlas_quads[1]
-					local color_quads = dnum_atlas_quads[n.color_idx]
-					if last_alpha ~= alpha then
-						num_batch:setColor(1, 1, 1, alpha)
-						last_alpha = alpha
-					end
-					for j = 1, len do
-						local digit = digits[j]
-						local cw = dnum_atlas_widths[digit]
-						num_batch:add(shadow_quads[digit], cursor + fs, sy_f + fs, 0, fs, fs)
-						num_batch:add(color_quads[digit], cursor, sy_f, 0, fs, fs)
-						cursor = cursor + cw * fs
-					end
-				end
-			end
-		end
-	end
-
-	dnum_set_color(1, 1, 1, 1)
-	G.draw(num_batch)
-	dnum_set_color(1, 1, 1, 1)
-	perf.stop("number")
-end
-
-dnum_on_applied_impl = dnum_on_applied_disabled
-
-local function dnum_init(store)
-	dnum_write_cur = 0
-	for i = 0, MAX_DNUMS - 1 do
-		dnum_pool[i].alive = 0
-	end
-	dnum_enabled = configer.ui_settings().damage_numbers_enabled ~= false
-	if dnum_enabled then
-		if not num_batch then
-			dnum_build_atlas()
-		end
-		dnum_on_applied_impl = dnum_on_applied_enabled
-	else
-		dnum_on_applied_impl = dnum_on_applied_disabled
-	end
-end
-
-local function hnum_on_applied_disabled(store, target, heal_amount)
+	num_spawn(slot, store.tick_ts, target.pos.x, world_y, d.damage_applied, color_idx, font_scale, duration, vy)
 end
 
 local function hnum_on_applied_enabled(store, target, heal_amount)
@@ -393,48 +230,101 @@ local function hnum_on_applied_enabled(store, target, heal_amount)
 	local slot = hnum_write_cur
 	hnum_write_cur = (hnum_write_cur + 1) % MAX_HNUMS
 
-	local n = hnum_pool[slot]
-	n.x = target.pos.x + (love.math.random() - 0.5) * 20
-	n.y = REF_H - world_y - 20
-	n.vx = (love.math.random() - 0.5) * 8
-	n.vy = vy - love.math.random() * 8
-	n.color_idx = HNUM_COLOR
-	n.font_scale = font_scale
-	n.duration = duration
-	n.ts = store.tick_ts
-	n.alive = 1
-
-	local txt = string.format("%.0f", math.ceil(heal_amount))
-	local digits = hnum_digits[slot]
-	local len = #txt
-	local tw = 0
-	for i = 1, len do
-		local digit = string.byte(txt, i) - 48
-		digits[i] = digit
-		tw = tw + dnum_atlas_widths[digit]
-	end
-	n.digits_len = len
-	n.width = tw
+	num_spawn(MAX_DNUMS + slot, store.tick_ts, target.pos.x, world_y, heal_amount, HNUM_COLOR, font_scale, duration, vy)
 end
 
-hnum_on_applied_impl = hnum_on_applied_disabled
-
-local function hnum_init(store)
-	hnum_write_cur = 0
-	for i = 0, MAX_HNUMS - 1 do
-		hnum_pool[i].alive = 0
-	end
-	hnum_enabled = configer.ui_settings().heal_numbers_enabled ~= false
-	if hnum_enabled then
-		if not num_batch then
-			dnum_build_atlas()
+local function num_rebuild(now, gs, rox, roy)
+	num_batch:clear()
+	local count, limit = 0, 0
+	for i = 0, num_limit - 1 do
+		local txt = num_text[i]
+		if txt then
+			local n = num_pool[i]
+			local t = now - n.ts
+			if t >= n.duration then
+				num_text[i] = nil
+			else
+				limit = i + 1
+				local remain = 1 - t / n.duration
+				local alpha = remain < 0.4 and remain * 2.5 or 1
+				local fs = n.font_scale
+				if t < 0.12 then
+					fs = fs * (1.5 - t * 4.66)
+				end
+				local x = floor((n.x + n.vx * t) * gs + rox - n.width * fs * 0.5)
+				local y = floor((n.y + n.vy * t + 12 * t * t) * gs + roy)
+				for j = 1, #txt do
+					local digit = string.byte(txt, j) - 48
+					local shadow = num_commands[count]
+					shadow.frame = digit + 1
+					shadow.x, shadow.y = x + fs, y + fs
+					shadow.sx, shadow.sy, shadow.a = fs, fs, alpha
+					local glyph = num_commands[count + 1]
+					glyph.frame = n.first_frame + digit
+					glyph.x, glyph.y = x, y
+					glyph.sx, glyph.sy, glyph.a = fs, fs, alpha
+					x = x + num_widths[digit] * fs
+					count = count + 2
+					if count == NUM_BATCH_CAP then
+						num_batch:addBuffer(num_buffer, count)
+						count = 0
+					end
+				end
+			end
 		end
-		hnum_on_applied_impl = hnum_on_applied_enabled
-	else
-		hnum_on_applied_impl = hnum_on_applied_disabled
 	end
-	U.hnum_on_applied_impl = function(target, heal_amount)
-		hnum_on_applied_impl(store, target, heal_amount)
+	if count > 0 then
+		num_batch:addBuffer(num_buffer, count)
+	end
+	num_limit = limit
+	last_tick, last_scale, last_x, last_y = now, gs, rox, roy
+end
+
+local function num_draw_enabled(g)
+	perf.start("number")
+	G.setColor(1, 1, 1, 1)
+	if num_limit > 0 then
+		local now = g.store.tick_ts
+		local c = g.camera
+		local zoom = c.zoom
+		local gs = g.game_scale * zoom
+		local rox = -(c.x * zoom - g.screen_w * 0.5)
+		local roy = -(c.y * zoom - g.screen_h * 0.5)
+		local offset = g.store.world_offset
+		if offset then
+			rox = rox + offset.x
+			roy = roy + offset.y
+		end
+		if now ~= last_tick or gs ~= last_scale or rox ~= last_x or roy ~= last_y then
+			num_rebuild(now, gs, rox, roy)
+		end
+		G.draw(num_batch)
+	end
+	perf.stop("number")
+end
+
+local function num_init(store)
+	local settings = configer.ui_settings()
+	local damage = settings.damage_numbers_enabled ~= false
+	local heal = settings.heal_numbers_enabled ~= false
+	dnum_write_cur, hnum_write_cur = 0, 0
+	table.clear(num_text)
+	num_limit, last_tick = 0, nil
+	dnum_on_applied_impl = damage and dnum_on_applied_enabled or num_disabled
+	if heal then
+		U.hnum_on_applied_impl = function(target, heal_amount)
+			hnum_on_applied_enabled(store, target, heal_amount)
+		end
+	else
+		U.hnum_on_applied_impl = num_disabled
+	end
+	if damage or heal then
+		if not num_batch then
+			num_build_atlas()
+		end
+		store.numbers_draw = num_draw_enabled
+	else
+		store.numbers_draw = num_disabled
 	end
 end
 
@@ -563,15 +453,8 @@ health.name = "health"
 function health:init(store)
 	store.damage_queue = {}
 	store.damage_queue_swapper = {}
-	dnum_init(store)
-	hnum_init(store)
+	num_init(store)
 	damage_trace_init(store)
-	if dnum_enabled or hnum_enabled then
-		num_draw_impl = num_draw_enabled
-	else
-		num_draw_impl = num_draw_disabled
-	end
-	store.numbers_draw = num_draw_impl
 end
 
 function health:on_insert_unconditional(entity, store)
