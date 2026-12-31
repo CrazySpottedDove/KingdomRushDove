@@ -401,6 +401,16 @@ local function load(arg)
 	end
 
 	loader:prepare()
+	local options = love.arg.options
+	if not main.params.test and not options.renderers.set and not options.excluderenderers.set then
+		local renderer = G.getRendererInfo() == "Vulkan" and "vulkan" or "opengl"
+		if main.params.renderer ~= renderer then
+			main.params.renderer = renderer
+			local settings = storage:load_settings()
+			settings.renderer = renderer
+			storage:save_settings(settings)
+		end
+	end
 	love.keyboard.setTextInput(false)
 
 	F:init("_assets/all-desktop/fonts")

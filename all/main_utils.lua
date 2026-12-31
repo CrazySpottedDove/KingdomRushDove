@@ -145,6 +145,30 @@ function mu.parse_args(arg, params)
 	end
 end
 
+function mu.get_display_modes()
+	local _, _, flags = love.window.getMode()
+	local modes = love.window.getFullscreenModes(flags.displayindex)
+	local rates = {}
+	local seen = {}
+
+	for _, mode in ipairs(modes) do
+		local fps = math.floor(mode.refreshrate + 0.5)
+
+		if fps > 0 and fps < math.huge and not seen[fps] then
+			seen[fps] = true
+			rates[#rates + 1] = fps
+		end
+	end
+
+	if #rates == 0 then
+		rates[1] = flags.refreshrate > 0 and math.floor(flags.refreshrate + 0.5) or 60
+	end
+
+	table.sort(rates)
+
+	return rates, modes
+end
+
 function mu.default_params(params, game_name, game_target, game_platform)
 	local function d(k, v, override)
 		if params[k] == nil or override then
@@ -155,7 +179,10 @@ function mu.default_params(params, game_name, game_target, game_platform)
 	d("width", 1024)
 	d("height", 768)
 	d("texture_size", "fullhd", true)
-	d("fps", 144)
+	if not params.fps then
+		local rates = mu.get_display_modes()
+		params.fps = rates[#rates]
+	end
 	d("msaa", 0)
 	d("vsync", false)
 	d("volume_music", 0.5)

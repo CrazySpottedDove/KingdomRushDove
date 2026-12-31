@@ -32,6 +32,13 @@ function love.conf(t)
 		end
 	end
 
+	if ok and settings.renderer == "opengl" then
+		t.graphics.renderers = {"opengl"}
+	else
+		t.graphics.renderers = {"vulkan", "opengl"}
+		t.graphics.vulkanfallback = not test
+	end
+
 	if jit.os == "Windows" and not test then
 		t.window = false
 	end

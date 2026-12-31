@@ -49,6 +49,7 @@ end
 
 local SETTINGS_PARAMS = {
 	"fps",
+	"renderer",
 	"fullscreen",
 	"height",
 	"volume_fx",
