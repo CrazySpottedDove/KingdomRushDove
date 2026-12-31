@@ -62,15 +62,7 @@ local M = {
 		G.translate(-px - self.padding.x, -py - self.padding.y)
 	end,
 	draw_without_clip_and_scroll = function(self)
-		local pr, pg, pb, pa = G.getColor()
-		local current_alpha = pa * self.alpha
-
-		G.setColor(1, 1, 1, current_alpha)
-		G.push()
-		-- 转移坐标系
-		G.scale(self.scale.x, self.scale.y)
-		G.rotate(-self.r)
-		G.translate(-self.anchor.x, -self.anchor.y)
+		G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 		self:_draw_self()
 		self:_draw_children()
@@ -87,19 +79,10 @@ local M = {
 		end
 
 		G.pop()
-		G.setColor(pr, pg, pb, pa)
 	end,
 	-- 叶子节点
 	draw_without_children = function(self)
-		local pr, pg, pb, pa = G.getColor()
-		local current_alpha = pa * self.alpha
-
-		G.setColor(1, 1, 1, current_alpha)
-		G.push()
-		-- 转移坐标系
-		G.scale(self.scale.x, self.scale.y)
-		G.rotate(-self.r)
-		G.translate(-self.anchor.x, -self.anchor.y)
+		G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 		if self.clip then
 			begin_clip(self)
@@ -123,19 +106,10 @@ local M = {
 		end
 
 		G.pop()
-		G.setColor(pr, pg, pb, pa)
 	end,
 	-- 无 clip 的叶子节点
 	draw_without_children_and_clip = function(self)
-		local pr, pg, pb, pa = G.getColor()
-		local current_alpha = pa * self.alpha
-
-		G.setColor(1, 1, 1, current_alpha)
-		G.push()
-		-- 转移坐标系
-		G.scale(self.scale.x, self.scale.y)
-		G.rotate(-self.r)
-		G.translate(-self.anchor.x, -self.anchor.y)
+		G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 		self:_draw_self()
 
@@ -151,26 +125,16 @@ local M = {
 		end
 
 		G.pop()
-		G.setColor(pr, pg, pb, pa)
 	end,
 	-- 没有孩子，自己也没有回绘制逻辑
 	draw_empty = function(self)
 	end,
 	-- 自己没有绘制逻辑，没有 focuse 逻辑，只是一个逻辑节点，用于管理孩子
 	draw_virtual = function(self)
-		local pr, pg, pb, pa = G.getColor()
-		local current_alpha = pa * self.alpha
-
-		G.setColor(1, 1, 1, current_alpha)
-		G.push()
-		-- 转移坐标系
-		G.scale(self.scale.x, self.scale.y)
-		G.rotate(-self.r)
-		G.translate(-self.anchor.x, -self.anchor.y)
+		G.pushView(self.scale.x, self.scale.y, -self.r, -self.anchor.x, -self.anchor.y, self.alpha)
 
 		self:_draw_children()
 		G.pop()
-		G.setColor(pr, pg, pb, pa)
 	end,
 	-- 确认该节点 scale, r, anchor, alpha 都是默认值，且没有 clip, 没有 children, 没有 focus 绘制逻辑，只进行透明的 draw 转发
 	draw_transparent = function(self)

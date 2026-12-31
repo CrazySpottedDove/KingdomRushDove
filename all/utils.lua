@@ -12,6 +12,7 @@ local E = require("entity_db")
 local V = require("lib.klua.vector")
 local P = require("path_db")
 local GR = require("grid_db")
+local SH = require("klove.shader_db")
 local GS = require("kr1.game_settings")
 local GENS = require("generations.registry")
 
@@ -3399,49 +3400,74 @@ function U.tower_block_dec(tower_entity)
 	end
 end
 
-function U.entity_insert_shader(entity, shader, shader_args, id)
-	if not entity.render._runtime_shaders then
-		entity.render._runtime_shaders = {}
-	end
-
-	local runtime_shaders = entity.render._runtime_shaders
-
-	runtime_shaders[id] = {shader, shader_args}
-
-	for i = 1, #entity.render.sprites do
-		local sprite = entity.render.sprites[i]
-
-		sprite._shader = shader
-		sprite.shader_args = shader_args
+local function remove_layer(layers, id)
+	for i = 1, #layers do
+		if layers[i].id == id then
+			table.remove(layers, i)
+			return true
+		end
 	end
 end
 
+local function apply_shaders(render)
+	local layers = render._runtime_shaders
+	local top = layers[#layers]
+	local shader, bindings
+	for _, sprite in ipairs(render.sprites) do
+		local base = layers.base[sprite]
+		if not top then
+			sprite._shader = base and base.shader
+			sprite.shader_args = base and base.args
+			sprite._shader_layers = nil
+		elseif base then
+			sprite._shader, sprite._shader_layers = SH:compose(layers, base)
+			sprite.shader_args = sprite._shader_layers and base.args or top.args
+		else
+			if not shader then
+				shader, bindings = SH:compose(layers)
+			end
+			sprite._shader, sprite._shader_layers = shader, bindings
+			sprite.shader_args = top.args
+		end
+	end
+	if not top then
+		render._runtime_shaders = nil
+	end
+end
+
+function U.entity_insert_shader(entity, shader, shader_args, id)
+	local render = entity.render
+	local layers = render._runtime_shaders
+	if not layers then
+		layers = {
+			base = {}
+		}
+		render._runtime_shaders = layers
+		for _, sprite in ipairs(render.sprites) do
+			local original = sprite._shader or sprite.shader and SH:get(sprite.shader)
+			if original then
+				layers.base[sprite] = {
+					shader = original,
+					args = sprite.shader_args
+				}
+			end
+		end
+	else
+		remove_layer(layers, id)
+	end
+	layers[#layers + 1] = {
+		id = id,
+		shader = shader,
+		args = shader_args
+	}
+	apply_shaders(render)
+end
+
 function U.entity_remove_shader(entity, id)
-	if not entity.render._runtime_shaders then
-		return
-	end
-
-	local runtime_shaders = entity.render._runtime_shaders
-
-	runtime_shaders[id] = nil
-
-	local last_key = nil
-
-	for k, v in pairs(runtime_shaders) do
-		last_key = k
-	end
-
-	local shader, shader_args = nil, nil
-
-	if last_key then
-		shader, shader_args = runtime_shaders[last_key][1], runtime_shaders[last_key][2]
-	end
-
-	for i = 1, #entity.render.sprites do
-		local sprite = entity.render.sprites[i]
-
-		sprite._shader = shader
-		sprite.shader_args = shader_args
+	local render = entity.render
+	local layers = render._runtime_shaders
+	if layers and remove_layer(layers, id) then
+		apply_shaders(render)
 	end
 end
 

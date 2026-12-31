@@ -184,8 +184,10 @@ function game.check_clock(harness, args)
 	local seconds = args.seconds or 20
 	local trace = require("dove_modules.test.rewind_trace").start(g.simulation)
 	local samples = 0
+	local RU = require("render_utils")
 	local function run(fps)
 		local current, previous = {}, {}
+		local current_y, previous_y = {}, {}
 		for i = 1, fps * seconds do
 			d.paused = false
 			if i == 5 * fps + 1 then
@@ -198,15 +200,20 @@ function game.check_clock(harness, args)
 				if ts ~= d.tick_ts then
 					for id, e in pairs(d.enemies) do
 						previous[id], current[id] = current[id], e.pos.x
+						previous_y[id], current_y[id] = current_y[id], e.pos.y
 					end
 				end
 				if d.render_lag > 0 and d.render_lag < 1 then
 					for id, e in pairs(d.enemies) do
 						local s = e.render.sprites[1]
 						local from, to = previous[id], current[id]
-						if from and from ~= to and s._draw_pos and not s.hidden then
+						if from and from ~= to and s._draw_pos and s._render_index then
 							local x = to + (from - to) * d.render_lag
-							assert(math.abs(s._draw_pos.x - x) < 1e-8 and s.pos.x == to and e.pos.x == to)
+							local y = current_y[id] + (previous_y[id] - current_y[id]) * d.render_lag
+							local draw_x, draw_y, rank = RU.get_draw_position(s)
+							assert(math.abs(draw_x - x) < 1e-8 and math.abs(draw_y - y) < 1e-8)
+							assert(rank >= 1 and rank <= d.render_frames_count)
+							assert(s.pos.x == to and e.pos.x == to and s.pos.y == current_y[id] and e.pos.y == current_y[id])
 							samples = samples + 1
 							break
 						end

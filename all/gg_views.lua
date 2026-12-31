@@ -518,11 +518,11 @@ function GGCachedTextLabel:_draw_self()
 	if self.text_shadow then
 		local tsc = self.colors._text_shadow
 		G.setColor(tsc[1], tsc[2], tsc[3], tsc[4] * pa)
-		G.printf(self.text, self.text_offset.x + self.text_shadow_offset.x, self.text_offset.y + self.text_shadow_offset.y + self._voff, self.text_size.x * font_scale, self.text_align, 0, 1 / font_scale)
+		G.drawLabel(self.text, self.text_offset.x + self.text_shadow_offset.x, self.text_offset.y + self.text_shadow_offset.y + self._voff, self.text_size.x * font_scale, self.text_align, 1 / font_scale)
 	end
 
 	G.setColor(self.colors._text[1], self.colors._text[2], self.colors._text[3], self.colors._text[4] * pa)
-	G.printf(self.text, self.text_offset.x, self.text_offset.y + self._voff, self.text_size.x * font_scale, self.text_align, 0, 1 / font_scale)
+	G.drawLabel(self.text, self.text_offset.x, self.text_offset.y + self._voff, self.text_size.x * font_scale, self.text_align, 1 / font_scale)
 	G.setColor(pr, pg, pb, pa)
 end
 

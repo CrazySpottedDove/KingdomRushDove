@@ -184,16 +184,8 @@ function BossHealthBar:_draw_self()
 
 	-- BOSS名称文字
 	G.setFont(self.font)
-	local nx, ny = healthbar_left_padding, text_up_padding
-	-- 阴影
-	G.setColor(0, 0, 0, 0.85 * alpha)
-	G.printf(self.boss_name, nx + 1, ny, healthbar_width, "left")
-	G.printf(self.boss_name, nx - 1, ny, healthbar_width, "left")
-	G.printf(self.boss_name, nx, ny + 1, healthbar_width, "left")
-	G.printf(self.boss_name, nx, ny - 1, healthbar_width, "left")
-	-- 主文字
 	G.setColor(1, 1, 1, alpha)
-	G.printf(self.boss_name, nx, ny, healthbar_width, "left")
+	G.drawLabel(self.boss_name, healthbar_left_padding, text_up_padding, healthbar_width, "left", 1, 1, 0.85 * alpha)
 
 	G.pop()
 end

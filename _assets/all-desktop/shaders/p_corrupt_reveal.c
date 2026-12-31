@@ -26,16 +26,14 @@ extern number invert;         // 0 = revelar (máscara nueva), 1 = recortar (má
 
 // Ruido determinístico (suma de senos), idéntico al de p_dissolve_reveal: estable
 // en precisión en cualquier GPU.
-float front_noise(vec2 p) {
+float apply_front_noise(vec2 p) {
     return clamp(0.5
         + 0.30 * sin(p.x * 2.1 + p.y * 1.3)
         + 0.20 * sin(p.x * 1.0 - p.y * 2.6 + 1.7), 0.0, 1.0);
 }
 
-vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
+vec4 apply_effect(vec4 tex, vec2 screen_coords)
 {
-    vec4 tex = Texel(texture, texture_coords) * color;
-
     // mask_rect sin setear (el update del decal lo carga 1-2 ticks despues del insert):
     // sin el, bluv/prog dan NaN y el resultado depende del GPU. No configurado = no revelado.
     if (mask_rect.z <= 0.0 || mask_rect.w <= 0.0) {
@@ -50,7 +48,7 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
     float prog = length((bluv - origin) * dist_scale);
 
     // ruido del frente (ondula el borde de avance)
-    float n = front_noise(bluv * noise_scale);
+    float n = apply_front_noise(bluv * noise_scale);
 
     // remap so threshold=0 hides everything and threshold=1 shows everything,
     // independent of the noise offset
@@ -67,7 +65,7 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
     // banda de niebla sobre el frente. La cobertura se modula con un segundo
     // muestreo de ruido desfasado con el avance -> jirones que se mueven con él.
     float band = 1.0 - smoothstep(0.0, edge_width, abs(prog - front));
-    band *= 0.45 + 0.55 * front_noise(bluv * noise_scale * 2.7
+    band *= 0.45 + 0.55 * apply_front_noise(bluv * noise_scale * 2.7
                                       + vec2(threshold * 5.0, -threshold * 3.0));
     band *= step(0.001, threshold) * step(threshold, 0.999);
     // sin niebla propia al recortar: el fondo y la máscara nueva ya la dibujan sobre
@@ -85,3 +83,10 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
 
     return vec4(prem / max(a, 1e-4), a);
 }
+
+#ifndef KRD_COMPOSE
+vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords)
+{
+    return apply_effect(Texel(texture, texture_coords) * color, screen_coords);
+}
+#endif

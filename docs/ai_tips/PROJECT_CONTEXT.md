@@ -50,11 +50,7 @@ KingdomRushDove/
 │   ├── utils.lua             # 通用工具（U）
 │   ├── script_utils.lua      # 脚本工具（SU）
 │   ├── level_utils.lua       # 关卡工具（LU）
-│   ├── i18n.lua              # 国际化
-│   ├── render_sort.c                # 渲染排序 C 源码（FFI 编译成平台 .so/.dll）
-│   ├── librender_sort.so            # Linux 渲染排序库
-│   ├── librender_sort_android.so    # Android 渲染排序库
-│   └── librender_sort.dll           # Windows 渲染排序库
+│   └── i18n.lua              # 国际化
 ├── all-desktop/              # 桌面端专用覆盖代码
 │   ├── game_gui.lua          # 桌面版游戏内 HUD
 │   ├── screen_map.lua        # 地图选关屏幕
@@ -158,7 +154,7 @@ love.run()
 | `store.entities_with_tween/timed/lights/ui` | 按组件类型的快速索引 |
 | `store.damage_queue` | 待结算伤害队列（通过 `queue_damage(store, d)` 写入） |
 | `store.animation_sprites` | `animation` 按逻辑步维护的实体精灵列表，独立于绘制顺序 |
-| `store.render_frames` | `render` 维护的绘制队列，从 `render_frames_start_idx` 起是有序可见帧。未注册 `render` 时为 nil |
+| `store.render_frames` | `render` 维护的精灵引用数组，包含隐藏帧。未注册 `render` 时为 nil |
 | `store.tick_ts` | 游戏累计时间（秒），暂停时不增长 |
 | `store.paused` / `store.step` | 暂停/单步模式 |
 | `store.speed_factor` | 游戏速度倍数 |
@@ -223,7 +219,7 @@ d.hooks           -- table of function(entity, damage, protection)，额外伤�
 
 `render:on_render_update` 为最新的逻辑步解析 `sprite.ss`、EXO 部件可见性和血条。插件若需要当前画面的帧数据，应将自己的 `on_render_update` 排在 `render` 之后。隐藏的血条保留在 `health_bar.frames`，显示时才加入绘制队列。
 
-每个显示帧按插值位置重新排序，依次比较 `z` 升序、`sort_y` 降序和 `_draw_order` 升序。
+`store.render_frames` 只保存精灵引用，数组下标与遮挡顺序无关。引擎按逻辑步接收可见精灵，显示帧复用状态并按插值位置重新排序，依次比较 `z` 升序、`sort_y` 降序和 `_draw_order` 升序。
 
 Z 层级常量：
 
@@ -232,8 +228,6 @@ Z_BACKGROUND=1000, Z_TOWER_BASES=1300, Z_DECALS=1400,
 Z_GUI_DECALS=2000, Z_OBJECTS=3000, Z_BULLET_PARTICLES=3200,
 Z_EFFECTS=3300, Z_BULLETS=3400, Z_SCREEN_FIXED=3900, Z_GUI=4000
 ```
-
-Windows/Linux/Android 分别使用 `librender_sort.dll`、`librender_sort.so`、`librender_sort_android.so`。
 
 ### sys.last_hook — 分类索引维护
 
@@ -331,7 +325,7 @@ Windows/Linux/Android 分别使用 `librender_sort.dll`、`librender_sort.so`、
 
 ## 六、渲染架构要点
 
-- **animation 和 render 系统**共享实体的精灵对象。动画列表和绘制队列只保存引用，插值位置写入 `_draw_pos`。
+- **animation 和 render 系统**共享实体的精灵对象。`_draw_pos` 记录跟踪对象和逻辑步位移。需要查询可见精灵时，在 `render` 更新后调用 `RU.get_draw_position(sprite)`，依次返回不含偏移量的插值逻辑坐标 x、y 和从 1 起算的绘制次序。
 - 绘制时坐标变换（摄像机）：`rox = -(camera.x * zoom - screen_w * 0.5)`，`gs = game_scale * zoom`。
 - Y 轴约定：世界坐标 Y 向上为正，屏幕绘制时做 `REF_H - world_y` 翻转。
 - `REF_W=1024, REF_H=768`，游戏参考分辨率。
