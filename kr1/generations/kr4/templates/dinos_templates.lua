@@ -18,7 +18,7 @@ tt = E:register_t("controller_kr4_dinos_ambience")
 E:add_comps(tt, "main_script")
 tt.main_script.update = function(this, store)
 	while true do
-		U.y_wait_unconditional(store, math.random(15, 25))
+		U.y_wait_unconditional(store, math.random(10, 15))
 		S:queue("ambiental_sound_prehistoric_birds_var" .. math.random(1, 4))
 	end
 end

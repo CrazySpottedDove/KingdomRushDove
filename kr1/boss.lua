@@ -5599,7 +5599,7 @@ tt.enemy.melee_slot = v(50, 0)
 tt.health.hp_max = 7000
 tt.health.ignore_delete_after = true
 tt.health_bar.offset = v(0, 120)
-tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.info.i18n_key = "ENEMY_BOSS_POLYX_ENCYC"
 tt.info.portrait = "kr4_info_portraits_enemies_0068"
 tt.main_script.insert = scripts.enemy_basic.insert
@@ -5647,7 +5647,7 @@ tt = RT("enemy_boss_great_t", "boss")
 tt.health.dead_lifetime = 11
 AC(tt, "melee")
 tt.enemy.gold = 0
-tt.enemy.lives_cost = 999
+tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(50, 0)
 tt.health.hp_max = 8000
 tt.health.magic_armor = 0.6
@@ -5686,13 +5686,13 @@ tt.melee.attacks[1].sound_hit = "kr4_enemies_boss_great_t_hit_melee"
 for i, name in ipairs({"enemy_lord_of_afterlife", "enemy_lord_of_afterlife_2"}) do
 	tt = RT(name, "boss")
 	tt.enemy.gold = 0
-	tt.enemy.lives_cost = 999
+	tt.enemy.lives_cost = 20
 	tt.health.hp_max = 3000
 	tt.health.armor = i == 1 and 1 or 0
 	tt.health.magic_armor = i == 2 and 1 or 0
 	tt.health.immune_to = i == 1 and DAMAGE_PHYSICAL_GROUP or DAMAGE_MAGICAL_GROUP
 	tt.health_bar.offset = v(0, 60)
-	tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+	tt.health_bar.type = HEALTH_BAR_SIZE_SMALL
 	tt.info.i18n_key = "ENEMY_LORD_OF_AFTERLIFE"
 	tt.info.portrait = i == 1 and "kr4_info_portraits_enemies_0085" or "kr4_info_portraits_enemies_0086"
 	tt.main_script.insert = scripts.enemy_basic.insert
@@ -5722,7 +5722,7 @@ end
 
 tt = RT("enemy_dragon_king", "boss")
 tt.enemy.gold = 0
-tt.enemy.lives_cost = 999
+tt.enemy.lives_cost = 20
 tt.health.hp_max = 8000
 tt.health.ignore_delete_after = true
 tt.health_bar.offset = v(0, 145)
@@ -5761,7 +5761,7 @@ tt.enemy.melee_slot = v(20, 0)
 tt.health.hp_max = 4000
 tt.health.ignore_delete_after = true
 tt.health_bar.offset = v(0, 105)
-tt.health_bar.type = HEALTH_BAR_SIZE_MEDIUM
+tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.info.portrait = "kr4_info_portraits_enemies_0074"
 tt.main_script.insert = scripts.enemy_basic.insert
 tt.main_script.update = scripts.enemy_winter_queen.update
@@ -6166,7 +6166,7 @@ tt.melee.attacks[1].damage_max = 1500
 tt.melee.attacks[1].hit_time = 0.266
 tt.melee.attacks[1].damage_type = DAMAGE_TRUE
 tt.melee.attacks[1].type = "area"
-tt.melee.attacks[1].damage_radius = 50
+tt.melee.attacks[1].damage_radius = math.huge
 tt.melee.attacks[1].count = 99
 tt.melee.attacks[1].fn_filter = scripts.enemy_pirate.blockers_only
 tt.melee.attacks[1].mod = "mod_shark_lifesteal_75"
@@ -6201,7 +6201,7 @@ tt.unit.hit_offset = v(0, 80)
 tt.unit.mod_offset = v(0, 90)
 tt.unit.head_offset = v(0, 140)
 tt.ui.click_rect = r(-87, 0, 175, 175)
-tt.enemy.lives_cost = 999
+tt.enemy.lives_cost = 20
 tt.health.dead_lifetime = 14
 tt.health_bar.type = HEALTH_BAR_SIZE_LARGE
 tt.main_script.insert = scripts.enemy_basic.insert
