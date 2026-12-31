@@ -5,7 +5,10 @@
 ```bash
 love . -test                 # 从 stdin 读 JSONL 命令
 love . -test script.jsonl    # 从脚本文件读命令
+love . -test -fps 120 -logic-hz 30  # 在桌面模拟 120 FPS 显示、30 Hz 逻辑
 ```
+
+`-logic-hz` 只覆盖本次运行的逻辑频率，不写入设置。验证平台默认值时省略它，用 `check_clock` 的 `logic_hz` 指定期望值。
 
 `-test` 同时开启：
 
@@ -49,8 +52,8 @@ WSLg/D3D12 下 `canvas:newImageData()` 可能卡死；`scripts/test/autoplay.sh`
 |---|---|---|
 | `ping` | | 连通性检查 |
 | `status` / `snapshot` | | 当前场景、game.store、autoplay、log_errors 快照 |
-| `tick` | `n` | 推进 n 个逻辑步，30 FPS 时每步 1/30 秒，其余档位每步 1/60 秒 |
-| `check_clock` | `seconds`, `draw` | 开启时间回溯，进入 kr1 第一关后立即运行。对照设置帧率、普通回溯、移除 `render` 系统的回溯和逻辑频率下的逐步状态，检查高刷移动插值。默认 20 秒，`draw=true` 时每秒绘制一次 |
+| `tick` | `n` | 推进 n 次更新，每次传入一个逻辑步长。Android 默认 30 Hz。桌面在 30 FPS 档为 30 Hz，其他档位为 60 Hz |
+| `check_clock` | `seconds`, `draw`, `logic_hz` | 开启时间回溯，进入 kr1 第一关后立即运行。对照设置帧率、普通回溯、移除 `render` 系统的回溯和逻辑频率下的逐步状态，检查高刷移动插值。默认 20 秒，`draw=true` 时每秒绘制一次 |
 | `run_until` | `condition`, 条件参数, `max_ticks`, `max_sim_seconds`, `load_timeout_ms`, `timeout_ms` | 推进到条件满足或超时 |
 | `set_render` | `enabled` | 是否调用 director:draw |
 | `wait` | `ms`, `pump` | 真实等待（可选同时推进） |

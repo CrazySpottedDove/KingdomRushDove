@@ -179,7 +179,7 @@ simulation:do_tick(dt)
      → tween → particle_system → animation → render（标记待刷新、按需清理）→ timed
 ```
 
-30 FPS 档每游戏秒推进 30 步，其他档推进 60 步。倍速改变每帧累积的游戏时间，自适应降帧仅调整显示频率。
+Android 默认每游戏秒推进 30 步。桌面在 30 FPS 档每游戏秒推进 30 步，其他档推进 60 步。倍速改变每帧累积的游戏时间，自适应降帧不改变逻辑步长。
 每个显示帧可以推进零步或多步，再调用一次 `simulation:render_update(dt)`，用于插值、排序和插件的 `on_render_update`。
 插件中需要在回溯重演时执行的逻辑应使用 `on_update` 或 `on_tick_end`。脚本读取 `entity.pos` 和 `sprite.pos` 始终得到逻辑位置。
 
