@@ -1,5 +1,4 @@
 return {
-	fps = 144,
 	fullscreen = true,
 	height = 768,
 	highdpi = false,
@@ -7,6 +6,7 @@ return {
 	locale = "zh-Hans",
 	msaa = 0,
 	pause_on_switch = false,
+	renderer = "vulkan",
 	volume_fx = 1,
 	volume_music = 1,
 	vsync = false,

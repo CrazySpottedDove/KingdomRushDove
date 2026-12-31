@@ -109,5 +109,10 @@ return {
 		date = "2026-12-31",
 		author = "CrazySpottedDove",
 		message = "perf: 利用共享缓冲区和渲染提交合批，以及对渲染/逻辑帧区分，优化伤害数字的渲染性能"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "feat: 支持在启动器中选择渲染后端"
 	}
 }

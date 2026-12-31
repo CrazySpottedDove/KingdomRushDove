@@ -1862,10 +1862,13 @@ local slot_badges = {{
 function screen:build_settings()
 	local params = self.params
 	local defaults = require("settings_template")
+	local rates, modes = MU.get_display_modes()
+
 	local function settings_data(source)
 		local data = {
 			locale = source.locale,
-			fps = source.fps,
+			fps = tonumber(source.fps) or rates[#rates],
+			renderer = source.renderer,
 			update_last_site = source.update_last_site,
 			skip_settings = source.launch_options.skip_settings,
 			auto_save_on_close = source.launch_options.auto_save_on_close
@@ -1892,9 +1895,8 @@ function screen:build_settings()
 	local resolutions = {}
 	if not IS_ANDROID then
 		local seen = {}
-		local _, _, flags = love.window.getMode()
 
-		for _, mode in ipairs(love.window.getFullscreenModes(flags.displayindex)) do
+		for _, mode in ipairs(modes) do
 			local name = mode.width .. " × " .. mode.height
 
 			if not seen[name] then
@@ -1936,7 +1938,18 @@ function screen:build_settings()
 			},
 			fps = {
 				label = _("SETTINGS_FRAMES_PER_SECOND"),
-				choices = {30, 60, 90, 120, 144}
+				choices = rates
+			},
+			renderer = {
+				label = _("LAUNCHER_SETTINGS_RENDERER"),
+				description = _("LAUNCHER_SETTINGS_RENDERER_DESC"),
+				choices = {{
+					label = "Vulkan",
+					value = "vulkan"
+				}, {
+					label = IS_ANDROID and "OpenGL ES" or "OpenGL",
+					value = "opengl"
+				}}
 			},
 			resolution = {
 				label = _("SETTINGS_SCREEN_RESOLUTION"),
@@ -1969,7 +1982,19 @@ function screen:build_settings()
 				label = _("SETTINGS_LARGE_MOUSE_POINTER")
 			}
 		},
-		order = {"locale", "fps", "resolution", "fullscreen", "vsync", "update_last_site", "update_enabled", "skip_settings", "auto_save_on_close", "large_pointer"}
+		order = {
+			"locale",
+			"fps",
+			"renderer",
+			"resolution",
+			"fullscreen",
+			"vsync",
+			"update_last_site",
+			"update_enabled",
+			"skip_settings",
+			"auto_save_on_close",
+			"large_pointer"
+		}
 	})
 	function view:load()
 		self.data_group:set_all_data(settings_data(params))
@@ -1982,6 +2007,7 @@ function screen:build_settings()
 		edited.locale = data.locale
 		edited.update_last_site = data.update_last_site
 		edited.fps = data.fps
+		edited.renderer = data.renderer
 		edited.launch_options.skip_settings = data.skip_settings
 		edited.launch_options.auto_save_on_close = data.auto_save_on_close
 		if not IS_ANDROID then
@@ -2643,6 +2669,7 @@ function screen:finish(restarting, discard_settings)
 
 	local window_changed = params.width ~= old.width or params.height ~= old.height or params.fullscreen ~= old.fullscreen or params.vsync ~= old.vsync
 	local fps_changed = params.fps ~= old.fps
+	local renderer_changed = params.renderer ~= old.renderer
 	local cursor_changed = params.large_pointer ~= old.large_pointer or window_changed
 	local slot_changed = index ~= storage.active_slot_idx
 	local reload_map = self.map_dirty or slot_changed or window_changed or params.locale ~= old.locale
@@ -2656,16 +2683,20 @@ function screen:finish(restarting, discard_settings)
 		old[key] = value
 	end
 
+	if restarting or renderer_changed then
+		if self.plugin_manager then
+			self.plugin_manager:_cancel_cover_load()
+			self.plugin_manager.class.wait_for_cover_worker()
+		end
+		restart.tmp()
+		return true
+	end
+
 	self:destroy()
 
 	self.map, self.director, self.done_callback = nil, nil, nil
 
-	if restarting then
-		main.handler = director
-
-		require("dove_modules.gui.plugin_manager_view").wait_for_cover_worker()
-		restart.tmp()
-	elseif map then
+	if map then
 		main.handler = director
 
 		if window_changed then
