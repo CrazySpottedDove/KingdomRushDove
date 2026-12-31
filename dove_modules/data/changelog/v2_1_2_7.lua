@@ -119,5 +119,10 @@ return {
 		date = "2026-12-31",
 		author = "CrazySpottedDove",
 		message = "perf: 锁定手机端的逻辑帧率为30"
+	},
+	{
+		date = "2026-12-31",
+		author = "CrazySpottedDove",
+		message = "doc: 更新项目文档"
 	}
 }

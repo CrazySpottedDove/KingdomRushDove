@@ -39,8 +39,9 @@ function mu.parse_args(arg, params)
 		params.fps = argv("fps")
 	end
 
-	if has_arg("logic_hz") then
-		params.logic_hz = tonumber(argv("logic_hz"))
+	local logic_hz = tonumber(argv("logic_hz"))
+	if logic_hz then
+		params.logic_hz = logic_hz
 	end
 
 	if has_arg("fullscreen") then
