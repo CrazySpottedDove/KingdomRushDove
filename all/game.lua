@@ -583,7 +583,7 @@ function game:update(dt)
 				break
 			end
 		end
-		d.render_lag = DRAW_FPS > 60 and DRAW_FPS * step > d.speed_factor and 1 - d.to / step or 0
+		d.render_lag = DRAW_FPS * step > math.max(1, d.speed_factor) and 1 - d.to / step or 0
 	end
 
 	self.simulation:render_update(dt)

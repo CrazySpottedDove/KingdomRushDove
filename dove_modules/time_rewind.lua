@@ -647,7 +647,7 @@ function time_rewind:finish(game)
 	self.state = STATE_IDLE
 	self.progress = 0
 	self:restore_defs()
-	store.render_lag = DRAW_FPS * store.tick_length > 1 and 1 - store.to / store.tick_length or 0
+	store.render_lag = DRAW_FPS * store.tick_length > math.max(1, store.speed_factor) and 1 - store.to / store.tick_length or 0
 	if store.render_frames then
 		render:on_render_update(0, store.tick_ts, store)
 	end

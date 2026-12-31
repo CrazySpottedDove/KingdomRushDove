@@ -2702,7 +2702,7 @@ function screen:finish(restarting, discard_settings)
 		if window_changed then
 			MU.apply_params(old, KR_GAME, KR_TARGET, KR_PLATFORM)
 		elseif fps_changed then
-			MU.apply_fps(old.fps)
+			MU.apply_fps(old.fps, old.logic_hz)
 
 			map.limit_fps = not old.vsync and DRAW_FPS or nil
 		end

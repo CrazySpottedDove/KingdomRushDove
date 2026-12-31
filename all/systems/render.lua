@@ -45,7 +45,7 @@ function render:on_insert_unconditional(entity, store)
 		local r = entity.render
 		local tracked = r._track_e_pos
 		local draw_pos
-		if tracked and DRAW_FPS > 60 then
+		if tracked and DRAW_FPS * store.tick_length > 1 then
 			draw_pos = {
 				source = tracked,
 				dx = 0,
