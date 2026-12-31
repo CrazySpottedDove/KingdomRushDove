@@ -7,7 +7,6 @@ local signal = require("lib.hump.signal")
 require("lib.klua.string")
 
 local GENS = require("generations.registry")
-local version = require("version")
 
 local sio = require("all.storage_io_generic")
 local storage = {}
@@ -15,37 +14,9 @@ local storage = {}
 storage.active_slot_idx = nil
 storage.slot = nil
 storage.SETTINGS_FILE = "settings.lua"
--- 旧版单文件存档，仅用于迁移。
-storage.SLOT_FILE_FMT = "slot_%d.lua"
--- 新版每个 slot 一个目录，每个 generation 一个文件。
 storage.SLOT_DIR_FMT = "slot_%d"
 storage.SLOT_META_FILE = "meta.lua"
 storage.SLOT_SCHEMA_VERSION = 3
-
--- v1 单文件存档使用的旧全局关卡号范围，仅迁移时读取。
-local SLOT_V1_GENERATIONS = {
-	[1] = "kr1",
-	[2] = "kr2",
-	[3] = "kr3",
-	[5] = "kr5",
-	[6] = "kr6"
-}
-
-local SLOT_V1_LEVEL_RANGES = {{"kr1", 1, 26, 1}, {"kr1", 1000, 1000, 27}, {"kr2", 27, 48, 1}, {"kr3", 49, 70, 1}, {"kr5", 101, 140, 1}, {"kr6", 201, 221, 1}}
-
---- v1 旧全局关卡号 -> (gen_id, local_idx)。
----@param global_idx number
----@return string|nil
----@return number|nil
-local function slot_v1_ref(global_idx)
-	for _, range in ipairs(SLOT_V1_LEVEL_RANGES) do
-		if global_idx >= range[2] and global_idx <= range[3] then
-			return range[1], range[4] + global_idx - range[2]
-		end
-	end
-
-	return nil, nil
-end
 
 local SETTINGS_PARAMS = {
 	"fps",
@@ -162,10 +133,53 @@ function storage:get_generation_path(idx, gen_name)
 	return self:get_slot_dir(idx) .. "/" .. gen_name .. ".lua"
 end
 
---- 补齐 slot 的公共默认字段，并标记为当前 schema。
+--- 补齐各世代的进度和升级默认值，并标记当前存档版本。
 ---@param slot table
 ---@return table
 function storage:normalize_slot(slot)
+	GENS:init()
+
+	if not GENS:get(slot.last_generation) then
+		slot.last_generation = "kr1"
+	end
+
+	for _, gen in ipairs(GENS:all()) do
+		if gen.kind == "standard" then
+			local levels = slot.levels[gen.name] or {}
+
+			if not levels[1] then
+				levels[1] = {}
+			end
+
+			slot.levels[gen.name] = levels
+		end
+
+		local upgrades = slot.upgrades[gen.name]
+
+		if not upgrades then
+			upgrades = {
+				list_id = gen.upgrades.default_line,
+				levels = {}
+			}
+			slot.upgrades[gen.name] = upgrades
+		end
+
+		if not upgrades.list_id then
+			upgrades.list_id = gen.upgrades.default_line
+		end
+
+		upgrades.list_id = tostring(upgrades.list_id)
+		if not upgrades.levels then
+			upgrades.levels = {}
+		end
+
+		for class, value in pairs(DEFAULT_UPGRADE_LEVELS) do
+			if upgrades.levels[class] == nil then
+				upgrades.levels[class] = value
+			end
+		end
+	end
+
 	for _, key in ipairs(OBSOLETE_SLOT_KEYS) do
 		slot[key] = nil
 	end
@@ -175,7 +189,7 @@ function storage:normalize_slot(slot)
 	return slot
 end
 
---- 读取新版 slot 目录。metadata 与 generation 文件在内存中重新合并为旧结构。
+--- 读取存档目录，合并公共数据和各世代进度。
 ---@param idx number
 ---@param force boolean|nil
 ---@return table|nil
@@ -284,18 +298,6 @@ function storage:write_slot_folder(slot, idx)
 	return true
 end
 
---- 迁移旧单文件 slot 前保留原始内容。
----@param idx number
-function storage:backup_legacy_slot(idx)
-	local filename = string.format(self.SLOT_FILE_FMT, idx)
-	local raw = love.filesystem.read(filename)
-
-	if raw then
-		local backup = filename .. ".bak_v3_" .. os.date("%Y%m%d_%H%M%S")
-		love.filesystem.write(backup, raw)
-	end
-end
-
 function storage:load_settings()
 	local input = self:load_lua(self.SETTINGS_FILE)
 	local template = require("settings_template")
@@ -341,104 +343,6 @@ function storage:save_settings(data_table)
 	return success
 end
 
---- 将旧存档迁移到 v2，并补齐所有已注册世代的默认进度结构。
----@param input table 原始 slot 表
----@param idx number slot 序号
----@return table
-function storage:ensure_slot_v2(input, idx)
-	GENS:init()
-
-	if (tonumber(input.schema_version) or 1) < 2 then
-		local fn = string.format(self.SLOT_FILE_FMT, idx)
-		local raw = love.filesystem.read(fn)
-
-		if raw then
-			love.filesystem.write(fn .. ".bak_v1_" .. os.date("%Y%m%d_%H%M%S"), raw)
-		end
-
-		local old_levels = input.levels
-		input.levels = {}
-
-		for key, value in pairs(old_levels) do
-			local global_idx = tonumber(key)
-			local gen_id, local_idx = slot_v1_ref(global_idx)
-
-			if gen_id then
-				input.levels[gen_id] = input.levels[gen_id] or {}
-				input.levels[gen_id][local_idx] = value
-			end
-		end
-
-		local last_generation = input.last_generation or 1
-		local last_gen_id = SLOT_V1_GENERATIONS[last_generation] or last_generation
-
-		input.last_generation = last_gen_id
-		input.upgrades = {
-			[last_gen_id] = {
-				list_id = tostring(input.upgrade_list_id or "1"),
-				levels = input.upgrades or {}
-			}
-		}
-		input.upgrade_list_id = nil
-
-		if input.last_victory then
-			local gen_id, local_idx = slot_v1_ref(input.last_victory.level_idx)
-
-			if gen_id then
-				input.last_victory.gen_id = gen_id
-				input.last_victory.level_idx = local_idx
-			else
-				input.last_victory = nil
-			end
-		end
-
-		input.schema_version = 2
-	end
-
-	if not GENS:get(input.last_generation) then
-		input.last_generation = "kr1"
-	end
-
-	for _, gen in ipairs(GENS:all()) do
-		if gen.kind == "standard" then
-			local levels = input.levels[gen.name] or {}
-
-			if not levels[1] then
-				levels[1] = {}
-			end
-
-			input.levels[gen.name] = levels
-		end
-
-		local upgrades = input.upgrades[gen.name]
-
-		if not upgrades then
-			upgrades = {
-				list_id = gen.upgrades.default_line,
-				levels = {}
-			}
-			input.upgrades[gen.name] = upgrades
-		end
-
-		if not upgrades.list_id then
-			upgrades.list_id = gen.upgrades.default_line
-		end
-
-		upgrades.list_id = tostring(upgrades.list_id)
-		if not upgrades.levels then
-			upgrades.levels = {}
-		end
-
-		for class, value in pairs(DEFAULT_UPGRADE_LEVELS) do
-			if upgrades.levels[class] == nil then
-				upgrades.levels[class] = value
-			end
-		end
-	end
-
-	return input
-end
-
 function storage:load_slot(idx, force)
 	idx = idx or self.active_slot_idx
 
@@ -451,28 +355,10 @@ function storage:load_slot(idx, force)
 	local input = self:load_slot_folder(idx, force)
 
 	if not input then
-		local legacy_filename = string.format(self.SLOT_FILE_FMT, idx)
-		local legacy = self:load_lua(legacy_filename, force)
-
-		if legacy and type(legacy) == "table" then
-			self:backup_legacy_slot(idx)
-
-			input = self:ensure_slot_v2(legacy, idx)
-			input = self:normalize_slot(input)
-
-			-- 迁移成功后再移除旧文件；失败时保留旧文件作为回退。
-			if self:write_slot_folder(input, idx) then
-				sio:remove_file(legacy_filename)
-			end
-		end
-	end
-
-	if not input or type(input) ~= "table" then
 		return nil
 	end
 
-	input = self:ensure_slot_v2(input, idx)
-	input = self:normalize_slot(input)
+	self:normalize_slot(input)
 
 	for _, v in pairs(SLOT_MANDATORY_KEYS) do
 		if not input[v] then
@@ -528,10 +414,6 @@ function storage:delete_slot(idx)
 		success = true
 	end
 
-	if sio:remove_file(string.format(self.SLOT_FILE_FMT, idx)) then
-		success = true
-	end
-
 	if success then
 		signal.emit("slot-deleted", idx)
 	else
@@ -562,17 +444,15 @@ function storage:merge_slot_template(template)
 	return slot
 end
 
-function storage:new_slot(idx)
+function storage:new_slot()
 	local template = require("data.slot_template")
 	local slot = self:merge_slot_template(template)
-
-	slot = self:ensure_slot_v2(slot, idx or self.active_slot_idx)
 
 	return self:normalize_slot(slot)
 end
 
 function storage:create_slot(idx)
-	local template = storage:new_slot(idx)
+	local template = self:new_slot()
 
 	storage:save_slot(template, idx, true)
 
