@@ -35,6 +35,11 @@ function ConfigPanelView:initialize(sw, sh, keyboard, controller, theme)
 		on = _("MAP_UI_CRIKET_ENABLED")
 	})
 	self:set_config_ui({
+		fields = {
+			on = {
+				description = _("MAP_UI_CRIKET_ENABLED_DESC")
+			}
+		},
 		order = {"enabled", "on", {
 			group = "custom_config"
 		}},
@@ -57,28 +62,27 @@ function ConfigPanelView:initialize(sw, sh, keyboard, controller, theme)
 end
 
 function ConfigPanelView:load()
-	local config = configer.config()
-	local criket = configer.criket()
+	local config = table.clone(configer.config())
 
-	config.on = criket.on
+	config.on = configer.criket().on
 	self.data_group:set_all_data(config)
 end
 
 function ConfigPanelView:save()
-	local config = configer.config()
-	local criket = configer.criket()
 	local data = self.data_group:get_all_data()
 
-	for k, v in pairs(data) do
-		if criket[k] ~= nil then
-			criket[k] = v
-		else
-			config[k] = v
-		end
+	if data.on ~= configer.criket().on then
+		configer.reload("criket").on = data.on
+		configer.save("criket")
 	end
 
-	configer.save("config")
-	configer.save("criket")
+	local config = configer.config()
+	data.on = nil
+	if not table.deepequal(config, data) then
+		config.on = nil
+		table.merge(config, data)
+		configer.save("config")
+	end
 end
 
 local KeysetPanelView = class("KeysetPanelView", EditablePanelView)

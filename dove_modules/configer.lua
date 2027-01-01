@@ -27,12 +27,6 @@ local REGISTRY = {
 	}
 }
 
-local function load_from_disk(name)
-	local entry = REGISTRY[name]
-	local ok, data = sio:load_file(entry.filename)
-	return data, ok
-end
-
 local function save_to_disk(name, data)
 	local entry = REGISTRY[name]
 	sio:write_file(entry.filename, data)
@@ -40,28 +34,19 @@ end
 
 local function merge_defaults(name, data)
 	local entry = REGISTRY[name]
-	if name == "criket" and not data.on then
-		return
-	end
 	for k, v in pairs(entry.default) do
-		if data[k] == nil then
-			if name == "criket" and type(v) == "table" then
-				data[k] = table.deepclone(v)
-			else
-				data[k] = v
-			end
-		elseif type(data[k]) ~= type(v) then
+		if type(data[k]) ~= type(v) then
 			data[k] = v
 		end
 	end
 end
 
-function Configer.get_all(name)
-	if cache[name] then
+function Configer.get_all(name, force_load)
+	if cache[name] and not force_load then
 		return cache[name]
 	end
 	local entry = REGISTRY[name]
-	local data = load_from_disk(name)
+	local _, data = sio:load_file(entry.filename, force_load)
 	if not data then
 		data = table.deepclone(entry.default)
 		merge_defaults(name, data)
@@ -87,8 +72,7 @@ function Configer.save_all()
 end
 
 function Configer.reload(name)
-	cache[name] = nil
-	return Configer.get_all(name)
+	return Configer.get_all(name, true)
 end
 
 function Configer.default(name)
