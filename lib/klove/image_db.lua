@@ -304,8 +304,9 @@ end
 ---@param ref_scale number 渲染缩放比例
 ---@param path string 图集所在目录
 ---@param name string 图集名称
----@param prefetched string|false|nil 异步预读的图集内容，false 表示读取失败
+---@param prefetched string|nil 异步预读的图集内容，缺失时同步读取
 ---@return table|nil 待加载图片名集合；已加载或其他错误时返回 nil
+---@return string|nil 读取或解析失败的原因
 local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 	ref_scale = ref_scale or 1
 	local name_scale = string.format("%s-%.6f", name, ref_scale)
@@ -322,12 +323,12 @@ local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 	local group_file = path .. "/" .. name .. extension_name
 
 	local data = prefetched
-	if data == nil then
-		data = FS.read(group_file)
-	end
 	if not data then
-		log.error("Failed to load atlas data: %s", group_file)
-		return
+		local err
+		data, err = FS.read(group_file)
+		if not data then
+			return nil, string.format("Failed to load atlas data: %s (%s)", group_file, err)
+		end
 	end
 	local image_names = {}
 	local count, err = atlas_binary.read(data, function(filename)
@@ -343,8 +344,7 @@ local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 		self.db_atlas[key] = id
 	end)
 	if not count then
-		log.error("Invalid atlas data: %s (%s)", group_file, err)
-		return
+		return nil, string.format("Invalid atlas data: %s (%s)", group_file, err)
 	end
 
 	self.atlas_uses[group_id] = 1
@@ -541,8 +541,12 @@ function image_db:queue_load_done()
 		batch:start()
 	end
 	if self.atlas_batch then
-		local function receive(index, data)
-			self.load_queue[tonumber(index)][5] = data or false
+		local function receive(index, data, err)
+			local item = self.load_queue[tonumber(index)]
+			if err then
+				log.warning("Atlas prefetch failed: %s/%s%s (%s)", item[2], item[3], extension_name, err)
+			end
+			item[5] = data
 		end
 		repeat
 		until self.atlas_batch:poll(receive, true)
@@ -551,9 +555,12 @@ function image_db:queue_load_done()
 
 	for i = #self.load_queue, 1, -1 do
 		local item = self.load_queue[i]
-		self.load_queue[i] = nil
 		local preload = item[4] and preload_atlas_lua or preload_atlas_binary
-		local image_names = preload(self, item[1], item[2], item[3], item[5])
+		local image_names, err = preload(self, item[1], item[2], item[3], item[5])
+		if err then
+			error(err)
+		end
+		self.load_queue[i] = nil
 		if image_names then
 			batch = batch or love.loader.newBatch()
 			for filename in pairs(image_names) do
@@ -689,7 +696,11 @@ function image_db:load_atlas_new(ref_scale, path, name, not_binary)
 	if not_binary then
 		image_names = preload_atlas_lua(self, ref_scale, path, name)
 	else
-		image_names = preload_atlas_binary(self, ref_scale, path, name)
+		local err
+		image_names, err = preload_atlas_binary(self, ref_scale, path, name)
+		if err then
+			log.error("%s", err)
+		end
 	end
 
 	if not image_names then
