@@ -346,7 +346,7 @@ return {
 		},
 		{
 			template = "decal",
-			pos = v(851, 156),
+			pos = v(855, 153.5),
 			["render.sprites[1].z"] = Z_OBJECTS,
 			["render.sprites[1].name"] = "kr4_hh_stage35_fountain_run",
 			["render.sprites[1].animated"] = true
