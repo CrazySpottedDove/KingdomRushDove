@@ -5548,6 +5548,7 @@ return {
 	MAP_UI_CFG_TOWER_DAMAGE_MULTIPLIER = "Tower Damage Multiplier",
 	MAP_UI_CFG_TOWER_RANGE_MULTIPLIER = "Tower Range Multiplier",
 	MAP_UI_CRIKET_ENABLED = "Enable Cricket Mode",
+	MAP_UI_CRIKET_ENABLED_DESC = "In Cricket Mode, victories won't advance the campaign.",
 	MAP_UI_CUSTOM_CONFIG_TITLE = "Custom Config",
 	MAP_UI_GEN_1 = "Gen 1",
 	MAP_UI_GEN_2 = "Gen 2",

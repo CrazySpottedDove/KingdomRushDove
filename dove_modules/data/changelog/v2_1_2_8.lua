@@ -59,5 +59,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "feat: 修改游戏默认字体为开源的思源黑体；设置四代各防御塔和英雄的解锁位置，并同步初始存档和满存档"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "feat: 为斗蛐蛐配置项添加说明"
 	}
 }
