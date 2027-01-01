@@ -5,6 +5,7 @@ return {
 	level_terrain_style = TERRAIN_STYLE_KR4_SANDSTORM,
 	locked_hero = false,
 	max_upgrade_level = 6,
+	unlock_towers = {"tower_sandworm"},
 	custom_start_pos = {
 		zoom = 1.3,
 		pos = v(512, 384)

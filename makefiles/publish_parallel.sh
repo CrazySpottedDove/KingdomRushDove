@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-VERSION_FILE="${VERSION_FILE:-./version.lua}"
+export PACKAGE_BRANCH=master
+source makefiles/package.sh
 JOBS="${JOBS:-8}"
 SCP_PORT="${SCP_PORT:-60001}"
 SCP_USER="${SCP_USER:-dove}"
@@ -32,17 +33,6 @@ fi
 
 if [ "$ENABLE_QUARK_UPLOAD" != "1" ]; then
     echo "[INFO] quark upload disabled (ENABLE_QUARK_UPLOAD=$ENABLE_QUARK_UPLOAD)"
-fi
-
-if [ ! -f "$VERSION_FILE" ]; then
-    echo "ERROR: version file not found: $VERSION_FILE" >&2
-    exit 1
-fi
-
-current_id="$(awk -F'"' '/^[[:space:]]*id[[:space:]]*=/ {print $2; exit}' "$VERSION_FILE")"
-if [ -z "$current_id" ]; then
-    echo "ERROR: cannot read version id from $VERSION_FILE" >&2
-    exit 1
 fi
 
 LOG_DIR=".versions/.publish_logs"
@@ -103,7 +93,10 @@ start_upload_pair() {
 cleanup_local_group() {
     local keep="$1"
     shift
-    local files=("$@")
+    local files=() file
+    for file in "$@"; do
+        [[ "$file" == *-开发预览版-* ]] || files+=("$file")
+    done
     local sorted=()
     local remove_count=0
 
@@ -166,9 +159,6 @@ run_upload_phase() {
 # if [ "$MODE" = "upload-only" ]; then
 #     start_all_uploads
 # else
-    echo "[STEP] package branch sync"
-    bash makefiles/package.sh
-
     echo "[STEP] build android sd"
     JOBS="$JOBS" bash makefiles/pack_android.sh sd no-upload
     # start_upload_pair ".versions/王国保卫战Dove版-v${current_id}-安卓手机端-普清版.apk" "$SERVER_DIR_ANDROID" "$QUARK_DIR_ANDROID" "android"

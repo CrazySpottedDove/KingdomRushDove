@@ -1,5 +1,7 @@
 _assets/all-desktop/cursors
-_assets/all-desktop/fonts
+_assets/all-desktop/fonts/*
+!_assets/all-desktop/fonts/SourceHanSansCN-Medium.otf
+!_assets/all-desktop/fonts/SourceHanSans-LICENSE.txt
 _assets/kr1-desktop/icons
 _assets/kr1-desktop/images/fullhd/*.png
 _assets/kr1-desktop/images/fullhd/*.dds

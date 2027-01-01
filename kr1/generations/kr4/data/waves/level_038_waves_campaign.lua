@@ -4,6 +4,7 @@ return {
 		{
 			interval = 30,
 			waves = {{
+				notification = "TOWER_OGRE_SHIPWRECK",
 				delay = 0,
 				path_index = 1,
 				spawns = {

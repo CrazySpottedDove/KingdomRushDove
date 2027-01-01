@@ -195,6 +195,41 @@ return {
 		sub = "TOWER_MAGES_SUBTITLE",
 		layout = N_TOWER
 	},
+	TOWER_SHAOLIN = {
+		always = true,
+		prefix = "TOWER_SHAOLIN",
+		image = "kr4_encyclopedia_towers_0019",
+		sub = "TOWER_ARCHERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_SWAMP_MONSTER = {
+		always = true,
+		prefix = "TOWER_SWAMP_MONSTER",
+		image = "kr4_encyclopedia_towers_0018",
+		sub = "TOWER_ARCHERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_IGNIS_ALTAR = {
+		always = true,
+		prefix = "TOWER_IGNIS_ALTAR",
+		image = "kr4_encyclopedia_towers_0020",
+		sub = "TOWER_ENGINEERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_SANDWORM = {
+		always = true,
+		prefix = "TOWER_SANDWORM",
+		image = "kr4_encyclopedia_towers_0021",
+		sub = "TOWER_ENGINEERS_SUBTITLE",
+		layout = N_TOWER
+	},
+	TOWER_OGRE_SHIPWRECK = {
+		always = true,
+		prefix = "TOWER_OGRE_SHIPWRECK",
+		image = "kr4_encyclopedia_towers_0022",
+		sub = "TOWER_ARCHERS_SUBTITLE",
+		layout = N_TOWER
+	},
 	enemy_northern_wildling = {
 		icon = "kr4_alert_creep_notxt_0014",
 		layout = N_ENEMY

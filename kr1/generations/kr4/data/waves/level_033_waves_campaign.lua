@@ -4,6 +4,7 @@ return {
 		{
 			interval = 0,
 			waves = {{
+				notification = "TOWER_SANDWORM",
 				delay = 0,
 				path_index = 3,
 				spawns = {

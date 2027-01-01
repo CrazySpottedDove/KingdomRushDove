@@ -43,6 +43,12 @@ love .
   - `_assets/all-desktop/fonts/*`
 - `assets` 中的 PNG **不保证**是当前 DDS 的源；它只是来源存档。
 
+### 简体中文字体
+
+简体中文的正文和 HUD 在各平台直接使用 Adobe [思源黑体 CN Medium 2.005](https://github.com/adobe-fonts/source-han-sans/blob/2.005R/SubsetOTF/CN/SourceHanSansCN-Medium.otf) 原件。分发时须一并保留字体目录内的 [版权声明及 SIL Open Font License 1.1](_assets/all-desktop/fonts/SourceHanSans-LICENSE.txt)。该许可仅适用于对应的思源黑体文件。
+
+在 `all-desktop/data/font_subst.lua` 中配置字体别名。思源黑体的粗体使用引擎的 `bold = true`，与常规字重共用文件。`lib/klove/font_db.lua` 只在创建思源字体时传入 `lineMetrics`，沿用原来的行高和基线。字符宽度和字距由思源字体决定。标题、按钮和英雄名保留项目原有的 `JIMOJW.ttf`。Android 打包无需扫描脚本或裁剪字库。
+
 ### 两条合法路径
 
 优先：先 PNG 源，后 DDS
@@ -125,6 +131,17 @@ git -C assets pull
 server  ssh://dove@10.112.99.5:60001/srv/git/KingdomRushDove.git (fetch)
 server  ssh://dove@10.112.99.5:60001/srv/git/KingdomRushDove.git (push)
 ```
+
+## 选择打包分支
+
+| 平台 | 开发预览版 | 正式版 |
+| --- | --- | --- |
+| Windows 压缩包 | `make dev-windows` | `make windows` |
+| Windows 安装包 | `make dev-installer` | `make installer` |
+| Linux | `make dev-linux` | `make linux` |
+| Android | `make dev-android`（高清） | `make android`（普清、高清、超清） |
+
+正式包从本机 `master` 的同一提交读取版本号、脚本、字体配置、字库和许可。开发包在 `dev` 分支上使用当前工作区，包含未提交的修改，更新基准为本机 `dev` 的最新提交。在其他分支上制作开发包时，使用本机 `dev` 的提交。未纳入 Git 的图片、音频等资源仍由本地资源目录提供。
 
 ## 发布需要重装的更新
 

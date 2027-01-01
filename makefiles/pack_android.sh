@@ -40,18 +40,7 @@ if [ "$AUDIO_COMPRESS_MODE" = "1" ]; then
     fi
 fi
 
-VERSION_FILE="./version.lua"
-# 可通过 VERSION_FILE 环境变量指定版本文件（可选）
-# VERSION_FILE=${VERSION_FILE:-}
-if [ -n "${VERSION_FILE:-}" ] && [ -f "$VERSION_FILE" ]; then
-    # 仅匹配行首的 `id = "..."`，避免匹配到 bundle_id
-    current_id=$(awk -F'"' '/^[[:space:]]*id[[:space:]]*=/ {print $2; exit}' "$VERSION_FILE")
-    current_id=${current_id:-$(date +%s)}
-else
-    current_id=$(date +%s)
-fi
-
-source makefiles/_excludes.sh
+source makefiles/package.sh
 
 # 并行任务数（可通过环境变量 JOBS 调整）
 JOBS=${JOBS:-$(nproc 2>/dev/null || echo 4)}
@@ -103,8 +92,8 @@ case "$TIER" in
         ;;
 esac
 
-ARCHIVE_DIR=".versions/王国保卫战Dove版-v${current_id}-安卓手机端-${TIER_NAME}.zip"
-OUTPUT_FINAL=$VERSION_DIR/王国保卫战Dove版-v${current_id}-安卓手机端-${TIER_NAME}.apk
+ARCHIVE_DIR=".versions/王国保卫战Dove版-v${current_id}${PACKAGE_TAG}-安卓手机端-${TIER_NAME}.zip"
+OUTPUT_FINAL=$VERSION_DIR/王国保卫战Dove版-v${current_id}${PACKAGE_TAG}-安卓手机端-${TIER_NAME}.apk
 CACHE_KEY="resize=${RESIZE_IMAGES}|strip=1|astc=1|tool=$IM_CMD|pngsrc=1|astc_bg=${ASTC_BLOCK_BG}|astc_def=${ASTC_BLOCK_OTHER}|effort=${ASTC_EFFORT}"
 echo "Android tier: ${TIER_NAME} (resize=${RESIZE_IMAGES}, astc=${ASTC_BLOCK_OTHER}/bg ${ASTC_BLOCK_BG}, effort=${ASTC_EFFORT})"
 
@@ -164,7 +153,7 @@ fi
 # .love 输入指纹（增量跳过打包）
 calc_love_fingerprint() {
     {
-        echo "release_commit=$RELEASE_COMMIT"
+        echo "package=$PACKAGE_BRANCH|$COMMIT_HASH|$PACKAGE_REF"
         echo "cache_key=$CACHE_KEY"
         echo "audio_compress=$AUDIO_COMPRESS_MODE|$AUDIO_CACHE_KEY"
         # .love 直接打包的源文件（排除项需与 zip 保持一致）
@@ -204,7 +193,6 @@ calc_love_fingerprint() {
     } | sha256sum | awk '{print $1}'
 }
 
-RELEASE_COMMIT="$(git rev-parse --verify master)"
 new_fingerprint="$(calc_love_fingerprint)"
 old_fingerprint="$(cat "$LOVE_FINGERPRINT_FILE" 2>/dev/null || true)"
 
@@ -232,8 +220,10 @@ if [ "$rebuild_love" -eq 1 ]; then
     # .gitignore 中这些条目是游戏必需的资源，不要排除
     GITIGNORE_ALLOW=(
         "_assets/all-desktop/cursors"
-        "_assets/all-desktop/fonts"
+        "_assets/all-desktop/fonts/*"
         "_assets/kr1-desktop/icons"
+        "_assets/kr1-desktop/images/fullhd/*.abin"
+        "_assets/kr1-desktop/sounds/files"
         "_assets/kr1-desktop/strings/de.lua"
         "_assets/kr1-desktop/strings/en.lua"
         "_assets/kr1-desktop/strings/es.lua"
@@ -272,7 +262,7 @@ if [ "$rebuild_love" -eq 1 ]; then
         # 音频将由压缩步骤单独写入 staging，避免先拷贝原始 ogg。
         MANUAL_EXCLUDES+=("_assets/kr1-desktop/sounds/files/*.ogg")
     fi
-    stage_package "$stage_dir" "$RELEASE_COMMIT" \
+    stage_package "$stage_dir" \
         --include="_assets/kr1-desktop/images/fullhd/*.abin"
 
     # 分析图像大小，生成缩放映射
@@ -386,18 +376,6 @@ if [ "$rebuild_love" -eq 1 ]; then
         processed=$(find "$dds_stage_root" -type f -name "*.astc" 2>/dev/null | wc -l || echo 0)
         astc_count="$processed"
         printf "[IMAGE] %d/%d processed (ASTC: %d, PNG: %d).\n" "$processed" "$dds_count" "$astc_count" "$((processed - astc_count))"
-    fi
-
-    # 压缩字体文件
-    echo "Minifying fonts for Android..."
-    if bash makefiles/minify_font.sh; then
-        echo "Replacing fonts in staging with minified versions..."
-        mkdir -p "$stage_dir/_assets/all-desktop/fonts"
-        cp tmp/msyh_minify.ttc "$stage_dir/_assets/all-desktop/fonts/msyh.ttc"
-        cp tmp/msyhbd_minify.ttc "$stage_dir/_assets/all-desktop/fonts/msyhbd.ttc"
-        cp tmp/JIMOJW_minify.ttf "$stage_dir/_assets/all-desktop/fonts/JIMOJW.ttf"
-    else
-        echo "WARNING: Font minification failed, using original fonts"
     fi
 
     if [ "$AUDIO_COMPRESS_MODE" = "1" ]; then

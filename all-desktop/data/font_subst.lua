@@ -1,5 +1,7 @@
+local sans = "SourceHanSansCN-Medium"
+
 return {
-	fallbacks = {"msyh", "NotoSansCJKkr-Regular"},
+	fallbacks = {sans, "NotoSansCJKkr-Regular"},
 	global = {{"numbers", "Comic Book Italic"}, {"numbers_italic", "Comic Book Italic"}, {"numbers_bold", "TOONISH"}},
 	default = {
 		{"body", "Comic Book Italic"},
@@ -17,20 +19,23 @@ return {
 		{"infobar_name", "Comic Book Italic"},
 		{"infobar_stats", "Comic Book Italic"},
 		{"sans", "NotoSansCJKkr-Regular"},
-		{"sans_bold", "msyhbd"},
+		{"sans_bold", sans, {
+			bold = true
+		}},
 		{"taunts", "Comic Book Italic", {
 			["middle-caps"] = 0,
 			size = 1
 		}}
 	},
 	["zh-Hans"] = {
-		{"body", "msyh", {
+		{"body", sans, {
 			size = 1.2
 		}},
-		{"body_bold", "msyhbd", {
+		{"body_bold", sans, {
+			bold = true,
 			size = 1.2
 		}},
-		{"body_slides", "msyh", {
+		{"body_slides", sans, {
 			size = 1.1
 		}},
 		{"button", "JIMOJW", {
@@ -60,19 +65,20 @@ return {
 			top = -0.1,
 			size = 1
 		}},
-		{"hud", "msyhbd", {
+		{"hud", sans, {
+			bold = true,
 			size = 1.4
 		}},
-		{"infobar_name", "msyh", {
-			bottom = 0.15,
-			size = 1
+		{"infobar_name", sans, {
+			bottom = 0.15
 		}},
-		{"infobar_stats", "msyh", {
-			size = 1
+		{"infobar_stats", sans},
+		{"sans", sans},
+		{"sans_bold", sans, {
+			bold = true
 		}},
-		{"sans", "msyh"},
-		{"sans_bold", "msyhbd"},
-		{"taunts", "msyhbd", {
+		{"taunts", sans, {
+			bold = true,
 			["middle-caps"] = -0.05,
 			size = 1.2
 		}}

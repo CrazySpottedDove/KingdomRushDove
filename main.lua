@@ -847,8 +847,8 @@ function love.errorhandler(msg)
 	-- 字号按参考高度缩放（与游戏内一致），不使用 toPixels（安卓端物理/逻辑像素混用会放大文字）
 	local ref_h = REF_H or 768
 	local scale = math.max(1, G.getHeight() / ref_h)
-	local font = G.newFont("_assets/all-desktop/fonts/msyh.ttc", math.floor(15 * scale))
-	local cn_font = G.newFont("_assets/all-desktop/fonts/msyh.ttc", math.floor(16 * scale))
+	local font = F:new_font(F.sans_path, math.floor(15 * scale))
+	local cn_font = F:new_font(F.sans_path, math.floor(16 * scale))
 
 	-- 半透明黑色遮罩：默认背景为 0.5 透明度的崩溃前画面
 	G.setColor(0, 0, 0, 0.5)

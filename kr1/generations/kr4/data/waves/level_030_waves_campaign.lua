@@ -4,6 +4,7 @@ return {
 		{
 			interval = 0,
 			waves = {{
+				notification = "TOWER_IGNIS_ALTAR",
 				delay = 0,
 				path_index = 2,
 				spawns = {

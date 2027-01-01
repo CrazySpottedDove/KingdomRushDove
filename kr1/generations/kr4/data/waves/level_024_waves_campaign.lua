@@ -4,6 +4,7 @@ return {
 		{
 			interval = 800,
 			waves = {{
+				notification = "TOWER_SHAOLIN",
 				delay = 350,
 				path_index = 1,
 				spawns = {{

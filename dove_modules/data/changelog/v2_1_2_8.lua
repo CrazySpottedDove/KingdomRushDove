@@ -54,5 +54,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "perf: 将加载线程交给引擎管理，并将骨骼动画加载也交给独立线程，优化并行加载调度时机，优化引擎加载资源性能"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "feat: 修改游戏默认字体为开源的思源黑体；设置四代各防御塔和英雄的解锁位置，并同步初始存档和满存档"
 	}
 }

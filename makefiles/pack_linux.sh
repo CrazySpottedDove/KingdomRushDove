@@ -1,22 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION_FILE="./version.lua"
-# 可通过 VERSION_FILE 环境变量指定版本文件（可选）
-# VERSION_FILE=${VERSION_FILE:-}
-
-if [ -n "${VERSION_FILE:-}" ] && [ -f "$VERSION_FILE" ]; then
-    # 仅匹配行首的 `id = "..."`，避免匹配到 bundle_id
-    current_id=$(awk -F'"' '/^[[:space:]]*id[[:space:]]*=/ {print $2; exit}' "$VERSION_FILE")
-    current_id=${current_id:-$(date +%s)}
-else
-    current_id=$(date +%s)
-fi
-
-echo "Current version id: $current_id"
+source makefiles/package.sh
 
 mkdir -p ".versions"
-ARCHIVE_DIR=".versions/王国保卫战Dove版-v${current_id}-Linux电脑端.zip"
+ARCHIVE_DIR=".versions/王国保卫战Dove版-v${current_id}${PACKAGE_TAG}-Linux电脑端.zip"
 TOPDIR="$(basename "$ARCHIVE_DIR" .zip)"  # love_env 改名为这个
 
 QUICK_MODE=0
@@ -46,7 +34,7 @@ ENGINE_DIR="${KRD_ENGINE_DIR:-$HOME/CrazySpottedDove/KingdomRushDove-Love2d}"
 python3 "$ENGINE_DIR/build.py" linux --release -j "${JOBS:-8}"
 
 # 临时打包目录（舞台目录）
-STAGE_DIR=".versions/_pack_tmp_${current_id}"
+STAGE_DIR=".versions/_pack_tmp_${current_id}${PACKAGE_TAG}"
 rm -rf "$STAGE_DIR"
 mkdir -p "$STAGE_DIR"
 
@@ -63,10 +51,9 @@ EOF
 chmod +x "$STAGE_DIR/$TOPDIR/run.sh"
 
 # 复制项目根目录到 DEST_DIR（自动从 .gitignore 生成排除列表）
-source makefiles/_excludes.sh
 GITIGNORE_ALLOW=(
     "_assets/all-desktop/cursors"
-    "_assets/all-desktop/fonts"
+    "_assets/all-desktop/fonts/*"
     "_assets/kr1-desktop/icons"
     "_assets/kr1-desktop/images/fullhd/*.png"
     "_assets/kr1-desktop/images/fullhd/*.dds"
@@ -87,10 +74,7 @@ MANUAL_EXCLUDES=(
     "launch.bat"
     "存档位置.lnk"
 )
-COMMIT_HASH="$(git rev-parse --verify master)"
-stage_package "$DEST_DIR" "$COMMIT_HASH"
-python3 makefiles/pack_scripts.py "$DEST_DIR"
-printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
+stage_desktop_package "$DEST_DIR"
 
 echo "Creating archive -> $ARCHIVE_DIR"
 (

@@ -4,6 +4,7 @@ return {
 		{
 			interval = 200,
 			waves = {{
+				notification = "TOWER_SWAMP_MONSTER",
 				delay = 0,
 				path_index = 2,
 				spawns = {{

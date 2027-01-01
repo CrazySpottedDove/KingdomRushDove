@@ -6,6 +6,7 @@ return {
 	water_segments = {{1, 67, 84}, {1, 130, 142}, {2, 114, 138}, {3, 116, 140}},
 	locked_hero = false,
 	max_upgrade_level = 6,
+	unlock_towers = {"tower_shaolin"},
 	custom_start_pos = {
 		zoom = 1.3,
 		pos = v(512, 384)
