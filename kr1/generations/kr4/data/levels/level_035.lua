@@ -49,6 +49,8 @@ function level:update(store)
 	end
 	if self.awaiting_boss then
 		SU.insert_sprite(store, "decal_kr4_035_shatra", V.v(511, 620))
+	else
+		SU.insert_sprite(store, "decal_kr4_035_dafpunk_goblins", V.v(511, 620))
 	end
 	while not store.waves_finished or LU.has_alive_enemies(store) or self.awaiting_boss do
 		local ts = store.tick_ts

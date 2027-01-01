@@ -563,6 +563,7 @@ return {
 			"kr4_enemies_boss_great_t_roar",
 			"kr4_enemies_boss_great_t_hit_melee",
 			"kr4_enemies_boss_great_t_hit_ranged",
+			"dwarves_boss_dwarf_missile_release",
 			"kr4_enemies_boss_great_t_doomsday_explo",
 			"kr4_enemies_boss_great_t_doomsday_dance",
 			"kr4_enemies_boss_great_t_death",

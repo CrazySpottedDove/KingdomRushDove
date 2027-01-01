@@ -333,20 +333,7 @@ function director:unload_item(item)
 			self:unload_sound_groups(game.store.level.required_sounds)
 		end
 
-		if game.store.selected_hero then
-			for _, hero in pairs(game.store.selected_hero) do
-				if hero then
-					local module = HEROES:get(hero)
-
-					if module then
-						self:unload_sound_groups(resources_of(module, "game").required_sounds or {})
-						self:unload_sound_groups(resources_of(module, "game").plugin_required_sounds or {})
-					else
-						S:unload_group(hero)
-					end
-				end
-			end
-		end
+		self:unload_sound_groups(game.store.hero_sound_groups)
 
 		if game.store and game.store.level then
 			local level = game.store.level
@@ -736,55 +723,33 @@ function director:queue_load_item_named(name)
 			storage:save_slot(slot)
 		end
 
-		if configer.ui_settings().hero_menu_enabled then
-			local hero_textures = {}
-			local hero_sounds = {}
+		local hero_textures = {}
+		local hero_sounds = {}
+		local hero_menu = configer.ui_settings().hero_menu_enabled
+		local heroes = hero_menu and HEROES:all() or slot.heroes.selected or {}
 
-			for _, module in ipairs(HEROES:all()) do
-				hero_textures = table.append(hero_textures, resources_of(module, "game").required_textures or {})
-				hero_sounds = table.append(hero_sounds, resources_of(module, "game").required_sounds or {})
-				hero_sounds = table.append(hero_sounds, resources_of(module, "game").plugin_required_sounds or {})
-				self:load_plugin_texture_groups(resources_of(module, "game").plugin_required_textures, game.ref_res, true, "game")
-				EXO:queue_load(resources_of(module, "game").required_exoskeletons or {})
-				EXO:queue_load_plugin(resources_of(module, "game").plugin_required_exoskeletons)
-			end
+		for _, hero in ipairs(heroes) do
+			local module = hero_menu and hero or HEROES:get(hero)
 
-			if #hero_textures > 0 then
-				self:load_texture_groups(hero_textures, self.params.texture_size, game.ref_res, true, "game")
-			end
+			if module then
+				local resources = resources_of(module, "game")
 
-			if #hero_sounds > 0 then
-				self:load_sound_groups(hero_sounds)
-			end
-
-		else
-			if slot.heroes.selected then
-				local hero_textures = {}
-				local hero_sounds = {}
-				for i = 1, #slot.heroes.selected do
-					local hero = slot.heroes.selected[i]
-					local module = HEROES:get(hero)
-
-					if module then
-						hero_textures = table.append(hero_textures, resources_of(module, "game").required_textures or {})
-						hero_sounds = table.append(hero_sounds, resources_of(module, "game").required_sounds or {})
-						hero_sounds = table.append(hero_sounds, resources_of(module, "game").plugin_required_sounds or {})
-						self:load_plugin_texture_groups(resources_of(module, "game").plugin_required_textures, game.ref_res, true, "game")
-						EXO:queue_load(resources_of(module, "game").required_exoskeletons or {})
-						EXO:queue_load_plugin(resources_of(module, "game").plugin_required_exoskeletons)
-					else
-						-- 老写法：约定 go_<英雄模板名> 与同名音效组
-						hero_textures[#hero_textures + 1] = "go_" .. hero
-						hero_sounds[i] = hero
-					end
-				end
-
-				if #slot.heroes.selected > 0 then
-					self:load_texture_groups(hero_textures, self.params.texture_size, game.ref_res, true, "game")
-					self:load_sound_groups(hero_sounds)
-				end
+				table.append(hero_textures, resources.required_textures or {})
+				table.append(hero_sounds, resources.required_sounds or {})
+				table.append(hero_sounds, resources.plugin_required_sounds or {})
+				self:load_plugin_texture_groups(resources.plugin_required_textures, game.ref_res, true, "game")
+				EXO:queue_load(resources.required_exoskeletons or {})
+				EXO:queue_load_plugin(resources.plugin_required_exoskeletons)
+			else
+				-- 老写法：约定 go_<英雄模板名> 与同名音效组
+				hero_textures[#hero_textures + 1] = "go_" .. hero
+				hero_sounds[#hero_sounds + 1] = hero
 			end
 		end
+
+		game.store.hero_sound_groups = hero_sounds
+		self:load_texture_groups(hero_textures, self.params.texture_size, game.ref_res, true, "game")
+		self:load_sound_groups(hero_sounds)
 
 		if game.store.level.show_comic_idx and game.store.level_mode == GAME_MODE_CAMPAIGN then
 			local comic_idx = game.store.level.show_comic_idx

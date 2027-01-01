@@ -4,7 +4,7 @@ local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 local simulation = require("simulation")
-local shoutbox = require("shoutbox")
+local cinematic = require("kr1.generations.kr4.data.cinematic")
 local E = require("entity_db")
 
 local tt = E:register_t("decal_kr4_034_aladdin", "decal_kr4_hh_malagar")
@@ -69,14 +69,7 @@ tt.main_script.update = function(this, store)
 	S:queue("mirage_special_teleport")
 	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_in", this.pos)
 	U.y_animation_play_default(this, "goIn", true, store.tick_ts)
-	shoutbox.show(store, {
-		text_key = "ENEMY_MIRAGE_BATTLE_TAUNT_" .. this.line,
-		pos = V.v(this.pos.x - 30, this.pos.y + 40),
-		tail = "bottom-right",
-		duration = 3.5,
-		bg_color = {157, 42, 32, 255},
-		text_color = {255, 255, 255, 255}
-	})
+	cinematic.speak(store, "ENEMY_MIRAGE_BATTLE_TAUNT_" .. this.line, V.v(this.pos.x - 30, this.pos.y + 40), "bottom-right", "red", 3.5)
 	U.animation_start_default(this, "horn", true, store.tick_ts, false)
 	S:queue("mirage_special_nomad_spawn", {
 		delay = 0.7

@@ -20245,7 +20245,8 @@ tt.melee.attacks[1].hit_time = 0.4
 AC(tt, "ranged")
 tt.ranged.attacks[1].animation = "range"
 tt.ranged.attacks[1].bullet = "bullet_kr4_hh_sand"
-tt.ranged.attacks[1].bullet_start_offset = {v(12, 41)}
+tt.ranged.attacks[1].bullet_start_offset = {v(-13, 39)}
+tt.ranged.attacks[1].hold_advance = true
 tt.ranged.attacks[1].cooldown = 2
 tt.ranged.attacks[1].shoot_time = 0.59
 tt.ranged.attacks[1].min_range = 45
@@ -20418,7 +20419,7 @@ tt.bullet.damage_min = 8
 tt.bullet.damage_max = 12
 tt.bullet.flight_time = 0.5
 tt.bullet.pop = nil
-tt.bullet.miss_decal = nil
+tt.bullet.miss_decal = "kr4_hh_legion_archer_arrow_0005"
 tt.render.sprites[1].name = "kr4_hh_legion_archer_arrow_travel"
 tt.render.sprites[1].animated = true
 
@@ -20475,17 +20476,30 @@ tt.main_script.update = scripts.mod_track_target.update
 tt.render.sprites[1].name = "kr4_hh_malik_attack_ray_modifier_run"
 tt.render.sprites[1].z = Z_EFFECTS
 
-tt = RT("bullet_kr4_hh_sand", "bullet_griffin_bombardier")
+tt = RT("bullet_kr4_hh_sand", "bullet")
+tt.image_width = 104.17
+tt.main_script.update = scripts.ray_enemy.update
+tt.render.sprites[1].name = "kr4_hh_sand_mysthic_ray_travel"
+tt.render.sprites[1].anchor = v(0, 0.5)
+tt.render.sprites[1].loop = false
+tt.bullet.damage_type = DAMAGE_MAGICAL
 tt.bullet.damage_min = 220
 tt.bullet.damage_max = 260
-tt.bullet.flight_time = 0.5
-tt.bullet.pop = nil
-tt.bullet.miss_decal = nil
-tt.render.sprites[1].name = "kr4_hh_sand_mysthic_ray_travel"
-tt.render.sprites[1].animated = true
 tt.bullet.damage_radius = 95
+tt.bullet.hit_time = 0.1
+tt.bullet.max_track_distance = 0
 tt.bullet.hit_fx = "fx_kr4_hh_sand_mysthic_ray_explosion"
+tt.bullet.mod = "mod_kr4_hh_sand_mysthic_ray_hit"
 tt.sound_events.insert = "kr4_enemies_sandstorm_sand_mysthic_attack_1"
+
+tt = RT("mod_kr4_hh_sand_mysthic_ray_hit", "modifier")
+AC(tt, "render")
+tt.modifier.duration = 0.7
+tt.modifier.use_mod_offset = true
+tt.main_script.update = scripts.mod_track_target.update
+tt.render.sprites[1].name = "kr4_hh_sand_mysthic_ray_hit_run"
+tt.render.sprites[1].loop = false
+tt.render.sprites[1].z = Z_EFFECTS
 
 tt = RT("bullet_kr4_hh_carpet", "bullet_griffin_bombardier")
 tt.bullet.damage_min = 48

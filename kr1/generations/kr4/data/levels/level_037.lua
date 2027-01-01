@@ -34,12 +34,14 @@ function level:update(store)
 		e.render.sprites[1].prefix = "kr4_hh_croud_" .. p[3]
 		e.malik = p[1] < 512
 	end
+	local chair = SU.insert_sprite(store, "decal_kr4_037_chair", V.v(117, 489))
 	if self.awaiting_boss then
 		local fight = SU.insert_sprite(store, "controller_kr4_hh_boss", V.v(0, 0))
 		fight.stage, fight.boss, fight.path = "037", "malik", 4
 		fight.wave_thread, store.wave_spawn_thread = store.wave_spawn_thread, nil
-		SU.insert_sprite(store, "decal_kr4_037_chair", V.v(117, 489))
-		fight.actor = SU.insert_sprite(store, "decal_kr4_037_throne", V.v(117, 489))
+		fight.actor = SU.insert_sprite(store, "decal_kr4_037_throne", chair.pos)
+	else
+		chair.render.sprites[1].name = "kr4_hh_boss_defeat_decal"
 	end
 	while not store.waves_finished or LU.has_alive_enemies(store) or self.awaiting_boss do
 		coroutine.yield()

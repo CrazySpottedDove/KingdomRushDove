@@ -19,4 +19,8 @@ return {{
 	date = "2027-01-01",
 	author = "CrazySpottedDove",
 	message = "feat: 添加指定必须重新安装的更新的功能"
+}, {
+	date = "2027-01-01",
+	author = "CrazySpottedDove",
+	message = "fix: 修复部分还原性问题和英雄菜单开启后，音频回收和加载不对应的问题"
 }}

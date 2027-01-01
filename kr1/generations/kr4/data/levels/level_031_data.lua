@@ -210,7 +210,7 @@ return {
 			pos = v(1052, 405),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.2,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].z"] = Z_FLYING_HEROES + 1,
 			["render.sprites[1].name"] = "Stage30_tunel2_pc",
 			["render.sprites[1].animated"] = false
 		},
