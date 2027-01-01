@@ -41,7 +41,7 @@ tt.main_script.update = function(this, store)
 				coroutine.yield()
 			end
 			this.ui.clicked = false
-			this.ui.can_click = not this.repeatable
+			this.ui.can_click = false
 			if step[2] then
 				S:queue(step[2], {
 					delay = step.delay or 0
@@ -60,8 +60,6 @@ tt.main_script.update = function(this, store)
 		end
 	until not this.repeatable
 	this.ui.can_click = false
-	SU.fade_out_entity(store, this, 0, 0.5)
-	this.tween.remove = true
 end
 
 for _, name in ipairs({"velociraptor_eat_small", "velociraptor_eat_big", "prehistoric_dwarf_hit", "dino_nest_egg_explosion"}) do
@@ -98,10 +96,9 @@ tt.main_script.update = function(this, store)
 	simulation:queue_remove_entity(this)
 end
 
-local function hatch(pos)
-	local node = P:nearest_nodes(pos.x, pos.y, nil, nil, true)[1]
+local function hatch(pos, pi, spi, ni)
 	local raptor = E:create_entity("enemy_velociraptor")
-	raptor.nav_path.pi, raptor.nav_path.spi, raptor.nav_path.ni = node[1], node[2], node[3]
+	raptor.nav_path.pi, raptor.nav_path.spi, raptor.nav_path.ni = pi, spi, ni
 	raptor.pos = V.vclone(pos)
 	raptor.render.sprites[1].name = "spawn"
 	raptor.enemy.gold = 0
@@ -119,7 +116,8 @@ tt.main_script.update = function(this, store)
 	U.y_wait_unconditional(store, ts + 2 - store.tick_ts)
 	U.y_animation_play_default(this, "shake", nil, store.tick_ts)
 	U.y_wait_unconditional(store, ts + 4 - store.tick_ts)
-	hatch(this.pos)
+	local node = P:nearest_nodes(this.pos.x, this.pos.y, nil, nil, true)[1]
+	hatch(this.pos, node[1], node[2], node[3])
 	simulation:queue_remove_entity(this)
 end
 
@@ -132,33 +130,42 @@ tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_dino_nest_bottom"
 tt.render.sprites[1].z = Z_DECALS + 1
 tt.main_script.update = function(this, store)
-	local schedule = {}
-	for wave, batches in pairs(this.waves) do
-		local times = {}
-		for _, batch in ipairs(batches) do
-			for i = 0, batch[2] - 1 do
-				times[#times + 1] = batch[1] + i * batch[3]
+	local top = SU.insert_sprite(store, "decal_kr4_dino_nest_top", V.v(this.pos.x, this.pos.y - 16))
+	local pending = {}
+	local level = store.level
+	local wave = 0
+	while not store.waves_finished or #pending > 0 do
+		if wave ~= store.wave_group_number then
+			wave = store.wave_group_number
+			for _, batch in ipairs(this.waves[wave] or {}) do
+				pending[#pending + 1] = {
+					ts = store.tick_ts + batch[1],
+					count = batch[2],
+					interval = batch[3],
+					spi = batch[4]
+				}
+				level.pending_hatches = level.pending_hatches + batch[2]
 			end
 		end
-		schedule[wave] = times
-	end
-	local top = SU.insert_sprite(store, "decal_kr4_dino_nest_top", V.v(this.pos.x, this.pos.y - 16))
-	local wave, start, index
-	while not store.waves_finished do
-		if wave ~= store.wave_group_number then
-			wave, start, index = store.wave_group_number, store.tick_ts, 1
-		end
-		local times = schedule[wave]
-		if times and times[index] and store.tick_ts - start >= times[index] then
-			index = index + 1
-			S:queue("bush_egg_break_var" .. math.random(1, 3))
-			U.animation_start_default(top, "run", nil, store.tick_ts, false)
-			U.animation_start_default(this, "run", nil, store.tick_ts, false)
-			SU.insert_sprite(store, "fx_kr4_dino_nest_egg_explosion", this.pos)
-			hatch(this.pos)
-			U.y_animation_wait_default(top)
-			U.animation_start_default(this, "idle", nil, store.tick_ts, true)
-			U.animation_start_default(top, "idle", nil, store.tick_ts, true)
+		for i, batch in ipairs(pending) do
+			if store.tick_ts >= batch.ts then
+				batch.ts = batch.ts + batch.interval
+				batch.count = batch.count - 1
+				if batch.count == 0 then
+					table.remove(pending, i)
+				end
+				local pos = V.v(this.spawn_pos.x + math.random(-10, 10), this.spawn_pos.y + math.random(-5, 5))
+				S:queue("bush_egg_break_var" .. math.random(1, 3))
+				U.animation_start_default(top, "run", nil, store.tick_ts, false)
+				U.animation_start_default(this, "run", nil, store.tick_ts, false)
+				SU.insert_sprite(store, "fx_kr4_dino_nest_egg_explosion", V.v(pos.x, pos.y + 20))
+				hatch(pos, this.pi, batch.spi == 0 and math.random(1, 3) or batch.spi, this.ni)
+				U.y_animation_wait_default(top)
+				level.pending_hatches = level.pending_hatches - 1
+				U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+				U.animation_start_default(top, "idle", nil, store.tick_ts, true)
+				break
+			end
 		end
 		coroutine.yield()
 	end

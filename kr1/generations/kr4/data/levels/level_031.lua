@@ -29,6 +29,7 @@ local e=SU.insert_sprite(store,"decal_kr4_stage30_special_shine",V.v(p[1],p[2]),
 e.render.sprites[1].scale=V.v(p[3],p[3])
 end
 self.nests={}
+self.pending_hatches=0
 if store.level_mode==GAME_MODE_IRON then
 local plant=SU.insert_sprite(store,"decal_kr4_carnivorous_plant_def",V.v(310,339))
 plant.centers={{127,85,2,138},{134,-108,3,131}}
@@ -41,14 +42,18 @@ plant=SU.insert_sprite(store,"decal_kr4_carnivorous_plant_def",V.v(436,551))
 plant.centers={{118,-43,4,22}}
 else
 local plant=SU.insert_sprite(store,"decal_kr4_carnivorous_plant_def",V.v(475,345))
+plant.centers={{68,160,2,106},{151,-41,3,116}}
 plant.active_waves={5,8,15}
 plant=SU.insert_sprite(store,"decal_kr4_carnivorous_plant_def",V.v(763,375))
+plant.centers={{100,78,2,66},{134,-99,3,76}}
 plant.active_waves={4,7,8,10,13,14,15}
 local nest=SU.insert_sprite(store,"decal_kr4_dino_nest_bottom",V.v(517,605))
-nest.waves=store.level_mode==GAME_MODE_CAMPAIGN and {[2]={{20,3,5}},[11]={{2,5,2.5},{40,5,2.5}}} or {[1]={{10,3,5},{25,3,5},{40,3,5}}}
+nest.spawn_pos=nest.pos
+nest.pi,nest.ni=4,33
+nest.waves=store.level_mode==GAME_MODE_CAMPAIGN and {[2]={{20,3,5,1}},[11]={{2,5,2.5,1},{40,5,2.5,1}}} or {[1]={{10,3,5,1},{25,3,5,1},{40,3,5,1}}}
 self.nests[1]=nest
 end
-while not store.waves_finished or LU.has_alive_enemies(store) do
+while not store.waves_finished or self.pending_hatches>0 or LU.has_alive_enemies(store) do
 local ts=store.tick_ts
 for _,e in pairs(store.enemies) do
 local np=e.nav_path

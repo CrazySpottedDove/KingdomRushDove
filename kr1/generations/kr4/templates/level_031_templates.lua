@@ -12,7 +12,12 @@ tt = E:register_t("decal_kr4_demogorgon", "decal_kr4_dino_click")
 tt.render.sprites[1].prefix = "kr4_demogorgon"
 tt.render.sprites[1].name = "idle1"
 tt.ui.click_rect = V.r(-24, -24, 48, 48)
-tt.steps = {{"run", "stage_kr4_031_demogorgon"}}
+tt.repeatable = true
+tt.steps = {{
+	"run",
+	"stage_kr4_031_demogorgon",
+	delay = 0.2
+}}
 
 for name, steps in pairs({
 	stage30_miner_1 = {{"idle", 10, 15, "descanso"}, {"idle2", 5, 10, "susto"}},

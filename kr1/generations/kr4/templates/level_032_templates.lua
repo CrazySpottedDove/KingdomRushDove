@@ -1,3 +1,4 @@
+local cinematic = require("kr1.generations.kr4.data.cinematic")
 local E = require("entity_db")
 local LU = require("level_utils")
 local P = require("path_db")
@@ -5,6 +6,7 @@ local S = require("sound_db")
 local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
+local scripts = require("scripts")
 local signal = require("lib.hump.signal")
 local simulation = require("simulation")
 local v = V.v
@@ -12,6 +14,7 @@ local v = V.v
 local tt = E:register_t("decal_kr4_bush_easter_egg", "decal_kr4_dino_click")
 tt.render.sprites[1].prefix = "kr4_bush_easter_egg"
 tt.random_run = true
+tt.repeatable = true
 tt.ui.click_rect = V.r(-45, -30, 90, 64)
 tt.steps = {{"run", "bush_egg_break_var1"}, {"run", "bush_egg_break_var2"}, {"spawn", "bush_egg_break_var3", "bush_egg_spawn"}}
 
@@ -26,7 +29,10 @@ tt.render.sprites[1].prefix = "kr4_cueva_break"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 
-tt = E:register_t("decal_kr4_great_t_eaten_decal", "decal")
+tt = E:register_t("decal_kr4_great_t_eaten_decal", "decal_tween")
+tt.tween.remove = false
+tt.tween.run_once = true
+tt.tween.props[1].keys = {{0, 0}, {0.5, 255}}
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_eaten_decal"
 tt.render.sprites[1].name = "run"
@@ -38,13 +44,22 @@ tt.render.sprites[1].prefix = "kr4_great_t_meteor"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].z = Z_EFFECTS
 
-tt = E:register_t("decal_kr4_great_t_fire", "decal")
+tt = E:register_t("mod_kr4_great_t_fire", "modifier")
+E:add_comps(tt, "render", "dps")
+tt.main_script.insert = scripts.mod_dps.insert
+tt.main_script.update = scripts.mod_dps.update
+tt.modifier.duration = 0.3
+tt.dps.damage_every = 0.1
+tt.dps.damage_min, tt.dps.damage_max = 8, 8
+tt.dps.damage_type = DAMAGE_PHYSICAL
+tt.dps.kill = true
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_fire"
 tt.render.sprites[1].name = "run"
 tt.render.sprites[1].z = Z_DECALS + 1
 
-tt = E:register_t("fx_kr4_great_t_grietas", "fx")
+tt = E:register_t("decal_kr4_great_t_grietas", "decal_tween")
+tt.tween.props[1].keys = {{0, 0}, {0.5, 255}, {2.65, 255}, {3, 0}}
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_grietas"
 tt.render.sprites[1].name = "run"
@@ -110,9 +125,10 @@ tt.render.sprites[1].name = "run"
 tt.render.sprites[1].z = Z_EFFECTS
 tt.main_script.update = function(this, store)
 	local target = this.target
-	SU.y_fly_to(this, store, target.pos, 0.6, 85)
-	SU.insert_sprite(store, "fx_kr4_great_t_hit2", target.pos)
-	SU.insert_sprite(store, "fx_kr4_great_t_grietas", target.pos)
+	S:queue("dwarves_boss_dwarf_missile_release")
+	local dest = target.pos + target.unit.hit_offset
+	SU.y_fly_to(this, store, dest, 0.6, 85)
+	SU.insert_sprite(store, "fx_kr4_great_t_hit2", dest)
 	U.queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(125, 150), this.source_id, target.id))
 	simulation:queue_remove_entity(this)
 end
@@ -130,18 +146,24 @@ tt.main_script.update = function(this, store)
 	meteor.render.sprites[1].r = math.atan2(-900, -dx)
 	SU.y_fly_to(meteor, store, this.pos, 0.75, 0)
 	simulation:queue_remove_entity(meteor)
-	this.render.sprites[1].hidden = true
+	SU.fade_out_entity(store, this, 0, 0.5)
 	S:queue("kr4_enemies_boss_great_t_doomsday_explo")
 	SU.insert_sprite(store, "fx_kr4_great_t_meteor_explosion", this.pos)
-	local fire = SU.insert_sprite(store, "decal_kr4_great_t_fire", this.pos)
-	for i = 1, 30 do
-		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 60, 0, F_FLYING)
+	SU.insert_sprite(store, "decal_kr4_great_t_grietas", this.pos)
+	for i = 1, 15 do
+		local targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 30, 0, F_FLYING)
 		for _, target in ipairs(targets or {}) do
-			U.queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, 8, this.source_id, target.id))
+			local fire = U.get_modifier(target, "mod_kr4_great_t_fire")
+			if fire then
+				fire.modifier.ts = store.tick_ts
+			else
+				fire = E:create_entity("mod_kr4_great_t_fire")
+				fire.modifier.source_id, fire.modifier.target_id = this.source_id, target.id
+				simulation:queue_insert_entity(fire)
+			end
 		end
-		U.y_wait_unconditional(store, 0.1)
+		U.y_wait_unconditional(store, 0.2)
 	end
-	simulation:queue_remove_entity(fire)
 	simulation:queue_remove_entity(this)
 end
 
@@ -185,42 +207,33 @@ tt = E:register_t("decal_kr4_great_t_shaman", "decal_scripted")
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_shaman"
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
-E:add_comps(tt, "taunts")
-tt.taunts.shoutbox = {
-	tail = "side-left",
-	border_color = {145, 55, 35, 255}
-}
-for key, count in pairs({
-	INTRO = 2,
-	BATTLE = 5,
-	BOSSFIGHT = 1
-}) do
-	local set = E:clone_c("taunt_set")
-	set.format = key == "BOSSFIGHT" and "ENEMY_GREAT_T_BOSSFIGHT_START_%d" or "ENEMY_GREAT_T_" .. key .. "_TAUNT_%d"
-	set.end_idx = count
-	tt.taunts.sets[key] = set
-end
 tt.main_script.update = function(this, store)
-	local function speak(key, index, animation)
+	local function speak(key, animation)
 		U.y_animation_play_default(this, animation .. "_start", nil, store.tick_ts)
 		U.animation_start_default(this, animation .. "_loop", nil, store.tick_ts, true)
-		SU.y_show_taunt_set(store, this.taunts, key, index, v(this.pos.x - 60, this.pos.y + 205), 2, true)
+		cinematic.speak(store, "ENEMY_GREAT_T_" .. key, v(this.pos.x, this.pos.y + 133), "top", "red", 2.5)
+		U.y_wait_unconditional(store, 2.5)
 		U.y_animation_play_default(this, animation .. "_end", nil, store.tick_ts)
 		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 	end
-	if not store.restarted then
-		U.y_wait_unconditional(store, 4)
-		speak("INTRO", 1, "speak1")
-		speak("INTRO", 2, "speak2")
+	if this.wave_thread then
+		cinematic.start_intro(store)
+		local start = store.tick_ts
+		speak("INTRO_TAUNT_1", "speak1")
+		U.y_wait_unconditional(store, start + 4 - store.tick_ts)
+		speak("INTRO_TAUNT_2", "speak2")
+		cinematic.end_intro(store, this.wave_thread)
 	end
 	local taunt = store.tick_ts + math.random(10, 20)
 	while not store.waves_finished or LU.has_alive_enemies(store) do
 		if store.wave_group_number > 0 and store.tick_ts >= taunt then
-			speak("BATTLE", nil, "speak1")
+			speak("BATTLE_TAUNT_" .. math.random(5), "speak1")
 			taunt = store.tick_ts + math.random(10, 20)
 		end
 		coroutine.yield()
 	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
 	for i = 1, 3 do
 		S:queue("stage_kr4_032_boss_entrance_hit_" .. i)
 		U.animation_start_default(this, "shake1", nil, store.tick_ts, false)
@@ -228,7 +241,7 @@ tt.main_script.update = function(this, store)
 		U.animation_start_default(this.cave, "idle" .. (i + 1), nil, store.tick_ts, true)
 		U.y_animation_wait_default(this)
 	end
-	speak("BOSSFIGHT", 1, "speak")
+	speak("BOSSFIGHT_START_1", "speak")
 	S:queue("stage_kr4_032_boss_entrance_break")
 	U.animation_start_default(this, "shake2", nil, store.tick_ts, false)
 	U.y_animation_play_default(this.cave, "break", nil, store.tick_ts)
@@ -237,6 +250,8 @@ tt.main_script.update = function(this, store)
 	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 7, 1, P:get_start_node(7)
 	boss.pos = P:node_pos(7, 1, boss.nav_path.ni)
 	simulation:queue_insert_entity(boss)
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
 	signal.emit("boss_fight_start", boss)
 	local start, index, cycle = store.tick_ts, 1, 0
 	U.y_animation_wait_default(this)

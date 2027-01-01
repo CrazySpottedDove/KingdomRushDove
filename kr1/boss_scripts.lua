@@ -16147,7 +16147,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 	local roar, rain, crunch, shot = start + 12, start + 12, start + 8, start + 4
 	local check, meal = 0, 1
 	local plants = store.level.plants
-	local triggers = {108, 74}
+	local plant_nodes = {45, 79}
 	local action, target
 	local function ready()
 		local ts = store.tick_ts
@@ -16157,7 +16157,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 		check = ts + 0.15
 		local np = this.nav_path
 		local blocker = store.entities[this.enemy.blockers[1]]
-		if not blocker and plants[meal] and P:nodes_to_defend_point(np.pi, np.spi, np.ni) <= triggers[meal] then
+		if not blocker and plants[meal] and np.ni >= plant_nodes[meal] then
 			action, target = "instakill", plants[meal]
 			return true
 		end
@@ -16168,7 +16168,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 		if ts >= rain then
 			for _, soldier in pairs(store.soldiers) do
 				if not soldier.health.dead then
-					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 150, 0, F_FLYING)
+					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 75, 0, F_FLYING)
 					if group and #group >= 2 then
 						local x, y = 0, 0
 						for _, unit in ipairs(group) do
@@ -16184,7 +16184,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 			action, target = "instakill", blocker
 			return true
 		elseif not blocker and ts >= shot then
-			target = U.find_nearest_soldier(store.soldiers, this.pos, 220, 600, F_RANGED, F_FLYING)
+			target = U.find_nearest_soldier(store.soldiers, this.pos, 110, 300, F_RANGED, F_FLYING)
 			if target then
 				action = "ranged"
 				return true
@@ -16199,13 +16199,17 @@ function scripts.enemy_boss_great_t.update(this, store)
 			local ts = store.tick_ts
 			if action == "rugido" then
 				roar = ts + 12
-				S:queue("kr4_enemies_boss_great_t_roar")
+				S:queue("kr4_enemies_boss_great_t_roar", {
+					delay = 0.4
+				})
 				U.animation_start_default(this, action, true, ts, false)
-				if not SU.y_enemy_wait(store, this, 0.77) then
+				if not SU.y_enemy_wait(store, this, 0.42) then
 					SU.insert_sprite(store, "fx_kr4_great_t_rugido_fx", this.pos, true)
 					local shake = E:create_entity("aura_screen_shake")
 					shake.aura.amplitude, shake.aura.duration = 0.4, 0.97
 					simulation:queue_insert_entity(shake)
+				end
+				if not SU.y_enemy_wait(store, this, 0.35) then
 					for _, tower in pairs(store.towers) do
 						if tower.tower.can_be_mod and not tower.tower_holder then
 							local block = SU.insert_sprite(store, "decal_kr4_great_t_rugido_decal", tower.pos)
@@ -16231,7 +16235,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 				U.animation_start_default(this, action, flip, ts, false)
 				if not SU.y_enemy_wait(store, this, 0.6) then
 					S:queue("kr4_enemies_boss_great_t_hit_ranged")
-					local rock = SU.insert_sprite(store, "decal_kr4_great_t_proyectile", V.v(this.pos.x + (flip and -55 or 55), this.pos.y + 70), flip)
+					local rock = SU.insert_sprite(store, "decal_kr4_great_t_proyectile", V.v(this.pos.x + (flip and -35 or 35), this.pos.y + 90), flip)
 					rock.target, rock.source_id = target, this.id
 				end
 			else
@@ -16239,7 +16243,8 @@ function scripts.enemy_boss_great_t.update(this, store)
 				U.animation_start_default(this, action, flip, ts, false)
 				if not SU.y_enemy_wait(store, this, 0.4) then
 					S:queue("kr4_enemies_boss_great_t_crunch")
-					SU.insert_sprite(store, "fx_kr4_great_t_instakill", target.pos, flip)
+					local offset = target == plants[meal] and V.v(97, 15) or V.v(75, 19)
+					SU.insert_sprite(store, "fx_kr4_great_t_instakill", V.v(this.pos.x + (flip and -offset.x or offset.x), this.pos.y + offset.y), flip)
 					if target == plants[meal] then
 						meal = meal + 1
 						target.eaten = true
@@ -16262,9 +16267,10 @@ function scripts.enemy_boss_great_t.update(this, store)
 		delay = 0.0666
 	})
 	LU.kill_all_enemies(store, true)
-	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	local death_ts = store.tick_ts
+	U.y_animation_play_default(this, "death", nil, death_ts)
 	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)
-	U.y_wait_unconditional(store, 6)
+	U.y_wait_unconditional(store, death_ts + 6 - store.tick_ts)
 	this.defeated = true
 	simulation:queue_remove_entity(this)
 end
@@ -16693,16 +16699,10 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 	U.y_animation_play_default(this, alric and "deathIn" or "death", nil, store.tick_ts)
 	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)
 	local key = mirage and "ENEMY_MIRAGE_" or alric and "ENEMY_ALRIC_BOSSFIGHT_" or "ENEMY_MALIK_"
-	local color = (mirage or alric) and {157, 42, 32, 255} or {165, 70, 16, 255}
+	local cinematic = require("kr1.generations.kr4.data.cinematic")
+	local color = (mirage or alric) and "red" or "orange"
 	for i = 1, 2 do
-		shoutbox.show(store, {
-			text_key = key .. "END_TAUNT_" .. i,
-			duration = 2.5,
-			pos = v(this.pos.x, this.pos.y + 65),
-			tail = "bottom",
-			bg_color = color,
-			text_color = {255, 255, 255, 255}
-		})
+		cinematic.speak(store, key .. "END_TAUNT_" .. i, v(this.pos.x, this.pos.y + (mirage and 50 or 65)), "bottom", color, 2.5)
 		U.y_wait_unconditional(store, 2.5)
 	end
 	if mirage then

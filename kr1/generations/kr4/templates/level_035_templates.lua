@@ -7,7 +7,7 @@ local TU = require("all.tower_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 local signal = require("lib.hump.signal")
-local shoutbox = require("shoutbox")
+local cinematic = require("kr1.generations.kr4.data.cinematic")
 local simulation = require("simulation")
 
 local tt = E:register_t("tower_kr4_035_sarcophagus", "tower")
@@ -96,14 +96,7 @@ end
 local function taunt(store, actor, key, dying)
 	U.animation_start_default(actor, dying and "tauntDeath" or "taunt", nil, store.tick_ts, true)
 	U.y_wait_unconditional(store, 0.3)
-	shoutbox.show(store, {
-		text_key = "ENEMY_SHATRA_" .. key,
-		pos = V.v(actor.pos.x, actor.pos.y - 25),
-		tail = "top",
-		duration = 2.5,
-		bg_color = {87, 39, 122, 255},
-		text_color = {255, 255, 255, 255}
-	})
+	cinematic.speak(store, "ENEMY_SHATRA_" .. key, V.v(actor.pos.x, actor.pos.y - 25), "top", "violet", 2.5)
 	U.y_wait_unconditional(store, 2.5)
 	U.animation_start_default(actor, dying and "idleDeath" or "idleFight", nil, store.tick_ts, true)
 end
@@ -117,6 +110,14 @@ local function ship(store, pos, ray)
 		delay = ray and 1.36 or 1.63
 	})
 	return SU.insert_sprite(store, ray and "fx_kr4_035_dr_run" or "fx_kr4_035_ab_run", pos)
+end
+
+tt = E:register_t("decal_kr4_035_dafpunk_goblins", "decal")
+for i = 1, 3 do
+	local s = E:clone_c("sprite")
+	s.name = "kr4_hh_dafpunk_goblins_layer" .. i .. "_run"
+	s.z, s.draw_order = Z_OBJECTS_COVERS, i
+	tt.render.sprites[i] = s
 end
 
 tt = E:register_t("decal_kr4_035_shatra", "decal_scripted")
@@ -136,7 +137,7 @@ tt.ray_priority = {
 for i = 1, 7 do
 	local s = E:clone_c("sprite")
 	s.prefix = "kr4_hh_shatra_layer" .. i
-	s.name, s.draw_order, s.hidden = "idle", i, true
+	s.name, s.draw_order = "idle", i
 	s.z = Z_OBJECTS_COVERS
 	tt.render.sprites[i] = s
 end
@@ -148,7 +149,6 @@ tt.main_script.update = function(this, store)
 	signal.emit("start-cinematic")
 	signal.emit("wave-notification", "icon", "enemy_shatra")
 	U.mark_seen(store, "enemy_shatra")
-	U.sprites_show(this)
 	S:queue("shatra_intro")
 	U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
 	S:queue("MusicBossFight_kr4_035")

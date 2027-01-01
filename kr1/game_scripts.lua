@@ -53401,12 +53401,18 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					end
 				elseif action == "heal" then
 					next_action = ts + 7
-					S:queue("kr4_enemies_sandstorm_sand_mysthic_heal")
-					SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing", this.pos)
-					if not targets[1].health.dead then
-						U.heal(targets[1], 180)
-						local fx = SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing_modifier", targets[1].pos)
-						fx.render.sprites[1].offset = targets[1].unit.mod_offset
+					S:queue("kr4_enemies_sandstorm_sand_mysthic_heal", {
+						delay = 0.2
+					})
+					local target = targets[1]
+					if not target.health.dead then
+						U.heal(target, 180)
+						SU.insert_sprite(store, "fx_kr4_hh_sand_mysthic_healing", target.pos).pos = target.pos
+						for _, unit in ipairs({this, target}) do
+							local fx = SU.insert_sprite(store, "decal_kr4_hh_sand_mysthic_healing", unit.pos)
+							fx.pos = unit.pos
+							fx.render.sprites[1].offset = unit.unit.mod_offset
+						end
 					end
 				elseif action == "shadowOut" then
 					next_action = ts + 4
@@ -53425,6 +53431,7 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					eagle.from_falconeer = true
 					eagle.nav_path.pi, eagle.nav_path.spi, eagle.nav_path.ni = np.pi, np.spi, np.ni
 					sprite.angles.walk = {"aloneWalk", "aloneWalkUp", "aloneWalkDown"}
+					sprite.angles.idle = {"aloneIdle"}
 					this.unit.death_animation = "aloneDeath"
 				elseif action == "range" then
 					next_action = ts + 1.15

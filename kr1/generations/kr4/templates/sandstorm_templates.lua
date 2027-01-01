@@ -1,6 +1,6 @@
 local P = require("path_db")
 local signal = require("lib.hump.signal")
-local shoutbox = require("shoutbox")
+local cinematic = require("kr1.generations.kr4.data.cinematic")
 local E = require("entity_db")
 local S = require("sound_db")
 local SU = require("script_utils")
@@ -43,10 +43,16 @@ tt.main_script.update = function(this, store)
 	simulation:queue_remove_entity(this)
 end
 
-for _, name in ipairs({"sand_mysthic_healing", "sand_mysthic_healing_modifier", "sand_mysthic_ray_explosion", "magic_carpet_explosion", "war_elephant_drummer_decal", "djini_polymorph_unit_effect"}) do
+for _, name in ipairs({"sand_mysthic_healing", "sand_mysthic_ray_explosion", "magic_carpet_explosion", "war_elephant_drummer_decal", "djini_polymorph_unit_effect"}) do
 	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
 	tt.render.sprites[1].name = "kr4_hh_" .. name .. "_run"
 end
+
+tt = E:register_t("decal_kr4_hh_sand_mysthic_healing", "decal_tween")
+tt.render.sprites[1].name = "kr4_hh_sand_mysthic_healing_modifier_run"
+tt.render.sprites[1].anchor.y = 0.3
+tt.render.sprites[1].z = Z_EFFECTS
+tt.tween.props[1].keys = {{0, 255}, {2, 255}, {2.266, 0}}
 
 tt = E:register_t("decal_kr4_hh_drummer_buff", "decal_scripted")
 tt.render.sprites[1].name = "kr4_hh_war_elephant_drummer_buff_unit_run"
@@ -172,26 +178,43 @@ tt.main_script.update = function(this, store)
 	end
 end
 
+local function fight_ready(store)
+	return store.wave_group_number >= 15
+end
+
+local function seated_animation(store, actor, name, interruptible)
+	U.animation_start_default(actor, name, nil, store.tick_ts, false)
+	while actor.render.sprites[1].runs == 0 do
+		if interruptible and fight_ready(store) then
+			return true
+		end
+		coroutine.yield()
+	end
+end
+
 local function speak(store, actor, key, count, color, x, y, tail)
 	for i = 1, count do
-		shoutbox.show(store, {
-			text_key = key .. (count == 1 and math.random(5) or i),
-			pos = V.v(actor.pos.x + x, actor.pos.y + y),
-			tail = tail,
-			duration = 2.5,
-			bg_color = color,
-			text_color = {255, 255, 255, 255}
-		})
-		U.y_wait_unconditional(store, 2.5)
+		cinematic.speak(store, key .. (count == 1 and math.random(5) or i), V.v(actor.pos.x + x, actor.pos.y + y), tail, color, 2.5)
+		if U.y_wait(store, 2.5, count == 1 and fight_ready) then
+			require("shoutbox").clear(store.game_gui)
+			return true
+		end
 	end
 end
 
 local function seated_taunt(store, actor, key, count)
-	U.y_animation_play_default(actor, "sitTauntIn", nil, store.tick_ts)
+	local interruptible = count == 1
+	if seated_animation(store, actor, "sitTauntIn", interruptible) then
+		return
+	end
 	U.animation_start_default(actor, "sitTauntLoop", nil, store.tick_ts, true)
-	U.y_wait_unconditional(store, 0.3)
-	speak(store, actor, "ENEMY_MALIK_" .. key, count, {165, 70, 16, 255}, 15, 90, "bottom-left")
-	U.y_animation_play_default(actor, "sitTauntEnd", nil, store.tick_ts)
+	if U.y_wait(store, 0.3, interruptible and fight_ready) then
+		return
+	end
+	if speak(store, actor, "ENEMY_MALIK_" .. key, count, "orange", 65, 48, "bottom-left") then
+		return
+	end
+	seated_animation(store, actor, "sitTauntEnd", interruptible)
 	U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
 end
 
@@ -212,21 +235,16 @@ tt.main_script.update = function(this, store)
 	local malik = this.boss == "malik"
 	local alric = this.boss == "alric"
 	local actor = this.actor
-	local red = {157, 42, 32, 255}
 	if actor then
-		signal.emit("hide-gui")
-		signal.emit("start-cinematic")
+		cinematic.start_intro(store)
 		if malik then
 			seated_taunt(store, actor, "INTRO_TAUNT_", 2)
 		else
 			teleport(store, actor, true)
-			speak(store, actor, "ENEMY_MIRAGE_INTRO_TAUNT_", 2, red, -30, 40, "bottom-right")
+			speak(store, actor, "ENEMY_MIRAGE_INTRO_TAUNT_", 2, "red", -30, 40, "bottom-right")
 			teleport(store, actor, false)
 		end
-		signal.emit("end-cinematic")
-		signal.emit("show-gui")
-		U.y_wait_unconditional(store, 0.75)
-		store.wave_spawn_thread = this.wave_thread
+		cinematic.end_intro(store, this.wave_thread)
 	end
 	local taunt, gesture = store.tick_ts + math.random(10, 20), store.tick_ts + math.random(7, 15)
 	while store.wave_group_number < 15 do
@@ -238,11 +256,13 @@ tt.main_script.update = function(this, store)
 			S:queue(angry and "malik_sitted_taunt_bolt" or "malik_sitted_taunt_laught", {
 				delay = angry and 0.1 or 0.16
 			})
-			U.y_animation_play_default(actor, angry and "sitAngry" or "sitLaugh", nil, store.tick_ts)
+			seated_animation(store, actor, angry and "sitAngry" or "sitLaugh", true)
 			U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
 			gesture, taunt = store.tick_ts + math.random(7, 15), taunt + 5
 		end
-		coroutine.yield()
+		if not fight_ready(store) then
+			coroutine.yield()
+		end
 	end
 	local pi = this.path
 	local ni = malik and 45 or alric and 65 or 55
@@ -272,12 +292,12 @@ tt.main_script.update = function(this, store)
 		U.y_animation_play_default(actor, "twisterOut", nil, store.tick_ts)
 		U.y_animation_play_default(actor, "tauntIn", nil, store.tick_ts)
 		U.animation_start_default(actor, "tauntLoop", nil, store.tick_ts, true)
-		speak(store, actor, "ENEMY_ALRIC_BOSSFIGHT_INTRO_TAUNT_", 2, red, 30, 40, "bottom-left")
+		speak(store, actor, "ENEMY_ALRIC_BOSSFIGHT_INTRO_TAUNT_", 2, "red", 30, 40, "bottom-left")
 		U.y_animation_play_default(actor, "tauntOut", nil, store.tick_ts)
 	else
 		actor = SU.insert_sprite(store, "decal_kr4_034_mirage", pos)
 		teleport(store, actor, true)
-		speak(store, actor, "ENEMY_MIRAGE_BOSSFIGHT_INTRO_TAUNT_", 2, red, -30, 40, "bottom-right")
+		speak(store, actor, "ENEMY_MIRAGE_BOSSFIGHT_INTRO_TAUNT_", 2, "red", -30, 40, "bottom-right")
 	end
 	simulation:queue_remove_entity(actor)
 	local boss = SU.insert_sprite(store, "enemy_" .. this.boss, malik and actor.pos or pos, this.boss == "mirage_path")
