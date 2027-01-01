@@ -259,19 +259,6 @@ end
 
 function screen:resize()
 	local x, y, safe_w, safe_h = love.window.getSafeArea()
-
-	if IS_ANDROID then
-		local w, h = G.getDimensions()
-
-		if w >= h * 2 then
-			local margin = h * 0.04
-			local right = math.min(x + safe_w, w - margin)
-
-			x = math.max(x, margin)
-			safe_w = right - x
-		end
-	end
-
 	local scale = math.min(safe_w / REF_W, safe_h / REF_H)
 
 	if self.window then
@@ -292,18 +279,6 @@ function screen:resize()
 
 	GGLabel.static.font_scale = scale
 	GGLabel.static.ref_h = REF_H
-end
-
-function screen:get_background_viewport()
-	if IS_ANDROID then
-		local window = self.window
-
-		return window.origin.x, window.origin.y, window.size.x * window.scale.x, window.size.y * window.scale.y
-	end
-
-	local w, h = G.getDimensions()
-
-	return 0, 0, w, h
 end
 
 function screen:ensure_numeric_keyboard()
@@ -1868,12 +1843,12 @@ function screen:build_settings()
 		local data = {
 			locale = source.locale,
 			fps = tonumber(source.fps) or rates[#rates],
-			renderer = source.renderer,
 			update_last_site = source.update_last_site,
 			skip_settings = source.launch_options.skip_settings,
 			auto_save_on_close = source.launch_options.auto_save_on_close
 		}
 		if not IS_ANDROID then
+			data.renderer = source.renderer
 			data.resolution = source.width .. " × " .. source.height
 			data.fullscreen = source.fullscreen
 			data.vsync = source.vsync
@@ -1947,7 +1922,7 @@ function screen:build_settings()
 					label = "Vulkan",
 					value = "vulkan"
 				}, {
-					label = IS_ANDROID and "OpenGL ES" or "OpenGL",
+					label = "OpenGL",
 					value = "opengl"
 				}}
 			},
@@ -2007,12 +1982,12 @@ function screen:build_settings()
 		edited.locale = data.locale
 		edited.update_last_site = data.update_last_site
 		edited.fps = data.fps
-		edited.renderer = data.renderer
 		edited.launch_options.skip_settings = data.skip_settings
 		edited.launch_options.auto_save_on_close = data.auto_save_on_close
 		if not IS_ANDROID then
 			local width, height = data.resolution:match("^(%d+) × (%d+)$")
 
+			edited.renderer = data.renderer
 			edited.width, edited.height = tonumber(width), tonumber(height)
 			edited.fullscreen = data.fullscreen
 			edited.vsync = data.vsync
@@ -2534,7 +2509,7 @@ function screen:init(params, recovery, done_callback, map, page)
 			if uploaded then
 				self:set_background(image)
 				local width, height = data:getDimensions()
-				local _, _, window_w, window_h = self:get_background_viewport()
+				local window_w, window_h = G.getDimensions()
 				local scale = math.max(window_w / width, window_h / height)
 				local visible_w, visible_h = window_w / scale, window_h / scale
 				local left, top = (width - visible_w) / 2, (height - visible_h) / 2
@@ -2798,9 +2773,8 @@ function screen:draw()
 	end
 
 	local w, h = G.getDimensions()
-	local x, y, viewport_w, viewport_h = self:get_background_viewport()
 	local iw, ih = self.background:getDimensions()
-	local scale = math.max(viewport_w / iw, viewport_h / ih)
+	local scale = math.max(w / iw, h / ih)
 	local dpi = love.window.getDPIScale()
 	local target = self.background_ui_target
 	local canvas = target and target[1]
@@ -2823,14 +2797,7 @@ function screen:draw()
 	G.push("all")
 	G.setBlendMode("alpha")
 	G.setColor(1, 1, 1)
-	if IS_ANDROID then
-		G.push("all")
-		G.intersectScissor(x, y, viewport_w, viewport_h)
-	end
-	G.draw(self.background, x + (viewport_w - iw * scale) / 2, y + (viewport_h - ih * scale) / 2, 0, scale, scale)
-	if IS_ANDROID then
-		G.pop()
-	end
+	G.draw(self.background, (w - iw * scale) / 2, (h - ih * scale) / 2, 0, scale, scale)
 
 	G.setCanvas(target)
 	G.clear(0, 0, 0, 0)
