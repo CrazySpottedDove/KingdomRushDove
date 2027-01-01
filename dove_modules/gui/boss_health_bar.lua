@@ -391,8 +391,8 @@ function BossHealthBar:trigger_damage_effect(damage_ratio)
 				self.shake_offset.y = 0
 				-- 第一次震动
 				timer:tween(0.08, self.shake_offset, {
-					x = shake_intensity * (math.random() - 0.5) * 2,
-					y = shake_intensity * (math.random() - 0.5) * 2
+					x = shake_intensity * (love.math.random() - 0.5) * 2,
+					y = shake_intensity * (love.math.random() - 0.5) * 2
 				}, "out-elastic", function()
 					-- 震动回弹
 					timer:tween(0.12, self.shake_offset, {

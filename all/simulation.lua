@@ -21,7 +21,6 @@ function simulation:init(store, system_names)
 	d.tick_ts = 0
 	d.ts = 0
 	d.to = 0
-	d.to_gui = 0
 	d.paused = false
 	d.step = false
 	d.step_render = false

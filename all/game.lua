@@ -558,7 +558,7 @@ function game:update(dt)
 	end
 
 	local d = self.simulation.store
-	dt = adaptive_fps:update(dt)
+	local sim_dt = adaptive_fps:update(dt)
 
 	if d.paused then
 		d.dt = 0
@@ -569,7 +569,7 @@ function game:update(dt)
 			d.render_lag = 0
 		end
 	else
-		d.dt = dt * d.speed_factor
+		d.dt = sim_dt * d.speed_factor
 		d.ts = d.ts + d.dt
 		d.to = d.to + d.dt
 		local step = d.tick_length
@@ -586,15 +586,12 @@ function game:update(dt)
 		d.render_lag = DRAW_FPS * step > math.max(1, d.speed_factor) and 1 - d.to / step or 0
 	end
 
-	self.simulation:render_update(dt)
+	self.simulation:render_update(sim_dt)
 	d.step_render = false
-	d.to_gui = d.to_gui + dt
-	while d.to_gui >= adaptive_fps.tick_length do
-		d.to_gui = d.to_gui - adaptive_fps.tick_length
-		perf.start("game_gui:update")
-		self.game_gui:update(adaptive_fps.tick_length)
-		perf.stop("game_gui:update")
-	end
+
+	perf.start("game_gui:update")
+	self.game_gui:update(dt)
+	perf.stop("game_gui:update")
 	return true
 end
 

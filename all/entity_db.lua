@@ -5,6 +5,7 @@ require("lib.klua.table")
 
 local gc = require("gc")
 local copy = table.deepclone
+local template_seed = os.time()
 
 local entity_db = {
 	last_id = 1,
@@ -36,6 +37,7 @@ end
 -- 实体数据库的首次初始化，实际的初始化逻辑，只负责将组件和实体模板从文件加载到内存中。
 --- 插件应当 HOOK 该函数，来实现自己定义的组件和实体模板的加载（不要在这个HOOK中做其他事情！）。
 function entity_db:load()
+	self.template_rng = love.math.newRandomGenerator(template_seed)
 	require("components")
 	require("templates")
 	require("game_templates")

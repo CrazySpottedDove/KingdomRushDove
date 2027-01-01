@@ -209,7 +209,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
 }
 
 return {
@@ -5996,6 +5996,12 @@ return {
 	PLUGIN_MGR_ERR_BATCH_QUERY_PARSE = "批量查询响应解析失败",
 	PLUGIN_MGR_ERR_CANNOT_CHOOSE_PACK_SITE = "无法选择整合包商店地址",
 	PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE = "无法选择插件商店地址",
+	PLUGIN_MGR_ERR_CONFIG_EMPTY = "配置文件 %s 为空。",
+	PLUGIN_MGR_ERR_CONFIG_ENTRY = "config.lua 的 entry 应为「%s」，实际为「%s」。",
+	PLUGIN_MGR_ERR_CONFIG_READ = "无法读取配置文件 %s。",
+	PLUGIN_MGR_ERR_CONFIG_RETURN = "%s 应返回 table，实际返回 %s。",
+	PLUGIN_MGR_ERR_CONFIG_RUNTIME = "配置运行错误（%s）",
+	PLUGIN_MGR_ERR_CONFIG_SYNTAX = "配置语法错误（%s）",
 	PLUGIN_MGR_ERR_CONFIG_WRITE = "写入插件 config.lua 失败",
 	PLUGIN_MGR_ERR_COVER_TOO_LARGE = "封面图不能超过 100 MB",
 	PLUGIN_MGR_ERR_COVER_UPLOAD = "封面上传失败：%s",
@@ -6054,9 +6060,7 @@ return {
 	PLUGIN_MGR_ERR_PLUGIN_LIST_PARSE = "插件列表解析失败",
 	PLUGIN_MGR_ERR_PLUGIN_NO_ENTRY = "插件缺少 entry 字段",
 	PLUGIN_MGR_ERR_PLUGIN_NO_FILENAME = "插件缺少下载文件名",
-	PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE = "安装包中的 config.lua 无效或与插件「%s」不匹配。",
-	PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE = "无法读取已有配置 %s，已保留原插件。",
-	PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG = "安装包中的 %s_config.lua 无效。",
+	PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE = "已有配置读取失败，已保留原插件。%s",
 	PLUGIN_MGR_ERR_UNKNOWN = "未知错误",
 	PLUGIN_MGR_ERR_UNZIP_PACK = "解压整合包失败：%s",
 	PLUGIN_MGR_ERR_UPLOAD = "上传失败：%s",

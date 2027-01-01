@@ -270,11 +270,10 @@ local clock_block = ffi.typeof([[
 		double tick_ts[$];
 		double ts[$];
 		double to[$];
-		double to_gui[$];
 		double fps[$];
 		int8_t counter[$];
 	}
-]], clock_size, clock_size, clock_size, clock_size, clock_size, clock_size)
+]], clock_size, clock_size, clock_size, clock_size, clock_size)
 local clocks, clock_count, original_update
 
 local function record_update(game, dt)
@@ -291,7 +290,6 @@ local function record_update(game, dt)
 		clock.tick_ts[slot] = store.tick_ts
 		clock.ts[slot] = store.ts
 		clock.to[slot] = store.to
-		clock.to_gui[slot] = store.to_gui
 		clock.fps[slot] = adaptive_fps.fps
 		clock.counter[slot] = adaptive_fps.counter
 		clock_count = clock_count + 1
@@ -621,7 +619,6 @@ function time_rewind:finish(game)
 	if self.clock_cursor < clock_count and clock.tick_ts[slot] == store.tick_ts then
 		store.ts = clock.ts[slot]
 		store.to = clock.to[slot]
-		store.to_gui = clock.to_gui[slot]
 		adaptive_fps.counter = clock.counter[slot]
 		adaptive_fps.fps = clock.fps[slot]
 		adaptive_fps.tick_length = 1 / adaptive_fps.fps

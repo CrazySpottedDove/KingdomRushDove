@@ -188,6 +188,11 @@ function game.check_clock(harness, args)
 	local function run(fps)
 		local current, previous = {}, {}
 		local current_y, previous_y = {}, {}
+		local gui_frames, gui_time = 0, 0
+		local clock = g.game_gui.timer:during(seconds + 1, function(dt)
+			gui_frames = gui_frames + 1
+			gui_time = gui_time + dt
+		end)
 		for i = 1, fps * seconds do
 			d.paused = false
 			if i == 5 * fps + 1 then
@@ -195,6 +200,7 @@ function game.check_clock(harness, args)
 			end
 			local ts = d.tick_ts
 			g:update(1 / fps)
+			assert(gui_frames == i and math.abs(gui_time - i / fps) < 1e-8, "GUI clock drift at frame " .. i)
 			assert(d.tick_length == 1 / hz and math.abs(d.tick_ts - math.floor(i * hz / fps) / hz) < 1e-8, "clock drift at frame " .. i)
 			if fps > hz then
 				if ts ~= d.tick_ts then
@@ -224,6 +230,7 @@ function game.check_clock(harness, args)
 				harness.director:draw()
 			end
 		end
+		g.game_gui.timer:cancel(clock)
 		assert(d.wave_group_number > 0)
 	end
 	run(DRAW_FPS)
@@ -433,10 +440,10 @@ function game.check_rewind(harness, args)
 	local speed = d.speed_factor
 	local fps = require("dove_modules.perf.adaptive_fps")
 	local function schedule()
-		return string.format("fps=%.17g counter=%d to=%.17g to_gui=%.17g", fps.fps, fps.counter, d.to, d.to_gui)
+		return string.format("fps=%.17g counter=%d to=%.17g", fps.fps, fps.counter, d.to)
 	end
 	local original = schedule()
-	local to, to_gui, clock, rate, counter = d.to, d.to_gui, d.ts, fps.fps, fps.counter
+	local to, clock, rate, counter = d.to, d.ts, fps.fps, fps.counter
 	check:checkpoint()
 	local function advance()
 		g.game_gui:change_speed_factor(1)
@@ -462,12 +469,12 @@ function game.check_rewind(harness, args)
 		assert(not g.game_gui.time_rewind_view)
 		check.phase = "continuation [" .. original .. "] vs [" .. schedule() .. "]"
 		if args.control_clock then
-			d.to, d.to_gui, d.ts = to, to_gui, clock
+			d.to, d.ts = to, clock
 			fps.counter = counter
 			fps:set_fps(rate)
 			check.phase = "controlled continuation"
 		else
-			assert(d.to == to and d.to_gui == to_gui and d.ts == clock and fps.counter == counter and fps.fps == rate, check.phase .. string.format(" ts=%.17g vs %.17g", clock, d.ts))
+			assert(d.to == to and d.ts == clock and fps.counter == counter and fps.fps == rate, check.phase .. string.format(" ts=%.17g vs %.17g", clock, d.ts))
 		end
 		advance()
 		check:verify(check.ticks)

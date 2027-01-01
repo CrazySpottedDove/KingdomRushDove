@@ -77,6 +77,7 @@ tt.render.sprites[1].prefix = "kr4_hh_djini_sand_tower"
 tt.render.sprites[1].name = "start"
 tt.render.sprites[1].anchor.y = 0.34
 tt.render.sprites[1].offset.y = 20
+tt.render.sprites[1].sort_y_offset = -1
 tt.main_script.update = function(this, store)
 	local tower = this.target
 	SU.tower_block_inc(tower)
@@ -86,9 +87,11 @@ tt.main_script.update = function(this, store)
 	U.y_wait(store, 10, function()
 		return not store.entities[tower.id]
 	end)
-	U.y_animation_play_default(this, "end", nil, store.tick_ts)
+	U.animation_start_default(this, "end", nil, store.tick_ts, false)
+	U.y_wait(store, 0.33)
 	U.sprites_show(tower, nil, nil, true)
 	SU.tower_block_dec(tower)
+	U.y_animation_wait_default(this)
 	simulation:queue_remove_entity(this)
 end
 
@@ -213,7 +216,7 @@ local function seated_taunt(store, actor, key, count)
 	if U.y_wait(store, 0.3, interruptible and fight_ready) then
 		return
 	end
-	if speak(store, actor, "ENEMY_MALIK_" .. key, count, "orange", 65, 48, "bottom-left") then
+	if speak(store, actor, "ENEMY_MALIK_" .. key, count, "orange", 40, 48, "bottom-left") then
 		return
 	end
 	seated_animation(store, actor, "sitTauntEnd", interruptible)
@@ -357,9 +360,13 @@ tt.main_script.update = function(this, store)
 			if ts >= batch.ts then
 				local cfg, n = batch.event, batch.index
 				local name = this.nomads and "legion_nomad" or n <= cfg[9] and "hammerhold_citizen_rugmerchant" or n <= cfg[9] + cfg[10] and "hammerhold_citizen_snakecharmer" or "hammerhold_citizen"
-				local e = SU.insert_sprite(store, "enemy_" .. name, V.v(cfg[3] + math.random(-4, 4), cfg[4] + math.random(-4, 4)), cfg[11])
+				local pos = this.nomads and V.v(cfg[3] + math.random(-4, 4), cfg[4] + math.random(-4, 4)) or cfg[3]
+				local e = SU.insert_sprite(store, "enemy_" .. name, pos, cfg[11])
 				e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = cfg[5], cfg[6], cfg[7]
 				e.ambush = this.nomads
+				if not this.nomads then
+					e.motion.forced_waypoint = V.vclone(cfg[4])
+				end
 				if n == cfg[12] then
 					table.remove(spawns, i)
 				else

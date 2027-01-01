@@ -86,6 +86,29 @@ local checks = coroutine.create(function()
 	launcher:show_page("plugins")
 	local view = launcher.plugin_manager
 	local paths = require("plugin_paths")
+	local settings = "demo_config.lua"
+	local parsed = assert(paths.parse_install_config(settings, [[
+		local values = {}
+		for i, value in ipairs({"2.9", "1.1"}) do
+			table.insert(values, math.floor(tonumber(value)))
+		end
+		table.sort(values)
+		local result = table.map(table.deepclone(values), function(k, v)
+			return k, string.format("%s=%d", type(v), v)
+		end)
+		assert(table.unpack(table.filter(values, function(k, v) return v > 1 end)) == 2)
+		table.deepclone = nil
+		math.floor, string.format, table.insert = nil, nil, nil
+		return {value = table.concat(result, ",")}
+	]]))
+	assert(parsed.value == "number=1,number=2")
+	assert(paths.parse_install_config(settings, [[
+		assert(math.floor and string.format and table.insert and table.deepclone)
+		assert(not require and not io and not os and not love and not package and not debug and not load and not math.randomseed)
+		return {}
+	]]))
+	local unreadable, read_error = paths.parse_install_config(settings, false)
+	assert(not unreadable and read_error == string.format(_("PLUGIN_MGR_ERR_CONFIG_READ"), settings))
 	local manual, apply = view.manual_install_btn, view._apply_btn
 	view._ensure_store_data_if_needed = function()
 	end
@@ -210,6 +233,18 @@ local checks = coroutine.create(function()
 	assert(install("wrapped.zip", "cancel"))
 	assert(not install("invalid.zip"))
 	assert(not install("unsafe.zip"))
+	for _, case in ipairs({{"", string.format(_("PLUGIN_MGR_ERR_CONFIG_EMPTY"), settings)}, {"local x = 1\nreturn }", settings .. ":2:"}, {"local x = 1\nreturn require('example')", settings .. ":2:"}, {"error('missing option', 0)", settings .. ": missing option"}, {"return true", string.format(_("PLUGIN_MGR_ERR_CONFIG_RETURN"), settings, "boolean")}}) do
+		assert(fs.write("fixture/插件/demo_config.lua", case[1]))
+		assert(fs.write("bad-config.zip", assert(fs.createZip("fixture/插件"))))
+		assert(not install("bad-config.zip", "install"))
+		assert(view._task_result.err:find(case[2], 1, true), view._task_result.err)
+		assert(paths.load_plugin_config("demo").value == 42)
+	end
+	assert(fs.write("fixture/插件/config.lua", 'return {entry="demo" .. "2"}'))
+	assert(fs.write("mismatch.zip", assert(fs.createZip("fixture/插件"))))
+	assert(not install("mismatch.zip", "install"))
+	assert(view._task_result.err == string.format(_("PLUGIN_MGR_ERR_CONFIG_ENTRY"), "demo", "demo2"))
+	assert(fs.write("fixture/插件/config.lua", 'return {entry="demo", enabled=true}'))
 	assert(fs.read("plugins/demo/config.lua") == old and not fs.getInfo("escaped.txt"))
 
 	view.scope_btn.segments[2].on_press()

@@ -146,7 +146,7 @@ for i, p in ipairs({vec_2(22, 45), vec_2(31, 40), vec_2(40, 35), vec_2(49, 32.5)
 	tt.render.sprites[i].name = "idle"
 	tt.render.sprites[i].anchor.y = 0.21
 	tt.render.sprites[i].offset = vec_2(p.x - 58, p.y - 27)
-	tt.render.sprites[i].ts = math.random()
+	tt.render.sprites[i].ts = E.template_rng:random()
 end
 for _, sprite in ipairs(tt.render.sprites) do
 	sprite.offset.y = sprite.offset.y + 10 -- 向上平移 10 单位
@@ -1107,7 +1107,7 @@ for i = 1, 10 do
 	t.sprite_id = tt.render.sid_rune + i
 	t.name = "offset"
 	t.keys = {{0, vec_2(0, 35)}, {1, vec_2(0, 37)}, {2, vec_2(0, 35)}}
-	t.ts = math.random()
+	t.ts = E.template_rng:random()
 	t.loop = true
 	tt.tween.props[#tt.tween.props + 1] = t
 end

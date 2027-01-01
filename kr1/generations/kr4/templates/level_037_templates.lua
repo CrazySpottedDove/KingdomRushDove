@@ -54,10 +54,12 @@ tt.render.sprites[1].z = Z_OBJECTS
 tt = E:register_t("fx_kr4_hh_malik_towerdestroction_ray", "fx")
 tt.render.sprites[1].name = "kr4_hh_malik_towerdestroction_ray_run"
 tt.render.sprites[1].anchor.y = 0.04
+tt.render.sprites[1].offset.y = 20
 tt.render.sprites[1].sort_y_offset = -20
 
 tt = E:register_t("fx_kr4_hh_malik_tower_explotion", "decal")
 tt.render.sprites[1].loop = false
 tt.render.sprites[1].name = "kr4_hh_malik_tower_explotion_start"
 tt.render.sprites[1].anchor.y = 0.28
+tt.render.sprites[1].offset = V.v(1, 19)
 tt.render.sprites[1].sort_y_offset = 10

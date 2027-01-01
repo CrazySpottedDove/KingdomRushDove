@@ -174,6 +174,25 @@ local function unlock_user_power(power_idx)
 	end
 end
 
+--- 金币和封锁特效挂在跳过子控件更新的 HUD 上，按触发时的逻辑时间取帧。
+local function track_game_effect(view, update)
+	local effects = game_gui.game_effects
+	view.start_ts = game_gui.game.store.tick_ts
+	view.update_effect = update
+	effects[#effects + 1] = view
+end
+
+local function update_gold_effect(view, elapsed)
+	if elapsed >= view.duration then
+		return true
+	end
+
+	local frame = A:fn(view.animation_name, elapsed)
+	if frame ~= view.image_name then
+		view:set_image(frame)
+	end
+end
+
 -- 统一信号映射
 local signals = {
 	["enemy-reached-goal"] = function(enemy)
@@ -243,17 +262,9 @@ local signals = {
 		fx.scale = v(0.5, 0.5)
 		hud:add_child(fx)
 
-		local store = game_gui.game.store
-		local start_ts = store.tick_ts
-		local end_ts = start_ts + (duration or A:animation_duration(animation))
-		timer:every(TICK_LENGTH, function()
-			if store.tick_ts >= end_ts then
-				fx:remove_from_parent()
-				return false
-			end
-			local frame = A:fn(animation, store.tick_ts - start_ts)
-			fx:set_image(frame)
-		end)
+		fx.animation_name = animation
+		fx.duration = duration or A:animation_duration(animation)
+		track_game_effect(fx, update_gold_effect)
 	end,
 
 	["hide-gui"] = function()
@@ -371,6 +382,7 @@ local signals = {
 }
 
 function game_gui:init(w, h, game)
+	timer:clear()
 	self.game = game
 	self.w = w
 	self.h = h
@@ -388,7 +400,8 @@ function game_gui:init(w, h, game)
 	self.selected_entity_marker = nil
 	self.manual_gui_hide = nil
 	self.keys_disabled = nil
-	self.to = 0
+	self.game_effects = {}
+	self.effects_ts = 0
 	-- 胜利/失败界面属于上一次结局，由 victory()/defeat() 现造。重建 GUI（换关、重开、回溯）后
 	-- 旧对象已不在新的界面树里，但 Esc 分支只看它的 hidden：留着就会「明明没显示却按 Esc 回大地图」
 	self.victoryview = nil
@@ -757,6 +770,7 @@ function game_gui:destroy()
 	timer:clear()
 
 	self.heroes = nil
+	self.game_effects = nil
 
 	self.window:destroy()
 
@@ -772,84 +786,92 @@ function game_gui:destroy()
 end
 
 function game_gui:update(dt)
-	self.to = self.to + dt
-	-- 为了节约开销，我们锁定 gui 的绘制速度恒为 DRAW_FPS，以避免多倍速时 GUI 更新过快占用性能
-	dt = 1 / DRAW_FPS
-	while self.to >= dt do
-		self.to = self.to - dt
-		timer:update(dt)
-		local e = game_gui.selected_entity
+	timer:update(dt)
 
-		if e then
-			if e.melee and e.melee.range then
-				local ux, uy = game_gui:g2u(e.pos)
-
-				game_gui:show_melee_range(ux, uy, e.melee.range)
-			end
-
-			if e.ranged and e.ranged.attacks[1].max_range and not e.ranged.attacks[1].disabled then
-				local ux, uy = game_gui:g2u(e.pos)
-
-				game_gui:show_ranged_range(ux, uy, e.ranged.attacks[1].max_range)
-			elseif e.timed_attacks and e.timed_attacks.list[1].max_range and not e.timed_attacks.list[1].disabled then
-				local ux, uy = game_gui:g2u(e.pos)
-
-				game_gui:show_ranged_range(ux, uy, e.timed_attacks.list[1].max_range)
+	local ts = self.game.store.tick_ts
+	local effects = self.game_effects
+	if #effects > 0 and ts ~= self.effects_ts then
+		self.effects_ts = ts
+		for i = #effects, 1, -1 do
+			local view = effects[i]
+			if view:update_effect(ts - view.start_ts) then
+				view:remove_from_parent()
+				table.remove(effects, i)
 			end
 		end
-
-		-- Update rally range position when camera moves
-		if game_gui.mode == GUI_MODE_RALLY_TOWER and not game_gui.rallyrange.hidden then
-			local e = game_gui.selected_entity
-			if e then
-				local tower_entity = e
-				if not e.barrack and e.soldier and e.soldier.tower_id then
-					tower_entity = game_gui.game.simulation.store.entities[e.soldier.tower_id]
-				end
-
-				if tower_entity and tower_entity.barrack then
-					local ux, uy = game_gui:g2u(V.v(V.add(tower_entity.pos.x, tower_entity.pos.y, tower_entity.tower.range_offset.x, tower_entity.tower.range_offset.y)))
-					game_gui:show_rally_range(ux, uy, tower_entity.barrack.rally_range)
-				end
-			end
-		end
-
-		-- Update tower_range_upgrade position when camera moves
-		if not game_gui.tower_range_upgrade.hidden then
-			local e = game_gui.selected_entity
-			if e and e.tower then
-				local ux, uy = game_gui:g2u(V.v(V.add(e.pos.x, e.pos.y, e.tower.range_offset.x, e.tower.range_offset.y)))
-				local stored_range = game_gui.tower_range_upgrade.range_shown
-				if stored_range then
-					game_gui:show_tower_range_upgrade(ux, uy, stored_range)
-				end
-			end
-		end
-
-		if game_gui.mode == GUI_MODE_SWAP_TOWER then
-			local st = game_gui.swap_entity
-			if st and st.tower and st.tower.blocked then
-				game_gui:set_mode()
-			end
-			local x, y = game_gui.window:get_mouse_position()
-			local lx, ly = game_gui._last_mouse_pos_x, game_gui._last_mouse_pos_y
-
-			if x ~= lx or y ~= ly then
-				game_gui._last_mouse_pos_x, game_gui._last_mouse_pos_y = x, y
-
-				local wx, wy = game_gui:s2g(V.v(x, y))
-				local ee = game_gui:entity_at_pos(wx, wy)
-				local lastt = game_gui.last_tower_hover
-
-				if ee and ee.tower and ee.tower.can_hover and ee ~= lastt then
-					self.last_tower_hover = ee
-				elseif lastt and (not ee or ee ~= lastt) then
-					self.last_tower_hover = nil
-				end
-			end
-		end
-		self.window:update(dt)
 	end
+
+	local e = game_gui.selected_entity
+
+	if e then
+		if e.melee and e.melee.range then
+			local ux, uy = game_gui:g2u(e.pos)
+
+			game_gui:show_melee_range(ux, uy, e.melee.range)
+		end
+
+		if e.ranged and e.ranged.attacks[1].max_range and not e.ranged.attacks[1].disabled then
+			local ux, uy = game_gui:g2u(e.pos)
+
+			game_gui:show_ranged_range(ux, uy, e.ranged.attacks[1].max_range)
+		elseif e.timed_attacks and e.timed_attacks.list[1].max_range and not e.timed_attacks.list[1].disabled then
+			local ux, uy = game_gui:g2u(e.pos)
+
+			game_gui:show_ranged_range(ux, uy, e.timed_attacks.list[1].max_range)
+		end
+	end
+
+	-- Update rally range position when camera moves
+	if game_gui.mode == GUI_MODE_RALLY_TOWER and not game_gui.rallyrange.hidden then
+		local e = game_gui.selected_entity
+		if e then
+			local tower_entity = e
+			if not e.barrack and e.soldier and e.soldier.tower_id then
+				tower_entity = game_gui.game.simulation.store.entities[e.soldier.tower_id]
+			end
+
+			if tower_entity and tower_entity.barrack then
+				local ux, uy = game_gui:g2u(V.v(V.add(tower_entity.pos.x, tower_entity.pos.y, tower_entity.tower.range_offset.x, tower_entity.tower.range_offset.y)))
+				game_gui:show_rally_range(ux, uy, tower_entity.barrack.rally_range)
+			end
+		end
+	end
+
+	-- Update tower_range_upgrade position when camera moves
+	if not game_gui.tower_range_upgrade.hidden then
+		local e = game_gui.selected_entity
+		if e and e.tower then
+			local ux, uy = game_gui:g2u(V.v(V.add(e.pos.x, e.pos.y, e.tower.range_offset.x, e.tower.range_offset.y)))
+			local stored_range = game_gui.tower_range_upgrade.range_shown
+			if stored_range then
+				game_gui:show_tower_range_upgrade(ux, uy, stored_range)
+			end
+		end
+	end
+
+	if game_gui.mode == GUI_MODE_SWAP_TOWER then
+		local st = game_gui.swap_entity
+		if st and st.tower and st.tower.blocked then
+			game_gui:set_mode()
+		end
+		local x, y = game_gui.window:get_mouse_position()
+		local lx, ly = game_gui._last_mouse_pos_x, game_gui._last_mouse_pos_y
+
+		if x ~= lx or y ~= ly then
+			game_gui._last_mouse_pos_x, game_gui._last_mouse_pos_y = x, y
+
+			local wx, wy = game_gui:s2g(V.v(x, y))
+			local ee = game_gui:entity_at_pos(wx, wy)
+			local lastt = game_gui.last_tower_hover
+
+			if ee and ee.tower and ee.tower.can_hover and ee ~= lastt then
+				self.last_tower_hover = ee
+			elseif lastt and (not ee or ee ~= lastt) then
+				self.last_tower_hover = nil
+			end
+		end
+	end
+	self.window:update(dt)
 end
 
 function game_gui:mousepressed(x, y, button)
@@ -2270,14 +2292,10 @@ function HeroPortrait:update(dt)
 			end
 
 			self.ov_cooldown.hidden = false
-			self.ov_cooldown.scale.y = -1
-			self.death_start_ts = game_gui.game.store.tick_ts
-		else
-			local phase = km.clamp(0, 1, (game_gui.game.store.tick_ts - self.death_start_ts) / e.health.dead_lifetime)
-
-			self.ov_cooldown.scale.y = phase - 1
 		end
-	elseif (self:is_disabled() or not self.ov_cooldown.hidden) then
+		local phase = km.clamp(0, 1, (game_gui.game.store.tick_ts - e.health.death_ts) / e.health.dead_lifetime)
+		self.ov_cooldown.scale.y = phase - 1
+	elseif not self.blocked and (self:is_disabled() or not self.ov_cooldown.hidden) then
 		self:enable()
 		-- workaround: 手动消除 disabled tint，理由见 kui.lua TODO(apply_disabled_tint)
 		for _, c in ipairs(self.children) do
@@ -2694,6 +2712,27 @@ function PowerButtonBlock:initialize(power_button, duration, style_name)
 	self.animations = style.animations
 end
 
+local function update_block(view, elapsed)
+	local animations = view.animations
+	if elapsed >= view.duration then
+		if view.animation ~= animations.unblock then
+			view:unblock()
+		end
+		view.ts = elapsed - view.duration
+		return view.ts >= (animations.unblock.to - animations.unblock.from + 1) / FPS
+	end
+
+	view.ts = elapsed
+	if animations.loop then
+		local intro = (animations.block.to - animations.block.from + 1) / FPS
+		if elapsed > intro then
+			view.animation = animations.loop
+			view.loop = true
+			view.ts = elapsed - intro
+		end
+	end
+end
+
 function PowerButtonBlock:play_animation(animation)
 	self.animation = animation
 	self.ts = 0
@@ -2702,31 +2741,13 @@ end
 
 function PowerButtonBlock:block()
 	self.power_button:disable(false)
-
-	self.start_ts = game_gui.game.store.tick_ts
 	self:play_animation(self.animations.block)
+	track_game_effect(self, update_block)
 end
 
 function PowerButtonBlock:unblock()
 	self.power_button:enable(false)
-
-	self.start_ts = nil
 	self:play_animation(self.animations.unblock)
-
-	timer:after((self.animation.to - self.animation.from + 1) / 30, function()
-		self:remove_from_parent()
-	end)
-end
-
-function PowerButtonBlock:update(dt)
-	if self.start_ts and game_gui.game.store.tick_ts - self.start_ts > self.duration then
-		self:unblock()
-	end
-
-	-- 仅更新时间戳，阻断对子节点的通用 update 递归
-	if not self.animation or not self.animation.paused then
-		self.ts = self.ts + dt
-	end
 end
 
 HeroPortraitBlock = class("HeroPortraitBlock", KImageView)
@@ -2746,49 +2767,21 @@ function HeroPortraitBlock:initialize(hero_portrait, duration, style_name)
 end
 
 function HeroPortraitBlock:block()
+	self.hero_portrait.blocked = true
 	self.hero_portrait:disable(false)
-
-	self.start_ts = game_gui.game.store.ts
 	self.animation = self.animations.block
 	self.ts = 0
-
-	if self.animations.loop then
-		timer:after((self.animation.to - self.animation.from + 1) / 30, function()
-			self.animation = self.animations.loop
-			self.ts = 0
-			self.start_looping_ts = game_gui.game.store.ts
-			self.looping = true
-		end)
-	end
+	track_game_effect(self, update_block)
 end
 
 function HeroPortraitBlock:unblock()
-	self.hero_portrait:enable(false)
-
-	self.start_ts = nil
+	self.hero_portrait.blocked = nil
+	if self.hero_portrait.ov_cooldown.hidden then
+		self.hero_portrait:enable(false)
+	end
 	self.animation = self.animations.unblock
+	self.loop = false
 	self.ts = 0
-
-	timer:after((self.animation.to - self.animation.from + 1) / 30, function()
-		self:remove_from_parent()
-	end)
-end
-
-function HeroPortraitBlock:update(dt)
-	if self.start_ts and game_gui.game.store.ts - self.start_ts > self.duration then
-		self.looping = false
-
-		self:unblock()
-	elseif self.looping and game_gui.game.store.ts - self.start_looping_ts > (self.animation.to - self.animation.from + 1) / 30 then
-		self.animation = self.animations.loop
-		self.ts = 0
-		self.start_looping_ts = game_gui.game.store.ts
-	end
-
-	-- 仅更新时间戳，阻断对子节点的通用 update 递归
-	if not self.animation or not self.animation.paused then
-		self.ts = self.ts + dt
-	end
 end
 
 local INFO_BAR_PORTRAIT_DIAMETER_RATIO = 68 / 84
