@@ -837,7 +837,9 @@ function director:unload_sound_groups(groups)
 end
 
 function director:queued_item_ready(dt)
-	return I:queue_load_done() and S:queue_load_done()
+	local sounds_ready = S:queue_load_done()
+	EXO:prepare()
+	return I:queue_load_done() and sounds_ready
 end
 
 function director:update(dt)
@@ -869,6 +871,10 @@ function director:update(dt)
 		self:unload_item(self.queue_unload_item)
 
 		self.queue_unload_item = nil
+	end
+
+	if ai and ai == self.active_item and ai.hold_enabled then
+		return updated
 	end
 
 	if self.queued_item and self:queued_item_ready(dt) then

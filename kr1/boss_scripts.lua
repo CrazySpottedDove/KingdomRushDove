@@ -16484,48 +16484,209 @@ function scripts.enemy_winter_queen.update(this, store)
 	this.defeated = true
 end
 
-scripts.enemy_kr4_hammerhold = {}
+local function hammerhold_defeat_dialogue(this, store, key, height, color)
+	U.animation_start(this, "deathLoop", nil, store.tick_ts, true, nil, true)
+	local cinematic = require("kr1.generations.kr4.data.cinematic")
+	for i = 1, 2 do
+		cinematic.speak(store, key .. "END_TAUNT_" .. i, v(this.pos.x, this.pos.y + height), "bottom", color, 2.5)
+		U.y_wait_unconditional(store, 2.5)
+	end
+end
 
-function scripts.enemy_kr4_hammerhold.update(this, store)
-	local np = this.nav_path
-	local mirage, alric = this.template_name == "enemy_mirage_path", this.template_name == "enemy_alric"
-	local dodge_node, jump = 65, 1
-	local horns, horn = {78, 113, 153}, 1
-	local first, second = store.tick_ts + (mirage and 8 or 0), store.tick_ts + (mirage and 14 or alric and 40 or 0)
-	local check, action, targets = 0, nil, nil
-	local function ready()
-		local ts = store.tick_ts
-		if ts < check or this.health.dead then
+local function hammerhold_battle(this, store, ready, cast)
+	local next_check = 0
+	local function check()
+		if store.tick_ts < next_check or this.health.dead then
 			return false
 		end
-		check = ts + 0.2
+		next_check = store.tick_ts + 0.2
+		return ready(store.tick_ts)
+	end
+	while not this.health.dead do
+		if check() then
+			cast(store.tick_ts)
+			SU.y_enemy_animation_wait(this)
+		else
+			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, check, check)
+			next_check = 0
+		end
+		coroutine.yield()
+	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
+	store.level.boss_defeated = true
+	store.force_next_wave = true
+	this.health_bar.hidden = true
+	LU.kill_all_enemies(store, true)
+end
+
+scripts.enemy_mirage_path = {}
+
+function scripts.enemy_mirage_path.update(this, store)
+	local np = this.nav_path
+	local dodge_node = 65
+	local horns, horn = {78, 113, 153}, 1
+	local dodge_ts, copies_ts = store.tick_ts + 8, store.tick_ts + 14
+	local action, targets
+	local function ready(ts)
 		local left = P:nodes_to_defend_point(np.pi, np.spi, np.ni)
-		if mirage then
-			if horn <= #horns and np.ni >= horns[horn] then
-				action = "horn"
-				return true
-			elseif ts >= first and np.ni > dodge_node and left > 55 then
-				action = "dodgeOut"
-				return true
-			elseif ts >= second then
-				targets = U.find_enemies_in_range(store, this.pos, 0, 150, 0, F_BOSS, function(e)
-					return e.template_name == "enemy_legion_nomad" and not e.copy
-				end)
-				action = "copies"
-				return targets and #targets >= 2
+		if horn <= #horns and np.ni >= horns[horn] then
+			action = "horn"
+			return true
+		elseif ts >= dodge_ts and np.ni > dodge_node and left > 55 then
+			action = "dodgeOut"
+			return true
+		elseif ts >= copies_ts then
+			targets = U.find_enemies_in_range(store, this.pos, 0, 150, 0, F_BOSS, function(e)
+				return e.template_name == "enemy_legion_nomad" and not e.copy
+			end)
+			action = "copies"
+			return targets and #targets >= 2
+		end
+		return false
+	end
+
+	local function cast(ts)
+		U.animation_start_default(this, action, nil, ts, false)
+		if action == "horn" then
+			S:queue("mirage_special_nomad_spawn", {
+				delay = 0.7
+			})
+			if not SU.y_enemy_wait(store, this, 0.9) then
+				SU.insert_sprite(store, "controller_kr4_034_nomads", this.pos).schedule = this.reinforcements[horns[horn]]
+				horn = horn + 1
 			end
-		elseif alric then
-			if ts >= first and left > 67 then
-				action = "summon"
-				return true
-			elseif ts >= second and left > 80 and #this.enemy.blockers == 0 then
-				action = "twisterInit"
-				return true
+		elseif action == "copies" then
+			copies_ts = ts + 14
+			S:queue("mirage_special_clones", {
+				delay = 0.86
+			})
+			SU.insert_sprite(store, "fx_kr4_hh_mirage_back_light", this.pos, nil, 0.7)
+			SU.insert_sprite(store, "fx_kr4_hh_mirage_decal", this.pos, nil, 0.7)
+			if not SU.y_enemy_wait(store, this, 0.86) then
+				for i = 1, math.min(#targets, 4) do
+					if i > 1 and SU.y_enemy_wait(store, this, 0.3) then
+						break
+					end
+					local t = targets[i]
+					if t.health.dead or not store.entities[t.id] then
+						goto skip_copy
+					end
+					local path = t.nav_path
+					local ni = math.max(1, path.ni - math.random(7, 14))
+					local e = SU.insert_sprite(store, t.template_name, P:node_pos(path.pi, path.spi, ni))
+					e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = path.pi, path.spi, ni
+					e.enemy.gold, e.copy = 0, true
+					SU.insert_sprite(store, "decal_kr4_034_duplicate", e.pos).pos = e.pos
+					SU.insert_sprite(store, "fx_kr4_hh_mirage_skill_decal_smoke", e.pos)
+					SU.insert_sprite(store, "fx_kr4_hh_mirage_skill_decal_sand", e.pos)
+					::skip_copy::
+				end
 			end
-		elseif this.jumps[jump] and np.ni >= this.jumps[jump].at and #this.enemy.blockers == 0 then
+		elseif action == "dodgeOut" then
+			dodge_ts = ts + 8
+			S:queue("kr4_enemies_sandstorm_nomad_dodge", {
+				delay = 0.2
+			})
+			if not SU.y_enemy_wait(store, this, 0.16) then
+				local clone = SU.insert_sprite(store, "enemy_mirage_clon", this.pos, this.render.sprites[1].flip_x)
+				clone.nav_path.pi, clone.nav_path.spi, clone.nav_path.ni = np.pi, np.spi, np.ni
+				U.unblock_all(store, this)
+				dodge_node = np.ni + 15
+				np.ni = np.ni - 15
+				local pos = P:node_pos(np.pi, np.spi, np.ni)
+				this.pos.x, this.pos.y = pos.x, pos.y
+				U.set_destination(this, P:next_entity_node(this, store.tick_length))
+				U.animation_start_default(this, "dodgeIn", nil, store.tick_ts, false)
+			end
+		end
+	end
+
+	hammerhold_battle(this, store, ready, cast)
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	hammerhold_defeat_dialogue(this, store, "ENEMY_MIRAGE_", 50, "red")
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	this.defeated = true
+end
+
+scripts.enemy_alric = {}
+
+function scripts.enemy_alric.update(this, store)
+	local np = this.nav_path
+	local summon_ts, twister_ts = store.tick_ts, store.tick_ts + 40
+	local action
+	local function ready(ts)
+		local left = P:nodes_to_defend_point(np.pi, np.spi, np.ni)
+		if ts >= summon_ts and left > 67 then
+			action = "summon"
+			return true
+		elseif ts >= twister_ts and left > 80 and #this.enemy.blockers == 0 then
+			action = "twisterInit"
+			return true
+		end
+		return false
+	end
+
+	local function cast(ts)
+		U.animation_start_default(this, action, nil, ts, false)
+		if action == "summon" then
+			summon_ts = ts + 16
+			if not SU.y_enemy_wait(store, this, 0.6) then
+				for i = 1, 3 do
+					if i > 1 and SU.y_enemy_wait(store, this, 0.1) then
+						break
+					end
+					local ni = np.ni + 5 + (i - 1) * 7
+					local e = SU.insert_sprite(store, "enemy_alric_sandwarrior", P:node_pos(np.pi, i, ni))
+					e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = np.pi, i, ni
+				end
+			end
+		else
+			twister_ts = ts + 40
+			S:queue("alric_twister", {
+				delay = 0.8
+			})
+			if not SU.y_enemy_animation_wait(this) then
+				U.unblock_all(store, this)
+				U.bans_add(this.vis, F_BLOCK)
+				this.health.ignore_damage = true
+				U.speed_mul(this, 6)
+				this.render.sprites[1].angles.walk = {"twisterWalk", "twisterWalkUp", "twisterWalkDown"}
+				U.animation_start(this, "twisterWalk", nil, store.tick_ts, true, nil, true)
+				local finish = store.tick_ts + 3
+				while store.tick_ts < finish and not this.health.dead do
+					SU.y_enemy_walk_step_default(store, this)
+				end
+				this.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
+				U.speed_div(this, 6)
+				this.health.ignore_damage = false
+				U.bans_remove(this.vis, F_BLOCK)
+				U.animation_start_default(this, "twisterOut", nil, store.tick_ts, false)
+			end
+		end
+	end
+
+	hammerhold_battle(this, store, ready, cast)
+	U.y_animation_play_default(this, "deathIn", nil, store.tick_ts)
+	hammerhold_defeat_dialogue(this, store, "ENEMY_ALRIC_BOSSFIGHT_", 65, "red")
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	this.defeated = true
+end
+
+scripts.enemy_malik = {}
+
+function scripts.enemy_malik.update(this, store)
+	local np = this.nav_path
+	local jump = 1
+	local destroy_ts = store.tick_ts
+	local action, targets
+	local function ready(ts)
+		if this.jumps[jump] and np.ni >= this.jumps[jump].at and #this.enemy.blockers == 0 then
 			action = "jumpLaunch"
 			return true
-		elseif ts >= second and this.enemy.can_do_magic then
+		elseif ts >= destroy_ts and this.enemy.can_do_magic then
 			targets = U.find_towers_in_range(store.towers, this.pos, {
 				min_range = 0,
 				max_range = 125
@@ -16537,199 +16698,90 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 		end
 		return false
 	end
-	while not this.health.dead do
-		if not ready() then
-			SU.y_enemy_mixed_walk_melee_ranged(store, this, false, ready, ready)
-			check = 0
+
+	local function cast(ts)
+		if action == "jumpLaunch" then
+			local dest = this.jumps[jump]
+			local pos = P:node_pos(dest.pi, 1, dest.ni)
+			local flip = pos.x < this.pos.x
+			local sprites = this.render.sprites
+			U.animation_start_default(this, action, flip, ts, false)
+			S:queue("malik_jump_charge")
+			if not SU.y_enemy_wait(store, this, 1.13) then
+				local charge = SU.insert_sprite(store, "fx_kr4_hh_malik_jump_decal", this.pos, flip)
+				charge.render.sprites[1].z = sprites[1].z
+			end
+			if not SU.y_enemy_animation_wait(this) then
+				U.unblock_all(store, this)
+				if jump > 1 then
+					U.bans_add(this.vis, F_ALL)
+				end
+				np.pi, np.spi, np.ni = dest.pi, 1, dest.ni
+				jump = jump + 1
+				local x, y, start = this.pos.x, this.pos.y, store.tick_ts
+				U.animation_start(this, "jumpTravel", flip, start, true, nil, true)
+				sprites[1].z, sprites[3].z = Z_OBJECTS_COVERS + 2, Z_OBJECTS_COVERS + 2
+				local shadow = sprites[2]
+				this.health.ignore_damage = true
+				while store.tick_ts - start < 0.7 do
+					local t = (store.tick_ts - start) / 0.7
+					shadow.offset.y = -320 * t * (1 - t)
+					this.pos.x, this.pos.y = x + (pos.x - x) * t, y + (pos.y - y) * t - shadow.offset.y
+					coroutine.yield()
+				end
+				shadow.offset.y, shadow.hidden = 0, false
+				sprites[1].z, sprites[3].z = Z_OBJECTS, Z_OBJECTS
+				U.bans_remove(this.vis, F_ALL)
+				this.health.ignore_damage = false
+				this.pos.x, this.pos.y = pos.x, pos.y
+				U.set_destination(this, P:next_entity_node(this, store.tick_length))
+				S:queue("malik_jump_hit")
+				U.animation_start_default(this, "jumpLand", nil, store.tick_ts, false)
+				local fx = SU.insert_sprite(store, "fx_kr4_hh_malik_attack_decal", this.pos, flip, 0.16)
+				fx.render.sprites[1].anchor.y = 0.45
+				fx.render.sprites[1].offset.x = flip and -25 or 25
+				local victims = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 80, F_AREA, F_FLYING) or {}
+				for i = 1, math.min(8, #victims) do
+					local e = victims[i]
+					local mod = E:create_entity("mod_kr4_hh_malik_attack_ray")
+					mod.modifier.source_id, mod.modifier.target_id = this.id, e.id
+					simulation:queue_insert_entity(mod)
+					queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(274, 328), this.id, e.id))
+				end
+			end
 		else
-			local ts = store.tick_ts
-			if action ~= "jumpLaunch" then
-				U.animation_start_default(this, action, nil, ts, false)
-			end
-			if action == "horn" then
-				S:queue("mirage_special_nomad_spawn", {
-					delay = 0.7
-				})
-				if not SU.y_enemy_wait(store, this, 0.9) then
-					SU.insert_sprite(store, "controller_kr4_034_nomads", this.pos).schedule = this.reinforcements[horns[horn]]
-					horn = horn + 1
-				end
-			elseif action == "copies" then
-				second = ts + 14
-				S:queue("mirage_special_clones", {
-					delay = 0.86
-				})
-				SU.insert_sprite(store, "fx_kr4_hh_mirage_back_light", this.pos, nil, 0.7)
-				SU.insert_sprite(store, "fx_kr4_hh_mirage_decal", this.pos, nil, 0.7)
-				if not SU.y_enemy_wait(store, this, 0.86) then
-					for i = 1, math.min(#targets, 4) do
-						if i > 1 and SU.y_enemy_wait(store, this, 0.3) then
-							break
-						end
-						local t = targets[i]
-						if t.health.dead or not store.entities[t.id] then
-							goto skip_copy
-						end
-						local path = t.nav_path
-						local ni = math.max(1, path.ni - math.random(7, 14))
-						local e = SU.insert_sprite(store, t.template_name, P:node_pos(path.pi, path.spi, ni))
-						e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = path.pi, path.spi, ni
-						e.enemy.gold, e.copy = 0, true
-						SU.insert_sprite(store, "decal_kr4_034_duplicate", e.pos).pos = e.pos
-						SU.insert_sprite(store, "fx_kr4_hh_mirage_skill_decal_smoke", e.pos)
-						SU.insert_sprite(store, "fx_kr4_hh_mirage_skill_decal_sand", e.pos)
-						::skip_copy::
+			U.animation_start_default(this, action, nil, ts, false)
+			destroy_ts = ts + 13
+			local tower = targets[1]
+			S:queue("malik_tower_destroy_oneshot", {
+				delay = 0.23
+			})
+			if not SU.y_enemy_wait(store, this, 1.21) and store.entities[tower.id] then
+				SU.insert_sprite(store, "fx_kr4_hh_malik_towerdestroction_ray", tower.pos)
+				SU.tower_block_inc(tower)
+				U.y_wait_unconditional(store, 0.066)
+				SU.insert_sprite(store, "fx_kr4_hh_malik_tower_explotion", tower.pos)
+				U.y_wait_unconditional(store, 0.014)
+				if store.entities[tower.id] then
+					for _, mod in pairs(tower._applied_mods or {}) do
+						simulation:queue_remove_entity(mod)
 					end
-				end
-			elseif action == "dodgeOut" then
-				first = ts + 8
-				S:queue("kr4_enemies_sandstorm_nomad_dodge", {
-					delay = 0.2
-				})
-				if not SU.y_enemy_wait(store, this, 0.16) then
-					local clone = SU.insert_sprite(store, "enemy_mirage_clon", this.pos, this.render.sprites[1].flip_x)
-					clone.nav_path.pi, clone.nav_path.spi, clone.nav_path.ni = np.pi, np.spi, np.ni
-					U.unblock_all(store, this)
-					dodge_node = np.ni + 15
-					np.ni = np.ni - 15
-					local pos = P:node_pos(np.pi, np.spi, np.ni)
-					this.pos.x, this.pos.y = pos.x, pos.y
-					U.set_destination(this, P:next_entity_node(this, store.tick_length))
-					U.animation_start_default(this, "dodgeIn", nil, store.tick_ts, false)
-				end
-			elseif action == "summon" then
-				first = ts + 16
-				if not SU.y_enemy_wait(store, this, 0.6) then
-					for i = 1, 3 do
-						if i > 1 and SU.y_enemy_wait(store, this, 0.1) then
-							break
-						end
-						local ni = np.ni + 5 + (i - 1) * 7
-						local e = SU.insert_sprite(store, "enemy_alric_sandwarrior", P:node_pos(np.pi, i, ni))
-						e.nav_path.pi, e.nav_path.spi, e.nav_path.ni = np.pi, i, ni
-					end
-				end
-			elseif action == "twisterInit" then
-				second = ts + 40
-				S:queue("alric_twister", {
-					delay = 0.8
-				})
-				if not SU.y_enemy_animation_wait(this) then
-					U.unblock_all(store, this)
-					U.bans_add(this.vis, F_BLOCK)
-					this.health.ignore_damage = true
-					U.speed_mul(this, 6)
-					this.render.sprites[1].angles.walk = {"twisterWalk", "twisterWalkUp", "twisterWalkDown"}
-					U.animation_start(this, "twisterWalk", nil, store.tick_ts, true, nil, true)
-					local finish = store.tick_ts + 3
-					while store.tick_ts < finish and not this.health.dead do
-						SU.y_enemy_walk_step_default(store, this)
-					end
-					this.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
-					U.speed_div(this, 6)
-					this.health.ignore_damage = false
-					U.bans_remove(this.vis, F_BLOCK)
-					U.animation_start_default(this, "twisterOut", nil, store.tick_ts, false)
-				end
-			elseif action == "jumpLaunch" then
-				local dest = this.jumps[jump]
-				local pos = P:node_pos(dest.pi, 1, dest.ni)
-				local flip = pos.x < this.pos.x
-				local sprites = this.render.sprites
-				U.animation_start_default(this, action, flip, ts, false)
-				S:queue("malik_jump_charge")
-				if not SU.y_enemy_wait(store, this, 1.13) then
-					local charge = SU.insert_sprite(store, "fx_kr4_hh_malik_jump_decal", this.pos, flip)
-					charge.render.sprites[1].z = sprites[1].z
-				end
-				if not SU.y_enemy_animation_wait(this) then
-					U.unblock_all(store, this)
-					if jump > 1 then
-						U.bans_add(this.vis, F_ALL)
-					end
-					np.pi, np.spi, np.ni = dest.pi, 1, dest.ni
-					jump = jump + 1
-					local x, y, start = this.pos.x, this.pos.y, store.tick_ts
-					U.animation_start(this, "jumpTravel", flip, start, true, nil, true)
-					sprites[1].z, sprites[3].z = Z_OBJECTS_COVERS + 2, Z_OBJECTS_COVERS + 2
-					local shadow = sprites[2]
-					this.health.ignore_damage = true
-					while store.tick_ts - start < 0.7 do
-						local t = (store.tick_ts - start) / 0.7
-						shadow.offset.y = -320 * t * (1 - t)
-						this.pos.x, this.pos.y = x + (pos.x - x) * t, y + (pos.y - y) * t - shadow.offset.y
-						coroutine.yield()
-					end
-					shadow.offset.y, shadow.hidden = 0, false
-					sprites[1].z, sprites[3].z = Z_OBJECTS, Z_OBJECTS
-					U.bans_remove(this.vis, F_ALL)
-					this.health.ignore_damage = false
-					this.pos.x, this.pos.y = pos.x, pos.y
-					U.set_destination(this, P:next_entity_node(this, store.tick_length))
-					S:queue("malik_jump_hit")
-					U.animation_start_default(this, "jumpLand", nil, store.tick_ts, false)
-					local fx = SU.insert_sprite(store, "fx_kr4_hh_malik_attack_decal", this.pos, flip, 0.16)
-					fx.render.sprites[1].anchor.y = 0.45
-					fx.render.sprites[1].offset.x = flip and -25 or 25
-					local victims = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 80, F_AREA, F_FLYING) or {}
-					for i = 1, math.min(8, #victims) do
-						local e = victims[i]
-						local mod = E:create_entity("mod_kr4_hh_malik_attack_ray")
-						mod.modifier.source_id, mod.modifier.target_id = this.id, e.id
-						simulation:queue_insert_entity(mod)
-						queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(274, 328), this.id, e.id))
-					end
-				end
-			else
-				second = ts + 13
-				local tower = targets[1]
-				S:queue("malik_tower_destroy_oneshot", {
-					delay = 0.23
-				})
-				if not SU.y_enemy_wait(store, this, 1.21) and store.entities[tower.id] then
-					SU.insert_sprite(store, "fx_kr4_hh_malik_towerdestroction_ray", tower.pos)
-					SU.tower_block_inc(tower)
-					U.y_wait_unconditional(store, 0.066)
-					SU.insert_sprite(store, "fx_kr4_hh_malik_tower_explotion", tower.pos)
-					U.y_wait_unconditional(store, 0.014)
-					if store.entities[tower.id] then
-						for _, mod in pairs(tower._applied_mods or {}) do
-							simulation:queue_remove_entity(mod)
-						end
-						simulation:queue_remove_entity(tower)
-					end
+					simulation:queue_remove_entity(tower)
 				end
 			end
-			SU.y_enemy_animation_wait(this)
 		end
-		coroutine.yield()
 	end
-	signal.emit("hide-gui")
-	signal.emit("start-cinematic")
-	store.level.boss_defeated = true
-	store.force_next_wave = true
-	this.health_bar.hidden = true
-	LU.kill_all_enemies(store, true)
-	if not mirage and not alric then
-		S:queue("malik_death_hammerfall", {
-			delay = 0.3
-		})
-		S:queue("malik_death_body_fall", {
-			delay = 0.5
-		})
-	end
-	U.y_animation_play_default(this, alric and "deathIn" or "death", nil, store.tick_ts)
-	U.animation_start(this, "deathLoop", nil, store.tick_ts, true, nil, true)
-	local key = mirage and "ENEMY_MIRAGE_" or alric and "ENEMY_ALRIC_BOSSFIGHT_" or "ENEMY_MALIK_"
-	local cinematic = require("kr1.generations.kr4.data.cinematic")
-	local color = (mirage or alric) and "red" or "orange"
-	for i = 1, 2 do
-		cinematic.speak(store, key .. "END_TAUNT_" .. i, v(this.pos.x, this.pos.y + (mirage and 50 or 65)), "bottom", color, 2.5)
-		U.y_wait_unconditional(store, 2.5)
-	end
-	if not mirage and not alric then
-		U.y_animation_play_default(this, "deathEnd", nil, store.tick_ts)
-	end
+
+	hammerhold_battle(this, store, ready, cast)
+	S:queue("malik_death_hammerfall", {
+		delay = 0.3
+	})
+	S:queue("malik_death_body_fall", {
+		delay = 0.5
+	})
+	U.y_animation_play_default(this, "death", nil, store.tick_ts)
+	hammerhold_defeat_dialogue(this, store, "ENEMY_MALIK_", 65, "orange")
+	U.y_animation_play_default(this, "deathEnd", nil, store.tick_ts)
 	signal.emit("end-cinematic")
 	signal.emit("show-gui")
 	this.defeated = true

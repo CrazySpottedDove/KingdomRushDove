@@ -86,7 +86,7 @@ function level:init_coroutined(store)
 		P:reverse_all_paths()
 	end
 
-	E:Load()
+	E:Load(true)
 	game.progress = 0.3
 	coroutine.yield()
 
@@ -112,7 +112,6 @@ function level:init_coroutined(store)
 	DI:set_spell_hp_factor(SPELLS:hp_factor())
 	DI:patch_templates()
 	E:precompute()
-	E:clear_backup()
 	game.progress = 0.4
 	coroutine.yield()
 

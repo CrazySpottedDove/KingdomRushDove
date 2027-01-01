@@ -4572,16 +4572,13 @@ function scripts.ray_enemy.update(this, store)
 		simulation:queue_insert_entity(mod)
 	end
 
+	update_sprite()
+
 	if b.hit_fx then
-		update_sprite()
 		SU.insert_sprite(store, b.hit_fx, dest)
 	end
 
-	while not U.animation_finished_default(this) do
-		update_sprite()
-		coroutine.yield()
-	end
-
+	U.y_animation_wait_default(this)
 	simulation:queue_remove_entity(this)
 end
 

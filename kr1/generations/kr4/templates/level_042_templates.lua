@@ -16,7 +16,7 @@ tt.render.sprites[1].offset = v(10, 50)
 tt.render.sprites[1].z = Z_OBJECTS + 12
 
 tt = E:register_t("stage41_kraken", "decal_scripted")
-tt.main_script.update = scripts.boss_pirate.kraken
+tt.main_script.update = scripts.stage41_kraken.update
 for i, suffix in ipairs({"", "_bubbles", "_decal"}) do
 	local s = E:clone_c("sprite")
 	s.prefix = "kr4_p_blackthorne_skill_stun_tower" .. suffix

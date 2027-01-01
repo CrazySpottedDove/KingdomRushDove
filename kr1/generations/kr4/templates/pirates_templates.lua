@@ -35,14 +35,14 @@ end
 
 tt = E:register_t("controller_ghost_power_block", "decal_scripted")
 tt.render = nil
-tt.main_script.update = scripts.boss_pirate.power_block
+tt.main_script.update = scripts.controller_ghost_power_block.update
 
 tt = E:register_t("controller_ghost_barrage", "decal_scripted")
-tt.main_script.update = scripts.boss_pirate.barrage
+tt.main_script.update = scripts.controller_ghost_barrage.update
 tt.render = nil
 
 tt = E:register_t("macaque_fruit_splash", "decal_scripted")
-tt.main_script.update = scripts.boss_pirate.fruit
+tt.main_script.update = scripts.macaque_fruit_splash.update
 tt.render = nil
 tt.colors = {{188, 15, 76}, {135, 22, 167}, {197, 91, 19}, {46, 128, 2}}
 

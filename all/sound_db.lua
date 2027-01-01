@@ -3,7 +3,6 @@ local log = require("lib.klua.log"):new("sound_db")
 local perf = require("dove_modules.perf.perf")
 require("lib.klua.table")
 
-local km = require("lib.klua.macros")
 local LA = love.audio
 local FS = love.filesystem
 local sound_db = {}
@@ -68,69 +67,10 @@ sound_db.ref_counters = {}
 sound_db.ts = 0
 sound_db.paused = false
 sound_db.load_queue = {}
-sound_db.threads = {}
-sound_db.load_file_queue = {}
-sound_db.load_path_queue = {}
-sound_db.load_mode_queue = {}
-sound_db.load_file_total = 0
-sound_db.load_file_done = 0
 sound_db.progress = 0
 sound_db.sounds_uses = {}
 sound_db.missing_sources_warned = {}
 sound_db.missing_sources_summary_printed = false
-
--- 音频加载的动态线程数计算
-local function calculate_audio_thread_count()
-	local cpu_count = love.system.getProcessorCount() or 4
-	local thread_count
-
-	if cpu_count <= 1 then
-		thread_count = 2
-	elseif cpu_count <= 2 then
-		thread_count = 4
-	elseif cpu_count <= 4 then
-		thread_count = 6
-	elseif cpu_count <= 8 then
-		thread_count = 8
-	elseif cpu_count <= 16 then
-		thread_count = 12
-	else
-		thread_count = 16
-	end
-
-	return thread_count
-end
-
--- 替换固定的 _MAX_THREADS = 8
-local _MAX_THREADS = calculate_audio_thread_count()
-local _LOAD_AUDIO_THREAD_CODE = [[local cin,cout,th_i = ...
-require "love.filesystem"
-require "love.audio"
-require "love.sound"
-local file_count = 0
-while true do
-local req = cin:demand()
-if req == 'QUIT' then
-goto quit
-end
-local file = req[1]
-local mode = req[2]
-local id = req[3]
-local info = love.filesystem.getInfo(file)
-if (not info) or (info.type ~= 'file') then
-cout:push({'ERROR','Not a file',file})
-else
-local ok, result = pcall(love.audio.newSource, file, mode)
-if ok and result then
-cout:push({'OK',result,id})
-file_count = file_count + 1
-else
-cout:push({'ERROR',result,file})
-end
-end
-end
-::quit::
-cout:supply({'DONE'})]]
 
 function sound_db:init(path)
 	self.path = path
@@ -195,7 +135,7 @@ end
 function sound_db:queue_load_group(name)
 	table.insert(self.load_queue, name)
 
-	if #self.load_queue == 1 and #self.threads == 0 and #self.load_file_queue == 0 then
+	if #self.load_queue == 1 and not self.load_batch then
 		self.progress = 0
 	end
 end
@@ -211,155 +151,90 @@ function sound_db:resolve_path(path)
 	return "plugins/" .. path .. "/"
 end
 
-function sound_db:queue_load_done()
-	-- 加载队列已空，而且所有线程都完成工作，说明加载已结束
-	if #self.load_queue == 0 and #self.threads == 0 then
-		self.progress = 1
-		return true
+local function queue_files(self, batch, sound)
+	local mode = sound.stream and "stream" or "static"
+	local path = self:resolve_path(sound.parent_dir)
+	for _, fn in ipairs(sound.files) do
+		local uses = self.source_uses[fn] or 0
+		self.source_uses[fn] = uses + 1
+		if uses == 0 then
+			batch:addAudio(fn, path .. fn, mode)
+		end
 	end
+end
 
-	::label_2_0::
+local function store_source(fn, source, err)
+	if err then
+		log.error("Failed to create audio source for file: %s. Error: %s", fn, err)
+	elseif sound_db.source_uses[fn] then
+		sound_db.sources[fn] = {source}
+	end
+end
 
-	local load_queue_length = #self.load_queue
-	for i = load_queue_length, 1, -1 do
-		local name = self.load_queue[i]
-		self.load_queue[i] = nil
-
-		local group = self.groups[name]
-
-		if not group then
-			log.error("sound group %s not found", name)
-		elseif self.sounds_uses[name] then
-			-- 已经有声音的使用了，只添加引用计数
-			self.sounds_uses[name] = self.sounds_uses[name] + 1
-		else
-			self.sounds_uses[name] = 1
-
-			if group.files then
-				local mode = group.stream and "stream" or "static"
-				for j = 1, #group.files do
-					local fn = group.files[j]
-
-					if self.source_uses[fn] then
-						self.source_uses[fn] = self.source_uses[fn] + 1
-					else
-						self.source_uses[fn] = 1
-						local insert_index = #self.load_file_queue + 1
-						-- 允许在 group 中指定 parent_dir，以允许 mod 自定义声音资源的加载路径
-						local parent_dir = self:resolve_path(group.parent_dir)
-						self.load_file_queue[insert_index] = fn
-						self.load_path_queue[insert_index] = parent_dir .. fn
-						self.load_mode_queue[insert_index] = mode
-					end
+function sound_db:queue_load_done(wait)
+	local batch = self.load_batch
+	if #self.load_queue > 0 then
+		batch = batch or love.loader.newBatch()
+		for i = #self.load_queue, 1, -1 do
+			local name = self.load_queue[i]
+			self.load_queue[i] = nil
+			local group = self.groups[name]
+			if not group then
+				log.error("sound group %s not found", name)
+			elseif self.sounds_uses[name] then
+				self.sounds_uses[name] = self.sounds_uses[name] + 1
+			else
+				self.sounds_uses[name] = 1
+				if group.files then
+					queue_files(self, batch, group)
 				end
-			end
-
-			if group.sounds then
-				for j = 1, #group.sounds do
-					local sound = self.sounds[group.sounds[j]]
-					if sound and sound.files then
-						local mode = sound.stream and "stream" or "static"
-						local parent_dir = self:resolve_path(sound.parent_dir)
-						for k = 1, #sound.files do
-							local fn = sound.files[k]
-
-							if self.source_uses[fn] then
-								self.source_uses[fn] = self.source_uses[fn] + 1
-							else
-								self.source_uses[fn] = 1
-								local insert_index = #self.load_file_queue + 1
-								self.load_file_queue[insert_index] = fn
-								self.load_path_queue[insert_index] = parent_dir .. fn
-								self.load_mode_queue[insert_index] = mode
-							end
+				if group.sounds then
+					for _, id in ipairs(group.sounds) do
+						local sound = self.sounds[id]
+						if sound and sound.files then
+							queue_files(self, batch, sound)
 						end
 					end
 				end
 			end
 		end
-
-		self.load_file_total = #self.load_file_queue
-		self.load_file_done = 0
+		batch:start()
+		self.load_batch = batch
+	end
+	if not batch then
+		self.progress = 1
+		return true
 	end
 
-	if #self.load_file_queue > 0 then
-		local thread_count = math.min(_MAX_THREADS, #self.load_file_queue)
-		for i = 1, thread_count do
-			local th = love.thread.newThread(_LOAD_AUDIO_THREAD_CODE)
-			local cin = love.thread.newChannel()
-			local cout = love.thread.newChannel()
-
-			th:start(cin, cout, i)
-			self.threads[i] = {th, cin, cout}
-		end
-
-		local last_thread_used = 1
-		for i = #self.load_file_queue, 1, -1 do
-			local cin = self.threads[last_thread_used][2]
-
-			cin:push({self.load_path_queue[i], self.load_mode_queue[i], self.load_file_queue[i]})
-			self.load_path_queue[i] = nil
-			self.load_file_queue[i] = nil
-			self.load_mode_queue[i] = nil
-
-			last_thread_used = km.zmod(last_thread_used + 1, thread_count)
-		end
-
-		for i = 1, thread_count do
-			self.threads[i][2]:push("QUIT")
-		end
+	local done, progress = batch:poll(store_source, wait)
+	self.progress = progress
+	if done then
+		self.load_batch = nil
 	end
-
-	for i = #self.threads, 1, -1 do
-		local th, cout = self.threads[i][1], self.threads[i][3]
-
-		if th:isRunning() then
-			while true do
-				local result = cout:pop()
-				if result then
-					local r1, r2, r3 = unpack(result)
-					if r1 == "DONE" then
-						table.remove(self.threads, i)
-					elseif r1 == "ERROR" then
-						log.error("Failed to create audio source for file: %s. Error: %s", r3, r2)
-						self.load_file_done = self.load_file_done + 1
-					elseif r1 == "OK" then
-						local fn, master_src = r3, r2
-						self.sources[fn] = {master_src}
-						self.load_file_done = self.load_file_done + 1
-					end
-				else
-					break
-				end
-			end
-		else
-			log.error("Thread error:%s", th:getError())
-			table.remove(self.threads, i)
-		end
-	end
-
-	if #self.threads > 0 then
-		self.progress = self.load_file_done / self.load_file_total
-		return false
-	end
-
-	self.progress = 1
-	self.load_file_done = 0
-	self.load_file_total = 0
-
-	return true
+	return done
 end
 
--- DEPRECATED: 现在不建议使用该接口进行资源加载，sound_db 的主要加载方式是 queue_load_group() + queue_load_done() 的组合，该方法只是考虑历史兼容性的保留！
+--- 同步加载一个声音组，等待期间由引擎挂起调用线程。
 function sound_db:load_group(name, yielding, filter)
-	-- 保持接口兼容：走统一队列状态机，不再维护单独路径
 	self:queue_load_group(name)
-	while true do
-		if self:queue_load_done() then
-			break
+	repeat
+	until self:queue_load_done(true)
+end
+
+local function release_files(self, sound)
+	for _, fn in ipairs(sound.files) do
+		local pool = self.sources[fn]
+		if pool then
+			for _, source in ipairs(pool) do
+				source:stop()
+			end
 		end
-		if yielding then
-			love.timer.sleep(0.001)
+		local uses = self.source_uses[fn] - 1
+		if uses == 0 then
+			self.sources[fn] = nil
+			self.source_uses[fn] = nil
+		else
+			self.source_uses[fn] = uses
 		end
 	end
 end
@@ -385,52 +260,14 @@ function sound_db:unload_group(name)
 
 	self.sounds_uses[name] = nil
 
-	local sources = self.sources
-	local source_uses = self.source_uses
-	local files = group.files
-
-	if files then
-		for i = 1, #files do
-			local f = files[i]
-
-			if sources[f] then
-				for _, s in pairs(sources[f]) do
-					s:stop()
-				end
-
-				source_uses[f] = source_uses[f] - 1
-
-				if source_uses[f] < 1 then
-					sources[f] = nil
-					source_uses[f] = nil
-				end
-			end
-		end
+	if group.files then
+		release_files(self, group)
 	end
-
-	local sounds = group.sounds
-
-	if sounds then
-		for i = 1, #sounds do
-			local s = sounds[i]
-			local sound = self.sounds[s]
-			local sound_files = sound.files
-
-			for i = 1, #sound_files do
-				local f = sound_files[i]
-
-				if sources[f] then
-					for _, s in pairs(sources[f]) do
-						s:stop()
-					end
-
-					source_uses[f] = source_uses[f] - 1
-
-					if source_uses[f] < 1 then
-						sources[f] = nil
-						source_uses[f] = nil
-					end
-				end
+	if group.sounds then
+		for _, id in ipairs(group.sounds) do
+			local sound = self.sounds[id]
+			if sound and sound.files then
+				release_files(self, sound)
 			end
 		end
 	end

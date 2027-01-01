@@ -147,6 +147,7 @@ tt.unit.hit_offset = v(0, 20)
 tt.unit.mod_offset = v(0, 21)
 tt.unit.head_offset = v(0, 48)
 tt.vis.flags = bit.bor(F_ENEMY, F_BOSS)
+tt.vis.bans = bit.bor(tt.vis.bans, F_INSTAKILL, F_STUN)
 tt.lifetime = 15
 
 tt.main_script.update = function(this, store)

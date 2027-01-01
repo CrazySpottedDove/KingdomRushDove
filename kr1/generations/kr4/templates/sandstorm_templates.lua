@@ -43,7 +43,7 @@ tt.main_script.update = function(this, store)
 	simulation:queue_remove_entity(this)
 end
 
-for _, name in ipairs({"sand_mysthic_healing", "sand_mysthic_ray_explosion", "magic_carpet_explosion", "war_elephant_drummer_decal", "djini_polymorph_unit_effect"}) do
+for _, name in ipairs({"sand_mysthic_healing", "sand_mysthic_ray_explosion", "magic_carpet_explosion", "djini_polymorph_unit_effect"}) do
 	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
 	tt.render.sprites[1].name = "kr4_hh_" .. name .. "_run"
 end
@@ -54,8 +54,16 @@ tt.render.sprites[1].anchor.y = 0.3
 tt.render.sprites[1].z = Z_EFFECTS
 tt.tween.props[1].keys = {{0, 255}, {2, 255}, {2.266, 0}}
 
-tt = E:register_t("decal_kr4_hh_drummer_buff", "decal_scripted")
+tt = E:register_t("decal_kr4_hh_drummer_ring", "decal_tween")
+tt.render.sprites[1].name = "kr4_hh_war_elephant_drummer_decal_run"
+tt.render.sprites[1].z = Z_DECALS
+tt.tween.props[1].keys = {{0, 0}, {0.5, 255}, {2.5, 255}, {3, 0}}
+
+tt = E:register_t("decal_kr4_hh_drummer_buff", "decal_kr4_hh_drummer_ring")
+E:add_comps(tt, "main_script")
 tt.render.sprites[1].name = "kr4_hh_war_elephant_drummer_buff_unit_run"
+tt.tween.remove = false
+tt.tween.props[1].keys = {{0, 0}, {0.5, 255}, {1.5, 255}, {2, 0}}
 tt.main_script.update = function(this, store)
 	local e = this.target
 	this.pos = e.pos

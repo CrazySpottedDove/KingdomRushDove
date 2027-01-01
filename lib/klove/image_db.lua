@@ -18,7 +18,6 @@ local bit = require("bit")
 
 local extension_name = IS_ANDROID and ".abin" or ".bin"
 
-local km = require("lib.klua.macros")
 local image_db = {}
 -- 缓存纹理，这些纹理只要进局内肯定会需要加载，就不重复加载卸载了
 image_db.persistent_textures = table.to_map({
@@ -85,17 +84,11 @@ image_db.atlas_uses = {}
 -- 原始图像文件引用计数，map<atlas_id, number>。不同图集可能引用同一张图片，释放时需确保没有其他图集在使用。
 image_db.image_uses = {}
 image_db.load_queue = {}
-image_db.load_queue_current = nil
 image_db.unload_queue = {}
 image_db.progress = 0
 image_db.missing_images = {}
 image_db.missing_sprites = {}
-image_db.threads = {}
-image_db.image_name_queue = {}
-image_db.image_path_queue = {}
 image_db._queue_image_info = {}
-image_db.queue_load_total_images = 0
-image_db.queue_load_done_images = 0
 
 -- by dove
 image_db.supportedformats = love.graphics.getTextureFormats({
@@ -241,69 +234,9 @@ image_db.atlas_names = atlas_names
 image_db.group_ids = group_ids
 image_db.group_names = group_names
 
--- 简化版本，只基于CPU核心数
-local function calculate_thread_count()
-	local cpu_count = love.system.getProcessorCount() or 4
-	local thread_count
-
-	if cpu_count <= 1 then
-		thread_count = 2
-	elseif cpu_count <= 2 then
-		thread_count = 4
-	elseif cpu_count <= 4 then
-		thread_count = 6
-	elseif cpu_count <= 8 then
-		thread_count = 8
-	elseif cpu_count <= 16 then
-		thread_count = 12
-	else
-		thread_count = 16
-	end
-
-	return thread_count
-end
-
 local function name_scale(name, scale)
 	return string.format("%s-%.6f", name, scale)
 end
-
-local _MAX_THREADS = calculate_thread_count()
-local _LOAD_IMAGE_THREAD_CODE = [[
-local cin,cout,th_i = ...
-require 'love.filesystem'
-require 'love.image'
-require 'love.timer'
-
-local file_count = 0
-while true do
-    local fn = cin:demand()
-    if fn == 'QUIT' then goto quit end
-    local path = cin:demand()
-    local f = path .. '/' .. fn
-    local info = love.filesystem.getInfo(f)
-    if (not info) or (info.type ~= "file") then
-        cout:push({'ERROR','Not a file',f})
-    else
-        local data
-        if string.match(fn, '.dds$') or string.match(fn, '.astc$') or string.match(fn, '.pkm$') then
-            data = love.image.newCompressedData(f)
-        else
-            data = love.image.newImageData(f)
-        end
-
-        if not data then
-            cout:push({'ERROR','Image could not be loaded',f})
-        else
-            file_count = file_count + 1
-            local w,h = data:getDimensions()
-            local key = fn:match("(.+)%.[^.]*$") or fn
-            cout:push({'OK',key,data,w,h})
-        end
-    end
-end
-::quit::
-cout:supply({'DONE'})
-]]
 
 local function remove_extension_fast(filename)
 	return filename:match("(.+)%.[^.]*$") or filename
@@ -331,36 +264,25 @@ local function preload_atlas_lua(self, ref_scale, path, name)
 	local group_file = path .. "/" .. name .. ".lua"
 	local frames = FS.load(group_file)()
 	local image_names = {}
+	local pages = {}
 
-	-- 为每一帧设置具体信息，并处理 alias
 	for k, v in pairs(frames) do
-		-- Android 端：自动选择实际存在的格式（ASTC > PNG > DDS）
-		if IS_ANDROID then
-			if v.a_name:match("%.dds$") then
-				local astc_name = v.a_name:gsub("%.dds$", ".astc")
-
-				if is_file(path .. "/" .. astc_name) then
-					v.a_name = astc_name
-				else
-					local png_name = v.a_name:gsub("%.dds$", ".png")
-
-					if is_file(path .. "/" .. png_name) then
-						v.a_name = png_name
-					end
+		local filename = v.a_name
+		local atlas_id = pages[filename]
+		if not atlas_id then
+			local atlas_name = remove_extension_fast(filename)
+			local resolved = filename
+			if IS_ANDROID and (filename:match("%.dds$") or filename:match("%.png$")) then
+				if is_file(path .. "/" .. atlas_name .. ".astc") then
+					resolved = atlas_name .. ".astc"
+				elseif filename:match("%.dds$") and is_file(path .. "/" .. atlas_name .. ".png") then
+					resolved = atlas_name .. ".png"
 				end
-			elseif v.a_name:match("%.png$") then
-				local astc_name = v.a_name:gsub("%.png$", ".astc")
-
-				if is_file(path .. "/" .. astc_name) then
-					v.a_name = astc_name
-				end
-			-- 都不存在则保留 .dds 或 .png，后续会报错
 			end
+			image_names[resolved] = true
+			atlas_id = intern_atlas(atlas_name)
+			pages[filename] = atlas_id
 		end
-
-		image_names[v.a_name] = true
-		local atlas_name = remove_extension_fast(v.a_name)
-		local atlas_id = intern_atlas(atlas_name)
 		self.image_uses[atlas_id] = (self.image_uses[atlas_id] or 0) + 1
 
 		local id = alloc_frame_id()
@@ -382,8 +304,9 @@ end
 ---@param ref_scale number 渲染缩放比例
 ---@param path string 图集所在目录
 ---@param name string 图集名称
+---@param prefetched string|false|nil 异步预读的图集内容，false 表示读取失败
 ---@return table|nil 待加载图片名集合；已加载或其他错误时返回 nil
-local function preload_atlas_binary(self, ref_scale, path, name)
+local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 	ref_scale = ref_scale or 1
 	local name_scale = string.format("%s-%.6f", name, ref_scale)
 	local group_id = intern_group(name_scale)
@@ -394,43 +317,37 @@ local function preload_atlas_binary(self, ref_scale, path, name)
 		return
 	end
 
-	self.atlas_uses[group_id] = 1
 	self.progress = 0
 
 	local group_file = path .. "/" .. name .. extension_name
 
-	local data = FS.read(group_file)
+	local data = prefetched
+	if data == nil then
+		data = FS.read(group_file)
+	end
 	if not data then
 		log.error("Failed to load atlas data: %s", group_file)
 		return
 	end
-	if not atlas_binary.is_binary(data) then
-		log.error("Invalid atlas data: %s", group_file)
+	local image_names = {}
+	local count, err = atlas_binary.read(data, function(filename)
+		image_names[filename] = true
+		return intern_atlas(remove_extension_fast(filename))
+	end, function(key, atlas_id, x, y, w, h, aw, ah, tx, ty, scale, sw, sh)
+		self.image_uses[atlas_id] = (self.image_uses[atlas_id] or 0) + 1
+		local id = alloc_frame_id()
+		fill_frame(id, atlas_id, group_id, ref_scale * scale, tx, ty, sw, sh, G.newQuad(x, y, w, h, aw, ah))
+		self.db_atlas[key] = id
+		return id
+	end, function(id, key)
+		self.db_atlas[key] = id
+	end)
+	if not count then
+		log.error("Invalid atlas data: %s (%s)", group_file, err)
 		return
 	end
-	local info = atlas_binary.unpack(data)
 
-	local image_names = {}
-
-	for i = 1, info.count do
-		local v = info.values[i]
-		image_names[v[1]] = true
-		local atlas_name = remove_extension_fast(v[1])
-		local atlas_id = intern_atlas(atlas_name)
-		self.image_uses[atlas_id] = (self.image_uses[atlas_id] or 0) + 1
-
-		local id = alloc_frame_id()
-		fill_frame(id, atlas_id, group_id, ref_scale * v[4], v[3][1], v[3][2], v[5][1], v[5][2], G.newQuad(v[2][1], v[2][2], v[2][3], v[2][4], v[2][5], v[2][6]))
-		self.db_atlas[info.keys[i]] = id
-
-		-- alias
-		if v[6] then
-			for j = 1, #v[6] do
-				self.db_atlas[v[6][j]] = id
-			end
-		end
-	end
-
+	self.atlas_uses[group_id] = 1
 	return image_names
 end
 
@@ -566,10 +483,9 @@ function image_db:queue_load_image(sprite_name, a_name, path, group, scale)
 		scale = scale,
 		sprite_name = sprite_name
 	}
-	local insert_index = #self.image_name_queue + 1
-	self.image_name_queue[insert_index] = a_name
-	self.image_path_queue[insert_index] = path
-	self.queue_load_total_images = self.queue_load_total_images + 1
+	self.load_batch = self.load_batch or love.loader.newBatch()
+	self.load_batch:addImage(key, path .. "/" .. a_name)
+	self.progress = 0
 end
 
 ---将图集加入异步加载队列
@@ -585,126 +501,76 @@ function image_db:queue_load_atlas(ref_scale, path, name, not_binary)
 	end
 
 	table.insert(self.load_queue, {ref_scale, path, name, not_binary})
+	if not not_binary and not self.atlas_uses[loaded_group_id] then
+		self.atlas_batch = self.atlas_batch or love.loader.newBatch()
+		self.atlas_batch:addFile(#self.load_queue, path .. "/" .. name .. extension_name)
+		self.atlas_batch:start()
+	end
 
-	if #self.load_queue == 1 and not self.load_queue_current then
+	if #self.load_queue == 1 and not self.load_batch then
 		self.progress = 0
+	end
+end
+
+local function upload_image(key, data, err)
+	local info = image_db._queue_image_info[key]
+	image_db._queue_image_info[key] = nil
+	if err then
+		log.error("Failed to load image file: %s. Error: %s", key, err)
+		return
+	elseif not info and not image_db.image_uses[atlas_ids[key]] then
+		data:release()
+		return
+	end
+
+	local w, h = data:getDimensions()
+	local image = G.newImage(data)
+	data:release()
+	if info then
+		image_db:add_image(info.sprite_name, image, info.group, info.scale)
+	else
+		store_image(image_db, key, image, w, h)
 	end
 end
 
 ---推进异步图集/图片加载队列
 ---@return boolean 是否全部加载完成
 function image_db:queue_load_done()
-	if #self.load_queue == 0 and #self.threads == 0 and #self.image_name_queue == 0 then
-		self.progress = 1
+	local batch = self.load_batch
+	if batch and next(self._queue_image_info) then
+		batch:start()
+	end
+	if self.atlas_batch then
+		local function receive(index, data)
+			self.load_queue[tonumber(index)][5] = data or false
+		end
+		repeat
+		until self.atlas_batch:poll(receive, true)
+		self.atlas_batch = nil
+	end
 
+	for i = #self.load_queue, 1, -1 do
+		local item = self.load_queue[i]
+		self.load_queue[i] = nil
+		local preload = item[4] and preload_atlas_lua or preload_atlas_binary
+		local image_names = preload(self, item[1], item[2], item[3], item[5])
+		if image_names then
+			batch = batch or love.loader.newBatch()
+			for filename in pairs(image_names) do
+				batch:addImage(remove_extension_fast(filename), item[2] .. "/" .. filename)
+			end
+			batch:start()
+		end
+	end
+	if not batch then
+		self.progress = 1
 		return true
 	end
 
-	local load_queue_length = #self.load_queue
-
-	for i = load_queue_length, 1, -1 do
-		local item = self.load_queue[i]
-		self.load_queue[i] = nil
-
-		-- 不要删掉这行，这真是注释：local ref_scale, path, name = unpack(item)
-		local image_names
-		if item[4] then
-			image_names = preload_atlas_lua(self, item[1], item[2], item[3])
-		else
-			image_names = preload_atlas_binary(self, item[1], item[2], item[3])
-		end
-
-		if image_names then
-			for n in pairs(image_names) do
-				local insert_index = #self.image_name_queue + 1
-				self.image_name_queue[insert_index] = n
-				self.image_path_queue[insert_index] = item[2]
-				self.queue_load_total_images = self.queue_load_total_images + 1
-			end
-		end
-	end
-
-	if #self.image_name_queue > 0 then
-		local thread_count = math.min(_MAX_THREADS, #self.image_name_queue)
-		for i = 1, thread_count do
-			local th = love.thread.newThread(_LOAD_IMAGE_THREAD_CODE)
-			local cin = love.thread.newChannel()
-			local cout = love.thread.newChannel()
-
-			th:start(cin, cout, i)
-			self.threads[i] = {th, cin, cout}
-		end
-
-		local last_thread_used = 1
-
-		for j = #self.image_name_queue, 1, -1 do
-			local cin = self.threads[last_thread_used][2]
-			cin:push(self.image_name_queue[j])
-			cin:push(self.image_path_queue[j])
-			self.image_name_queue[j] = nil
-			self.image_path_queue[j] = nil
-
-			last_thread_used = km.zmod(last_thread_used + 1, thread_count)
-		end
-
-		for i = 1, thread_count do
-			self.threads[i][2]:push("QUIT")
-		end
-	end
-
-	for i = #self.threads, 1, -1 do
-		local th, _, cout = unpack(self.threads[i])
-
-		if th:isRunning() then
-			while true do
-				local result = cout:pop()
-
-				if result then
-					local r1, r2, r3, r4, r5 = unpack(result)
-
-					if r1 == "DONE" then
-						table.remove(self.threads, i)
-					elseif r1 == "ERROR" then
-						log.error("Failed to load image file: %s. Error: %s", r3, r2)
-					elseif r1 == "OK" then
-						local key, data, w, h = r2, r3, r4, r5
-						local im = G.newImage(data)
-
-						if not im then
-							log.error("Image could not be created: %s", key)
-						else
-							if self._queue_image_info[key] then
-								local info = self._queue_image_info[key]
-								self:add_image(info.sprite_name, im, info.group, info.scale)
-								self._queue_image_info[key] = nil
-							else
-								store_image(self, key, im, w, h)
-							end
-
-							self.queue_load_done_images = self.queue_load_done_images + 1
-						end
-					end
-				else
-					break
-				end
-			end
-		else
-			log.error("Thread %s error:%s", i, th:getError())
-			table.remove(self.threads, i)
-		end
-	end
-
-	if #self.threads > 0 then
-		self.progress = self.queue_load_done_images / self.queue_load_total_images
-
-		return false
-	end
-
-	self.progress = 1
-	self.queue_load_total_images = 0
-	self.queue_load_done_images = 0
-
-	return true
+	local done, progress = batch:poll(upload_image)
+	self.progress = progress
+	self.load_batch = not done and batch or nil
+	return done
 end
 
 ---按归属组释放帧槽，包括名称被覆盖的帧。同一帧的多个别名只扣一次纹理引用。
