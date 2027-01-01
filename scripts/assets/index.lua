@@ -93,6 +93,24 @@ end
 
 function M.build_runtime(runtime_dir)
 	runtime_dir = runtime_dir or "_assets"
+	if runtime_dir == "_assets" then
+		local p = assert(io.popen("git ls-files -z -- _assets/ && echo OK"))
+		local tracked = p:read("*a"):match("^(.*)OK\n$")
+		p:close()
+		if not tracked then
+			return nil, "无法读取 Git 跟踪的资源列表"
+		end
+		local conflicts = {}
+		for path in tracked:gmatch("([^%z]+)") do
+			local e = ext(path)
+			if e and ALLOWED[e:lower()] then
+				conflicts[#conflicts + 1] = path
+			end
+		end
+		if #conflicts > 0 then
+			return nil, "以下运行时资源已被 Git 跟踪，请先用 git rm --cached 取消跟踪并保留本地文件：\n" .. table.concat(conflicts, "\n")
+		end
+	end
 	local entries = M.scan(runtime_dir, ALLOWED, {
 		exclude = {"/.git/"}
 	})
@@ -201,6 +219,10 @@ local function main(args)
 	local cmd = args[1]
 	if cmd == "build-runtime" then
 		local out, entries = M.build_runtime(args[2])
+		if not out then
+			io.stderr:write(entries, "\n")
+			os.exit(1)
+		end
 		print(string.format("wrote %s (%d entries)", out, #entries))
 	elseif cmd == "decode" then
 		if not args[2] then

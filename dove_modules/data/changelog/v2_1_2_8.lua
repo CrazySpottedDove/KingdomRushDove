@@ -64,5 +64,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "feat: 为斗蛐蛐配置项添加说明"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "chore: 修复打包流程中可能误将资源加入git仓库的问题"
 	}
 }
