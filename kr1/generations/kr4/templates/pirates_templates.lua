@@ -25,6 +25,7 @@ for _, prefix in ipairs({"", "stage41_"}) do
 		local s = E:clone_c("sprite")
 		s.prefix = "kr4_p_" .. prefix .. "boss_deep_king_block_tower_layer" .. i
 		s.name = "run"
+		s.loop = false
 		s.anchor.y = 0.48
 		s.sort_y_offset = 20
 		s.draw_order = i
@@ -66,7 +67,7 @@ tt.timed.duration = 1
 tt.timed.runs = 1
 tt.render.sprites[1].loop = false
 
-for _, cfg in ipairs({{"fx_pirate_summon_water", "kr4_p_summonwater_run", v(0.5, 0.33)}, {"fx_pirate_corsair_summon", "kr4_p_blackcorsair_effect_run", v(0.5, 0.35)}, {"fx_pirate_corsair_smoke", "kr4_p_greensmoke_run", v(0.5, 0.214)}, {"fx_pirate_corsair_trail", "kr4_p_greensmoke_trail_run", v(0.5, 0.5)}, {"fx_pirate_shark_heal", "kr4_p_regenshark_run", v(0.5, 0.5)}, {"fx_pirate_captain_hit", "kr4_p_hanged_captain_decal_run", v(0.5, 0.17)}, {"fx_pirate_shark_splash", "kr4_p_achievement_tiburon_splash_run", v(0.5, 0.5)}, {"fx_pirate_ghost_ship_intro", "kr4_p_boss_ghost_ship_vfx_spawn", v(0.5, 0.2)}, {"fx_pirate_ghost_ship_death", "kr4_p_boss_ghost_ship_vfx_death", v(0.5, 0.2)}, {"fx_pirate_miniboss_arrival", "kr4_p_boss_blackthorne_spawn_explosion_run", v(0.5, 0.45)}}) do
+for _, cfg in ipairs({{"fx_pirate_summon_water", "kr4_p_summonwater_run", v(0.5, 0.33)}, {"fx_pirate_corsair_summon", "kr4_p_blackcorsair_effect_run", v(0.5, 0.35)}, {"fx_pirate_corsair_smoke", "kr4_p_greensmoke_run", v(0.5, 0.214)}, {"fx_pirate_corsair_trail", "kr4_p_greensmoke_trail_run", v(0.5, 0.5)}, {"fx_pirate_shark_heal", "kr4_p_regenshark_run", v(0.5, 0.5)}, {"fx_pirate_captain_hit", "kr4_p_hanged_captain_decal_run", v(0.5, 0.17)}, {"fx_pirate_shark_splash", "kr4_p_achievement_tiburon_splash_run", v(0.5, 0.5)}, {"fx_pirate_ghost_ship_intro", "kr4_p_boss_ghost_ship_vfx_spawn", v(0.5, 0.2)}, {"fx_pirate_ghost_ship_death", "kr4_p_boss_ghost_ship_vfx_death", v(0.5, 0.2)}}) do
 	tt = E:register_t(cfg[1], "fx")
 	tt.render.sprites[1].name = cfg[2]
 	tt.render.sprites[1].animated = true
@@ -91,7 +92,7 @@ tt.ui.can_click = true
 tt.ui.can_select = false
 tt.ui.z = -1
 tt.ui.click_rect = r(-29, -30, 58, 40)
-tt.idle_animation = "idle"
+tt.fade_on_finish = true
 tt.click_animations = {"tap"}
 tt.click_sounds = {
 	tap = "krv_sfx_achievement_pirates_founding_gold"

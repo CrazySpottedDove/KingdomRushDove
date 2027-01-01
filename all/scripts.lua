@@ -4571,7 +4571,8 @@ function scripts.ray_enemy.update(this, store)
 	end
 
 	if b.hit_fx then
-		SU.insert_sprite(store, b.hit_fx, b.to)
+		update_sprite()
+		SU.insert_sprite(store, b.hit_fx, dest)
 	end
 
 	while not U.animation_finished_default(this) do

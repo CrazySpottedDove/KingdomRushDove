@@ -72,19 +72,21 @@ local defaults = {
 }
 local empty = {}
 
---- 用 #ifndef KRD_COMPOSE 包住独立入口。apply_effect 接收上一层颜色和屏幕坐标，私有函数以 apply_ 开头。
-function shader_db:compose(layers, base)
+--- 用 #ifndef KRD_COMPOSE 包住独立入口。apply_effect 接收上一层颜色和屏幕坐标，可再接收纹理、UV 和顶点色。
+---@param strict boolean|nil 无法组合时放弃覆盖。
+function shader_db:compose(layers, base, strict)
 	local top = layers[#layers]
 	local include_base = base and (base.shader ~= layers[1].shader or base.args ~= layers[1].args)
 	if #layers == 1 and not include_base then
 		return top.shader
 	end
+	local fallback = not strict and top.shader or nil
 	local names, args = {}, {}
 	for i = include_base and 0 or 1, #layers do
 		local layer = i == 0 and base or layers[i]
 		local name = self.names[layer.shader]
 		if not name then
-			return top.shader
+			return fallback
 		end
 		names[#names + 1] = name
 		args[#args + 1] = layer.args or empty
@@ -108,7 +110,7 @@ function shader_db:compose(layers, base)
 				local kind, field = declaration:match("^(%w+)%s+([%w_]+)%s*$")
 				if not defaults[kind] then
 					self.programs[key] = false
-					return top.shader
+					return fallback
 				end
 				symbols[field] = prefix .. field
 				uniforms[#uniforms + 1] = {
@@ -119,7 +121,8 @@ function shader_db:compose(layers, base)
 				}
 			end
 			src[#src + 1] = source:gsub("%.?[%a_][%w_]*", symbols)
-			value = prefix .. "apply_effect(" .. value .. ", screen_coords)"
+			local inputs = source:find("apply_effect%s*%([^)]-Image%s+") and ", texture, texture_coords, color" or ""
+			value = prefix .. "apply_effect(" .. value .. ", screen_coords" .. inputs .. ")"
 		end
 		src[#src + 1] = "vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 screen_coords) { return " .. value .. "; }"
 		local ok, shader = pcall(love.graphics.newShader, table.concat(src, "\n"))
@@ -145,7 +148,7 @@ function shader_db:compose(layers, base)
 			program = program
 		}
 	end
-	return top.shader
+	return fallback
 end
 
 return shader_db

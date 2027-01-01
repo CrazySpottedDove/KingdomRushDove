@@ -49,7 +49,7 @@ local mod=E:create_entity("mod_kr4_haunted_skeleton")
 mod.modifier.target_id=ally.id
 mod.modifier.source_id=enemy.id
 simulation:queue_insert_entity(mod)
-SU.insert_sprite(store,"fx_kr4_haunted_skeleton",ally.pos)
+SU.insert_sprite(store,"fx_kr4_haunted_skeleton",ally.pos).pos=ally.pos
 end
 end
 end

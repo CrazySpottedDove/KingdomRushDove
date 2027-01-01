@@ -24,7 +24,8 @@ for _, name in ipairs({"axe", "belt", "hand", "helmet", "shoulder"}) do
 		this.ui.can_click = false
 		S:queue("stage_kr4_029_blackburn_armourpieces")
 		store.level.parts = store.level.parts + 1
-		simulation:queue_remove_entity(this)
+		SU.fade_out_entity(store, this, 0, 0.5)
+		this.tween.remove = true
 	end
 end
 
@@ -57,6 +58,8 @@ tt.main_script.update = function(this, store)
 		SU.remove_tower_damage_factor_buff(tower, 0.5)
 		simulation:queue_remove_entity(effect)
 	end
+	SU.fade_out_entity(store, this, 0, 0.5)
+	this.tween.remove = true
 end
 
 for i, suffix in ipairs({"", "_2"}) do
