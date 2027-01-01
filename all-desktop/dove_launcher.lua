@@ -258,22 +258,21 @@ local function button(parent, x, y, w, h, text, icon, pad, action)
 end
 
 function screen:resize()
-	local x, y, safe_w, safe_h = love.window.getSafeArea()
-	local scale = math.min(safe_w / REF_W, safe_h / REF_H)
+	local w, h = G.getDimensions()
+	local scale = math.min(w / REF_W, h / REF_H)
 
 	if self.window then
 		local size = self.window.size
+		local sx, sy = w / size.x, h / size.y
 
-		scale = math.min(safe_w / size.x, safe_h / size.y)
-		self.window.scale = V.v(scale, scale)
-		self.window.origin = V.v(x + (safe_w - size.x * scale) / 2, y + (safe_h - size.y * scale) / 2)
+		self.window.scale = V.v(sx, sy)
+		scale = math.min(sx, sy)
 		if self.pages.slots then
 			self.pages.slots.resize()
 		end
 	else
-		self.window = KWindow:new(V.v(safe_w / scale, safe_h / scale))
+		self.window = KWindow:new(V.v(w / scale, h / scale))
 		self.window.scale = V.v(scale, scale)
-		self.window.origin = V.v(x, y)
 		self.window.timer = timer()
 	end
 

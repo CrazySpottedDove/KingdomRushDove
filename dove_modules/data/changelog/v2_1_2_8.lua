@@ -84,5 +84,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "fix: 增强对.bin文件预读失败的防护"
+	},
+	{
+		date = "2027-01-02",
+		author = "CrazySpottedDove",
+		message = "fix: 使手机端启动器恢复占满全屏"
 	}
 }
