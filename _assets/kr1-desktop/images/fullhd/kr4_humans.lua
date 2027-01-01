@@ -1,1616 +1,1616 @@
 return {
 	human_woodcutter_0001 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 420, 47, 52},
+		a_size = {764, 552},
+		f_quad = {405, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0002 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {690, 258, 41, 46},
+		a_size = {764, 552},
+		f_quad = {722, 150, 41, 46},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {59, 31, 60, 10}
 	},
 	human_woodcutter_0003 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {690, 258, 41, 46},
+		a_size = {764, 552},
+		f_quad = {722, 150, 41, 46},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {59, 31, 60, 10}
 	},
 	human_woodcutter_0004 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 642, 43, 54},
+		a_size = {764, 552},
+		f_quad = {1, 286, 43, 54},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {59, 22, 58, 11}
 	},
 	human_woodcutter_0005 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 642, 43, 54},
+		a_size = {764, 552},
+		f_quad = {1, 286, 43, 54},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {59, 22, 58, 11}
 	},
 	human_woodcutter_0006 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 476, 46, 53},
+		a_size = {764, 552},
+		f_quad = {717, 216, 46, 53},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 18, 58, 16}
 	},
 	human_woodcutter_0007 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 476, 46, 53},
+		a_size = {764, 552},
+		f_quad = {717, 216, 46, 53},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 18, 58, 16}
 	},
 	human_woodcutter_0008 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 589, 46, 55},
+		a_size = {764, 552},
+		f_quad = {251, 277, 46, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 20, 58, 12}
 	},
 	human_woodcutter_0009 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 589, 46, 55},
+		a_size = {764, 552},
+		f_quad = {251, 277, 46, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 20, 58, 12}
 	},
 	human_woodcutter_0010 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 533, 47, 51},
+		a_size = {764, 552},
+		f_quad = {657, 445, 47, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 24, 58, 12}
 	},
 	human_woodcutter_0011 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 533, 47, 51},
+		a_size = {764, 552},
+		f_quad = {657, 445, 47, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 24, 58, 12}
 	},
 	human_woodcutter_0012 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 588, 47, 50},
+		a_size = {764, 552},
+		f_quad = {709, 448, 47, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 29, 58, 8}
 	},
 	human_woodcutter_0013 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 588, 47, 50},
+		a_size = {764, 552},
+		f_quad = {709, 448, 47, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 29, 58, 8}
 	},
 	human_woodcutter_0014 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {679, 142, 47, 55},
+		a_size = {764, 552},
+		f_quad = {511, 278, 47, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 22, 58, 10}
 	},
 	human_woodcutter_0015 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {679, 142, 47, 55},
+		a_size = {764, 552},
+		f_quad = {511, 278, 47, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 22, 58, 10}
 	},
 	human_woodcutter_0016 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 648, 46, 54},
+		a_size = {764, 552},
+		f_quad = {303, 280, 46, 54},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 18, 58, 15}
 	},
 	human_woodcutter_0017 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 648, 46, 54},
+		a_size = {764, 552},
+		f_quad = {303, 280, 46, 54},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 18, 58, 15}
 	},
 	human_woodcutter_0018 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 530, 46, 55},
+		a_size = {764, 552},
+		f_quad = {231, 90, 46, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 20, 59, 12}
 	},
 	human_woodcutter_0019 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 530, 46, 55},
+		a_size = {764, 552},
+		f_quad = {231, 90, 46, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 20, 59, 12}
 	},
 	human_woodcutter_0020 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 468, 44, 51},
+		a_size = {764, 552},
+		f_quad = {4, 452, 44, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 24, 60, 12}
 	},
 	human_woodcutter_0021 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 468, 44, 51},
+		a_size = {764, 552},
+		f_quad = {4, 452, 44, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 24, 60, 12}
 	},
 	human_woodcutter_0022 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {497, 364, 54, 44},
+		a_size = {764, 552},
+		f_quad = {233, 504, 54, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {50, 31, 56, 12}
 	},
 	human_woodcutter_0023 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {497, 364, 54, 44},
+		a_size = {764, 552},
+		f_quad = {233, 504, 54, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {50, 31, 56, 12}
 	},
 	human_woodcutter_0024 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 648, 56, 50},
+		a_size = {764, 552},
+		f_quad = {122, 396, 56, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 23, 53, 14}
 	},
 	human_woodcutter_0025 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 648, 56, 50},
+		a_size = {764, 552},
+		f_quad = {122, 396, 56, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 23, 53, 14}
 	},
 	human_woodcutter_0026 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 482, 55, 52},
+		a_size = {764, 552},
+		f_quad = {706, 390, 55, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 52, 15}
 	},
 	human_woodcutter_0027 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 482, 55, 52},
+		a_size = {764, 552},
+		f_quad = {706, 390, 55, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 52, 15}
 	},
 	human_woodcutter_0028 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 383, 55, 56},
+		a_size = {764, 552},
+		f_quad = {71, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 21, 51, 10}
 	},
 	human_woodcutter_0029 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 383, 55, 56},
+		a_size = {764, 552},
+		f_quad = {71, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 21, 51, 10}
 	},
 	human_woodcutter_0030 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {506, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {482, 446, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 27, 50, 10}
 	},
 	human_woodcutter_0031 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {506, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {482, 446, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 27, 50, 10}
 	},
 	human_woodcutter_0032 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 364, 55, 44},
+		a_size = {764, 552},
+		f_quad = {116, 504, 55, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 31, 49, 12}
 	},
 	human_woodcutter_0033 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 364, 55, 44},
+		a_size = {764, 552},
+		f_quad = {116, 504, 55, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 31, 49, 12}
 	},
 	human_woodcutter_0034 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {301, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 23, 51, 14}
 	},
 	human_woodcutter_0035 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {301, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 23, 51, 14}
 	},
 	human_woodcutter_0036 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 538, 54, 52},
+		a_size = {764, 552},
+		f_quad = {2, 394, 54, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 53, 15}
 	},
 	human_woodcutter_0037 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 538, 54, 52},
+		a_size = {764, 552},
+		f_quad = {2, 394, 54, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 53, 15}
 	},
 	human_woodcutter_0038 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 323, 55, 56},
+		a_size = {764, 552},
+		f_quad = {691, 275, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 21, 54, 10}
 	},
 	human_woodcutter_0039 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 323, 55, 56},
+		a_size = {764, 552},
+		f_quad = {691, 275, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 21, 54, 10}
 	},
 	human_woodcutter_0040 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 310, 54, 51},
+		a_size = {764, 552},
+		f_quad = {183, 394, 54, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 26, 55, 10}
 	},
 	human_woodcutter_0041 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 310, 54, 51},
+		a_size = {764, 552},
+		f_quad = {183, 394, 54, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 26, 55, 10}
 	},
 	human_woodcutter_0042 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {439, 364, 54, 44},
+		a_size = {764, 552},
+		f_quad = {175, 504, 54, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {50, 31, 56, 12}
 	},
 	human_woodcutter_0043 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {439, 364, 54, 44},
+		a_size = {764, 552},
+		f_quad = {175, 504, 54, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {50, 31, 56, 12}
 	},
 	human_woodcutter_0044 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 594, 56, 50},
+		a_size = {764, 552},
+		f_quad = {62, 394, 56, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 23, 53, 14}
 	},
 	human_woodcutter_0045 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 594, 56, 50},
+		a_size = {764, 552},
+		f_quad = {62, 394, 56, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 23, 53, 14}
 	},
 	human_woodcutter_0046 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 426, 55, 52},
+		a_size = {764, 552},
+		f_quad = {646, 390, 55, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 52, 15}
 	},
 	human_woodcutter_0047 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 426, 55, 52},
+		a_size = {764, 552},
+		f_quad = {646, 390, 55, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 52, 15}
 	},
 	human_woodcutter_0048 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 503, 55, 56},
+		a_size = {764, 552},
+		f_quad = {191, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 21, 51, 10}
 	},
 	human_woodcutter_0049 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 503, 55, 56},
+		a_size = {764, 552},
+		f_quad = {191, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 21, 51, 10}
 	},
 	human_woodcutter_0050 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {388, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {364, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 27, 50, 10}
 	},
 	human_woodcutter_0051 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {388, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {364, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 27, 50, 10}
 	},
 	human_woodcutter_0052 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 684, 55, 44},
+		a_size = {764, 552},
+		f_quad = {55, 504, 55, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 31, 49, 12}
 	},
 	human_woodcutter_0053 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 684, 55, 44},
+		a_size = {764, 552},
+		f_quad = {55, 504, 55, 44},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {56, 31, 49, 12}
 	},
 	human_woodcutter_0054 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {447, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {423, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 23, 51, 14}
 	},
 	human_woodcutter_0055 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {447, 310, 55, 50},
+		a_size = {764, 552},
+		f_quad = {423, 394, 55, 50},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {54, 23, 51, 14}
 	},
 	human_woodcutter_0056 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {678, 202, 54, 52},
+		a_size = {764, 552},
+		f_quad = {542, 446, 54, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 53, 15}
 	},
 	human_woodcutter_0057 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {678, 202, 54, 52},
+		a_size = {764, 552},
+		f_quad = {542, 446, 54, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {53, 20, 53, 15}
 	},
 	human_woodcutter_0058 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 443, 55, 56},
+		a_size = {764, 552},
+		f_quad = {131, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 21, 54, 10}
 	},
 	human_woodcutter_0059 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 443, 55, 56},
+		a_size = {764, 552},
+		f_quad = {131, 279, 55, 56},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 21, 54, 10}
 	},
 	human_woodcutter_0060 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 365, 54, 51},
+		a_size = {764, 552},
+		f_quad = {243, 393, 54, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 26, 55, 10}
 	},
 	human_woodcutter_0061 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 365, 54, 51},
+		a_size = {764, 552},
+		f_quad = {243, 393, 54, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 26, 55, 10}
 	},
 	human_woodcutter_0062 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 420, 47, 52},
+		a_size = {764, 552},
+		f_quad = {405, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0063 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 420, 47, 52},
+		a_size = {764, 552},
+		f_quad = {405, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0064 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {635, 80, 66, 53},
+		a_size = {764, 552},
+		f_quad = {575, 216, 66, 53},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {37, 22, 57, 12}
 	},
 	human_woodcutter_0065 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {635, 80, 66, 53},
+		a_size = {764, 552},
+		f_quad = {575, 216, 66, 53},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {37, 22, 57, 12}
 	},
 	human_woodcutter_0066 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {582, 0, 76, 55},
+		a_size = {764, 552},
+		f_quad = {2, 168, 76, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {24, 20, 60, 12}
 	},
 	human_woodcutter_0067 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {582, 0, 76, 55},
+		a_size = {764, 552},
+		f_quad = {2, 168, 76, 55},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {24, 20, 60, 12}
 	},
 	human_woodcutter_0068 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {346, 0, 79, 59},
+		a_size = {764, 552},
+		f_quad = {146, 92, 79, 59},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {21, 16, 60, 12}
 	},
 	human_woodcutter_0069 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {346, 0, 79, 59},
+		a_size = {764, 552},
+		f_quad = {146, 92, 79, 59},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {21, 16, 60, 12}
 	},
 	human_woodcutter_0070 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 0, 87, 76},
+		a_size = {764, 552},
+		f_quad = {286, 4, 87, 76},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 6, 22, 5}
 	},
 	human_woodcutter_0071 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 0, 87, 76},
+		a_size = {764, 552},
+		f_quad = {286, 4, 87, 76},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {51, 6, 22, 5}
 	},
 	human_woodcutter_0072 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {196, 0, 72, 73},
+		a_size = {764, 552},
+		f_quad = {508, 4, 72, 73},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {67, 8, 21, 6}
 	},
 	human_woodcutter_0073 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {196, 0, 72, 73},
+		a_size = {764, 552},
+		f_quad = {508, 4, 72, 73},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {67, 8, 21, 6}
 	},
 	human_woodcutter_0074 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 80, 71, 58},
+		a_size = {764, 552},
+		f_quad = {3, 104, 71, 58},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {66, 22, 23, 7}
 	},
 	human_woodcutter_0075 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 80, 71, 58},
+		a_size = {764, 552},
+		f_quad = {3, 104, 71, 58},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {66, 22, 23, 7}
 	},
 	human_woodcutter_0076 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 475, 50, 51},
+		a_size = {764, 552},
+		f_quad = {603, 447, 50, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {66, 27, 44, 9}
 	},
 	human_woodcutter_0077 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 475, 50, 51},
+		a_size = {764, 552},
+		f_quad = {603, 447, 50, 51},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {66, 27, 44, 9}
 	},
 	human_woodcutter_0078 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 420, 47, 52},
+		a_size = {764, 552},
+		f_quad = {405, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0079 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 420, 47, 52},
+		a_size = {764, 552},
+		f_quad = {405, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0080 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 364, 47, 52},
+		a_size = {764, 552},
+		f_quad = {353, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0081 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {329, 364, 47, 52},
+		a_size = {764, 552},
+		f_quad = {353, 280, 47, 52},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {55, 26, 58, 9}
 	},
 	human_woodcutter_0082 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 616, 45, 64},
+		a_size = {764, 552},
+		f_quad = {707, 80, 45, 64},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {47, 14, 68, 9}
 	},
 	human_woodcutter_0083 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 616, 45, 64},
+		a_size = {764, 552},
+		f_quad = {707, 80, 45, 64},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {47, 14, 68, 9}
 	},
 	human_woodcutter_0084 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 424, 50, 74},
+		a_size = {764, 552},
+		f_quad = {652, 4, 50, 74},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {35, 4, 75, 9}
 	},
 	human_woodcutter_0085 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 424, 50, 74},
+		a_size = {764, 552},
+		f_quad = {652, 4, 50, 74},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {35, 4, 75, 9}
 	},
 	human_woodcutter_0086 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 440, 55, 77},
+		a_size = {764, 552},
+		f_quad = {446, 4, 55, 77},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {24, 1, 81, 9}
 	},
 	human_woodcutter_0087 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 440, 55, 77},
+		a_size = {764, 552},
+		f_quad = {446, 4, 55, 77},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {24, 1, 81, 9}
 	},
 	human_woodcutter_0088 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {519, 0, 59, 74},
+		a_size = {764, 552},
+		f_quad = {587, 4, 59, 74},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {18, 4, 83, 9}
 	},
 	human_woodcutter_0089 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 357, 65, 79},
+		a_size = {764, 552},
+		f_quad = {378, 1, 65, 79},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {12, 4, 83, 4}
 	},
 	human_woodcutter_0090 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 521, 65, 65},
+		a_size = {764, 552},
+		f_quad = {358, 85, 65, 65},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {12, 18, 83, 4}
 	},
 	human_woodcutter_0091 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {272, 0, 70, 68},
+		a_size = {764, 552},
+		f_quad = {508, 84, 70, 68},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {7, 18, 83, 1}
 	},
 	human_woodcutter_0092 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {400, 258, 69, 40},
+		a_size = {764, 552},
+		f_quad = {360, 502, 69, 40},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {7, 46, 84, 1}
 	},
 	human_woodcutter_0093 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {616, 258, 70, 37},
+		a_size = {764, 552},
+		f_quad = {512, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0094 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {542, 258, 70, 37},
+		a_size = {764, 552},
+		f_quad = {434, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0095 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {542, 258, 70, 37},
+		a_size = {764, 552},
+		f_quad = {434, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0096 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {639, 310, 70, 37},
+		a_size = {764, 552},
+		f_quad = {587, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0097 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {639, 310, 70, 37},
+		a_size = {764, 552},
+		f_quad = {587, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0098 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {565, 310, 70, 37},
+		a_size = {764, 552},
+		f_quad = {661, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_0099 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {565, 310, 70, 37},
+		a_size = {764, 552},
+		f_quad = {661, 502, 70, 37},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {6, 49, 84, 1}
 	},
 	human_woodcutter_shadow = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {93, 65, 40, 11},
+		a_size = {764, 552},
+		f_quad = {1, 345, 40, 11},
 		ref_scale = 0.71111111111111,
 		size = {160, 87},
 		trim = {60, 67, 60, 9}
 	},
 	human_worker_0001 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {410, 142, 65, 53},
+		a_size = {764, 552},
+		f_quad = {186, 338, 65, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 11}
 	},
 	human_worker_0002 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {478, 202, 62, 51},
+		a_size = {764, 552},
+		f_quad = {254, 338, 62, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {48, 48, 70, 11}
 	},
 	human_worker_0003 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {478, 202, 62, 51},
+		a_size = {764, 552},
+		f_quad = {254, 338, 62, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {48, 48, 70, 11}
 	},
 	human_worker_0004 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 625, 64, 55},
+		a_size = {764, 552},
+		f_quad = {84, 217, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {48, 40, 68, 15}
 	},
 	human_worker_0005 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 625, 64, 55},
+		a_size = {764, 552},
+		f_quad = {84, 217, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {48, 40, 68, 15}
 	},
 	human_worker_0006 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {545, 142, 63, 54},
+		a_size = {764, 552},
+		f_quad = {493, 218, 63, 54},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 36, 67, 20}
 	},
 	human_worker_0007 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {545, 142, 63, 54},
+		a_size = {764, 552},
+		f_quad = {493, 218, 63, 54},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 36, 67, 20}
 	},
 	human_worker_0008 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 361, 63, 59},
+		a_size = {764, 552},
+		f_quad = {352, 153, 63, 59},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 40, 66, 11}
 	},
 	human_worker_0009 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 361, 63, 59},
+		a_size = {764, 552},
+		f_quad = {352, 153, 63, 59},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 40, 66, 11}
 	},
 	human_worker_0010 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {275, 142, 63, 55},
+		a_size = {764, 552},
+		f_quad = {223, 218, 63, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 65, 11}
 	},
 	human_worker_0011 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {275, 142, 63, 55},
+		a_size = {764, 552},
+		f_quad = {223, 218, 63, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 65, 11}
 	},
 	human_worker_0012 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {544, 202, 64, 49},
+		a_size = {764, 552},
+		f_quad = {56, 450, 64, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 50, 63, 11}
 	},
 	human_worker_0013 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {544, 202, 64, 49},
+		a_size = {764, 552},
+		f_quad = {56, 450, 64, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 50, 63, 11}
 	},
 	human_worker_0014 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {567, 80, 64, 55},
+		a_size = {764, 552},
+		f_quad = {3, 228, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 41, 64, 14}
 	},
 	human_worker_0015 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {567, 80, 64, 55},
+		a_size = {764, 552},
+		f_quad = {3, 228, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 41, 64, 14}
 	},
 	human_worker_0016 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {612, 142, 63, 53},
+		a_size = {764, 552},
+		f_quad = {324, 338, 63, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 37, 65, 20}
 	},
 	human_worker_0017 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {612, 142, 63, 53},
+		a_size = {764, 552},
+		f_quad = {324, 338, 63, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 37, 65, 20}
 	},
 	human_worker_0018 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 502, 61, 60},
+		a_size = {764, 552},
+		f_quad = {420, 154, 61, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 39, 67, 11}
 	},
 	human_worker_0019 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 502, 61, 60},
+		a_size = {764, 552},
+		f_quad = {420, 154, 61, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 39, 67, 11}
 	},
 	human_worker_0020 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 142, 62, 56},
+		a_size = {764, 552},
+		f_quad = {155, 218, 62, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 43, 68, 11}
 	},
 	human_worker_0021 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 142, 62, 56},
+		a_size = {764, 552},
+		f_quad = {155, 218, 62, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 43, 68, 11}
 	},
 	human_worker_0022 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {337, 258, 59, 48},
+		a_size = {764, 552},
+		f_quad = {401, 450, 59, 48},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 50, 69, 12}
 	},
 	human_worker_0023 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {337, 258, 59, 48},
+		a_size = {764, 552},
+		f_quad = {401, 450, 59, 48},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 50, 69, 12}
 	},
 	human_worker_0024 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 371, 61, 51},
+		a_size = {764, 552},
+		f_quad = {582, 391, 61, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 44, 69, 15}
 	},
 	human_worker_0025 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 371, 61, 51},
+		a_size = {764, 552},
+		f_quad = {582, 391, 61, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 44, 69, 15}
 	},
 	human_worker_0026 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {479, 142, 62, 55},
+		a_size = {764, 552},
+		f_quad = {359, 218, 62, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 38, 68, 17}
 	},
 	human_worker_0027 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {479, 142, 62, 55},
+		a_size = {764, 552},
+		f_quad = {359, 218, 62, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 38, 68, 17}
 	},
 	human_worker_0028 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 233, 63, 60},
+		a_size = {764, 552},
+		f_quad = {216, 153, 63, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 40, 66, 10}
 	},
 	human_worker_0029 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 233, 63, 60},
+		a_size = {764, 552},
+		f_quad = {216, 153, 63, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 40, 66, 10}
 	},
 	human_worker_0030 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {432, 80, 63, 56},
+		a_size = {764, 552},
+		f_quad = {148, 156, 63, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 65, 10}
 	},
 	human_worker_0031 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {432, 80, 63, 56},
+		a_size = {764, 552},
+		f_quad = {148, 156, 63, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 65, 10}
 	},
 	human_worker_0032 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 258, 62, 48},
+		a_size = {764, 552},
+		f_quad = {199, 450, 62, 48},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 50, 65, 12}
 	},
 	human_worker_0033 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 258, 62, 48},
+		a_size = {764, 552},
+		f_quad = {199, 450, 62, 48},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 50, 65, 12}
 	},
 	human_worker_0034 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {342, 202, 63, 51},
+		a_size = {764, 552},
+		f_quad = {118, 338, 63, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 44, 66, 15}
 	},
 	human_worker_0035 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {342, 202, 63, 51},
+		a_size = {764, 552},
+		f_quad = {118, 338, 63, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 44, 66, 15}
 	},
 	human_worker_0036 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {342, 142, 64, 54},
+		a_size = {764, 552},
+		f_quad = {290, 218, 64, 54},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 38, 67, 18}
 	},
 	human_worker_0037 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {342, 142, 64, 54},
+		a_size = {764, 552},
+		f_quad = {290, 218, 64, 54},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 38, 67, 18}
 	},
 	human_worker_0038 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 297, 62, 60},
+		a_size = {764, 552},
+		f_quad = {284, 153, 62, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 40, 68, 10}
 	},
 	human_worker_0039 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 297, 62, 60},
+		a_size = {764, 552},
+		f_quad = {284, 153, 62, 60},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 40, 68, 10}
 	},
 	human_worker_0040 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 263, 59, 56},
+		a_size = {764, 552},
+		f_quad = {563, 275, 59, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 69, 10}
 	},
 	human_worker_0041 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 263, 59, 56},
+		a_size = {764, 552},
+		f_quad = {563, 275, 59, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 44, 69, 10}
 	},
 	human_worker_0042 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 563, 59, 49},
+		a_size = {764, 552},
+		f_quad = {391, 339, 59, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 49, 69, 12}
 	},
 	human_worker_0043 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 563, 59, 49},
+		a_size = {764, 552},
+		f_quad = {391, 339, 59, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 49, 69, 12}
 	},
 	human_worker_0044 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 315, 61, 52},
+		a_size = {764, 552},
+		f_quad = {518, 391, 61, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 43, 69, 15}
 	},
 	human_worker_0045 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 315, 61, 52},
+		a_size = {764, 552},
+		f_quad = {518, 391, 61, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 43, 69, 15}
 	},
 	human_worker_0046 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {209, 142, 62, 56},
+		a_size = {764, 552},
+		f_quad = {625, 274, 62, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 37, 68, 17}
 	},
 	human_worker_0047 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {209, 142, 62, 56},
+		a_size = {764, 552},
+		f_quad = {625, 274, 62, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 37, 68, 17}
 	},
 	human_worker_0048 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 590, 63, 61},
+		a_size = {764, 552},
+		f_quad = {78, 94, 63, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 39, 66, 10}
 	},
 	human_worker_0049 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 590, 63, 61},
+		a_size = {764, 552},
+		f_quad = {78, 94, 63, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 39, 66, 10}
 	},
 	human_worker_0050 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {365, 80, 63, 57},
+		a_size = {764, 552},
+		f_quad = {653, 152, 63, 57},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 43, 65, 10}
 	},
 	human_worker_0051 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {365, 80, 63, 57},
+		a_size = {764, 552},
+		f_quad = {653, 152, 63, 57},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 43, 65, 10}
 	},
 	human_worker_0052 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {612, 202, 62, 49},
+		a_size = {764, 552},
+		f_quad = {336, 450, 62, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 49, 65, 12}
 	},
 	human_worker_0053 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {612, 202, 62, 49},
+		a_size = {764, 552},
+		f_quad = {336, 450, 62, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {53, 49, 65, 12}
 	},
 	human_worker_0054 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 202, 63, 52},
+		a_size = {764, 552},
+		f_quad = {642, 334, 63, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 43, 66, 15}
 	},
 	human_worker_0055 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 202, 63, 52},
+		a_size = {764, 552},
+		f_quad = {642, 334, 63, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 43, 66, 15}
 	},
 	human_worker_0056 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {499, 80, 64, 55},
+		a_size = {764, 552},
+		f_quad = {427, 220, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 37, 67, 18}
 	},
 	human_worker_0057 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {499, 80, 64, 55},
+		a_size = {764, 552},
+		f_quad = {427, 220, 64, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 37, 67, 18}
 	},
 	human_worker_0058 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 655, 62, 61},
+		a_size = {764, 552},
+		f_quad = {426, 87, 62, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 39, 68, 10}
 	},
 	human_worker_0059 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 655, 62, 61},
+		a_size = {764, 552},
+		f_quad = {426, 87, 62, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {50, 39, 68, 10}
 	},
 	human_worker_0060 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 202, 59, 57},
+		a_size = {764, 552},
+		f_quad = {83, 158, 59, 57},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 43, 69, 10}
 	},
 	human_worker_0061 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {143, 202, 59, 57},
+		a_size = {764, 552},
+		f_quad = {83, 158, 59, 57},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {52, 43, 69, 10}
 	},
 	human_worker_0062 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {410, 142, 65, 53},
+		a_size = {764, 552},
+		f_quad = {186, 338, 65, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 11}
 	},
 	human_worker_0063 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {410, 142, 65, 53},
+		a_size = {764, 552},
+		f_quad = {186, 338, 65, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 11}
 	},
 	human_worker_0064 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 258, 61, 53},
+		a_size = {764, 552},
+		f_quad = {454, 338, 61, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {45, 46, 74, 11}
 	},
 	human_worker_0065 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {206, 258, 61, 53},
+		a_size = {764, 552},
+		f_quad = {454, 338, 61, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {45, 46, 74, 11}
 	},
 	human_worker_0066 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 566, 65, 55},
+		a_size = {764, 552},
+		f_quad = {648, 214, 65, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {41, 44, 74, 11}
 	},
 	human_worker_0067 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 566, 65, 55},
+		a_size = {764, 552},
+		f_quad = {648, 214, 65, 55},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {41, 44, 74, 11}
 	},
 	human_worker_0068 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 165, 67, 64},
+		a_size = {764, 552},
+		f_quad = {288, 85, 67, 64},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {38, 35, 75, 11}
 	},
 	human_worker_0069 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 165, 67, 64},
+		a_size = {764, 552},
+		f_quad = {288, 85, 67, 64},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {38, 35, 75, 11}
 	},
 	human_worker_0070 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {93, 0, 99, 61},
+		a_size = {764, 552},
+		f_quad = {581, 84, 99, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 38, 30, 11}
 	},
 	human_worker_0071 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {93, 0, 99, 61},
+		a_size = {764, 552},
+		f_quad = {581, 84, 99, 61},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {51, 38, 30, 11}
 	},
 	human_worker_0072 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {429, 0, 86, 53},
+		a_size = {764, 552},
+		f_quad = {485, 160, 86, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {64, 47, 30, 10}
 	},
 	human_worker_0073 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {429, 0, 86, 53},
+		a_size = {764, 552},
+		f_quad = {485, 160, 86, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {64, 47, 30, 10}
 	},
 	human_worker_0074 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {218, 80, 74, 50},
+		a_size = {764, 552},
+		f_quad = {562, 336, 74, 50},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {74, 49, 32, 11}
 	},
 	human_worker_0075 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {218, 80, 74, 50},
+		a_size = {764, 552},
+		f_quad = {562, 336, 74, 50},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {74, 49, 32, 11}
 	},
 	human_worker_0076 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 420, 50, 51},
+		a_size = {764, 552},
+		f_quad = {711, 336, 50, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {74, 48, 56, 11}
 	},
 	human_worker_0077 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {271, 420, 50, 51},
+		a_size = {764, 552},
+		f_quad = {711, 336, 50, 51},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {74, 48, 56, 11}
 	},
 	human_worker_0078 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 412, 44, 52},
+		a_size = {764, 552},
+		f_quad = {460, 280, 44, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {73, 47, 63, 11}
 	},
 	human_worker_0079 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {380, 412, 44, 52},
+		a_size = {764, 552},
+		f_quad = {460, 280, 44, 52},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {73, 47, 63, 11}
 	},
 	human_worker_0080 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {410, 142, 65, 53},
+		a_size = {764, 552},
+		f_quad = {186, 338, 65, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 11}
 	},
 	human_worker_0081 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {410, 142, 65, 53},
+		a_size = {764, 552},
+		f_quad = {186, 338, 65, 53},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 11}
 	},
 	human_worker_0082 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {296, 80, 65, 56},
+		a_size = {764, 552},
+		f_quad = {584, 152, 65, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 8}
 	},
 	human_worker_0083 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {296, 80, 65, 56},
+		a_size = {764, 552},
+		f_quad = {584, 152, 65, 56},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {49, 46, 66, 8}
 	},
 	human_worker_0084 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {662, 0, 55, 69},
+		a_size = {764, 552},
+		f_quad = {706, 4, 55, 69},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {46, 32, 79, 9}
 	},
 	human_worker_0085 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {662, 0, 55, 69},
+		a_size = {764, 552},
+		f_quad = {706, 4, 55, 69},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {46, 32, 79, 9}
 	},
 	human_worker_0086 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 80, 67, 81},
+		a_size = {764, 552},
+		f_quad = {148, 4, 67, 81},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {34, 20, 79, 9}
 	},
 	human_worker_0087 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 80, 67, 81},
+		a_size = {764, 552},
+		f_quad = {148, 4, 67, 81},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {34, 20, 79, 9}
 	},
 	human_worker_0088 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 80, 66, 93},
+		a_size = {764, 552},
+		f_quad = {6, 4, 66, 93},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {29, 8, 85, 9}
 	},
 	human_worker_0089 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 80, 66, 93},
+		a_size = {764, 552},
+		f_quad = {6, 4, 66, 93},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {29, 8, 85, 9}
 	},
 	human_worker_0090 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 177, 65, 88},
+		a_size = {764, 552},
+		f_quad = {78, 1, 65, 88},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {22, 14, 93, 8}
 	},
 	human_worker_0091 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 177, 65, 88},
+		a_size = {764, 552},
+		f_quad = {78, 1, 65, 88},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {22, 14, 93, 8}
 	},
 	human_worker_0092 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 269, 65, 84},
+		a_size = {764, 552},
+		f_quad = {218, 1, 65, 84},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {12, 19, 103, 7}
 	},
 	human_worker_0093 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 269, 65, 84},
+		a_size = {764, 552},
+		f_quad = {218, 1, 65, 84},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {12, 19, 103, 7}
 	},
 	human_worker_0094 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {409, 202, 65, 49},
+		a_size = {764, 552},
+		f_quad = {265, 450, 65, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {9, 61, 106, 0}
 	},
 	human_worker_0095 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {409, 202, 65, 49},
+		a_size = {764, 552},
+		f_quad = {265, 450, 65, 49},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {9, 61, 106, 0}
 	},
 	human_worker_0096 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {473, 258, 65, 42},
+		a_size = {764, 552},
+		f_quad = {289, 502, 65, 42},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 68, 109, 0}
 	},
 	human_worker_0097 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {473, 258, 65, 42},
+		a_size = {764, 552},
+		f_quad = {289, 502, 65, 42},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 68, 109, 0}
 	},
 	human_worker_0098 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {273, 202, 65, 50},
+		a_size = {764, 552},
+		f_quad = {49, 338, 65, 50},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 60, 109, 0}
 	},
 	human_worker_0099 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {273, 202, 65, 50},
+		a_size = {764, 552},
+		f_quad = {49, 338, 65, 50},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 60, 109, 0}
 	},
 	human_worker_0100 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 684, 65, 47},
+		a_size = {764, 552},
+		f_quad = {128, 452, 65, 47},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 63, 109, 0}
 	},
 	human_worker_0101 = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {72, 684, 65, 47},
+		a_size = {764, 552},
+		f_quad = {128, 452, 65, 47},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {6, 63, 109, 0}
 	},
 	human_worker_shadow = {
 		a_name = "kr4_humans.dds",
-		a_size = {732, 732},
-		f_quad = {2, 720, 40, 12},
+		a_size = {764, 552},
+		f_quad = {518, 340, 40, 12},
 		ref_scale = 0.71111111111111,
 		size = {180, 110},
 		trim = {70, 90, 70, 8}

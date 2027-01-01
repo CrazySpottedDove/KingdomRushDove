@@ -8,7 +8,7 @@ function love.conf(t)
 	if version.script_roots then
 		love.filesystem.mountZip(love.filesystem.getSource() .. "/scripts.zip", "/")
 	end
-	t.console = version.build ~= "RELEASE"
+	t.console = true
 	t.identity = version.identity
 	love.filesystem.setIdentity(t.identity, true)
 	local ok, settings = require("all.storage_io_generic"):load_file("settings.lua")
@@ -22,7 +22,6 @@ function love.conf(t)
 			t.highdpi = true
 		elseif v == "-test" then
 			test = true
-			t.console = true
 			t.window.width = 320
 			t.window.height = 240
 			t.window.borderless = true
@@ -32,7 +31,13 @@ function love.conf(t)
 		end
 	end
 
-	if ok and settings.renderer == "opengl" then
+	local android = love.system.getOS() == "Android"
+	if android then
+		love.arg.options.renderers.set = false
+		love.arg.options.excluderenderers.set = false
+	end
+
+	if android or (ok and settings.renderer == "opengl") then
 		t.graphics.renderers = {"opengl"}
 	else
 		t.graphics.renderers = {"vulkan", "opengl"}

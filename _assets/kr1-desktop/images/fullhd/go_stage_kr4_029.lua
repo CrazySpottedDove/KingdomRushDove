@@ -3,7 +3,7 @@ return {
 		a_name = "go_stage_kr4_029.dds",
 		size = {2729, 1536},
 		trim = {0, 0, 0, 0},
-		a_size = {3040, 1540},
+		a_size = {2732, 1540},
 		f_quad = {1, 1, 2729, 1536},
 		alias = {},
 		textureRotated = false,

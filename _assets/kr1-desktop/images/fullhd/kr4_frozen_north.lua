@@ -4,7 +4,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 36, 31, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1036, 3627, 57, 44},
 		alias = {"apex_shard_0032", "apex_shard_0033", "apex_shard_0034", "apex_shard_0035", "apex_shard_0036", "apex_shard_0037", "apex_shard_0055", "apex_shard_0056"},
 		textureRotated = false
@@ -14,7 +14,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 37, 31, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1157, 3627, 57, 43},
 		alias = {},
 		textureRotated = false
@@ -24,7 +24,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 37, 31, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {810, 3628, 57, 43},
 		alias = {},
 		textureRotated = false
@@ -34,7 +34,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 33, 31, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1549, 3628, 56, 43},
 		alias = {},
 		textureRotated = false
@@ -44,7 +44,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 29, 31, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1174, 3577, 56, 46},
 		alias = {"apex_shard_0006"},
 		textureRotated = false
@@ -54,7 +54,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 38, 30, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1816, 3628, 58, 42},
 		alias = {},
 		textureRotated = false
@@ -64,7 +64,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 38, 31, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1878, 3628, 57, 42},
 		alias = {},
 		textureRotated = false
@@ -74,7 +74,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 32, 31, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1097, 3627, 56, 44},
 		alias = {},
 		textureRotated = false
@@ -84,7 +84,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 28, 31, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2054, 3576, 57, 48},
 		alias = {"apex_shard_0011"},
 		textureRotated = false
@@ -94,7 +94,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {47, 39, 42, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2374, 856, 39, 44},
 		alias = {},
 		textureRotated = false
@@ -104,7 +104,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {47, 35, 43, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3188, 2859, 38, 46},
 		alias = {},
 		textureRotated = false
@@ -114,7 +114,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {46, 31, 44, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {797, 1089, 38, 47},
 		alias = {},
 		textureRotated = false
@@ -124,7 +124,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {45, 25, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1423, 769, 38, 48},
 		alias = {"apex_shard_0016"},
 		textureRotated = false
@@ -134,7 +134,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {43, 39, 47, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {311, 984, 38, 44},
 		alias = {},
 		textureRotated = false
@@ -144,7 +144,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {43, 35, 47, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {813, 3078, 38, 46},
 		alias = {},
 		textureRotated = false
@@ -154,7 +154,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {44, 31, 46, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3192, 1497, 38, 47},
 		alias = {},
 		textureRotated = false
@@ -164,7 +164,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {45, 25, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1423, 821, 38, 48},
 		alias = {"apex_shard_0021"},
 		textureRotated = false
@@ -174,7 +174,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {43, 39, 48, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {488, 3214, 37, 45},
 		alias = {},
 		textureRotated = false
@@ -184,7 +184,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {44, 35, 47, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3192, 1548, 37, 47},
 		alias = {},
 		textureRotated = false
@@ -194,7 +194,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {45, 31, 46, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {517, 3464, 37, 45},
 		alias = {},
 		textureRotated = false
@@ -204,7 +204,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {46, 25, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3054, 966, 37, 48},
 		alias = {"apex_shard_0026"},
 		textureRotated = false
@@ -214,7 +214,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {47, 39, 42, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {670, 1761, 39, 45},
 		alias = {},
 		textureRotated = false
@@ -224,7 +224,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {48, 35, 43, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {670, 1710, 37, 47},
 		alias = {},
 		textureRotated = false
@@ -234,7 +234,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {47, 31, 44, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3192, 3520, 37, 44},
 		alias = {},
 		textureRotated = false
@@ -244,7 +244,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {46, 25, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {797, 1037, 37, 48},
 		alias = {"apex_shard_0031"},
 		textureRotated = false
@@ -254,7 +254,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {38, 39, 38, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2763, 3628, 52, 41},
 		alias = {"apex_shard_0039"},
 		textureRotated = false
@@ -264,7 +264,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {37, 45, 44, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3003, 1230, 47, 35},
 		alias = {"apex_shard_0041", "apex_shard_0042"},
 		textureRotated = false
@@ -274,7 +274,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {39, 17, 41, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3064, 3146, 48, 63},
 		alias = {"apex_shard_0044"},
 		textureRotated = false
@@ -284,7 +284,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {38, 10, 39, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1456, 2860, 51, 70},
 		alias = {"apex_shard_0046"},
 		textureRotated = false
@@ -294,7 +294,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {43, 13, 25, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2580, 3006, 60, 67},
 		alias = {"apex_shard_0048"},
 		textureRotated = false
@@ -304,7 +304,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {51, 42, 3, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2685, 3628, 74, 41},
 		alias = {"apex_shard_0050"},
 		textureRotated = false
@@ -314,7 +314,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {49, 33, 0, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1856, 3403, 79, 56},
 		alias = {"apex_shard_0052"},
 		textureRotated = false
@@ -324,7 +324,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {42, 34, 3, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1408, 3278, 83, 60},
 		alias = {"apex_shard_0054"},
 		textureRotated = false
@@ -334,7 +334,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {31, 49, 37, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1875, 3674, 60, 37},
 		alias = {},
 		textureRotated = false
@@ -344,7 +344,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 49, 37, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1528, 3675, 65, 38},
 		alias = {},
 		textureRotated = false
@@ -354,7 +354,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 33, 33, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {885, 3404, 69, 55},
 		alias = {},
 		textureRotated = false
@@ -364,7 +364,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {23, 33, 28, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1939, 3403, 77, 56},
 		alias = {},
 		textureRotated = false
@@ -374,7 +374,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {23, 30, 23, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2294, 3213, 82, 61},
 		alias = {},
 		textureRotated = false
@@ -384,7 +384,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 30, 18, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1146, 3147, 89, 62},
 		alias = {},
 		textureRotated = false
@@ -394,7 +394,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 24, 18, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1119, 2934, 89, 68},
 		alias = {},
 		textureRotated = false
@@ -404,7 +404,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 24, 17, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {929, 2934, 91, 68},
 		alias = {},
 		textureRotated = false
@@ -414,7 +414,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {19, 30, 16, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {955, 3147, 93, 62},
 		alias = {},
 		textureRotated = false
@@ -424,7 +424,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {19, 30, 15, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1530, 3146, 94, 63},
 		alias = {},
 		textureRotated = false
@@ -434,7 +434,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 38, 15, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1695, 3463, 95, 54},
 		alias = {},
 		textureRotated = false
@@ -444,7 +444,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 38, 15, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1794, 3463, 95, 54},
 		alias = {},
 		textureRotated = false
@@ -454,7 +454,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 38, 31, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {239, 3464, 71, 53},
 		alias = {},
 		textureRotated = false
@@ -464,7 +464,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 38, 31, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2041, 3521, 71, 51},
 		alias = {},
 		textureRotated = false
@@ -474,7 +474,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {17, 38, 23, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1552, 3576, 88, 48},
 		alias = {},
 		textureRotated = false
@@ -484,7 +484,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {17, 38, 23, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {301, 3521, 88, 52},
 		alias = {},
 		textureRotated = false
@@ -494,7 +494,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {14, 38, 15, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3521, 99, 52},
 		alias = {},
 		textureRotated = false
@@ -504,7 +504,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {14, 38, 15, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {729, 3576, 99, 48},
 		alias = {},
 		textureRotated = false
@@ -514,7 +514,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {29, 38, 12, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1644, 3576, 87, 48},
 		alias = {},
 		textureRotated = false
@@ -524,7 +524,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {29, 38, 12, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1735, 3576, 87, 48},
 		alias = {},
 		textureRotated = false
@@ -534,7 +534,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {25, 38, 28, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2061, 3463, 75, 54},
 		alias = {},
 		textureRotated = false
@@ -544,7 +544,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {25, 38, 28, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2140, 3463, 75, 54},
 		alias = {},
 		textureRotated = false
@@ -554,7 +554,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {30, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2115, 3576, 57, 48},
 		alias = {},
 		textureRotated = false
@@ -564,7 +564,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {28, 38, 41, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {924, 3521, 59, 52},
 		alias = {"apex_shard_0081"},
 		textureRotated = false
@@ -574,7 +574,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2531, 3576, 46, 48},
 		alias = {"apex_shard_0083"},
 		textureRotated = false
@@ -584,7 +584,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3086, 3576, 46, 48},
 		alias = {"apex_shard_0085"},
 		textureRotated = false
@@ -594,7 +594,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3136, 3576, 46, 48},
 		alias = {"apex_shard_0087"},
 		textureRotated = false
@@ -604,7 +604,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3577, 46, 48},
 		alias = {"apex_shard_0089"},
 		textureRotated = false
@@ -614,7 +614,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 38, 41, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {52, 3577, 46, 48},
 		alias = {"apex_shard_0091", "apex_shard_0092", "apex_shard_0093", "apex_shard_0094", "apex_shard_0095", "apex_shard_0096", "apex_shard_0097", "apex_shard_0098", "apex_shard_0099", "apex_shard_0100"},
 		textureRotated = false
@@ -624,7 +624,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 39, 43, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {269, 3577, 45, 47},
 		alias = {"apex_shard_0102"},
 		textureRotated = false
@@ -634,7 +634,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {42, 39, 39, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {218, 3577, 47, 47},
 		alias = {"apex_shard_0104"},
 		textureRotated = false
@@ -644,7 +644,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {39, 37, 44, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {859, 3575, 45, 49},
 		alias = {"apex_shard_0106"},
 		textureRotated = false
@@ -654,7 +654,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {44, 23, 40, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1492, 2006, 44, 61},
 		alias = {},
 		textureRotated = false
@@ -664,7 +664,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {44, 17, 38, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2888, 3006, 46, 67},
 		alias = {},
 		textureRotated = false
@@ -674,7 +674,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {31, 17, 38, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2772, 3006, 59, 67},
 		alias = {},
 		textureRotated = false
@@ -684,7 +684,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {31, 17, 27, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2171, 3006, 70, 67},
 		alias = {},
 		textureRotated = false
@@ -694,7 +694,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {28, 17, 22, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2011, 3006, 78, 67},
 		alias = {},
 		textureRotated = false
@@ -704,7 +704,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {28, 21, 19, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1628, 3146, 81, 63},
 		alias = {},
 		textureRotated = false
@@ -714,7 +714,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {27, 21, 20, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1713, 3146, 81, 63},
 		alias = {},
 		textureRotated = false
@@ -724,7 +724,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {27, 31, 20, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3129, 3463, 81, 53},
 		alias = {},
 		textureRotated = false
@@ -734,7 +734,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {25, 35, 18, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1423, 3403, 85, 56},
 		alias = {},
 		textureRotated = false
@@ -744,7 +744,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {25, 34, 18, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1474, 3342, 85, 57},
 		alias = {},
 		textureRotated = false
@@ -754,7 +754,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 34, 17, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2833, 3404, 90, 55},
 		alias = {},
 		textureRotated = false
@@ -764,7 +764,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 39, 17, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {523, 3522, 90, 50},
 		alias = {},
 		textureRotated = false
@@ -774,7 +774,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 39, 16, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1869, 3521, 92, 51},
 		alias = {},
 		textureRotated = false
@@ -784,7 +784,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 36, 11, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1393, 3463, 97, 54},
 		alias = {},
 		textureRotated = false
@@ -794,7 +794,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 36, 11, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3279, 97, 59},
 		alias = {},
 		textureRotated = false
@@ -804,7 +804,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 36, 11, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {103, 3279, 97, 59},
 		alias = {},
 		textureRotated = false
@@ -814,7 +814,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 36, 10, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1661, 3521, 100, 51},
 		alias = {},
 		textureRotated = false
@@ -824,7 +824,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 36, 10, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1765, 3521, 100, 51},
 		alias = {},
 		textureRotated = false
@@ -834,7 +834,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 36, 11, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1826, 3576, 77, 48},
 		alias = {"apex_shard_0126"},
 		textureRotated = false
@@ -844,7 +844,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 36, 31, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2176, 3576, 57, 48},
 		alias = {},
 		textureRotated = false
@@ -854,7 +854,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {40, 36, 31, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2237, 3576, 57, 48},
 		alias = {"apex_shard_0129", "apex_shard_0130", "apex_shard_0131", "apex_shard_0132", "apex_shard_0133", "apex_shard_0134", "apex_shard_0135", "apex_shard_0136", "apex_shard_0137", "apex_shard_0138"},
 		textureRotated = false
@@ -864,7 +864,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {38, 36, 37, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2417, 3576, 53, 48},
 		alias = {"apex_shard_0140"},
 		textureRotated = false
@@ -874,7 +874,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {39, 36, 35, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2359, 3576, 54, 48},
 		alias = {"apex_shard_0142"},
 		textureRotated = false
@@ -884,7 +884,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {38, 36, 37, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2474, 3576, 53, 48},
 		alias = {"apex_shard_0144", "apex_shard_0145"},
 		textureRotated = false
@@ -894,7 +894,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {38, 36, 33, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2298, 3576, 57, 48},
 		alias = {},
 		textureRotated = false
@@ -904,7 +904,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {41, 31, 33, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1043, 3464, 54, 53},
 		alias = {},
 		textureRotated = false
@@ -914,7 +914,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {39, 25, 33, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3014, 3341, 56, 59},
 		alias = {},
 		textureRotated = false
@@ -924,7 +924,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {37, 12, 33, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {744, 2784, 58, 72},
 		alias = {},
 		textureRotated = false
@@ -934,7 +934,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {35, 12, 32, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {679, 2784, 61, 72},
 		alias = {},
 		textureRotated = false
@@ -944,7 +944,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {33, 6, 31, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2603, 2460, 64, 78},
 		alias = {},
 		textureRotated = false
@@ -954,7 +954,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {32, 6, 30, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1229, 2544, 66, 78},
 		alias = {},
 		textureRotated = false
@@ -964,7 +964,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {30, 4, 30, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1502, 2460, 68, 80},
 		alias = {},
 		textureRotated = false
@@ -974,7 +974,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {29, 4, 31, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1958, 2460, 68, 80},
 		alias = {},
 		textureRotated = false
@@ -984,7 +984,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {27, 3, 31, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1998, 2101, 70, 89},
 		alias = {},
 		textureRotated = false
@@ -994,7 +994,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 3, 32, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1768, 2006, 70, 91},
 		alias = {},
 		textureRotated = false
@@ -1004,7 +1004,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {26, 3, 31, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1450, 2194, 71, 87},
 		alias = {},
 		textureRotated = false
@@ -1014,7 +1014,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {25, 3, 30, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1941, 2284, 73, 86},
 		alias = {},
 		textureRotated = false
@@ -1024,7 +1024,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 55, 28, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3629, 79, 39},
 		alias = {},
 		textureRotated = false
@@ -1034,7 +1034,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {21, 55, 28, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1445, 3674, 79, 39},
 		alias = {},
 		textureRotated = false
@@ -1044,7 +1044,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 58, 28, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2597, 3717, 80, 36},
 		alias = {},
 		textureRotated = false
@@ -1054,7 +1054,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 58, 27, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2092, 3717, 81, 37},
 		alias = {},
 		textureRotated = false
@@ -1064,7 +1064,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {20, 60, 27, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {281, 3718, 81, 35},
 		alias = {},
 		textureRotated = false
@@ -1074,7 +1074,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {692, 3718, 86, 34},
 		alias = {},
 		textureRotated = false
@@ -1084,7 +1084,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 60, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2764, 3717, 86, 35},
 		alias = {},
 		textureRotated = false
@@ -1094,7 +1094,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 59, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2507, 3717, 86, 36},
 		alias = {},
 		textureRotated = false
@@ -1104,7 +1104,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 60, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {191, 3718, 86, 35},
 		alias = {},
 		textureRotated = false
@@ -1114,7 +1114,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {782, 3718, 86, 34},
 		alias = {},
 		textureRotated = false
@@ -1124,7 +1124,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {872, 3718, 86, 34},
 		alias = {},
 		textureRotated = false
@@ -1134,7 +1134,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2764, 3756, 86, 33},
 		alias = {},
 		textureRotated = false
@@ -1144,7 +1144,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {390, 3757, 86, 33},
 		alias = {"apex_shard_0172"},
 		textureRotated = false
@@ -1154,7 +1154,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2177, 3757, 86, 33},
 		alias = {"apex_shard_0174"},
 		textureRotated = false
@@ -1164,7 +1164,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {18, 61, 24, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2267, 3757, 86, 33},
 		alias = {"apex_shard_0176"},
 		textureRotated = false
@@ -1174,7 +1174,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {42, 43},
 		trim = {0, 0, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3186, 3576, 42, 43},
 		alias = {},
 		textureRotated = false
@@ -1184,7 +1184,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {128, 120},
 		trim = {45, 72, 46, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3186, 2680, 37, 11},
 		alias = {},
 		textureRotated = false
@@ -1194,7 +1194,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 57, 45, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {204, 3279, 76, 59},
 		alias = {},
 		textureRotated = false
@@ -1204,7 +1204,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {56, 43, 27, 46},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2199, 2784, 89, 71},
 		alias = {"apex_stalker_0003"},
 		textureRotated = false
@@ -1214,7 +1214,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {53, 47, 33, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1662, 2933, 86, 69},
 		alias = {"apex_stalker_0005"},
 		textureRotated = false
@@ -1224,7 +1224,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 59, 33, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2020, 3213, 89, 61},
 		alias = {"apex_stalker_0007"},
 		textureRotated = false
@@ -1234,7 +1234,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 46, 22, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {107, 2784, 99, 72},
 		alias = {"apex_stalker_0009"},
 		textureRotated = false
@@ -1244,7 +1244,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {55, 42, 24, 49},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2704, 2860, 93, 69},
 		alias = {"apex_stalker_0011"},
 		textureRotated = false
@@ -1254,7 +1254,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {52, 47, 37, 46},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1839, 3006, 83, 67},
 		alias = {"apex_stalker_0013"},
 		textureRotated = false
@@ -1264,7 +1264,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {54, 60, 40, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3464, 78, 53},
 		alias = {"apex_stalker_0015"},
 		textureRotated = false
@@ -1274,7 +1274,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {52, 45, 41, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1830, 2934, 79, 68},
 		alias = {"apex_stalker_0017"},
 		textureRotated = false
@@ -1284,7 +1284,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 45, 45, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2151, 3077, 77, 65},
 		alias = {"apex_stalker_0019"},
 		textureRotated = false
@@ -1294,7 +1294,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {53, 46, 47, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {951, 2860, 72, 70},
 		alias = {"apex_stalker_0021"},
 		textureRotated = false
@@ -1304,7 +1304,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 62, 50, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1883, 3342, 72, 57},
 		alias = {"apex_stalker_0023"},
 		textureRotated = false
@@ -1314,7 +1314,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {49, 51, 51, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {83, 3213, 72, 62},
 		alias = {"apex_stalker_0025"},
 		textureRotated = false
@@ -1324,7 +1324,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {46, 41, 52, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1752, 2933, 74, 69},
 		alias = {"apex_stalker_0027"},
 		textureRotated = false
@@ -1334,7 +1334,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {46, 46, 54, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1027, 2860, 72, 70},
 		alias = {"apex_stalker_0029"},
 		textureRotated = false
@@ -1344,7 +1344,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {45, 61, 50, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1646, 3342, 77, 57},
 		alias = {"apex_stalker_0031"},
 		textureRotated = false
@@ -1354,7 +1354,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 49, 49, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2709, 3145, 72, 64},
 		alias = {},
 		textureRotated = false
@@ -1364,7 +1364,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {45, 43, 53, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2093, 3006, 74, 67},
 		alias = {"apex_stalker_0034"},
 		textureRotated = false
@@ -1374,7 +1374,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {47, 44, 53, 48},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2234, 2934, 72, 68},
 		alias = {"apex_stalker_0036"},
 		textureRotated = false
@@ -1384,7 +1384,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 61, 50, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2373, 3463, 71, 54},
 		alias = {"apex_stalker_0038"},
 		textureRotated = false
@@ -1394,7 +1394,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 50, 47, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {333, 3077, 74, 66},
 		alias = {"apex_stalker_0040"},
 		textureRotated = false
@@ -1404,7 +1404,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {53, 40, 47, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1103, 2860, 72, 70},
 		alias = {"apex_stalker_0042"},
 		textureRotated = false
@@ -1414,7 +1414,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {53, 45, 46, 49},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {857, 3077, 73, 66},
 		alias = {"apex_stalker_0044"},
 		textureRotated = false
@@ -1424,7 +1424,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 60, 48, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {84, 3464, 74, 53},
 		alias = {"apex_stalker_0046"},
 		textureRotated = false
@@ -1434,7 +1434,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {47, 48, 50, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2155, 2934, 75, 68},
 		alias = {},
 		textureRotated = false
@@ -1444,7 +1444,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 57, 45, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {284, 3279, 76, 59},
 		alias = {"apex_stalker_0049", "apex_stalker_0068", "apex_stalker_0069", "apex_stalker_0070", "apex_stalker_0071"},
 		textureRotated = false
@@ -1454,7 +1454,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {41, 43, 58, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {874, 2860, 73, 70},
 		alias = {"apex_stalker_0051"},
 		textureRotated = false
@@ -1464,7 +1464,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {34, 18, 64, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {597, 1810, 74, 95},
 		alias = {"apex_stalker_0053"},
 		textureRotated = false
@@ -1474,7 +1474,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {3, 1, 80, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2877, 1269, 89, 112},
 		alias = {"apex_stalker_0055"},
 		textureRotated = false
@@ -1484,7 +1484,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {52, 24, 27, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1384, 2101, 93, 89},
 		alias = {"apex_stalker_0057"},
 		textureRotated = false
@@ -1494,7 +1494,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 40, 15, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2041, 2194, 107, 86},
 		alias = {"apex_stalker_0059"},
 		textureRotated = false
@@ -1504,7 +1504,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {49, 47, 15, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2672, 2459, 108, 81},
 		alias = {"apex_stalker_0061"},
 		textureRotated = false
@@ -1514,7 +1514,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {50, 50, 20, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2979, 2625, 102, 76},
 		alias = {"apex_stalker_0063"},
 		textureRotated = false
@@ -1524,7 +1524,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {51, 54, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {525, 3279, 76, 59},
 		alias = {"apex_stalker_0065"},
 		textureRotated = false
@@ -1534,7 +1534,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {52, 57, 45, 46},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1727, 3342, 75, 57},
 		alias = {"apex_stalker_0067"},
 		textureRotated = false
@@ -1544,7 +1544,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {48, 57, 42, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2380, 3213, 82, 61},
 		alias = {"apex_stalker_0073"},
 		textureRotated = false
@@ -1554,7 +1554,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {43, 48, 42, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {700, 2860, 87, 70},
 		alias = {"apex_stalker_0075"},
 		textureRotated = false
@@ -1564,7 +1564,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {46, 54, 39, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2840, 3077, 87, 64},
 		alias = {"apex_stalker_0077"},
 		textureRotated = false
@@ -1574,7 +1574,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {44, 51, 41, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1748, 3006, 87, 67},
 		alias = {"apex_stalker_0079", "apex_stalker_0080", "apex_stalker_0081", "apex_stalker_0082", "apex_stalker_0083"},
 		textureRotated = false
@@ -1584,7 +1584,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {39, 33, 50, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {90, 2285, 83, 85},
 		alias = {},
 		textureRotated = false
@@ -1594,7 +1594,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {39, 33, 50, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3067, 1908, 83, 93},
 		alias = {},
 		textureRotated = false
@@ -1604,7 +1604,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {36, 15, 50, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1394, 1271, 86, 111},
 		alias = {},
 		textureRotated = false
@@ -1614,7 +1614,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {36, 15, 47, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1882, 1151, 89, 114},
 		alias = {},
 		textureRotated = false
@@ -1624,7 +1624,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {39, 14, 44, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3054, 1150, 89, 115},
 		alias = {},
 		textureRotated = false
@@ -1634,7 +1634,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {39, 20, 44, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3125, 1269, 89, 111},
 		alias = {},
 		textureRotated = false
@@ -1644,7 +1644,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {38, 40, 43, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {880, 2006, 91, 91},
 		alias = {},
 		textureRotated = false
@@ -1654,7 +1654,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {38, 38, 43, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1153, 2460, 91, 80},
 		alias = {},
 		textureRotated = false
@@ -1664,7 +1664,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {38, 38, 38, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3062, 2100, 96, 90},
 		alias = {},
 		textureRotated = false
@@ -1674,7 +1674,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {38, 47, 38, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {692, 2459, 96, 81},
 		alias = {},
 		textureRotated = false
@@ -1684,7 +1684,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {36, 47, 38, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {692, 2374, 98, 81},
 		alias = {},
 		textureRotated = false
@@ -1694,7 +1694,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {35, 75, 40, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {628, 3576, 97, 49},
 		alias = {},
 		textureRotated = false
@@ -1704,7 +1704,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {33, 75, 38, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {523, 3576, 101, 49},
 		alias = {},
 		textureRotated = false
@@ -1714,7 +1714,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {33, 86, 35, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2765, 3673, 104, 40},
 		alias = {},
 		textureRotated = false
@@ -1724,7 +1724,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {32, 89, 35, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {925, 3675, 105, 39},
 		alias = {},
 		textureRotated = false
@@ -1734,7 +1734,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {31, 88, 34, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {814, 3675, 107, 39},
 		alias = {},
 		textureRotated = false
@@ -1744,7 +1744,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {31, 88, 33, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1266, 3717, 108, 38},
 		alias = {},
 		textureRotated = false
@@ -1754,7 +1754,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {30, 89, 33, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1153, 3717, 109, 38},
 		alias = {},
 		textureRotated = false
@@ -1764,7 +1764,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1378, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1774,7 +1774,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 90, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1034, 3675, 115, 38},
 		alias = {},
 		textureRotated = false
@@ -1784,7 +1784,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 89, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {695, 3675, 115, 39},
 		alias = {},
 		textureRotated = false
@@ -1794,7 +1794,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 90, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1034, 3717, 115, 38},
 		alias = {},
 		textureRotated = false
@@ -1804,7 +1804,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1497, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1814,7 +1814,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1616, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1824,7 +1824,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1735, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1834,7 +1834,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1854, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1844,7 +1844,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 91, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1973, 3717, 115, 37},
 		alias = {},
 		textureRotated = false
@@ -1854,7 +1854,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 92, 29, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2388, 3717, 115, 36},
 		alias = {},
 		textureRotated = false
@@ -1864,7 +1864,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {28, 102, 29, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1829, 3758, 115, 22},
 		alias = {"apex_stalker_0113"},
 		textureRotated = false
@@ -1874,7 +1874,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {0, 0, 169, 157},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {},
 		textureRotated = false
@@ -1884,7 +1884,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {172, 160},
 		trim = {47, 101, 50, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2030, 3758, 75, 17},
 		alias = {},
 		textureRotated = false
@@ -1894,7 +1894,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {27, 27, 17, 103},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {302, 2860, 100, 70},
 		alias = {"blue_wyvern_0002"},
 		textureRotated = false
@@ -1904,7 +1904,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {26, 20, 17, 98},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3114, 2373, 101, 82},
 		alias = {"blue_wyvern_0004"},
 		textureRotated = false
@@ -1914,7 +1914,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {18, 20, 17, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2975, 2284, 109, 85},
 		alias = {"blue_wyvern_0006"},
 		textureRotated = false
@@ -1924,7 +1924,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {22, 20, 17, 96},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1211, 2285, 105, 84},
 		alias = {"blue_wyvern_0008"},
 		textureRotated = false
@@ -1934,7 +1934,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {22, 25, 17, 98},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2988, 2544, 105, 77},
 		alias = {"blue_wyvern_0010"},
 		textureRotated = false
@@ -1944,7 +1944,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {23, 42, 16, 99},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2692, 3278, 105, 59},
 		alias = {"blue_wyvern_0012"},
 		textureRotated = false
@@ -1954,7 +1954,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {27, 37, 16, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2784, 101, 72},
 		alias = {"blue_wyvern_0014"},
 		textureRotated = false
@@ -1964,7 +1964,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {36, 35, 17, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1797, 3077, 91, 65},
 		alias = {"blue_wyvern_0016"},
 		textureRotated = false
@@ -1974,7 +1974,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {33, 30, 17, 108},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {857, 3147, 94, 62},
 		alias = {"blue_wyvern_0018"},
 		textureRotated = false
@@ -1984,7 +1984,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {12, 35, 13, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1832, 2784, 119, 71},
 		alias = {"blue_wyvern_0020"},
 		textureRotated = false
@@ -1994,7 +1994,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {12, 24, 12, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2605, 2284, 120, 85},
 		alias = {"blue_wyvern_0022"},
 		textureRotated = false
@@ -2004,7 +2004,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {5, 18, 5, 88},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1617, 1810, 134, 94},
 		alias = {"blue_wyvern_0024"},
 		textureRotated = false
@@ -2014,7 +2014,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {10, 29, 10, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {990, 2194, 124, 87},
 		alias = {"blue_wyvern_0026"},
 		textureRotated = false
@@ -2024,7 +2024,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {8, 39, 8, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1656, 2544, 128, 77},
 		alias = {"blue_wyvern_0028"},
 		textureRotated = false
@@ -2034,7 +2034,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {6, 48, 6, 82},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {51, 2860, 132, 70},
 		alias = {"blue_wyvern_0030"},
 		textureRotated = false
@@ -2044,7 +2044,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {9, 39, 9, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1788, 2544, 126, 77},
 		alias = {"blue_wyvern_0032"},
 		textureRotated = false
@@ -2054,7 +2054,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {15, 33, 15, 88},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2097, 2543, 114, 79},
 		alias = {"blue_wyvern_0034"},
 		textureRotated = false
@@ -2064,7 +2064,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {15, 34, 15, 93},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1263, 2706, 114, 73},
 		alias = {"blue_wyvern_0036"},
 		textureRotated = false
@@ -2074,7 +2074,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {14, 35, 12, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1955, 2784, 118, 71},
 		alias = {"blue_wyvern_0038", "blue_wyvern_0087"},
 		textureRotated = false
@@ -2084,7 +2084,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {13, 24, 12, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2729, 2284, 119, 85},
 		alias = {"blue_wyvern_0040"},
 		textureRotated = false
@@ -2094,7 +2094,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {6, 16, 5, 88},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {256, 1710, 133, 96},
 		alias = {"blue_wyvern_0042"},
 		textureRotated = false
@@ -2104,7 +2104,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {7, 51, 6, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1327, 3077, 131, 65},
 		alias = {"blue_wyvern_0044"},
 		textureRotated = false
@@ -2114,7 +2114,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {8, 54, 7, 85},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1556, 3213, 129, 61},
 		alias = {"blue_wyvern_0046"},
 		textureRotated = false
@@ -2124,7 +2124,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {9, 49, 7, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {857, 3006, 128, 67},
 		alias = {"blue_wyvern_0048"},
 		textureRotated = false
@@ -2134,7 +2134,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {15, 40, 13, 86},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2610, 2705, 116, 74},
 		alias = {"blue_wyvern_0050"},
 		textureRotated = false
@@ -2144,7 +2144,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {18, 33, 16, 90},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2874, 2544, 110, 77},
 		alias = {"blue_wyvern_0052"},
 		textureRotated = false
@@ -2154,7 +2154,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {17, 34, 15, 99},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1231, 3006, 112, 67},
 		alias = {"blue_wyvern_0054"},
 		textureRotated = false
@@ -2164,7 +2164,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {21, 11, 15, 98},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2816, 2005, 108, 91},
 		alias = {"blue_wyvern_0056"},
 		textureRotated = false
@@ -2174,7 +2174,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {12, 0, 5, 106},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1755, 1810, 127, 94},
 		alias = {"blue_wyvern_0058"},
 		textureRotated = false
@@ -2184,7 +2184,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {5, 0, 3, 104},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2709, 1709, 136, 96},
 		alias = {"blue_wyvern_0060"},
 		textureRotated = false
@@ -2194,7 +2194,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {1, 8, 1, 93},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2246, 1606, 142, 99},
 		alias = {"blue_wyvern_0062"},
 		textureRotated = false
@@ -2204,7 +2204,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {0, 12, 0, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1498, 144, 104},
 		alias = {"blue_wyvern_0064"},
 		textureRotated = false
@@ -2214,7 +2214,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {11, 23, 0, 71},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {366, 1388, 133, 106},
 		alias = {"blue_wyvern_0066"},
 		textureRotated = false
@@ -2224,7 +2224,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {10, 38, 16, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2077, 2784, 118, 71},
 		alias = {"blue_wyvern_0068"},
 		textureRotated = false
@@ -2234,7 +2234,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {0, 0, 141, 197},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {},
 		textureRotated = false
@@ -2244,7 +2244,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {14, 115, 12, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1955, 2784, 118, 71},
 		alias = {},
 		textureRotated = false
@@ -2254,7 +2254,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {14, 110, 12, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2907, 2783, 118, 72},
 		alias = {},
 		textureRotated = false
@@ -2264,7 +2264,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {13, 95, 12, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2852, 2284, 119, 85},
 		alias = {},
 		textureRotated = false
@@ -2274,7 +2274,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {13, 90, 12, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2729, 2284, 119, 85},
 		alias = {},
 		textureRotated = false
@@ -2284,7 +2284,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {6, 77, 5, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {714, 1709, 133, 97},
 		alias = {},
 		textureRotated = false
@@ -2294,7 +2294,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {6, 72, 5, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {851, 1709, 133, 97},
 		alias = {},
 		textureRotated = false
@@ -2304,7 +2304,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {7, 103, 6, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1327, 3077, 131, 65},
 		alias = {},
 		textureRotated = false
@@ -2314,7 +2314,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {7, 98, 6, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1462, 3077, 131, 65},
 		alias = {},
 		textureRotated = false
@@ -2324,7 +2324,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {8, 96, 7, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3147, 129, 62},
 		alias = {},
 		textureRotated = false
@@ -2334,7 +2334,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {8, 92, 7, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1689, 3213, 129, 61},
 		alias = {},
 		textureRotated = false
@@ -2344,7 +2344,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {9, 82, 7, 51},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {857, 3006, 128, 67},
 		alias = {},
 		textureRotated = false
@@ -2354,7 +2354,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {9, 77, 7, 55},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {588, 2934, 128, 68},
 		alias = {},
 		textureRotated = false
@@ -2364,7 +2364,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {15, 63, 13, 62},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2215, 2626, 116, 75},
 		alias = {},
 		textureRotated = false
@@ -2374,7 +2374,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {15, 59, 13, 67},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2610, 2705, 116, 74},
 		alias = {},
 		textureRotated = false
@@ -2384,7 +2384,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {18, 48, 16, 76},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2751, 2625, 110, 76},
 		alias = {},
 		textureRotated = false
@@ -2394,7 +2394,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {18, 43, 16, 81},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2865, 2625, 110, 76},
 		alias = {},
 		textureRotated = false
@@ -2404,7 +2404,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {17, 39, 15, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1347, 3006, 112, 67},
 		alias = {},
 		textureRotated = false
@@ -2414,7 +2414,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {144, 200},
 		trim = {55, 187, 51, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3188, 2909, 38, 10},
 		alias = {},
 		textureRotated = false
@@ -2424,7 +2424,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {56, 37, 28, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {623, 3342, 56, 58},
 		alias = {},
 		textureRotated = false
@@ -2434,7 +2434,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {22, 43, 29, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {208, 3521, 89, 52},
 		alias = {"draugr_0003"},
 		textureRotated = false
@@ -2444,7 +2444,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {24, 40, 27, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2927, 3404, 89, 55},
 		alias = {"draugr_0005"},
 		textureRotated = false
@@ -2454,7 +2454,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {24, 37, 29, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {106, 3342, 87, 58},
 		alias = {"draugr_0007"},
 		textureRotated = false
@@ -2464,7 +2464,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {26, 34, 29, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2205, 3213, 85, 61},
 		alias = {"draugr_0009"},
 		textureRotated = false
@@ -2474,7 +2474,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {25, 33, 34, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1239, 3147, 81, 62},
 		alias = {"draugr_0011"},
 		textureRotated = false
@@ -2484,7 +2484,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 35, 48, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1564, 2860, 45, 70},
 		alias = {},
 		textureRotated = false
@@ -2494,7 +2494,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 35, 48, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2860, 45, 71},
 		alias = {},
 		textureRotated = false
@@ -2504,7 +2504,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 31, 47, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1519, 2784, 46, 72},
 		alias = {},
 		textureRotated = false
@@ -2514,7 +2514,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 31, 47, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1968, 2374, 46, 73},
 		alias = {},
 		textureRotated = false
@@ -2524,7 +2524,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 31, 47, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {477, 2545, 47, 74},
 		alias = {},
 		textureRotated = false
@@ -2534,7 +2534,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 31, 47, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3003, 1151, 47, 75},
 		alias = {},
 		textureRotated = false
@@ -2544,7 +2544,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 47, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2611, 3077, 45, 65},
 		alias = {},
 		textureRotated = false
@@ -2554,7 +2554,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 47, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2935, 45, 66},
 		alias = {},
 		textureRotated = false
@@ -2564,7 +2564,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 39, 47, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3116, 3146, 46, 63},
 		alias = {},
 		textureRotated = false
@@ -2574,7 +2574,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 39, 47, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3166, 3146, 46, 63},
 		alias = {},
 		textureRotated = false
@@ -2584,7 +2584,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 36, 47, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {405, 2934, 45, 69},
 		alias = {},
 		textureRotated = false
@@ -2594,7 +2594,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 36, 47, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1613, 2860, 45, 70},
 		alias = {},
 		textureRotated = false
@@ -2604,7 +2604,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 31, 47, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2857, 2783, 46, 73},
 		alias = {},
 		textureRotated = false
@@ -2614,7 +2614,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 31, 47, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1794, 1030, 46, 74},
 		alias = {},
 		textureRotated = false
@@ -2624,7 +2624,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 31, 47, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1061, 2706, 47, 74},
 		alias = {},
 		textureRotated = false
@@ -2634,7 +2634,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 31, 47, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3183, 1809, 47, 75},
 		alias = {},
 		textureRotated = false
@@ -2644,7 +2644,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 39, 47, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {480, 3146, 45, 64},
 		alias = {},
 		textureRotated = false
@@ -2654,7 +2654,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 39, 47, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2660, 3077, 45, 65},
 		alias = {},
 		textureRotated = false
@@ -2664,7 +2664,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 37, 47, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2511, 3077, 46, 65},
 		alias = {},
 		textureRotated = false
@@ -2674,7 +2674,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 37, 47, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2561, 3077, 46, 65},
 		alias = {},
 		textureRotated = false
@@ -2684,7 +2684,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 46, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1402, 3521, 46, 52},
 		alias = {},
 		textureRotated = false
@@ -2694,7 +2694,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 46, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2886, 3520, 46, 53},
 		alias = {},
 		textureRotated = false
@@ -2704,7 +2704,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 34, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {908, 3342, 46, 58},
 		alias = {},
 		textureRotated = false
@@ -2714,7 +2714,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 34, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3132, 3341, 46, 59},
 		alias = {},
 		textureRotated = false
@@ -2724,7 +2724,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 33, 46, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1259, 3213, 46, 62},
 		alias = {},
 		textureRotated = false
@@ -2734,7 +2734,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 33, 46, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1309, 3213, 46, 62},
 		alias = {},
 		textureRotated = false
@@ -2744,7 +2744,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 40, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2936, 3520, 46, 53},
 		alias = {},
 		textureRotated = false
@@ -2754,7 +2754,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 40, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2986, 3520, 46, 53},
 		alias = {},
 		textureRotated = false
@@ -2764,7 +2764,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 42, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2365, 3521, 48, 51},
 		alias = {},
 		textureRotated = false
@@ -2774,7 +2774,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 42, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2417, 3521, 48, 51},
 		alias = {},
 		textureRotated = false
@@ -2784,7 +2784,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 46, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1452, 3521, 46, 52},
 		alias = {},
 		textureRotated = false
@@ -2794,7 +2794,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 38, 46, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3036, 3520, 46, 53},
 		alias = {},
 		textureRotated = false
@@ -2804,7 +2804,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 33, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3182, 3341, 46, 59},
 		alias = {},
 		textureRotated = false
@@ -2814,7 +2814,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 33, 46, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {475, 3278, 46, 60},
 		alias = {},
 		textureRotated = false
@@ -2824,7 +2824,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 34, 46, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2474, 3278, 46, 60},
 		alias = {},
 		textureRotated = false
@@ -2834,7 +2834,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 34, 46, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2524, 3278, 46, 60},
 		alias = {},
 		textureRotated = false
@@ -2844,7 +2844,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 42, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {759, 3522, 46, 50},
 		alias = {},
 		textureRotated = false
@@ -2854,7 +2854,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {48, 42, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {809, 3522, 46, 50},
 		alias = {},
 		textureRotated = false
@@ -2864,7 +2864,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 41, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2469, 3521, 48, 51},
 		alias = {},
 		textureRotated = false
@@ -2874,7 +2874,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {46, 41, 46, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2521, 3521, 48, 51},
 		alias = {},
 		textureRotated = false
@@ -2884,7 +2884,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 37, 28, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {260, 3404, 57, 56},
 		alias = {"draugr_0053"},
 		textureRotated = false
@@ -2894,7 +2894,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {52, 20, 43, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2333, 1909, 45, 73},
 		alias = {"draugr_0055"},
 		textureRotated = false
@@ -2904,7 +2904,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {33, 21, 52, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {928, 2784, 55, 72},
 		alias = {"draugr_0057"},
 		textureRotated = false
@@ -2914,7 +2914,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {9, 28, 60, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2232, 3077, 71, 65},
 		alias = {"draugr_0059"},
 		textureRotated = false
@@ -2924,7 +2924,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {5, 29, 48, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {722, 3078, 87, 64},
 		alias = {"draugr_0061"},
 		textureRotated = false
@@ -2934,7 +2934,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {8, 13, 11, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1118, 2194, 121, 87},
 		alias = {"draugr_0063"},
 		textureRotated = false
@@ -2944,7 +2944,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 19, 10, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3151, 2705, 75, 74},
 		alias = {"draugr_0065"},
 		textureRotated = false
@@ -2954,7 +2954,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 30, 11, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1798, 3146, 74, 63},
 		alias = {"draugr_0067"},
 		textureRotated = false
@@ -2964,7 +2964,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 41, 19, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2448, 3463, 66, 54},
 		alias = {"draugr_0069"},
 		textureRotated = false
@@ -2974,7 +2974,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 39, 26, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {135, 3404, 59, 56},
 		alias = {"draugr_0071"},
 		textureRotated = false
@@ -2984,7 +2984,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {55, 37, 28, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2892, 3341, 57, 59},
 		alias = {"draugr_0073"},
 		textureRotated = false
@@ -2994,7 +2994,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {74, 89, 52, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1038, 238, 14, 9},
 		alias = {"draugr_0075"},
 		textureRotated = false
@@ -3004,7 +3004,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {68, 85, 48, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 390, 24, 14},
 		alias = {"draugr_0077"},
 		textureRotated = false
@@ -3014,7 +3014,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {59, 77, 36, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {316, 1577, 45, 25},
 		alias = {"draugr_0079"},
 		textureRotated = false
@@ -3024,7 +3024,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {45, 69, 25, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {618, 3717, 70, 35},
 		alias = {"draugr_0081"},
 		textureRotated = false
@@ -3034,7 +3034,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {42, 61, 23, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1343, 3577, 75, 45},
 		alias = {},
 		textureRotated = false
@@ -3044,7 +3044,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {42, 61, 23, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1422, 3577, 75, 45},
 		alias = {},
 		textureRotated = false
@@ -3054,7 +3054,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {39, 49, 21, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {197, 3342, 80, 58},
 		alias = {"draugr_0085"},
 		textureRotated = false
@@ -3064,7 +3064,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {37, 44, 19, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1892, 3077, 84, 65},
 		alias = {},
 		textureRotated = false
@@ -3074,7 +3074,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {37, 44, 19, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1980, 3077, 84, 65},
 		alias = {},
 		textureRotated = false
@@ -3084,7 +3084,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 39, 23, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2860, 3145, 70, 64},
 		alias = {},
 		textureRotated = false
@@ -3094,7 +3094,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {47, 39, 23, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2408, 3146, 70, 63},
 		alias = {},
 		textureRotated = false
@@ -3104,7 +3104,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 29, 25, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1697, 2783, 64, 73},
 		alias = {},
 		textureRotated = false
@@ -3114,7 +3114,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 29, 25, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1588, 2626, 64, 75},
 		alias = {},
 		textureRotated = false
@@ -3124,7 +3124,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 27, 31, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {469, 2626, 58, 76},
 		alias = {},
 		textureRotated = false
@@ -3134,7 +3134,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 27, 31, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {987, 2626, 58, 76},
 		alias = {},
 		textureRotated = false
@@ -3144,7 +3144,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 38, 31, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2449, 3077, 58, 65},
 		alias = {},
 		textureRotated = false
@@ -3154,7 +3154,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 38, 30, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {390, 3007, 59, 66},
 		alias = {},
 		textureRotated = false
@@ -3164,7 +3164,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 29, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3095, 2934, 60, 68},
 		alias = {},
 		textureRotated = false
@@ -3174,7 +3174,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 29, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2644, 3006, 60, 67},
 		alias = {},
 		textureRotated = false
@@ -3184,7 +3184,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 28, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2450, 3006, 61, 67},
 		alias = {},
 		textureRotated = false
@@ -3194,7 +3194,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 28, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2515, 3006, 61, 67},
 		alias = {},
 		textureRotated = false
@@ -3204,7 +3204,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 25, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2310, 2934, 64, 68},
 		alias = {},
 		textureRotated = false
@@ -3214,7 +3214,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 25, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2378, 2934, 64, 68},
 		alias = {},
 		textureRotated = false
@@ -3224,7 +3224,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 25, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2446, 2934, 64, 68},
 		alias = {},
 		textureRotated = false
@@ -3234,7 +3234,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 26, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3028, 2934, 63, 68},
 		alias = {},
 		textureRotated = false
@@ -3244,7 +3244,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 37, 28, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2640, 3341, 61, 59},
 		alias = {},
 		textureRotated = false
@@ -3254,7 +3254,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 28, 33, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {454, 3006, 56, 68},
 		alias = {"draugr_0106"},
 		textureRotated = false
@@ -3264,7 +3264,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 36, 33, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2184, 3278, 56, 60},
 		alias = {"draugr_0108"},
 		textureRotated = false
@@ -3274,7 +3274,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 33, 33, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3004, 3146, 56, 63},
 		alias = {"draugr_0110", "draugr_0111", "draugr_0112", "draugr_0113", "draugr_0114"},
 		textureRotated = false
@@ -3284,7 +3284,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 27, 33, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {115, 2934, 56, 69},
 		alias = {"draugr_0116"},
 		textureRotated = false
@@ -3294,7 +3294,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 21, 31, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2326, 2705, 58, 75},
 		alias = {"draugr_0118"},
 		textureRotated = false
@@ -3304,7 +3304,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 20, 29, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {923, 2626, 60, 76},
 		alias = {"draugr_0120"},
 		textureRotated = false
@@ -3314,7 +3314,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {52, 18, 31, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1366, 2544, 57, 78},
 		alias = {"draugr_0122"},
 		textureRotated = false
@@ -3324,7 +3324,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {57, 13, 34, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {427, 2006, 49, 83},
 		alias = {"draugr_0124"},
 		textureRotated = false
@@ -3334,7 +3334,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {59, 11, 34, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1762, 436, 47, 85},
 		alias = {"draugr_0126"},
 		textureRotated = false
@@ -3344,7 +3344,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {59, 24, 34, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1468, 2784, 47, 72},
 		alias = {"draugr_0128"},
 		textureRotated = false
@@ -3354,7 +3354,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {59, 24, 36, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1569, 2784, 45, 72},
 		alias = {"draugr_0130"},
 		textureRotated = false
@@ -3364,7 +3364,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {61, 72, 37, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1492, 2071, 42, 24},
 		alias = {"draugr_0132"},
 		textureRotated = false
@@ -3374,7 +3374,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {61, 67, 36, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1794, 1108, 43, 29},
 		alias = {"draugr_0134"},
 		textureRotated = false
@@ -3384,7 +3384,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {61, 70, 36, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {619, 1352, 43, 26},
 		alias = {},
 		textureRotated = false
@@ -3394,7 +3394,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 120},
 		trim = {51, 86, 51, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {813, 3128, 38, 10},
 		alias = {},
 		textureRotated = false
@@ -3404,7 +3404,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {93, 48, 83, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1295, 1154, 144, 113},
 		alias = {},
 		textureRotated = false
@@ -3414,7 +3414,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {92, 49, 87, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2732, 1153, 141, 113},
 		alias = {"frost_giant_0003"},
 		textureRotated = false
@@ -3424,7 +3424,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {90, 46, 88, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2306, 1032, 142, 116},
 		alias = {"frost_giant_0005"},
 		textureRotated = false
@@ -3434,7 +3434,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {93, 45, 90, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2738, 1032, 137, 116},
 		alias = {"frost_giant_0007"},
 		textureRotated = false
@@ -3444,7 +3444,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {97, 43, 93, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1001, 1031, 130, 117},
 		alias = {"frost_giant_0009"},
 		textureRotated = false
@@ -3454,7 +3454,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {100, 44, 95, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2452, 1034, 125, 116},
 		alias = {"frost_giant_0011"},
 		textureRotated = false
@@ -3464,7 +3464,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {102, 47, 97, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1443, 1154, 121, 113},
 		alias = {"frost_giant_0013"},
 		textureRotated = false
@@ -3474,7 +3474,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {103, 50, 97, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1137, 1385, 120, 109},
 		alias = {"frost_giant_0015"},
 		textureRotated = false
@@ -3484,7 +3484,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {105, 48, 94, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1269, 1271, 121, 111},
 		alias = {"frost_giant_0017"},
 		textureRotated = false
@@ -3494,7 +3494,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {104, 46, 92, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1153, 124, 113},
 		alias = {"frost_giant_0019"},
 		textureRotated = false
@@ -3504,7 +3504,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {98, 43, 92, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1343, 1034, 130, 116},
 		alias = {"frost_giant_0021"},
 		textureRotated = false
@@ -3514,7 +3514,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 44, 91, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1744, 1151, 134, 114},
 		alias = {"frost_giant_0023"},
 		textureRotated = false
@@ -3524,7 +3524,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {92, 47, 89, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2665, 1270, 139, 111},
 		alias = {"frost_giant_0025"},
 		textureRotated = false
@@ -3534,7 +3534,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 49, 87, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {991, 1385, 142, 109},
 		alias = {"frost_giant_0027"},
 		textureRotated = false
@@ -3544,7 +3544,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {87, 47, 85, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2154, 1032, 148, 116},
 		alias = {"frost_giant_0029"},
 		textureRotated = false
@@ -3554,7 +3554,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {88, 50, 85, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1568, 1269, 147, 112},
 		alias = {"frost_giant_0031"},
 		textureRotated = false
@@ -3564,7 +3564,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {88, 49, 84, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2513, 1270, 148, 111},
 		alias = {"frost_giant_0033"},
 		textureRotated = false
@@ -3574,7 +3574,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {86, 46, 84, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {953, 1152, 150, 113},
 		alias = {"frost_giant_0035"},
 		textureRotated = false
@@ -3584,7 +3584,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {82, 44, 86, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {797, 1152, 152, 113},
 		alias = {"frost_giant_0037"},
 		textureRotated = false
@@ -3594,7 +3594,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {85, 41, 85, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {941, 907, 150, 120},
 		alias = {"frost_giant_0039"},
 		textureRotated = false
@@ -3604,7 +3604,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {86, 46, 87, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1844, 1029, 147, 118},
 		alias = {"frost_giant_0041"},
 		textureRotated = false
@@ -3614,7 +3614,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {86, 49, 87, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2581, 1153, 147, 113},
 		alias = {"frost_giant_0043"},
 		textureRotated = false
@@ -3624,7 +3624,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {85, 51, 86, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1385, 149, 109},
 		alias = {"frost_giant_0045"},
 		textureRotated = false
@@ -3634,7 +3634,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {83, 47, 86, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2970, 1269, 151, 111},
 		alias = {"frost_giant_0047"},
 		textureRotated = false
@@ -3644,7 +3644,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {84, 43, 85, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2581, 1034, 151, 115},
 		alias = {"frost_giant_0049"},
 		textureRotated = false
@@ -3654,7 +3654,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {85, 41, 83, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2003, 907, 152, 118},
 		alias = {"frost_giant_0051"},
 		textureRotated = false
@@ -3664,7 +3664,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {86, 42, 87, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1585, 907, 147, 119},
 		alias = {"frost_giant_0053"},
 		textureRotated = false
@@ -3674,7 +3674,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {82, 46, 83, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2895, 1031, 155, 116},
 		alias = {"frost_giant_0055"},
 		textureRotated = false
@@ -3684,7 +3684,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {82, 49, 83, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2970, 1384, 155, 109},
 		alias = {"frost_giant_0057"},
 		textureRotated = false
@@ -3694,7 +3694,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {81, 48, 86, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2056, 1271, 153, 110},
 		alias = {"frost_giant_0059"},
 		textureRotated = false
@@ -3704,7 +3704,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {79, 45, 86, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1585, 1151, 155, 114},
 		alias = {"frost_giant_0061"},
 		textureRotated = false
@@ -3714,7 +3714,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {79, 43, 88, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {844, 1031, 153, 117},
 		alias = {"frost_giant_0063"},
 		textureRotated = false
@@ -3724,7 +3724,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {78, 40, 87, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2895, 906, 155, 121},
 		alias = {"frost_giant_0065"},
 		textureRotated = false
@@ -3734,7 +3734,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {80, 45, 85, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1995, 1029, 155, 117},
 		alias = {"frost_giant_0067"},
 		textureRotated = false
@@ -3744,7 +3744,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {80, 48, 85, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {176, 1032, 155, 116},
 		alias = {"frost_giant_0069"},
 		textureRotated = false
@@ -3754,7 +3754,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {80, 50, 84, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1135, 1151, 156, 114},
 		alias = {"frost_giant_0071"},
 		textureRotated = false
@@ -3764,7 +3764,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {83, 46, 82, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {510, 1158, 155, 112},
 		alias = {"frost_giant_0073"},
 		textureRotated = false
@@ -3774,7 +3774,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {83, 42, 82, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1844, 907, 155, 118},
 		alias = {"frost_giant_0075"},
 		textureRotated = false
@@ -3784,7 +3784,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {85, 40, 82, 38},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2197, 906, 153, 122},
 		alias = {"frost_giant_0077"},
 		textureRotated = false
@@ -3794,7 +3794,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {84, 41, 83, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2738, 906, 153, 122},
 		alias = {"frost_giant_0079"},
 		textureRotated = false
@@ -3804,7 +3804,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {93, 48, 83, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {258, 1158, 144, 113},
 		alias = {"frost_giant_0081", "frost_giant_0110", "frost_giant_0111"},
 		textureRotated = false
@@ -3814,7 +3814,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {83, 49, 97, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1719, 1269, 140, 112},
 		alias = {"frost_giant_0083"},
 		textureRotated = false
@@ -3824,7 +3824,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {62, 43, 109, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3054, 1028, 149, 118},
 		alias = {"frost_giant_0085"},
 		textureRotated = false
@@ -3834,7 +3834,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {41, 27, 122, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1115, 769, 157, 134},
 		alias = {"frost_giant_0087"},
 		textureRotated = false
@@ -3844,7 +3844,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {37, 27, 119, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2770, 768, 164, 134},
 		alias = {"frost_giant_0089"},
 		textureRotated = false
@@ -3854,7 +3854,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {41, 27, 121, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2938, 768, 158, 134},
 		alias = {"frost_giant_0091", "frost_giant_0092", "frost_giant_0093"},
 		textureRotated = false
@@ -3864,7 +3864,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {71, 46, 44, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1585, 1030, 205, 117},
 		alias = {"frost_giant_0095"},
 		textureRotated = false
@@ -3874,7 +3874,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {109, 65, 49, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {150, 1499, 162, 101},
 		alias = {"frost_giant_0097"},
 		textureRotated = false
@@ -3884,7 +3884,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {128, 65, 52, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {150, 1604, 140, 100},
 		alias = {"frost_giant_0099"},
 		textureRotated = false
@@ -3894,7 +3894,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {128, 65, 52, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1624, 1604, 140, 100},
 		alias = {"frost_giant_0101", "frost_giant_0102", "frost_giant_0103"},
 		textureRotated = false
@@ -3904,7 +3904,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {131, 59, 69, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1278, 1498, 120, 104},
 		alias = {"frost_giant_0105"},
 		textureRotated = false
@@ -3914,7 +3914,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {125, 55, 86, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {503, 1388, 109, 106},
 		alias = {"frost_giant_0107"},
 		textureRotated = false
@@ -3924,7 +3924,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {119, 54, 91, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {155, 1388, 110, 107},
 		alias = {"frost_giant_0109"},
 		textureRotated = false
@@ -3934,7 +3934,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {93, 49, 83, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1995, 1150, 144, 115},
 		alias = {"frost_giant_0113"},
 		textureRotated = false
@@ -3944,7 +3944,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {107, 41, 82, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {176, 905, 131, 123},
 		alias = {"frost_giant_0115"},
 		textureRotated = false
@@ -3954,7 +3954,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {105, 48, 84, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1033, 131, 116},
 		alias = {"frost_giant_0117"},
 		textureRotated = false
@@ -3964,7 +3964,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {104, 44, 85, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1095, 907, 131, 120},
 		alias = {"frost_giant_0119", "frost_giant_0120", "frost_giant_0121"},
 		textureRotated = false
@@ -3974,7 +3974,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {104, 46, 84, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {657, 759, 132, 133},
 		alias = {"frost_giant_0123", "frost_giant_0124"},
 		textureRotated = false
@@ -3984,7 +3984,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {98, 46, 84, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2055, 770, 138, 133},
 		alias = {},
 		textureRotated = false
@@ -3994,7 +3994,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {98, 46, 84, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {361, 902, 138, 133},
 		alias = {"frost_giant_0127"},
 		textureRotated = false
@@ -4004,7 +4004,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {98, 46, 84, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {503, 902, 138, 133},
 		alias = {},
 		textureRotated = false
@@ -4014,7 +4014,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {98, 46, 81, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1910, 770, 141, 133},
 		alias = {},
 		textureRotated = false
@@ -4024,7 +4024,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 46, 81, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {944, 770, 144, 133},
 		alias = {},
 		textureRotated = false
@@ -4034,7 +4034,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 46, 81, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1615, 770, 144, 133},
 		alias = {},
 		textureRotated = false
@@ -4044,7 +4044,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 46, 82, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1763, 770, 143, 133},
 		alias = {},
 		textureRotated = false
@@ -4054,7 +4054,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 45, 82, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1276, 769, 143, 134},
 		alias = {},
 		textureRotated = false
@@ -4064,7 +4064,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 40, 82, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {510, 759, 143, 139},
 		alias = {},
 		textureRotated = false
@@ -4074,7 +4074,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {95, 40, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2431, 761, 142, 139},
 		alias = {},
 		textureRotated = false
@@ -4084,7 +4084,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {94, 40, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1468, 761, 143, 139},
 		alias = {},
 		textureRotated = false
@@ -4094,7 +4094,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {94, 39, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {363, 758, 143, 140},
 		alias = {},
 		textureRotated = false
@@ -4104,7 +4104,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 37, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {794, 610, 146, 142},
 		alias = {},
 		textureRotated = false
@@ -4114,7 +4114,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 37, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 612, 146, 142},
 		alias = {},
 		textureRotated = false
@@ -4124,7 +4124,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 37, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {794, 756, 146, 142},
 		alias = {},
 		textureRotated = false
@@ -4134,7 +4134,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 34, 83, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {644, 610, 146, 145},
 		alias = {
 			"frost_giant_0142",
@@ -4160,7 +4160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 20, 83, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1202, 435, 146, 167},
 		alias = {},
 		textureRotated = false
@@ -4170,7 +4170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {91, 16, 83, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2223, 425, 146, 171},
 		alias = {},
 		textureRotated = false
@@ -4180,7 +4180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {92, 11, 84, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2075, 425, 144, 175},
 		alias = {},
 		textureRotated = false
@@ -4190,7 +4190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {86, 8, 84, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3068, 2, 150, 178},
 		alias = {},
 		textureRotated = false
@@ -4200,7 +4200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {79, 11, 87, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3068, 184, 154, 175},
 		alias = {},
 		textureRotated = false
@@ -4210,7 +4210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {75, 24, 85, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2059, 604, 160, 162},
 		alias = {},
 		textureRotated = false
@@ -4220,7 +4220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {71, 25, 83, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {945, 604, 166, 162},
 		alias = {},
 		textureRotated = false
@@ -4230,7 +4230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {68, 25, 81, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2958, 602, 171, 162},
 		alias = {},
 		textureRotated = false
@@ -4240,7 +4240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {70, 23, 79, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 444, 171, 164},
 		alias = {},
 		textureRotated = false
@@ -4250,7 +4250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {70, 25, 77, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2781, 602, 173, 162},
 		alias = {},
 		textureRotated = false
@@ -4260,7 +4260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {68, 35, 74, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1468, 606, 178, 151},
 		alias = {},
 		textureRotated = false
@@ -4270,7 +4270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {66, 41, 72, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {177, 611, 182, 144},
 		alias = {},
 		textureRotated = false
@@ -4280,7 +4280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {61, 48, 70, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2577, 761, 189, 137},
 		alias = {},
 		textureRotated = false
@@ -4290,7 +4290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {59, 55, 66, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {645, 902, 195, 131},
 		alias = {},
 		textureRotated = false
@@ -4300,7 +4300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {57, 62, 64, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2374, 904, 199, 124},
 		alias = {},
 		textureRotated = false
@@ -4310,7 +4310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {55, 70, 61, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1135, 1031, 204, 116},
 		alias = {},
 		textureRotated = false
@@ -4320,7 +4320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {53, 78, 59, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2695, 1385, 208, 108},
 		alias = {},
 		textureRotated = false
@@ -4330,7 +4330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {52, 92, 57, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {813, 1810, 211, 94},
 		alias = {},
 		textureRotated = false
@@ -4340,7 +4340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 98, 55, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {557, 2101, 215, 89},
 		alias = {},
 		textureRotated = false
@@ -4350,7 +4350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 101, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1599, 2194, 217, 86},
 		alias = {},
 		textureRotated = false
@@ -4360,7 +4360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 101, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1820, 2194, 217, 86},
 		alias = {},
 		textureRotated = false
@@ -4370,7 +4370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 101, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2605, 2194, 217, 86},
 		alias = {},
 		textureRotated = false
@@ -4380,7 +4380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 101, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2826, 2194, 217, 86},
 		alias = {},
 		textureRotated = false
@@ -4390,7 +4390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 103, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {859, 2285, 217, 84},
 		alias = {},
 		textureRotated = false
@@ -4400,7 +4400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 105, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2672, 2373, 217, 82},
 		alias = {},
 		textureRotated = false
@@ -4410,7 +4410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {50, 105, 53, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2893, 2373, 217, 82},
 		alias = {"frost_giant_0183"},
 		textureRotated = false
@@ -4420,7 +4420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {15, 12, 43, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {973, 3627, 59, 44},
 		alias = {},
 		textureRotated = false
@@ -4430,7 +4430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {13, 10, 42, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1108, 3575, 62, 48},
 		alias = {},
 		textureRotated = false
@@ -4440,7 +4440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {11, 8, 41, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1985, 3576, 65, 48},
 		alias = {},
 		textureRotated = false
@@ -4450,7 +4450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {9, 7, 38, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3052, 363, 70, 52},
 		alias = {},
 		textureRotated = false
@@ -4460,7 +4460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {15, 0, 33, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2247, 3403, 69, 56},
 		alias = {},
 		textureRotated = false
@@ -4470,7 +4470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {15, 11, 28, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1907, 3576, 74, 48},
 		alias = {},
 		textureRotated = false
@@ -4480,7 +4480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {13, 11, 24, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1893, 3463, 80, 54},
 		alias = {},
 		textureRotated = false
@@ -4490,7 +4490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {11, 12, 20, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3097, 3277, 86, 60},
 		alias = {},
 		textureRotated = false
@@ -4500,7 +4500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {10, 17, 17, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1052, 3147, 90, 62},
 		alias = {},
 		textureRotated = false
@@ -4510,7 +4510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {9, 20, 13, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3083, 3006, 95, 66},
 		alias = {},
 		textureRotated = false
@@ -4520,7 +4520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {8, 23, 10, 2},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {243, 3147, 99, 62},
 		alias = {},
 		textureRotated = false
@@ -4530,7 +4530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {8, 26, 9, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3342, 100, 58},
 		alias = {},
 		textureRotated = false
@@ -4540,7 +4540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {8, 29, 8, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {676, 3404, 101, 55},
 		alias = {},
 		textureRotated = false
@@ -4550,7 +4550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {9, 33, 6, 2},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3086, 3520, 102, 52},
 		alias = {},
 		textureRotated = false
@@ -4560,7 +4560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {7, 36, 5, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1552, 3521, 105, 51},
 		alias = {},
 		textureRotated = false
@@ -4570,7 +4570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {6, 42, 3, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2836, 3577, 108, 44},
 		alias = {},
 		textureRotated = false
@@ -4580,7 +4580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {5, 45, 2, 2},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2651, 3673, 110, 40},
 		alias = {},
 		textureRotated = false
@@ -4590,7 +4590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {4, 46, 1, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2535, 3673, 112, 40},
 		alias = {},
 		textureRotated = false
@@ -4600,7 +4600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {3, 46, 1, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2451, 3628, 113, 41},
 		alias = {},
 		textureRotated = false
@@ -4610,7 +4610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {2, 46, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2332, 3628, 115, 41},
 		alias = {},
 		textureRotated = false
@@ -4620,7 +4620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {1, 47, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2415, 3673, 116, 40},
 		alias = {},
 		textureRotated = false
@@ -4630,7 +4630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {0, 47, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2294, 3673, 117, 40},
 		alias = {},
 		textureRotated = false
@@ -4640,7 +4640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {0, 48, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3675, 117, 39},
 		alias = {},
 		textureRotated = false
@@ -4650,7 +4650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {0, 48, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {123, 3675, 117, 39},
 		alias = {},
 		textureRotated = false
@@ -4660,7 +4660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {0, 48, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {244, 3675, 117, 39},
 		alias = {},
 		textureRotated = false
@@ -4670,7 +4670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {117, 87},
 		trim = {0, 48, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {365, 3675, 117, 39},
 		alias = {},
 		textureRotated = false
@@ -4680,7 +4680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 200},
 		trim = {123, 146, 123, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {177, 588, 74, 18},
 		alias = {},
 		textureRotated = false
@@ -4690,7 +4690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {29, 36, 26, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1194, 3342, 93, 57},
 		alias = {"glacial_wolf_0056", "glacial_wolf_0057", "glacial_wolf_0075", "glacial_wolf_0076"},
 		textureRotated = false
@@ -4700,7 +4700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {28, 13, 24, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1597, 3077, 96, 65},
 		alias = {"glacial_wolf_0003"},
 		textureRotated = false
@@ -4710,7 +4710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {35, 14, 16, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {406, 2860, 97, 70},
 		alias = {"glacial_wolf_0005"},
 		textureRotated = false
@@ -4720,7 +4720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {42, 17, 9, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3085, 2625, 97, 76},
 		alias = {"glacial_wolf_0007"},
 		textureRotated = false
@@ -4730,7 +4730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {45, 16, 8, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2626, 95, 76},
 		alias = {"glacial_wolf_0009"},
 		textureRotated = false
@@ -4740,7 +4740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {42, 0, 26, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1325, 2006, 80, 91},
 		alias = {"glacial_wolf_0011"},
 		textureRotated = false
@@ -4750,7 +4750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {49, 20, 27, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3150, 2783, 72, 72},
 		alias = {"glacial_wolf_0013"},
 		textureRotated = false
@@ -4760,7 +4760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {42, 26, 24, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3077, 82, 66},
 		alias = {"glacial_wolf_0015"},
 		textureRotated = false
@@ -4770,7 +4770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {38, 26, 29, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1926, 3006, 81, 67},
 		alias = {"glacial_wolf_0017"},
 		textureRotated = false
@@ -4780,7 +4780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {28, 20, 27, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {101, 3007, 93, 66},
 		alias = {"glacial_wolf_0019"},
 		textureRotated = false
@@ -4790,7 +4790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {38, 11, 48, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2384, 3006, 62, 67},
 		alias = {"glacial_wolf_0021"},
 		textureRotated = false
@@ -4800,7 +4800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {38, 13, 44, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2553, 3146, 66, 63},
 		alias = {"glacial_wolf_0023"},
 		textureRotated = false
@@ -4810,7 +4810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {46, 10, 40, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2152, 2194, 62, 85},
 		alias = {"glacial_wolf_0025"},
 		textureRotated = false
@@ -4820,7 +4820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {41, 4, 40, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2311, 1809, 67, 96},
 		alias = {"glacial_wolf_0027"},
 		textureRotated = false
@@ -4830,7 +4830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {38, 7, 40, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2072, 2101, 70, 89},
 		alias = {"glacial_wolf_0029"},
 		textureRotated = false
@@ -4840,7 +4840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {39, 12, 39, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {563, 2374, 70, 82},
 		alias = {"glacial_wolf_0031"},
 		textureRotated = false
@@ -4850,7 +4850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {45, 22, 42, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {257, 539, 61, 68},
 		alias = {"glacial_wolf_0033"},
 		textureRotated = false
@@ -4860,7 +4860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {47, 20, 48, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {292, 2934, 53, 69},
 		alias = {"glacial_wolf_0035"},
 		textureRotated = false
@@ -4870,7 +4870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {44, 16, 49, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2488, 2859, 55, 71},
 		alias = {"glacial_wolf_0037"},
 		textureRotated = false
@@ -4880,7 +4880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {46, 12, 45, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2907, 1385, 57, 86},
 		alias = {"glacial_wolf_0039"},
 		textureRotated = false
@@ -4890,7 +4890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {45, 10, 49, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {795, 2286, 54, 82},
 		alias = {"glacial_wolf_0041"},
 		textureRotated = false
@@ -4900,7 +4900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {45, 10, 47, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1820, 2625, 56, 77},
 		alias = {"glacial_wolf_0043"},
 		textureRotated = false
@@ -4910,7 +4910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {44, 10, 46, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {469, 2460, 58, 81},
 		alias = {"glacial_wolf_0045"},
 		textureRotated = false
@@ -4920,7 +4920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {40, 12, 45, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {402, 2460, 63, 81},
 		alias = {"glacial_wolf_0047"},
 		textureRotated = false
@@ -4930,7 +4930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {39, 15, 39, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {531, 2544, 70, 79},
 		alias = {"glacial_wolf_0049"},
 		textureRotated = false
@@ -4940,7 +4940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {35, 27, 36, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1913, 2934, 77, 68},
 		alias = {"glacial_wolf_0051"},
 		textureRotated = false
@@ -4950,7 +4950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {40, 21, 41, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {852, 2626, 67, 76},
 		alias = {"glacial_wolf_0053"},
 		textureRotated = false
@@ -4960,7 +4960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {38, 11, 47, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {792, 2194, 63, 88},
 		alias = {"glacial_wolf_0055"},
 		textureRotated = false
@@ -4970,7 +4970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {23, 38, 31, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2639, 3404, 94, 55},
 		alias = {},
 		textureRotated = false
@@ -4980,7 +4980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {19, 39, 33, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1595, 3463, 96, 54},
 		alias = {"glacial_wolf_0060"},
 		textureRotated = false
@@ -4990,7 +4990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {19, 32, 41, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2113, 3213, 88, 61},
 		alias = {"glacial_wolf_0062"},
 		textureRotated = false
@@ -5000,7 +5000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {23, 23, 30, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {507, 2860, 95, 70},
 		alias = {"glacial_wolf_0064"},
 		textureRotated = false
@@ -5010,7 +5010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {29, 29, 23, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {522, 3078, 96, 64},
 		alias = {"glacial_wolf_0066"},
 		textureRotated = false
@@ -5020,7 +5020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {32, 43, 17, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2621, 3521, 99, 50},
 		alias = {"glacial_wolf_0068"},
 		textureRotated = false
@@ -5030,7 +5030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {34, 37, 16, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1121, 3403, 98, 56},
 		alias = {"glacial_wolf_0070"},
 		textureRotated = false
@@ -5040,7 +5040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {33, 43, 19, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2724, 3521, 96, 50},
 		alias = {"glacial_wolf_0072"},
 		textureRotated = false
@@ -5050,7 +5050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {31, 37, 23, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1325, 3403, 94, 56},
 		alias = {"glacial_wolf_0074"},
 		textureRotated = false
@@ -5060,7 +5060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {33, 23, 32, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {911, 2544, 83, 78},
 		alias = {},
 		textureRotated = false
@@ -5070,7 +5070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {33, 15, 32, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1909, 83, 93},
 		alias = {},
 		textureRotated = false
@@ -5080,7 +5080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {29, 15, 28, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2972, 1908, 91, 93},
 		alias = {},
 		textureRotated = false
@@ -5090,7 +5090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {29, 12, 25, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {616, 1606, 94, 100},
 		alias = {},
 		textureRotated = false
@@ -5100,7 +5100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {19, 12, 18, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {294, 1606, 111, 100},
 		alias = {},
 		textureRotated = false
@@ -5110,7 +5110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {7, 9, 6, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2849, 1497, 135, 105},
 		alias = {},
 		textureRotated = false
@@ -5120,7 +5120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {3, 9, 2, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1261, 1386, 143, 108},
 		alias = {},
 		textureRotated = false
@@ -5130,7 +5130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {3, 7, 2, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2365, 1271, 143, 110},
 		alias = {},
 		textureRotated = false
@@ -5140,7 +5140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 7, 0, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2213, 1271, 148, 110},
 		alias = {},
 		textureRotated = false
@@ -5150,7 +5150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 18, 0, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1164, 1606, 148, 99},
 		alias = {},
 		textureRotated = false
@@ -5160,7 +5160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 17, 0, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1316, 1606, 148, 99},
 		alias = {},
 		textureRotated = false
@@ -5170,7 +5170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 17, 0, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1468, 1606, 148, 99},
 		alias = {},
 		textureRotated = false
@@ -5180,7 +5180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 20, 0, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2405, 1709, 148, 96},
 		alias = {},
 		textureRotated = false
@@ -5190,7 +5190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 20, 0, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2557, 1709, 148, 96},
 		alias = {},
 		textureRotated = false
@@ -5200,7 +5200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 21, 0, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1235, 1810, 148, 94},
 		alias = {},
 		textureRotated = false
@@ -5210,7 +5210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 21, 0, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1387, 1810, 148, 94},
 		alias = {},
 		textureRotated = false
@@ -5220,7 +5220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2948, 3577, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5230,7 +5230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2836, 3625, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5240,7 +5240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2941, 3625, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5250,7 +5250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1234, 3626, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5260,7 +5260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1339, 3626, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5270,7 +5270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1444, 3626, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5280,7 +5280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 58, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {318, 3627, 101, 44},
 		alias = {},
 		textureRotated = false
@@ -5290,7 +5290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 85, 22, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {537, 738, 101, 17},
 		alias = {"glacial_wolf_0101"},
 		textureRotated = false
@@ -5300,7 +5300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {0, 0, 145, 117},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {},
 		textureRotated = false
@@ -5310,7 +5310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {35, 25, 53, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2708, 3006, 60, 67},
 		alias = {},
 		textureRotated = false
@@ -5320,7 +5320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {32, 28, 27, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1291, 3342, 89, 57},
 		alias = {},
 		textureRotated = false
@@ -5330,7 +5330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {31, 28, 25, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2737, 3404, 92, 55},
 		alias = {},
 		textureRotated = false
@@ -5340,7 +5340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {28, 30, 23, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1494, 3463, 97, 54},
 		alias = {},
 		textureRotated = false
@@ -5350,7 +5350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {25, 33, 22, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2801, 3278, 101, 59},
 		alias = {},
 		textureRotated = false
@@ -5360,7 +5360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {23, 38, 21, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {135, 3147, 104, 62},
 		alias = {},
 		textureRotated = false
@@ -5370,7 +5370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {21, 45, 20, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {411, 3078, 107, 64},
 		alias = {},
 		textureRotated = false
@@ -5380,7 +5380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {20, 52, 19, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1174, 3463, 109, 54},
 		alias = {},
 		textureRotated = false
@@ -5390,7 +5390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {20, 58, 17, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3014, 3463, 111, 53},
 		alias = {},
 		textureRotated = false
@@ -5400,7 +5400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {19, 63, 17, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {102, 3577, 112, 47},
 		alias = {},
 		textureRotated = false
@@ -5410,7 +5410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {18, 68, 17, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2568, 3628, 113, 41},
 		alias = {},
 		textureRotated = false
@@ -5420,7 +5420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {16, 70, 14, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1753, 3674, 118, 39},
 		alias = {},
 		textureRotated = false
@@ -5430,7 +5430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {13, 70, 10, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2074, 3628, 125, 41},
 		alias = {},
 		textureRotated = false
@@ -5440,7 +5440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {13, 72, 10, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2203, 3628, 125, 41},
 		alias = {},
 		textureRotated = false
@@ -5450,7 +5450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {12, 74, 8, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {486, 3717, 128, 38},
 		alias = {},
 		textureRotated = false
@@ -5460,7 +5460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {11, 73, 6, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3072, 3716, 131, 38},
 		alias = {},
 		textureRotated = false
@@ -5470,7 +5470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {11, 72, 6, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1939, 3628, 131, 41},
 		alias = {},
 		textureRotated = false
@@ -5480,7 +5480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {8, 74, 0, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2150, 3673, 140, 40},
 		alias = {},
 		textureRotated = false
@@ -5490,7 +5490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {8, 75, 0, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3062, 3673, 140, 39},
 		alias = {},
 		textureRotated = false
@@ -5500,7 +5500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {8, 75, 0, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1157, 3674, 140, 39},
 		alias = {},
 		textureRotated = false
@@ -5510,7 +5510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {8, 75, 0, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1301, 3674, 140, 39},
 		alias = {},
 		textureRotated = false
@@ -5520,7 +5520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 120},
 		trim = {8, 75, 0, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1609, 3674, 140, 39},
 		alias = {"glacial_wolf_ice_0023"},
 		textureRotated = false
@@ -5530,7 +5530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {148, 119},
 		trim = {35, 80, 35, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1948, 3758, 78, 17},
 		alias = {},
 		textureRotated = false
@@ -5540,7 +5540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 40, 42, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {980, 3279, 65, 59},
 		alias = {},
 		textureRotated = false
@@ -5550,7 +5550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 43, 49, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2253, 3342, 58, 57},
 		alias = {"ice_witch_0019"},
 		textureRotated = false
@@ -5560,7 +5560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 40, 47, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1873, 3278, 60, 60},
 		alias = {"ice_witch_0004"},
 		textureRotated = false
@@ -5570,7 +5570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 39, 47, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2747, 3213, 60, 61},
 		alias = {"ice_witch_0006"},
 		textureRotated = false
@@ -5580,7 +5580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 42, 45, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2574, 3341, 62, 59},
 		alias = {"ice_witch_0008"},
 		textureRotated = false
@@ -5590,7 +5590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 44, 45, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {69, 3404, 62, 56},
 		alias = {"ice_witch_0010"},
 		textureRotated = false
@@ -5600,7 +5600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 41, 44, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1255, 3279, 63, 59},
 		alias = {"ice_witch_0012"},
 		textureRotated = false
@@ -5610,7 +5610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 39, 46, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2617, 3213, 61, 61},
 		alias = {"ice_witch_0014"},
 		textureRotated = false
@@ -5620,7 +5620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 39, 46, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2682, 3213, 61, 61},
 		alias = {"ice_witch_0016"},
 		textureRotated = false
@@ -5630,7 +5630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 41, 49, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2768, 3341, 58, 59},
 		alias = {"ice_witch_0018"},
 		textureRotated = false
@@ -5640,7 +5640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 39, 46, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2874, 3213, 57, 61},
 		alias = {"ice_witch_0037"},
 		textureRotated = false
@@ -5650,7 +5650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 38, 46, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2001, 3278, 57, 60},
 		alias = {"ice_witch_0022"},
 		textureRotated = false
@@ -5660,7 +5660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 38, 46, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2062, 3278, 57, 60},
 		alias = {"ice_witch_0024"},
 		textureRotated = false
@@ -5670,7 +5670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 39, 48, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1200, 3213, 55, 62},
 		alias = {"ice_witch_0026"},
 		textureRotated = false
@@ -5680,7 +5680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 40, 50, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2303, 3278, 53, 60},
 		alias = {"ice_witch_0028"},
 		textureRotated = false
@@ -5690,7 +5690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 44, 53, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1014, 3403, 50, 57},
 		alias = {"ice_witch_0030"},
 		textureRotated = false
@@ -5700,7 +5700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 42, 51, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {798, 3342, 52, 58},
 		alias = {"ice_witch_0032"},
 		textureRotated = false
@@ -5710,7 +5710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 39, 50, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2360, 3278, 53, 60},
 		alias = {"ice_witch_0034"},
 		textureRotated = false
@@ -5720,7 +5720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {57, 40, 46, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2935, 3213, 57, 61},
 		alias = {"ice_witch_0036"},
 		textureRotated = false
@@ -5730,7 +5730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {41, 39, 59, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {346, 3147, 60, 62},
 		alias = {"ice_witch_0055"},
 		textureRotated = false
@@ -5740,7 +5740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {41, 39, 59, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1937, 3278, 60, 60},
 		alias = {"ice_witch_0040"},
 		textureRotated = false
@@ -5750,7 +5750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {42, 40, 59, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 3341, 59, 59},
 		alias = {"ice_witch_0042"},
 		textureRotated = false
@@ -5760,7 +5760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {42, 39, 59, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2811, 3213, 59, 61},
 		alias = {"ice_witch_0044"},
 		textureRotated = false
@@ -5770,7 +5770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {48, 40, 59, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2417, 3278, 53, 60},
 		alias = {"ice_witch_0046"},
 		textureRotated = false
@@ -5780,7 +5780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 44, 59, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {958, 3403, 52, 57},
 		alias = {"ice_witch_0048"},
 		textureRotated = false
@@ -5790,7 +5790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 42, 59, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {854, 3342, 50, 58},
 		alias = {"ice_witch_0050"},
 		textureRotated = false
@@ -5800,7 +5800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {46, 39, 59, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2244, 3278, 55, 60},
 		alias = {"ice_witch_0052"},
 		textureRotated = false
@@ -5810,7 +5810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {44, 40, 59, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2123, 3278, 57, 60},
 		alias = {"ice_witch_0054"},
 		textureRotated = false
@@ -5820,7 +5820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 40, 42, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1049, 3279, 65, 59},
 		alias = {"ice_witch_0073", "ice_witch_0074", "ice_witch_0075", "ice_witch_0076", "ice_witch_0077", "ice_witch_0100", "ice_witch_0101"},
 		textureRotated = false
@@ -5830,7 +5830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {40, 42, 65, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2497, 3342, 55, 57},
 		alias = {"ice_witch_0058"},
 		textureRotated = false
@@ -5840,7 +5840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {35, 44, 67, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {693, 3463, 58, 55},
 		alias = {"ice_witch_0060"},
 		textureRotated = false
@@ -5850,7 +5850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {31, 44, 69, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {629, 3463, 60, 55},
 		alias = {"ice_witch_0062"},
 		textureRotated = false
@@ -5860,7 +5860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {31, 43, 31, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1223, 3403, 98, 56},
 		alias = {"ice_witch_0064"},
 		textureRotated = false
@@ -5870,7 +5870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {48, 42, 33, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1563, 3342, 79, 57},
 		alias = {"ice_witch_0066"},
 		textureRotated = false
@@ -5880,7 +5880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {46, 43, 46, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2320, 3403, 68, 56},
 		alias = {"ice_witch_0068"},
 		textureRotated = false
@@ -5890,7 +5890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {56, 37, 59, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1359, 3213, 45, 62},
 		alias = {"ice_witch_0070"},
 		textureRotated = false
@@ -5900,7 +5900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {55, 40, 48, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2953, 3341, 57, 59},
 		alias = {"ice_witch_0072"},
 		textureRotated = false
@@ -5910,7 +5910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 46, 47, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2587, 3463, 62, 54},
 		alias = {"ice_witch_0079"},
 		textureRotated = false
@@ -5920,7 +5920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {48, 47, 49, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {450, 3464, 63, 53},
 		alias = {"ice_witch_0081"},
 		textureRotated = false
@@ -5930,7 +5930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {47, 48, 52, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {393, 3521, 61, 52},
 		alias = {"ice_witch_0083"},
 		textureRotated = false
@@ -5940,7 +5940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 46, 44, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2518, 3463, 65, 54},
 		alias = {"ice_witch_0085"},
 		textureRotated = false
@@ -5950,7 +5950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {52, 18, 39, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3160, 2459, 69, 81},
 		alias = {"ice_witch_0087"},
 		textureRotated = false
@@ -5960,7 +5960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 21, 40, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1156, 2544, 69, 78},
 		alias = {"ice_witch_0089", "ice_witch_0090", "ice_witch_0091", "ice_witch_0092", "ice_witch_0093", "ice_witch_0094", "ice_witch_0095"},
 		textureRotated = false
@@ -5970,7 +5970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 24, 43, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {531, 2627, 66, 75},
 		alias = {"ice_witch_0097"},
 		textureRotated = false
@@ -5980,7 +5980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {52, 40, 44, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1187, 3279, 64, 59},
 		alias = {"ice_witch_0099"},
 		textureRotated = false
@@ -5990,7 +5990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 40, 42, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1118, 3279, 65, 59},
 		alias = {"ice_witch_0103", "ice_witch_0138", "ice_witch_0139"},
 		textureRotated = false
@@ -6000,7 +6000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {48, 33, 49, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1074, 3077, 63, 66},
 		alias = {"ice_witch_0105"},
 		textureRotated = false
@@ -6010,7 +6010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {43, 20, 44, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2522, 2373, 73, 83},
 		alias = {},
 		textureRotated = false
@@ -6020,7 +6020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {43, 20, 43, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2444, 2373, 74, 83},
 		alias = {},
 		textureRotated = false
@@ -6030,7 +6030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {40, 16, 42, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1835, 2101, 78, 89},
 		alias = {},
 		textureRotated = false
@@ -6040,7 +6040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {40, 16, 43, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1917, 2101, 77, 89},
 		alias = {},
 		textureRotated = false
@@ -6050,7 +6050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 16, 43, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {180, 2101, 78, 90},
 		alias = {},
 		textureRotated = false
@@ -6060,7 +6060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 16, 43, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {262, 2101, 78, 90},
 		alias = {},
 		textureRotated = false
@@ -6070,7 +6070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 16, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {95, 2101, 81, 90},
 		alias = {},
 		textureRotated = false
@@ -6080,7 +6080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 15, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1070, 2006, 81, 91},
 		alias = {},
 		textureRotated = false
@@ -6090,7 +6090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 15, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1155, 2006, 81, 91},
 		alias = {},
 		textureRotated = false
@@ -6100,7 +6100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 15, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1240, 2006, 81, 91},
 		alias = {},
 		textureRotated = false
@@ -6110,7 +6110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 14, 39, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1997, 2005, 82, 92},
 		alias = {},
 		textureRotated = false
@@ -6120,7 +6120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 14, 39, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2083, 2005, 82, 92},
 		alias = {},
 		textureRotated = false
@@ -6130,7 +6130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 13, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {89, 1909, 81, 93},
 		alias = {},
 		textureRotated = false
@@ -6140,7 +6140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 13, 40, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {174, 1909, 81, 93},
 		alias = {},
 		textureRotated = false
@@ -6150,7 +6150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 12, 43, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1377, 1908, 78, 94},
 		alias = {},
 		textureRotated = false
@@ -6160,7 +6160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {39, 12, 42, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1294, 1908, 79, 94},
 		alias = {},
 		textureRotated = false
@@ -6170,7 +6170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 27, 37, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2556, 2543, 74, 79},
 		alias = {},
 		textureRotated = false
@@ -6180,7 +6180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 29, 37, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1742, 2625, 74, 77},
 		alias = {},
 		textureRotated = false
@@ -6190,7 +6190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 25, 42, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {256, 2460, 69, 81},
 		alias = {},
 		textureRotated = false
@@ -6200,7 +6200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 25, 42, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {329, 2460, 69, 81},
 		alias = {},
 		textureRotated = false
@@ -6210,7 +6210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {49, 38, 42, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1253, 2860, 69, 70},
 		alias = {"ice_witch_0127"},
 		textureRotated = false
@@ -6220,7 +6220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {46, 38, 42, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {291, 2706, 72, 74},
 		alias = {"ice_witch_0129", "ice_witch_0130", "ice_witch_0131"},
 		textureRotated = false
@@ -6230,7 +6230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {51, 39, 43, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {934, 3077, 66, 66},
 		alias = {"ice_witch_0133"},
 		textureRotated = false
@@ -6240,7 +6240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {53, 41, 45, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {884, 3213, 62, 62},
 		alias = {"ice_witch_0135"},
 		textureRotated = false
@@ -6250,7 +6250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {52, 40, 45, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1322, 3279, 63, 59},
 		alias = {"ice_witch_0137"},
 		textureRotated = false
@@ -6260,7 +6260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {52, 34, 44, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2514, 2934, 64, 68},
 		alias = {},
 		textureRotated = false
@@ -6270,7 +6270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {32, 29, 52, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1195, 2783, 76, 73},
 		alias = {"ice_witch_0142"},
 		textureRotated = false
@@ -6280,7 +6280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {18, 37, 63, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2068, 3077, 79, 65},
 		alias = {"ice_witch_0144"},
 		textureRotated = false
@@ -6290,7 +6290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {10, 65, 80, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3123, 3628, 70, 41},
 		alias = {"ice_witch_0146"},
 		textureRotated = false
@@ -6300,7 +6300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {7, 72, 82, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {878, 3756, 71, 34},
 		alias = {"ice_witch_0148"},
 		textureRotated = false
@@ -6310,7 +6310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {6, 76, 84, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1465, 3758, 70, 31},
 		alias = {"ice_witch_0150"},
 		textureRotated = false
@@ -6320,7 +6320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {5, 6, 0, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {137, 1033, 35, 23},
 		alias = {"ice_witch_bolt_0002"},
 		textureRotated = false
@@ -6330,7 +6330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {5, 6, 4, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1423, 873, 31, 24},
 		alias = {"ice_witch_bolt_0004"},
 		textureRotated = false
@@ -6340,7 +6340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {10, 5, 6, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 342, 24, 23},
 		alias = {"ice_witch_bolt_0006"},
 		textureRotated = false
@@ -6350,7 +6350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {9, 3, 5, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 312, 26, 26},
 		alias = {"ice_witch_bolt_0008"},
 		textureRotated = false
@@ -6360,7 +6360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {7, 1, 5, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 281, 28, 27},
 		alias = {"ice_witch_bolt_0010"},
 		textureRotated = false
@@ -6370,7 +6370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {40, 36},
 		trim = {8, 0, 5, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 214, 27, 30},
 		alias = {"ice_witch_bolt_0012"},
 		textureRotated = false
@@ -6380,7 +6380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {210, 118},
 		trim = {12, 13, 12, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2382, 1908, 186, 93},
 		alias = {},
 		textureRotated = false
@@ -6390,7 +6390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {160, 120},
 		trim = {61, 92, 61, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3187, 3327, 38, 10},
 		alias = {},
 		textureRotated = false
@@ -6400,7 +6400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 94, 77, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3037, 2005, 103, 91},
 		alias = {},
 		textureRotated = false
@@ -6410,7 +6410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 95, 76, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2928, 2005, 105, 91},
 		alias = {"leap_dragon_0003"},
 		textureRotated = false
@@ -6420,7 +6420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 92, 78, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2866, 1908, 102, 93},
 		alias = {"leap_dragon_0005"},
 		textureRotated = false
@@ -6430,7 +6430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 86, 77, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2622, 1606, 103, 99},
 		alias = {"leap_dragon_0007"},
 		textureRotated = false
@@ -6440,7 +6440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {81, 86, 77, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2729, 1606, 102, 99},
 		alias = {"leap_dragon_0009"},
 		textureRotated = false
@@ -6450,7 +6450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 95, 78, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2006, 103, 91},
 		alias = {"leap_dragon_0011"},
 		textureRotated = false
@@ -6460,7 +6460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 92, 78, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2121, 1909, 102, 92},
 		alias = {"leap_dragon_0013"},
 		textureRotated = false
@@ -6470,7 +6470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 87, 78, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {393, 1710, 102, 96},
 		alias = {"leap_dragon_0015"},
 		textureRotated = false
@@ -6480,7 +6480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {81, 86, 77, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3128, 1708, 102, 97},
 		alias = {"leap_dragon_0017"},
 		textureRotated = false
@@ -6490,7 +6490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 94, 78, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {109, 2006, 102, 91},
 		alias = {"leap_dragon_0019", "leap_dragon_0183", "leap_dragon_0184", "leap_dragon_0199"},
 		textureRotated = false
@@ -6500,7 +6500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {78, 98, 76, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1170, 2101, 106, 89},
 		alias = {"leap_dragon_0021"},
 		textureRotated = false
@@ -6510,7 +6510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {78, 105, 77, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1320, 2285, 105, 84},
 		alias = {"leap_dragon_0023"},
 		textureRotated = false
@@ -6520,7 +6520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 69, 82, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {487, 2005, 98, 92},
 		alias = {"leap_dragon_0025"},
 		textureRotated = false
@@ -6530,7 +6530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 39, 78, 70},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {215, 2006, 102, 91},
 		alias = {"leap_dragon_0027"},
 		textureRotated = false
@@ -6540,7 +6540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 19, 77, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2847, 2100, 104, 90},
 		alias = {"leap_dragon_0029"},
 		textureRotated = false
@@ -6550,7 +6550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 22, 78, 86},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {708, 1909, 100, 92},
 		alias = {"leap_dragon_0031"},
 		textureRotated = false
@@ -6560,7 +6560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {75, 22, 77, 81},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {988, 1709, 108, 97},
 		alias = {"leap_dragon_0033"},
 		textureRotated = false
@@ -6570,7 +6570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 20, 79, 88},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2227, 1909, 102, 92},
 		alias = {"leap_dragon_0035"},
 		textureRotated = false
@@ -6580,7 +6580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {78, 14, 78, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {600, 1909, 104, 92},
 		alias = {"leap_dragon_0037"},
 		textureRotated = false
@@ -6590,7 +6590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {77, 20, 76, 85},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2678, 1809, 107, 95},
 		alias = {"leap_dragon_0039"},
 		textureRotated = false
@@ -6600,7 +6600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {72, 26, 76, 80},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2003, 1810, 112, 94},
 		alias = {},
 		textureRotated = false
@@ -6610,7 +6610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {72, 26, 76, 80},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {813, 1908, 112, 94},
 		alias = {},
 		textureRotated = false
@@ -6620,7 +6620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 16, 73, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2735, 2100, 108, 90},
 		alias = {"leap_dragon_0043"},
 		textureRotated = false
@@ -6630,7 +6630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 0, 71, 115},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3088, 2284, 107, 85},
 		alias = {"leap_dragon_0045"},
 		textureRotated = false
@@ -6640,7 +6640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {74, 4, 74, 106},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2619, 2100, 112, 90},
 		alias = {"leap_dragon_0047"},
 		textureRotated = false
@@ -6650,7 +6650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {74, 10, 74, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2619, 2100, 112, 90},
 		alias = {"leap_dragon_0049"},
 		textureRotated = false
@@ -6660,7 +6660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 43, 75, 71},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2195, 105, 86},
 		alias = {"leap_dragon_0051"},
 		textureRotated = false
@@ -6670,7 +6670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 63, 74, 51},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3047, 2194, 107, 86},
 		alias = {"leap_dragon_0053"},
 		textureRotated = false
@@ -6680,7 +6680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 100, 84, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2300, 2285, 97, 84},
 		alias = {"leap_dragon_0055"},
 		textureRotated = false
@@ -6690,7 +6690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {77, 104, 85, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {220, 2195, 98, 86},
 		alias = {"leap_dragon_0057"},
 		textureRotated = false
@@ -6700,7 +6700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {72, 97, 83, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {111, 2195, 105, 86},
 		alias = {"leap_dragon_0059"},
 		textureRotated = false
@@ -6710,7 +6710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {76, 93, 81, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2955, 2100, 103, 90},
 		alias = {"leap_dragon_0061"},
 		textureRotated = false
@@ -6720,7 +6720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {78, 92, 80, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {321, 2006, 102, 91},
 		alias = {},
 		textureRotated = false
@@ -6730,7 +6730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {84, 90, 93, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {184, 1810, 83, 95},
 		alias = {"leap_dragon_0064"},
 		textureRotated = false
@@ -6740,7 +6740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 88, 94, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1298, 1709, 79, 97},
 		alias = {"leap_dragon_0066"},
 		textureRotated = false
@@ -6750,7 +6750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 89, 96, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1381, 1709, 77, 97},
 		alias = {"leap_dragon_0068"},
 		textureRotated = false
@@ -6760,7 +6760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {91, 91, 94, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {518, 1810, 75, 95},
 		alias = {"leap_dragon_0070"},
 		textureRotated = false
@@ -6770,7 +6770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 90, 92, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {271, 1810, 81, 95},
 		alias = {"leap_dragon_0072"},
 		textureRotated = false
@@ -6780,7 +6780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {86, 88, 94, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2159, 1708, 80, 97},
 		alias = {"leap_dragon_0074"},
 		textureRotated = false
@@ -6790,7 +6790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 90, 96, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1459, 1908, 77, 94},
 		alias = {"leap_dragon_0076"},
 		textureRotated = false
@@ -6800,7 +6800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {86, 91, 97, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1617, 1908, 77, 94},
 		alias = {"leap_dragon_0078"},
 		textureRotated = false
@@ -6810,7 +6810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {89, 87, 97, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2008, 1708, 74, 98},
 		alias = {"leap_dragon_0080"},
 		textureRotated = false
@@ -6820,7 +6820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 93, 101, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2479, 2005, 67, 92},
 		alias = {"leap_dragon_0082"},
 		textureRotated = false
@@ -6830,7 +6830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {97, 98, 104, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {257, 444, 59, 91},
 		alias = {"leap_dragon_0084", "leap_dragon_0085"},
 		textureRotated = false
@@ -6840,7 +6840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {85, 53, 92, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3147, 1150, 83, 107},
 		alias = {"leap_dragon_0087"},
 		textureRotated = false
@@ -6850,7 +6850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 37, 100, 64},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1408, 1386, 68, 99},
 		alias = {"leap_dragon_0089"},
 		textureRotated = false
@@ -6860,7 +6860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 8, 101, 97},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {675, 1810, 66, 95},
 		alias = {"leap_dragon_0091"},
 		textureRotated = false
@@ -6870,7 +6870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 9, 101, 99},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2550, 2005, 65, 92},
 		alias = {"leap_dragon_0093"},
 		textureRotated = false
@@ -6880,7 +6880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 12, 100, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {417, 1909, 66, 93},
 		alias = {"leap_dragon_0095"},
 		textureRotated = false
@@ -6890,7 +6890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {83, 8, 90, 97},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3001, 1809, 87, 95},
 		alias = {"leap_dragon_0097"},
 		textureRotated = false
@@ -6900,7 +6900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {95, 3, 101, 99},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2373, 425, 64, 98},
 		alias = {"leap_dragon_0099"},
 		textureRotated = false
@@ -6910,7 +6910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 5, 102, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {745, 1810, 64, 95},
 		alias = {"leap_dragon_0101"},
 		textureRotated = false
@@ -6920,7 +6920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 18, 96, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1693, 2006, 71, 91},
 		alias = {"leap_dragon_0103"},
 		textureRotated = false
@@ -6930,7 +6930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 7, 96, 101},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2330, 2005, 71, 92},
 		alias = {"leap_dragon_0105"},
 		textureRotated = false
@@ -6940,7 +6940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 4, 96, 110},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3158, 2194, 71, 86},
 		alias = {"leap_dragon_0107"},
 		textureRotated = false
@@ -6950,7 +6950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 10, 98, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3162, 2100, 68, 90},
 		alias = {"leap_dragon_0109"},
 		textureRotated = false
@@ -6960,7 +6960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {96, 37, 98, 73},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {418, 2101, 66, 90},
 		alias = {"leap_dragon_0111"},
 		textureRotated = false
@@ -6970,7 +6970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {96, 63, 99, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {488, 2101, 65, 90},
 		alias = {"leap_dragon_0113"},
 		textureRotated = false
@@ -6980,7 +6980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 102, 96, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1525, 2373, 70, 83},
 		alias = {"leap_dragon_0115"},
 		textureRotated = false
@@ -6990,7 +6990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {88, 105, 92, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1779, 2284, 80, 86},
 		alias = {"leap_dragon_0117"},
 		textureRotated = false
@@ -7000,7 +7000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 104, 82, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1429, 2285, 98, 84},
 		alias = {"leap_dragon_0119"},
 		textureRotated = false
@@ -7010,7 +7010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {86, 101, 90, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2285, 84, 85},
 		alias = {"leap_dragon_0121"},
 		textureRotated = false
@@ -7020,7 +7020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 98, 94, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1863, 2284, 74, 86},
 		alias = {},
 		textureRotated = false
@@ -7030,7 +7030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 93, 93, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3154, 1908, 75, 93},
 		alias = {"leap_dragon_0124"},
 		textureRotated = false
@@ -7040,7 +7040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {91, 91, 92, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {356, 1810, 77, 95},
 		alias = {"leap_dragon_0126"},
 		textureRotated = false
@@ -7050,7 +7050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 92, 95, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1776, 1908, 72, 94},
 		alias = {"leap_dragon_0128"},
 		textureRotated = false
@@ -7060,7 +7060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 94, 94, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1540, 2005, 72, 92},
 		alias = {"leap_dragon_0130"},
 		textureRotated = false
@@ -7070,7 +7070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 93, 93, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {259, 1909, 75, 93},
 		alias = {"leap_dragon_0132"},
 		textureRotated = false
@@ -7080,7 +7080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {91, 91, 92, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {437, 1810, 77, 95},
 		alias = {"leap_dragon_0134"},
 		textureRotated = false
@@ -7090,7 +7090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 92, 94, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1698, 1908, 74, 94},
 		alias = {"leap_dragon_0136"},
 		textureRotated = false
@@ -7100,7 +7100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 94, 97, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1842, 2006, 69, 91},
 		alias = {"leap_dragon_0138"},
 		textureRotated = false
@@ -7110,7 +7110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 92, 93, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {338, 1909, 75, 93},
 		alias = {"leap_dragon_0140"},
 		textureRotated = false
@@ -7120,7 +7120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {95, 94, 97, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1915, 2006, 68, 91},
 		alias = {"leap_dragon_0142"},
 		textureRotated = false
@@ -7130,7 +7130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {96, 98, 98, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {722, 2194, 66, 88},
 		alias = {"leap_dragon_0144", "leap_dragon_0145"},
 		textureRotated = false
@@ -7140,7 +7140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {81, 54, 83, 46},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {516, 1606, 96, 100},
 		alias = {"leap_dragon_0147"},
 		textureRotated = false
@@ -7150,7 +7150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 37, 95, 67},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1540, 1809, 73, 96},
 		alias = {"leap_dragon_0149"},
 		textureRotated = false
@@ -7160,7 +7160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 9, 95, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2159, 1809, 72, 96},
 		alias = {"leap_dragon_0151"},
 		textureRotated = false
@@ -7170,7 +7170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 9, 94, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1616, 2006, 73, 91},
 		alias = {"leap_dragon_0153"},
 		textureRotated = false
@@ -7180,7 +7180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {83, 13, 84, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {589, 2005, 93, 92},
 		alias = {"leap_dragon_0155"},
 		textureRotated = false
@@ -7190,7 +7190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 8, 93, 96},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1540, 1709, 74, 96},
 		alias = {"leap_dragon_0157"},
 		textureRotated = false
@@ -7200,7 +7200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 6, 94, 98},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2235, 1809, 72, 96},
 		alias = {"leap_dragon_0159"},
 		textureRotated = false
@@ -7210,7 +7210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 7, 94, 101},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2254, 2005, 72, 92},
 		alias = {"leap_dragon_0161"},
 		textureRotated = false
@@ -7220,7 +7220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {93, 17, 94, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1540, 1909, 73, 92},
 		alias = {"leap_dragon_0163"},
 		textureRotated = false
@@ -7230,7 +7230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 4, 96, 102},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1852, 1908, 70, 94},
 		alias = {"leap_dragon_0165"},
 		textureRotated = false
@@ -7240,7 +7240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 3, 96, 108},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2146, 2101, 70, 89},
 		alias = {"leap_dragon_0167"},
 		textureRotated = false
@@ -7250,7 +7250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 13, 96, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2405, 2005, 70, 92},
 		alias = {"leap_dragon_0169"},
 		textureRotated = false
@@ -7260,7 +7260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 34, 96, 76},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {344, 2101, 70, 90},
 		alias = {"leap_dragon_0171"},
 		textureRotated = false
@@ -7270,7 +7270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {94, 66, 96, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1525, 2194, 70, 87},
 		alias = {"leap_dragon_0173"},
 		textureRotated = false
@@ -7280,7 +7280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {89, 94, 92, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1752, 2101, 79, 89},
 		alias = {"leap_dragon_0175"},
 		textureRotated = false
@@ -7290,7 +7290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {89, 103, 92, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {91, 2460, 79, 81},
 		alias = {"leap_dragon_0177"},
 		textureRotated = false
@@ -7300,7 +7300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {88, 102, 91, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2192, 2373, 81, 83},
 		alias = {"leap_dragon_0179"},
 		textureRotated = false
@@ -7310,7 +7310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {89, 96, 92, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1367, 2194, 79, 87},
 		alias = {"leap_dragon_0181"},
 		textureRotated = false
@@ -7320,7 +7320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {89, 95, 92, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {557, 2194, 79, 88},
 		alias = {},
 		textureRotated = false
@@ -7330,7 +7330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 94, 79, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {775, 2006, 101, 91},
 		alias = {"leap_dragon_0186"},
 		textureRotated = false
@@ -7340,7 +7340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 91, 82, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {929, 1908, 98, 94},
 		alias = {"leap_dragon_0188"},
 		textureRotated = false
@@ -7350,7 +7350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 88, 85, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1721, 1708, 95, 98},
 		alias = {"leap_dragon_0190", "leap_dragon_0191", "leap_dragon_0192"},
 		textureRotated = false
@@ -7360,7 +7360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {74, 95, 69, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1710, 117, 96},
 		alias = {"leap_dragon_0194"},
 		textureRotated = false
@@ -7370,7 +7370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {73, 96, 74, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1886, 1810, 113, 94},
 		alias = {"leap_dragon_0196"},
 		textureRotated = false
@@ -7380,7 +7380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {73, 96, 77, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2752, 1908, 110, 93},
 		alias = {"leap_dragon_0198"},
 		textureRotated = false
@@ -7390,7 +7390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 94, 78, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2789, 1809, 102, 95},
 		alias = {"leap_dragon_0201"},
 		textureRotated = false
@@ -7400,7 +7400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 94, 78, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2895, 1809, 102, 95},
 		alias = {"leap_dragon_0203"},
 		textureRotated = false
@@ -7410,7 +7410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {81, 91, 82, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1620, 1708, 97, 98},
 		alias = {"leap_dragon_0205"},
 		textureRotated = false
@@ -7420,7 +7420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 87, 82, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1721, 1498, 91, 102},
 		alias = {"leap_dragon_0207"},
 		textureRotated = false
@@ -7430,7 +7430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {65, 92, 90, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1100, 1709, 105, 97},
 		alias = {"leap_dragon_0209"},
 		textureRotated = false
@@ -7440,7 +7440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {71, 89, 86, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {409, 1606, 103, 100},
 		alias = {"leap_dragon_0211"},
 		textureRotated = false
@@ -7450,7 +7450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {77, 82, 62, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {669, 1273, 121, 107},
 		alias = {"leap_dragon_0213"},
 		textureRotated = false
@@ -7460,7 +7460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {76, 78, 64, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2879, 1151, 120, 114},
 		alias = {"leap_dragon_0215"},
 		textureRotated = false
@@ -7470,7 +7470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {79, 78, 64, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {137, 1152, 117, 114},
 		alias = {"leap_dragon_0217", "leap_dragon_0218"},
 		textureRotated = false
@@ -7480,7 +7480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 90, 64, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1402, 1498, 114, 104},
 		alias = {"leap_dragon_0220"},
 		textureRotated = false
@@ -7490,7 +7490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 134, 64, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2996, 3213, 114, 60},
 		alias = {"leap_dragon_0222"},
 		textureRotated = false
@@ -7500,7 +7500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 127, 64, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1113, 3006, 114, 67},
 		alias = {"leap_dragon_0224"},
 		textureRotated = false
@@ -7510,7 +7510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {82, 135, 64, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2574, 3278, 114, 59},
 		alias = {},
 		textureRotated = false
@@ -7520,7 +7520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {92, 39, 87, 86},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1458, 2705, 81, 75},
 		alias = {"leap_dragon_0227"},
 		textureRotated = false
@@ -7530,7 +7530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {87, 37, 78, 86},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2545, 95, 77},
 		alias = {"leap_dragon_0229"},
 		textureRotated = false
@@ -7540,7 +7540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 32, 67, 80},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2399, 2193, 113, 88},
 		alias = {"leap_dragon_0231"},
 		textureRotated = false
@@ -7550,7 +7550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {80, 36, 62, 75},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1048, 2101, 118, 89},
 		alias = {"leap_dragon_0233"},
 		textureRotated = false
@@ -7560,7 +7560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {76, 32, 62, 70},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {130, 1708, 122, 98},
 		alias = {"leap_dragon_0235"},
 		textureRotated = false
@@ -7570,7 +7570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {74, 29, 62, 71},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1606, 124, 100},
 		alias = {"leap_dragon_0237"},
 		textureRotated = false
@@ -7580,7 +7580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {71, 44, 69, 89},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {989, 3006, 120, 67},
 		alias = {"leap_dragon_0239"},
 		textureRotated = false
@@ -7590,7 +7590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {0, 0, 257, 197},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {"leap_dragon_0241"},
 		textureRotated = false
@@ -7600,7 +7600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {260, 200},
 		trim = {95, 174, 99, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {962, 3718, 66, 15},
 		alias = {},
 		textureRotated = false
@@ -7610,7 +7610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 78, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1599, 2374, 119, 81},
 		alias = {},
 		textureRotated = false
@@ -7620,7 +7620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {47, 80, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2233, 2460, 122, 79},
 		alias = {"nanoq_warbear_0003"},
 		textureRotated = false
@@ -7630,7 +7630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {43, 84, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1458, 2626, 126, 75},
 		alias = {"nanoq_warbear_0005"},
 		textureRotated = false
@@ -7640,7 +7640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 81, 31, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2359, 2460, 119, 79},
 		alias = {"nanoq_warbear_0007"},
 		textureRotated = false
@@ -7650,7 +7650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {49, 75, 31, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1243, 2194, 120, 87},
 		alias = {"nanoq_warbear_0009"},
 		textureRotated = false
@@ -7660,7 +7660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 76, 32, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1311, 2373, 117, 83},
 		alias = {"nanoq_warbear_0011"},
 		textureRotated = false
@@ -7670,7 +7670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {52, 80, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2482, 2460, 117, 79},
 		alias = {"nanoq_warbear_0013"},
 		textureRotated = false
@@ -7680,7 +7680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {52, 84, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2094, 2626, 117, 75},
 		alias = {"nanoq_warbear_0015"},
 		textureRotated = false
@@ -7690,7 +7690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 79, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {531, 2460, 118, 80},
 		alias = {"nanoq_warbear_0017"},
 		textureRotated = false
@@ -7700,7 +7700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 77, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {254, 2374, 119, 82},
 		alias = {"nanoq_warbear_0019"},
 		textureRotated = false
@@ -7710,7 +7710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {49, 76, 32, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1188, 2373, 119, 83},
 		alias = {"nanoq_warbear_0021"},
 		textureRotated = false
@@ -7720,7 +7720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 73, 63, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1409, 2006, 79, 91},
 		alias = {"nanoq_warbear_0023"},
 		textureRotated = false
@@ -7730,7 +7730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {57, 79, 65, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {177, 2285, 78, 85},
 		alias = {"nanoq_warbear_0025"},
 		textureRotated = false
@@ -7740,7 +7740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {56, 74, 61, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1665, 2101, 83, 89},
 		alias = {"nanoq_warbear_0027"},
 		textureRotated = false
@@ -7750,7 +7750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 69, 60, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {686, 2005, 85, 92},
 		alias = {"nanoq_warbear_0029"},
 		textureRotated = false
@@ -7760,7 +7760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 70, 57, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2516, 2193, 85, 88},
 		alias = {"nanoq_warbear_0031"},
 		textureRotated = false
@@ -7770,7 +7770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {65, 74, 56, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {647, 2286, 79, 84},
 		alias = {"nanoq_warbear_0033"},
 		textureRotated = false
@@ -7780,7 +7780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {66, 82, 56, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2362, 2373, 78, 83},
 		alias = {"nanoq_warbear_0035"},
 		textureRotated = false
@@ -7790,7 +7790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {65, 77, 57, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {640, 2194, 78, 88},
 		alias = {"nanoq_warbear_0037"},
 		textureRotated = false
@@ -7800,7 +7800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {64, 71, 55, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2169, 2005, 81, 92},
 		alias = {"nanoq_warbear_0039"},
 		textureRotated = false
@@ -7810,7 +7810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {61, 70, 56, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3144, 2005, 83, 91},
 		alias = {"nanoq_warbear_0041"},
 		textureRotated = false
@@ -7820,7 +7820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 66, 55, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3092, 1809, 87, 95},
 		alias = {"nanoq_warbear_0043"},
 		textureRotated = false
@@ -7830,7 +7830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 68, 53, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1915, 1708, 89, 98},
 		alias = {"nanoq_warbear_0045"},
 		textureRotated = false
@@ -7840,7 +7840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 73, 55, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1810, 87, 95},
 		alias = {"nanoq_warbear_0047"},
 		textureRotated = false
@@ -7850,7 +7850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {57, 77, 55, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1031, 1908, 88, 94},
 		alias = {"nanoq_warbear_0049"},
 		textureRotated = false
@@ -7860,7 +7860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {57, 74, 56, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {93, 1810, 87, 95},
 		alias = {"nanoq_warbear_0051"},
 		textureRotated = false
@@ -7870,7 +7870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {57, 68, 58, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1209, 1709, 85, 97},
 		alias = {"nanoq_warbear_0053"},
 		textureRotated = false
@@ -7880,7 +7880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {58, 67, 58, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1911, 1498, 84, 102},
 		alias = {"nanoq_warbear_0055"},
 		textureRotated = false
@@ -7890,7 +7890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 71, 58, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1903, 1604, 83, 100},
 		alias = {"nanoq_warbear_0057"},
 		textureRotated = false
@@ -7900,7 +7900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 74, 60, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1209, 1908, 81, 94},
 		alias = {"nanoq_warbear_0059"},
 		textureRotated = false
@@ -7910,7 +7910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 71, 59, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1123, 1908, 82, 94},
 		alias = {"nanoq_warbear_0061"},
 		textureRotated = false
@@ -7920,7 +7920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {29, 81, 30, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {776, 2101, 141, 89},
 		alias = {"nanoq_warbear_0063"},
 		textureRotated = false
@@ -7930,7 +7930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {25, 75, 36, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2535, 1809, 139, 95},
 		alias = {"nanoq_warbear_0065"},
 		textureRotated = false
@@ -7940,7 +7940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {25, 69, 25, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1999, 1603, 150, 101},
 		alias = {},
 		textureRotated = false
@@ -7950,7 +7950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {26, 69, 25, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2382, 1809, 149, 95},
 		alias = {},
 		textureRotated = false
@@ -7960,7 +7960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {24, 66, 21, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3075, 1606, 155, 98},
 		alias = {"nanoq_warbear_0069"},
 		textureRotated = false
@@ -7970,7 +7970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {8, 76, 16, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2572, 1908, 176, 93},
 		alias = {"nanoq_warbear_0071"},
 		textureRotated = false
@@ -7980,7 +7980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {8, 81, 15, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2409, 2101, 177, 88},
 		alias = {},
 		textureRotated = false
@@ -7990,7 +7990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {10, 81, 15, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2220, 2193, 175, 88},
 		alias = {},
 		textureRotated = false
@@ -8000,7 +8000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 52, 54, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {698, 1037, 95, 115},
 		alias = {"nanoq_warbear_0075"},
 		textureRotated = false
@@ -8010,7 +8010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 51, 54, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3129, 1384, 95, 109},
 		alias = {},
 		textureRotated = false
@@ -8020,7 +8020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 51, 54, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2228, 1385, 91, 109},
 		alias = {},
 		textureRotated = false
@@ -8030,7 +8030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 51, 54, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1816, 1498, 91, 102},
 		alias = {},
 		textureRotated = false
@@ -8040,7 +8040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 52, 56, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2153, 1603, 89, 101},
 		alias = {},
 		textureRotated = false
@@ -8050,7 +8050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 52, 56, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1230, 907, 93, 120},
 		alias = {"nanoq_warbear_0081"},
 		textureRotated = false
@@ -8060,7 +8060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {48, 51, 52, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1947, 605, 100, 125},
 		alias = {"nanoq_warbear_0083"},
 		textureRotated = false
@@ -8070,7 +8070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {54, 51, 48, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {537, 611, 98, 123},
 		alias = {},
 		textureRotated = false
@@ -8080,7 +8080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 52, 48, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3100, 902, 101, 122},
 		alias = {},
 		textureRotated = false
@@ -8090,7 +8090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 80, 49, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1520, 1498, 100, 104},
 		alias = {"nanoq_warbear_0087"},
 		textureRotated = false
@@ -8100,7 +8100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 79, 49, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2988, 1497, 100, 105},
 		alias = {},
 		textureRotated = false
@@ -8110,7 +8110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 79, 49, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3092, 1497, 96, 105},
 		alias = {},
 		textureRotated = false
@@ -8120,7 +8120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 72, 49, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1169, 1269, 96, 112},
 		alias = {},
 		textureRotated = false
@@ -8130,7 +8130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 72, 53, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1960, 1269, 92, 112},
 		alias = {},
 		textureRotated = false
@@ -8140,7 +8140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 73, 53, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {155, 1270, 88, 111},
 		alias = {"nanoq_warbear_0093"},
 		textureRotated = false
@@ -8150,7 +8150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 77, 48, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {269, 1388, 93, 107},
 		alias = {"nanoq_warbear_0095"},
 		textureRotated = false
@@ -8160,7 +8160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {59, 82, 48, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1624, 1498, 93, 102},
 		alias = {},
 		textureRotated = false
@@ -8170,7 +8170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 82, 52, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3133, 661, 97, 102},
 		alias = {},
 		textureRotated = false
@@ -8180,7 +8180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 78, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1722, 2374, 119, 81},
 		alias = {"nanoq_warbear_0125"},
 		textureRotated = false
@@ -8190,7 +8190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {46, 60, 42, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2392, 1606, 112, 99},
 		alias = {"nanoq_warbear_0100"},
 		textureRotated = false
@@ -8200,7 +8200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {33, 19, 91, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {177, 444, 76, 140},
 		alias = {"nanoq_warbear_0102"},
 		textureRotated = false
@@ -8210,7 +8210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {30, 6, 90, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3129, 363, 80, 153},
 		alias = {"nanoq_warbear_0104"},
 		textureRotated = false
@@ -8220,7 +8220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {28, 7, 88, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1674, 436, 84, 152},
 		alias = {},
 		textureRotated = false
@@ -8230,7 +8230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {27, 16, 3, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {363, 611, 170, 143},
 		alias = {"nanoq_warbear_0107"},
 		textureRotated = false
@@ -8240,7 +8240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {25, 35, 5, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 905, 170, 124},
 		alias = {"nanoq_warbear_0109"},
 		textureRotated = false
@@ -8250,7 +8250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {39, 24, 14, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2223, 767, 147, 135},
 		alias = {"nanoq_warbear_0111"},
 		textureRotated = false
@@ -8260,7 +8260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {39, 22, 74, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3133, 520, 87, 137},
 		alias = {"nanoq_warbear_0113"},
 		textureRotated = false
@@ -8270,7 +8270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {29, 33, 13, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1423, 904, 158, 126},
 		alias = {"nanoq_warbear_0115"},
 		textureRotated = false
@@ -8280,7 +8280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {37, 48, 14, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 1270, 149, 111},
 		alias = {"nanoq_warbear_0117"},
 		textureRotated = false
@@ -8290,7 +8290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {45, 58, 15, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2171, 1498, 140, 101},
 		alias = {"nanoq_warbear_0119"},
 		textureRotated = false
@@ -8300,7 +8300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 67, 41, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {487, 1909, 109, 92},
 		alias = {"nanoq_warbear_0121"},
 		textureRotated = false
@@ -8310,7 +8310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 87, 33, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3029, 2783, 117, 72},
 		alias = {"nanoq_warbear_0123"},
 		textureRotated = false
@@ -8320,7 +8320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {50, 78, 31, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1845, 2374, 119, 81},
 		alias = {},
 		textureRotated = false
@@ -8330,7 +8330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {44, 51, 52, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1477, 1034, 104, 115},
 		alias = {"nanoq_warbear_0127"},
 		textureRotated = false
@@ -8340,7 +8340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {48, 53, 52, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {406, 1158, 100, 113},
 		alias = {"nanoq_warbear_0129"},
 		textureRotated = false
@@ -8350,7 +8350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {51, 67, 39, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2508, 1606, 110, 99},
 		alias = {"nanoq_warbear_0131"},
 		textureRotated = false
@@ -8360,7 +8360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {43, 103, 27, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {454, 2934, 130, 68},
 		alias = {"nanoq_warbear_0133"},
 		textureRotated = false
@@ -8370,7 +8370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {46, 90, 25, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {795, 2373, 129, 83},
 		alias = {"nanoq_warbear_0135"},
 		textureRotated = false
@@ -8380,7 +8380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {46, 97, 22, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2097, 2460, 132, 79},
 		alias = {"nanoq_warbear_0137"},
 		textureRotated = false
@@ -8390,7 +8390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 184},
 		trim = {55, 135, 52, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1947, 734, 93, 31},
 		alias = {},
 		textureRotated = false
@@ -8400,7 +8400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {76, 87, 77, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3052, 2705, 95, 74},
 		alias = {},
 		textureRotated = false
@@ -8410,7 +8410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {77, 91, 77, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2606, 2860, 94, 69},
 		alias = {"northern_berserker_0003"},
 		textureRotated = false
@@ -8420,7 +8420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {77, 82, 76, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {101, 2626, 95, 76},
 		alias = {"northern_berserker_0005"},
 		textureRotated = false
@@ -8430,7 +8430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {80, 76, 78, 46},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {817, 2544, 90, 78},
 		alias = {"northern_berserker_0007"},
 		textureRotated = false
@@ -8440,7 +8440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 76, 81, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2460, 85, 81},
 		alias = {},
 		textureRotated = false
@@ -8450,7 +8450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {84, 80, 83, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1334, 2460, 81, 80},
 		alias = {"northern_berserker_0010"},
 		textureRotated = false
@@ -8460,7 +8460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {87, 92, 84, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1994, 2934, 77, 68},
 		alias = {"northern_berserker_0012"},
 		textureRotated = false
@@ -8470,7 +8470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {88, 91, 84, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2075, 2934, 76, 68},
 		alias = {"northern_berserker_0014"},
 		textureRotated = false
@@ -8480,7 +8480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {85, 82, 78, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2005, 2625, 85, 76},
 		alias = {"northern_berserker_0016"},
 		textureRotated = false
@@ -8490,7 +8490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 76, 75, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2784, 2459, 91, 81},
 		alias = {"northern_berserker_0018"},
 		textureRotated = false
@@ -8500,7 +8500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {79, 77, 76, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {959, 2460, 93, 80},
 		alias = {},
 		textureRotated = false
@@ -8510,7 +8510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {78, 80, 77, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1056, 2460, 93, 80},
 		alias = {"northern_berserker_0021"},
 		textureRotated = false
@@ -8520,7 +8520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {78, 87, 76, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1628, 2706, 94, 73},
 		alias = {"northern_berserker_0023"},
 		textureRotated = false
@@ -8530,7 +8530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 77, 83, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2018, 2373, 83, 83},
 		alias = {"northern_berserker_0025"},
 		textureRotated = false
@@ -8540,7 +8540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 76, 85, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1248, 2460, 82, 80},
 		alias = {"northern_berserker_0027"},
 		textureRotated = false
@@ -8550,7 +8550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 79, 84, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {299, 2626, 83, 76},
 		alias = {"northern_berserker_0029"},
 		textureRotated = false
@@ -8560,7 +8560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 76, 82, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2215, 2543, 85, 79},
 		alias = {},
 		textureRotated = false
@@ -8570,7 +8570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {79, 76, 80, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1432, 2373, 89, 83},
 		alias = {"northern_berserker_0032"},
 		textureRotated = false
@@ -8580,7 +8580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {80, 76, 78, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2401, 2285, 90, 84},
 		alias = {"northern_berserker_0034"},
 		textureRotated = false
@@ -8590,7 +8590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 76, 79, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2495, 2285, 88, 84},
 		alias = {},
 		textureRotated = false
@@ -8600,7 +8600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 76, 79, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {555, 2286, 88, 84},
 		alias = {},
 		textureRotated = false
@@ -8610,7 +8610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {83, 76, 76, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {377, 2374, 89, 82},
 		alias = {},
 		textureRotated = false
@@ -8620,7 +8620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {83, 76, 76, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {470, 2374, 89, 82},
 		alias = {},
 		textureRotated = false
@@ -8630,7 +8630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {85, 78, 78, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {299, 2545, 85, 77},
 		alias = {},
 		textureRotated = false
@@ -8640,7 +8640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {85, 78, 78, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {388, 2545, 85, 77},
 		alias = {},
 		textureRotated = false
@@ -8650,7 +8650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {88, 80, 78, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1656, 2625, 82, 77},
 		alias = {},
 		textureRotated = false
@@ -8660,7 +8660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {89, 76, 78, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2277, 2373, 81, 83},
 		alias = {"northern_berserker_0043"},
 		textureRotated = false
@@ -8670,7 +8670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {86, 77, 79, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2105, 2373, 83, 83},
 		alias = {"northern_berserker_0045"},
 		textureRotated = false
@@ -8680,7 +8680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {87, 90, 82, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {791, 2860, 79, 70},
 		alias = {"northern_berserker_0047"},
 		textureRotated = false
@@ -8690,7 +8690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {87, 83, 83, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1880, 2705, 78, 75},
 		alias = {"northern_berserker_0049"},
 		textureRotated = false
@@ -8700,7 +8700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {85, 80, 84, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {386, 2626, 79, 76},
 		alias = {"northern_berserker_0051"},
 		textureRotated = false
@@ -8710,7 +8710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {83, 81, 87, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1962, 2705, 78, 75},
 		alias = {},
 		textureRotated = false
@@ -8720,7 +8720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 79, 87, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1419, 2460, 79, 80},
 		alias = {},
 		textureRotated = false
@@ -8730,7 +8730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 81, 87, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {998, 2544, 79, 78},
 		alias = {},
 		textureRotated = false
@@ -8740,7 +8740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 92, 85, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1491, 2934, 82, 68},
 		alias = {"northern_berserker_0056"},
 		textureRotated = false
@@ -8750,7 +8750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 91, 87, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2606, 2933, 79, 69},
 		alias = {"northern_berserker_0058"},
 		textureRotated = false
@@ -8760,7 +8760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {84, 82, 86, 42},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {688, 2626, 78, 76},
 		alias = {"northern_berserker_0060"},
 		textureRotated = false
@@ -8770,7 +8770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {85, 77, 84, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2473, 2543, 79, 79},
 		alias = {"northern_berserker_0062"},
 		textureRotated = false
@@ -8780,7 +8780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {87, 79, 82, 45},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {605, 2626, 79, 76},
 		alias = {},
 		textureRotated = false
@@ -8790,7 +8790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {88, 83, 82, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {770, 2626, 78, 76},
 		alias = {"northern_berserker_0065"},
 		textureRotated = false
@@ -8800,7 +8800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {86, 91, 81, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1577, 2934, 81, 68},
 		alias = {"northern_berserker_0067"},
 		textureRotated = false
@@ -8810,7 +8810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {76, 87, 77, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2706, 95, 74},
 		alias = {"northern_berserker_0069"},
 		textureRotated = false
@@ -8820,7 +8820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {60, 80, 71, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1599, 2459, 117, 81},
 		alias = {"northern_berserker_0071"},
 		textureRotated = false
@@ -8830,7 +8830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {53, 78, 70, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1059, 2373, 125, 83},
 		alias = {"northern_berserker_0073"},
 		textureRotated = false
@@ -8840,7 +8840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {49, 76, 72, 40},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1080, 2285, 127, 84},
 		alias = {},
 		textureRotated = false
@@ -8850,7 +8850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {74, 72, 51, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {921, 2101, 123, 89},
 		alias = {"northern_berserker_0076"},
 		textureRotated = false
@@ -8860,7 +8860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {53, 74, 37, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2243, 1709, 158, 96},
 		alias = {"northern_berserker_0078"},
 		textureRotated = false
@@ -8870,7 +8870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {48, 70, 32, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1106, 1498, 168, 104},
 		alias = {"northern_berserker_0080"},
 		textureRotated = false
@@ -8880,7 +8880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {44, 69, 31, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2323, 1497, 173, 105},
 		alias = {"northern_berserker_0082"},
 		textureRotated = false
@@ -8890,7 +8890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {48, 72, 32, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1999, 1498, 168, 101},
 		alias = {"northern_berserker_0084"},
 		textureRotated = false
@@ -8900,7 +8900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {48, 70, 32, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2677, 1497, 168, 105},
 		alias = {"northern_berserker_0086"},
 		textureRotated = false
@@ -8910,7 +8910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {44, 69, 31, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2500, 1497, 173, 105},
 		alias = {"northern_berserker_0088"},
 		textureRotated = false
@@ -8920,7 +8920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {53, 73, 37, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2913, 1606, 158, 98},
 		alias = {"northern_berserker_0090"},
 		textureRotated = false
@@ -8930,7 +8930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {57, 77, 60, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1768, 1604, 131, 100},
 		alias = {"northern_berserker_0092"},
 		textureRotated = false
@@ -8940,7 +8940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {60, 82, 68, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1997, 1908, 120, 93},
 		alias = {"northern_berserker_0094"},
 		textureRotated = false
@@ -8950,7 +8950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {81, 87, 62, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3097, 2544, 105, 77},
 		alias = {},
 		textureRotated = false
@@ -8960,7 +8960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {82, 86, 85, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1543, 2705, 81, 75},
 		alias = {},
 		textureRotated = false
@@ -8970,7 +8970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {76, 87, 77, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {101, 2706, 95, 74},
 		alias = {},
 		textureRotated = false
@@ -8980,7 +8980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {76, 87, 77, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {101, 2545, 95, 77},
 		alias = {},
 		textureRotated = false
@@ -8990,7 +8990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {76, 87, 77, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {200, 2545, 95, 77},
 		alias = {},
 		textureRotated = false
@@ -9000,7 +9000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {72, 78, 90, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1599, 2284, 86, 86},
 		alias = {"northern_berserker_0101"},
 		textureRotated = false
@@ -9010,7 +9010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {72, 78, 90, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1689, 2284, 86, 86},
 		alias = {},
 		textureRotated = false
@@ -9020,7 +9020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {71, 75, 89, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1481, 2101, 88, 89},
 		alias = {"northern_berserker_0104"},
 		textureRotated = false
@@ -9030,7 +9030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {71, 75, 89, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1573, 2101, 88, 89},
 		alias = {},
 		textureRotated = false
@@ -9040,7 +9040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {54, 90, 84, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2730, 2705, 110, 74},
 		alias = {"northern_berserker_0107", "northern_berserker_0108"},
 		textureRotated = false
@@ -9050,7 +9050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {56, 95, 81, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {187, 2860, 111, 70},
 		alias = {"northern_berserker_0110"},
 		textureRotated = false
@@ -9060,7 +9060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {52, 114, 51, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1662, 2860, 145, 69},
 		alias = {"northern_berserker_0112"},
 		textureRotated = false
@@ -9070,7 +9070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {55, 110, 52, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2938, 3006, 141, 66},
 		alias = {"northern_berserker_0114"},
 		textureRotated = false
@@ -9080,7 +9080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {52, 117, 52, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1408, 3213, 144, 61},
 		alias = {"northern_berserker_0116"},
 		textureRotated = false
@@ -9090,7 +9090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {52, 114, 52, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {529, 3146, 144, 63},
 		alias = {},
 		textureRotated = false
@@ -9100,7 +9100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {248, 200},
 		trim = {100, 152, 101, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3183, 1888, 47, 12},
 		alias = {},
 		textureRotated = false
@@ -9110,7 +9110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {43, 22, 39, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {198, 3404, 58, 56},
 		alias = {"northern_huntress_0062", "northern_huntress_0063", "northern_huntress_0080", "northern_huntress_0081", "northern_huntress_0104", "northern_huntress_0105"},
 		textureRotated = false
@@ -9120,7 +9120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {46, 33, 35, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1015, 3577, 59, 46},
 		alias = {"northern_huntress_0003"},
 		textureRotated = false
@@ -9130,7 +9130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {45, 27, 39, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1048, 3521, 56, 52},
 		alias = {"northern_huntress_0005"},
 		textureRotated = false
@@ -9140,7 +9140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {51, 24, 40, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {871, 3463, 49, 55},
 		alias = {"northern_huntress_0007"},
 		textureRotated = false
@@ -9150,7 +9150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {51, 25, 41, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2777, 3463, 48, 54},
 		alias = {"northern_huntress_0009"},
 		textureRotated = false
@@ -9160,7 +9160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {53, 27, 43, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3186, 2625, 44, 51},
 		alias = {"northern_huntress_0011"},
 		textureRotated = false
@@ -9170,7 +9170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {52, 32, 45, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3187, 3277, 43, 46},
 		alias = {"northern_huntress_0013"},
 		textureRotated = false
@@ -9180,7 +9180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {50, 27, 44, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1502, 3521, 46, 52},
 		alias = {"northern_huntress_0015"},
 		textureRotated = false
@@ -9190,7 +9190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {50, 22, 41, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1068, 3403, 49, 57},
 		alias = {"northern_huntress_0017"},
 		textureRotated = false
@@ -9200,7 +9200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {50, 23, 38, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {815, 3463, 52, 55},
 		alias = {"northern_huntress_0019"},
 		textureRotated = false
@@ -9210,7 +9210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {47, 26, 36, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {987, 3521, 57, 52},
 		alias = {"northern_huntress_0021"},
 		textureRotated = false
@@ -9220,7 +9220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {39, 26, 48, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2829, 3520, 53, 53},
 		alias = {"northern_huntress_0023"},
 		textureRotated = false
@@ -9230,7 +9230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {41, 22, 46, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {501, 3404, 53, 56},
 		alias = {"northern_huntress_0025"},
 		textureRotated = false
@@ -9240,7 +9240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {43, 25, 43, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1233, 3521, 54, 52},
 		alias = {"northern_huntress_0027"},
 		textureRotated = false
@@ -9250,7 +9250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {43, 27, 41, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {859, 3522, 56, 49},
 		alias = {"northern_huntress_0029"},
 		textureRotated = false
@@ -9260,7 +9260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {44, 31, 41, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1108, 3522, 55, 49},
 		alias = {"northern_huntress_0031"},
 		textureRotated = false
@@ -9270,7 +9270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {42, 28, 42, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2191, 3521, 56, 51},
 		alias = {"northern_huntress_0033"},
 		textureRotated = false
@@ -9280,7 +9280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {41, 22, 42, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {321, 3404, 57, 56},
 		alias = {"northern_huntress_0035"},
 		textureRotated = false
@@ -9290,7 +9290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {41, 23, 42, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2716, 3463, 57, 54},
 		alias = {"northern_huntress_0037"},
 		textureRotated = false
@@ -9300,7 +9300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {39, 26, 45, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2251, 3521, 56, 51},
 		alias = {"northern_huntress_0039"},
 		textureRotated = false
@@ -9310,7 +9310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {38, 28, 47, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1174, 3521, 55, 52},
 		alias = {"northern_huntress_0041"},
 		textureRotated = false
@@ -9320,7 +9320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {48, 25, 38, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3176, 3404, 54, 55},
 		alias = {"northern_huntress_0043"},
 		textureRotated = false
@@ -9330,7 +9330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {46, 19, 41, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {741, 3342, 53, 58},
 		alias = {"northern_huntress_0045"},
 		textureRotated = false
@@ -9340,7 +9340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {43, 19, 43, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {683, 3342, 54, 58},
 		alias = {"northern_huntress_0047"},
 		textureRotated = false
@@ -9350,7 +9350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {41, 22, 43, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {382, 3404, 56, 56},
 		alias = {"northern_huntress_0049"},
 		textureRotated = false
@@ -9360,7 +9360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {41, 26, 44, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {984, 3464, 55, 53},
 		alias = {"northern_huntress_0051"},
 		textureRotated = false
@@ -9370,7 +9370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {42, 25, 42, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {755, 3463, 56, 55},
 		alias = {"northern_huntress_0053"},
 		textureRotated = false
@@ -9380,7 +9380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {42, 19, 41, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2315, 3342, 57, 57},
 		alias = {"northern_huntress_0055"},
 		textureRotated = false
@@ -9390,7 +9390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {42, 20, 41, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2376, 3342, 57, 57},
 		alias = {"northern_huntress_0057"},
 		textureRotated = false
@@ -9400,7 +9400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {45, 21, 39, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2437, 3342, 56, 57},
 		alias = {"northern_huntress_0059"},
 		textureRotated = false
@@ -9410,7 +9410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {47, 23, 38, 5},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {442, 3404, 55, 56},
 		alias = {"northern_huntress_0061"},
 		textureRotated = false
@@ -9420,7 +9420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {25, 16, 55, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {950, 3213, 60, 62},
 		alias = {"northern_huntress_0065"},
 		textureRotated = false
@@ -9430,7 +9430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {19, 10, 57, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2892, 2934, 64, 68},
 		alias = {"northern_huntress_0067"},
 		textureRotated = false
@@ -9440,7 +9440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {16, 15, 58, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2623, 3146, 66, 63},
 		alias = {"northern_huntress_0069"},
 		textureRotated = false
@@ -9450,7 +9450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {50, 19, 36, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3074, 3341, 54, 59},
 		alias = {"northern_huntress_0071"},
 		textureRotated = false
@@ -9460,7 +9460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {53, 14, 39, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3182, 3006, 48, 66},
 		alias = {"northern_huntress_0073"},
 		textureRotated = false
@@ -9470,7 +9470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {54, 17, 28, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1206, 3077, 58, 66},
 		alias = {"northern_huntress_0075"},
 		textureRotated = false
@@ -9480,7 +9480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {56, 28, 30, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1291, 3521, 54, 52},
 		alias = {"northern_huntress_0077"},
 		textureRotated = false
@@ -9490,7 +9490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {51, 25, 33, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {924, 3464, 56, 53},
 		alias = {"northern_huntress_0079"},
 		textureRotated = false
@@ -9500,7 +9500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {17, 22, 43, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1772, 3403, 80, 56},
 		alias = {"northern_huntress_0083"},
 		textureRotated = false
@@ -9510,7 +9510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {15, 22, 41, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1512, 3403, 84, 56},
 		alias = {"northern_huntress_0085"},
 		textureRotated = false
@@ -9520,7 +9520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {17, 22, 41, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1600, 3403, 82, 56},
 		alias = {"northern_huntress_0087"},
 		textureRotated = false
@@ -9530,7 +9530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {17, 22, 41, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1686, 3403, 82, 56},
 		alias = {"northern_huntress_0089"},
 		textureRotated = false
@@ -9540,7 +9540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {48, 33, 46, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2786, 3577, 46, 45},
 		alias = {"northern_huntress_0091"},
 		textureRotated = false
@@ -9550,7 +9550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {40, 26, 51, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1349, 3521, 49, 52},
 		alias = {"northern_huntress_0093"},
 		textureRotated = false
@@ -9560,7 +9560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {30, 23, 51, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2653, 3463, 59, 54},
 		alias = {"northern_huntress_0095"},
 		textureRotated = false
@@ -9570,7 +9570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {26, 20, 53, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {493, 3342, 61, 58},
 		alias = {"northern_huntress_0097"},
 		textureRotated = false
@@ -9580,7 +9580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {54, 27, 42, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2573, 3521, 44, 51},
 		alias = {"northern_huntress_0099"},
 		textureRotated = false
@@ -9590,7 +9590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {46, 23, 45, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1121, 3463, 49, 55},
 		alias = {"northern_huntress_0101"},
 		textureRotated = false
@@ -9600,7 +9600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {46, 22, 52, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3054, 906, 42, 56},
 		alias = {"northern_huntress_0103"},
 		textureRotated = false
@@ -9610,7 +9610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {43, 22, 39, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2830, 3341, 58, 59},
 		alias = {},
 		textureRotated = false
@@ -9620,7 +9620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {32, 14, 59, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2835, 3006, 49, 67},
 		alias = {"northern_huntress_0108"},
 		textureRotated = false
@@ -9630,7 +9630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {24, 12, 56, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {51, 2934, 60, 69},
 		alias = {"northern_huntress_0110"},
 		textureRotated = false
@@ -9640,7 +9640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {15, 6, 62, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2259, 2705, 63, 75},
 		alias = {"northern_huntress_0112"},
 		textureRotated = false
@@ -9650,7 +9650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {8, 6, 66, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2120, 2705, 66, 75},
 		alias = {"northern_huntress_0114"},
 		textureRotated = false
@@ -9660,7 +9660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {10, 8, 68, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2610, 2783, 62, 73},
 		alias = {"northern_huntress_0116"},
 		textureRotated = false
@@ -9670,7 +9670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {8, 37, 71, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {908, 3627, 61, 44},
 		alias = {"northern_huntress_0118"},
 		textureRotated = false
@@ -9680,7 +9680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {2, 47, 69, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {953, 3756, 69, 34},
 		alias = {},
 		textureRotated = false
@@ -9690,7 +9690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {28, 17},
 		trim = {0, 0, 0, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 369, 28, 17},
 		alias = {},
 		textureRotated = false
@@ -9700,7 +9700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {23, 29},
 		trim = {0, 0, 2, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2705, 248, 21, 29},
 		alias = {},
 		textureRotated = false
@@ -9710,7 +9710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 84},
 		trim = {51, 71, 51, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {962, 3737, 38, 10},
 		alias = {},
 		textureRotated = false
@@ -9720,7 +9720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 13, 38, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2960, 2934, 64, 68},
 		alias = {"northern_wildling_0068"},
 		textureRotated = false
@@ -9730,7 +9730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 15, 41, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1141, 3077, 61, 66},
 		alias = {"northern_wildling_0003"},
 		textureRotated = false
@@ -9740,7 +9740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 10, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2303, 2859, 60, 71},
 		alias = {"northern_wildling_0005"},
 		textureRotated = false
@@ -9750,7 +9750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {39, 7, 43, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {999, 2706, 58, 74},
 		alias = {"northern_wildling_0007"},
 		textureRotated = false
@@ -9760,7 +9760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 8, 43, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1819, 2706, 57, 73},
 		alias = {},
 		textureRotated = false
@@ -9770,7 +9770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {41, 10, 43, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2428, 2859, 56, 71},
 		alias = {"northern_wildling_0010"},
 		textureRotated = false
@@ -9780,7 +9780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {41, 19, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1078, 3213, 57, 62},
 		alias = {"northern_wildling_0012"},
 		textureRotated = false
@@ -9790,7 +9790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 15, 45, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1268, 3077, 55, 66},
 		alias = {"northern_wildling_0014"},
 		textureRotated = false
@@ -9800,7 +9800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {39, 10, 44, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2367, 2859, 57, 71},
 		alias = {"northern_wildling_0016"},
 		textureRotated = false
@@ -9810,7 +9810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 7, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {935, 2706, 60, 74},
 		alias = {"northern_wildling_0018"},
 		textureRotated = false
@@ -9820,7 +9820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {37, 8, 41, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2676, 2783, 62, 73},
 		alias = {},
 		textureRotated = false
@@ -9830,7 +9830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {37, 10, 40, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1968, 2859, 63, 71},
 		alias = {"northern_wildling_0021"},
 		textureRotated = false
@@ -9840,7 +9840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 19, 41, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {749, 3213, 64, 62},
 		alias = {"northern_wildling_0023"},
 		textureRotated = false
@@ -9850,7 +9850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {39, 12, 36, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2373, 527, 65, 69},
 		alias = {"northern_wildling_0025"},
 		textureRotated = false
@@ -9860,7 +9860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 7, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {799, 2706, 65, 74},
 		alias = {"northern_wildling_0027"},
 		textureRotated = false
@@ -9870,7 +9870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {36, 8, 39, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1345, 2783, 65, 73},
 		alias = {"northern_wildling_0029"},
 		textureRotated = false
@@ -9880,7 +9880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {34, 9, 40, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {539, 2784, 66, 72},
 		alias = {},
 		textureRotated = false
@@ -9890,7 +9890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 10, 41, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1832, 2859, 64, 71},
 		alias = {"northern_wildling_0032"},
 		textureRotated = false
@@ -9900,7 +9900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {34, 17, 41, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {411, 3146, 65, 64},
 		alias = {"northern_wildling_0034"},
 		textureRotated = false
@@ -9910,7 +9910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 12, 40, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2689, 2933, 65, 69},
 		alias = {"northern_wildling_0036"},
 		textureRotated = false
@@ -9920,7 +9920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {36, 8, 39, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1628, 2783, 65, 73},
 		alias = {"northern_wildling_0038"},
 		textureRotated = false
@@ -9930,7 +9930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {37, 9, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {609, 2784, 66, 72},
 		alias = {"northern_wildling_0040"},
 		textureRotated = false
@@ -9940,7 +9940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 10, 36, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2436, 2784, 66, 71},
 		alias = {},
 		textureRotated = false
@@ -9950,7 +9950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 10, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2035, 2859, 63, 71},
 		alias = {"northern_wildling_0043"},
 		textureRotated = false
@@ -9960,7 +9960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 16, 35, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2380, 3077, 65, 65},
 		alias = {"northern_wildling_0045"},
 		textureRotated = false
@@ -9970,7 +9970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {34, 14, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2316, 3006, 64, 67},
 		alias = {"northern_wildling_0047"},
 		textureRotated = false
@@ -9980,7 +9980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 8, 39, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1381, 2706, 66, 73},
 		alias = {"northern_wildling_0049"},
 		textureRotated = false
@@ -9990,7 +9990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {36, 7, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {658, 2706, 67, 74},
 		alias = {"northern_wildling_0051"},
 		textureRotated = false
@@ -10000,7 +10000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {37, 7, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {729, 2706, 66, 74},
 		alias = {},
 		textureRotated = false
@@ -10010,7 +10010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 11, 36, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1326, 2860, 66, 70},
 		alias = {"northern_wildling_0054"},
 		textureRotated = false
@@ -10020,7 +10020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 18, 36, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2934, 3146, 66, 63},
 		alias = {"northern_wildling_0056"},
 		textureRotated = false
@@ -10030,7 +10030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {38, 14, 35, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2245, 3006, 67, 67},
 		alias = {"northern_wildling_0058"},
 		textureRotated = false
@@ -10040,7 +10040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {37, 10, 37, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2506, 2784, 66, 71},
 		alias = {"northern_wildling_0060"},
 		textureRotated = false
@@ -10050,7 +10050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {36, 10, 40, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1900, 2859, 64, 71},
 		alias = {"northern_wildling_0062"},
 		textureRotated = false
@@ -10060,7 +10060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 8, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1765, 2783, 63, 73},
 		alias = {},
 		textureRotated = false
@@ -10070,7 +10070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {34, 12, 44, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2826, 2933, 62, 69},
 		alias = {"northern_wildling_0065"},
 		textureRotated = false
@@ -10080,7 +10080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 19, 45, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1014, 3213, 60, 62},
 		alias = {"northern_wildling_0067"},
 		textureRotated = false
@@ -10090,7 +10090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 15, 34, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1004, 3077, 66, 66},
 		alias = {"northern_wildling_0070"},
 		textureRotated = false
@@ -10100,7 +10100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {47, 13, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {692, 3006, 51, 68},
 		alias = {"northern_wildling_0072"},
 		textureRotated = false
@@ -10110,7 +10110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {29, 9, 42, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {466, 2784, 69, 72},
 		alias = {"northern_wildling_0074", "northern_wildling_0075", "northern_wildling_0076"},
 		textureRotated = false
@@ -10120,7 +10120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {14, 26, 12, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {558, 3404, 114, 55},
 		alias = {"northern_wildling_0078"},
 		textureRotated = false
@@ -10130,7 +10130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {14, 24, 12, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {958, 3342, 114, 57},
 		alias = {"northern_wildling_0080"},
 		textureRotated = false
@@ -10140,7 +10140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {14, 24, 12, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1076, 3342, 114, 57},
 		alias = {"northern_wildling_0082"},
 		textureRotated = false
@@ -10150,7 +10150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {35, 18, 38, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2482, 3146, 67, 63},
 		alias = {"northern_wildling_0084"},
 		textureRotated = false
@@ -10160,7 +10160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {40, 13, 44, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {514, 3006, 56, 68},
 		alias = {"northern_wildling_0086", "northern_wildling_0087", "northern_wildling_0088"},
 		textureRotated = false
@@ -10170,7 +10170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {23, 8, 51, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1275, 2783, 66, 73},
 		alias = {},
 		textureRotated = false
@@ -10180,7 +10180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {17, 0, 45, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {174, 2460, 78, 81},
 		alias = {"northern_wildling_0091"},
 		textureRotated = false
@@ -10190,7 +10190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {13, 0, 36, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2879, 2459, 91, 81},
 		alias = {"northern_wildling_0093"},
 		textureRotated = false
@@ -10200,7 +10200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {7, 1, 33, 2},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1280, 2101, 100, 89},
 		alias = {"northern_wildling_0095"},
 		textureRotated = false
@@ -10210,7 +10210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {5, 21, 31, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {720, 2934, 104, 68},
 		alias = {"northern_wildling_0097"},
 		textureRotated = false
@@ -10220,7 +10220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {4, 37, 37, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {105, 3521, 99, 52},
 		alias = {"northern_wildling_0099"},
 		textureRotated = false
@@ -10230,7 +10230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {4, 34, 36, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {781, 3404, 100, 55},
 		alias = {"northern_wildling_0101"},
 		textureRotated = false
@@ -10240,7 +10240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {4, 34, 36, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2535, 3404, 100, 55},
 		alias = {},
 		textureRotated = false
@@ -10250,7 +10250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 92},
 		trim = {48, 71, 48, 11},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2513, 1256, 44, 10},
 		alias = {},
 		textureRotated = false
@@ -10260,7 +10260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1574, 3278, 72, 60},
 		alias = {"svell_druid_0074", "svell_druid_0075", "svell_druid_0121", "svell_druid_0171", "svell_druid_0172", "svell_druid_0173", "svell_druid_0174", "svell_druid_0215", "svell_druid_0216"},
 		textureRotated = false
@@ -10270,7 +10270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {92, 73, 84, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {314, 3464, 64, 53},
 		alias = {"svell_druid_0003"},
 		textureRotated = false
@@ -10280,7 +10280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {92, 76, 86, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {693, 3522, 62, 50},
 		alias = {"svell_druid_0005"},
 		textureRotated = false
@@ -10290,7 +10290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 71, 85, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {382, 3464, 64, 53},
 		alias = {"svell_druid_0007"},
 		textureRotated = false
@@ -10300,7 +10300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 68, 83, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2464, 3403, 67, 56},
 		alias = {"svell_druid_0009"},
 		textureRotated = false
@@ -10310,7 +10310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 69, 81, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2173, 3403, 70, 56},
 		alias = {"svell_druid_0011"},
 		textureRotated = false
@@ -10320,7 +10320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 70, 80, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3099, 3404, 73, 55},
 		alias = {"svell_druid_0013"},
 		textureRotated = false
@@ -10330,7 +10330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 73, 80, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2297, 3463, 72, 54},
 		alias = {"svell_druid_0015"},
 		textureRotated = false
@@ -10340,7 +10340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 76, 80, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2116, 3521, 71, 51},
 		alias = {"svell_druid_0017"},
 		textureRotated = false
@@ -10350,7 +10350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 71, 82, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2392, 3403, 68, 56},
 		alias = {"svell_druid_0019"},
 		textureRotated = false
@@ -10360,7 +10360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 68, 83, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {354, 3342, 66, 58},
 		alias = {"svell_druid_0021"},
 		textureRotated = false
@@ -10370,7 +10370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 69, 83, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2183, 3342, 66, 57},
 		alias = {"svell_druid_0023"},
 		textureRotated = false
@@ -10380,7 +10380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 70, 84, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3404, 63, 56},
 		alias = {"svell_druid_0025"},
 		textureRotated = false
@@ -10390,7 +10390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 71, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {684, 3279, 74, 59},
 		alias = {"svell_druid_0027"},
 		textureRotated = false
@@ -10400,7 +10400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 72, 84, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2035, 3342, 71, 57},
 		alias = {"svell_druid_0029"},
 		textureRotated = false
@@ -10410,7 +10410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 68, 85, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {838, 3279, 68, 59},
 		alias = {"svell_druid_0031"},
 		textureRotated = false
@@ -10420,7 +10420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 64, 83, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2543, 3213, 70, 61},
 		alias = {"svell_druid_0033"},
 		textureRotated = false
@@ -10430,7 +10430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 66, 82, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1959, 3342, 72, 57},
 		alias = {"svell_druid_0035"},
 		textureRotated = false
@@ -10440,7 +10440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 82, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1806, 3342, 73, 57},
 		alias = {"svell_druid_0037"},
 		textureRotated = false
@@ -10450,7 +10450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 71, 79, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {605, 3279, 75, 59},
 		alias = {"svell_druid_0039"},
 		textureRotated = false
@@ -10460,7 +10460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 72, 82, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2098, 3403, 71, 56},
 		alias = {"svell_druid_0041"},
 		textureRotated = false
@@ -10470,7 +10470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 68, 84, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1801, 3278, 68, 60},
 		alias = {"svell_druid_0043"},
 		textureRotated = false
@@ -10480,7 +10480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 64, 84, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {529, 3213, 70, 62},
 		alias = {"svell_druid_0045"},
 		textureRotated = false
@@ -10490,7 +10490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 66, 83, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {762, 3279, 72, 59},
 		alias = {"svell_druid_0047"},
 		textureRotated = false
@@ -10500,7 +10500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 67, 82, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1495, 3278, 75, 60},
 		alias = {"svell_druid_0049"},
 		textureRotated = false
@@ -10510,7 +10510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 71, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2020, 3403, 74, 56},
 		alias = {"svell_druid_0051"},
 		textureRotated = false
@@ -10520,7 +10520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {84, 72, 83, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {162, 3464, 73, 53},
 		alias = {"svell_druid_0053"},
 		textureRotated = false
@@ -10530,7 +10530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 68, 85, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {281, 3342, 69, 58},
 		alias = {"svell_druid_0055"},
 		textureRotated = false
@@ -10540,7 +10540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 64, 83, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2785, 3145, 71, 64},
 		alias = {"svell_druid_0057"},
 		textureRotated = false
@@ -10550,7 +10550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 66, 82, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {159, 3213, 72, 62},
 		alias = {"svell_druid_0059"},
 		textureRotated = false
@@ -10560,7 +10560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 67, 82, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1953, 3146, 72, 63},
 		alias = {"svell_druid_0061"},
 		textureRotated = false
@@ -10570,7 +10570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 71, 80, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2219, 3463, 74, 54},
 		alias = {"svell_druid_0063"},
 		textureRotated = false
@@ -10580,7 +10580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 72, 81, 37},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1965, 3521, 72, 51},
 		alias = {"svell_druid_0065"},
 		textureRotated = false
@@ -10590,7 +10590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 68, 83, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2110, 3342, 69, 57},
 		alias = {"svell_druid_0067"},
 		textureRotated = false
@@ -10600,7 +10600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 64, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {782, 3146, 71, 63},
 		alias = {"svell_druid_0069"},
 		textureRotated = false
@@ -10610,7 +10610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 66, 83, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2029, 3146, 72, 63},
 		alias = {"svell_druid_0071"},
 		textureRotated = false
@@ -10620,7 +10620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {84, 67, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1876, 3146, 73, 63},
 		alias = {"svell_druid_0073"},
 		textureRotated = false
@@ -10630,7 +10630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {80, 67, 89, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1726, 3278, 71, 60},
 		alias = {"svell_druid_0077"},
 		textureRotated = false
@@ -10640,7 +10640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {75, 66, 92, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2466, 3213, 73, 61},
 		alias = {"svell_druid_0079"},
 		textureRotated = false
@@ -10650,7 +10650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {72, 65, 96, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {235, 3213, 72, 62},
 		alias = {"svell_druid_0081"},
 		textureRotated = false
@@ -10660,7 +10660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {69, 64, 99, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2105, 3146, 72, 63},
 		alias = {"svell_druid_0083"},
 		textureRotated = false
@@ -10670,7 +10670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {65, 64, 104, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2333, 3146, 71, 63},
 		alias = {"svell_druid_0085"},
 		textureRotated = false
@@ -10680,7 +10680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 80, 66, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2906, 3278, 77, 59},
 		alias = {},
 		textureRotated = false
@@ -10690,7 +10690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 80, 66, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3213, 77, 62},
 		alias = {},
 		textureRotated = false
@@ -10700,7 +10700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 72, 56, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {200, 2706, 87, 74},
 		alias = {},
 		textureRotated = false
@@ -10710,7 +10710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 72, 48, 12},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {200, 2626, 95, 76},
 		alias = {},
 		textureRotated = false
@@ -10720,7 +10720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 41, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2844, 2705, 103, 74},
 		alias = {},
 		textureRotated = false
@@ -10730,7 +10730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 36, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2450, 2626, 108, 75},
 		alias = {},
 		textureRotated = false
@@ -10740,7 +10740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 33, 9},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2335, 2626, 111, 75},
 		alias = {},
 		textureRotated = false
@@ -10750,7 +10750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 31, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2634, 2625, 113, 76},
 		alias = {},
 		textureRotated = false
@@ -10760,7 +10760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 29, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2755, 2544, 115, 77},
 		alias = {},
 		textureRotated = false
@@ -10770,7 +10770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 76, 27, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2634, 2544, 117, 77},
 		alias = {},
 		textureRotated = false
@@ -10780,7 +10780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {95, 76, 25, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1918, 2544, 120, 77},
 		alias = {},
 		textureRotated = false
@@ -10790,7 +10790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {94, 76, 25, 8},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1880, 2625, 121, 76},
 		alias = {},
 		textureRotated = false
@@ -10800,7 +10800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 73, 66, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {387, 3278, 84, 60},
 		alias = {"svell_druid_0099"},
 		textureRotated = false
@@ -10810,7 +10810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3034, 3076, 89, 66},
 		alias = {"svell_druid_0101"},
 		textureRotated = false
@@ -10820,7 +10820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 63, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {198, 3007, 92, 66},
 		alias = {},
 		textureRotated = false
@@ -10830,7 +10830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 63, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {294, 3007, 92, 66},
 		alias = {},
 		textureRotated = false
@@ -10840,7 +10840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 60, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1822, 3213, 95, 61},
 		alias = {},
 		textureRotated = false
@@ -10850,7 +10850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 60, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1921, 3213, 95, 61},
 		alias = {},
 		textureRotated = false
@@ -10860,7 +10860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 58, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {387, 3214, 97, 60},
 		alias = {},
 		textureRotated = false
@@ -10870,7 +10870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 58, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2996, 3277, 97, 60},
 		alias = {},
 		textureRotated = false
@@ -10880,7 +10880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 57, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3114, 3213, 98, 60},
 		alias = {},
 		textureRotated = false
@@ -10890,7 +10890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 57, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1327, 3146, 98, 63},
 		alias = {},
 		textureRotated = false
@@ -10900,7 +10900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 58, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {828, 2934, 97, 68},
 		alias = {},
 		textureRotated = false
@@ -10910,7 +10910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 58, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2951, 2705, 97, 74},
 		alias = {},
 		textureRotated = false
@@ -10920,7 +10920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 60, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1463, 3006, 95, 67},
 		alias = {},
 		textureRotated = false
@@ -10930,7 +10930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 60, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3007, 95, 66},
 		alias = {},
 		textureRotated = false
@@ -10940,7 +10940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 27},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3127, 3076, 89, 66},
 		alias = {},
 		textureRotated = false
@@ -10950,7 +10950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1212, 2934, 89, 68},
 		alias = {},
 		textureRotated = false
@@ -10960,7 +10960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1305, 2934, 89, 68},
 		alias = {},
 		textureRotated = false
@@ -10970,7 +10970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1398, 2934, 89, 68},
 		alias = {},
 		textureRotated = false
@@ -10980,7 +10980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1562, 3006, 89, 67},
 		alias = {},
 		textureRotated = false
@@ -10990,7 +10990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 66, 26},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1655, 3006, 89, 67},
 		alias = {},
 		textureRotated = false
@@ -11000,7 +11000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 64, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1024, 2934, 91, 68},
 		alias = {},
 		textureRotated = false
@@ -11010,7 +11010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1650, 3278, 72, 60},
 		alias = {},
 		textureRotated = false
@@ -11020,7 +11020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 72, 85, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {558, 3463, 67, 55},
 		alias = {"svell_druid_0124"},
 		textureRotated = false
@@ -11030,7 +11030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 77, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {617, 3522, 72, 50},
 		alias = {"svell_druid_0126"},
 		textureRotated = false
@@ -11040,7 +11040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {81, 61, 80, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {88, 3077, 79, 66},
 		alias = {"svell_druid_0128"},
 		textureRotated = false
@@ -11050,7 +11050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {80, 48, 79, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2304, 2543, 81, 79},
 		alias = {"svell_druid_0130"},
 		textureRotated = false
@@ -11060,7 +11060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {79, 41, 74, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {322, 2195, 87, 86},
 		alias = {"svell_druid_0132"},
 		textureRotated = false
@@ -11070,7 +11070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {75, 37, 76, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2101, 89, 90},
 		alias = {"svell_druid_0134"},
 		textureRotated = false
@@ -11080,7 +11080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {74, 31, 82, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {499, 1710, 84, 96},
 		alias = {"svell_druid_0136"},
 		textureRotated = false
@@ -11090,7 +11090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {73, 31, 88, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {587, 1710, 79, 96},
 		alias = {"svell_druid_0138"},
 		textureRotated = false
@@ -11100,7 +11100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {72, 28, 90, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1484, 1271, 78, 99},
 		alias = {"svell_druid_0140"},
 		textureRotated = false
@@ -11110,7 +11110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {73, 29, 93, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1462, 1709, 74, 97},
 		alias = {"svell_druid_0142"},
 		textureRotated = false
@@ -11120,7 +11120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {73, 27, 93, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2835, 1606, 74, 99},
 		alias = {"svell_druid_0144"},
 		textureRotated = false
@@ -11130,7 +11130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {63, 55, 95, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {210, 2784, 82, 72},
 		alias = {"svell_druid_0146"},
 		textureRotated = false
@@ -11140,7 +11140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {52, 58, 95, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2801, 2860, 93, 69},
 		alias = {"svell_druid_0148"},
 		textureRotated = false
@@ -11150,7 +11150,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {50, 62, 94, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1697, 3077, 96, 65},
 		alias = {"svell_druid_0150"},
 		textureRotated = false
@@ -11160,7 +11160,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {48, 63, 96, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {622, 3078, 96, 64},
 		alias = {"svell_druid_0152"},
 		textureRotated = false
@@ -11170,7 +11170,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {44, 64, 99, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1429, 3146, 97, 63},
 		alias = {"svell_druid_0154"},
 		textureRotated = false
@@ -11180,7 +11180,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {40, 64, 99, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {677, 3146, 101, 63},
 		alias = {"svell_druid_0156"},
 		textureRotated = false
@@ -11190,7 +11190,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 41, 63, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {413, 2195, 87, 86},
 		alias = {"svell_druid_0158"},
 		textureRotated = false
@@ -11200,7 +11200,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 47, 63, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2389, 2543, 80, 79},
 		alias = {"svell_druid_0160"},
 		textureRotated = false
@@ -11210,7 +11210,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 73, 63, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1977, 3463, 80, 54},
 		alias = {"svell_druid_0162", "svell_druid_0163", "svell_druid_0164", "svell_druid_0165", "svell_druid_0166", "svell_druid_0167", "svell_druid_0168"},
 		textureRotated = false
@@ -11220,7 +11220,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {97, 69, 78, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {424, 3342, 65, 58},
 		alias = {"svell_druid_0170"},
 		textureRotated = false
@@ -11230,7 +11230,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {72, 61, 76, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2938, 3076, 92, 66},
 		alias = {"svell_druid_0176"},
 		textureRotated = false
@@ -11240,7 +11240,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {68, 54, 83, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1726, 2706, 89, 73},
 		alias = {"svell_druid_0178"},
 		textureRotated = false
@@ -11250,7 +11250,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {60, 43, 82, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2198, 2285, 98, 84},
 		alias = {"svell_druid_0180"},
 		textureRotated = false
@@ -11260,7 +11260,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {60, 15, 85, 32},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {698, 1156, 95, 113},
 		alias = {"svell_druid_0182"},
 		textureRotated = false
@@ -11270,7 +11270,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {59, 9, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {844, 902, 93, 121},
 		alias = {"svell_druid_0184"},
 		textureRotated = false
@@ -11280,7 +11280,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {59, 18, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1863, 1269, 93, 112},
 		alias = {"svell_druid_0186"},
 		textureRotated = false
@@ -11290,7 +11290,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {60, 31, 89, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1820, 1708, 91, 98},
 		alias = {"svell_druid_0188"},
 		textureRotated = false
@@ -11300,7 +11300,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {60, 38, 89, 31},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {975, 2006, 91, 91},
 		alias = {"svell_druid_0190"},
 		textureRotated = false
@@ -11310,7 +11310,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 78, 74, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {296, 2784, 81, 72},
 		alias = {},
 		textureRotated = false
@@ -11320,7 +11320,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 78, 74, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {381, 2784, 81, 72},
 		alias = {},
 		textureRotated = false
@@ -11330,7 +11330,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 69, 66, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2974, 2459, 89, 81},
 		alias = {},
 		textureRotated = false
@@ -11340,7 +11340,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 69, 66, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3067, 2459, 89, 81},
 		alias = {},
 		textureRotated = false
@@ -11350,7 +11350,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {78, 76, 60, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {605, 2544, 102, 78},
 		alias = {},
 		textureRotated = false
@@ -11360,7 +11360,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {78, 76, 60, 6},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {711, 2544, 102, 78},
 		alias = {},
 		textureRotated = false
@@ -11370,7 +11370,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {73, 76, 52, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1720, 2459, 115, 81},
 		alias = {},
 		textureRotated = false
@@ -11380,7 +11380,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {73, 76, 52, 3},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1839, 2459, 115, 81},
 		alias = {},
 		textureRotated = false
@@ -11390,7 +11390,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {70, 77, 48, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 2374, 122, 82},
 		alias = {},
 		textureRotated = false
@@ -11400,7 +11400,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {70, 77, 48, 1},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {128, 2374, 122, 82},
 		alias = {},
 		textureRotated = false
@@ -11410,7 +11410,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {68, 77, 45, 0},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {928, 2373, 127, 83},
 		alias = {"svell_druid_0202"},
 		textureRotated = false
@@ -11420,7 +11420,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 80, 81, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2307, 3077, 69, 65},
 		alias = {"svell_druid_0204"},
 		textureRotated = false
@@ -11430,7 +11430,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 83, 81, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {603, 3213, 69, 62},
 		alias = {"svell_druid_0206"},
 		textureRotated = false
@@ -11440,7 +11440,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 83, 81, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {676, 3213, 69, 62},
 		alias = {"svell_druid_0208"},
 		textureRotated = false
@@ -11450,7 +11450,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 83, 81, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {817, 3213, 63, 62},
 		alias = {"svell_druid_0210"},
 		textureRotated = false
@@ -11460,7 +11460,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {96, 70, 87, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1139, 3213, 57, 62},
 		alias = {"svell_druid_0212"},
 		textureRotated = false
@@ -11470,7 +11470,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 68, 85, 33},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {910, 3279, 66, 59},
 		alias = {"svell_druid_0214"},
 		textureRotated = false
@@ -11480,7 +11480,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 67, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2181, 3146, 72, 63},
 		alias = {"svell_druid_0218"},
 		textureRotated = false
@@ -11490,7 +11490,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 61, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2758, 2933, 64, 69},
 		alias = {"svell_druid_0220"},
 		textureRotated = false
@@ -11500,7 +11500,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 56, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {868, 2706, 63, 74},
 		alias = {"svell_druid_0222"},
 		textureRotated = false
@@ -11510,7 +11510,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 59, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2102, 2859, 63, 71},
 		alias = {"svell_druid_0224"},
 		textureRotated = false
@@ -11520,7 +11520,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 59, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2169, 2859, 63, 71},
 		alias = {"svell_druid_0226"},
 		textureRotated = false
@@ -11530,7 +11530,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {89, 59, 88, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2236, 2859, 63, 71},
 		alias = {"svell_druid_0228"},
 		textureRotated = false
@@ -11540,7 +11540,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 59, 86, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2292, 2784, 68, 71},
 		alias = {"svell_druid_0230"},
 		textureRotated = false
@@ -11550,7 +11550,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 59, 86, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2364, 2784, 68, 71},
 		alias = {"svell_druid_0232"},
 		textureRotated = false
@@ -11560,7 +11560,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 56, 86, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {442, 2706, 68, 74},
 		alias = {"svell_druid_0234"},
 		textureRotated = false
@@ -11570,7 +11570,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 56, 86, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {514, 2706, 68, 74},
 		alias = {"svell_druid_0236"},
 		textureRotated = false
@@ -11580,7 +11580,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 56, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {367, 2706, 71, 74},
 		alias = {"svell_druid_0238"},
 		textureRotated = false
@@ -11590,7 +11590,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 52, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1081, 2544, 71, 78},
 		alias = {"svell_druid_0240"},
 		textureRotated = false
@@ -11600,7 +11600,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 56, 86, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {586, 2706, 68, 74},
 		alias = {"svell_druid_0242", "svell_druid_0243", "svell_druid_0244", "svell_druid_0245", "svell_druid_0246", "svell_druid_0247", "svell_druid_0248"},
 		textureRotated = false
@@ -11610,7 +11610,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 32, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2513, 1154, 64, 98},
 		alias = {},
 		textureRotated = false
@@ -11620,7 +11620,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 32, 83, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2808, 1270, 64, 98},
 		alias = {},
 		textureRotated = false
@@ -11630,7 +11630,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 32, 78, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2086, 1708, 69, 98},
 		alias = {},
 		textureRotated = false
@@ -11640,7 +11640,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 47, 78, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2599, 2373, 69, 83},
 		alias = {},
 		textureRotated = false
@@ -11650,7 +11650,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {92, 46, 87, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {730, 2286, 61, 84},
 		alias = {},
 		textureRotated = false
@@ -11660,7 +11660,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 47, 87, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {489, 2285, 62, 85},
 		alias = {},
 		textureRotated = false
@@ -11670,7 +11670,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 52, 86, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2030, 2460, 63, 80},
 		alias = {},
 		textureRotated = false
@@ -11680,7 +11680,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {92, 54, 85, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1299, 2544, 63, 78},
 		alias = {},
 		textureRotated = false
@@ -11690,7 +11690,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {91, 57, 84, 28},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2190, 2705, 65, 75},
 		alias = {},
 		textureRotated = false
@@ -11700,7 +11700,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {90, 60, 82, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2562, 2626, 68, 75},
 		alias = {},
 		textureRotated = false
@@ -11710,7 +11710,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {88, 67, 82, 23},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1179, 2860, 70, 70},
 		alias = {},
 		textureRotated = false
@@ -11720,7 +11720,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {87, 74, 81, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {311, 3213, 72, 62},
 		alias = {},
 		textureRotated = false
@@ -11730,7 +11730,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {86, 80, 79, 25},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3020, 3404, 75, 55},
 		alias = {},
 		textureRotated = false
@@ -11740,7 +11740,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {85, 93, 78, 24},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {729, 3628, 77, 43},
 		alias = {},
 		textureRotated = false
@@ -11750,7 +11750,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {84, 102, 77, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2681, 3717, 79, 36},
 		alias = {},
 		textureRotated = false
@@ -11760,7 +11760,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 103, 76, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {366, 3718, 81, 35},
 		alias = {},
 		textureRotated = false
@@ -11770,7 +11770,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 104, 75, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {792, 3756, 82, 34},
 		alias = {},
 		textureRotated = false
@@ -11780,7 +11780,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 104, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {618, 3756, 83, 34},
 		alias = {},
 		textureRotated = false
@@ -11790,7 +11790,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 104, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {705, 3756, 83, 34},
 		alias = {},
 		textureRotated = false
@@ -11800,7 +11800,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 105, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2357, 3757, 83, 33},
 		alias = {},
 		textureRotated = false
@@ -11810,7 +11810,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 105, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2444, 3757, 83, 33},
 		alias = {},
 		textureRotated = false
@@ -11820,7 +11820,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 105, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2531, 3757, 83, 33},
 		alias = {},
 		textureRotated = false
@@ -11830,7 +11830,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 105, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2618, 3757, 83, 33},
 		alias = {},
 		textureRotated = false
@@ -11840,7 +11840,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {83, 105, 74, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1378, 3758, 83, 33},
 		alias = {},
 		textureRotated = false
@@ -11850,7 +11850,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {48, 23, 45, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1501, 3577, 47, 45},
 		alias = {},
 		textureRotated = false
@@ -11860,7 +11860,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {45, 20, 45, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2311, 3521, 50, 51},
 		alias = {},
 		textureRotated = false
@@ -11870,7 +11870,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {40, 11, 39, 21},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {558, 3342, 61, 58},
 		alias = {},
 		textureRotated = false
@@ -11880,7 +11880,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {36, 8, 32, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2257, 3146, 72, 63},
 		alias = {},
 		textureRotated = false
@@ -11890,7 +11890,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {35, 0, 33, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2044, 2705, 72, 75},
 		alias = {"svell_druid_proyectile_0006"},
 		textureRotated = false
@@ -11900,7 +11900,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {30, 8, 33, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {171, 3077, 77, 66},
 		alias = {"svell_druid_proyectile_0008"},
 		textureRotated = false
@@ -11910,7 +11910,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {140, 90},
 		trim = {28, 10, 35, 14},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {252, 3077, 77, 66},
 		alias = {"svell_druid_proyectile_0010"},
 		textureRotated = false
@@ -11920,7 +11920,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {240, 160},
 		trim = {93, 117, 92, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2907, 1475, 55, 13},
 		alias = {},
 		textureRotated = false
@@ -11930,7 +11930,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {135, 113, 136, 109},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3046, 3628, 73, 41},
 		alias = {},
 		textureRotated = false
@@ -11940,7 +11940,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {121, 106, 121, 103},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1287, 3463, 102, 54},
 		alias = {},
 		textureRotated = false
@@ -11950,7 +11950,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {108, 100, 109, 99},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2709, 3077, 127, 64},
 		alias = {},
 		textureRotated = false
@@ -11960,7 +11960,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {98, 96, 99, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1112, 2706, 147, 73},
 		alias = {},
 		textureRotated = false
@@ -11970,7 +11970,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {90, 92, 91, 91},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {792, 2460, 163, 80},
 		alias = {},
 		textureRotated = false
@@ -11980,7 +11980,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {83, 89, 85, 89},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2018, 2284, 176, 85},
 		alias = {},
 		textureRotated = false
@@ -11990,7 +11990,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {78, 88, 81, 87},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2220, 2101, 185, 88},
 		alias = {},
 		textureRotated = false
@@ -12000,7 +12000,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {75, 87, 76, 85},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2619, 2005, 193, 91},
 		alias = {},
 		textureRotated = false
@@ -12010,7 +12010,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {70, 85, 71, 84},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1028, 1810, 203, 94},
 		alias = {},
 		textureRotated = false
@@ -12020,7 +12020,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {66, 84, 67, 82},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2913, 1708, 211, 97},
 		alias = {},
 		textureRotated = false
@@ -12030,7 +12030,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {62, 83, 64, 81},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {942, 1606, 218, 99},
 		alias = {},
 		textureRotated = false
@@ -12040,7 +12040,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {344, 263},
 		trim = {60, 83, 60, 81},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {714, 1606, 224, 99},
 		alias = {},
 		textureRotated = false
@@ -12050,7 +12050,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {128, 183, 185, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {859, 2194, 127, 87},
 		alias = {},
 		textureRotated = false
@@ -12060,7 +12060,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {125, 120, 120, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2431, 607, 195, 150},
 		alias = {},
 		textureRotated = false
@@ -12070,7 +12070,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {119, 107, 117, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2223, 600, 204, 163},
 		alias = {},
 		textureRotated = false
@@ -12080,7 +12080,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 78, 117, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1059, 237, 210, 192},
 		alias = {},
 		textureRotated = false
@@ -12090,7 +12090,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 72, 111, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1596, 234, 216, 198},
 		alias = {},
 		textureRotated = false
@@ -12100,7 +12100,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 38, 111, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {839, 2, 216, 232},
 		alias = {},
 		textureRotated = false
@@ -12110,7 +12110,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 36, 111, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {619, 2, 216, 234},
 		alias = {},
 		textureRotated = false
@@ -12120,7 +12120,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 39, 111, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1059, 2, 216, 231},
 		alias = {},
 		textureRotated = false
@@ -12130,7 +12130,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {113, 42, 111, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1596, 2, 216, 228},
 		alias = {"svell_druid_tower_frost_layer1_0010", "svell_druid_tower_frost_layer1_0011", "svell_druid_tower_frost_layer1_0012", "svell_druid_tower_frost_layer1_0013", "svell_druid_tower_frost_layer1_0014", "svell_druid_tower_frost_layer1_0015", "svell_druid_tower_frost_layer1_0016", "svell_druid_tower_frost_layer1_0017", "svell_druid_tower_frost_layer1_0018"},
 		textureRotated = false
@@ -12140,7 +12140,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {0, 0, 437, 328},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {
 			"svell_druid_tower_frost_layer1_0020",
@@ -12222,7 +12222,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {159, 215, 148, 94},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1692, 3758, 133, 22},
 		alias = {},
 		textureRotated = false
@@ -12232,7 +12232,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {151, 205, 140, 104},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1539, 3758, 149, 22},
 		alias = {},
 		textureRotated = false
@@ -12242,7 +12242,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {145, 196, 134, 86},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2621, 3575, 161, 49},
 		alias = {},
 		textureRotated = false
@@ -12252,7 +12252,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {141, 196, 130, 95},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {522, 3673, 169, 40},
 		alias = {},
 		textureRotated = false
@@ -12262,7 +12262,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {140, 196, 129, 89},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {318, 3577, 171, 46},
 		alias = {},
 		textureRotated = false
@@ -12272,7 +12272,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {135, 209, 124, 89},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {205, 3757, 181, 33},
 		alias = {},
 		textureRotated = false
@@ -12282,7 +12282,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {135, 209, 124, 69},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2829, 3463, 181, 53},
 		alias = {},
 		textureRotated = false
@@ -12292,7 +12292,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {133, 227, 122, 69},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3718, 185, 35},
 		alias = {},
 		textureRotated = false
@@ -12302,7 +12302,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {133, 227, 122, 65},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2873, 3673, 185, 39},
 		alias = {},
 		textureRotated = false
@@ -12312,7 +12312,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {130, 223, 119, 65},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {102, 3628, 191, 43},
 		alias = {},
 		textureRotated = false
@@ -12322,7 +12322,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {128, 224, 117, 69},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2873, 3716, 195, 38},
 		alias = {},
 		textureRotated = false
@@ -12332,7 +12332,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {128, 224, 117, 67},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {522, 3629, 195, 40},
 		alias = {},
 		textureRotated = false
@@ -12342,7 +12342,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {126, 229, 115, 69},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 3757, 199, 33},
 		alias = {},
 		textureRotated = false
@@ -12352,7 +12352,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {124, 226, 113, 63},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1609, 3628, 203, 42},
 		alias = {},
 		textureRotated = false
@@ -12362,7 +12362,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {122, 229, 111, 66},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2177, 3717, 207, 36},
 		alias = {},
 		textureRotated = false
@@ -12372,7 +12372,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {122, 229, 111, 62},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1939, 3673, 207, 40},
 		alias = {"svell_druid_tower_frost_layer2_0017", "svell_druid_tower_frost_layer2_0018"},
 		textureRotated = false
@@ -12382,7 +12382,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {120, 86, 216, 126},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1736, 907, 104, 119},
 		alias = {},
 		textureRotated = false
@@ -12392,7 +12392,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {114, 65, 169, 138},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2577, 902, 157, 128},
 		alias = {},
 		textureRotated = false
@@ -12402,7 +12402,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {107, 57, 94, 103},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1816, 430, 239, 171},
 		alias = {},
 		textureRotated = false
@@ -12412,7 +12412,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {99, 49, 88, 115},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {945, 433, 253, 167},
 		alias = {},
 		textureRotated = false
@@ -12422,7 +12422,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {89, 48, 82, 122},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1674, 605, 269, 161},
 		alias = {},
 		textureRotated = false
@@ -12432,7 +12432,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {84, 49, 73, 100},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {322, 243, 283, 182},
 		alias = {},
 		textureRotated = false
@@ -12442,7 +12442,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {79, 62, 64, 96},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {644, 433, 297, 173},
 		alias = {},
 		textureRotated = false
@@ -12452,7 +12452,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {75, 65, 58, 70},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1279, 235, 307, 196},
 		alias = {},
 		textureRotated = false
@@ -12462,7 +12462,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {76, 56, 53, 73},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2737, 213, 311, 202},
 		alias = {},
 		textureRotated = false
@@ -12472,7 +12472,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {78, 55, 49, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1279, 2, 313, 229},
 		alias = {},
 		textureRotated = false
@@ -12482,7 +12482,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {74, 56, 51, 54},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1816, 2, 315, 221},
 		alias = {},
 		textureRotated = false
@@ -12492,7 +12492,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {71, 71, 52, 44},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2135, 2, 317, 216},
 		alias = {},
 		textureRotated = false
@@ -12502,7 +12502,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {64, 85, 49, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2737, 2, 327, 207},
 		alias = {},
 		textureRotated = false
@@ -12512,7 +12512,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {61, 100, 45, 47},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2443, 419, 334, 184},
 		alias = {},
 		textureRotated = false
@@ -12522,7 +12522,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {58, 117, 38, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2781, 419, 344, 179},
 		alias = {},
 		textureRotated = false
@@ -12532,7 +12532,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {55, 133, 36, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1115, 606, 349, 159},
 		alias = {},
 		textureRotated = false
@@ -12542,7 +12542,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {53, 150, 32, 39},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 759, 355, 142},
 		alias = {},
 		textureRotated = false
@@ -12552,7 +12552,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {51, 181, 30, 35},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {335, 1039, 359, 115},
 		alias = {},
 		textureRotated = false
@@ -12562,7 +12562,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 191, 27, 36},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {738, 1498, 364, 104},
 		alias = {},
 		textureRotated = false
@@ -12572,7 +12572,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 188, 25, 30},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2143, 1154, 366, 113},
 		alias = {},
 		textureRotated = false
@@ -12582,7 +12582,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 185, 23, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {797, 1269, 368, 112},
 		alias = {},
 		textureRotated = false
@@ -12592,7 +12592,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 189, 23, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2323, 1385, 368, 108},
 		alias = {},
 		textureRotated = false
@@ -12602,7 +12602,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 193, 23, 34},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {366, 1498, 368, 104},
 		alias = {},
 		textureRotated = false
@@ -12612,7 +12612,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 193, 23, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {247, 1275, 368, 109},
 		alias = {},
 		textureRotated = false
@@ -12622,7 +12622,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 193, 23, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {619, 1385, 368, 109},
 		alias = {},
 		textureRotated = false
@@ -12632,7 +12632,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 193, 23, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1484, 1385, 368, 109},
 		alias = {},
 		textureRotated = false
@@ -12642,7 +12642,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {440, 331},
 		trim = {49, 193, 23, 29},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1856, 1385, 368, 109},
 		alias = {},
 		textureRotated = false
@@ -12652,7 +12652,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {128, 154, 131, 49},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {458, 3521, 61, 52},
 		alias = {},
 		textureRotated = false
@@ -12662,7 +12662,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {112, 96, 133, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1327, 907, 75, 116},
 		alias = {},
 		textureRotated = false
@@ -12672,7 +12672,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {89, 74, 104, 51},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3100, 768, 127, 130},
 		alias = {},
 		textureRotated = false
@@ -12682,7 +12682,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {71, 44, 104, 61},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2630, 607, 145, 150},
 		alias = {},
 		textureRotated = false
@@ -12692,7 +12692,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {53, 15, 72, 51},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {619, 240, 195, 189},
 		alias = {},
 		textureRotated = false
@@ -12702,7 +12702,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {53, 15, 72, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {839, 238, 195, 190},
 		alias = {},
 		textureRotated = false
@@ -12712,7 +12712,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {37, 4, 38, 50},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2456, 214, 245, 201},
 		alias = {},
 		textureRotated = false
@@ -12722,7 +12722,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {37, 4, 6, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2456, 2, 277, 208},
 		alias = {},
 		textureRotated = false
@@ -12732,7 +12732,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {8, 2, 7, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {310, 2, 305, 237},
 		alias = {},
 		textureRotated = false
@@ -12742,7 +12742,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {8, 2, 16, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {10, 2, 296, 249},
 		alias = {},
 		textureRotated = false
@@ -12752,7 +12752,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {1, 13, 1, 68},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {322, 433, 318, 174},
 		alias = {},
 		textureRotated = false
@@ -12762,7 +12762,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {1, 23, 1, 66},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1352, 436, 318, 166},
 		alias = {},
 		textureRotated = false
@@ -12772,7 +12772,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {2, 18, 2, 52},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2, 255, 316, 185},
 		alias = {},
 		textureRotated = false
@@ -12782,7 +12782,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {14, 15, 2, 41},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2135, 222, 304, 199},
 		alias = {},
 		textureRotated = false
@@ -12792,7 +12792,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {63, 13, 2, 43},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1816, 227, 255, 199},
 		alias = {},
 		textureRotated = false
@@ -12802,7 +12802,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {320, 255},
 		trim = {0, 0, 317, 252},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3222, 2, 3, 3},
 		alias = {},
 		textureRotated = false
@@ -12812,7 +12812,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 16, 71, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2388, 2705, 52, 75},
 		alias = {"valkyrie_0062", "valkyrie_0063", "valkyrie_0084", "valkyrie_0085", "valkyrie_0099", "valkyrie_0100", "valkyrie_0125"},
 		textureRotated = false
@@ -12822,7 +12822,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {73, 23, 68, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3159, 2934, 59, 68},
 		alias = {"valkyrie_0003"},
 		textureRotated = false
@@ -12832,7 +12832,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {75, 19, 68, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {806, 2784, 57, 72},
 		alias = {"valkyrie_0005"},
 		textureRotated = false
@@ -12842,7 +12842,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {80, 16, 68, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2444, 2705, 52, 75},
 		alias = {"valkyrie_0007"},
 		textureRotated = false
@@ -12852,7 +12852,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 14, 70, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1230, 2626, 54, 76},
 		alias = {"valkyrie_0009"},
 		textureRotated = false
@@ -12862,7 +12862,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {74, 14, 71, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1171, 2626, 55, 76},
 		alias = {"valkyrie_0011"},
 		textureRotated = false
@@ -12872,7 +12872,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {72, 21, 72, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1396, 2860, 56, 70},
 		alias = {"valkyrie_0013"},
 		textureRotated = false
@@ -12882,7 +12882,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {71, 19, 72, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {867, 2784, 57, 72},
 		alias = {"valkyrie_0015"},
 		textureRotated = false
@@ -12892,7 +12892,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {78, 16, 71, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2500, 2705, 51, 75},
 		alias = {"valkyrie_0017"},
 		textureRotated = false
@@ -12902,7 +12902,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {75, 14, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1111, 2626, 56, 76},
 		alias = {"valkyrie_0019"},
 		textureRotated = false
@@ -12912,7 +12912,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {73, 14, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1049, 2626, 58, 76},
 		alias = {"valkyrie_0021"},
 		textureRotated = false
@@ -12922,7 +12922,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {79, 25, 70, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {747, 3006, 51, 68},
 		alias = {"valkyrie_0023"},
 		textureRotated = false
@@ -12932,7 +12932,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 23, 68, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {574, 3006, 55, 68},
 		alias = {"valkyrie_0025"},
 		textureRotated = false
@@ -12942,7 +12942,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {81, 19, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3080, 2859, 50, 71},
 		alias = {"valkyrie_0027"},
 		textureRotated = false
@@ -12952,7 +12952,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 16, 69, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2742, 2783, 54, 73},
 		alias = {"valkyrie_0029"},
 		textureRotated = false
@@ -12962,7 +12962,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 18, 69, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2547, 2859, 55, 71},
 		alias = {"valkyrie_0031"},
 		textureRotated = false
@@ -12972,7 +12972,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {78, 25, 70, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {349, 2934, 52, 69},
 		alias = {"valkyrie_0033"},
 		textureRotated = false
@@ -12982,7 +12982,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 23, 68, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {633, 3006, 55, 68},
 		alias = {"valkyrie_0035"},
 		textureRotated = false
@@ -12992,7 +12992,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {79, 19, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3024, 2859, 52, 71},
 		alias = {"valkyrie_0037"},
 		textureRotated = false
@@ -13002,7 +13002,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 16, 69, 22},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2966, 2859, 54, 71},
 		alias = {"valkyrie_0039"},
 		textureRotated = false
@@ -13012,7 +13012,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 18, 69, 20},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2907, 2859, 55, 71},
 		alias = {"valkyrie_0041"},
 		textureRotated = false
@@ -13022,7 +13022,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 24, 69, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {175, 2934, 55, 69},
 		alias = {"valkyrie_0043"},
 		textureRotated = false
@@ -13032,7 +13032,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 22, 69, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {234, 2934, 54, 69},
 		alias = {"valkyrie_0045"},
 		textureRotated = false
@@ -13042,7 +13042,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {78, 18, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {987, 2784, 53, 72},
 		alias = {"valkyrie_0047"},
 		textureRotated = false
@@ -13052,7 +13052,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {79, 15, 69, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1346, 2626, 52, 76},
 		alias = {"valkyrie_0049"},
 		textureRotated = false
@@ -13062,7 +13062,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {81, 16, 69, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2042, 2544, 50, 77},
 		alias = {"valkyrie_0051"},
 		textureRotated = false
@@ -13072,7 +13072,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {82, 24, 69, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1511, 2860, 49, 70},
 		alias = {"valkyrie_0053"},
 		textureRotated = false
@@ -13082,7 +13082,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {80, 22, 69, 19},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {802, 3006, 51, 68},
 		alias = {"valkyrie_0055"},
 		textureRotated = false
@@ -13092,7 +13092,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {78, 18, 69, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2800, 2783, 53, 73},
 		alias = {"valkyrie_0057"},
 		textureRotated = false
@@ -13102,7 +13102,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 15, 69, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1288, 2626, 54, 76},
 		alias = {"valkyrie_0059"},
 		textureRotated = false
@@ -13112,7 +13112,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 16, 69, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1427, 2544, 55, 78},
 		alias = {"valkyrie_0061"},
 		textureRotated = false
@@ -13122,7 +13122,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {73, 16, 82, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {311, 905, 45, 75},
 		alias = {"valkyrie_0065"},
 		textureRotated = false
@@ -13132,7 +13132,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {67, 15, 85, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1762, 525, 48, 76},
 		alias = {"valkyrie_0067"},
 		textureRotated = false
@@ -13142,7 +13142,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {61, 13, 87, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1544, 2544, 52, 78},
 		alias = {"valkyrie_0069"},
 		textureRotated = false
@@ -13152,7 +13152,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {59, 13, 87, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1486, 2544, 54, 78},
 		alias = {"valkyrie_0071"},
 		textureRotated = false
@@ -13162,7 +13162,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {66, 34, 48, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1384, 3342, 86, 57},
 		alias = {"valkyrie_0073"},
 		textureRotated = false
@@ -13172,7 +13172,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {72, 24, 38, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {606, 2860, 90, 70},
 		alias = {"valkyrie_0075"},
 		textureRotated = false
@@ -13182,7 +13182,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {84, 23, 37, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1112, 2783, 79, 73},
 		alias = {"valkyrie_0077"},
 		textureRotated = false
@@ -13192,7 +13192,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {85, 17, 71, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {619, 1274, 44, 74},
 		alias = {"valkyrie_0079"},
 		textureRotated = false
@@ -13202,7 +13202,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {80, 17, 76, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {316, 1499, 44, 74},
 		alias = {"valkyrie_0081"},
 		textureRotated = false
@@ -13212,7 +13212,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 16, 76, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {504, 2195, 47, 75},
 		alias = {"valkyrie_0083"},
 		textureRotated = false
@@ -13222,7 +13222,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {77, 16, 71, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1600, 2544, 52, 78},
 		alias = {"valkyrie_0087"},
 		textureRotated = false
@@ -13232,7 +13232,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {66, 7, 83, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2075, 325, 51, 87},
 		alias = {"valkyrie_0089"},
 		textureRotated = false
@@ -13242,7 +13242,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {59, 0, 87, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2075, 227, 54, 94},
 		alias = {"valkyrie_0091"},
 		textureRotated = false
@@ -13252,7 +13252,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {45, 0, 88, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1926, 1908, 67, 94},
 		alias = {"valkyrie_0093"},
 		textureRotated = false
@@ -13262,7 +13262,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {13, 61, 92, 4},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {423, 3627, 95, 44},
 		alias = {"valkyrie_0095"},
 		textureRotated = false
@@ -13272,7 +13272,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {5, 53, 92, 10},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {908, 3577, 103, 46},
 		alias = {"valkyrie_0097"},
 		textureRotated = false
@@ -13282,7 +13282,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {3, 57, 92, 7},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1234, 3577, 105, 45},
 		alias = {},
 		textureRotated = false
@@ -13292,7 +13292,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {74, 19, 76, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1414, 2784, 50, 72},
 		alias = {"valkyrie_0102"},
 		textureRotated = false
@@ -13302,7 +13302,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {72, 22, 78, 16},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {3134, 2859, 50, 71},
 		alias = {"valkyrie_0104"},
 		textureRotated = false
@@ -13312,7 +13312,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {71, 24, 77, 13},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1044, 2784, 52, 72},
 		alias = {"valkyrie_0106"},
 		textureRotated = false
@@ -13322,7 +13322,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {72, 17, 77, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2555, 2705, 51, 75},
 		alias = {"valkyrie_0108"},
 		textureRotated = false
@@ -13332,7 +13332,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {74, 9, 70, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2849, 1709, 56, 83},
 		alias = {"valkyrie_0110"},
 		textureRotated = false
@@ -13342,7 +13342,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {71, 8, 65, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1531, 2285, 64, 84},
 		alias = {"valkyrie_0112"},
 		textureRotated = false
@@ -13352,7 +13352,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {67, 7, 63, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {415, 2285, 70, 85},
 		alias = {"valkyrie_0114"},
 		textureRotated = false
@@ -13362,7 +13362,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {66, 7, 61, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {338, 2285, 73, 85},
 		alias = {"valkyrie_0116"},
 		textureRotated = false
@@ -13372,7 +13372,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {65, 7, 60, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {259, 2285, 75, 85},
 		alias = {"valkyrie_0118"},
 		textureRotated = false
@@ -13382,7 +13382,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {75, 7, 74, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2374, 767, 51, 85},
 		alias = {"valkyrie_0120"},
 		textureRotated = false
@@ -13392,7 +13392,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {75, 10, 74, 17},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {637, 2374, 51, 82},
 		alias = {"valkyrie_0122"},
 		textureRotated = false
@@ -13402,7 +13402,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {76, 15, 72, 18},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {1402, 2626, 52, 76},
 		alias = {"valkyrie_0124"},
 		textureRotated = false
@@ -13412,7 +13412,7 @@ return {
 		a_name = "kr4_frozen_north.dds",
 		size = {200, 109},
 		trim = {80, 83, 79, 15},
-		a_size = {3232, 3796},
+		a_size = {3232, 3792},
 		f_quad = {2333, 1986, 41, 11},
 		alias = {},
 		textureRotated = false

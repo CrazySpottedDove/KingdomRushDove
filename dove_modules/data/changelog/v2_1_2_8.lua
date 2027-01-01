@@ -74,5 +74,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "feat: 优化法术选择界面的空间利用率"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "perf: 优化四代图集打包体积"
 	}
 }

@@ -6,7 +6,7 @@ return {
 	locale = "zh-Hans",
 	msaa = 0,
 	pause_on_switch = false,
-	renderer = "vulkan",
+	renderer = IS_ANDROID and "opengl" or "vulkan",
 	volume_fx = 1,
 	volume_music = 1,
 	vsync = false,
