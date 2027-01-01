@@ -7461,7 +7461,6 @@ function SpellSelectView:initialize(size)
 	-- 列表样式
 	self.thumbs.colors.scroller_background = {40, 30, 20, 180}
 	self.thumbs.colors.scroller_foreground = {140, 110, 60, 220}
-	self.thumbs.drag_scroll_threshold = IS_ANDROID and 20 or 6
 
 	-- 关闭 / 完成
 	self.close_button.on_click = function()
@@ -7528,6 +7527,8 @@ function SpellSelectView:build_list()
 		local tile = KView:new(v(cell, cell))
 
 		tile.pos = pos
+		tile.propagate_on_down = true
+		tile.propagate_on_up = true
 
 		local frame = KImageView:new("hero_room_thumbs_0000")
 
@@ -7715,7 +7716,8 @@ function SpellSelectView:show()
 
 	local tile = spell and self.tiles[spell.name] or nil
 
-	if tile then
+	self.thumbs._target_y = nil
+	if tile and self.thumbs._bottom_y > self.thumbs.size.y then
 		self.thumbs:scroll_to_show_y(tile.pos.y + tile.size.y * 0.5)
 	end
 end

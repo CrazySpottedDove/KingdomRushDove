@@ -69,5 +69,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "chore: 修复打包流程中可能误将资源加入git仓库的问题"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "feat: 优化法术选择界面的空间利用率"
 	}
 }

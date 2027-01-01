@@ -39,7 +39,7 @@ local spell_select_view = {
 			id = "spell_thumbs",
 			class = "KScrollList",
 			pos = v(128, 146),
-			size = v(355, 180)
+			size = v(355, 244)
 		}, {
 			id = "spell_portraits",
 			class = "KView",
