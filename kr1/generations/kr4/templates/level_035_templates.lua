@@ -94,11 +94,11 @@ for _, action in ipairs({"ab_run", "dr_run"}) do
 end
 
 local function taunt(store, actor, key, dying)
-	U.animation_start_default(actor, dying and "tauntDeath" or "taunt", nil, store.tick_ts, true)
+	U.animation_start(actor, dying and "tauntDeath" or "taunt", nil, store.tick_ts, true, nil, true)
 	U.y_wait_unconditional(store, 0.3)
 	cinematic.speak(store, "ENEMY_SHATRA_" .. key, V.v(actor.pos.x, actor.pos.y - 25), "top", "violet", 2.5)
 	U.y_wait_unconditional(store, 2.5)
-	U.animation_start_default(actor, dying and "idleDeath" or "idleFight", nil, store.tick_ts, true)
+	U.animation_start(actor, dying and "idleDeath" or "idleFight", nil, store.tick_ts, true, nil, true)
 end
 
 local function ship(store, pos, ray)
@@ -152,7 +152,7 @@ tt.main_script.update = function(this, store)
 	S:queue("shatra_intro")
 	U.y_animation_play_default(this, "spawn", nil, store.tick_ts)
 	S:queue("MusicBossFight_kr4_035")
-	U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+	U.animation_start(this, "idleFight", nil, store.tick_ts, true, nil, true)
 	U.y_wait_unconditional(store, 0.5)
 	taunt(store, this, "INTRO_TAUNT_1")
 	taunt(store, this, "INTRO_TAUNT_2")
@@ -176,13 +176,13 @@ tt.main_script.update = function(this, store)
 			if #towers > 0 then
 				local t = table.random(towers)
 				ship(store, t.pos, true)
-				U.animation_start_default(this, "action", nil, store.tick_ts, true)
+				U.animation_start(this, "action", nil, store.tick_ts, true, nil, true)
 				U.y_wait_unconditional(store, 2.6)
 				if store.entities[t.id] then
 					TU.destroy_tower(store, t)
 				end
 				U.y_wait_unconditional(store, 2.4)
-				U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+				U.animation_start(this, "idleFight", nil, store.tick_ts, true, nil, true)
 			end
 		elseif store.tick_ts >= beam then
 			beam = store.tick_ts + 15
@@ -190,16 +190,17 @@ tt.main_script.update = function(this, store)
 			local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 1000, F_INSTAKILL, bans)
 			if soldiers then
 				for _, soldier in ipairs(table.random_order(soldiers)) do
-					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 140, F_INSTAKILL, bans)
+					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 70, F_INSTAKILL, bans)
 					if group and #group >= 2 then
-						ship(store, soldier.pos, false)
-						U.animation_start_default(this, "action", nil, store.tick_ts, true)
-						U.y_wait_unconditional(store, 5)
-						S:queue("shatra_abduction_death")
-						for i = 1, math.min(3, #group) do
-							U.queue_damage(store, E.assign_damage(DAMAGE_INSTAKILL, 1, this.id, group[i].id))
+						local saucer = ship(store, soldier.pos, false)
+						U.animation_start(this, "action", nil, store.tick_ts, true, nil, true)
+						U.y_wait_unconditional(store, 1.8)
+						local targets = U.find_soldiers_in_range(store.soldiers, saucer.pos, 0, 70, F_INSTAKILL, bans) or {}
+						for i = 1, math.min(3, #targets) do
+							U.queue_damage(store, E.assign_damage(DAMAGE_EAT, 0, this.id, targets[i].id))
 						end
-						U.animation_start_default(this, "idleFight", nil, store.tick_ts, true)
+						U.y_wait_unconditional(store, 3.2)
+						U.animation_start(this, "idleFight", nil, store.tick_ts, true, nil, true)
 						break
 					end
 				end
@@ -214,7 +215,7 @@ tt.main_script.update = function(this, store)
 	signal.emit("start-cinematic")
 	S:queue("shatra_death")
 	U.y_animation_play_default(this, "death", nil, store.tick_ts)
-	U.animation_start_default(this, "idleDeath", nil, store.tick_ts, true)
+	U.animation_start(this, "idleDeath", nil, store.tick_ts, true, nil, true)
 	U.y_wait_unconditional(store, 0.5)
 	taunt(store, this, "END_TAUNT_1", true)
 	local rescue = SU.insert_sprite(store, "fx_kr4_035_ab_run", this.pos)

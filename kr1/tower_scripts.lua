@@ -37420,9 +37420,9 @@ end
 scripts.mod_alchemist_ult_polymorph = {}
 
 function scripts.mod_alchemist_ult_polymorph.insert(this, store)
-	local target = store.entities[this.modifier.target_id]
+	local target = store.enemies[this.modifier.target_id]
 
-	if target and not target.health.dead then
+	if target and not target.health.dead and not target.pending_removal and not target._betray_data then
 		this.target_ref = target
 
 		for _, s in ipairs(target.render.sprites) do

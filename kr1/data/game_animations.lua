@@ -3025,14 +3025,14 @@ return {
 		from = 603,
 		to = 636
 	},
-	kr4_hh_malik_layerX_idle = {
+	kr4_hh_malik_layerX_sitIdle = {
 		layer_from = 1,
 		layer_to = 2,
 		layer_prefix = "kr4_hh_malik_layer%i",
 		from = 1,
 		to = 1
 	},
-	kr4_hh_malik_layerX_idleWalk = {
+	kr4_hh_malik_layerX_idle = {
 		layer_from = 1,
 		layer_to = 2,
 		layer_prefix = "kr4_hh_malik_layer%i",

@@ -209,7 +209,7 @@ local function seated_taunt(store, actor, key, count)
 	if seated_animation(store, actor, "sitTauntIn", interruptible) then
 		return
 	end
-	U.animation_start_default(actor, "sitTauntLoop", nil, store.tick_ts, true)
+	U.animation_start(actor, "sitTauntLoop", nil, store.tick_ts, true, nil, true)
 	if U.y_wait(store, 0.3, interruptible and fight_ready) then
 		return
 	end
@@ -217,7 +217,7 @@ local function seated_taunt(store, actor, key, count)
 		return
 	end
 	seated_animation(store, actor, "sitTauntEnd", interruptible)
-	U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
+	U.animation_start(actor, "sitIdle", nil, store.tick_ts, true, nil, true)
 end
 
 local function teleport(store, actor, entering)
@@ -225,7 +225,7 @@ local function teleport(store, actor, entering)
 	SU.insert_sprite(store, entering and "fx_kr4_hh_mirage_smoke_in" or "fx_kr4_hh_mirage_smoke_out", actor.pos)
 	U.y_animation_play_default(actor, entering and "goIn" or "goOut", true, store.tick_ts)
 	if entering then
-		U.animation_start_default(actor, "idle", true, store.tick_ts, true)
+		U.animation_start(actor, "idle", true, store.tick_ts, true, nil, true)
 	else
 		simulation:queue_remove_entity(actor)
 	end
@@ -259,7 +259,7 @@ tt.main_script.update = function(this, store)
 				delay = angry and 0.1 or 0.16
 			})
 			seated_animation(store, actor, angry and "sitAngry" or "sitLaugh", true)
-			U.animation_start_default(actor, "idle", nil, store.tick_ts, true)
+			U.animation_start(actor, "sitIdle", nil, store.tick_ts, true, nil, true)
 			gesture, taunt = store.tick_ts + math.random(7, 15), taunt + 5
 		end
 		if not fight_ready(store) then
@@ -283,7 +283,7 @@ tt.main_script.update = function(this, store)
 			delay = 2
 		})
 		U.y_animation_play_default(actor, "twisterInit", nil, store.tick_ts)
-		U.animation_start_default(actor, "twisterWalk", false, store.tick_ts, true)
+		U.animation_start(actor, "twisterWalk", false, store.tick_ts, true, nil, true)
 		local start, x, y = store.tick_ts, actor.pos.x, actor.pos.y
 		while store.tick_ts - start < 2 do
 			local t = (store.tick_ts - start) / 2
@@ -293,7 +293,7 @@ tt.main_script.update = function(this, store)
 		actor.pos:copy(pos)
 		U.y_animation_play_default(actor, "twisterOut", nil, store.tick_ts)
 		U.y_animation_play_default(actor, "tauntIn", nil, store.tick_ts)
-		U.animation_start_default(actor, "tauntLoop", nil, store.tick_ts, true)
+		U.animation_start(actor, "tauntLoop", nil, store.tick_ts, true, nil, true)
 		speak(store, actor, "ENEMY_ALRIC_BOSSFIGHT_INTRO_TAUNT_", 2, "red", 30, 40, "bottom-left")
 		U.y_animation_play_default(actor, "tauntOut", nil, store.tick_ts)
 	else
@@ -303,6 +303,10 @@ tt.main_script.update = function(this, store)
 	end
 	simulation:queue_remove_entity(actor)
 	local boss = SU.insert_sprite(store, "enemy_" .. this.boss, malik and actor.pos or pos, this.boss == "mirage_path")
+	if malik then
+		U.bans_add(boss.vis, F_ALL)
+		boss.health.ignore_damage = true
+	end
 	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = pi, 1, ni
 	boss.reinforcements = this.reinforcements
 	S:queue("MusicBossFight_kr4_" .. this.stage)

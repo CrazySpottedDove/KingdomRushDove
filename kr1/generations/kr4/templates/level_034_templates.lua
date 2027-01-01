@@ -17,6 +17,7 @@ tt = E:register_t("decal_kr4_034_mirage", "decal")
 tt.render.sprites[1].prefix = "kr4_hh_mirage"
 tt.render.sprites[1].name = "idle"
 tt.render.sprites[1].anchor.y = 0.15
+tt.render.sprites[2] = table.deepclone(E:get_template("enemy_mirage_path").render.sprites[2])
 
 for _, name in ipairs({"mirage_smoke_in", "mirage_smoke_out", "mirage_hit", "mirage_back_light", "mirage_decal", "mirage_skill_decal_sand", "mirage_skill_decal_smoke"}) do
 	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
@@ -24,6 +25,10 @@ for _, name in ipairs({"mirage_smoke_in", "mirage_smoke_out", "mirage_hit", "mir
 end
 
 E:get_template("fx_kr4_hh_mirage_decal").render.sprites[1].z = Z_DECALS
+for _, name in ipairs({"in", "out"}) do
+	local s = E:get_template("fx_kr4_hh_mirage_smoke_" .. name).render.sprites[1]
+	s.anchor.y, s.z, s.sort_y_offset = 0.15, Z_OBJECTS, -2
+end
 local light = E:get_template("fx_kr4_hh_mirage_back_light").render.sprites[1]
 light.anchor.y, light.z, light.sort_y_offset = 0.05, Z_OBJECTS, 2
 for i, name in ipairs({"smoke", "sand"}) do
@@ -62,6 +67,7 @@ end
 tt = E:register_t("decal_kr4_034_ambush", "decal_kr4_034_mirage")
 E:add_comps(tt, "main_script")
 tt.render.sprites[1].hidden = true
+tt.render.sprites[2].hidden = true
 tt.main_script.update = function(this, store)
 	U.y_wait_unconditional(store, this.delay)
 	local start = store.tick_ts
@@ -79,22 +85,22 @@ tt.main_script.update = function(this, store)
 		SU.insert_sprite(store, "controller_kr4_034_nomads", this.pos).schedule = this.schedule
 	end
 	U.y_animation_wait(this)
-	U.animation_start_default(this, "idle", true, store.tick_ts, true)
+	U.animation_start(this, "idle", true, store.tick_ts, true, nil, true)
 	U.y_wait_unconditional(store, math.random(3, 6))
 	local x, y, move = this.pos.x, this.pos.y, store.tick_ts
 	local dx, dy = math.random(2) == 1 and 40 or -40, math.random(-10, 10)
-	U.animation_start_default(this, "walk", dx < 0, store.tick_ts, true)
+	U.animation_start(this, "walk", dx < 0, store.tick_ts, true, nil, true)
 	while store.tick_ts - move < 1 do
 		local t = store.tick_ts - move
 		this.pos.x, this.pos.y = x + dx * t, y + dy * t
 		coroutine.yield()
 	end
-	U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+	U.animation_start(this, "idle", nil, store.tick_ts, true, nil, true)
 	while store.tick_ts - start < 10 do
 		coroutine.yield()
 	end
 	S:queue("mirage_special_teleport")
-	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
+	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos, nil, 0.23)
 	U.y_animation_play_default(this, "goOut", nil, store.tick_ts)
 	simulation:queue_remove_entity(this)
 end
