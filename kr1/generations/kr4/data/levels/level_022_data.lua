@@ -5,33 +5,80 @@ return {
 	level_terrain_style = TERRAIN_STYLE_KR4_ICE,
 	locked_hero = false,
 	max_upgrade_level = 6,
-	ice_waves = {
-		["18"] = 3,
-		["17"] = 6,
-		["27"] = 6,
-		["22"] = 10,
-		["24"] = 10,
-		["26"] = 12,
-		["20"] = 12,
-		["25"] = 14,
-		["21"] = 14,
-		["23"] = 15,
-		["16"] = 15,
-		["19"] = 15
-	},
-	challenge_ice_waves = {
-		["18"] = 1,
-		["17"] = 2,
-		["27"] = 3,
-		["22"] = 3,
-		["24"] = 4,
-		["26"] = 4,
-		["20"] = 5,
-		["25"] = 5,
-		["21"] = 5,
-		["23"] = 6,
-		["16"] = 6,
-		["19"] = 6
+	ice_blocks = {
+		["17"] = {
+			wave = 15,
+			heroic_wave = 6,
+			pi = 4,
+			ni = 75
+		},
+		["18"] = {
+			wave = 6,
+			heroic_wave = 2,
+			pi = 4,
+			ni = 75
+		},
+		["19"] = {
+			wave = 3,
+			heroic_wave = 1,
+			pi = 4,
+			ni = 50
+		},
+		["20"] = {
+			wave = 15,
+			heroic_wave = 6,
+			pi = 3,
+			ni = 125
+		},
+		["21"] = {
+			wave = 12,
+			heroic_wave = 5,
+			pi = 4,
+			ni = 130
+		},
+		["22"] = {
+			wave = 14,
+			heroic_wave = 5,
+			pi = 4,
+			ni = 135
+		},
+		["23"] = {
+			wave = 10,
+			heroic_wave = 3,
+			pi = 4,
+			ni = 115
+		},
+		["24"] = {
+			wave = 15,
+			heroic_wave = 6,
+			pi = 4,
+			ni = 125
+		},
+		["25"] = {
+			wave = 10,
+			heroic_wave = 4,
+			pi = 3,
+			ni = 75
+		},
+		["26"] = {
+			wave = 14,
+			heroic_wave = 5,
+			pi = 1,
+			ni = 75
+		},
+		["27"] = {
+			wave = 12,
+			heroic_wave = 4,
+			pi = 1,
+			ni = 60
+		},
+		["28"] = {
+			wave = 6,
+			heroic_wave = 3,
+			pi = 2,
+			ni = 90,
+			heroic_pi = 3
+		}
 	},
 	custom_start_pos = {
 		zoom = 1.3,

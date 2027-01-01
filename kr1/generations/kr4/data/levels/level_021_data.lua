@@ -5,29 +5,67 @@ return {
 	level_terrain_style = TERRAIN_STYLE_KR4_ICE,
 	locked_hero = false,
 	max_upgrade_level = 6,
-	ice_waves = {
-		["14"] = 6,
-		["15"] = 15,
-		["16"] = 14,
-		["17"] = 14,
-		["18"] = 6,
-		["19"] = 10,
-		["20"] = 15,
-		["21"] = 15,
-		["22"] = 10,
-		["23"] = 3
-	},
-	challenge_ice_waves = {
-		["14"] = 3,
-		["15"] = 5,
-		["16"] = 4,
-		["17"] = 5,
-		["18"] = 5,
-		["19"] = 4,
-		["20"] = 6,
-		["21"] = 6,
-		["22"] = 6,
-		["23"] = 3
+	ice_blocks = {
+		["15"] = {
+			wave = 6,
+			heroic_wave = 3,
+			pi = 2,
+			ni = 75
+		},
+		["16"] = {
+			wave = 15,
+			heroic_wave = 5,
+			pi = 2,
+			ni = 75
+		},
+		["17"] = {
+			wave = 14,
+			heroic_wave = 4,
+			pi = 4,
+			ni = 100
+		},
+		["18"] = {
+			wave = 14,
+			heroic_wave = 5,
+			pi = 3,
+			ni = 125
+		},
+		["19"] = {
+			wave = 6,
+			heroic_wave = 5,
+			pi = 3,
+			ni = 125
+		},
+		["20"] = {
+			wave = 10,
+			heroic_wave = 4,
+			pi = 2,
+			ni = 137
+		},
+		["21"] = {
+			wave = 15,
+			heroic_wave = 6,
+			pi = 4,
+			ni = 145
+		},
+		["22"] = {
+			wave = 15,
+			heroic_wave = 6,
+			pi = 4,
+			ni = 75
+		},
+		["23"] = {
+			wave = 10,
+			heroic_wave = 6,
+			pi = 4,
+			ni = 95
+		},
+		["24"] = {
+			wave = 3,
+			heroic_wave = 3,
+			pi = 4,
+			ni = 50
+		}
 	},
 	custom_start_pos = {
 		zoom = 1.3,
@@ -191,6 +229,23 @@ return {
 		},
 		{
 			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_CAMPAIGN,
+			pos = v(820, 294),
+			["tower.default_rally_pos"] = v(816, 231),
+			["ui.nav_mesh_id"] = "14",
+			["tower.holder_id"] = "14"
+		},
+		{
+			template = "tower_holder_kr4_ice",
+			editor_game_mode = GAME_MODE_HEROIC,
+			pos = v(820, 294),
+			["tower.default_rally_pos"] = v(816, 231),
+			["ui.nav_mesh_id"] = "14",
+			["tower.holder_id"] = "14"
+		},
+		{
+			template = "mercenary_troll_hut",
+			editor_game_mode = GAME_MODE_IRON,
 			pos = v(820, 294),
 			["tower.default_rally_pos"] = v(816, 231),
 			["ui.nav_mesh_id"] = "14",
@@ -258,6 +313,13 @@ return {
 			["tower.default_rally_pos"] = v(316, 96),
 			["ui.nav_mesh_id"] = "23",
 			["tower.holder_id"] = "23"
+		},
+		{
+			template = "tower_holder_kr4_ice",
+			pos = v(121, 347),
+			["tower.default_rally_pos"] = v(121, 366),
+			["ui.nav_mesh_id"] = "24",
+			["tower.holder_id"] = "24"
 		},
 		{
 			["editor.r"] = 1.6796085316121416,

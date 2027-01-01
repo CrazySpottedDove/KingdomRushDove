@@ -918,6 +918,23 @@ return {
 		from = 169,
 		to = 184
 	},
+	kr4_p_stage41_boss_macaque_idleLoop = {
+		prefix = "kr4_p_stage41_boss_macaque",
+		from = 43,
+		to = 46
+	},
+	kr4_p_stage41_boss_macaque_taunt = {
+		prefix = "kr4_p_stage41_boss_macaque",
+		from = 47,
+		to = 62
+	},
+	kr4_p_boss_macaque_ship_layerX_death_final = {
+		layer_from = 1,
+		layer_to = 9,
+		layer_prefix = "kr4_p_stage41_boss_macaque_ship_layer%i",
+		from = 33,
+		to = 72
+	},
 	kr4_p_boss_macaque_ship_layerX_death = {
 		layer_from = 1,
 		layer_to = 9,

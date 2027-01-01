@@ -23,6 +23,24 @@ for _, name in ipairs({"mirage_smoke_in", "mirage_smoke_out", "mirage_hit", "mir
 	tt.render.sprites[1].name = "kr4_hh_" .. name .. "_run"
 end
 
+E:get_template("fx_kr4_hh_mirage_decal").render.sprites[1].z = Z_DECALS
+local light = E:get_template("fx_kr4_hh_mirage_back_light").render.sprites[1]
+light.anchor.y, light.z, light.sort_y_offset = 0.05, Z_OBJECTS, 2
+for i, name in ipairs({"smoke", "sand"}) do
+	local s = E:get_template("fx_kr4_hh_mirage_skill_decal_" .. name).render.sprites[1]
+	s.anchor.y, s.z, s.sort_y_offset = 0.22, Z_OBJECTS, i == 1 and 2 or -2
+end
+
+tt = E:register_t("decal_kr4_034_duplicate", "decal_tween")
+tt.render.sprites[1].name = "kr4_hh_mirage_decal_units_duplicate"
+tt.render.sprites[1].animated = false
+tt.render.sprites[1].z = Z_DECALS
+tt.render.sprites[1].alpha = 0
+tt.tween.props[1].keys = {{0, 0}, {0.16, 255}, {0.84, 255}, {1, 0}}
+tt.tween.props[2] = E:clone_c("tween_prop")
+tt.tween.props[2].name = "scale"
+tt.tween.props[2].keys = {{0, V.v(0.8, 0.8)}, {0.15, V.v(1, 1)}, {0.85, V.v(1, 1)}, {1, V.v(0.8, 0.8)}}
+
 tt = E:register_t("decal_kr4_034_lamp", "decal_scripted")
 tt.render.sprites[1].name = "kr4_hh_djini_lamp_spawn_run"
 tt.render.sprites[1].loop = false

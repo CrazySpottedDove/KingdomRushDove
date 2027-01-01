@@ -34,7 +34,8 @@ for i = 1, 2 do
 	tt.render.sprites[i] = s
 end
 tt.main_script.update = function(this, store)
-	local node = P:nearest_nodes(this.pos.x, this.pos.y + 80, nil, nil, true)[1]
+	local rally = this.tower.default_rally_pos
+	local node = P:nearest_nodes(rally.x, rally.y, nil, nil, true)[1]
 	while true do
 		while not this.user_selection.in_progress or store.player_gold < this.tower_action.cost do
 			this.user_selection.in_progress = false
@@ -60,7 +61,9 @@ tt.main_script.update = function(this, store)
 			e.health.hp_max, e.health.hp = 180, 180
 			e.spawn_sound_delay = 0.1
 		end
-		S:queue("level_34_sarcophagus_close")
+		S:queue("level_34_sarcophagus_close", {
+			delay = 0.1
+		})
 		U.y_animation_play_default(this, "close", nil, store.tick_ts)
 		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
 		this.tower_action.active = false
@@ -74,14 +77,20 @@ for _, action in ipairs({"ab_run", "dr_run"}) do
 		local s = E:clone_c("sprite")
 		s.prefix, s.name = "kr4_hh_shatra_ship_layer" .. i, action
 		s.draw_order, s.z, s.loop = i, Z_OBJECTS_COVERS + 4, false
-		s.anchor = V.v(0.5, 0.18)
+		s.anchor = V.v(0.5, action == "ab_run" and 0.22 or 0.18)
+		s.sort_y_offset = -100
 		tt.render.sprites[i] = s
 	end
-	local shadow = E:clone_c("sprite")
-	shadow.name, shadow.animated, shadow.is_shadow = "kr4_hh_shatra_ship_shadow", false, true
-	shadow.offset = V.v(0, -100)
-	shadow.z = Z_DECALS
-	tt.render.sprites[5] = shadow
+	if action == "ab_run" then
+		local shadow = E:clone_c("sprite")
+		shadow.name, shadow.animated, shadow.is_shadow = "kr4_hh_shatra_ship_shadow", false, true
+		shadow.z, shadow.alpha = Z_DECALS, 0
+		tt.render.sprites[5] = shadow
+		E:add_comps(tt, "tween")
+		tt.tween.remove = false
+		tt.tween.props[1].sprite_id = 5
+		tt.tween.props[1].keys = {{0, 0}, {0.8, 255}, {4, 255}, {4.7, 0}}
+	end
 end
 
 local function taunt(store, actor, key, dying)
@@ -111,6 +120,19 @@ local function ship(store, pos, ray)
 end
 
 tt = E:register_t("decal_kr4_035_shatra", "decal_scripted")
+tt.ray_priority = {
+	["3"] = 1,
+	["7"] = 1,
+	["8"] = 1,
+	["12"] = 2,
+	["1"] = 2,
+	["9"] = 3,
+	["4"] = 3,
+	["6"] = 3,
+	["5"] = 4,
+	["11"] = 5,
+	["2"] = 5
+}
 for i = 1, 7 do
 	local s = E:clone_c("sprite")
 	s.prefix = "kr4_hh_shatra_layer" .. i
@@ -141,13 +163,17 @@ tt.main_script.update = function(this, store)
 	while not store.waves_finished or LU.has_alive_enemies(store) do
 		if store.tick_ts >= ray then
 			ray = store.tick_ts + 20
-			local towers = U.find_towers_in_range(store.towers, this.pos, {
-				min_range = 0,
-				max_range = 1000
-			}, function(e)
-				return e.tower.can_be_mod and not e.tower_holder
-			end)
-			if towers then
+			local towers, best = {}, math.huge
+			for _, tower in pairs(store.towers) do
+				local priority = this.ray_priority[tower.tower.holder_id]
+				if priority and priority <= best and tower.tower.can_be_mod and not tower.tower_holder and not tower.tower.blocked and not tower.pending_removal then
+					if priority < best then
+						towers, best = {}, priority
+					end
+					towers[#towers + 1] = tower
+				end
+			end
+			if #towers > 0 then
 				local t = table.random(towers)
 				ship(store, t.pos, true)
 				U.animation_start_default(this, "action", nil, store.tick_ts, true)
@@ -160,9 +186,11 @@ tt.main_script.update = function(this, store)
 			end
 		elseif store.tick_ts >= beam then
 			beam = store.tick_ts + 15
-			for _, soldier in pairs(store.soldiers) do
-				if not soldier.hero and not soldier.health.dead then
-					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 140, F_INSTAKILL, bit.bor(F_HERO, F_FLYING))
+			local bans = bit.bor(F_HERO, F_FLYING)
+			local soldiers = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 1000, F_INSTAKILL, bans)
+			if soldiers then
+				for _, soldier in ipairs(table.random_order(soldiers)) do
+					local group = U.find_soldiers_in_range(store.soldiers, soldier.pos, 0, 140, F_INSTAKILL, bans)
 					if group and #group >= 2 then
 						ship(store, soldier.pos, false)
 						U.animation_start_default(this, "action", nil, store.tick_ts, true)
@@ -189,10 +217,8 @@ tt.main_script.update = function(this, store)
 	U.animation_start_default(this, "idleDeath", nil, store.tick_ts, true)
 	U.y_wait_unconditional(store, 0.5)
 	taunt(store, this, "END_TAUNT_1", true)
-	local rescue = ship(store, this.pos, false)
-	for i = 1, 4 do
-		rescue.render.sprites[i].anchor.y = 0.22
-	end
+	local rescue = SU.insert_sprite(store, "fx_kr4_035_ab_run", this.pos)
+	rescue.render.sprites[5].hidden = true
 	U.y_wait_unconditional(store, 1.63)
 	S:queue("shatra_abduction_death")
 	U.y_animation_play_default(this, "actionDeath", nil, store.tick_ts)

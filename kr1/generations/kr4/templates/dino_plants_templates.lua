@@ -145,7 +145,7 @@ tt.main_script.update = function(this, store)
 						if store.entities[target.id] and not target.health.dead then
 							U.unblock_all(store, target)
 							SU.stun_inc(target)
-							U.sprites_hide(target)
+							U.sprites_hide(target, nil, nil, true)
 							target.health_bar.hidden = true
 							local to = P:node_pos(pi, target.nav_path.spi, ni)
 							U.y_animation_wait_default(this)
@@ -159,7 +159,7 @@ tt.main_script.update = function(this, store)
 							target.pos.x, target.pos.y = to.x, to.y
 							U.set_destination(target, P:next_entity_node(target, store.tick_length))
 							target.spit_ts = store.tick_ts
-							U.sprites_show(target)
+							U.sprites_show(target, nil, nil, true)
 							target.health_bar.hidden = false
 							SU.stun_dec(target)
 						end

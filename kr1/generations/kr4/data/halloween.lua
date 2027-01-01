@@ -8,24 +8,35 @@ local simulation = require("simulation")
 local halloween = {}
 
 function halloween:update(store)
-	local delay = math.random(15, 25)
-	local roots_ts = store.tick_ts + delay
+	local roots_ts = {}
+	for _, tower in pairs(store.towers) do
+		if tower.template_name == "holder_roots_lands_blocked" then
+			roots_ts[tower.tower.holder_id] = 0
+		end
+	end
 	local aura_ts = 0
 	while not store.waves_finished or LU.has_alive_enemies(store) or self.awaiting_boss do
 		local ts = store.tick_ts
-		if store.wave_group_number == 0 then
-			roots_ts = ts + delay
-		elseif ts >= roots_ts then
-			local towers = table.filter(store.towers, function(_, tower)
-				return tower.tower.can_be_mod and not tower.tower_holder and not tower.rooted
-			end)
-			if #towers > 0 then
-				local tower = table.random(towers)
-				tower.rooted = true
-				local roots = SU.insert_sprite(store, "decal_kr4_roots", tower.pos)
-				roots.target = tower
+		if ts >= aura_ts and store.wave_group_number > 0 then
+			for _, tower in pairs(store.towers) do
+				local id = tower.tower.holder_id
+				local due = roots_ts[id]
+				if due and not tower.pending_removal and not tower.rooted and (tower.tower.type == "holder" or tower.tower.can_be_mod) then
+					if due == 0 then
+						roots_ts[id] = ts + math.random(15, 25)
+					elseif ts >= due then
+						roots_ts[id] = 0
+						if tower.tower_holder then
+							LU.insert_tower(store, "holder_roots_lands_blocked", "kr4_wasteland", tower.pos, tower.tower.default_rally_pos, 0, id)
+							simulation:queue_remove_entity(tower)
+						else
+							tower.rooted = true
+							local roots = SU.insert_sprite(store, "decal_kr4_roots", tower.pos)
+							roots.target = tower
+						end
+					end
+				end
 			end
-			roots_ts = ts + math.random(15, 25)
 		end
 		for _, enemy in pairs(store.enemies) do
 			if enemy.health.dead then
@@ -68,7 +79,7 @@ function halloween:update(store)
 				if not enemy.tunnel_exit then
 					enemy.tunnel_exit = ts + 0.5
 					SU.stun_inc(enemy)
-					U.sprites_hide(enemy)
+					U.sprites_hide(enemy, nil, nil, true)
 					enemy.health_bar.hidden = true
 				elseif ts >= enemy.tunnel_exit then
 					enemy.tunnel_exit = nil
@@ -77,7 +88,7 @@ function halloween:update(store)
 					enemy.pos.x, enemy.pos.y = pos.x, pos.y
 					U.set_destination(enemy, P:next_entity_node(enemy, store.tick_length))
 					SU.stun_dec(enemy)
-					U.sprites_show(enemy)
+					U.sprites_show(enemy, nil, nil, true)
 					enemy.health_bar.hidden = false
 				end
 			end

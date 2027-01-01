@@ -29,26 +29,36 @@ tt.ui.can_select = false
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].z = Z_OBJECTS_COVERS
 tt.main_script.update = function(this, store)
-	for _, step in ipairs(this.steps) do
-		local ts = store.tick_ts + math.random(5, 10)
-		while not this.ui.clicked do
-			if this.random_run and store.tick_ts >= ts then
-				U.y_animation_play_default(this, "run", nil, store.tick_ts)
-				ts = store.tick_ts + math.random(5, 10)
+	local idle = this.render.sprites[1].name
+	repeat
+		for _, step in ipairs(this.steps) do
+			local ts = store.tick_ts + math.random(5, 10)
+			while not this.ui.clicked do
+				if this.random_run and store.tick_ts >= ts then
+					U.y_animation_play_default(this, "run", nil, store.tick_ts)
+					ts = store.tick_ts + math.random(5, 10)
+				end
+				coroutine.yield()
 			end
-			coroutine.yield()
+			this.ui.clicked = false
+			this.ui.can_click = not this.repeatable
+			if step[2] then
+				S:queue(step[2], {
+					delay = step.delay or 0
+				})
+			end
+			if step[3] then
+				S:queue(step[3], {
+					delay = step.second_delay or 1
+				})
+			end
+			U.y_animation_play_default(this, step[1], nil, store.tick_ts)
+			this.ui.can_click = true
 		end
-		this.ui.clicked = false
-		if step[2] then
-			S:queue(step[2])
+		if this.repeatable then
+			U.animation_start_default(this, idle, nil, store.tick_ts, true)
 		end
-		if step[3] then
-			S:queue(step[3], {
-				delay = 1
-			})
-		end
-		U.y_animation_play_default(this, step[1], nil, store.tick_ts)
-	end
+	until not this.repeatable
 	this.ui.can_click = false
 end
 

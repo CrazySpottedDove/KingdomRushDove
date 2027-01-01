@@ -21,9 +21,7 @@ tt.tween.props[1].keys = {{0, 255}, {0.25, 0}}
 tt = E:register_t("tower_holder_kr4_winter", "tower_holder_blocked_kr4_ice")
 E:add_comps(tt, "main_script", "user_selection")
 tt.tower.type = "kr4_winter_golem"
-tt.tower_action = {
-	cost = 200
-}
+tt.tower_action = {}
 tt.tower.can_hover = true
 tt.tower.menu_offset = V.v(0, 18)
 tt.render.sprites[1].animated = true
@@ -84,9 +82,8 @@ tt.main_script.update = function(this, store)
 	if not this.tower_action.active then
 		local golem = E:create_entity("enemy_snow_golem")
 		golem.pos = V.v(this.pos.x, this.pos.y + sprite.offset.y)
-		local node = P:nearest_nodes(golem.pos.x, golem.pos.y, nil, nil, true)[1]
 		local path = golem.nav_path
-		path.pi, path.spi, path.ni = node[1], node[2], node[3]
+		path.pi, path.spi, path.ni = this.pi, 1, this.ni
 		golem.motion.forced_waypoint = P:node_pos(path.pi, path.spi, path.ni)
 		simulation:queue_insert_entity(golem)
 		simulation:queue_remove_entity(this)

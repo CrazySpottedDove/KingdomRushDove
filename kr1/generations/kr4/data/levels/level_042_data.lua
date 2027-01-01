@@ -11,6 +11,7 @@ return {
 		"kr4_pirates_undead",
 		"kr4_pirates_black_corsair",
 		"kr4_pirates_macaque",
+		"kr4_pirates_macaque_final",
 		"kr4_pirates_deep_king_final",
 		"kr4_pirates_ghost_ship",
 		"kr4_pirates_blackthorne",
@@ -429,6 +430,7 @@ return {
 		{6, 7, nil, nil},
 		{2, 11, 8, 1}
 	},
+	open_paths = {{3, 4, 5}, {7}},
 	grid_open_ranges = {{
 		{1, 22, 16},
 		{1, 29, 17},
