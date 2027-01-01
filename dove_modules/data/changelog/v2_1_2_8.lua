@@ -79,5 +79,10 @@ return {
 		date = "2027-01-01",
 		author = "CrazySpottedDove",
 		message = "perf: 优化四代图集打包体积"
+	},
+	{
+		date = "2027-01-01",
+		author = "CrazySpottedDove",
+		message = "fix: 增强对.bin文件预读失败的防护"
 	}
 }

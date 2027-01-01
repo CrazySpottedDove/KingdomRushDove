@@ -38,7 +38,10 @@ love = {
 		end
 	},
 	filesystem = {
-		getInfo = function()
+		getInfo = function(path)
+			if path:match("%.astc$") then
+				return nil
+			end
 			return {
 				type = "file"
 			}
@@ -84,4 +87,60 @@ for i = 1, 10 do
 	assert(not db.db_images.page and not db.image_uses[page])
 	assert(db:get_frame_stats().used == 0 and db:get_frame_stats().next_id == 3)
 end
+local bytes = require("lib.klove.atlas_binary").pack({
+	info_portraits_0000 = frame
+}, IS_ANDROID)
+local path = IS_ANDROID and "atlas/gui_portraits.abin" or "atlas/gui_portraits.bin"
+local reads = 0
+local prefetched
+function love.filesystem.read(file)
+	assert(file == path)
+	reads = reads + 1
+	if reads == 1 then
+		return bytes
+	end
+	return nil, "disk error"
+end
+
+local batch = {}
+function batch:start()
+end
+function batch:addFile(index, file)
+	assert(file == path)
+	self.index = tostring(index)
+end
+function batch:addImage(key)
+	self.key = key
+end
+function batch:poll(receive)
+	if self.index then
+		receive(self.index, prefetched, not prefetched and "worker error" or nil)
+	else
+		receive(self.key, image)
+	end
+	return true, 1
+end
+function image:release()
+end
+love.loader = {
+	newBatch = function()
+		return setmetatable({}, {
+			__index = batch
+		})
+	end
+}
+
+for i = 1, 2 do
+	db:queue_load_atlas(1, "atlas", "gui_portraits")
+	assert(db:queue_load_done() and reads == 1)
+	assert(db:s("info_portraits_0000").quad and db:i("page") == image)
+	db:unload_atlas("gui_portraits", 1)
+	prefetched = bytes
+end
+
+prefetched = nil
+db:queue_load_atlas(1, "atlas", "gui_portraits")
+local ok, err = pcall(db.queue_load_done, db)
+assert(not ok and err:find(path, 1, true) and err:find("disk error", 1, true))
+assert(not db.db_atlas.info_portraits_0000 and #db.load_queue == 1)
 print("image_db OK")
