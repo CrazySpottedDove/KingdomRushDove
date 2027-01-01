@@ -32,6 +32,10 @@ for _, prefix in ipairs({"", "stage41_"}) do
 	end
 end
 
+tt = E:register_t("controller_ghost_power_block", "decal_scripted")
+tt.render = nil
+tt.main_script.update = scripts.boss_pirate.power_block
+
 tt = E:register_t("controller_ghost_barrage", "decal_scripted")
 tt.main_script.update = scripts.boss_pirate.barrage
 tt.render = nil

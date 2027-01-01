@@ -72,14 +72,14 @@ tt.render.sprites[1].name = "start"
 tt.main_script.update = function(this, store)
 	local tower = this.target
 	SU.tower_block_inc(tower)
-	U.sprites_hide(tower)
+	U.sprites_hide(tower, nil, nil, true)
 	U.y_animation_play_default(this, "start", nil, store.tick_ts)
 	U.animation_start_default(this, "loop", nil, store.tick_ts, true)
 	U.y_wait(store, 10, function()
 		return not store.entities[tower.id]
 	end)
 	U.y_animation_play_default(this, "end", nil, store.tick_ts)
-	U.sprites_show(tower)
+	U.sprites_show(tower, nil, nil, true)
 	SU.tower_block_dec(tower)
 	simulation:queue_remove_entity(this)
 end
@@ -95,7 +95,7 @@ tt.main_script.update = function(this, store)
 	end
 	SU.stun_inc(e)
 	U.unblock_target(store, e)
-	U.sprites_hide(e)
+	U.sprites_hide(e, nil, nil, true)
 	e.health_bar.hidden = true
 	SU.insert_sprite(store, "fx_kr4_hh_djini_polymorph_unit_effect", e.pos)
 	local start = store.tick_ts
@@ -105,7 +105,7 @@ tt.main_script.update = function(this, store)
 	SU.stun_dec(e)
 	e.polymorphed = nil
 	if not e.health.dead then
-		U.sprites_show(e)
+		U.sprites_show(e, nil, nil, true)
 		e.health_bar.hidden = false
 		SU.insert_sprite(store, "fx_kr4_hh_djini_polymorph_unit_effect", e.pos)
 	end
@@ -115,40 +115,52 @@ end
 tt = E:register_t("decal_kr4_hh_archer", "decal_scripted")
 tt.render.sprites[1].prefix = "kr4_hh_hammerhold_archer_tower"
 tt.render.sprites[1].name = "idle"
+tt.render.sprites[1].anchor.y = 0.156
+tt.render.sprites[1].offset.y = -9
 tt.render.sprites[2] = E:clone_c("sprite")
 tt.render.sprites[2].prefix = "kr4_hh_hammerhold_archer_tower_shooter"
 tt.render.sprites[2].name = "idle"
+tt.render.sprites[2].anchor.y = 0.325
+tt.render.sprites[2].offset.y = 27
 tt.render.sprites[2].draw_order = 2
 tt.main_script.update = function(this, store)
 	local roof = this.roof
+	local origin = this.pos + this.render.sprites[2].offset
 	local start = store.tick_ts
 	local range = roof and math.random(175, 225) or 290
 	if roof then
 		S:queue("roof_archer_spawn")
 		U.y_animation_play_default(this, "spawn", nil, start)
+		U.animation_start_default(this, "idleRight", nil, store.tick_ts, true)
 	end
 	while not store.waves_finished and (not roof or store.tick_ts - start < 10) do
-		local target = U.find_nearest_soldier(store.soldiers, this.pos, roof and 25 or 0, range, F_RANGED, 0)
+		local target = U.find_nearest_soldier(store.soldiers, origin, roof and 25 or 0, range, F_RANGED, 0)
 		if target and store.wave_group_number > 0 then
-			local flip = target.pos.x < this.pos.x
-			local shot = target.pos.y > this.pos.y and "shootUp" or "shootDown"
+			local flip = target.pos.x < origin.x
+			local up = target.pos.y > origin.y
+			local shot = up and "shootUp" or "shootDown"
 			if roof then
 				U.animation_start_default(this, shot .. (flip and "Left" or "Right"), false, store.tick_ts, false)
 			else
 				U.animation_start(this, shot, flip, store.tick_ts, false, 2)
 			end
 			U.y_wait_unconditional(store, roof and 0.43 or 0.4)
-			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", V.v(this.pos.x, this.pos.y + (roof and 5 or 42)))
+			local offset = roof and V.v(0, 5) or V.v(flip and -4 or 4, up and 7 or 9)
+			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin + offset)
 			if roof then
 				b.bullet.damage_min, b.bullet.damage_max = 10, 20
 			else
 				b.bullet.damage_min, b.bullet.damage_max = 14, 18
 				b.render.sprites[1].name = "kr4_hh_hammerhold_archer_arrow_travel"
 			end
-			b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
+			b.bullet.from, b.bullet.to = V.vclone(b.pos), target.pos + target.unit.hit_offset
 			b.bullet.source_id, b.bullet.target_id = this.id, target.id
 			U.y_wait_unconditional(store, roof and 0.47 + math.random() * 0.4 or 0.3)
-			U.animation_start_default(this, roof and "idleRight" or "idle", nil, store.tick_ts, true)
+			if roof then
+				U.animation_start_default(this, "idleRight", nil, store.tick_ts, true)
+			else
+				U.animation_start(this, up and "idleUp" or "idle", flip, store.tick_ts, true, 2)
+			end
 		else
 			U.y_wait_unconditional(store, 0.2)
 		end
@@ -268,7 +280,7 @@ tt.main_script.update = function(this, store)
 		speak(store, actor, "ENEMY_MIRAGE_BOSSFIGHT_INTRO_TAUNT_", 2, red, -30, 40, "bottom-right")
 	end
 	simulation:queue_remove_entity(actor)
-	local boss = SU.insert_sprite(store, "enemy_" .. this.boss, pos, this.boss == "mirage_path")
+	local boss = SU.insert_sprite(store, "enemy_" .. this.boss, malik and actor.pos or pos, this.boss == "mirage_path")
 	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = pi, 1, ni
 	boss.reinforcements = this.reinforcements
 	S:queue("MusicBossFight_kr4_" .. this.stage)

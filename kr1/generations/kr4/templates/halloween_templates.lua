@@ -8,21 +8,29 @@ local simulation = require("simulation")
 local v = V.v
 
 local tt = E:register_t("holder_roots_lands_blocked", "tower_holder_blocked")
+E:add_comps(tt, "main_script")
 U.set_terrain_style(tt, TERRAIN_STYLE_KR4_WASTELAND)
 tt.tower.type = "kr4_roots_holder"
+tt.tower.can_hover = false
 tt.tower_holder.unblock_price = 20
-tt.render.sprites[1].name = "build_terrain_0037"
 for i, side in ipairs({"back", "front"}) do
 	local s = E:clone_c("sprite")
 	s.prefix = "roots_holder_" .. side
 	s.name = "idle"
 	s.offset = v(0, 6)
 	s.z = Z_OBJECTS
-	tt.render.sprites[i + 1] = s
+	s.draw_order = i
+	tt.render.sprites[i] = s
+end
+tt.main_script.update = function(this, store)
+	if store.wave_group_number > 0 then
+		U.y_animation_play_default(this, "in", nil, store.tick_ts)
+		U.animation_start_default(this, "idle", nil, store.tick_ts, true)
+	end
 end
 
 tt = E:register_t("decal_kr4_roots", "tower_holder_blocked")
-E:add_comps(tt, "main_script", "user_selection")
+E:add_comps(tt, "main_script", "user_selection", "tween")
 tt.tower.type = "kr4_roots"
 tt.tower.can_hover = false
 tt.tower_action = {
@@ -30,6 +38,8 @@ tt.tower_action = {
 }
 tt.ui.z = 1
 tt.sound_events.remove = nil
+tt.tween.remove = false
+tt.tween.run_once = true
 for i, prefix in ipairs({"roots_tower_back", "roots_tower_front", "roots_fog_tower", "roots_cloud_tower"}) do
 	local s = E:clone_c("sprite")
 	s.prefix = prefix
@@ -37,6 +47,12 @@ for i, prefix in ipairs({"roots_tower_back", "roots_tower_front", "roots_fog_tow
 	s.anchor.y = i == 4 and 0.05 or 0.4
 	s.z = i == 1 and Z_OBJECTS - 1 or Z_OBJECTS + 1
 	s.ignore_start = i > 2
+	if i > 2 then
+		local p = E:clone_c("tween_prop")
+		p.sprite_id = i
+		p.keys = {{0, 0}, {0.8, 255}}
+		tt.tween.props[i - 2] = p
+	end
 	tt.render.sprites[i] = s
 end
 tt.main_script.update = function(this, store)
@@ -59,8 +75,11 @@ tt.main_script.update = function(this, store)
 	end
 	tower.rooted = false
 	this.ui.can_click = false
-	this.render.sprites[3].hidden = true
-	this.render.sprites[4].hidden = true
+	this.tween.ts = store.tick_ts
+	this.tween.disabled = false
+	for _, p in ipairs(this.tween.props) do
+		p.keys = {{0, 255}, {0.7, 0}}
+	end
 	U.y_animation_play_default(this, "out", nil, store.tick_ts)
 	simulation:queue_remove_entity(this)
 end

@@ -44,7 +44,19 @@ tt.render.sprites[1].z = Z_OBJECTS_COVERS + 1
 tt = E:register_t("fx_kr4_hh_malik_attack_decal", "fx")
 tt.render.sprites[1].name = "kr4_hh_malik_attack_decal_run"
 tt.render.sprites[1].z = Z_DECALS
-for _, name in ipairs({"malik_jump_decal", "malik_attack_ray_modifier", "malik_towerdestroction_ray", "malik_tower_explotion"}) do
-	tt = E:register_t("fx_kr4_hh_" .. name, "fx")
-	tt.render.sprites[1].name = "kr4_hh_" .. name .. (name == "malik_tower_explotion" and "_start" or "_run")
-end
+
+tt = E:register_t("fx_kr4_hh_malik_jump_decal", "fx")
+tt.render.sprites[1].name = "kr4_hh_malik_jump_decal_run"
+tt.render.sprites[1].anchor.y = 0.32
+tt.render.sprites[1].sort_y_offset = 2
+tt.render.sprites[1].z = Z_OBJECTS
+
+tt = E:register_t("fx_kr4_hh_malik_towerdestroction_ray", "fx")
+tt.render.sprites[1].name = "kr4_hh_malik_towerdestroction_ray_run"
+tt.render.sprites[1].anchor.y = 0.04
+tt.render.sprites[1].sort_y_offset = -20
+
+tt = E:register_t("fx_kr4_hh_malik_tower_explotion", "fx")
+tt.render.sprites[1].name = "kr4_hh_malik_tower_explotion_start"
+tt.render.sprites[1].anchor.y = 0.28
+tt.render.sprites[1].sort_y_offset = 10

@@ -5904,6 +5904,27 @@ tt.melee.attacks[2].cooldown = 0.5
 tt.melee.attacks[2].hit_time = 0.4
 
 tt = RT("enemy_malik", "boss")
+tt.jumps = {{
+	at = 0,
+	pi = 4,
+	ni = 45
+}, {
+	at = 68,
+	pi = 1,
+	ni = 68
+}, {
+	at = 78,
+	pi = 4,
+	ni = 84
+}, {
+	at = 91,
+	pi = 7,
+	ni = 95
+}, {
+	at = 103,
+	pi = 4,
+	ni = 108
+}}
 tt.health.dead_lifetime = 12
 tt.enemy.gold = 35
 tt.enemy.lives_cost = 20
@@ -6281,6 +6302,9 @@ tt.pirate.boss_death = {
 tt.health.on_damage = scripts.enemy_ghost_ship.on_damage
 
 tt = RT("enemy_black_corsair_last_stage", "enemy_black_corsair")
+tt.info.i18n_key = "ENEMY_BLACK_CORSAIR"
+tt.health.dead_lifetime = 3
+tt.health_bar.offset = v(0, 50)
 tt.health.hp_max = 6800
 tt.enemy.gold = 0
 tt.vis.flags = bor(F_ENEMY, F_BOSS)
@@ -6301,6 +6325,15 @@ tt.melee.attacks[1].damage_max = 120
 tt.melee.attacks[1].damage_type = DAMAGE_TRUE
 
 tt = RT("enemy_boss_macaque_last_stage", "enemy_macaque")
+tt.info.i18n_key = "ENEMY_MACAQUE"
+tt.health.dead_lifetime = 3
+tt.health_bar.offset = v(0, 115)
+tt.unit.death_animation = "death_final"
+tt.pirate.stomp.mod = "mod_stage41_macaque_stomp"
+for _, sid in ipairs(tt.pirate.captain_sprites) do
+	tt.render.sprites[sid].anchor.y = 0.5
+	tt.render.sprites[sid].offset.y = 45
+end
 tt.enemy.gold = 0
 tt.health.hp_max = 5500
 tt.motion.max_speed = 6
@@ -6322,6 +6355,11 @@ tt.pirate.fruit.cooldown = 12
 tt.pirate.tower_block = nil
 
 tt = RT("enemy_deep_king_throne_last_stage", "enemy_deep_king_throne")
+tt.info.i18n_key = "ENEMY_DEEP_KING_THRONE"
+tt.health.dead_lifetime = 3.15
+tt.health_bar.offset = v(0, 90)
+tt.melee.attacks[1].mod = "mod_stage41_shark_lifesteal"
+tt.pirate.spawn_sharks.delay = 0.1
 tt.enemy.gold = 0
 tt.health.hp_max = 5225
 tt.sound_events.death = "malik_death_body_fall"
@@ -6334,6 +6372,9 @@ tt.render.sprites[4].name = "kr4_p_stage41_boss_deep_king_unit_shadow"
 tt.pirate.death_cage = {
 	template = "blackthorne_prisoner_box_big",
 	prisoner = "deep_king_death",
+	death_scale = 1.2,
+	no_fade = true,
+	deck_scale = 1.5,
 	pos = v(715, 599),
 	flip_x = true,
 	delay = 1
@@ -6350,14 +6391,46 @@ tt.pirate.spawn_sound = nil
 tt.melee.attacks[1].cooldown = 1.5
 
 tt = RT("enemy_flying_ghost_ship_last_stage", "enemy_flying_ghost_ship")
+tt.info.i18n_key = "ENEMY_FLYING_GHOST_SHIP"
+tt.health.dead_lifetime = 1.7
+tt.health_bar.offset = v(0, 200)
 tt.health.hp_max = 8525
+tt.enemy.gold = 0
 tt.motion.max_speed = 8
 tt.vis.flags = bor(F_ENEMY, F_FLYING, F_BOSS)
 tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
 tt.pirate.fog_shield = nil
+tt.pirate.ghost_barrage.damage_max = 21
+tt.pirate.ghost_barrage.pop = {"pop_kboom"}
+tt.pirate.levitate = true
+AC(tt, "tween")
+tt.tween.remove = false
+for i = 1, 11 do
+	tt.render.sprites[i].anchor.y = 0.5
+	local lift = CC("tween_prop")
+	lift.name = "offset"
+	lift.keys = {{0, v(0, 86)}, {2, v(0, 94)}, {4, v(0, 86)}}
+	lift.sprite_id = i
+	lift.interp = "sine"
+	lift.loop = true
+	tt.tween.props[i * 2 - 1] = lift
+	local roll = CC("tween_prop")
+	roll.name = "r"
+	roll.keys = {{0, math.rad(-2)}, {1, math.rad(2)}, {2, math.rad(-2)}}
+	roll.sprite_id = i
+	roll.interp = "sine"
+	roll.loop = true
+	tt.tween.props[i * 2] = roll
+end
+local shadow = CC("tween_prop")
+shadow.name = "scale"
+shadow.sprite_id = #tt.render.sprites - 1
+shadow.keys = {{0, v(1, 1)}, {2, v(0.9, 0.9)}, {4, v(1, 1)}}
+shadow.interp = "sine"
+shadow.loop = true
+table.insert(tt.tween.props, shadow)
 tt.pirate.spawn_animation = nil
-tt.pirate.boss_death.loop_animation = nil
-tt.pirate.boss_death.taunt_animation = nil
+tt.pirate.boss_death = nil
 tt.pirate.death_cage = {
 	template = "blackthorne_prisoner_box_small",
 	prisoner = "flying_ghost_ship_death",
@@ -6367,6 +6440,10 @@ tt.pirate.death_cage = {
 }
 
 tt = RT("enemy_blackthorne", "boss")
+tt.sound_events.death = "malik_death_body_fall"
+tt.sound_events.death_args = {
+	delay = 0.833
+}
 tt.health.hp_max = 15000
 tt.motion.max_speed = 5
 tt.info.portrait = "kr4_info_portraits_enemies_0137"
@@ -6397,6 +6474,9 @@ tt.melee.attacks[1].damage_min = 75
 tt.melee.attacks[1].damage_max = 115
 tt.melee.attacks[1].hit_time = 0.266
 tt.melee.attacks[1].sound = "group_pirates_blackthorne_melee"
+tt.melee.attacks[1].sound_args = {
+	delay = 0.266
+}
 tt.pirate.cluster_bomb = {
 	cooldown = 5,
 	min_range = 50,
@@ -6428,8 +6508,7 @@ tt.pirate.steal_gold = {
 	out_animation = "tiefOut",
 	cast_time = 0.3,
 	loop_time = 5,
-	delay_other_skills = 7,
-	parrot_pos = v(262, 30)
+	delay_other_skills = 7
 }
 tt.pirate.kraken = {
 	cooldown = 30,

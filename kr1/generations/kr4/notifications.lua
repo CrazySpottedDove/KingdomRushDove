@@ -1,6 +1,6 @@
 return {
 	enemy_winter_queen = {
-		icon = "kr4_info_portraits_enemies_0074",
+		icon = "kr4_alert_creep_notxt_0103",
 		layout = N_ENEMY
 	},
 	enemy_winter_lord = {
@@ -12,7 +12,7 @@ return {
 		layout = N_ENEMY
 	},
 	enemy_frozen_soul = {
-		icon = "kr4_info_portraits_enemies_0070",
+		icon = "kr4_alert_creep_notxt_0104",
 		layout = N_ENEMY
 	},
 	enemy_frozen_heart = {
@@ -20,7 +20,7 @@ return {
 		layout = N_ENEMY
 	},
 	enemy_snow_golem = {
-		icon = "kr4_info_portraits_enemies_0072",
+		icon = "kr4_alert_creep_notxt_0105",
 		layout = N_ENEMY
 	},
 	enemy_chaser = {
@@ -324,227 +324,227 @@ return {
 		layout = N_ENEMY
 	},
 	enemy_dragon_king = {
-		icon = "kr4_info_portraits_enemies_0087",
+		icon = "kr4_alert_creep_notxt_0106",
 		layout = N_ENEMY
 	},
 	enemy_kr4_ghost = {
-		icon = "kr4_info_portraits_enemies_0080",
+		icon = "kr4_alert_creep_notxt_0061",
 		layout = N_ENEMY
 	},
 	enemy_haunted_skeleton = {
-		icon = "kr4_info_portraits_enemies_0081",
+		icon = "kr4_alert_creep_notxt_0060",
 		layout = N_ENEMY
 	},
 	enemy_werewolf_db = {
-		icon = "kr4_info_portraits_enemies_0084",
+		icon = "kr4_alert_creep_notxt_0065",
 		layout = N_ENEMY
 	},
 	enemy_bone_carrier = {
-		icon = "kr4_info_portraits_enemies_0079",
+		icon = "kr4_alert_creep_notxt_0062",
 		layout = N_ENEMY
 	},
 	enemy_corrosive_soul = {
-		icon = "kr4_info_portraits_enemies_0078",
+		icon = "kr4_alert_creep_notxt_0063",
 		layout = N_ENEMY
 	},
 	enemy_kr4_screecher_bat = {
-		icon = "kr4_info_portraits_enemies_0083",
+		icon = "kr4_alert_creep_notxt_0064",
 		layout = N_ENEMY
 	},
 	enemy_lich = {
-		icon = "kr4_info_portraits_enemies_0082",
+		icon = "kr4_alert_creep_notxt_0059",
 		layout = N_ENEMY
 	},
 	enemy_lord_of_afterlife = {
-		icon = "kr4_info_portraits_enemies_0086",
+		icon = "kr4_alert_creep_notxt_0107",
 		layout = N_ENEMY
 	},
 	enemy_charly = {
-		icon = "kr4_info_portraits_enemies_0092",
+		icon = "kr4_alert_creep_notxt_0069",
 		layout = N_ENEMY
 	},
 	enemy_velociraptor = {
-		icon = "kr4_info_portraits_enemies_0088",
+		icon = "kr4_alert_creep_notxt_0067",
 		layout = N_ENEMY
 	},
 	enemy_pterodactyl = {
-		icon = "kr4_info_portraits_enemies_0090",
+		icon = "kr4_alert_creep_notxt_0068",
 		layout = N_ENEMY
 	},
 	enemy_prehistoric_dwarf = {
-		icon = "kr4_info_portraits_enemies_0089",
+		icon = "kr4_alert_creep_notxt_0066",
 		layout = N_ENEMY
 	},
 	enemy_boss_great_t = {
-		icon = "kr4_info_portraits_enemies_0091",
+		icon = "kr4_alert_creep_notxt_0108",
 		layout = N_ENEMY
 	},
 	enemy_legionnaire = {
-		icon = "kr4_info_portraits_enemies_0093",
+		icon = "kr4_alert_creep_notxt_0070",
 		layout = N_ENEMY
 	},
 	enemy_legion_archer = {
-		icon = "kr4_info_portraits_enemies_0094",
+		icon = "kr4_alert_creep_notxt_0071",
 		layout = N_ENEMY
 	},
 	enemy_camel_rider = {
-		icon = "kr4_info_portraits_enemies_0095",
+		icon = "kr4_alert_creep_notxt_0072",
 		layout = N_ENEMY
 	},
 	enemy_legion_nomad = {
-		icon = "kr4_info_portraits_enemies_0097",
+		icon = "kr4_alert_creep_notxt_0074",
 		layout = N_ENEMY
 	},
 	enemy_djini = {
-		icon = "kr4_info_portraits_enemies_0096",
+		icon = "kr4_alert_creep_notxt_0073",
 		layout = N_ENEMY
 	},
 	enemy_magic_carpet = {
-		icon = "kr4_info_portraits_enemies_0099",
+		icon = "kr4_alert_creep_notxt_0076",
 		layout = N_ENEMY
 	},
 	enemy_falconeer = {
-		icon = "kr4_info_portraits_enemies_0098",
+		icon = "kr4_alert_creep_notxt_0075",
 		layout = N_ENEMY
 	},
 	enemy_desert_eagle = {
-		icon = "kr4_info_portraits_enemies_0110",
+		icon = "kr4_alert_creep_notxt_0109",
 		layout = N_ENEMY
 	},
 	enemy_sand_mysthic = {
-		icon = "kr4_info_portraits_enemies_0100",
+		icon = "kr4_alert_creep_notxt_0077",
 		layout = N_ENEMY
 	},
 	enemy_assassin = {
-		icon = "kr4_info_portraits_enemies_0103",
+		icon = "kr4_alert_creep_notxt_0080",
 		layout = N_ENEMY
 	},
 	enemy_war_elephant = {
-		icon = "kr4_info_portraits_enemies_0102",
+		icon = "kr4_alert_creep_notxt_0079",
 		layout = N_ENEMY
 	},
 	enemy_elephant_lancer = {
-		icon = "kr4_info_portraits_enemies_0101",
+		icon = "kr4_alert_creep_notxt_0078",
 		layout = N_ENEMY
 	},
 	enemy_mirage_path = {
-		icon = "kr4_info_portraits_enemies_0107",
+		icon = "kr4_alert_creep_notxt_0110",
 		layout = N_ENEMY
 	},
 	enemy_shatra = {
-		icon = "kr2_info_portraits_heroes_0009",
+		icon = "kr4_alert_creep_notxt_0111",
 		layout = N_ENEMY
 	},
 	enemy_alric = {
-		icon = "kr4_info_portraits_enemies_0108",
+		icon = "kr4_alert_creep_notxt_0112",
 		layout = N_ENEMY
 	},
 	enemy_malik = {
-		icon = "kr4_info_portraits_enemies_0111",
+		icon = "kr4_alert_creep_notxt_0113",
 		layout = N_ENEMY
 	},
 	enemy_bucaneer = {
-		icon = "kr4_info_portraits_enemies_0112",
+		icon = "kr4_alert_creep_notxt_0082",
 		layout = N_ENEMY
 	},
 	enemy_freebooter = {
-		icon = "kr4_info_portraits_enemies_0113",
+		icon = "kr4_alert_creep_notxt_0081",
 		layout = N_ENEMY
 	},
 	enemy_corsair = {
-		icon = "kr4_info_portraits_enemies_0114",
+		icon = "kr4_alert_creep_notxt_0083",
 		layout = N_ENEMY
 	},
 	enemy_boatswain = {
-		icon = "kr4_info_portraits_enemies_0115",
+		icon = "kr4_alert_creep_notxt_0084",
 		layout = N_ENEMY
 	},
 	enemy_bomber_parrot = {
-		icon = "kr4_info_portraits_enemies_0116",
+		icon = "kr4_alert_creep_notxt_0085",
 		layout = N_ENEMY
 	},
 	enemy_rushing_monkey = {
-		icon = "kr4_info_portraits_enemies_0118",
+		icon = "kr4_alert_creep_notxt_0088",
 		layout = N_ENEMY
 	},
 	enemy_filibusters = {
-		icon = "kr4_info_portraits_enemies_0119",
+		icon = "kr4_alert_creep_notxt_0086",
 		layout = N_ENEMY
 	},
 	enemy_boom_baboon = {
-		icon = "kr4_info_portraits_enemies_0120",
+		icon = "kr4_alert_creep_notxt_0089",
 		layout = N_ENEMY
 	},
 	enemy_great_macaw = {
-		icon = "kr4_info_portraits_enemies_0123",
+		icon = "kr4_alert_creep_notxt_0091",
 		layout = N_ENEMY
 	},
 	enemy_apemate = {
-		icon = "kr4_info_portraits_enemies_0121",
+		icon = "kr4_alert_creep_notxt_0090",
 		layout = N_ENEMY
 	},
 	enemy_tailblade = {
-		icon = "kr4_info_portraits_enemies_0122",
+		icon = "kr4_alert_creep_notxt_0092",
 		layout = N_ENEMY
 	},
 	enemy_lemonshark = {
-		icon = "kr4_info_portraits_enemies_0125",
+		icon = "kr4_alert_creep_notxt_0095",
 		layout = N_ENEMY
 	},
 	enemy_bullshark_dasher = {
-		icon = "kr4_info_portraits_enemies_0128",
+		icon = "kr4_alert_creep_notxt_0097",
 		layout = N_ENEMY
 	},
 	enemy_tigershark_rager = {
-		icon = "kr4_info_portraits_enemies_0126",
+		icon = "kr4_alert_creep_notxt_0096",
 		layout = N_ENEMY
 	},
 	enemy_hammermage = {
-		icon = "kr4_info_portraits_enemies_0127",
+		icon = "kr4_alert_creep_notxt_0094",
 		layout = N_ENEMY
 	},
 	enemy_risen_cutthroat = {
-		icon = "kr4_info_portraits_enemies_0131",
+		icon = "kr4_alert_creep_notxt_0099",
 		layout = N_ENEMY
 	},
 	enemy_corpse_recruiter = {
-		icon = "kr4_info_portraits_enemies_0133",
+		icon = "kr4_alert_creep_notxt_0101",
 		layout = N_ENEMY
 	},
 	enemy_ghostly_barge = {
-		icon = "kr4_info_portraits_enemies_0130",
+		icon = "kr4_alert_creep_notxt_0098",
 		layout = N_ENEMY
 	},
 	enemy_cursed_sailor = {
-		icon = "kr4_info_portraits_enemies_0132",
+		icon = "kr4_alert_creep_notxt_0100",
 		layout = N_ENEMY
 	},
 	enemy_hanged_captain = {
-		icon = "kr4_info_portraits_enemies_0134",
+		icon = "kr4_alert_creep_notxt_0102",
 		layout = N_ENEMY
 	},
 	enemy_megalodon = {
-		icon = "kr4_info_portraits_enemies_0129",
+		icon = "kr4_alert_creep_notxt_0093",
 		layout = N_ENEMY
 	},
 	enemy_black_corsair = {
-		icon = "kr4_info_portraits_enemies_0117",
+		icon = "kr4_alert_creep_notxt_0114",
 		layout = N_ENEMY
 	},
 	enemy_macaque = {
-		icon = "kr4_info_portraits_enemies_0124",
+		icon = "kr4_alert_creep_notxt_0115",
 		layout = N_ENEMY
 	},
 	enemy_deep_king_throne = {
-		icon = "kr4_info_portraits_enemies_0135",
+		icon = "kr4_alert_creep_notxt_0116",
 		layout = N_ENEMY
 	},
 	enemy_flying_ghost_ship = {
-		icon = "kr4_info_portraits_enemies_0136",
+		icon = "kr4_alert_creep_notxt_0117",
 		layout = N_ENEMY
 	},
 	enemy_blackthorne = {
-		icon = "kr4_info_portraits_enemies_0137",
+		icon = "kr4_alert_creep_notxt_0118",
 		layout = N_ENEMY
 	}
 }

@@ -4,6 +4,18 @@ local U=require("utils")
 local SU=require("script_utils")
 local V=require("lib.klua.vector")
 local level={}
+function level:init(store)
+if store.level_mode==GAME_MODE_IRON then
+for _,item in ipairs(self.data.entities_list) do
+if item["tower.holder_id"]=="3" then
+item.pos=V.v(440,316)
+elseif item["tower.holder_id"]=="5" then
+item.pos=V.v(468,592)
+item["tower.default_rally_pos"]=V.v(352,593)
+end
+end
+end
+end
 function level:update(store)
 SU.insert_sprite(store,"decal_kr4_ambar_dino",V.v(-15,140))
 SU.insert_sprite(store,"decal_kr4_stage30_miner_1",V.v(768,628))
@@ -47,14 +59,14 @@ np.pi,np.ni=4,8
 local pos=P:node_pos(4,np.spi,8)
 e.pos.x,e.pos.y=pos.x,pos.y
 U.set_destination(e,P:next_entity_node(e,store.tick_length))
-U.sprites_show(e)
+U.sprites_show(e,nil,nil,true)
 SU.stun_dec(e)
 e.health_bar.hidden=false
 end
 elseif np.pi==1 and np.ni>=95 and np.ni<=110 and not e.health.dead and not e.swallowed then
 e.tunnel_exit=ts+0.5
 SU.stun_inc(e)
-U.sprites_hide(e)
+U.sprites_hide(e,nil,nil,true)
 e.health_bar.hidden=true
 end
 end
