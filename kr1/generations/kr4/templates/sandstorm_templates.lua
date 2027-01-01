@@ -75,6 +75,8 @@ end
 tt = E:register_t("decal_kr4_hh_sand_tower", "decal_scripted")
 tt.render.sprites[1].prefix = "kr4_hh_djini_sand_tower"
 tt.render.sprites[1].name = "start"
+tt.render.sprites[1].anchor.y = 0.34
+tt.render.sprites[1].offset.y = 20
 tt.main_script.update = function(this, store)
 	local tower = this.target
 	SU.tower_block_inc(tower)
@@ -152,7 +154,7 @@ tt.main_script.update = function(this, store)
 			end
 			U.y_wait_unconditional(store, roof and 0.43 or 0.4)
 			local offset = roof and V.v(0, 5) or V.v(flip and -4 or 4, up and 7 or 9)
-			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin + offset)
+			local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin + offset, true)
 			if roof then
 				b.bullet.damage_min, b.bullet.damage_max = 10, 20
 			else

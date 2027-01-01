@@ -23,4 +23,8 @@ return {{
 	date = "2027-01-01",
 	author = "CrazySpottedDove",
 	message = "fix: 修复部分还原性问题和英雄菜单开启后，音频回收和加载不对应的问题"
+}, {
+	date = "2027-01-01",
+	author = "CrazySpottedDove",
+	message = "fix: 修正部分移植还原性问题"
 }}

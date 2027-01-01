@@ -357,7 +357,7 @@ return {
 	},
 	MusicBattlePrep_kr4_038 = {
 		files = {"KRV_Pirates_Constru_v2.ogg"},
-		gain = 0.15,
+		gain = 0.17,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -378,7 +378,7 @@ return {
 	},
 	MusicBattlePrep_kr4_039 = {
 		files = {"KRV_Pirates_Constru_v2.ogg"},
-		gain = 0.15,
+		gain = 0.17,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -399,7 +399,7 @@ return {
 	},
 	MusicBattlePrep_kr4_040 = {
 		files = {"KRV_Pirates_Constru_v2.ogg"},
-		gain = 0.15,
+		gain = 0.17,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -420,7 +420,7 @@ return {
 	},
 	MusicBattlePrep_kr4_041 = {
 		files = {"KRV_Pirates_Constru_v2.ogg"},
-		gain = 0.15,
+		gain = 0.17,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -441,7 +441,7 @@ return {
 	},
 	MusicBattlePrep_kr4_042 = {
 		files = {"KRV_Pirates_Constru_v2.ogg"},
-		gain = 0.15,
+		gain = 0.17,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -918,28 +918,28 @@ return {
 	},
 	MusicBattlePrep_kr4_033 = {
 		files = {"Sandstorm_Exploracion.ogg"},
-		gain = 0.08,
+		gain = 0.25,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_033 = {
 		files = {"Sandstorm_Guerra.ogg"},
-		gain = 0.08,
+		gain = 0.1,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattlePrep_kr4_034 = {
 		files = {"Sandstorm_Exploracion.ogg"},
-		gain = 0.08,
+		gain = 0.25,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_034 = {
 		files = {"Sandstorm_Guerra.ogg"},
-		gain = 0.08,
+		gain = 0.1,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -953,14 +953,14 @@ return {
 	},
 	MusicBattlePrep_kr4_035 = {
 		files = {"Sandstorm_Exploracion.ogg"},
-		gain = 0.08,
+		gain = 0.25,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_035 = {
 		files = {"Sandstorm_Guerra.ogg"},
-		gain = 0.08,
+		gain = 0.1,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -974,14 +974,14 @@ return {
 	},
 	MusicBattlePrep_kr4_036 = {
 		files = {"Sandstorm_Exploracion.ogg"},
-		gain = 0.08,
+		gain = 0.25,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_036 = {
 		files = {"Sandstorm_Guerra.ogg"},
-		gain = 0.08,
+		gain = 0.1,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -995,14 +995,14 @@ return {
 	},
 	MusicBattlePrep_kr4_037 = {
 		files = {"Sandstorm_Exploracion.ogg"},
-		gain = 0.08,
+		gain = 0.25,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_037 = {
 		files = {"Sandstorm_Guerra.ogg"},
-		gain = 0.08,
+		gain = 0.1,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -1262,42 +1262,42 @@ return {
 	},
 	MusicBattlePrep_kr4_030 = {
 		files = {"Dinos_Exploracion.ogg"},
-		gain = 0.15,
+		gain = 0.23,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_030 = {
 		files = {"Dinos_Battle.ogg"},
-		gain = 0.15,
+		gain = 0.22,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattlePrep_kr4_031 = {
 		files = {"Dinos_Exploracion.ogg"},
-		gain = 0.15,
+		gain = 0.23,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_031 = {
 		files = {"Dinos_Battle.ogg"},
-		gain = 0.15,
+		gain = 0.22,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattlePrep_kr4_032 = {
 		files = {"Dinos_Exploracion.ogg"},
-		gain = 0.15,
+		gain = 0.23,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
 	},
 	MusicBattle_kr4_032 = {
 		files = {"Dinos_Battle.ogg"},
-		gain = 0.15,
+		gain = 0.22,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -1502,7 +1502,7 @@ return {
 	},
 	MusicBattlePrep_kr4_024 = {
 		files = {"KR_China_Exploracion_v3.ogg"},
-		gain = 0.2,
+		gain = 0.29,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -1530,7 +1530,7 @@ return {
 	},
 	MusicBattlePrep_kr4_026 = {
 		files = {"KR_China_Exploracion_v3.ogg"},
-		gain = 0.2,
+		gain = 0.29,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"
@@ -2886,7 +2886,7 @@ return {
 	},
 	MusicMap4 = {
 		files = {"Mapa.ogg"},
-		gain = 0.2,
+		gain = 0.5,
 		loop = true,
 		stream = true,
 		source_group = "MUSIC"

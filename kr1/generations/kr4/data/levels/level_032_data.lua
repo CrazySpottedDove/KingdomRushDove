@@ -250,7 +250,7 @@ return {
 			pos = v(993, -96),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].z"] = Z_FLYING_HEROES + 1,
 			["render.sprites[1].name"] = "stage31_cuevas1",
 			["render.sprites[1].animated"] = false
 		},
@@ -259,7 +259,7 @@ return {
 			pos = v(1086, 188),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = 0.338,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].z"] = Z_FLYING_HEROES + 1,
 			["render.sprites[1].name"] = "stage31_cuevas2_pc",
 			["render.sprites[1].animated"] = false
 		},
@@ -268,7 +268,7 @@ return {
 			pos = v(881, 400),
 			["render.sprites[1].anchor.x"] = 0.5,
 			["render.sprites[1].anchor.y"] = -0.3,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].z"] = Z_FLYING_HEROES + 1,
 			["render.sprites[1].name"] = "stage31_cuevas3",
 			["render.sprites[1].animated"] = false
 		},
@@ -304,7 +304,7 @@ return {
 			pos = v(1007, -141),
 			["render.sprites[1].anchor.x"] = 0,
 			["render.sprites[1].anchor.y"] = 0,
-			["render.sprites[1].z"] = Z_OBJECTS,
+			["render.sprites[1].z"] = Z_FLYING_HEROES + 1,
 			["render.sprites[1].name"] = "stage31_cuevas7_pc",
 			["render.sprites[1].animated"] = false
 		},

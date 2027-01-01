@@ -1,4 +1,9 @@
 return {
+	kr4_great_t_trail_run = {
+		prefix = "kr4_great_t_trail",
+		from = 1,
+		to = 15
+	},
 	kr4_p_BlackCorsair_run = {
 		prefix = "kr4_p_blackcorsair",
 		from = 1,
