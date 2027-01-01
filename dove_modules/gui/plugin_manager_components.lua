@@ -821,12 +821,8 @@ PluginToggleButton.on_keypressed = PluginActionButton.on_keypressed
 -- PluginCard：插件管理器 / 商店的卡片视图
 -- ─────────────────────────────────────────────
 local CARD_PAD = 12
-local CARD_CONTENT_H = 112
 PluginCard = class("PluginCard", KView)
-
-function PluginCard.get_body_h(wide)
-	return wide and CARD_CONTENT_H or CARD_CONTENT_H + 3 * CARD_PAD
-end
+PluginCard.static.body_height = 112
 
 local function open_plugin_config(opts)
 	local config_path = plugin_paths.plugin_config_path(opts.plugin_data.config.entry)
@@ -953,15 +949,12 @@ local function blend_card_color(base, status, weight)
 	return color
 end
 
-function PluginCard:initialize(opts, w, wide)
+function PluginCard:initialize(opts, w)
 	local theme = opts.theme
 	local rs = GGLabel.static.ref_h / REF_H
-	local body_y = opts.cover_h
-	local h = PluginCard.get_body_h(wide) * rs + body_y
+	local h = PluginCard.body_height * rs
 	local pad = CARD_PAD * rs
-	local cover_h = opts.side_cover and h - 2 * pad or body_y
-	local cover_w = opts.side_cover and math.min(cover_h * 16 / 9, w / 4) or w
-	local text_x = opts.side_cover and cover_w + 2 * pad or pad
+	local text_x = pad
 	local actions = {}
 	if opts.show_toggle and opts.plugin_data.has_plugin_config then
 		actions[#actions + 1] = {
@@ -975,9 +968,8 @@ function PluginCard:initialize(opts, w, wide)
 		actions[#actions + 1] = action
 	end
 	local has_controls = opts.show_toggle or #actions > 0
-	local side_controls = wide and has_controls
 	local controls_x = w * 2 / 3
-	local text_right = (side_controls and controls_x or w) - pad
+	local text_right = (has_controls and controls_x or w) - pad
 	KView.initialize(self, V.v(w, h))
 	self.opts = opts
 	self._base_bg = opts.bg_color or {37, 38, 43, 255}
@@ -1005,11 +997,12 @@ function PluginCard:initialize(opts, w, wide)
 		end
 	end
 
-	if cover_h > 0 then
+	if opts.cover_cache then
+		local cover_h = h - 2 * pad
+		local cover_w = math.min(cover_h * 16 / 9, w / 4)
 		local cover = KView:new(V.v(cover_w, cover_h))
-		if opts.side_cover then
-			cover.pos = V.v(pad, pad)
-		end
+		text_x = cover_w + 2 * pad
+		cover.pos = V.v(pad, pad)
 		cover.propagate_on_click = true
 		cover.propagate_on_down = true
 		cover.propagate_on_up = true
@@ -1021,15 +1014,8 @@ function PluginCard:initialize(opts, w, wide)
 			if image then
 				local iw, ih = image:getDimensions()
 				G.setColor(1, 1, 1)
-				if opts.side_cover then
-					local scale = math.min(cover_w / iw, cover_h / ih)
-					G.draw(image, (cover_w - iw * scale) / 2, (cover_h - ih * scale) / 2, 0, scale)
-				else
-					local scale = math.max(cover_w / iw, cover_h / ih)
-					local crop_w, crop_h = cover_w / scale, cover_h / scale
-					view.quad:setViewport((iw - crop_w) / 2, (ih - crop_h) / 2, crop_w, crop_h, iw, ih)
-					G.draw(image, view.quad, 0, 0, 0, scale)
-				end
+				local scale = math.min(cover_w / iw, cover_h / ih)
+				G.draw(image, (cover_w - iw * scale) / 2, (cover_h - ih * scale) / 2, 0, scale)
 			else
 				local x, y = cover_w / 2, cover_h / 2
 				local d = math.min(cover_w, cover_h) / 11
@@ -1038,25 +1024,13 @@ function PluginCard:initialize(opts, w, wide)
 				G.line(x - d * 0.75, y + d * 0.39, x - d * 0.28, y - d * 0.14, x + d * 0.08, y + d * 0.21, x + d * 0.41, y - d * 0.11, x + d * 0.75, y + d * 0.39)
 				G.circle("fill", x + d * 0.45, y - d * 0.38, d / 10)
 			end
-			if not opts.side_cover then
-				local radius = 10 * rs
-				G.setColor_old(unpack(theme and theme.panel or {26, 27, 30, 255}))
-				for side = 1, -1, -2 do
-					local edge = side == 1 and 0 or cover_w
-					local corner = side * radius
-					G.polygon("fill", edge, 0, edge, radius, edge + corner * 0.134, radius / 2, edge + corner * 0.293, radius * 0.293, edge + corner / 2, radius * 0.134, edge + corner, 0)
-				end
-			end
-		end
-		if not opts.side_cover then
-			cover.quad = G.newQuad(0, 0, 1, 1, 1, 1)
 		end
 		self.cover = cover
 		self:add_child(cover)
 	end
 
 	local accent = KView:new(V.v(3 * rs, 15 * rs))
-	accent.pos = V.v(text_x, body_y + 92 * rs)
+	accent.pos = V.v(text_x, 92 * rs)
 	accent.hidden = not opts.accent_state
 	if opts.accent_state == "on" then
 		accent.colors.background = {55, 185, 80, 235}
@@ -1083,7 +1057,7 @@ function PluginCard:initialize(opts, w, wide)
 	name_lbl.vertical_align = "middle"
 	name_lbl.colors.text = theme and theme.title or {242, 247, 252, 255}
 	fit_card_text(name_lbl, utf8_util.sanitize(opts.title or "?"), 1)
-	name_lbl.pos = V.v(text_x, body_y + 8 * rs)
+	name_lbl.pos = V.v(text_x, 8 * rs)
 	name_lbl.propagate_on_click = true
 	self:add_child(name_lbl)
 
@@ -1094,14 +1068,14 @@ function PluginCard:initialize(opts, w, wide)
 		detail_lbl.text_align = "right"
 		detail_lbl.vertical_align = "middle"
 		detail_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
-		detail_lbl.pos = V.v(title_right - right_w, body_y + 8 * rs)
+		detail_lbl.pos = V.v(title_right - right_w, 8 * rs)
 		detail_lbl.propagate_on_click = true
 		fit_card_text(detail_lbl, store_card and opts.version or right, 1, store_card and opts.package_size)
 		self:add_child(detail_lbl)
 	end
 
 	local meta_h = 17 * rs
-	local meta_x, meta_y = text_x, body_y + 32 * rs
+	local meta_x, meta_y = text_x, 32 * rs
 
 	if opts.category then
 		local category = opts.category
@@ -1146,7 +1120,7 @@ function PluginCard:initialize(opts, w, wide)
 	desc_lbl.colors.text = theme and theme.text or {193, 194, 197, 255}
 	desc_lbl.line_height = 1.2
 	fit_card_text(desc_lbl, utf8_util.safe_label_desc(opts.desc or ""), 2)
-	desc_lbl.pos = V.v(text_x, body_y + 50 * rs)
+	desc_lbl.pos = V.v(text_x, 50 * rs)
 	desc_lbl.propagate_on_click = true
 	self:add_child(desc_lbl)
 
@@ -1159,58 +1133,24 @@ function PluginCard:initialize(opts, w, wide)
 	status_lbl.colors.text = theme and theme.muted or {144, 146, 150, 255}
 	local status = opts.status and opts.status ~= "" and opts.status or opts.activity or ""
 	fit_card_text(status_lbl, utf8_util.sanitize(status), 1)
-	status_lbl.pos = V.v(status_indent, body_y + 91 * rs)
+	status_lbl.pos = V.v(status_indent, 91 * rs)
 	status_lbl.propagate_on_click = true
 	self:add_child(status_lbl)
 
-	local footer_y = body_y + CARD_CONTENT_H * rs
-	if not wide then
-		local width = w - 2 * rs
-		local controls_h = has_controls and h - footer_y - rs or rs
-		local controls = KView:new(V.v(width, controls_h))
-		controls.pos = V.v(rs, footer_y)
-		controls.colors.background = theme and theme.panel or {55, 58, 64, 255}
-		controls.propagate_on_click = true
-		controls.propagate_on_down = true
-		controls.propagate_on_up = true
-		if has_controls then
-			local radius = self.shape.args[6] - rs
-			local vertices = {0, 0, width, 0}
-			for side = 0, 1 do
-				local center_x = side == 0 and width - radius or radius
-				for segment = 0, 6 do
-					local angle = (side + segment / 6) * math.pi / 2
-					vertices[#vertices + 1] = center_x + math.cos(angle) * radius
-					vertices[#vertices + 1] = controls_h - radius + math.sin(angle) * radius
-				end
-			end
-			controls.shape = {
-				name = "polygon",
-				args = {"fill", vertices}
-			}
-		end
-		self:add_child(controls)
-	end
-
-	local action_gap = pad / 3
-	local action_h = side_controls and pad * 3 or 21 * rs
-	local action_left = side_controls and controls_x + pad / 2 or pad
+	local action_h = pad * 3
 	local action_right = w - pad
-	local action_y = side_controls and h - action_h - pad - action_gap or footer_y + 7 * rs
-	local track_h = side_controls and pad / 2 or h - action_y - action_h - action_gap / 2 - rs
 	if opts.show_toggle then
-		local toggle = BooleanSwitch:new(side_controls and action_h * 0.75 or action_h, opts.enabled ~= false, opts.on_toggle, theme)
+		local toggle = BooleanSwitch:new(action_h * 0.75, opts.enabled ~= false, opts.on_toggle, theme)
 		toggle.hint = _("LAUNCHER_HINT_PLUGIN_TOGGLE")
-		if side_controls then
-			toggle.pos = V.v(action_right - toggle.size.x, pad)
-		else
-			toggle.pos = V.v(action_right - toggle.size.x, action_y + (action_h - toggle.size.y) / 2)
-			action_right = toggle.pos.x - action_gap
-		end
+		toggle.pos = V.v(action_right - toggle.size.x, pad)
 		self:add_child(toggle)
 	end
 
 	if #actions > 0 then
+		local action_gap = pad / 3
+		local action_left = controls_x + pad / 2
+		local action_y = h - action_h - pad - action_gap
+		local track_h = pad / 2
 		local strip = ButtonStrip:new(action_right - action_left, action_h, action_gap, actions, "text", track_h, function(btn, action)
 			btn.default_background = theme and (action.primary and theme.accent or theme.surface) or {37, 38, 43, 255}
 			btn.hover_background = theme and theme.nav_hover or {44, 58, 75, 255}

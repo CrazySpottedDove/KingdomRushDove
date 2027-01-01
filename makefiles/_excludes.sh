@@ -37,6 +37,7 @@ gitignore_excludes() {
         echo "--exclude=$line"
     done < .gitignore
     echo "--exclude=.git/"
+    echo "--exclude=/_assets/all-desktop/fonts/msyh*.ttc"
     printf '%s\n' "${RUNTIME_LIBS[@]/#/--exclude=/}"
     for ex in "${MANUAL_EXCLUDES[@]}"; do
         echo "--exclude=$ex"
@@ -51,37 +52,34 @@ with open(sys.argv[1]) as config:
 }
 
 stage_package() (
-    local dest="$1" ref="$2" tmp dirs dir
-    local -a filters=() lua_paths=()
-    shift 2
+    local dest="$1" tmp src=.
+    local -a filters=()
+    shift
 
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
     gitignore_excludes > "$tmp/filters"
     mapfile -t filters < "$tmp/filters"
-    bash makefiles/gen_release_source_paths.sh | tr '\n' '\0' > "$tmp/exclude"
+    bash makefiles/gen_release_source_paths.sh "$COMMIT_HASH" | tr '\n' '\0' > "$tmp/exclude"
 
-    if [ -n "$ref" ]; then
-        if git cat-file -e "$ref:makefiles/dlfmt_release_task.json" 2>/dev/null; then
-            git show "$ref:makefiles/dlfmt_release_task.json" > "$tmp/release.json"
-        else
-            cp makefiles/dlfmt_release_task.json "$tmp/release.json"
-        fi
-        dirs="$(release_lua_directories "$tmp/release.json")"
-        while IFS= read -r dir; do
-            lua_paths+=(":(glob)$dir/**/*.lua")
-        done <<< "$dirs"
-        git ls-files -z -- "${lua_paths[@]}" | sed -z 's|^|/|' >> "$tmp/exclude"
-
-        GIT_INDEX_FILE="$tmp/index" git read-tree "$ref"
-        GIT_INDEX_FILE="$tmp/index" git ls-files -z -- "${lua_paths[@]}" > "$tmp/lua_paths"
-        mkdir "$tmp/release"
-        GIT_INDEX_FILE="$tmp/index" git checkout-index --prefix="$tmp/release/" -z --stdin < "$tmp/lua_paths"
-        sed -z 's|^|/|' "$tmp/lua_paths" >> "$tmp/exclude"
+    if [ -n "$PACKAGE_REF" ]; then
+        src="$tmp/branch"
+        mkdir "$src"
+        git archive "$PACKAGE_REF" | tar -xf - -C "$src"
+        git ls-files -z --others --ignored --exclude-standard -- "${GITIGNORE_ALLOW[@]}" > "$tmp/local"
+        rsync -a "$@" "${filters[@]}" --from0 --files-from="$tmp/local" ./ "$dest/"
     fi
 
-    rsync -a "$@" "${filters[@]}" --from0 --exclude-from="$tmp/exclude" ./ "$dest/"
-    if [ -n "$ref" ]; then
-        rsync -a "$@" "${filters[@]}" "$tmp/release/" "$dest/"
+    rsync -a "$@" "${filters[@]}" --from0 --exclude-from="$tmp/exclude" "$src/" "$dest/"
+    if [ "$PACKAGE_BRANCH" = dev ]; then
+        echo 'return {branch="dev"}' > "$dest/build_info.lua"
     fi
 )
+
+stage_desktop_package() {
+    stage_package "$1"
+    printf '%s\n' "$COMMIT_HASH" > "$1/current_version_commit_hash.txt"
+    if [ "$PACKAGE_BRANCH" = master ]; then
+        python3 makefiles/pack_scripts.py "$1"
+    fi
+}

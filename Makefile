@@ -5,7 +5,7 @@ LOVE:=$(file <$(MAKE_FILE_DIR)/.love_dir)
 WINDOWS_DIR_WIN=$(shell wslpath -w "$(WINDOWS_DIR)")
 MAIN_VERSION_COMMIT_HASH_FILE := $(MAKE_FILE_DIR)/.main_version_commit_hash
 CURRENT_ID=$(shell awk -F'"' '/version\.id[ ]*=/ {print $$2}' "./version.lua" | head -n 1)
-.PHONY: all debug package repackage sync branch master index main_version_jump check-text organize_strings version_check android windows dev-windows dev-installer publish publish_retry compile compile_animations compile_atlas compile_exos compile_exos_check assets-commit assets-checkout
+.PHONY: all debug package repackage sync branch master index main_version_jump check-text organize_strings version_check android windows linux dev-android dev-linux dev-windows dev-installer publish publish_retry compile compile_animations compile_atlas compile_exos compile_exos_check assets-commit assets-checkout
 .PHONY: sync-engine sync-full windows_quick installer installer_quick installer_build
 
 all: sync
@@ -54,7 +54,6 @@ debug: sync
 # master 由 master.sh 生成，包含压缩后的发布 Lua 和编译产物
 # 每次打包会把 dev 上未投影的提交逐条投影，提交信息/作者/日期与 dev 一致
 package:
-# 	@bash $(MAKE_FILE_DIR)/package.sh
 # 	git add .
 # 	git commit -m "UPDATE VERSION COMMIT HASH"
 	@bash $(MAKE_FILE_DIR)/master.sh
@@ -90,51 +89,46 @@ assets-checkout:
 # 	git rev-parse HEAD > $(MAIN_VERSION_COMMIT_HASH_FILE)
 
 android:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh sd
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh uhd
 
 windows:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_windows.sh
 
+dev-android:
+	PACKAGE_BRANCH=dev JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd no-upload
+
+dev-linux:
+	PACKAGE_BRANCH=dev bash $(MAKE_FILE_DIR)/pack_linux.sh no-upload
+
 dev-windows:
-	@bash $(MAKE_FILE_DIR)/package.sh
-	PACKAGE_BRANCH=dev PACKAGE_TAG=-开发预览版 bash $(MAKE_FILE_DIR)/pack_windows.sh
+	PACKAGE_BRANCH=dev bash $(MAKE_FILE_DIR)/pack_windows.sh
 
 dev-installer:
-	@bash $(MAKE_FILE_DIR)/package.sh
-	PACKAGE_BRANCH=dev PACKAGE_TAG=-开发预览版 bash $(MAKE_FILE_DIR)/pack_windows_installer.sh
+	PACKAGE_BRANCH=dev bash $(MAKE_FILE_DIR)/pack_windows_installer.sh
 
 linux:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_linux.sh
 
 windows_quick:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_windows.sh quick
 
 installer:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_windows_installer.sh
 
 installer_quick:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_windows_installer.sh quick
 
 installer_build:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_windows_installer.sh no-upload
 
 android_quick:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh sd quick
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd quick
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh uhd quick
 
 linux_quick:
-	@bash $(MAKE_FILE_DIR)/package.sh
 	bash $(MAKE_FILE_DIR)/pack_linux.sh quick
 
 publish:
@@ -144,15 +138,12 @@ publish_retry:
 	JOBS=8 bash $(MAKE_FILE_DIR)/publish_parallel.sh upload-only
 
 android_build:
-# 	@bash $(MAKE_FILE_DIR)/package.sh
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh sd no-upload
 
 android_hd_build:
-# 	@bash $(MAKE_FILE_DIR)/package.sh
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd no-upload
 
 android_uhd_build:
-# 	@bash $(MAKE_FILE_DIR)/package.sh
 	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh uhd no-upload
 
 push:

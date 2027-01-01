@@ -209,7 +209,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_1 = "每隔%$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$秒，沉默最多%$T('tower_wild_magus').powers.ward.target_count[level]%$个敌人，封锁其魔法技能，持续%$T('mod_ward').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[2].cooldown * tcd%$秒向道路投出火焰法球，造成%$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$点法术爆炸伤害，并使敌人每%$T('mod_firebook_aura').dps.damage_every%$秒受到%$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$点真实伤害，持续%$T('mod_firebook_aura').modifier.duration%$秒。",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[3].cooldown * tcd%$秒，使射程内所有防御塔获得%$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$%伤害增益，持续%$T('tower_wizard').attacks.list[3].duration[level]%$秒。",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。",
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "每%$T('tower_wizard').attacks.list[4].cooldown * tcd%$秒向道路投出一本魔法书，释放%$T('aura_wizard_skill_c').bullet_count[level]%$道魔法攻击，每道造成%$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$点魔法伤害。"
 }
 
 return {
@@ -8444,6 +8444,7 @@ return {
 	TOWER_IGNIS_ALTAR_BURNING_ELEMENTAL_NAME_1 = "炽热元素",
 	TOWER_IGNIS_ALTAR_BURNING_ELEMENTAL_NOTE = "一命还一命！",
 	TOWER_IGNIS_ALTAR_DESCRIPTION = "萨满向火山神献上祭品，换取强大的力量。",
+	TOWER_IGNIS_ALTAR_EXTRA = "火山祭坛，十分烧心，适合饲养熔岩元素，烤制黏糊爆浆恐龙蛋。",
 	TOWER_IGNIS_ALTAR_NAME = "火光祭坛",
 	TOWER_IGNIS_ALTAR_SINGLE_EXTINCTION_DESCRIPTION_1 = "每隔%$(T('ignis_altar_subunit').attacks.list[1].cooldown) * tcd%$秒，诅咒生命值最高的敌人，使其受到%$T('mod_ignis_altar_single_extinction_1').received_damage_factor%$%的伤害，持续%$T('mod_ignis_altar_single_extinction_1').modifier.duration%$秒。若敌人在诅咒期间死亡，则会爆炸，对%$T('mod_ignis_altar_single_extinction_1').explosion_range%$范围内敌人造成%$T('mod_ignis_altar_single_extinction_1').explosion_damage * tdmg%$点法术爆炸伤害。",
 	TOWER_IGNIS_ALTAR_SINGLE_EXTINCTION_DESCRIPTION_2 = "每隔%$(T('ignis_altar_subunit').attacks.list[1].cooldown) * tcd%$秒，诅咒生命值最高的敌人，使其受到%$T('mod_ignis_altar_single_extinction_2').received_damage_factor%$%的伤害，持续%$T('mod_ignis_altar_single_extinction_2').modifier.duration%$秒。若敌人在诅咒期间死亡，则会爆炸，对%$T('mod_ignis_altar_single_extinction_2').explosion_range%$范围内敌人造成%$T('mod_ignis_altar_single_extinction_2').explosion_damage * tdmg%$点法术爆炸伤害。",
@@ -8663,6 +8664,7 @@ return {
 	TOWER_OGRE_SHIPWRECK_ARMOR_NAME_1 = "船员升级",
 	TOWER_OGRE_SHIPWRECK_ARMOR_NOTE = "开启派对吧，伙计们！",
 	TOWER_OGRE_SHIPWRECK_DESCRIPTION = "一艘被“好战之徒”的卑鄙成员占领的沉船。这些渴望战斗的狂热份子喜欢使用团队战术来压倒对手。",
+	TOWER_OGRE_SHIPWRECK_EXTRA = "一艘被“好战之徒”的卑鄙成员占领的沉船。这些渴望战斗的狂热份子喜欢使用团队战术来压倒对手。",
 	TOWER_OGRE_SHIPWRECK_GOBLIN_LAUNCHER_DESCRIPTION_1 = DYN.TOWER_OGRE_SHIPWRECK_GOBLIN_LAUNCHER_DESCRIPTION_1,
 	TOWER_OGRE_SHIPWRECK_GOBLIN_LAUNCHER_DESCRIPTION_2 = DYN.TOWER_OGRE_SHIPWRECK_GOBLIN_LAUNCHER_DESCRIPTION_1,
 	TOWER_OGRE_SHIPWRECK_GOBLIN_LAUNCHER_NAME_1 = "哥布林发射器",
@@ -8982,6 +8984,7 @@ return {
 	TOWER_SANDWORM_EAT_NAME_2 = "小吃时间II",
 	TOWER_SANDWORM_EAT_NAME_3 = "小吃时间III",
 	TOWER_SANDWORM_EAT_NOTE = "沙陷小吃！",
+	TOWER_SANDWORM_EXTRA = "沙虫因为不太文明一直被人嫌弃。它被指控驱赶室友、随地吐痰和乱造沙陷小吃。",
 	TOWER_SANDWORM_NAME = "沙虫巢穴",
 	TOWER_SANDWORM_SLIME_DESCRIPTION_1 = DYN.TOWER_SANDWORM_SLIME_DESCRIPTION_1,
 	TOWER_SANDWORM_SLIME_DESCRIPTION_2 = DYN.TOWER_SANDWORM_SLIME_DESCRIPTION_1,
@@ -9077,6 +9080,7 @@ return {
 	TOWER_SHAOLIN_DRAGON_DESCRIPTION_1 = "召唤出一名拥有%$T('soldier_dragon').health.hp_max%$点生命的精英少林僧侣，拦截敌人。",
 	TOWER_SHAOLIN_DRAGON_NAME_1 = "神龙大侠",
 	TOWER_SHAOLIN_DRAGON_NOTE = "找到他了！",
+	TOWER_SHAOLIN_EXTRA = "该寺僧众武功精湛，已臻化境。反向治疗老寒腿，虚空制造财富，能量巨大。",
 	TOWER_SHAOLIN_LION_DESCRIPTION_1 = "凡是射程内死亡的敌人，金币掉落量增加%$T('aura_tower_shaolin_gold').gold_factor - 1%$%，向上取整。凭此赚取%$T('aura_tower_shaolin_gold').gold_base%$金币后，金币掉落量提升比例下降至%$T('aura_tower_shaolin_gold').gold_factor_2 - 1%$%。",
 	TOWER_SHAOLIN_LION_NAME_1 = "丰饶之狮",
 	TOWER_SHAOLIN_LION_NOTE = "仙福永享。",
@@ -9320,6 +9324,7 @@ return {
 	TOWER_SWAMP_MONSTER_EAT_DESCRIPTION_1 = "沼泽怪兽每次击杀敌人，都会回复自身%$T('tower_swamp_monster').powers.eat.hp%$点生命值。。",
 	TOWER_SWAMP_MONSTER_EAT_NAME_1 = "肉食动物",
 	TOWER_SWAMP_MONSTER_EAT_NOTE = "沼泽在进食。",
+	TOWER_SWAMP_MONSTER_EXTRA = "生长于极深沼泽的怪兽，常常使用粘液球练习疯狂投篮，还会和敌人进行紧张刺激的肘击。",
 	TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_1 = DYN.TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_1,
 	TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_2 = DYN.TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_1,
 	TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_3 = DYN.TOWER_SWAMP_MONSTER_INSTAKILL_DESCRIPTION_1,

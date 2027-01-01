@@ -6,7 +6,22 @@ local FS = love.filesystem
 require("lib.klua.dump")
 require("lib.klua.string")
 
-local font_db = {}
+local sans_settings = {
+	hinting = "light",
+	lineMetrics = {
+		ascent = 2167 / 2048,
+		descent = -536 / 2048
+	}
+}
+local sans_bold_settings = {
+	hinting = "light",
+	lineMetrics = sans_settings.lineMetrics,
+	bold = true
+}
+local font_db = {
+	font_data = {},
+	sans_path = "_assets/all-desktop/fonts/SourceHanSansCN-Medium.otf"
+}
 
 function font_db:init(path)
 	self.path = path
@@ -96,7 +111,7 @@ end
 	→ ← 这类符号，就会整段渲染成空白。这里给每个字体挂上含 CJK 的回退字体，
 	由 LOVE（>= 11.4 的 Font:setFallbacks）按字形逐个回退。
 
-	用法：font_db:set_fallback_fonts({"msyh", "NotoSansCJKkr-Regular"})
+	用法：font_db:set_fallback_fonts(require("data.font_subst").fallbacks)
 	（名字是字体文件去掉扩展名后的 key，必须在 font_db:load() 之后调用）
 ]]
 function font_db:set_fallback_fonts(names)
@@ -107,9 +122,14 @@ function font_db:set_fallback_fonts(names)
 	end
 end
 
-function font_db:new_font(path, size)
+function font_db:new_font(path, size, bold)
 	local data = self.font_data[path] or FS.newFileData(path)
 	self.font_data[path] = data
+
+	if path == self.sans_path then
+		return G.newFont(data, size, bold and sans_bold_settings or sans_settings)
+	end
+
 	return G.newFont(data, size, "light")
 end
 
@@ -180,7 +200,9 @@ end
 
 function font_db:f(alias, size)
 	local name = self.font_subst[alias] or alias
-	local real_size = tonumber(self.font_adj[alias] and self.font_adj[alias].size * size or size)
+	local adj = self.font_adj[alias]
+	local bold = adj and adj.bold
+	local real_size = tonumber(size) * (adj and adj.size or 1)
 
 	if real_size > 6 then
 		real_size = math.floor(real_size + 0.5)
@@ -189,7 +211,7 @@ function font_db:f(alias, size)
 	-- 避免 real_size 为 0 导致错误
 	real_size = math.max(real_size, 1)
 
-	local name_size = name .. "-" .. real_size
+	local name_size = name .. (bold and ":bold-" or "-") .. real_size
 	local tf = self.fonts[name_size]
 
 	if tf then
@@ -203,7 +225,7 @@ function font_db:f(alias, size)
 		if font_file then
 			log.debug("creating font %s-%s (orig size:%s) from file %s ", name, real_size, size, font_file)
 
-			local font = self:new_font(font_file, real_size)
+			local font = self:new_font(font_file, real_size, bold)
 
 			self.fonts[name_size] = font
 			self.ttf_fonts[name_size] = {

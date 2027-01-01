@@ -493,19 +493,16 @@ local function add_card_grid(view, opts_list, with_covers)
 	local unit = F:f("sans", 13 * rs):getHeight()
 	local card_gap = unit * 0.75
 	local list_w = list.size.x - list.scroller_width - 2 * list.scroller_margin - 4
-	local wide_min_w = unit * 27
-	local wide = list_w >= 2 * wide_min_w + card_gap
-	local min_w = wide and wide_min_w or unit * 13.5 / math.min(1, GGLabel.static.font_scale)
-	local card_h = PluginCard.get_body_h(wide) * rs
+	local min_w = unit * 27
+	local card_h = PluginCard.body_height * rs
 	local cols = math.max(1, math.floor((list_w + card_gap) / (min_w + card_gap)))
 
 	local card_w = (list_w - (cols - 1) * card_gap) / cols
-	local cover_h = with_covers and not wide and card_w * 9 / 16 or 0
 
 	for first = 1, #opts_list, cols do
-		local row = KView:new(V.v(list_w, card_h + cover_h))
+		local row = KView:new(V.v(list_w, card_h))
 
-		row.cover_bottom = wide and with_covers and card_h or cover_h
+		row.has_covers = with_covers
 		row.propagate_on_down = true
 		row.propagate_on_up = true
 		row.propagate_on_touch_down = true
@@ -518,16 +515,14 @@ local function add_card_grid(view, opts_list, with_covers)
 			for index = first, math.min(first + cols - 1, #opts_list) do
 				local opts = opts_list[index]
 
-				opts.cover_h = cover_h
-				opts.side_cover = wide and with_covers
-				opts.cover_cache = view._cover_cache
+				opts.cover_cache = with_covers and view._cover_cache
 				opts.theme = view.theme
 
-				if opts.cover_url then
+				if with_covers and opts.cover_url then
 					opts.cover_remote_key = opts.cover_disk_only and ("disk:" .. opts.cover_url) or (opts.cover_url .. "\n" .. tostring(opts.cover_version or ""))
 				end
 
-				local card = PluginCard:new(opts, card_w, wide)
+				local card = PluginCard:new(opts, card_w)
 
 				card.pos = V.v((index - first) * (card_w + card_gap), 0)
 
@@ -3948,7 +3943,7 @@ function PluginManagerView:_update_covers()
 				break
 			end
 
-			if row.cover_bottom and row.cover_bottom > 0 and y + row.cover_bottom > top then
+			if row.has_covers and y + row.size.y > top then
 				for _, card in ipairs(row.children) do
 					local card_opts = card.opts
 					local local_key, remote_key = card_opts.cover_key, card_opts.cover_remote_key

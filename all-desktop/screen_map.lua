@@ -763,7 +763,7 @@ function screen_map:init(w, h)
 	-- 切换地图 / 自制地图分类按钮移到左下角，居左对齐
 	local change_btn_y = sh - 90
 
-	local change_button = GGButton:new("mapButtons_notxt_0010", "mapButtons_notxt_0011")
+	local change_button = GGButton:new("mapButtons_dove_0001", "mapButtons_dove_0002")
 	change_button.anchor = v(change_button.size.x / 2, change_button.size.y / 2)
 	-- change_button.pos = v(footer_left + change_button.size.x / 2, change_btn_y)
 	change_button.pos = v(o_button.pos.x, change_btn_y)

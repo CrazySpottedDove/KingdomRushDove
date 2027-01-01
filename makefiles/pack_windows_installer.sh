@@ -1,26 +1,13 @@
 #!/usr/bin/bash
 set -euo pipefail
 
-VERSION_FILE="./version.lua"
-PACKAGE_BRANCH="${PACKAGE_BRANCH:-master}"
-PACKAGE_TAG="${PACKAGE_TAG:-}"
-case "$PACKAGE_BRANCH" in
-    master|dev) ;;
-    *) echo "ERROR: PACKAGE_BRANCH 只能是 master 或 dev" >&2; exit 1 ;;
-esac
+source makefiles/package.sh
+
 if [ "$PACKAGE_BRANCH" = "dev" ]; then
     NAME_SUFFIX=" Dev"
 else
     NAME_SUFFIX=""
 fi
-if [ -n "${VERSION_FILE:-}" ] && [ -f "$VERSION_FILE" ]; then
-    current_id=$(awk -F'"' '/^[[:space:]]*id[[:space:]]*=/ {print $2; exit}' "$VERSION_FILE")
-    current_id=${current_id:-$(date +%s)}
-else
-    current_id=$(date +%s)
-fi
-
-echo "Current version id: $current_id"
 
 mkdir -p ".versions"
 INSTALLER_FILE=".versions/王国保卫战Dove版-v${current_id}${PACKAGE_TAG}-Windows电脑端-安装程序.exe"
@@ -64,7 +51,7 @@ if ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; 
     exit 1
 fi
 
-STAGE_DIR=".versions/_pack_tmp_${current_id}"
+STAGE_DIR=".versions/_pack_tmp_${current_id}${PACKAGE_TAG}"
 rm -rf "$STAGE_DIR"
 mkdir -p "$STAGE_DIR"
 
@@ -73,7 +60,6 @@ if [ ! -d "./love_env" ]; then
     exit 1
 fi
 
-source makefiles/_excludes.sh
 copy_windows_runtime "$STAGE_DIR/$TOPDIR"
 
 # 声明 DPI 感知，避免高缩放显示器下系统位图放大导致画面模糊
@@ -84,7 +70,7 @@ mkdir -p "$DEST_DIR"
 
 GITIGNORE_ALLOW=(
     "_assets/all-desktop/cursors"
-    "_assets/all-desktop/fonts"
+    "_assets/all-desktop/fonts/*"
     "_assets/kr1-desktop/icons"
     "_assets/kr1-desktop/images/fullhd/*.png"
     "_assets/kr1-desktop/images/fullhd/*.dds"
@@ -102,23 +88,7 @@ GITIGNORE_ALLOW=(
     "KingdomRushDove版启动器*"
 )
 MANUAL_EXCLUDES=()
-COMMIT_HASH="$(git rev-parse --verify --quiet "$PACKAGE_BRANCH")"
-if [ -z "$COMMIT_HASH" ]; then
-    echo "ERROR: 本地没有 $PACKAGE_BRANCH 分支，无法写入 current_version_commit_hash.txt" >&2
-    exit 1
-fi
-if [ "$PACKAGE_BRANCH" = "master" ]; then
-    stage_package "$DEST_DIR" "$COMMIT_HASH"
-else
-    stage_package "$DEST_DIR" ""
-fi
-printf '%s\n' "$COMMIT_HASH" > "$DEST_DIR/current_version_commit_hash.txt"
-if [ "$PACKAGE_BRANCH" = "master" ]; then
-    python3 makefiles/pack_scripts.py "$DEST_DIR"
-else
-    echo 'return {branch="dev"}' > "$DEST_DIR/build_info.lua"
-    echo "WARN: dev 安装包记录的是本地 dev commit；请确认该 commit 已推送到服务器 dev" >&2
-fi
+stage_desktop_package "$DEST_DIR"
 
 # Download Windows 7za.exe if not cached
 SZ7ZA_EXE=".versions/7za.exe"
