@@ -53370,6 +53370,10 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 			if elephant then
 				for i = 3, #this.render.sprites do
 					local rider = this.render.sprites[i]
+					if i > 3 then
+						local target = targets[math.min(i - 3, #targets)]
+						rider.flip_x = target.pos.x < this.pos.x + rider.offset.x
+					end
 					if i > 3 or action == "playIn" then
 						rider.name, rider.ts, rider.loop = action, ts, false
 					end
@@ -53437,7 +53441,11 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					next_action = ts + 1.15
 					for i = 1, 2 do
 						local target = targets[math.min(i, #targets)]
-						local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", v(this.pos.x + this.render.sprites[i + 3].offset.x, this.pos.y + 70))
+						local rider = this.render.sprites[i + 3]
+						local origin = this.pos + rider.offset
+						origin.x = origin.x + (rider.flip_x and -5 or 5)
+						origin.y = origin.y + 14
+						local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin, true)
 						b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
 						b.bullet.source_id, b.bullet.target_id = this.id, target.id
 					end

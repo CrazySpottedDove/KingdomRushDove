@@ -20422,6 +20422,7 @@ tt.bullet.pop = nil
 tt.bullet.miss_decal = "kr4_hh_legion_archer_arrow_0005"
 tt.render.sprites[1].name = "kr4_hh_legion_archer_arrow_travel"
 tt.render.sprites[1].animated = true
+tt.render.sprites[1].flip_x = true
 
 tt = RT("bullet_kr4_hh_pot", "arrow")
 tt.bullet.damage_min = 8
@@ -20504,6 +20505,8 @@ tt.render.sprites[1].z = Z_EFFECTS
 tt = RT("bullet_kr4_hh_carpet", "bullet_griffin_bombardier")
 tt.bullet.damage_min = 48
 tt.bullet.damage_max = 72
+tt.bullet.damage_bans = F_ENEMY
+tt.bullet.use_hit_offset = true
 tt.bullet.flight_time = 0.5
 tt.bullet.pop = nil
 tt.bullet.miss_decal = nil

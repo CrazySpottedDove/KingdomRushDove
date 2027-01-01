@@ -5645,6 +5645,8 @@ tt.teleports = {{92, 3, 97}, {117, 2, 122}}
 
 tt = RT("enemy_boss_great_t", "boss")
 tt.health.dead_lifetime = 11
+tt.health.ignore_damage = true
+tt.health_bar.hidden = true
 AC(tt, "melee")
 tt.enemy.gold = 0
 tt.enemy.lives_cost = 20
@@ -5681,7 +5683,12 @@ tt.melee.attacks[1].count = 20
 tt.melee.attacks[1].hit_time = 0.33
 tt.melee.attacks[1].hit_offset = v(65, 0)
 tt.melee.attacks[1].hit_fx = "fx_kr4_great_t_hit1"
-tt.melee.attacks[1].sound_hit = "kr4_enemies_boss_great_t_hit_melee"
+tt.melee.attacks[1].hit_fx_offset = v(0, 19)
+tt.melee.attacks[1].hit_decal = "decal_kr4_great_t_melee"
+tt.melee.attacks[1].sound = "kr4_enemies_boss_great_t_hit_melee"
+tt.melee.attacks[1].sound_args = {
+	delay = 0.3
+}
 
 for i, name in ipairs({"enemy_lord_of_afterlife", "enemy_lord_of_afterlife_2"}) do
 	tt = RT(name, "boss")

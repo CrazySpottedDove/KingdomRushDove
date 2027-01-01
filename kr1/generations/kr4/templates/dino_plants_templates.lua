@@ -171,6 +171,8 @@ tt.main_script.update = function(this, store)
 					end
 					simulation:queue_remove_entity(tongue)
 					if store.entities[target.id] and not target.health.dead then
+						local bar_hidden = target.health_bar.hidden
+						U.bans_add(target.vis, F_ALL)
 						U.unblock_all(store, target)
 						SU.stun_inc(target)
 						U.sprites_hide(target, nil, nil, true)
@@ -186,15 +188,20 @@ tt.main_script.update = function(this, store)
 						local spit = SU.insert_sprite(store, "decal_kr4_carnivorous_plant_spit_proyectile", v(this.pos.x + (flip and 10 or -10), this.pos.y + 45))
 						spit.to = to
 						U.y_wait_unconditional(store, 0.45)
-						target.nav_path.pi, target.nav_path.ni = pi, ni
-						target.pos.x, target.pos.y = to.x, to.y
-						U.set_destination(target, P:next_entity_node(target, store.tick_length))
-						local mod = E:create_entity("mod_kr4_plant_sickness")
-						mod.modifier.source_id, mod.modifier.target_id = this.id, target.id
-						simulation:queue_insert_entity(mod)
+						if store.entities[target.id] and not target.health.dead then
+							U.unblock_all(store, target)
+							target.motion.forced_waypoint = nil
+							target.nav_path.pi, target.nav_path.ni = pi, ni
+							target.pos.x, target.pos.y = to.x, to.y
+							U.set_destination(target, P:next_entity_node(target, store.tick_length))
+							target.health_bar.hidden = bar_hidden
+							local mod = E:create_entity("mod_kr4_plant_sickness")
+							mod.modifier.source_id, mod.modifier.target_id = this.id, target.id
+							simulation:queue_insert_entity(mod)
+						end
 						U.sprites_show(target, nil, nil, true)
-						target.health_bar.hidden = false
 						SU.stun_dec(target)
+						U.bans_remove(target.vis, F_ALL)
 					end
 					target.swallowed = nil
 					U.animation_start_default(this, "idle", nil, store.tick_ts, true)

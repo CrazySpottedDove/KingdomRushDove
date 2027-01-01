@@ -13,6 +13,7 @@ local v = V.v
 
 local tt = E:register_t("decal_kr4_bush_easter_egg", "decal_kr4_dino_click")
 tt.render.sprites[1].prefix = "kr4_bush_easter_egg"
+tt.render.sprites[1].z = Z_OBJECTS
 tt.random_run = true
 tt.repeatable = true
 tt.ui.click_rect = V.r(-45, -30, 90, 64)
@@ -27,7 +28,7 @@ tt = E:register_t("decal_kr4_cueva_break", "decal")
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_cueva_break"
 tt.render.sprites[1].name = "run"
-tt.render.sprites[1].z = Z_OBJECTS_COVERS
+tt.render.sprites[1].z = Z_FLYING_HEROES + 2
 
 tt = E:register_t("decal_kr4_great_t_eaten_decal", "decal_tween")
 tt.tween.remove = false
@@ -72,6 +73,17 @@ for _, name in ipairs({"hit1", "hit2", "instakill", "meteor_explosion", "rugido_
 	tt.render.sprites[1].name = "run"
 end
 
+tt = E:register_t("decal_kr4_great_t_melee", "decal_scripted")
+tt.render.sprites[1].exo = true
+tt.render.sprites[1].prefix = "kr4_great_t_decal_instakill"
+tt.render.sprites[1].name = "start"
+tt.render.sprites[1].z = Z_DECALS + 1
+tt.animation_in = "start"
+tt.animation_loop = "run"
+tt.loop_time = 1.5
+tt.animation_end = "end"
+tt.main_script.update = scripts.fx_utils.in_loop_out
+
 tt = E:register_t("decal_kr4_great_t_heal", "decal_scripted")
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_heal"
@@ -81,13 +93,14 @@ tt.main_script.update = function(this, store)
 	local boss = this.target
 	this.pos = boss.pos
 	U.y_animation_play_default(this, "start", nil, store.tick_ts)
-	U.animation_start_default(this, "run", nil, store.tick_ts, true)
+	U.animation_start(this, "run", nil, store.tick_ts, true, 1, true)
+	local start = store.tick_ts
 	for i = 1, 40 do
 		if boss.health.dead or not store.entities[boss.id] then
 			break
 		end
 		U.heal(boss, 50)
-		U.y_wait_unconditional(store, 0.1)
+		U.y_wait_unconditional(store, start + i * 0.1 - store.tick_ts)
 	end
 	U.y_animation_play_default(this, "end", nil, store.tick_ts)
 	simulation:queue_remove_entity(this)
@@ -118,20 +131,26 @@ tt.main_script.update = function(this, store)
 	simulation:queue_remove_entity(this)
 end
 
-tt = E:register_t("decal_kr4_great_t_proyectile", "decal_scripted")
+tt = E:register_t("ps_kr4_great_t_bolt", "particle_system")
+tt.particle_system.name = "kr4_great_t_trail_run"
+tt.particle_system.animated = true
+tt.particle_system.loop = false
+tt.particle_system.emission_rate = 60
+tt.particle_system.particle_lifetime = {0.5, 0.5}
+tt.particle_system.scales_x = {-1}
+
+tt = E:register_t("bolt_kr4_great_t", "bolt_enemy")
+tt.bullet.damage_type = DAMAGE_PHYSICAL
+tt.bullet.damage_min, tt.bullet.damage_max = 125, 150
+tt.bullet.align_with_trajectory = true
+tt.bullet.max_track_distance = nil
+tt.bullet.hit_fx = "fx_kr4_great_t_hit2"
+tt.bullet.particles_name = "ps_kr4_great_t_bolt"
+tt.sound_events.insert = "dwarves_boss_dwarf_missile_release"
 tt.render.sprites[1].exo = true
 tt.render.sprites[1].prefix = "kr4_great_t_proyectile"
 tt.render.sprites[1].name = "run"
-tt.render.sprites[1].z = Z_EFFECTS
-tt.main_script.update = function(this, store)
-	local target = this.target
-	S:queue("dwarves_boss_dwarf_missile_release")
-	local dest = target.pos + target.unit.hit_offset
-	SU.y_fly_to(this, store, dest, 0.6, 85)
-	SU.insert_sprite(store, "fx_kr4_great_t_hit2", dest)
-	U.queue_damage(store, E.assign_damage(DAMAGE_PHYSICAL, math.random(125, 150), this.source_id, target.id))
-	simulation:queue_remove_entity(this)
-end
+tt.render.sprites[1].ignore_start = true
 
 tt = E:register_t("decal_kr4_great_t_meteor_shadow", "decal_scripted")
 tt.render.sprites[1].exo = true
@@ -142,7 +161,7 @@ tt.render.sprites[1].alpha = 125
 tt.main_script.update = function(this, store)
 	U.y_wait_unconditional(store, this.delay + 0.5)
 	local dx = math.random(0, 1) == 0 and 200 or -200
-	local meteor = SU.insert_sprite(store, "decal_kr4_great_t_meteor", v(this.pos.x + dx, this.pos.y + 900))
+	local meteor = SU.insert_sprite(store, "decal_kr4_great_t_meteor", v(this.pos.x + dx, this.pos.y + 900), true)
 	meteor.render.sprites[1].r = math.atan2(-900, -dx)
 	SU.y_fly_to(meteor, store, this.pos, 0.75, 0)
 	simulation:queue_remove_entity(meteor)
@@ -234,29 +253,30 @@ tt.main_script.update = function(this, store)
 	end
 	signal.emit("hide-gui")
 	signal.emit("start-cinematic")
+	local hits_start = store.tick_ts
+	U.animation_start_default(this, "shake1", nil, hits_start, false)
 	for i = 1, 3 do
 		S:queue("stage_kr4_032_boss_entrance_hit_" .. i)
-		U.animation_start_default(this, "shake1", nil, store.tick_ts, false)
 		U.y_animation_play_default(this.cave, "grieta" .. i, nil, store.tick_ts)
 		U.animation_start_default(this.cave, "idle" .. (i + 1), nil, store.tick_ts, true)
-		U.y_animation_wait_default(this)
+		U.y_wait_unconditional(store, hits_start + i * 0.7 - store.tick_ts)
 	end
 	speak("BOSSFIGHT_START_1", "speak")
 	S:queue("stage_kr4_032_boss_entrance_break")
 	U.animation_start_default(this, "shake2", nil, store.tick_ts, false)
 	U.y_animation_play_default(this.cave, "break", nil, store.tick_ts)
 	U.animation_start_default(this.cave, "idle5", nil, store.tick_ts, true)
-	local boss = E:create_entity("enemy_boss_great_t")
-	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 7, 1, P:get_start_node(7)
-	boss.pos = P:node_pos(7, 1, boss.nav_path.ni)
-	simulation:queue_insert_entity(boss)
-	signal.emit("end-cinematic")
-	signal.emit("show-gui")
-	signal.emit("boss_fight_start", boss)
-	local start, index, cycle = store.tick_ts, 1, 0
 	U.y_animation_wait_default(this)
 	this.render.sprites[1].hidden = true
-	while store.entities[boss.id] do
+	local boss = E:create_entity("enemy_boss_great_t")
+	boss.nav_path.pi, boss.nav_path.spi, boss.nav_path.ni = 7, 1, 20
+	boss.pos = P:node_pos(7, 1, boss.nav_path.ni)
+	simulation:queue_insert_entity(boss)
+	while boss.health.ignore_damage do
+		coroutine.yield()
+	end
+	local start, index, cycle = store.tick_ts, 1, 0
+	while store.entities[boss.id] and not boss.defeated do
 		local event = reinforcements[index]
 		if cycle < 4 and not boss.health.dead and store.tick_ts - start >= cycle * 60 + event[1] then
 			local e = E:create_entity("enemy_" .. event[4])

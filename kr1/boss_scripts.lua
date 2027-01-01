@@ -16138,11 +16138,12 @@ end
 scripts.enemy_boss_great_t = {}
 
 function scripts.enemy_boss_great_t.update(this, store)
-	this.health.ignore_damage = true
-	this.health_bar.hidden = true
 	U.y_animation_play_default(this, "spawn", true, store.tick_ts)
 	this.health_bar.hidden = false
 	this.health.ignore_damage = false
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
+	signal.emit("boss_fight_start", this)
 	local start = store.tick_ts
 	local roar, rain, crunch, shot = start + 12, start + 12, start + 8, start + 4
 	local check, meal = 0, 1
@@ -16212,7 +16213,7 @@ function scripts.enemy_boss_great_t.update(this, store)
 				if not SU.y_enemy_wait(store, this, 0.35) then
 					for _, tower in pairs(store.towers) do
 						if tower.tower.can_be_mod and not tower.tower_holder then
-							local block = SU.insert_sprite(store, "decal_kr4_great_t_rugido_decal", tower.pos)
+							local block = SU.insert_sprite(store, "decal_kr4_great_t_rugido_decal", v(tower.pos.x, tower.pos.y + 21))
 							block.tower_target, block.source = tower, this
 						end
 					end
@@ -16235,8 +16236,13 @@ function scripts.enemy_boss_great_t.update(this, store)
 				U.animation_start_default(this, action, flip, ts, false)
 				if not SU.y_enemy_wait(store, this, 0.6) then
 					S:queue("kr4_enemies_boss_great_t_hit_ranged")
-					local rock = SU.insert_sprite(store, "decal_kr4_great_t_proyectile", V.v(this.pos.x + (flip and -35 or 35), this.pos.y + 90), flip)
-					rock.target, rock.source_id = target, this.id
+					local bolt = SU.insert_sprite(store, "bolt_kr4_great_t", v(this.pos.x + (flip and -35 or 35), this.pos.y + 90), true)
+					local b = bolt.bullet
+					b.from, b.to = V.vclone(bolt.pos), target.pos + target.unit.hit_offset
+					b.target_id, b.source_id = target.id, this.id
+					b.min_speed = b.from:dist(b.to) * 30 / 13
+					b.max_speed = b.min_speed
+					bolt.render.sprites[1].r = V.angleTo(b.to.x - b.from.x, b.to.y - b.from.y)
 				end
 			else
 				local flip = target.pos.x < this.pos.x
@@ -16262,17 +16268,21 @@ function scripts.enemy_boss_great_t.update(this, store)
 		end
 		coroutine.yield()
 	end
+	signal.emit("hide-gui")
+	signal.emit("start-cinematic")
 	this.health_bar.hidden = true
+	U.unblock_all(store, this)
 	S:queue("kr4_enemies_boss_great_t_death", {
 		delay = 0.0666
 	})
 	LU.kill_all_enemies(store, true)
 	local death_ts = store.tick_ts
 	U.y_animation_play_default(this, "death", nil, death_ts)
-	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)
+	U.animation_start(this, "deathLoop", nil, store.tick_ts, true, 1, true)
 	U.y_wait_unconditional(store, death_ts + 6 - store.tick_ts)
+	signal.emit("end-cinematic")
+	signal.emit("show-gui")
 	this.defeated = true
-	simulation:queue_remove_entity(this)
 end
 
 scripts.enemy_lord_of_afterlife = {}
