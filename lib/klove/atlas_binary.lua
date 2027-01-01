@@ -112,71 +112,104 @@ function AB.pack(frames, force_astc)
 	return table.concat(parts)
 end
 
---- 解析二进制字符串，返回与旧字节码一致的 info 结构 {keys, values, count}
-function AB.unpack(data)
-	if type(data) ~= "string" or #data < 9 or data:sub(1, 4) ~= AB.MAGIC then
+local record = ffi.typeof([[
+	struct __attribute__((packed)) {
+		uint16_t page, x, y, w, h, aw, ah, tx, ty;
+		float scale;
+		uint16_t sw, sh, aliases;
+	}
+]])
+local record_ptr = ffi.typeof("const $ *", record)
+local record_size = ffi.sizeof(record)
+
+--- 按文件顺序解析图集，页与帧的回调分别返回供帧与别名使用的标识。
+function AB.read(data, page, frame, alias)
+	if type(data) ~= "string" or #data < 11 or data:sub(1, 4) ~= AB.MAGIC then
 		return nil, "bad magic"
 	end
-	local pos = 5
-	local ver = data:byte(pos)
-	pos = pos + 1
-	if ver ~= AB.VERSION then
-		return nil, "unsupported version " .. tostring(ver)
+	if data:byte(5) ~= AB.VERSION then
+		return nil, "unsupported version " .. data:byte(5)
 	end
 
-	local function ru16()
-		local a, b = data:byte(pos, pos + 1)
-		pos = pos + 2
-		return (a or 0) + (b or 0) * 256
-	end
-	local function ru32()
-		local a, b, c, d = data:byte(pos, pos + 3)
-		pos = pos + 4
-		return (a or 0) + (b or 0) * 256 + (c or 0) * 65536 + (d or 0) * 16777216
-	end
-	local function rf32()
-		fu.u = ru32()
-		return fu.f
-	end
-	local function rstr()
-		local n = ru16()
-		local s = data:sub(pos, pos + n - 1)
-		pos = pos + n
-		return s
-	end
-
-	local n = ru32()
-	local na = ru16()
-	local atlas = {}
-	for i = 1, na do
-		atlas[i] = rstr()
-	end
-
-	local info = {
-		keys = {},
-		values = {},
-		count = n
-	}
-	for i = 1, n do
-		local key = rstr()
-		local ai = ru16()
-		local fq1, fq2, fq3, fq4 = ru16(), ru16(), ru16(), ru16()
-		local aw, ah = ru16(), ru16()
-		local t1, t2 = ru16(), ru16()
-		local ref = rf32()
-		local s1, s2 = ru16(), ru16()
-		local ac = ru16()
-		local alias = nil
-		if ac > 0 then
-			alias = {}
-			for j = 1, ac do
-				alias[j] = rstr()
+	local a, b, c, d, lo, hi = data:byte(6, 11)
+	local count = a + b * 256 + c * 65536 + d * 16777216
+	local bytes = ffi.cast("const uint8_t *", data)
+	local page_count = lo + hi * 256
+	local pos = 11
+	local function skip_names(n)
+		for i = 1, n do
+			if pos + 2 > #data then
+				return false
 			end
+			pos = pos + 2 + bytes[pos] + bytes[pos + 1] * 256
 		end
-		info.keys[i] = key
-		info.values[i] = {atlas[ai], {fq1, fq2, fq3, fq4, aw, ah}, {t1, t2}, ref, {s1, s2}, alias}
+		return pos <= #data
 	end
-	return info
+
+	if not skip_names(page_count) then
+		return nil, "truncated page name"
+	end
+	for i = 1, count do
+		if not skip_names(1) or pos + record_size > #data then
+			return nil, "truncated frame"
+		end
+		local r = ffi.cast(record_ptr, bytes + pos)
+		if r.page == 0 or r.page > page_count then
+			return nil, "invalid page index"
+		end
+		pos = pos + record_size
+		if not skip_names(r.aliases) then
+			return nil, "truncated alias"
+		end
+	end
+
+	pos = 11
+	local function read_name()
+		local size = bytes[pos] + bytes[pos + 1] * 256
+		pos = pos + 2 + size
+		return data:sub(pos - size + 1, pos)
+	end
+
+	local pages = {}
+	for i = 1, page_count do
+		pages[i] = page(read_name())
+	end
+	for i = 1, count do
+		local key = read_name()
+		local r = ffi.cast(record_ptr, bytes + pos)
+		pos = pos + record_size
+		local aliases = r.aliases
+		local id = frame(key, pages[r.page], r.x, r.y, r.w, r.h, r.aw, r.ah, r.tx, r.ty, r.scale, r.sw, r.sh)
+		for j = 1, aliases do
+			alias(id, read_name())
+		end
+	end
+	return count
+end
+
+--- 解析二进制字符串，返回与旧字节码一致的 info 结构 {keys, values, count}
+function AB.unpack(data)
+	local keys, values = {}, {}
+	local count, err = AB.read(data, function(name)
+		return name
+	end, function(key, atlas, x, y, w, h, aw, ah, tx, ty, ref, sw, sh)
+		local v = {atlas, {x, y, w, h, aw, ah}, {tx, ty}, ref, {sw, sh}}
+		keys[#keys + 1] = key
+		values[#values + 1] = v
+		return v
+	end, function(v, name)
+		local aliases = v[6] or {}
+		aliases[#aliases + 1] = name
+		v[6] = aliases
+	end)
+	if not count then
+		return nil, err
+	end
+	return {
+		keys = keys,
+		values = values,
+		count = count
+	}
 end
 
 --- 判断一段数据是否为图集二进制格式

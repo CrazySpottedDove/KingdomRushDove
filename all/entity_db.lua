@@ -16,20 +16,27 @@ local entity_db = {
 
 require("table.clear")
 
-function entity_db:Load()
+--- 进关时直接接管模板快照，图鉴等可重复加载的场景仍保留独立快照。
+---@param consume_backup boolean?
+function entity_db:Load(consume_backup)
 	gc.unpin(self.entities)
 	gc.unpin(self.components)
 	self.last_id = 1
 	self.loaded = true
 
 	table.clear(self.entities)
-	if not self.entities_backup then
-		self:load()
-		self.entities_backup = copy(self.entities)
+	local backup = self.entities_backup
+	if backup then
+		for k, v in pairs(backup) do
+			self.entities[k] = consume_backup and v or copy(v)
+		end
+		if consume_backup then
+			self.entities_backup = nil
+		end
 	else
-		-- 已有实体数据库备份时，直接拷贝即可。components 约定为只读数据，无需重复拷贝。
-		for k, v in pairs(self.entities_backup) do
-			self.entities[k] = copy(v)
+		self:load()
+		if not consume_backup then
+			self.entities_backup = copy(self.entities)
 		end
 	end
 end
@@ -62,11 +69,6 @@ end
 
 --- 在 DI:patch_templates() 后调用，负责进行一些预计算工作。
 function entity_db:precompute()
-end
-
---- 进入局内后不再需要模板快照，释放这份深拷贝。
-function entity_db:clear_backup()
-	self.entities_backup = nil
 end
 
 --- 确认 entity_db 已加载

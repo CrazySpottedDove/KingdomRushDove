@@ -67,8 +67,7 @@ function screen:update(dt)
 	local init_coro = self.director_ref.queued_item_init_co
 
 	-- 优先保证资源加载的并行线程启动
-	local s_done = S:queue_load_done()
-	local i_done = I:queue_load_done()
+	local resources_ready = self.director_ref:queued_item_ready(dt)
 
 	-- 同时执行初始化逻辑协程，让 lua 端也不要闲着
 	if init_coro and coroutine.status(init_coro) ~= "dead" then
@@ -89,7 +88,7 @@ function screen:update(dt)
 	self.progress[3] = (init_coro and coroutine.status(init_coro) ~= "dead") and (self.director_ref.queued_item.progress or 0) or 1
 
 	-- 检查工作是否已经完成
-	if i_done and s_done then
+	if resources_ready then
 		-- 没有初始化协程，那就结束
 		if not init_coro then
 			self.hold_enabled = false
