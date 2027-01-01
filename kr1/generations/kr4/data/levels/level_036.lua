@@ -4,12 +4,16 @@ local V = require("lib.klua.vector")
 
 local level = {}
 
+local west_door, west_exit = V.v(135, 624), V.v(135, 592)
+local middle_door, middle_exit = V.v(417, 362), V.v(417, 326)
+local barracks_door, barracks_exit = V.v(611, 650), V.v(611, 611)
+
 local events = {
 	{
 		1,
 		27,
-		613,
-		643,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		120,
@@ -22,8 +26,8 @@ local events = {
 	{
 		2,
 		2,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -36,8 +40,8 @@ local events = {
 	{
 		2,
 		25,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -50,8 +54,8 @@ local events = {
 	{
 		2,
 		39,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -66,8 +70,8 @@ local events = {
 	{
 		3,
 		17,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -88,8 +92,8 @@ local events = {
 	{
 		5,
 		12,
-		613,
-		643,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		120,
@@ -102,8 +106,8 @@ local events = {
 	{
 		5,
 		17,
-		613,
-		643,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		120,
@@ -116,8 +120,8 @@ local events = {
 	{
 		7,
 		33,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -142,8 +146,8 @@ local events = {
 	{
 		9,
 		0,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -156,8 +160,8 @@ local events = {
 	{
 		9,
 		0,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -170,8 +174,8 @@ local events = {
 	{
 		9,
 		0,
-		613,
-		650,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		110,
@@ -184,8 +188,8 @@ local events = {
 	{
 		9,
 		50,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -198,8 +202,8 @@ local events = {
 	{
 		9,
 		50,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -212,8 +216,8 @@ local events = {
 	{
 		9,
 		50,
-		613,
-		650,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		110,
@@ -230,8 +234,8 @@ local events = {
 	{
 		11,
 		45,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -244,8 +248,8 @@ local events = {
 	{
 		11,
 		45,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -266,8 +270,8 @@ local events = {
 	{
 		13,
 		0,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -280,8 +284,8 @@ local events = {
 	{
 		13,
 		0,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -294,8 +298,8 @@ local events = {
 	{
 		13,
 		0,
-		613,
-		650,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		110,
@@ -308,8 +312,8 @@ local events = {
 	{
 		13,
 		25,
-		613,
-		643,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		120,
@@ -322,8 +326,8 @@ local events = {
 	{
 		13,
 		30,
-		613,
-		643,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		120,
@@ -336,8 +340,8 @@ local events = {
 	{
 		13,
 		70,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -350,8 +354,8 @@ local events = {
 	{
 		13,
 		70,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -364,8 +368,8 @@ local events = {
 	{
 		15,
 		8,
-		613,
-		650,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		110,
@@ -378,8 +382,8 @@ local events = {
 	{
 		15,
 		13,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -394,8 +398,8 @@ local events = {
 	{
 		15,
 		15,
-		613,
-		650,
+		barracks_door,
+		barracks_exit,
 		8,
 		1,
 		110,
@@ -410,8 +414,8 @@ local events = {
 	{
 		15,
 		18,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,
@@ -424,8 +428,8 @@ local events = {
 	{
 		15,
 		20,
-		410,
-		362,
+		middle_door,
+		middle_exit,
 		1,
 		1,
 		74,
@@ -438,8 +442,8 @@ local events = {
 	{
 		15,
 		25,
-		129,
-		619,
+		west_door,
+		west_exit,
 		8,
 		1,
 		50,

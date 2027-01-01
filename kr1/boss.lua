@@ -5817,7 +5817,7 @@ tt.unit.size = UNIT_SIZE_LARGE
 tt.vis.bans = bor(F_INSTAKILL, F_TELEPORT, F_POLYMORPH, F_EAT, F_STUN, F_MOD)
 
 tt = RT("enemy_mirage_path", "boss")
-tt.health.dead_lifetime = 12
+tt.health.ignore_delete_after = true
 tt.enemy.gold = 0
 tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(15, 0)
@@ -5870,7 +5870,7 @@ tt.enemy.gold = 0
 tt.motion.max_speed = 0
 
 tt = RT("enemy_alric", "boss")
-tt.health.dead_lifetime = 12
+tt.health.ignore_delete_after = true
 tt.enemy.gold = 35
 tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(15, 0)
@@ -5936,7 +5936,7 @@ tt.jumps = {{
 	pi = 4,
 	ni = 108
 }}
-tt.health.dead_lifetime = 12
+tt.health.ignore_delete_after = true
 tt.enemy.gold = 35
 tt.enemy.lives_cost = 20
 tt.enemy.melee_slot = v(15, 0)

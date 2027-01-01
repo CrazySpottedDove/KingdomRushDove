@@ -35,4 +35,8 @@ return {{
 	date = "2027-01-01",
 	author = "CrazySpottedDove",
 	message = "fix: 修正36关喷泉错位问题"
+}, {
+	date = "2027-01-01",
+	author = "CrazySpottedDove",
+	message = "fix: 修正部分移植还原性问题"
 }}

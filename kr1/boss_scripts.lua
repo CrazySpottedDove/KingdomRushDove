@@ -16727,18 +16727,12 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 		cinematic.speak(store, key .. "END_TAUNT_" .. i, v(this.pos.x, this.pos.y + (mirage and 50 or 65)), "bottom", color, 2.5)
 		U.y_wait_unconditional(store, 2.5)
 	end
-	if mirage then
-		S:queue("mirage_special_teleport")
-		local smoke = SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
-		U.sprites_hide(this)
-		U.y_animation_wait_default(smoke)
-	elseif not alric then
+	if not mirage and not alric then
 		U.y_animation_play_default(this, "deathEnd", nil, store.tick_ts)
 	end
 	signal.emit("end-cinematic")
 	signal.emit("show-gui")
 	this.defeated = true
-	simulation:queue_remove_entity(this)
 end
 
 return scripts

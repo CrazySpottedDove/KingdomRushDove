@@ -4500,6 +4500,7 @@ function scripts.ray_enemy.update(this, store)
 
 	local ho = V.v(0, 0)
 	local dest = b.to and V.vclone(b.to) or V.vclone(target.pos)
+	local hit_offset = b.use_hit_offset and target.unit.hit_offset
 
 	s.scale = V.v(1, 1)
 
@@ -4549,7 +4550,8 @@ function scripts.ray_enemy.update(this, store)
 	local targets
 
 	if b.damage_radius and b.damage_radius > 0 then
-		targets = U.find_soldiers_in_range(store.soldiers, dest, 0, b.damage_radius, b.vis_flags, b.vis_bans)
+		local hit_pos = hit_offset and dest - hit_offset or dest
+		targets = U.find_soldiers_in_range(store.soldiers, hit_pos, 0, b.damage_radius, b.vis_flags, b.vis_bans)
 	else
 		targets = {target}
 	end

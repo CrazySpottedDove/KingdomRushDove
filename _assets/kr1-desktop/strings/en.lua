@@ -206,7 +206,7 @@ local DYN = {
 	TOWER_WILD_MAGUS_WARD_DESCRIPTION_2 = "Every %$(T('tower_wild_magus').attacks.list[3].cooldown) * tcd%$ seconds, silences up to %$T('tower_wild_magus').powers.ward.target_count[level]%$ enemies, blocking their magical abilities for %$T('mod_ward').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_A_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[2].cooldown * tcd%$ seconds, throws a fireball towards the path, dealing %$T('tower_wizard').powers.skill_a.damage_min[level] * tdmg%$ magic explosion damage and burning enemies for %$T('tower_wizard').powers.skill_a.burn_damage[level]*tdmg%$ true damage every %$T('mod_firebook_aura').dps.damage_every%$ seconds over %$T('mod_firebook_aura').modifier.duration%$ seconds.",
 	TOWER_WIZARD_SKILL_B_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[3].cooldown * tcd%$ seconds, grants a %$(T('tower_wizard').attacks.list[3].damage_factor[level] - 1)%$% damage buff to all towers within range for %$T('tower_wizard').attacks.list[3].duration[level]%$ seconds.",
-	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage."
+	TOWER_WIZARD_SKILL_C_DESCRIPTION_1 = "Every %$T('tower_wizard').attacks.list[4].cooldown * tcd%$ seconds, throws a magic book towards the path, releasing %$T('aura_wizard_skill_c').bullet_count[level]%$ projectiles that strike enemies, each dealing %$T('aura_wizard_skill_c').min_damage[level] * tdmg%$-%$T('aura_wizard_skill_c').max_damage[level] * tdmg%$ magic damage.",
 }
 
 return {
@@ -5993,6 +5993,12 @@ return {
 	PLUGIN_MGR_ERR_BATCH_QUERY_PARSE = "Failed to parse the batch query response",
 	PLUGIN_MGR_ERR_CANNOT_CHOOSE_PACK_SITE = "Could not choose a pack store site",
 	PLUGIN_MGR_ERR_CANNOT_CHOOSE_STORE_SITE = "Could not choose a plugin store site",
+	PLUGIN_MGR_ERR_CONFIG_EMPTY = "Configuration file %s is empty.",
+	PLUGIN_MGR_ERR_CONFIG_ENTRY = "Expected entry “%s” in config.lua, got “%s”.",
+	PLUGIN_MGR_ERR_CONFIG_READ = "Cannot read configuration file %s.",
+	PLUGIN_MGR_ERR_CONFIG_RETURN = "%s must return a table, got %s.",
+	PLUGIN_MGR_ERR_CONFIG_RUNTIME = "Configuration runtime error (%s)",
+	PLUGIN_MGR_ERR_CONFIG_SYNTAX = "Configuration syntax error (%s)",
 	PLUGIN_MGR_ERR_CONFIG_WRITE = "Failed to write the plugin config.lua",
 	PLUGIN_MGR_ERR_COVER_TOO_LARGE = "The cover image must not exceed 100 MB",
 	PLUGIN_MGR_ERR_COVER_UPLOAD = "Cover upload failed: %s",
@@ -6051,9 +6057,7 @@ return {
 	PLUGIN_MGR_ERR_PLUGIN_LIST_PARSE = "Failed to parse the plugin list",
 	PLUGIN_MGR_ERR_PLUGIN_NO_ENTRY = "The plugin is missing an entry field",
 	PLUGIN_MGR_ERR_PLUGIN_NO_FILENAME = "The plugin is missing a download filename",
-	PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE = "The package’s config.lua is invalid or does not match “%s”.",
-	PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE = "Cannot read your saved settings in %s. The original plugin is unchanged.",
-	PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG = "The package contains an invalid %s_config.lua file.",
+	PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE = "Cannot read saved settings. The original plugin is unchanged. %s",
 	PLUGIN_MGR_ERR_UNKNOWN = "Unknown error",
 	PLUGIN_MGR_ERR_UNZIP_PACK = "Failed to unzip the pack: %s",
 	PLUGIN_MGR_ERR_UPLOAD = "Upload failed: %s",

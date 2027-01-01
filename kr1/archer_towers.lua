@@ -228,7 +228,7 @@ for i, p in ipairs({vec_2(22, 45), vec_2(40, 35), vec_2(58, 30), vec_2(77, 35), 
 	mod_crossbow_eagle.render.sprites[i + 1].name = "idle"
 	mod_crossbow_eagle.render.sprites[i + 1].anchor.y = 0.21
 	mod_crossbow_eagle.render.sprites[i + 1].offset = vec_2(p.x - 58, p.y - 27)
-	mod_crossbow_eagle.render.sprites[i + 1].ts = math.random()
+	mod_crossbow_eagle.render.sprites[i + 1].ts = E.template_rng:random()
 end
 
 local decal_crossbow_eagle_preview = RT("decal_crossbow_eagle_preview", "decal_tween")

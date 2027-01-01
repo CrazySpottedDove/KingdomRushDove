@@ -53291,7 +53291,9 @@ function scripts.enemy_mirage_clon.update(this, store)
 		end
 		coroutine.yield()
 	end
-	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
+	if not store.level.boss_defeated then
+		SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
+	end
 	U.animation_start_default(this, "death", nil, store.tick_ts, false)
 end
 
@@ -53338,6 +53340,7 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 	local sprite = this.render.sprites[1]
 	local np = this.nav_path
 	local elephant = name == "enemy_war_elephant" or name == "enemy_elephant_lancer"
+	local mounts = elephant and E:get_template(name).render.sprites
 	local next_check, next_action, next_block = 0, 0, 0
 	local last_x, last_y = this.pos.x, this.pos.y
 	local dodge_node = 20
@@ -53353,23 +53356,49 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 	end
 	local function ready()
 		local ts = store.tick_ts
-		if ts < next_check or this.health.dead or not P:is_node_valid(np.pi, np.ni) then
+		if this.health.dead then
 			return false
 		end
-		next_check = ts + 0.15
 		if elephant then
 			for i = 3, #this.render.sprites do
 				local rider = this.render.sprites[i]
-				rider.flip_x = sprite.flip_x
-				rider.offset.x = math.abs(rider.offset.x) * (sprite.flip_x and 1 or -1)
-			end
-			if last_x ~= this.pos.x or last_y ~= this.pos.y then
-				last_x, last_y = this.pos.x, this.pos.y
-				for _, unit in ipairs(U.find_soldiers_in_range(store.soldiers, this.pos, 0, 30, F_AREA, F_FLYING) or {}) do
-					local mod = E:create_entity("mod_war_elephant_dot")
-					mod.modifier.source_id, mod.modifier.target_id = this.id, unit.id
-					simulation:queue_insert_entity(mod)
+				rider.offset.x = sprite.flip_x and rider.flipped_x or mounts[i].offset.x
+				if rider.name == "range" and rider.runs > 0 then
+					rider.name, rider.loop = "idle", true
 				end
+				if rider.name == "range" then
+					if targets then
+						local target = targets[math.min(i - 3, #targets)]
+						rider.flip_x = target.pos.x < this.pos.x + rider.offset.x
+					end
+				else
+					rider.flip_x = sprite.flip_x
+				end
+			end
+			if name == "enemy_elephant_lancer" and targets and ts - this.render.sprites[4].ts >= 0.5 then
+				for i = 1, 2 do
+					local target = targets[math.min(i, #targets)]
+					local rider = this.render.sprites[i + 3]
+					local origin = this.pos + rider.offset
+					origin.x = origin.x + (rider.flip_x and -5 or 5)
+					origin.y = origin.y + 14
+					local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin, true)
+					b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
+					b.bullet.source_id, b.bullet.target_id = this.id, target.id
+				end
+				targets = nil
+			end
+		end
+		if ts < next_check or not P:is_node_valid(np.pi, np.ni) then
+			return false
+		end
+		next_check = ts + 0.15
+		if elephant and (last_x ~= this.pos.x or last_y ~= this.pos.y) then
+			last_x, last_y = this.pos.x, this.pos.y
+			for _, unit in ipairs(U.find_soldiers_in_range(store.soldiers, this.pos, 0, 30, F_AREA, F_FLYING) or {}) do
+				local mod = E:create_entity("mod_war_elephant_dot")
+				mod.modifier.source_id, mod.modifier.target_id = this.id, unit.id
+				simulation:queue_insert_entity(mod)
 			end
 		end
 		if not this.enemy.can_do_magic then
@@ -53415,31 +53444,52 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 		elseif name == "enemy_falconeer" then
 			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 0, 235, 0, 0)
 			action, delay = "spawnEagle", 0.2
-		else
+		elseif name == "enemy_elephant_lancer" then
 			targets = U.find_soldiers_in_range(store.soldiers, this.pos, 25, 250, F_RANGED, 0)
-			action, delay = "range", 0.5
+			if targets then
+				next_action = ts + 1.15
+				for i = 4, 5 do
+					local rider = this.render.sprites[i]
+					local target = targets[math.min(i - 3, #targets)]
+					rider.flip_x = target.pos.x < this.pos.x + rider.offset.x
+					rider.name, rider.ts, rider.loop, rider.runs = "range", ts, false, 0
+				end
+			end
+			return false
 		end
 		return targets ~= nil
 	end
 	while not this.health.dead do
 		if this.unit.is_stunned then
+			if name == "enemy_elephant_lancer" then
+				targets = nil
+				this.motion.speed.x, this.motion.speed.y = 0, 0
+				for i = 4, 5 do
+					local rider = this.render.sprites[i]
+					rider.name, rider.loop = "idle", true
+					rider.flip_x = sprite.flip_x
+				end
+			end
 			SU.y_enemy_stun(store, this)
+		elseif name == "enemy_elephant_lancer" then
+			local motion = this.motion
+			local dest = motion.forced_waypoint or P:next_entity_node(this, store.tick_length)
+			if dest then
+				U.set_destination(this, dest)
+				U.animation_start_default(this, "walk", dest.x < this.pos.x, store.tick_ts, true)
+				if U.walk_off__accel__unsnapped(this, store.tick_length) then
+					motion.forced_waypoint = nil
+				end
+			end
+			ready()
 		elseif not ready() then
 			SU.y_enemy_mixed_walk_melee_ranged(store, this, this.melee == nil, ready, ready)
 			next_check = 0
 		else
 			local ts = store.tick_ts
 			if elephant then
-				for i = 3, #this.render.sprites do
-					local rider = this.render.sprites[i]
-					if i > 3 then
-						local target = targets[math.min(i - 3, #targets)]
-						rider.flip_x = target.pos.x < this.pos.x + rider.offset.x
-					end
-					if i > 3 or action == "playIn" then
-						rider.name, rider.ts, rider.loop = action, ts, false
-					end
-				end
+				local drummer = this.render.sprites[3]
+				drummer.name, drummer.ts, drummer.loop = action, ts, false
 				U.animation_start_default(this, "idle", nil, ts, true)
 			else
 				U.animation_start_default(this, action, targets[1].pos.x < this.pos.x, ts, false)
@@ -53499,19 +53549,6 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					sprite.angles.walk = {"aloneWalk", "aloneWalkUp", "aloneWalkDown"}
 					sprite.angles.idle = {"aloneIdle"}
 					this.unit.death_animation = "aloneDeath"
-				elseif action == "range" then
-					next_action = ts + 1.15
-					for i = 1, 2 do
-						local target = targets[math.min(i, #targets)]
-						local rider = this.render.sprites[i + 3]
-						local origin = this.pos + rider.offset
-						origin.x = origin.x + (rider.flip_x and -5 or 5)
-						origin.y = origin.y + 14
-						local b = SU.insert_sprite(store, "bullet_kr4_hh_arrow", origin, true)
-						b.bullet.from, b.bullet.to = V.vclone(b.pos), V.vclone(target.pos)
-						b.bullet.source_id, b.bullet.target_id = this.id, target.id
-					end
-					SU.y_enemy_wait(store, this, 0.45)
 				else
 					next_action = ts + 5
 					S:queue("kr4_enemies_sandstorm_elephant_drums")
@@ -53530,9 +53567,8 @@ function scripts.enemy_kr4_sandstorm.update(this, store)
 					SU.y_enemy_wait(store, this, 0.45)
 				end
 				if elephant then
-					for i = 3, #this.render.sprites do
-						this.render.sprites[i].name, this.render.sprites[i].loop = "idle", true
-					end
+					local drummer = this.render.sprites[3]
+					drummer.name, drummer.loop = "idle", true
 				else
 					SU.y_enemy_animation_wait(this)
 				end
@@ -54523,10 +54559,6 @@ function scripts.boss_pirate.power_block(this, store)
 		block.pos.x, block.pos.y = block.pos.x + 2, block.pos.y - 2
 		button:add_child(block)
 		block:block()
-		while block.parent do
-			block:update(store.tick_length)
-			coroutine.yield()
-		end
 	end
 	simulation:queue_remove_entity(this)
 end

@@ -2295,10 +2295,13 @@ function PluginManagerView:_install_package(stage, item, task)
 		end
 	end
 
-	local cfg = plugin_paths.parse_install_config(dir .. "/config.lua", package_info.metadata)
+	local cfg, reason = plugin_paths.parse_install_config("config.lua", package_info.metadata)
 
-	if not cfg or cfg.entry ~= entry then
-		return false, string.format(_("PLUGIN_MGR_ERR_READ_CONFIG_AFTER_UPDATE"), entry)
+	if not cfg then
+		return false, reason
+	end
+	if cfg.entry ~= entry then
+		return false, string.format(_("PLUGIN_MGR_ERR_CONFIG_ENTRY"), entry, tostring(cfg.entry))
 	end
 
 	local name = type(cfg.name) == "string" and cfg.name or entry
@@ -2322,23 +2325,23 @@ function PluginManagerView:_install_package(stage, item, task)
 	local staged_path = dir .. "/" .. entry .. "_config.lua"
 	local preserved, pending
 
-	if package_info.saved then
+	if package_info.saved ~= nil then
 		if plugin_paths.archive(entry) then
-			preserved = plugin_paths.load_plugin_config(entry)
+			preserved, reason = plugin_paths.load_plugin_config(entry)
 		else
-			preserved = plugin_paths.parse_install_config(config_path, package_info.saved)
+			preserved, reason = plugin_paths.parse_install_config(config_path, package_info.saved)
 		end
 
 		if not preserved then
-			return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), config_path)
+			return false, string.format(_("PLUGIN_MGR_ERR_READ_LOCAL_CONFIG_BEFORE_UPDATE"), reason or config_path)
 		end
 	end
 
-	if package_info.staged then
-		local defaults = plugin_paths.parse_install_config(staged_path, package_info.staged)
+	if package_info.staged ~= nil then
+		local defaults, failure = plugin_paths.parse_install_config(entry .. "_config.lua", package_info.staged)
 
 		if not defaults then
-			return false, string.format(_("PLUGIN_MGR_ERR_READ_REMOTE_LOCAL_CONFIG"), entry)
+			return false, failure
 		end
 
 		local edits = self:_get_pending_config(entry)

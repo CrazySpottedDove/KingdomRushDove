@@ -220,8 +220,8 @@ function plugin_file.sync.inspect(stage, expected)
 		entry = entry,
 		backup = FS.getInfo(target) and backup,
 		metadata = FS.read(dir .. "/config.lua"),
-		saved = FS.getInfo(saved, "file") and (FS.read(saved) or ""),
-		staged = FS.getInfo(staged, "file") and (FS.read(staged) or "")
+		saved = FS.getInfo(saved, "file") and (FS.read(saved) or false),
+		staged = FS.getInfo(staged, "file") and (FS.read(staged) or false)
 	}
 end
 

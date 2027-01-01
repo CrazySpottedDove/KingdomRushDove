@@ -64,6 +64,14 @@ _G.love = setmetatable({}, {
 		return stub_fn
 	end
 })
+function love.math.newRandomGenerator()
+	return {
+		random = function(_, lower)
+			return lower or 0.5
+		end
+	}
+end
+
 _G.FPS = 30
 _G.REF_H = 768
 _G.REF_W = 1024

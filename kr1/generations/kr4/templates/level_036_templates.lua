@@ -6,6 +6,7 @@ for i = 1, 3 do
 	local s = E:clone_c("sprite")
 	s.prefix = "kr4_hh_hammerhold_roofarcher_layer" .. i
 	s.name = "spawn"
+	s.sort_y_offset = -70
 	s.draw_order = i
 	tt.render.sprites[i] = s
 end

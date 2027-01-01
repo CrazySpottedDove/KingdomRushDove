@@ -4251,7 +4251,7 @@ for i = 1, math.ceil(48) do
 	s.animated = false
 	s.anchor.y = 0
 	s.offset.y = i * 16 + 60
-	s.flip_x = math.random() < 0.5
+	s.flip_x = E.template_rng:random() < 0.5
 	s.z = Z_OBJECTS_SKY
 	tt.render.sprites[i] = s
 end

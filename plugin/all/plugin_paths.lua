@@ -160,19 +160,47 @@ function plugin_paths.has_plugin_config(entry)
 end
 
 function plugin_paths.parse_install_config(path, source)
-	local chunk = source and load(source, "@" .. path, "t", {
-		_ = _
-	})
-
-	if not chunk then
-		return nil
+	if not source then
+		return nil, string.format(_("PLUGIN_MGR_ERR_CONFIG_READ"), path)
+	end
+	if source:match("^%s*$") then
+		return nil, string.format(_("PLUGIN_MGR_ERR_CONFIG_EMPTY"), path)
 	end
 
-	local ok, cfg = pcall(chunk)
-
-	if ok and type(cfg) == "table" then
-		return cfg
+	local env = {
+		_ = _,
+		assert = assert,
+		error = error,
+		ipairs = ipairs,
+		next = next,
+		pairs = pairs,
+		select = select,
+		tonumber = tonumber,
+		tostring = tostring,
+		type = type,
+		unpack = unpack,
+		math = table.clone(math),
+		string = table.clone(string),
+		table = table.clone(table)
+	}
+	env.table.unpack = unpack
+	env.math.randomseed = nil
+	local chunk, reason = load(source, "@" .. path, "t", env)
+	if chunk then
+		local ok, cfg = pcall(chunk)
+		if ok then
+			if type(cfg) ~= "table" then
+				return nil, string.format(_("PLUGIN_MGR_ERR_CONFIG_RETURN"), path, type(cfg))
+			end
+			return cfg
+		end
+		reason = tostring(cfg)
 	end
+
+	if not reason:find(path, 1, true) then
+		reason = path .. ": " .. reason
+	end
+	return nil, string.format(_(chunk and "PLUGIN_MGR_ERR_CONFIG_RUNTIME" or "PLUGIN_MGR_ERR_CONFIG_SYNTAX"), reason)
 end
 
 local preserved_keys = {
@@ -272,7 +300,7 @@ local function sync_archive(entry)
 	if not cfg or cfg.entry ~= entry or not FS.getInfo(plugin_paths.entry_path(entry), "file") then
 		return false
 	end
-	local defaults = plugin_paths.parse_install_config(path, source)
+	local defaults = source and plugin_paths.parse_install_config(path, source)
 	if not defaults and (source or plugin_paths.has_plugin_config(entry)) then
 		return false
 	end
