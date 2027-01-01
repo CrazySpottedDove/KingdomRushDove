@@ -70,7 +70,6 @@ tt.main_script.update = function(this, store)
 			if store.level.trembling == 1 then
 				S:queue("ice_snow_golem_tremble_loop")
 			end
-			sprite._orig_name = nil
 			U.animation_start_default(this, "preSpawn", nil, store.tick_ts, false)
 		end
 		coroutine.yield()
@@ -78,7 +77,6 @@ tt.main_script.update = function(this, store)
 	this.ui.can_click = false
 	this.ui.can_select = false
 	this.tower.can_hover = false
-	sprite._orig_name = nil
 	if not this.tower_action.active then
 		local golem = E:create_entity("enemy_snow_golem")
 		golem.pos = V.v(this.pos.x, this.pos.y + sprite.offset.y)

@@ -11,15 +11,15 @@ local tt = E:register_t("holder_roots_lands_blocked", "tower_holder_blocked")
 E:add_comps(tt, "main_script")
 U.set_terrain_style(tt, TERRAIN_STYLE_KR4_WASTELAND)
 tt.tower.type = "kr4_roots_holder"
-tt.tower.can_hover = false
 tt.tower_holder.unblock_price = 20
-for i, side in ipairs({"back", "front"}) do
+local holder_offset = E:get_template("tower_holder_kr4_wasteland").render.sprites[1].offset
+for i, side in ipairs({"front", "back"}) do
 	local s = E:clone_c("sprite")
 	s.prefix = "roots_holder_" .. side
 	s.name = "idle"
-	s.offset = v(0, 6)
+	s.offset = V.vclone(holder_offset)
 	s.z = Z_OBJECTS
-	s.draw_order = i
+	s.draw_order = side == "front" and 2 or 1
 	tt.render.sprites[i] = s
 end
 tt.main_script.update = function(this, store)
@@ -32,7 +32,6 @@ end
 tt = E:register_t("decal_kr4_roots", "tower_holder_blocked")
 E:add_comps(tt, "main_script", "user_selection", "tween")
 tt.tower.type = "kr4_roots"
-tt.tower.can_hover = false
 tt.tower_action = {
 	cost = 20
 }
@@ -40,12 +39,13 @@ tt.ui.z = 1
 tt.sound_events.remove = nil
 tt.tween.remove = false
 tt.tween.run_once = true
-for i, prefix in ipairs({"roots_tower_back", "roots_tower_front", "roots_fog_tower", "roots_cloud_tower"}) do
+for i, prefix in ipairs({"roots_tower_front", "roots_tower_back", "roots_fog_tower", "roots_cloud_tower"}) do
 	local s = E:clone_c("sprite")
 	s.prefix = prefix
 	s.name = i <= 2 and "in" or "run"
 	s.anchor.y = i == 4 and 0.05 or 0.4
-	s.z = i == 1 and Z_OBJECTS - 1 or Z_OBJECTS + 1
+	s.z = Z_OBJECTS
+	s.sort_y_offset = i == 2 and 1 or -1
 	s.ignore_start = i > 2
 	if i > 2 then
 		local p = E:clone_c("tween_prop")
@@ -80,7 +80,8 @@ tt.main_script.update = function(this, store)
 	for _, p in ipairs(this.tween.props) do
 		p.keys = {{0, 255}, {0.7, 0}}
 	end
-	U.y_animation_play_default(this, "out", nil, store.tick_ts)
+	U.animation_start_default(this, "out", nil, store.tick_ts, false)
+	U.y_animation_wait(this, 2)
 	simulation:queue_remove_entity(this)
 end
 
@@ -103,9 +104,11 @@ tt.main_script.insert = scripts.mod_damage_factors.insert
 tt.main_script.remove = scripts.mod_damage_factors.remove
 tt.main_script.update = scripts.mod_track_target.update
 
-tt = E:register_t("fx_kr4_haunted_skeleton", "fx")
+tt = E:register_t("fx_kr4_haunted_skeleton", "fx_fade")
 tt.render.sprites[1].name = "kr4_haunted_skeleton_modifier_damage_fx_run"
 tt.render.sprites[1].anchor.y = 0
+tt.render.sprites[1].loop = true
+tt.tween.props[1].keys = {{0, 0}, {0.2, 255}, {0.7, 255}, {1, 0}}
 
 tt = E:register_t("veznan_crystal", "decal_scripted")
 E:add_comps(tt, "ui")

@@ -4201,13 +4201,6 @@ return {
 		from = 152,
 		to = 157
 	},
-	stage_27_gill_man_all_layerX_hold = {
-		layer_from = 1,
-		layer_to = 2,
-		layer_prefix = "stage_27_gill_man_all_layer%i",
-		from = 158,
-		to = 158
-	},
 	stage_27_gill_man_all_layerX_idle = {
 		layer_from = 1,
 		layer_to = 2,
@@ -4744,16 +4737,6 @@ return {
 		from = 1,
 		prefix = "snow_golem",
 		to = 1
-	},
-	snow_golem_idleGolem_over = {
-		from = 1,
-		prefix = "snow_golem",
-		to = 1
-	},
-	snow_golem_preSpawn_over = {
-		from = 265,
-		prefix = "snow_golem",
-		to = 300
 	},
 	snow_golem_preSpawn = {
 		from = 265,

@@ -170,6 +170,9 @@ tt.main_script.update = function(this, store)
 			simulation:queue_insert_entity(target.holder)
 		else
 			U.animation_start_default(target, "special", nil, store.tick_ts, false)
+			local duration = require("animation_db"):animation_duration(target.render.sprites[1].prefix .. "_special")
+			SU.fade_out_entity(store, target, duration, 0.5)
+			target.tween.remove = true
 			S:queue("special_correcaminos_unlock_bite", {
 				delay = 1.366
 			})

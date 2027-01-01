@@ -1,5 +1,6 @@
 local E = require("entity_db")
 local S = require("sound_db")
+local SU = require("script_utils")
 local U = require("utils")
 local V = require("lib.klua.vector")
 
@@ -22,4 +23,6 @@ tt.main_script.update = function(this, store)
 	this.ui.can_click = false
 	S:queue("stage_kr4_021_captainachievement")
 	U.y_animation_play_default(this, "run", nil, store.tick_ts)
+	SU.fade_out_entity(store, this, 0, 0.5)
+	this.tween.remove = true
 end

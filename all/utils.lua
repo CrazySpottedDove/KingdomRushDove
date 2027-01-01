@@ -3411,31 +3411,63 @@ end
 
 local function apply_shaders(render)
 	local layers = render._runtime_shaders
-	local top = layers[#layers]
+	local shared, scoped = {}, {}
+	for _, layer in ipairs(layers) do
+		if layer.sid then
+			local list = scoped[layer.sid] or {}
+			list[#list + 1] = layer
+			scoped[layer.sid] = list
+		else
+			shared[#shared + 1] = layer
+		end
+	end
+
+	local top = shared[#shared]
 	local shader, bindings
-	for _, sprite in ipairs(render.sprites) do
+	for sid, sprite in ipairs(render.sprites) do
 		local base = layers.base[sprite]
-		if not top then
+		local list = scoped[sid]
+		local combined, args
+		if list then
+			local count = #list
+			for _, layer in ipairs(shared) do
+				list[#list + 1] = layer
+			end
+			for i = count, 1, -1 do
+				combined, args = SH:compose(list, base, true)
+				if combined then
+					break
+				end
+				table.remove(list, i)
+			end
+		end
+
+		if combined then
+			sprite._shader, sprite._shader_layers = combined, args
+			sprite.shader_args = args and base and base.args or list[#list].args
+		elseif not top then
 			sprite._shader = base and base.shader
 			sprite.shader_args = base and base.args
 			sprite._shader_layers = nil
 		elseif base then
-			sprite._shader, sprite._shader_layers = SH:compose(layers, base)
+			sprite._shader, sprite._shader_layers = SH:compose(shared, base)
 			sprite.shader_args = sprite._shader_layers and base.args or top.args
 		else
 			if not shader then
-				shader, bindings = SH:compose(layers)
+				shader, bindings = SH:compose(shared)
 			end
 			sprite._shader, sprite._shader_layers = shader, bindings
 			sprite.shader_args = top.args
 		end
 	end
-	if not top then
+	if #layers == 0 then
 		render._runtime_shaders = nil
 	end
 end
 
-function U.entity_insert_shader(entity, shader, shader_args, id)
+--- 指定 sid 时只为该精灵叠加效果，无法组合时保留原有效果。
+---@param sid integer|nil
+function U.entity_insert_shader(entity, shader, shader_args, id, sid)
 	local render = entity.render
 	local layers = render._runtime_shaders
 	if not layers then
@@ -3457,6 +3489,7 @@ function U.entity_insert_shader(entity, shader, shader_args, id)
 	end
 	layers[#layers + 1] = {
 		id = id,
+		sid = sid,
 		shader = shader,
 		args = shader_args
 	}

@@ -60,6 +60,8 @@ tt.main_script.update = function(this, store)
 		end
 	until not this.repeatable
 	this.ui.can_click = false
+	SU.fade_out_entity(store, this, 0, 0.5)
+	this.tween.remove = true
 end
 
 for _, name in ipairs({"velociraptor_eat_small", "velociraptor_eat_big", "prehistoric_dwarf_hit", "dino_nest_egg_explosion"}) do

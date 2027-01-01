@@ -2,6 +2,7 @@ local E = require("entity_db")
 local S = require("sound_db")
 local U = require("utils")
 local V = require("lib.klua.vector")
+local simulation = require("simulation")
 
 local tt = E:register_t("decal_kr4_028_gill_man", "decal_scripted")
 E:add_comps(tt, "ui")
@@ -35,7 +36,7 @@ tt.main_script.update = function(this, store)
 		if this.ui.clicked then
 			S:queue("stage_kr4_028_gillman_jump")
 			U.y_animation_play_default(this, "attack", nil, store.tick_ts)
-			U.animation_start_default(this, "hold", nil, store.tick_ts, true)
+			simulation:queue_remove_entity(this)
 			return
 		end
 		U.y_animation_play_default(this, "hide", nil, store.tick_ts)

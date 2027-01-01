@@ -6159,6 +6159,9 @@ tt.render.sprites[1].anchor = v(0.5, 0.25)
 tt.render.sprites[1].angles = {
 	walk = {"walk", "walkUp", "walkDown"}
 }
+tt.render.sprites[1].angles_flip_vertical = {
+	walk = true
+}
 tt.unit.hit_offset = v(0, 32)
 tt.unit.mod_offset = v(0, 32)
 tt.unit.head_offset = v(0, 48)
@@ -6312,13 +6315,6 @@ tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
 tt.pirate.cannons = nil
 tt.pirate.reinforcements = nil
 tt.pirate.boss_death = nil
-tt.pirate.death_cage = {
-	template = "blackthorne_prisoner_box_small",
-	prisoner = "black_corsair_death",
-	pos = v(602, 635),
-	flip_x = true,
-	delay = 1
-}
 tt.melee.attacks[1].cooldown = 0.4
 tt.melee.attacks[1].damage_min = 85
 tt.melee.attacks[1].damage_max = 120
@@ -6339,13 +6335,6 @@ tt.health.hp_max = 5500
 tt.motion.max_speed = 6
 tt.vis.flags = bor(F_ENEMY, F_BOSS)
 tt.vis.bans = bor(tt.vis.bans, F_FREEZE, F_INSTAKILL, F_POLYMORPH, F_TELEPORT)
-tt.pirate.death_cage = {
-	template = "blackthorne_prisoner_box_big",
-	prisoner = "macaque_death",
-	pos = v(646, 626),
-	flip_x = false,
-	delay = 1
-}
 tt.pirate.spawn_apemate.first_cooldown = 20
 tt.pirate.spawn_apemate.cooldown = 75
 tt.pirate.spawn_apemate.ahead_nodes = 25
@@ -6369,16 +6358,6 @@ for i = 1, 3 do
 	tt.render.sprites[i].prefix = "kr4_p_stage41_boss_deep_king_unit_layer" .. i
 end
 tt.render.sprites[4].name = "kr4_p_stage41_boss_deep_king_unit_shadow"
-tt.pirate.death_cage = {
-	template = "blackthorne_prisoner_box_big",
-	prisoner = "deep_king_death",
-	death_scale = 1.2,
-	no_fade = true,
-	deck_scale = 1.5,
-	pos = v(715, 599),
-	flip_x = true,
-	delay = 1
-}
 tt.pirate.spawn_sharks.cooldown = 40
 tt.pirate.spawn_sharks.safe_nodes_to_exit = 40
 tt.pirate.destroy_tower.cooldown = 28
@@ -6431,13 +6410,6 @@ shadow.loop = true
 table.insert(tt.tween.props, shadow)
 tt.pirate.spawn_animation = nil
 tt.pirate.boss_death = nil
-tt.pirate.death_cage = {
-	template = "blackthorne_prisoner_box_small",
-	prisoner = "flying_ghost_ship_death",
-	pos = v(768, 575),
-	flip_x = true,
-	delay = 1
-}
 
 tt = RT("enemy_blackthorne", "boss")
 tt.sound_events.death = "malik_death_body_fall"

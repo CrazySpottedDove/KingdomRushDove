@@ -11,4 +11,8 @@ return {{
 	date = "2027-01-01",
 	author = "CrazySpottedDove",
 	message = "fix: 修正部分四代移植细节"
+}, {
+	date = "2027-01-01",
+	author = "CrazySpottedDove",
+	message = "feat: 修正部分移植还原性问题，并修改塔位高亮改为使用shader，去除对应纹理，减小占用"
 }}

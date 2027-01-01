@@ -9,9 +9,7 @@ tt.main_script.update = scripts.blackthorne_coin_parrot.update
 tt.loop_time = 5
 tt.steal_amount = 150
 tt.steal_sound = "kr4_pirates_sfx_blackthorne_gold_steal"
-tt.render = nil
-
-tt = E:register_t("fx_stage41_coin", "fx")
+tt.render.sprites[1].hidden = true
 tt.render.sprites[1].name = "coin_jump"
 tt.render.sprites[1].scale = v(0.6, 0.6)
 tt.render.sprites[1].offset = v(10, 50)
@@ -33,36 +31,21 @@ tt.render.sprites[1].name = "kr4_p_blackthorne_skill_kill_tower_run"
 tt.render.sprites[1].sort_y_offset = -20
 tt.render.sprites[1].z = Z_OBJECTS + 1
 
-local function blackthorne_box_template(name, size)
-	local t = E:register_t(name, "decal_scripted")
-	t.main_script.update = scripts.blackthorne_prisoner_box.update
-	t.sound = "krv_sfx_falling-cage-on-deathBoss"
-	t.render.sprites[1].prefix = "kr4_p_shadow_veznans_prisoner_box_" .. size
-	t.render.sprites[1].name = "run"
-	t.render.sprites[1].animated = true
-	t.render.sprites[1].z = Z_OBJECTS + 9
-	for i = 1, 5 do
-		local sid = i + 1
-		t.render.sprites[sid] = E:clone_c("sprite")
-		t.render.sprites[sid].prefix = "kr4_p_veznans_prisoner_box_" .. size .. "_layer" .. i
-		t.render.sprites[sid].name = "run"
-		t.render.sprites[sid].animated = true
-		t.render.sprites[sid].z = Z_OBJECTS + 11
-	end
-	for _, s in ipairs(t.render.sprites) do
-		s.anchor.y = size == "small" and 0.26 or 0.24
-	end
+tt = E:register_t("blackthorne_prisoner_box_small", "fx")
+for i = 0, 5 do
+	local s = E:clone_c("sprite")
+	s.prefix = i == 0 and "kr4_p_shadow_veznans_prisoner_box_small" or "kr4_p_veznans_prisoner_box_small_layer" .. i
+	s.name = "run"
+	s.loop = false
+	s.z = i == 0 and Z_OBJECTS + 9 or Z_OBJECTS + 11
+	s.anchor.y = 0.26
+	tt.render.sprites[i + 1] = s
 end
 
-blackthorne_box_template("blackthorne_prisoner_box_small", "small")
-blackthorne_box_template("blackthorne_prisoner_box_big", "big")
-
-for _, cfg in ipairs({{"black_corsair_death", "BLACK_CORSAIR", "kr4_p_blackcorsair", 0.321, "idle", v(-60, 40), 1}, {"macaque_death", "MACAQUE", "kr4_p_stage41_boss_macaque", 0.3, "idleLoop", v(-50, 40), 1}, {"deep_king_death", "DEEP_KING", "kr4_p_stage41_boss_deep_king_unit_layer", 0.4828, "idle", v(-65, 40), 3}, {"flying_ghost_ship_death", "FLYING_GHOST", "kr4_p_boss_ghost_unit", 0.26, "idle", v(-35, 55), 1}}) do
-	tt = E:register_t(cfg[1], "decal_scripted")
-	tt.main_script.update = scripts.blackthorne_prisoner_box.prisoner
+for _, cfg in ipairs({{"black_corsair_death", "BLACK_CORSAIR", "kr4_p_blackcorsair", 0.321, "idle", v(-5, 38), 1}, {"macaque_death", "MACAQUE", "kr4_p_stage41_boss_macaque", 0.3, "idleLoop", v(-5, 46), 1}, {"deep_king_death", "DEEP_KING", "kr4_p_stage41_boss_deep_king_unit_layer", 0.4828, "idle", v(-16, 72), 3}, {"flying_ghost_ship_death", "FLYING_GHOST", "kr4_p_boss_ghost_unit", 0.26, "idle", v(-8, 52), 1}}) do
+	tt = E:register_t(cfg[1], "decal")
 	tt.taunt_key = "ENEMY_" .. cfg[2] .. "_WITH_BLACKTHORNE_TAUNT_"
 	tt.taunt_offset = cfg[6]
-	tt.taunt_tail = cfg[2] == "FLYING_GHOST" and "bottom-right" or "side-right"
 	for i = 1, cfg[7] do
 		local s = E:clone_c("sprite")
 		s.prefix = cfg[7] == 1 and cfg[3] or cfg[3] .. i
@@ -111,10 +94,6 @@ tt.render.sprites[1].sort_y_offset = -1
 tt = E:register_t("mod_stage41_shark_lifesteal", "mod_shark_lifesteal")
 tt.heal_factor = 0.05
 
-tt = E:register_t("fx_stage41_deck_teleport", "fx_pirate_miniboss_arrival")
-tt.render.sprites[1].anchor.y = 0.318
-tt.render.sprites[1].z = Z_OBJECTS + 12
-
 tt = E:register_t("stage41_summon", "decal_scripted")
 tt.main_script.update = scripts.stage41_blackthorne_scene.summon
 for i, suffix in ipairs({"portal", "charge"}) do
@@ -124,6 +103,10 @@ for i, suffix in ipairs({"portal", "charge"}) do
 	s.z = i == 1 and Z_DECALS or Z_OBJECTS + 1
 	tt.render.sprites[i] = s
 end
+
+tt = E:register_t("stage41_deck_summon", "stage41_summon")
+tt.render.sprites[1].z = Z_OBJECTS + 9
+tt.render.sprites[2].z = Z_OBJECTS + 11
 
 tt = E:register_t("stage41_blackthorne_scene", "decal_scripted")
 tt.main_script.update = scripts.stage41_blackthorne_scene.update

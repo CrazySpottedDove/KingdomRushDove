@@ -2160,8 +2160,6 @@ tt.render.sprites[1].name = "galahadriansBastion_layer2_0054"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].anchor.y = 0.3153846153846154
 tt.render.sprites[1].offset = vec_2(0, -9)
--- tt.render.sprites[1].hidden = true
--- tt.render.sprites[1].hover_off_hidden = true
 tt.render.sprites[2] = CC("sprite")
 tt.render.sprites[2].name = "galahadriansBastion_layer2_0054"
 tt.render.sprites[2].animated = false
@@ -2182,8 +2180,6 @@ tt.render.sprites[1].animated = false
 tt.render.sprites[1].name = "galahadriansBastion_layer2_0053"
 tt.render.sprites[1].anchor.y = 0.3153846153846154
 tt.render.sprites[1].offset = vec_2(0, -9)
--- tt.render.sprites[1].hidden = true
--- tt.render.sprites[1].hover_off_hidden = true
 
 for i = 1, 4 do
 	local s = CC("sprite")
@@ -4434,8 +4430,6 @@ tt.info.damage_icon = "fireball"
 tt.render.sprites[1].name = "babyAshbite_tower_layer1_0001"
 tt.render.sprites[1].animated = false
 tt.render.sprites[1].offset = vec_2(0, 6)
--- tt.render.sprites[1].hidden = true
--- tt.render.sprites[1].hover_off_hidden = true
 tt.render.sprites[2] = CC("sprite")
 tt.render.sprites[2].name = "babyAshbite_tower_layer1_0001"
 tt.render.sprites[2].animated = false
@@ -8828,7 +8822,7 @@ E:add_comps(tt, "main_script")
 tt.tower.type = "blocked_holder"
 tt.tower_holder.unblock_price = 60
 tt.tower_holder.unblock_fx = "fx_tower_holder_unblock_terrain_4"
-tt.render.sprites[1].name = "kr5_terrains_holders_blocked_0006"
+tt.render.sprites[1].name = "kr5_build_terrain_blocked_0006"
 tt.render.sprites[2] = E:clone_c("sprite")
 tt.render.sprites[2].name = "UpdateHalloween_terrain_anim_0001"
 

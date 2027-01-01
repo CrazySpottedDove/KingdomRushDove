@@ -17553,8 +17553,11 @@ tt.death_heal = 200
 tt.unit.size = UNIT_SIZE_LARGE
 
 tt = halloween_enemy("werewolf_db", "werewolf", 560, 50, 35, 1, 34, 0.171, 84, v(0, 14), v(0, 17), v(0, 32), "common_enemie_dead", 40, 60, 1, 0.466)
-AC(tt, "regen")
+AC(tt, "auras", "regen")
 tt.health.magic_armor = 0.25
+tt.auras.list[1] = CC("aura_attack")
+tt.auras.list[1].name = "werewolf_regen_aura"
+tt.auras.list[1].cooldown = 0
 tt.regen.cooldown = 1
 tt.regen.health = 15
 
@@ -17604,7 +17607,7 @@ tt.ranged.attacks[1].shoot_time = 0.633
 tt.ranged.attacks[1].hold_advance = true
 
 tt = RT("ray_kr4_lich", "bullet")
-tt.image_width = 210 * 32 / 45
+tt.image_width = 92.034
 tt.main_script.update = scripts.ray_enemy.update
 tt.render.sprites[1].name = "kr4_lich_ray_travel"
 tt.render.sprites[1].loop = false
@@ -18555,7 +18558,7 @@ tt.unit.mod_offset = v(0, 11)
 tt.unit.head_offset = v(0, 26)
 
 tt = RT("ray_kr4_high_sorcerer", "bullet")
-tt.image_width = 276 * 32 / 45
+tt.image_width = 125.408
 tt.track_target = true
 tt.main_script.update = scripts.ray_simple.update
 tt.render.sprites[1].name = "high_sorcerer_ray_travel"
@@ -20452,7 +20455,7 @@ tt.render.sprites[1].animated = false
 tt.bullet.hit_fx = "fx_kr4_hh_mirage_hit"
 
 tt = RT("bullet_kr4_hh_bolt", "bullet")
-tt.image_width = 240 * 32 / 45
+tt.image_width = 105.181
 tt.main_script.update = scripts.ray_enemy.update
 tt.render.sprites[1].name = "kr4_hh_malik_attack_ray_travel"
 tt.render.sprites[1].anchor = v(0, 0.5)

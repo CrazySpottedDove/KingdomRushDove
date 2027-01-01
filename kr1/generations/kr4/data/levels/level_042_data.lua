@@ -252,6 +252,7 @@ return {
 		{
 			template = "decal_defense_flag",
 			pos = v(44, 305),
+			open_step = 1,
 			["render.sprites[1].z"] = Z_OBJECTS,
 			["editor.flip"] = 0,
 			["editor.tag"] = 0
@@ -259,6 +260,7 @@ return {
 		{
 			template = "decal_defense_flag",
 			pos = v(44, 212),
+			open_step = 1,
 			["render.sprites[1].z"] = Z_OBJECTS,
 			["editor.flip"] = 0,
 			["editor.tag"] = 0
@@ -277,7 +279,8 @@ return {
 			["editor.exit_id"] = 1,
 			["editor.alpha"] = 10,
 			["editor.orientation"] = 1,
-			pos = v(46, 263)
+			pos = v(46, 263),
+			open_step = 1
 		},
 		{
 			template = "decal",

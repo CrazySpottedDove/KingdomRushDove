@@ -109,6 +109,9 @@ tt.main_script.update = function(this, store)
 		rocket.variant = i
 		rocket.render.sprites[1].name = "achievement_fireworks_proyectile_000" .. i
 	end
+	U.y_animation_wait_default(this)
+	SU.fade_out_entity(store, this, 0, 0.5)
+	this.tween.remove = true
 end
 
 tt = E:register_t("fx_kr4_024_spark", "fx")

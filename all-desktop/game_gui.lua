@@ -21,6 +21,7 @@ local band = bit.band
 local bor = bit.bor
 local F = require("lib.klove.font_db")
 local I = require("lib.klove.image_db")
+local SH = require("klove.shader_db")
 local A = require("animation_db")
 local S = require("sound_db")
 local SU = require("screen_utils")
@@ -7341,47 +7342,26 @@ function PickView:initialize(w, h)
 	self.colors.background = {0, 0, 0, 0}
 end
 
-function PickView:show_tower_hover(entity)
-	if game_gui.game.store.paused then
-		return
-	end
-
-	local s = entity.render.sprites[1]
-
-	if s then
-		if s.name then
-			s._orig_name = s.name
-			s.name = s.name .. "_over"
-		end
-
-		if s.hover_off_hidden then
-			s.hidden = nil
-		end
+function PickView:show_tower_hover(entity, ss)
+	if ss then
+		local w, h = ss.quad:getTextureDimensions()
+		local args = {
+			pixel = {1 / (w * ss.ref_scale), 1 / (h * ss.ref_scale)}
+		}
+		U.entity_insert_shader(entity, SH:get("p_tower_hover"), args, "tower_hover", 1)
+		game_gui.game.store.render_state.refresh = true
 	end
 
 	self.last_tower_hover = entity
-
 	S:queue("GUIQuickMenuOver")
 end
 
 function PickView:hide_tower_hover()
-	local oe = self.last_tower_hover
-
-	if oe then
-		local s = oe.render.sprites[1]
-
-		if s then
-			if s._orig_name then
-				s.name = s._orig_name
-				s._orig_name = nil
-			end
-
-			if s.hover_off_hidden then
-				s.hidden = true
-			end
-		end
-
+	if self.last_tower_hover then
+		U.entity_remove_shader(self.last_tower_hover, "tower_hover")
+		game_gui.game.store.render_state.refresh = true
 		self.last_tower_hover = nil
+		self._last_hover_x = nil
 	end
 end
 
@@ -7397,33 +7377,31 @@ function PickView:update(dt)
 
 		return
 	elseif not game_gui.towermenu.hidden then
-		if e and self.last_tower_hover ~= e then
-			self:hide_tower_hover()
+		self._last_hover_x = nil
+	else
+		local x, y = game_gui.window._last_mouse_screen_pos.x, game_gui.window._last_mouse_screen_pos.y
+		if x == self._last_hover_x and y == self._last_hover_y then
+			e = self.last_tower_hover
+		else
+			self._last_hover_x, self._last_hover_y = x, y
+			local wx, wy = game_gui:u2g(V.v(x, y))
+			e = game_gui:entity_at_pos(wx, wy)
+		end
+	end
 
-			if e.tower and e.tower.can_hover and e.ui and e.ui.can_click and not self.last_tower_hover then
-				self:show_tower_hover(e)
+	if e and not (e.tower and e.tower.can_hover and e.ui and e.ui.can_click and game_gui.game.store.entities[e.id] == e) then
+		e = nil
+	end
+	if e ~= self.last_tower_hover then
+		self:hide_tower_hover()
+		if e then
+			local s = e.render.sprites[1]
+			if s and (s.ss or s.exo) and not game_gui.game.store.paused then
+				self:show_tower_hover(e, s.ss)
+			else
+				self._last_hover_x = nil
 			end
 		end
-
-		return
-	end
-
-	local x, y = game_gui.window._last_mouse_screen_pos.x, game_gui.window._last_mouse_screen_pos.y
-
-	-- 常态优化：鼠标未动则跳过悬停检测（鼠标移动后自动恢复）
-	if x == self._last_hover_x and y == self._last_hover_y then
-		return
-	end
-
-	self._last_hover_x, self._last_hover_y = x, y
-
-	local wx, wy = game_gui:u2g(V.v(x, y))
-	local e = game_gui:entity_at_pos(wx, wy)
-
-	if e and e.tower and e.tower.can_hover and e.ui and e.ui.can_click and not self.last_tower_hover then
-		self:show_tower_hover(e)
-	elseif self.last_tower_hover and (not e or e ~= self.last_tower_hover) then
-		self:hide_tower_hover()
 	end
 end
 
