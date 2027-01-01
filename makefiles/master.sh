@@ -11,6 +11,12 @@
 # 的提交会生成树相同的空提交，保证信息不丢。
 set -euo pipefail
 
+REINSTALL="${REINSTALL-0}"
+case "$REINSTALL" in
+	0|1) ;;
+	*) echo "错误: REINSTALL 只能是 0 或 1。" >&2; exit 1 ;;
+esac
+
 cd "$(git rev-parse --show-toplevel)"
 
 # 源分支：优先环境变量，其次 makefiles/.branch，最后回退 dev
@@ -29,6 +35,11 @@ MANIFEST_TMP="$TMP_ROOT/source_paths"
 TMP_INDEX="$TMP_ROOT/index"
 MASTER_HEAD="$(git rev-parse --verify refs/heads/master)"
 MASTER_TREE="$(git rev-parse "$MASTER_HEAD^{tree}")"
+MASTER_PROJECTION="$MASTER_HEAD"
+MASTER_REINSTALL="$(git log -1 --format='%(trailers:key=KRD-Reinstall,valueonly)' "$MASTER_HEAD")"
+if [ "$MASTER_REINSTALL" = true ]; then
+	MASTER_PROJECTION="$(git rev-parse "$MASTER_HEAD^")"
+fi
 SOURCE_HEAD="$(git rev-parse --verify "refs/heads/$SOURCE_BRANCH")"
 if git cat-file -e "$SOURCE_HEAD:makefiles/dlfmt_release_task.json" 2>/dev/null; then
 	RELEASE_CONFIG="$TMP_ROOT/release.json"
@@ -106,13 +117,13 @@ resolve_base_commit() {
 	local master_subject master_date commit subject date checked
 	local -a candidates=()
 
-	if git merge-base --is-ancestor "$MASTER_HEAD" "$SOURCE_HEAD"; then
-		printf '%s\n' "$MASTER_HEAD"
+	if git merge-base --is-ancestor "$MASTER_PROJECTION" "$SOURCE_HEAD"; then
+		printf '%s\n' "$MASTER_PROJECTION"
 		return
 	fi
 
-	master_subject="$(git log -1 --format=%s "$MASTER_HEAD")"
-	master_date="$(git log -1 --format=%aI "$MASTER_HEAD")"
+	master_subject="$(git log -1 --format=%s "$MASTER_PROJECTION")"
+	master_date="$(git log -1 --format=%aI "$MASTER_PROJECTION")"
 
 	while IFS=$'\t' read -r commit date subject; do
 		if [ "$subject" = "$master_subject" ]; then
@@ -188,9 +199,15 @@ while IFS= read -r commit; do
 	REPLAY_COUNT=$((REPLAY_COUNT + 1))
 done <<< "$REPLAY_LIST"
 
+if [ "$REINSTALL" = 1 ] && { [ "$REPLAY_COUNT" -gt 0 ] || [ "$MASTER_REINSTALL" != true ]; }; then
+	NEXT_HEAD="$(git commit-tree "$NEXT_HEAD^{tree}" -p "$NEXT_HEAD" \
+		-m 'release: 需要重新安装游戏本体' -m 'KRD-Reinstall: true')"
+	echo "已标记 $NEXT_HEAD 需要重新安装游戏本体。"
+fi
+
 git update-ref refs/heads/master "$NEXT_HEAD" "$MASTER_HEAD"
-if [ "$REPLAY_COUNT" -eq 0 ]; then
+if [ "$NEXT_HEAD" = "$MASTER_HEAD" ]; then
 	echo "master 已与 $SOURCE_BRANCH 对齐，无需新增提交。"
-else
+elif [ "$REPLAY_COUNT" -gt 0 ]; then
 	echo "master 已追加 $REPLAY_COUNT 条投影提交（提交信息/作者/日期与 $SOURCE_BRANCH 一致）。"
 fi

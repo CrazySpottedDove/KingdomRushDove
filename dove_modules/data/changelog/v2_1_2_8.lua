@@ -15,4 +15,8 @@ return {{
 	date = "2027-01-01",
 	author = "CrazySpottedDove",
 	message = "feat: 修正部分移植还原性问题，并修改塔位高亮改为使用shader，去除对应纹理，减小占用"
+}, {
+	date = "2027-01-01",
+	author = "CrazySpottedDove",
+	message = "feat: 添加指定必须重新安装的更新的功能"
 }}

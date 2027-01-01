@@ -126,6 +126,17 @@ server  ssh://dove@10.112.99.5:60001/srv/git/KingdomRushDove.git (fetch)
 server  ssh://dove@10.112.99.5:60001/srv/git/KingdomRushDove.git (push)
 ```
 
+## 发布需要重装的更新
+
+普通增量更新仍用 `make package`。需要玩家重装时，先确保所有更新站点已部署支持
+`KRD-Reinstall` 的服务端，再执行 `make package REINSTALL=1`，随后从生成的
+`master` 制作并分发完整安装包。若要提前准备安装包，可先执行
+`make master REINSTALL=1`，打包后在同一版本上执行 `make package`。
+
+发布脚本在 `master` 末尾追加一条带 `KRD-Reinstall: true` 的记录，文件内容不变。
+同一版本重复执行不会重复标记。更新器从更早的版本检查更新时会提示重装，
+即使此后已发布普通更新也不能跨过标记。安装该版或更新的完整包后即可继续增量更新。
+
 ## 格式化
 
 本项目使用专有 vscode 插件 `dlfmt` 格式化。在提交更改前，请右键

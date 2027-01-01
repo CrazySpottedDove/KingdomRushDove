@@ -37,6 +37,8 @@ local index = header .. love.data.pack("string", "<I2I2", 0, #path) .. path .. l
 index = index .. hash(index)
 local bundles = {}
 local resumed = false
+local attempt = 0
+local reinstall = "本次更新需要重新安装游戏本体，已拒绝增量更新。\n请下载并安装最新完整版本。"
 
 function _(key)
 	return key
@@ -54,6 +56,13 @@ package.loaded.version = {
 
 function network.request(url, options)
 	local body
+	if attempt == 0 then
+		assert(url == "local/commits" and json.decode(options.data).commit_hash == old)
+		return {
+			code = 409,
+			body = reinstall
+		}
+	end
 	if url == "local/commits" then
 		body = json.encode({
 			commits = {{
@@ -96,7 +105,6 @@ function network.request(url, options)
 end
 
 local manager = require("dove_modules.updater.update_manager")
-local attempt = 1
 
 local function check_script_update()
 	local sync = require("dove_modules.updater.update_files").sync
@@ -187,7 +195,9 @@ function love.load()
 	manager:init({
 		update_enabled = true,
 		update_last_site = "local/"
-	}, error)
+	}, function()
+		attempt = 1
+	end)
 end
 
 function love.update(dt)
@@ -196,7 +206,14 @@ function love.update(dt)
 	if not dialog then
 		return
 	end
-	if dialog.title == "UPDATER_UI_NEW_VERSION_FOUND" then
+	if attempt == 0 then
+		assert(dialog.title == "UPDATER_UI_UPGRADE_FAILED" and dialog.message == reinstall, dialog.message)
+		assert(#dialog.buttons == 1 and dialog.buttons[1].value == "ok")
+		manager:_activate_dialog_button(1)
+		assert(attempt == 1 and fs.read(version) == old and fs.getInfo("obsolete"))
+		assert(fs.getInfo("tmp/update_old") and not fs.getInfo("src/sample.lua"))
+		manager:init(manager.params, error)
+	elseif dialog.title == "UPDATER_UI_NEW_VERSION_FOUND" then
 		manager:_activate_dialog_button(1)
 	elseif attempt == 1 then
 		assert(dialog.message:find("资源校验失败", 1, true), dialog.message)
