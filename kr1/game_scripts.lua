@@ -52754,14 +52754,16 @@ function scripts.enemy_linirea_caster.update(this, store)
 					U.heal(target, target.health.hp_max * a.heal_factor)
 					SU.insert_sprite(store, a.fx, target.pos)
 				elseif a.target_template then
-					local e = E:create_entity(a.entity)
-					local path = target.nav_path
+					if store.enemies[target.id] == target and not target._betray_data then
+						local e = E:create_entity(a.entity)
+						local path = target.nav_path
 
-					e.pos = V.vclone(target.pos)
-					e.nav_path.pi, e.nav_path.spi, e.nav_path.ni, e.nav_path.dir = path.pi, path.spi, path.ni, path.dir
-					U.unblock_all(store, target)
-					simulation:queue_remove_entity(target)
-					simulation:queue_insert_entity(e)
+						e.pos = V.vclone(target.pos)
+						e.nav_path.pi, e.nav_path.spi, e.nav_path.ni, e.nav_path.dir = path.pi, path.spi, path.ni, path.dir
+						U.unblock_all(store, target)
+						simulation:queue_remove_entity(target)
+						simulation:queue_insert_entity(e)
+					end
 				elseif a.count then
 					local np = this.nav_path
 					for i = 1, a.count do
@@ -53263,6 +53265,66 @@ function scripts.enemy_desert_eagle.update(this, store)
 					set_height(math.min(40, sprite.offset.y + 50 * store.tick_length))
 				end
 				SU.y_enemy_walk_step_default(store, this)
+			end
+		end
+	end
+	SU.y_enemy_death(store, this)
+end
+
+scripts.enemy_mirage_clon = {}
+
+function scripts.enemy_mirage_clon.update(this, store)
+	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_in", this.pos)
+	SU.y_enemy_wait(store, this, 0.2)
+	local engaged = false
+	while not this.health.dead do
+		local blocker = store.entities[this.enemy.blockers[1]]
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif blocker then
+			engaged = true
+			if SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
+				SU.y_enemy_melee_attacks(store, this, blocker)
+			end
+		elseif engaged then
+			this.health.hp = 0
+		end
+		coroutine.yield()
+	end
+	SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
+	U.animation_start_default(this, "death", nil, store.tick_ts, false)
+end
+
+scripts.enemy_alric_sandwarrior = {}
+
+function scripts.enemy_alric_sandwarrior.update(this, store)
+	this.health_bar.hidden = true
+	S:queue(this.sound_events.raise)
+	U.animation_start_default(this, "raise", this.motion.dest.x < this.pos.x, store.tick_ts, false)
+	SU.y_enemy_animation_wait(this)
+	this.health_bar.hidden = this.health.dead
+	while not this.health.dead do
+		if this.unit.is_stunned then
+			SU.y_enemy_stun(store, this)
+		elseif #this.enemy.blockers > 0 then
+			U.cleanup_blockers(store, this)
+			local blocker = store.entities[this.enemy.blockers[1]]
+			if blocker and SU.y_wait_for_blocker(store, this, blocker) and SU.can_melee_blocker(store, this, blocker) then
+				SU.y_enemy_melee_attacks(store, this, blocker)
+			end
+			coroutine.yield()
+		else
+			S:queue(this.sound_events.walk)
+			U.animation_start_default(this, "twisterInit", this.motion.dest.x < this.pos.x, store.tick_ts, false)
+			if not SU.y_enemy_animation_wait(this) then
+				U.animation_start(this, "walk", nil, store.tick_ts, true, nil, true)
+				while #this.enemy.blockers == 0 and not SU.enemy_interrupted(this) do
+					SU.y_enemy_walk_step_default(store, this)
+				end
+				if not SU.enemy_interrupted(this) then
+					U.animation_start_default(this, "twisterOut", nil, store.tick_ts, false)
+					SU.y_enemy_animation_wait(this)
+				end
 			end
 		end
 	end

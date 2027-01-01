@@ -110,6 +110,8 @@ function spatial_index.insert_entity(entity)
 	id_array.size = id_array.size + 1
 end
 
+--- 调用方须保证实体仍在 entities 中，且记录的格子和槽位仍指向该实体。每次插入只能移除一次。
+--- 重复移除可能误删同格的其他实体，或使空格子的无符号计数下溢。
 function spatial_index.remove_entity(entity)
 	local id_array_index = entity._id_array_index
 	local subindex = entity._id_array_subindex

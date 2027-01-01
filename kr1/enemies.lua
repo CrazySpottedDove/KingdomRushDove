@@ -20337,11 +20337,14 @@ tt.render.sprites[5].draw_order = 5
 tt.main_script.update = scripts.enemy_kr4_sandstorm.update
 tt.sound_events.death = "kr4_enemies_sandstorm_elephant_death"
 
-tt = kr4_branch_enemy("mirage_clon", 300, 36, 7, 1, 37, 0.15, 107, v(0, 16), v(0, 13), v(0, 43))
+tt = kr4_branch_enemy("mirage_clon", 300, 0, 7, 1, 37, 0.15, 107, v(0, 16), v(0, 13), v(0, 43))
+tt.main_script.update = scripts.enemy_mirage_clon.update
+tt.health.dead_lifetime = 0.35
+tt.enemy.melee_slot = v(12, 0)
+tt.ui.can_select = false
 tt.render.sprites[1].prefix = "kr4_hh_mirage_clon"
 tt.render.sprites[2].name = "kr4_hh_mirage_shadow"
 tt.info.i18n_key = "ENEMY_MIRAGE_PATH"
-tt.render.sprites[1].angles.walk = {"idle"}
 AC(tt, "melee")
 tt.melee.attacks[1].damage_min = 76
 tt.melee.attacks[1].damage_max = 92
@@ -20394,11 +20397,14 @@ tt.melee.attacks[1].cooldown = 1
 tt.melee.attacks[1].hit_time = 1.06
 
 tt = kr4_branch_enemy("alric_sandwarrior", 350, 65, 35, 1, 38, 0.28, 109, v(0, 15), v(0, 12), v(0, 28))
+tt.main_script.update = scripts.enemy_alric_sandwarrior.update
+tt.enemy.melee_slot = v(15, 0)
 tt.render.sprites[1].prefix = "kr4_hh_alric_sandwarrior"
 tt.render.sprites[2].name = "kr4_hh_sand_warrior_shadow"
 tt.render.sprites[1].angles.walk = {"walk"}
 tt.render.sprites[1].name = "raise"
 tt.sound_events.raise = "alric_sandwarrior_spawn"
+tt.sound_events.walk = "alric_sandwarrior_twister"
 tt.sound_events.death = "group_sandstorm_alric_sandwarrior_death"
 tt.sound_events.death_args = {
 	delay = 1.13
@@ -20449,18 +20455,26 @@ tt.render.sprites[1].animated = false
 tt = RT("bullet_kr4_hh_kunai", "arrow")
 tt.bullet.damage_min = 150
 tt.bullet.damage_max = 190
-tt.bullet.flight_time = 0.2
+tt.bullet.flight_time = 7 / 30
 tt.bullet.pop = nil
-tt.bullet.miss_decal = nil
+tt.bullet.miss_decal = "kr4_hh_mirage_kunai_decal"
 tt.render.sprites[1].name = "kr4_hh_mirage_kunai"
+tt.render.sprites[1].flip_x = true
 tt.render.sprites[1].animated = false
 tt.bullet.hit_fx = "fx_kr4_hh_mirage_hit"
 
 tt = RT("bullet_kr4_hh_bolt", "bullet")
 tt.image_width = 105.181
+tt.main_script.insert = function(this, store)
+	local b = this.bullet
+	this.pos.x, this.pos.y = b.to.x, b.to.y + 120
+	b.from:copy(this.pos)
+	return true
+end
 tt.main_script.update = scripts.ray_enemy.update
 tt.render.sprites[1].name = "kr4_hh_malik_attack_ray_travel"
 tt.render.sprites[1].anchor = v(0, 0.5)
+tt.render.sprites[1].offset.y = -8
 tt.render.sprites[1].loop = false
 tt.bullet.damage_type = DAMAGE_MAGICAL
 tt.bullet.damage_min = 390

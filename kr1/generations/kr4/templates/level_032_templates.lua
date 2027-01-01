@@ -135,7 +135,8 @@ tt = E:register_t("ps_kr4_great_t_bolt", "particle_system")
 tt.particle_system.name = "kr4_great_t_trail_run"
 tt.particle_system.animated = true
 tt.particle_system.loop = false
-tt.particle_system.emission_rate = 60
+tt.particle_system.emission_rate = 30
+tt.particle_system.alphas = {160, 0}
 tt.particle_system.particle_lifetime = {0.5, 0.5}
 tt.particle_system.scales_x = {-1}
 

@@ -17,3 +17,4 @@ tt = E:register_t("decal_kr4_036_alric", "decal")
 tt.render.sprites[1].prefix = "kr4_hh_alric"
 tt.render.sprites[1].name = "twisterInit"
 tt.render.sprites[1].anchor.y = 0.28
+tt.render.sprites[2] = table.deepclone(E:get_template("enemy_alric").render.sprites[2])

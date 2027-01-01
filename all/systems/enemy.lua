@@ -74,6 +74,8 @@ function enemy:on_insert_unconditional(entity, store)
 	end
 end
 
+--- 移除带 enemy 组件的实体时，调用方须保证它仍在 store.enemies 和敌方空间索引中。
+--- 策反会保留 enemy 组件，且策反标记先于移出索引生效。延迟替换单位的技能须在结算时排除已进入策反流程的目标。
 function enemy:on_remove_unconditional(entity, store)
 	if entity.enemy then
 		-- spatial index

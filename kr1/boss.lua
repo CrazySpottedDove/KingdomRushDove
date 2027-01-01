@@ -5843,6 +5843,10 @@ tt.render.sprites[2].animated = false
 tt.render.sprites[2].anchor = v(0.5, 0.15)
 tt.render.sprites[2].z = Z_DECALS + 1
 tt.render.sprites[1].prefix = "kr4_hh_mirage"
+tt.render.sprites[1].angles.rangeAttack = {"rangeAttack", "rangeAttackUp", "rangeAttack"}
+tt.render.sprites[1].angles_flip_vertical = {
+	rangeAttack = true
+}
 tt.render.sprites[2].name = "kr4_hh_mirage_shadow"
 tt.vis.bans = bor(tt.vis.bans, F_BLOCK)
 AC(tt, "melee")
@@ -5853,7 +5857,7 @@ tt.melee.attacks[1].hit_time = 0.36
 AC(tt, "ranged")
 tt.ranged.attacks[1].animation = "rangeAttack"
 tt.ranged.attacks[1].bullet = "bullet_kr4_hh_kunai"
-tt.ranged.attacks[1].bullet_start_offset = {v(8, 23)}
+tt.ranged.attacks[1].bullet_start_offset = {v(12, 9), v(6, 25), v(2, 9)}
 tt.ranged.attacks[1].cooldown = 0.6
 tt.ranged.attacks[1].shoot_time = 0.5
 tt.ranged.attacks[1].min_range = 50
@@ -5960,6 +5964,9 @@ tt.render.sprites[2].z = Z_DECALS + 1
 tt.render.sprites[1].prefix = "kr4_hh_malik_layer1"
 tt.render.sprites[2].name = "kr4_hh_malik_shadow"
 tt.render.sprites[3] = CC("sprite")
+tt.render.sprites[1].z = Z_OBJECTS_COVERS + 2
+tt.render.sprites[2].hidden = true
+tt.render.sprites[3].z = Z_OBJECTS_COVERS + 2
 tt.render.sprites[3].prefix = "kr4_hh_malik_layer2"
 tt.render.sprites[3].anchor = v(0.5, 0.34)
 tt.render.sprites[3].draw_order = 2
@@ -5980,7 +5987,6 @@ tt.melee.attacks[1].sound = "malik_melee_attack"
 AC(tt, "ranged")
 tt.ranged.attacks[1].animation = "range"
 tt.ranged.attacks[1].bullet = "bullet_kr4_hh_bolt"
-tt.ranged.attacks[1].bullet_start_offset = {v(10, 40)}
 tt.ranged.attacks[1].cooldown = 4.5
 tt.ranged.attacks[1].shoot_time = 0.59
 tt.ranged.attacks[1].min_range = 50

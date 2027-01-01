@@ -16518,7 +16518,7 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 			if ts >= first and left > 67 then
 				action = "summon"
 				return true
-			elseif ts >= second and left > 80 then
+			elseif ts >= second and left > 80 and #this.enemy.blockers == 0 then
 				action = "twisterInit"
 				return true
 			end
@@ -16543,7 +16543,9 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 			check = 0
 		else
 			local ts = store.tick_ts
-			U.animation_start_default(this, action, nil, ts, false)
+			if action ~= "jumpLaunch" then
+				U.animation_start_default(this, action, nil, ts, false)
+			end
 			if action == "horn" then
 				S:queue("mirage_special_nomad_spawn", {
 					delay = 0.7
@@ -16585,7 +16587,7 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 					delay = 0.2
 				})
 				if not SU.y_enemy_wait(store, this, 0.16) then
-					local clone = SU.insert_sprite(store, "enemy_mirage_clon", this.pos)
+					local clone = SU.insert_sprite(store, "enemy_mirage_clon", this.pos, this.render.sprites[1].flip_x)
 					clone.nav_path.pi, clone.nav_path.spi, clone.nav_path.ni = np.pi, np.spi, np.ni
 					U.unblock_all(store, this)
 					dodge_node = np.ni + 15
@@ -16618,10 +16620,11 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 					this.health.ignore_damage = true
 					U.speed_mul(this, 6)
 					this.render.sprites[1].angles.walk = {"twisterWalk", "twisterWalkUp", "twisterWalkDown"}
+					U.animation_start(this, "twisterWalk", nil, store.tick_ts, true, nil, true)
 					local finish = store.tick_ts + 3
-					SU.y_enemy_walk_until_blocked(store, this, true, function()
-						return store.tick_ts >= finish
-					end)
+					while store.tick_ts < finish and not this.health.dead do
+						SU.y_enemy_walk_step_default(store, this)
+					end
 					this.render.sprites[1].angles.walk = {"walk", "walkUp", "walkDown"}
 					U.speed_div(this, 6)
 					this.health.ignore_damage = false
@@ -16632,18 +16635,24 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 				local dest = this.jumps[jump]
 				local pos = P:node_pos(dest.pi, 1, dest.ni)
 				local flip = pos.x < this.pos.x
-				if jump > 1 then
-					S:queue("malik_jump_charge")
-					SU.insert_sprite(store, "fx_kr4_hh_malik_jump_decal", this.pos, flip, 1.13)
+				local sprites = this.render.sprites
+				U.animation_start_default(this, action, flip, ts, false)
+				S:queue("malik_jump_charge")
+				if not SU.y_enemy_wait(store, this, 1.13) then
+					local charge = SU.insert_sprite(store, "fx_kr4_hh_malik_jump_decal", this.pos, flip)
+					charge.render.sprites[1].z = sprites[1].z
 				end
-				if jump == 1 or not SU.y_enemy_animation_wait(this) then
+				if not SU.y_enemy_animation_wait(this) then
 					U.unblock_all(store, this)
-					U.bans_add(this.vis, F_BLOCK)
+					if jump > 1 then
+						U.bans_add(this.vis, F_ALL)
+					end
 					np.pi, np.spi, np.ni = dest.pi, 1, dest.ni
 					jump = jump + 1
 					local x, y, start = this.pos.x, this.pos.y, store.tick_ts
-					U.animation_start_default(this, "jumpTravel", flip, start, true)
-					local shadow = this.render.sprites[2]
+					U.animation_start(this, "jumpTravel", flip, start, true, nil, true)
+					sprites[1].z, sprites[3].z = Z_OBJECTS_COVERS + 2, Z_OBJECTS_COVERS + 2
+					local shadow = sprites[2]
 					this.health.ignore_damage = true
 					while store.tick_ts - start < 0.7 do
 						local t = (store.tick_ts - start) / 0.7
@@ -16651,8 +16660,9 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 						this.pos.x, this.pos.y = x + (pos.x - x) * t, y + (pos.y - y) * t - shadow.offset.y
 						coroutine.yield()
 					end
-					shadow.offset.y = 0
-					U.bans_remove(this.vis, F_BLOCK)
+					shadow.offset.y, shadow.hidden = 0, false
+					sprites[1].z, sprites[3].z = Z_OBJECTS, Z_OBJECTS
+					U.bans_remove(this.vis, F_ALL)
 					this.health.ignore_damage = false
 					this.pos.x, this.pos.y = pos.x, pos.y
 					U.set_destination(this, P:next_entity_node(this, store.tick_length))
@@ -16683,9 +16693,11 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 					SU.insert_sprite(store, "fx_kr4_hh_malik_tower_explotion", tower.pos)
 					U.y_wait_unconditional(store, 0.014)
 					if store.entities[tower.id] then
-						TU.destroy_tower(store, tower)
+						for _, mod in pairs(tower._applied_mods or {}) do
+							simulation:queue_remove_entity(mod)
+						end
+						simulation:queue_remove_entity(tower)
 					end
-					SU.tower_block_dec(tower)
 				end
 			end
 			SU.y_enemy_animation_wait(this)
@@ -16707,7 +16719,7 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 		})
 	end
 	U.y_animation_play_default(this, alric and "deathIn" or "death", nil, store.tick_ts)
-	U.animation_start_default(this, "deathLoop", nil, store.tick_ts, true)
+	U.animation_start(this, "deathLoop", nil, store.tick_ts, true, nil, true)
 	local key = mirage and "ENEMY_MIRAGE_" or alric and "ENEMY_ALRIC_BOSSFIGHT_" or "ENEMY_MALIK_"
 	local cinematic = require("kr1.generations.kr4.data.cinematic")
 	local color = (mirage or alric) and "red" or "orange"
@@ -16717,9 +16729,9 @@ function scripts.enemy_kr4_hammerhold.update(this, store)
 	end
 	if mirage then
 		S:queue("mirage_special_teleport")
-		SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
+		local smoke = SU.insert_sprite(store, "fx_kr4_hh_mirage_smoke_out", this.pos)
 		U.sprites_hide(this)
-		U.y_wait_unconditional(store, 1)
+		U.y_animation_wait_default(smoke)
 	elseif not alric then
 		U.y_animation_play_default(this, "deathEnd", nil, store.tick_ts)
 	end
