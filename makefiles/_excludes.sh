@@ -71,6 +71,16 @@ stage_package() (
     fi
 
     rsync -a "$@" "${filters[@]}" --from0 --exclude-from="$tmp/exclude" "$src/" "$dest/"
+    local font=all-desktop/fonts/SourceHanSansCN-Medium.otf digest
+    if [ ! -s "$dest/_assets/all-desktop/fonts/SourceHanSans-LICENSE.txt" ]; then
+        echo "ERROR: $PACKAGE_BRANCH 缺少思源黑体许可证。" >&2
+        exit 1
+    fi
+    if ! digest="$(luajit scripts/assets/index.lua lookup "$font" "$dest/_assets/assets_index.bin" | cut -f3)" ||
+        ! printf '%s  %s\n' "$digest" "$dest/_assets/$font" | sha256sum --check --status; then
+        echo "ERROR: 思源黑体缺失或与 $PACKAGE_BRANCH 的资源索引不符，请检查 $font。" >&2
+        exit 1
+    fi
     if [ "$PACKAGE_BRANCH" = dev ]; then
         echo 'return {branch="dev"}' > "$dest/build_info.lua"
     fi
