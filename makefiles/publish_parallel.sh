@@ -159,17 +159,8 @@ run_upload_phase() {
 # if [ "$MODE" = "upload-only" ]; then
 #     start_all_uploads
 # else
-    echo "[STEP] build android sd"
-    JOBS="$JOBS" bash makefiles/pack_android.sh sd no-upload
-    # start_upload_pair ".versions/王国保卫战Dove版-v${current_id}-安卓手机端-普清版.apk" "$SERVER_DIR_ANDROID" "$QUARK_DIR_ANDROID" "android"
-
-    echo "[STEP] build android hd"
-    JOBS="$JOBS" bash makefiles/pack_android.sh hd no-upload
-    # start_upload_pair ".versions/王国保卫战Dove版-v${current_id}-安卓手机端-高清版.apk" "$SERVER_DIR_ANDROID" "$QUARK_DIR_ANDROID" "android_hd"
-
-    echo "[STEP] build android uhd"
-    JOBS="$JOBS" bash makefiles/pack_android.sh uhd no-upload
-    # start_upload_pair ".versions/王国保卫战Dove版-v${current_id}-安卓手机端-超清版.apk" "$SERVER_DIR_ANDROID" "$QUARK_DIR_ANDROID" "android_uhd"
+    echo "[STEP] build android sd/hd/uhd"
+    JOBS="$JOBS" bash makefiles/pack_android.sh all no-upload
 
     # echo "[STEP] build windows"
     # bash makefiles/pack_windows.sh no-upload

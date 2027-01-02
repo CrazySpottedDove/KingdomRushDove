@@ -34,9 +34,8 @@ ENGINE_DIR="${KRD_ENGINE_DIR:-$HOME/CrazySpottedDove/KingdomRushDove-Love2d}"
 python3 "$ENGINE_DIR/build.py" linux --release -j "${JOBS:-8}"
 
 # 临时打包目录（舞台目录）
-STAGE_DIR=".versions/_pack_tmp_${current_id}${PACKAGE_TAG}"
-rm -rf "$STAGE_DIR"
-mkdir -p "$STAGE_DIR"
+STAGE_DIR="$(mktemp -d .versions/_pack_linux.XXXXXXXX)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
 
 # 将项目内容复制到 love_env/KingdomRushDove 目录
 DEST_DIR="$STAGE_DIR/$TOPDIR/KingdomRushDove"
@@ -77,16 +76,7 @@ MANUAL_EXCLUDES=(
 stage_desktop_package "$DEST_DIR"
 
 echo "Creating archive -> $ARCHIVE_DIR"
-(
-    cd "$STAGE_DIR"
-    7z a -tzip -mx9 -mmt=on package.zip "$TOPDIR" >/dev/null
-    mv package.zip "../$(basename "$ARCHIVE_DIR")"
-)
-
-# 移回到 .versions 下的最终 zip（cd 子shell里已写到 .versions）
-# 确保归档位于 ARCHIVE_DIR（相对路径已经正确）
-# 清理临时目录
-rm -rf "$STAGE_DIR"
+python3 makefiles/pack_archive.py "$STAGE_DIR" "$ARCHIVE_DIR" ".versions/.linux_$PACKAGE_BRANCH"
 
 echo "Packed -> $ARCHIVE_DIR"
 

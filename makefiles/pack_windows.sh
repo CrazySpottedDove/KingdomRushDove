@@ -31,9 +31,8 @@ if ! command -v rsync >/dev/null 2>&1; then
 fi
 
 # 临时打包目录（舞台目录）
-STAGE_DIR=".versions/_pack_tmp_${current_id}${PACKAGE_TAG}"
-rm -rf "$STAGE_DIR"
-mkdir -p "$STAGE_DIR"
+STAGE_DIR="$(mktemp -d .versions/_pack_windows.XXXXXXXX)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
 
 # 复制 love_env 到舞台根目录
 if [ ! -d "./love_env" ]; then
@@ -75,17 +74,7 @@ MANUAL_EXCLUDES=()
 stage_desktop_package "$DEST_DIR"
 
 echo "Creating archive -> $ARCHIVE_DIR"
-(
-    cd "$STAGE_DIR"
-    # 打包改名后的目录 TOPDIR，这样解压后顶层就是 KingdomRushDove-Windows-v9.1.6
-    7z a -tzip -mx9 -mmt=on package.zip "$TOPDIR" >/dev/null
-    mv package.zip "../$(basename "$ARCHIVE_DIR")"
-)
-
-# 移回到 .versions 下的最终 zip（cd 子shell里已写到 .versions）
-# 确保归档位于 ARCHIVE_DIR（相对路径已经正确）
-# 清理临时目录
-rm -rf "$STAGE_DIR"
+python3 makefiles/pack_archive.py "$STAGE_DIR" "$ARCHIVE_DIR" ".versions/.windows_$PACKAGE_BRANCH"
 
 echo "Packed -> $ARCHIVE_DIR"
 

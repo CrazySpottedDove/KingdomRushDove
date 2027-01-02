@@ -89,9 +89,7 @@ assets-checkout:
 # 	git rev-parse HEAD > $(MAIN_VERSION_COMMIT_HASH_FILE)
 
 android:
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh sd
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh uhd
+	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh all
 
 windows:
 	bash $(MAKE_FILE_DIR)/pack_windows.sh
@@ -124,9 +122,7 @@ installer_build:
 	bash $(MAKE_FILE_DIR)/pack_windows_installer.sh no-upload
 
 android_quick:
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh sd quick
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh hd quick
-	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh uhd quick
+	JOBS=8 bash $(MAKE_FILE_DIR)/pack_android.sh all quick
 
 linux_quick:
 	bash $(MAKE_FILE_DIR)/pack_linux.sh quick

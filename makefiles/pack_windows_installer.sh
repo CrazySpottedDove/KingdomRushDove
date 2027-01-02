@@ -51,9 +51,8 @@ if ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; 
     exit 1
 fi
 
-STAGE_DIR=".versions/_pack_tmp_${current_id}${PACKAGE_TAG}"
-rm -rf "$STAGE_DIR"
-mkdir -p "$STAGE_DIR"
+STAGE_DIR="$(mktemp -d .versions/_pack_windows_installer.XXXXXXXX)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
 
 if [ ! -d "./love_env" ]; then
     echo "ERROR: ./love_env not found" >&2
@@ -106,10 +105,7 @@ fi
 # Create 7z archive (multi-threaded LZMA2, fast mode)
 echo "Creating game archive with 7z (multi-threaded)..."
 GAME_7Z_ABS="$(cd "$STAGE_DIR" && pwd)/$GAME_7Z"
-(
-    cd "$STAGE_DIR/$TOPDIR"
-    7z a -mx5 -mmt=on -t7z "$GAME_7Z_ABS" . >/dev/null
-)
+python3 makefiles/pack_archive.py "$STAGE_DIR/$TOPDIR" "$GAME_7Z_ABS" ".versions/.installer_assets_$PACKAGE_BRANCH"
 SZ7Z_SIZE=$(du -h "$GAME_7Z_ABS" | cut -f1)
 echo "Archive created: $GAME_7Z_ABS ($SZ7Z_SIZE)"
 
@@ -181,7 +177,9 @@ BrandingText "https://github.com/CrazySpottedDove/KingdomRushDove"
 
 Section "Install"
   SetOutPath "\$INSTDIR"
+  SetCompress off
   File "$GAME_7Z"
+  SetCompress auto
   File "7za.exe"
 
   DetailPrint "正在解压游戏文件，请耐心等待..."
@@ -229,9 +227,6 @@ else
     echo "ERROR: Installer not created" >&2
     exit 1
 fi
-
-# Cleanup
-rm -rf "$STAGE_DIR"
 
 if [ "$NO_UPLOAD_MODE" = "1" ]; then
     echo "Build complete, skipping upload as per argument."

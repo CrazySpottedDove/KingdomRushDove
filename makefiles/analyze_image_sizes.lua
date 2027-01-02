@@ -4,7 +4,7 @@
 local lfs = require("lfs")
 
 local IMAGES_DIR = "_assets/kr1-desktop/images/fullhd"
-local OUTPUT_FILE = ".versions/.resize_map.txt"
+local OUTPUT_FILE = arg[1] or ".versions/.resize_map.txt"
 
 local resize_map = {}
 
