@@ -12745,8 +12745,8 @@ function scripts.tower_royal_archers.update(this, store)
 		animation_start(this, an, af, store.tick_ts, false, ssid)
 	end
 
-	local function prepare_targets_armor_piercer(enemy, enemies)
-		local reload_enemy, reload_enemies = U.find_foremost_enemy_with_flying_preference_in_range_filter_off(tpos, a.range, ap.vis_flags, ap.vis_bans)
+	local function prepare_targets_armor_piercer(origin, enemy, enemies)
+		local reload_enemy, reload_enemies = U.find_foremost_enemy_with_flying_preference_in_range_filter_off(origin, a.range, ap.vis_flags, ap.vis_bans)
 
 		if reload_enemy and #reload_enemies > 0 then
 			enemy = reload_enemy
@@ -12786,11 +12786,12 @@ function scripts.tower_royal_archers.update(this, store)
 			local ap = aps[shooter_sid]
 			local s = sprites[shooter_sid]
 			local soffset = s.offset
-			local tpos = v(tpos.x + soffset.x, tpos.y + soffset.y)
+			local origin = v(tpos.x + soffset.x, tpos.y)
+			local shooter_y = tpos.y + soffset.y
 
 			while true do
 				if U.tower_ready_to_use_power(pow_a, ap, store, tw) then
-					local enemy, enemies = U.find_foremost_enemy_with_flying_preference_in_range_filter_off(tpos, a.range, ap.vis_flags, ap.vis_bans)
+					local enemy, enemies = U.find_foremost_enemy_with_flying_preference_in_range_filter_off(origin, a.range, ap.vis_flags, ap.vis_bans)
 
 					if not enemy then
 						ap.ts = ap.ts + fts(10)
@@ -12805,7 +12806,7 @@ function scripts.tower_royal_archers.update(this, store)
 							coroutine.yield()
 						end
 
-						local targets = prepare_targets_armor_piercer(enemy, enemies)
+						local targets = prepare_targets_armor_piercer(origin, enemy, enemies)
 						local arrow_number = 1
 
 						if targets[1].pos.x < this.pos.x then
@@ -12813,8 +12814,8 @@ function scripts.tower_royal_archers.update(this, store)
 						end
 
 						for _, enemy in ipairs(targets) do
-							local shooting_up = tpos.y < enemy.pos.y
-							local shooting_right = tpos.x < enemy.pos.x
+							local shooting_up = shooter_y < enemy.pos.y
+							local shooting_right = origin.x < enemy.pos.x
 							local boffset = ap.bullet_start_offset[shooting_up and 1 or 2]
 							local b = E:create_entity(ap.bullet)
 
@@ -12858,7 +12859,7 @@ function scripts.tower_royal_archers.update(this, store)
 				end
 
 				if ready_to_attack(aa, store, tw.cooldown_factor) then
-					local trigger_enemy = U.detect_foremost_enemy_with_flying_preference_in_range_filter_off(tpos, a.range, aa.vis_flags, aa.vis_bans)
+					local trigger_enemy = U.detect_foremost_enemy_with_flying_preference_in_range_filter_off(origin, a.range, aa.vis_flags, aa.vis_bans)
 
 					if not trigger_enemy then
 						aa.ts = aa.ts + fts(10)
@@ -12873,11 +12874,11 @@ function scripts.tower_royal_archers.update(this, store)
 							coroutine.yield()
 						end
 
-						local enemy = U.detect_foremost_enemy_with_flying_preference_in_range_filter_off(tpos, a.range, aa.vis_flags, aa.vis_bans)
+						local enemy = U.detect_foremost_enemy_with_flying_preference_in_range_filter_off(origin, a.range, aa.vis_flags, aa.vis_bans)
 
 						enemy = enemy or trigger_enemy
 
-						local shooting_up = tpos.y < enemy.pos.y
+						local shooting_up = shooter_y < enemy.pos.y
 						local shooting_right = not s.flip_x
 						local boffset = aa.bullet_start_offset[shooting_up and 1 or 2]
 						local b = E:create_entity(aa.bullet)
