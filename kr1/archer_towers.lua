@@ -4041,7 +4041,7 @@ tt.dps.damage_every = 0.2
 tt.dps.damage_inc = 0
 tt.dps.kill = true
 tt.modifier.vis_flags = bor(F_MOD, F_BLOOD)
-tt.modifier.allows_duplicates = true
+tt.modifier.max_duplicates = 2
 tt.main_script.insert = scripts.mod_sentry_skill_b_bleed.insert
 
 tt = RT("mod_sentry_skill_c_stun", "mod_stun")
