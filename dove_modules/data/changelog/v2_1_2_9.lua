@@ -31,4 +31,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "chore: 优化打包脚本执行速度"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "fix: 恢复四代幽魂为伪物免而非物免"
 }}
