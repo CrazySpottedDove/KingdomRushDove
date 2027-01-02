@@ -192,11 +192,12 @@ function FW.serve(queue, stop)
 		end
 
 		if job.options then
-			job.options.on_progress = function(done, total)
-				if job.report and job.reply:getCount() == 0 then
+			job.options.on_progress = function(done, total, phase)
+				if job.report and (job.reply:getCount() == 0 or phase and done == 0) then
 					job.reply:push({
 						done = done,
-						total = total
+						total = total,
+						phase = phase
 					})
 				end
 
@@ -277,7 +278,7 @@ function FW.run(module, method, args, opts)
 				return message.result, message.err
 			end
 
-			opts.on_progress(message.done, message.total)
+			opts.on_progress(message.done, message.total, message.phase)
 		else
 			local err = worker:getError()
 
