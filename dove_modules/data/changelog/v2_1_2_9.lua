@@ -35,4 +35,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "fix: 恢复四代幽魂为伪物免而非物免"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "fix: 补充伤害追踪面板的按钮"
 }}
