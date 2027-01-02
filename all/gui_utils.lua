@@ -1,6 +1,7 @@
 -- chunkname: @./all/gui_utils.lua
 local GU = {}
 local E = require("entity_db")
+local S = require("sound_db")
 local band = require("bit").band
 local I = require("lib.klove.image_db")
 local V = require("lib.klua.vector")
@@ -8,6 +9,10 @@ local v = V.v
 local G = love.graphics
 
 local content_bbox_cache = {}
+
+function GU.queue_button_click()
+	S:queue("GUIButtonCommon")
+end
 
 -- 测量图集帧 ss 中不透明内容（可见像素）相对 quad 的位置与大小（单位：图集像素），并缓存到 ss 上。
 -- 带大量透明边的移植图（插件大图、半身像）需要以可见内容为准做缩放/居中，否则会按整个 quad 算错。

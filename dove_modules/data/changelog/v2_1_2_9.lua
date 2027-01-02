@@ -15,4 +15,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "fix: 保证windows端正常窗口化"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "feat: 重置英雄殿堂界面，支持创建英雄编队"
 }}

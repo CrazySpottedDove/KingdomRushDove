@@ -562,6 +562,7 @@ function KView:destroy()
 	self.image = nil
 	self.image_ss = nil
 	self.colors = nil
+	self.on_click_start = nil
 	self.on_click = nil
 	self.on_down = nil
 	self.on_up = nil
@@ -1202,6 +1203,9 @@ function KWindow:mousepressed(x, y, button, istouch)
 	for _, v in pairs(hl) do
 		if v.on_click then
 			self._click_start_view = v
+			if event_name == "on_down" and v.on_click_start then
+				v:on_click_start(button)
+			end
 
 			break
 		elseif not v.propagate_on_click then
@@ -1957,6 +1961,9 @@ end
 
 function KImageButton:on_keypressed(key, is_repeat)
 	if key == "return" and not self:is_disabled() then
+		if self.on_click_start then
+			self:on_click_start(1)
+		end
 		self:on_click()
 
 		return true

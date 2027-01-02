@@ -6,7 +6,7 @@ local FS = love.filesystem
 local storage = require("all.storage")
 local plugin_main = require("plugin.plugin_main")
 local plugin_paths = require("plugin_paths")
-local S = require("sound_db")
+local GU = require("gui_utils")
 local km = require("lib.klua.macros")
 local GS = require("kr1.game_settings")
 local utf8 = require("utf8")
@@ -828,8 +828,8 @@ local function add_level_battle_button(parent, mode, on_click)
 	b.pos = v(805, 470)
 	parent:add_child(b)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click()
-		S:queue("GUIButtonCommon")
 		on_click()
 	end
 
@@ -926,8 +926,8 @@ local function add_level_tab(parent, mode, y, available, on_click)
 	t.pos = v(x, y)
 	t:add_child(l)
 
+	t.on_click_start = GU.queue_button_click
 	function t.on_click(this)
-		S:queue("GUIButtonCommon")
 		on_click()
 	end
 
@@ -981,8 +981,8 @@ function CustomLevelSelectView:initialize(sw, sh, map, on_start, progress)
 
 	self.back:add_child(close_button)
 
+	close_button.on_click_start = GU.queue_button_click
 	function close_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -1050,8 +1050,8 @@ function CustomLevelSelectView:initialize(sw, sh, map, on_start, progress)
 	local diff_btn = CustomLevelSelectDifficultyButton:new()
 	diff_btn.pos = v(982, 522)
 	self.campaign:add_child(diff_btn)
+	diff_btn.on_click_start = GU.queue_button_click
 	function diff_btn.on_click()
-		S:queue("GUIButtonCommon")
 		diff_btn:cycle_difficulty()
 	end
 	self._diff_btn = diff_btn
@@ -1087,8 +1087,8 @@ function CustomLevelSelectView:initialize(sw, sh, map, on_start, progress)
 		local diff_btn_h = CustomLevelSelectDifficultyButton:new()
 		diff_btn_h.pos = v(982, 522)
 		self.heroic:add_child(diff_btn_h)
+		diff_btn_h.on_click_start = GU.queue_button_click
 		function diff_btn_h.on_click()
-			S:queue("GUIButtonCommon")
 			diff_btn_h:cycle_difficulty()
 		end
 
@@ -1141,8 +1141,8 @@ function CustomLevelSelectView:initialize(sw, sh, map, on_start, progress)
 		local diff_btn_i = CustomLevelSelectDifficultyButton:new()
 		diff_btn_i.pos = v(982, 522)
 		self.iron:add_child(diff_btn_i)
+		diff_btn_i.on_click_start = GU.queue_button_click
 		function diff_btn_i.on_click()
-			S:queue("GUIButtonCommon")
 			diff_btn_i:cycle_difficulty()
 		end
 

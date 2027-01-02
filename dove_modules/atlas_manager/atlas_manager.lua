@@ -4,7 +4,7 @@ local utf8 = require("utf8")
 local V = require("lib.klua.vector")
 local F = require("lib.klove.font_db")
 local v = V.v
-local S = require("sound_db")
+local GU = require("gui_utils")
 local I = require("lib.klove.image_db")
 local SU = require("screen_utils")
 local file_utils = require("all.file_utils")
@@ -628,11 +628,15 @@ function atlas_manager:make_button(text, size)
 	function btn:on_up(button, vx, vy, drag_view, istouch)
 		self.colors.background = self._bg
 	end
+	function btn:on_click_start()
+		if self.enabled then
+			GU.queue_button_click()
+		end
+	end
 	function btn:on_click(button, vx, vy)
 		if not self.enabled then
 			return
 		end
-		S:queue("GUIButtonCommon")
 		if self.on_press then
 			self.on_press()
 		end
@@ -711,8 +715,8 @@ function atlas_manager:build_controls()
 		end
 		G2.setFont(old_font)
 	end
+	name_input.on_click_start = GU.queue_button_click
 	function name_input:on_click()
-		S:queue("GUIButtonCommon")
 		self._focused = true
 		if ui.window.set_responder then
 			ui.window:set_responder(self)
@@ -1004,8 +1008,8 @@ local function make_dialog_text_input(w, initial)
 		end
 		G2.setFont(old_font)
 	end
+	inp.on_click_start = GU.queue_button_click
 	function inp:on_click()
-		S:queue("GUIButtonCommon")
 		self._focused = true
 		if ui.window.set_responder then
 			ui.window:set_responder(self)

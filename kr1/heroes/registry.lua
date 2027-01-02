@@ -139,6 +139,20 @@ HEROES.on_register = function(module)
 	end
 end
 
+--- 按输入顺序返回已注册且具有英雄殿堂配置的英雄名称。
+---@param names string[]
+---@return string[]
+function HEROES:available_names(names)
+	local available = {}
+	for _, name in ipairs(names) do
+		local hero = self:get(name)
+		if hero and hero.room then
+			available[#available + 1] = name
+		end
+	end
+	return available
+end
+
 --- 按需注册一个英雄的脚本与模板（模板已存在时跳过模板注册）。
 --- 模板模块是副作用模块：注册前显式失效 require 缓存，保证 E:Load 重建后能重新执行。
 ---@param name string

@@ -703,11 +703,11 @@ function director:queue_load_item_named(name)
 		EXO:queue_load_plugin(game.plugin_required_exoskeletons)
 		EXO:queue_load_plugin(game_gui.plugin_required_exoskeletons)
 
+		local saved = slot.heroes.selected
+		local selected = HEROES:available_names(saved)
+		game.store.selected_hero = selected
 		if configer.config().enabled and configer.config().random_hero then
-			if not slot.heroes.selected then
-				slot.heroes.selected = {}
-			end
-			local hero_count = #slot.heroes.selected
+			local hero_count = #selected
 			local declarations = HEROES:all()
 			local selected_idx = {}
 			for i = 1, hero_count do
@@ -718,33 +718,29 @@ function director:queue_load_item_named(name)
 					try_count = try_count + 1
 				end
 				selected_idx[candidate_idx] = true
-				slot.heroes.selected[i] = declarations[candidate_idx].name
+				selected[i] = declarations[candidate_idx].name
 			end
-			storage:save_slot(slot)
+			if hero_count == #saved then
+				slot.heroes.selected = table.clone(selected)
+				storage:save_slot(slot)
+			end
 		end
 
 		local hero_textures = {}
 		local hero_sounds = {}
 		local hero_menu = configer.ui_settings().hero_menu_enabled
-		local heroes = hero_menu and HEROES:all() or slot.heroes.selected or {}
+		local heroes = hero_menu and HEROES:all() or selected
 
 		for _, hero in ipairs(heroes) do
 			local module = hero_menu and hero or HEROES:get(hero)
+			local resources = resources_of(module, "game")
 
-			if module then
-				local resources = resources_of(module, "game")
-
-				table.append(hero_textures, resources.required_textures or {})
-				table.append(hero_sounds, resources.required_sounds or {})
-				table.append(hero_sounds, resources.plugin_required_sounds or {})
-				self:load_plugin_texture_groups(resources.plugin_required_textures, game.ref_res, true, "game")
-				EXO:queue_load(resources.required_exoskeletons or {})
-				EXO:queue_load_plugin(resources.plugin_required_exoskeletons)
-			else
-				-- 老写法：约定 go_<英雄模板名> 与同名音效组
-				hero_textures[#hero_textures + 1] = "go_" .. hero
-				hero_sounds[#hero_sounds + 1] = hero
-			end
+			table.append(hero_textures, resources.required_textures or {})
+			table.append(hero_sounds, resources.required_sounds or {})
+			table.append(hero_sounds, resources.plugin_required_sounds or {})
+			self:load_plugin_texture_groups(resources.plugin_required_textures, game.ref_res, true, "game")
+			EXO:queue_load(resources.required_exoskeletons or {})
+			EXO:queue_load_plugin(resources.plugin_required_exoskeletons)
 		end
 
 		game.store.hero_sound_groups = hero_sounds

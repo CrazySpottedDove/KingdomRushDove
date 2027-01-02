@@ -1,49 +1,55 @@
 local BC = {255, 255, 255, 0}
-local W, H = 920, 752
-local hero_portraits_pos = v(227, 152)
+local W, H = ctx.width, ctx.height
+local margin = H * 0.05
+local side = math.min(W * 0.22, H * 0.44)
+local middle = W - 2 * (side + margin)
+local right = W - margin - side * 0.5
+local stats_width = side * 0.75
+local top, bottom = H * 0.12, H * 0.51
+local portrait_scale = (bottom - top) / 309
+local hero_portraits_pos = v(0, 0)
 local hero_portraits_scale = v(0.77, 0.76)
 local hero_room_view = {
 	class = "HeroRoomViewKR1",
-	colors = {
-		background = {0, 0, 0, 80}
-	},
-	size = v(1920, 1080),
-	scale = v(1.35, 1.35),
+	propagate_on_scroll = false,
+	size = v(W, H),
+	scale = v(ctx.scale, ctx.scale),
 	children = {{
 		id = "back",
-		image_name = "heroroom_bg",
-		class = "KImageView",
+		class = "KView",
 		size = v(W, H),
 		anchor = v(W * 0.5, H * 0.5),
-		pos = v(960, 540),
+		pos = v(W * 0.5, H * 0.5),
 		children = {{
 			text_key = "HERO ROOM",
 			class = "GGPanelHeader",
-			pos = v(W * 0.5 + 5, 30),
+			pos = v(W * 0.5, H * 0.052),
 			size = v(260, 45),
-			anchor = v(130, 0),
+			anchor = v(130, 22.5),
 			colors = {
 				background = BC
 			}
 		}, {
 			text_key = "Select hero",
 			class = "GGPanelHeader",
-			pos = v(307, 112),
+			pos = v(W * 0.5, H * 0.144),
 			size = v(300, 45),
-			anchor = v(150, 0),
-			scale = v(0.5, 0.5),
+			anchor = v(150, 22.5),
+			scale = v(0.58, 0.58),
 			colors = {
 				background = BC
 			}
 		}, {
 			id = "hero_thumbs",
 			class = "KScrollList",
-			pos = v(128, 146),
-			size = v(355, 244)
+			pos = v(W * 0.5 - middle * 0.45, H * 0.18),
+			size = v(middle * 0.9, H * 0.302)
 		}, {
 			id = "hero_portraits",
 			class = "KView",
-			pos = v(358, -40),
+			pos = v(right, bottom),
+			anchor = v(105, 300),
+			scale = v(portrait_scale, portrait_scale),
 			children = {
 				{
 					id = "portrait_hero_alleria",
@@ -1203,102 +1209,29 @@ local hero_room_view = {
 				{
 					id = "portrait_hero_name_label",
 					class = "HeroNameLabel",
-					pos = v(230, 335),
+					pos = v(5, 183),
 					size = v(200, 100)
 				}
 			}
 		}, {
-			class = "KImageView",
-			image_name = "heroroom_descriptionBox",
+			class = "KView",
 			id = "hero_room_description_box",
-			pos = v(89, 432),
-			size = v(705, 240),
-			children = {{
-				vertical_align = "bottom",
-				text_key = "MAP_HEROROOM_BIO",
-				font_size = 17,
-				text_align = "left",
-				class = "GGLabel",
-				id = "skills_bio_title",
-				fit_size = true,
-				font_name = "body_bold",
-				pos = v(47, 10),
-				size = v(330, 24),
-				colors = {
-					text = {155, 78, 29, 255},
-					background = BC
-				}
-			}, {
-				text_align = "left",
-				text = "A Hero with unmatched strength and unbroken will. A destructive force with an attitude!",
-				font_size = 15,
-				class = "GGLabel",
-				id = "skills_bio_desc",
-				fit_size = true,
-				font_name = "body",
-				pos = v(47, 36),
-				size = v(330, 78),
-				line_height = ctx.cjk(0.85, 0.85, 1.2, 0.85),
-				colors = {
-					text = {231, 225, 181, 255},
-					background = BC
-				}
-			}, {
-				vertical_align = "bottom",
-				text_key = "Special abilities",
-				font_size = 17,
-				text_align = "left",
-				class = "GGLabel",
-				id = "skills_spec_title",
-				fit_size = true,
-				font_name = "body_bold",
-				pos = v(47, 124),
-				size = v(330, 24),
-				colors = {
-					text = {155, 78, 29, 255},
-					background = BC
-				}
-			}, {
-				text_align = "left",
-				font_size = 15,
-				text = "Hammer smash, Earthquake.",
-				class = "GGLabel",
-				id = "skills_spec_desc",
-				fit_size = true,
-				font_name = "body",
-				pos = v(47, 150),
-				size = v(330, 24),
-				colors = {
-					text = {231, 225, 181, 255},
-					background = BC
-				}
-			}}
+			pos = v(margin + side + middle * 0.015, H * 0.556),
+			size = v(middle * 0.985 + side, H * 0.36)
 		}, {
 			class = "KView",
 			id = "hero_room_stats",
-			pos = v(610, 483),
-			size = v(170, 150),
-			children = {{
-				id = "hero_room_stat_health",
-				class = "HeroStatDots",
-				pos = v(0, 0)
-			}, {
-				id = "hero_room_stat_damage",
-				class = "HeroStatDots",
-				pos = v(0, 35)
-			}, {
-				id = "hero_room_stat_range",
-				class = "HeroStatDots",
-				pos = v(0, 69)
-			}, {
-				id = "hero_room_stat_speed",
-				class = "HeroStatDots",
-				pos = v(0, 104)
-			}}
+			pos = v(W - margin - stats_width, H * 0.615),
+			size = v(stats_width, H * 0.265)
+		}, {
+			class = "KView",
+			id = "hero_presets",
+			pos = v(margin, top),
+			size = v(side, H * 0.796)
 		}, {
 			id = "hero_room_sel",
 			class = "KView",
-			pos = v(687, 436),
+			pos = v(right, H * 0.555),
 			children = {{
 				id = "hero_room_sel_deselect",
 				class = "GGKR1SelectButton",
@@ -1312,6 +1245,7 @@ local hero_room_view = {
 				label_text_key = "MAP_HERO_ROOM_SELECT",
 				hidden = false,
 				default_image_name = "heroroom_selectBtn_0003",
+				hover_image_name = "heroroom_selectBtn_0004",
 				click_image_name = "heroroom_selectBtn_0004"
 			}, {
 				vertical_align = "middle",
@@ -1337,22 +1271,8 @@ local hero_room_view = {
 			class = "GGDoneButton",
 			label_text_key = "BUTTON_DONE",
 			id = "done_button",
-			pos = v(737, 698),
+			pos = v(right, H * 0.95),
 			anchor = v(71.5, 35.5)
-		}, {
-			class = "GGDoneButton",
-			label_text_key = "TOGGLE",
-			id = "special_description_toggle_button",
-			pos = v(960 - 737, 698),
-			anchor = v(71.5, 35.5)
-		}, {
-			hover_image_name = "levelSelect_closeBtn_0002",
-			class = "KImageButton",
-			click_image_name = "levelSelect_closeBtn_0003",
-			id = "close_button",
-			default_image_name = "levelSelect_closeBtn_0001",
-			pos = v(886, 39),
-			anchor = v(17, 16)
 		}}
 	}}
 }

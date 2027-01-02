@@ -1,7 +1,7 @@
 local log = require("lib.klua.log"):new("EditablePanelView")
 local class = require("middleclass")
 local V = require("lib.klua.vector")
-local S = require("sound_db")
+local GU = require("gui_utils")
 local F = require("lib.klove.font_db")
 local utf8 = require("utf8")
 local i18n = require("i18n")
@@ -389,9 +389,9 @@ function EditableItem:on_click_outside()
 	self.editable_group:clear_focus()
 end
 
-function EditableItem:on_click(button, vx, vy)
-	S:queue("GUIButtonCommon")
+EditableItem.on_click_start = GU.queue_button_click
 
+function EditableItem:on_click(button, vx, vy)
 	if self.controller.responder == self then
 		return
 	end
@@ -433,6 +433,7 @@ end
 function EditableItem:on_keypressed(key)
 	if self._type == "boolean" then
 		if key == "return" or key == "kpenter" or key == "space" then
+			self:on_click_start(1)
 			self:on_click()
 			return true
 		end
@@ -455,7 +456,7 @@ function EditableItem:on_keypressed(key)
 
 			return true
 		elseif key == "return" then
-			S:queue("GUIButtonCommon")
+			GU.queue_button_click()
 			self.editable_group:clear_focus()
 
 			return true
@@ -528,9 +529,13 @@ function RangeItem:initialize(label, value, size, group, field, indent, descript
 			view.colors.background = background
 		end
 	end
+	self.value_label.on_click_start = function(_, button)
+		if button == 1 and not self.editing then
+			GU.queue_button_click()
+		end
+	end
 	self.value_label.on_click = function(view, button, x, y, istouch, moved)
 		if button == 1 and not moved and not self.editing then
-			S:queue("GUIButtonCommon")
 			group:clear_focus()
 			self.editing = true
 			view.colors.background = selected
