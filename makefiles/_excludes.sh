@@ -67,7 +67,7 @@ stage_package() (
         mkdir "$src"
         git archive "$PACKAGE_REF" | tar -xf - -C "$src"
         git ls-files -z --others --ignored --exclude-standard -- "${GITIGNORE_ALLOW[@]}" > "$tmp/local"
-        rsync -a "$@" "${filters[@]}" --from0 --files-from="$tmp/local" ./ "$dest/"
+        rsync -a "$@" "${filters[@]}" --link-dest="$PWD" --from0 --files-from="$tmp/local" ./ "$dest/"
     fi
 
     rsync -a "$@" "${filters[@]}" --from0 --exclude-from="$tmp/exclude" "$src/" "$dest/"

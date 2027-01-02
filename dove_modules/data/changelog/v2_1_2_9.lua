@@ -27,4 +27,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "fix: 修正皇弓的实际索敌范围，使其与显示的范围接近"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "chore: 优化打包脚本执行速度"
 }}

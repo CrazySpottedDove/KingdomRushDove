@@ -39,53 +39,53 @@ if [ "$ogg_count" -eq 0 ]; then
     exit 0
 fi
 
-echo "[AUDIO] Processing $ogg_count ogg files with $JOBS jobs..."
-
-export OUT_DIR SRC_DIR CACHE_DIR Q_SFX Q_BGM BGM_MIN_DURATION SFX_SKIP_KBPS BGM_SKIP_KBPS
-
-printf "%s\0" "${ogg_files[@]}" | xargs -0 -P "$JOBS" -I {} bash -c '
-    src="$1"
+pending=()
+files=()
+for src in "${ogg_files[@]}"; do
     rel="${src#"$SRC_DIR"/}"
-    cache_file="$CACHE_DIR/$rel"
-    cache_dir="$(dirname "$cache_file")"
-    out_file="$OUT_DIR/_assets/kr1-desktop/sounds/files/$rel"
-    out_dir="$(dirname "$out_file")"
-
-    mkdir -p "$cache_dir" "$out_dir"
-
-    if [ -f "$cache_file" ] && [ "$cache_file" -nt "$src" ]; then
-        cp -f "$cache_file" "$out_file"
-        exit 0
+    files+=("$rel")
+    if [[ ! "$CACHE_DIR/$rel" -nt "$src" ]]; then
+        pending+=("$src")
     fi
+done
 
-    duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$src" 2>/dev/null || true)"
-    bitrate="$(ffprobe -v error -show_entries format=bit_rate -of default=noprint_wrappers=1:nokey=1 "$src" 2>/dev/null || true)"
+echo "[AUDIO] Encoding ${#pending[@]}/$ogg_count files"
+export SRC_DIR CACHE_DIR Q_SFX Q_BGM BGM_MIN_DURATION SFX_SKIP_KBPS BGM_SKIP_KBPS
+if (( ${#pending[@]} )); then
+    printf "%s\0" "${pending[@]}" | xargs -0 -P "$JOBS" -I {} bash -ec '
+        src="$1"
+        rel="${src#"$SRC_DIR"/}"
+        cache_file="$CACHE_DIR/$rel"
+        mkdir -p "${cache_file%/*}"
 
-    q="$Q_SFX"
-    skip_kbps="$SFX_SKIP_KBPS"
-    if awk "BEGIN {exit !($duration+0 >= $BGM_MIN_DURATION+0)}"; then
-        q="$Q_BGM"
-        skip_kbps="$BGM_SKIP_KBPS"
-    fi
+        duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$src" 2>/dev/null || true)"
+        bitrate="$(ffprobe -v error -show_entries format=bit_rate -of default=noprint_wrappers=1:nokey=1 "$src" 2>/dev/null || true)"
 
-    should_reencode=1
-    if [ -n "$bitrate" ] && [ "$bitrate" != "N/A" ]; then
-        kbps="$(awk "BEGIN {printf \"%.0f\", ($bitrate+0)/1000}")"
-        if [ "$kbps" -le "$skip_kbps" ]; then
-            should_reencode=0
+        q="$Q_SFX"
+        skip_kbps="$SFX_SKIP_KBPS"
+        if awk "BEGIN {exit !($duration+0 >= $BGM_MIN_DURATION+0)}"; then
+            q="$Q_BGM"
+            skip_kbps="$BGM_SKIP_KBPS"
         fi
-    fi
 
-    if [ "$should_reencode" -eq 1 ]; then
-        tmp="${cache_file}.tmp.$$"
-        ffmpeg -y -v error -i "$src" -map_metadata -1 -vn -c:a libvorbis -q:a "$q" -f ogg "$tmp"
-        mv -f "$tmp" "$cache_file"
-    else
-        cp -f "$src" "$cache_file"
-    fi
+        should_reencode=1
+        if [ -n "$bitrate" ] && [ "$bitrate" != "N/A" ]; then
+            kbps="$(awk "BEGIN {printf \"%.0f\", ($bitrate+0)/1000}")"
+            if [ "$kbps" -le "$skip_kbps" ]; then
+                should_reencode=0
+            fi
+        fi
 
-    cp -f "$cache_file" "$out_file"
-' _ {}
+        if [ "$should_reencode" -eq 1 ]; then
+            tmp="${cache_file}.tmp.$$"
+            ffmpeg -y -v error -i "$src" -map_metadata -1 -vn -c:a libvorbis -q:a "$q" -f ogg "$tmp"
+            mv -f "$tmp" "$cache_file"
+        else
+            cp -f "$src" "$cache_file"
+        fi
+    ' _ {}
+fi
 
-processed_count=$(find "$OUT_DIR/_assets/kr1-desktop/sounds/files" -type f -name "*.ogg" 2>/dev/null | wc -l || echo 0)
-echo "[AUDIO] Prepared $processed_count files for Android package."
+dest="$OUT_DIR/_assets/kr1-desktop/sounds/files"
+mkdir -p "$dest"
+printf "%s\0" "${files[@]}" | rsync -ac --from0 --files-from=- --link-dest="$(realpath "$CACHE_DIR")" "$CACHE_DIR/" "$dest/"
