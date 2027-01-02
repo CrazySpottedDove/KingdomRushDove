@@ -751,20 +751,6 @@ function director:queue_load_item_named(name)
 		self:load_texture_groups(hero_textures, self.params.texture_size, game.ref_res, true, "game")
 		self:load_sound_groups(hero_sounds)
 
-		if game.store.level.show_comic_idx and game.store.level_mode == GAME_MODE_CAMPAIGN then
-			local comic_idx = game.store.level.show_comic_idx
-			local item = _require("screen_comics")
-
-			item.item_name = "comics"
-			item.required_textures = {"comic_" .. comic_idx}
-			item.gen_id = game.store.gen_id
-			item.level_idx = game.store.level_idx
-			item.comic_data = love.filesystem.read(KR_PATH_GAME_TARGET .. string.format("/data/comics/%02i.csv", comic_idx))
-
-			self:load_texture_groups(replace_locale(item.required_textures), self.params.texture_size, item.ref_res, true, "comic")
-
-			item.game_item = game
-		end
 		self.queued_item = game
 	end
 
