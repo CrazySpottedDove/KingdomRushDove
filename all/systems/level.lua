@@ -131,10 +131,8 @@ function level:init_coroutined(store)
 	game.progress = 0.7
 	coroutine.yield()
 
-	store.selected_hero = slot.heroes.selected
-
 	-- 英雄模板在 UP patch 前注册，保证英雄弹道能吃到法师科技
-	for _, name in ipairs(store.selected_hero or {}) do
+	for _, name in ipairs(store.selected_hero) do
 		HEROES:ensure_template(name)
 	end
 

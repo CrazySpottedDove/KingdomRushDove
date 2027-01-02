@@ -462,8 +462,8 @@ function screen_map:init(w, h)
 	o_button.anchor = v(o_button.size.x / 2, o_button.size.y / 2)
 	o_button.pos = v(80, 70)
 
+	o_button.on_click_start = GU.queue_button_click
 	function o_button.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		self:ensure_option_panel():show()
 	end
 
@@ -474,8 +474,8 @@ function screen_map:init(w, h)
 	e_button.anchor = v(e_button.size.x / 2, e_button.size.y / 2)
 	e_button.pos = v(sw - 100, sh - 90)
 
+	e_button.on_click_start = GU.queue_button_click
 	function e_button.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		self:ensure_encyclopedia_view():show()
 	end
 
@@ -494,8 +494,8 @@ function screen_map:init(w, h)
 	u_button.anchor = v(u_button.size.x / 2, u_button.size.y / 2)
 	u_button.pos = v(e_button.pos.x - 170, sh - 90)
 
+	u_button.on_click_start = GU.queue_button_click
 	function u_button.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		self:ensure_upgrades_view():show()
 
 		if self.upgradeTip then
@@ -574,8 +574,8 @@ function screen_map:init(w, h)
 	h_button.anchor = v(h_button.size.x / 2, u_button.size.y / 2)
 	h_button.pos = v(u_button.pos.x - 170, sh - 90)
 
+	h_button.on_click_start = GU.queue_button_click
 	function h_button.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		self:ensure_hero_room_view():show()
 
 		if self.heroTip then
@@ -725,8 +725,8 @@ function screen_map:init(w, h)
 			card.colors.background = is_selected and {60, 45, 20, 240} or {35, 25, 12, 220}
 			card._border.colors.background = is_selected and {207, 164, 72, 255} or {100, 80, 40, 200}
 		end
+		card.on_click_start = GU.queue_button_click
 		function card.on_click()
-			S:queue("GUIButtonCommon")
 			cat_dropdown.hidden = true
 			sm2._cat_filter = opt.value
 			cat_filter_btn.label.text = opt.label
@@ -742,8 +742,8 @@ function screen_map:init(w, h)
 		cat_dropdown._cards[i] = card
 	end
 
+	cat_filter_btn.on_click_start = GU.queue_button_click
 	function cat_filter_btn.on_click()
-		S:queue("GUIButtonCommon")
 		if not cat_dropdown.hidden then
 			cat_dropdown.hidden = true
 		else
@@ -787,8 +787,8 @@ function screen_map:init(w, h)
 	spell_button.anchor = v(spell_button.size.x / 2, spell_button.size.y / 2)
 	spell_button.pos = original_cat_filter_pos
 
+	spell_button.on_click_start = GU.queue_button_click
 	function spell_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:ensure_spell_view():show()
 	end
 
@@ -867,8 +867,8 @@ function screen_map:init(w, h)
 			card.colors.background = sm.gen_id == opt.value and {60, 45, 20, 240} or {35, 25, 12, 220}
 			card._border.colors.background = sm.gen_id == opt.value and {207, 164, 72, 255} or {100, 80, 40, 200}
 		end
+		card.on_click_start = GU.queue_button_click
 		function card.on_click()
-			S:queue("GUIButtonCommon")
 			gen_dropdown.hidden = true
 			for _, btn in ipairs({sm._change_btn, sm._u_btn, sm._e_btn, sm._h_btn}) do
 				if btn then
@@ -876,7 +876,7 @@ function screen_map:init(w, h)
 				end
 			end
 			if sm.gen_id ~= opt.value then
-				sm:change_generation(opt.value)
+				sm:change_generation(opt.value, true)
 			end
 		end
 
@@ -887,8 +887,8 @@ function screen_map:init(w, h)
 		gen_dropdown._cards[i] = card
 	end
 
+	change_button.on_click_start = GU.queue_button_click
 	function change_button.on_click()
-		S:queue("GUIButtonCommon")
 		if not gen_dropdown.hidden then
 			gen_dropdown.hidden = true
 		else
@@ -992,14 +992,6 @@ function screen_map:normalize_selected_heroes()
 	elseif type(heroes.selected) ~= "table" then
 		heroes.selected = {heroes.selected}
 	end
-
-	local valid = {}
-	for _, selected_name in ipairs(heroes.selected) do
-		if selected_name and get_hero_index(selected_name) then
-			table.insert(valid, selected_name)
-		end
-	end
-	heroes.selected = valid
 end
 
 function screen_map:refresh_upgrade_button_state()
@@ -1037,22 +1029,10 @@ function screen_map:refresh_hero_button_state()
 	local p2 = self.hero_icon_portrait_2
 	local W = self.hero_portrait_width
 	local H = self.hero_portrait_height
-	local selected = self.user_data.heroes.selected
+	local selected = HEROES:available_names(self.user_data.heroes.selected)
 
-	if #selected == 0 then
-		p1:set_image("mapButtons_portrait_hero_0000")
-		p1.image_scale = 1
-		p1.clip = false
-		p1.clip_fn = nil
-		p1.size.x = W
-		p1.pos.x = 0
-		p1.pos.y = 0
-		p1.hidden = false
-		p2.hidden = true
-	elseif #selected == 1 then
-		local hd = self.hero_data[get_hero_index(selected[1])]
-		local img = hd.icon_image
-
+	if #selected < 2 then
+		local img = selected[1] and HEROES:get(selected[1]).room.icon_image or "mapButtons_portrait_hero_0000"
 		p1:set_image(img)
 		p1.image_scale = 1
 		p1.clip = false
@@ -1063,10 +1043,8 @@ function screen_map:refresh_hero_button_state()
 		p1.hidden = false
 		p2.hidden = true
 	else
-		local hd1 = self.hero_data[get_hero_index(selected[1])]
-		local hd2 = self.hero_data[get_hero_index(selected[2])]
-		local img1 = hd1.icon_image
-		local img2 = hd2.icon_image
+		local img1 = HEROES:get(selected[1]).room.icon_image
+		local img2 = HEROES:get(selected[2]).room.icon_image
 		local d = W / 5
 
 		p1:set_image(img1)
@@ -1129,17 +1107,14 @@ function screen_map:ensure_hero_room_view()
 		return self.hero_room
 	end
 
-	local ctx = {
-		ref_h = self.ref_h
-	}
-
-	function ctx.cjk(default, zh, ja, kr)
-		return i18n.cjk(i18n, default, zh, ja, kr)
-	end
-
-	local tt = kui_db:get_table("hero_room_view", ctx)
+	local bg = I:s("heroroom_bg")
+	local scale = math.min(self.sw / (bg.size[0] * 1.27), self.sh / (bg.size[1] * 0.96))
+	local tt = kui_db:get_table("hero_room_view", {
+		width = self.sw / scale,
+		height = self.sh / scale,
+		scale = scale
+	})
 	local hero_room = HeroRoomViewKR1:new_from_table(tt)
-	hero_room.pos = v((self.sw - hero_room.size.x * hero_room.scale.x) / 2, (self.sh - hero_room.size.y * hero_room.scale.y) / 2)
 	self.window:add_child(hero_room)
 	self.hero_room = hero_room
 
@@ -1251,12 +1226,14 @@ function screen_map:draw()
 	self.window:draw()
 end
 
-function screen_map:change_generation(gen_id)
+function screen_map:change_generation(gen_id, from_button)
 	if self.is_switching_map or self.gen_id == gen_id then
 		return
 	end
 
-	S:queue("GUIButtonCommon")
+	if not from_button then
+		GU.queue_button_click()
+	end
 
 	if gen_id == screen_map.CUSTOM_GEN then
 		self.gen_id = screen_map.CUSTOM_GEN
@@ -1485,6 +1462,10 @@ function screen_map:keypressed(key, isrepeat)
 		-- end
 
 		return false
+	end
+
+	if self.hero_room and self.hero_room.name_input then
+		return self.hero_room.name_input:on_keypressed(key)
 	end
 
 	if key == "escape" then
@@ -3005,8 +2986,8 @@ function LevelFlagView:initialize(level_num, flag_cfg)
 
 	self.button.hit_rect = V.r(20, 34, 44, 74)
 
+	self.button.on_click_start = GU.queue_button_click
 	function self.button.on_click()
-		S:queue("GUIButtonCommon")
 
 		screen_map.level_select = LevelSelectView:new(screen_map.sw, screen_map.sh, screen_map.gen_id, self.level_num, self.stars, self.heroic, self.iron, self.slot_data)
 
@@ -3377,8 +3358,8 @@ local function add_level_battle_button(parent, mode, level_num)
 
 	parent:add_child(b)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click()
-		S:queue("GUIButtonCommon")
 		screen_map:start_level(level_num, mode)
 	end
 
@@ -3556,8 +3537,8 @@ local function add_level_tab(parent, mode, tab_cfg, y, stars, available)
 
 			t.pos = v(x, y)
 
+			t.on_click_start = GU.queue_button_click
 			function t.on_click(this)
-				S:queue("GUIButtonCommon")
 				parent:show_page(mode, stars)
 			end
 
@@ -3707,8 +3688,9 @@ function LevelSelectDifficultyButton:initialize()
 	self:set_difficulty(diff)
 end
 
+LevelSelectDifficultyButton.on_click_start = GU.queue_button_click
+
 function LevelSelectDifficultyButton:on_click()
-	S:queue("GUIButtonCommon")
 
 	local diff = km.zmod(self.difficulty + 1, GS.max_difficulty)
 
@@ -3771,8 +3753,8 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 	self.close_button = close_button
 	self.back:add_child(close_button)
 
+	close_button.on_click_start = GU.queue_button_click
 	function close_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -3927,12 +3909,10 @@ function LevelSelectView:initialize(sw, sh, gen_id, level_num, stars, heroic, ir
 
 		if battle_cfg.on_click then
 			battle.on_click = function()
-				S:queue("GUIButtonCommon")
 				battle_cfg.on_click(ctx)
 			end
 		elseif battle_cfg.mode and battle_cfg.mode ~= art_mode then
 			battle.on_click = function()
-				S:queue("GUIButtonCommon")
 				screen_map:start_level(level_num, battle_cfg.mode)
 			end
 		end
@@ -4147,8 +4127,8 @@ function UpgradesView:initialize(sw, sh)
 			card.colors.background = UPGR.list_id == opt.value and {60, 45, 20, 240} or {35, 25, 12, 220}
 			card._border.colors.background = UPGR.list_id == opt.value and {207, 164, 72, 255} or {100, 80, 40, 200}
 		end
+		card.on_click_start = GU.queue_button_click
 		function card.on_click()
-			S:queue("GUIButtonCommon")
 			self.list_dropdown.hidden = true
 			if UPGR.list_id ~= opt.value then
 				UPGR:set_list_id(opt.value)
@@ -4504,26 +4484,26 @@ function UpgradesView:enable()
 
 	self.im_disabled = false
 
+	self.close_button.on_click_start = GU.queue_button_click
 	function self.close_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
+	self.done_button.on_click_start = GU.queue_button_click
 	function self.done_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
 	self.undo_button:disable()
 
+	self.undo_button.on_click_start = GU.queue_button_click
 	function self.undo_button.on_click(button, x, y)
-		S:queue("GUIButtonCommon")
 		self:set_bought_levels(self.orig_bought)
 		self.undo_button:disable()
 	end
 
+	self.reset_button.on_click_start = GU.queue_button_click
 	function self.reset_button.on_click(button, x, y)
-		S:queue("GUIButtonCommon")
 
 		local none_bought = {}
 
@@ -4537,8 +4517,8 @@ function UpgradesView:enable()
 		self:set_init_values(self.max_stars, none_bought)
 	end
 
+	self.toggle_button.on_click_start = GU.queue_button_click
 	function self.toggle_button.on_click(button, x, y)
-		S:queue("GUIButtonCommon")
 		if not self.list_dropdown.hidden then
 			self.list_dropdown.hidden = true
 		else
@@ -4804,8 +4784,8 @@ function EncyclopediaView:initialize(sw, sh)
 
 	self.tower_button.hidden = true
 
+	self.tower_button.on_click_start = GU.queue_button_click
 	function self.tower_button.on_click()
-		S:queue("GUIButtonCommon")
 
 		self.enemies_button.hidden = false
 		self.enemies_selected.hidden = true
@@ -4839,8 +4819,8 @@ function EncyclopediaView:initialize(sw, sh)
 
 	self.back:add_child(self.enemies_button)
 
+	self.enemies_button.on_click_start = GU.queue_button_click
 	function self.enemies_button.on_click()
-		S:queue("GUIButtonCommon")
 
 		self.enemies_button.hidden = true
 		self.enemies_selected.hidden = false
@@ -4892,8 +4872,8 @@ function EncyclopediaView:initialize(sw, sh)
 
 	self.backback:add_child(close_button)
 
+	self.close_button.on_click_start = GU.queue_button_click
 	function self.close_button.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -5065,8 +5045,8 @@ function EncyclopediaView:make_page_button(text, selected, enabled, on_click)
 		end
 
 		if on_click then
+			b.on_click_start = GU.queue_button_click
 			function b.on_click()
-				S:queue("GUIButtonCommon")
 				on_click()
 			end
 		end
@@ -5863,8 +5843,8 @@ function EncyclopediaView:detail_tower(index)
 
 	self.right_panel:add_child(detail_btn)
 
+	detail_btn.on_click_start = GU.queue_button_click
 	function detail_btn.on_click()
-		S:queue("GUIButtonCommon")
 		self:detail_tower_second(index)
 	end
 end
@@ -5977,8 +5957,8 @@ function EncyclopediaView:detail_tower_second(index)
 			power_button._selected = false
 		end
 
+		power_button.on_click_start = GU.queue_button_click
 		function power_button.on_click()
-			S:queue("GUIButtonCommon")
 			power_button:remove_disabled_tint()
 
 			power_button._selected = true
@@ -6037,8 +6017,8 @@ function EncyclopediaView:detail_tower_second(index)
 
 	self.right_panel:add_child(back_btn)
 
+	back_btn.on_click_start = GU.queue_button_click
 	function back_btn.on_click()
-		S:queue("GUIButtonCommon")
 		self:detail_tower(index)
 	end
 end
@@ -6509,55 +6489,6 @@ function HeroNameLabel:set_hero(hero_name, hero_i18n_key)
 	end
 end
 
-HeroStatDots = class("HeroStatDots", KView)
-
-function HeroStatDots:initialize()
-	HeroStatDots.super.initialize(self)
-
-	self.dots_per_second = 20
-
-	for i = 1, 8 do
-		local d = KImageView:new("heroroom_buttons")
-
-		d.pos.x = (i - 1) * 20
-
-		self:add_child(d)
-	end
-end
-
-function HeroStatDots:set(value, animated)
-	if animated then
-		self.dest_value = value
-		self.value = 0
-		self.ts = 0
-
-		for i, c in ipairs(self.children) do
-			c.hidden = true
-		end
-	else
-		self.dest_value = value
-		self.value = value
-
-		for i, c in ipairs(self.children) do
-			c.hidden = value < i
-		end
-	end
-end
-
-function HeroStatDots:update(dt)
-	HeroStatDots.super.update(self, dt)
-
-	if self.value and self.dest_value and self.value < self.dest_value then
-		local on_count = km.clamp(0, self.dest_value, math.floor(self.ts * self.dots_per_second))
-
-		self.value = on_count
-
-		for i, c in ipairs(self.children) do
-			c.hidden = on_count < i
-		end
-	end
-end
-
 HPAni = class("HPAni", KView)
 HPAni.static.init_arg_names = {"image_name"}
 
@@ -6623,19 +6554,10 @@ function HPAni:update(dt)
 	HPAni.super.update(self, dt)
 end
 
-local function get_hero_special_order(name)
-	local tt = E:get_template(name)
-	local module = HEROES:get(name)
-	local prefix = "HERO_ROOM_" .. string.upper(tt.info.i18n_key or name):gsub("^HERO_", "") .. "_"
-
-	return prefix, module and module.room_special_order or {}
-end
-
---- 按英雄声明的 room_special_order 生成有序的技能说明列表
----@param name string 英雄模板名
----@return table[] {{name=string, desc=string}, ...}
 local function get_hero_room_special(name)
-	local prefix, order = get_hero_special_order(name)
+	local tt = E:get_template(name)
+	local order = HEROES:get(name).room_special_order or {}
+	local prefix = "HERO_ROOM_" .. string.upper(tt.info.i18n_key or name):gsub("^HERO_", "") .. "_"
 	local list = {}
 
 	for i = 1, #order do
@@ -6657,22 +6579,87 @@ local function get_hero_room_special(name)
 	return list
 end
 
---- 按 room_special_order 拼接技能名，替代各英雄单独维护的 HERO_<NAME>_SPECIAL。
----@param name string 英雄模板名
----@return string
-local function get_hero_special_summary(name)
-	local prefix, order = get_hero_special_order(name)
-	local names = {}
+local room_gold = {255, 202, 103, 255}
+local room_cream = {231, 225, 181, 255}
 
-	for i = 1, #order do
-		names[i] = _(prefix .. order[i] .. "_NAME")
+local function room_slice(parent, image, left, top, right, bottom, x, y, width, height)
+	local ss = I:s(image)
+	local qx, qy = ss.quad:getViewport()
+	local w, h = right - left, bottom - top
+	local piece = KView:new(v(w, h))
+
+	piece.image = I:i(ss.atlas)
+	piece.image_ss = {
+		quad = G.newQuad(qx + left, qy + top, w, h, piece.image:getDimensions()),
+		ref_scale = 1,
+		trim = {
+			[0] = 0,
+			0
+		}
+	}
+	piece.pos = v(x, y)
+	piece.scale = v(width / w, height / h)
+	piece.propagate_on_click = true
+	piece.propagate_on_down = true
+	piece.propagate_on_up = true
+	parent:add_child(piece)
+end
+
+local function room_label(parent, text, x, y, width, height, align, title)
+	local label = GGLabel:new(v(width, height))
+
+	label.pos = v(x, y)
+	label.font_name = title and "body_bold" or "body"
+	label.font_size = height * 0.64
+	label.colors.text = title and room_gold or room_cream
+	label.text_shadow = true
+	label.text_align = align
+	label.vertical_align = "middle"
+	label.text = text
+	label.fit_lines = 1
+	label.propagate_on_click = true
+	label.propagate_on_up = true
+	label.propagate_on_down = true
+	parent:add_child(label)
+
+	return label
+end
+
+local function room_list(parent, x, y, width, height, step)
+	local list = KScrollList:new(v(width, height))
+
+	list.pos = v(x, y)
+	list.scroll_amount = step
+	list:set_scroller_size(math.min(width * 0.04, step * 0.18), step * 0.06)
+	list.colors.scroller_background = {27, 18, 12, 210}
+	list.colors.scroller_foreground = {185, 140, 74, 245}
+	parent:add_child(list)
+
+	return list
+end
+
+local function room_hover(view, color, hover)
+	local normal = view.colors[color]
+	function view:on_enter()
+		self.colors[color] = hover
 	end
 
-	if #names == 0 then
-		return _("HERO_ROOM_PROCESSING")
+	function view:on_exit()
+		self.colors[color] = normal
 	end
+end
 
-	return table.concat(names, _("HERO_ROOM_FMT_SEP"))
+local function room_button(parent, text, x, y, width, action)
+	local button = GGDoneButton:new(text)
+
+	button.scale = V.vv(width / button.size.x)
+	button.pos = v(x, y)
+	button.anchor = v(button.size.x * 0.5, button.size.y * 0.5)
+	button.on_click_start = GU.queue_button_click
+	button.on_click = action
+	parent:add_child(button)
+
+	return button
 end
 
 HeroRoomViewKR1 = class("HeroRoomViewKR1", PopUpView)
@@ -6697,19 +6684,14 @@ function HeroRoomViewKR1:get_finished_levels()
 end
 
 function HeroRoomViewKR1:get_hero_thumb_layout()
-	local scale = V.v(0.625, 0.625)
-	local per_row = 7
-	local spacing_x = 46 -- 7列右边缘在 6*46+84*0.625=328.5，加滚动条24px共352.5，容器355px
-	local spacing_y = 50
-	local android_scale_factor = 7 / 5
-
-	if IS_ANDROID then
-		scale.x = scale.x * android_scale_factor
-		scale.y = scale.y * android_scale_factor
-		spacing_x = spacing_x * android_scale_factor
-		spacing_y = spacing_y * android_scale_factor
-		per_row = per_row / android_scale_factor
-	end
+	local list = self:get_child_by_id("hero_thumbs")
+	local width = list.size.x - list.scroller_rect.size.x
+	local thumb = I:s("hero_room_thumbs_0000")
+	local android_scale_factor = IS_ANDROID and 1.4 or 1
+	local spacing_y = list.size.y / ((IS_ANDROID and 3 or 4) + 0.055)
+	local per_row = math.floor(width / spacing_y + 0.5)
+	local spacing_x = width / (per_row + 0.12)
+	local scale = V.vv(math.min(spacing_x, spacing_y) * 1.12 / (thumb.size[0] * thumb.ref_scale))
 
 	return scale, per_row, spacing_x, spacing_y, android_scale_factor
 end
@@ -6771,8 +6753,13 @@ function HeroRoomViewKR1:refresh_hero_thumbs()
 		v2.id = data.name
 		single_hero_thumb_x_size = v2.size.x
 
-		function v2.on_click(this)
+		function v2.on_click_start()
 			S:queue("GUIQuickMenuOpen")
+		end
+		function v2.on_click(this, button, x, y, touch, moved)
+			if moved then
+				return
+			end
 			self:show_hero(this.id)
 		end
 
@@ -6850,35 +6837,11 @@ function HeroRoomViewKR1:refresh_hero_entries()
 	self:refresh_hero_thumbs()
 	self:refresh_hero_portraits()
 
-	self.check_image_1.hidden = true
-	self.check_image_2.hidden = true
-
-	for _, selected_name in ipairs(screen_map.user_data.heroes.selected) do
-		self:select_hero(selected_name, true)
-	end
-
-	local thumbs = self:get_child_by_id("hero_thumbs")
-
+	self:refresh_presets()
 	if self.hero_shown and HEROES:get(self.hero_shown) then
-		local th = thumbs:get_child_by_id(self.hero_shown)
-
-		if th then
-			self.border_image.pos = th.pos
-			self.border_image.hidden = false
-		end
-
-		self:update_hero_display(self.hero_shown)
-
-		if self.special_list then
-			self:toggle_special_description()
-			self:toggle_special_description()
-		end
+		self:show_hero(self.hero_shown)
 	else
-		local shown_name = screen_map.user_data.heroes.selected[1]
-
-		if not shown_name or not get_hero_index(shown_name) then
-			shown_name = screen_map.hero_data[1] and screen_map.hero_data[1].name
-		end
+		local shown_name = HEROES:available_names(self.selected)[1] or screen_map.hero_data[1] and screen_map.hero_data[1].name
 
 		if shown_name then
 			self:show_hero(shown_name)
@@ -6901,13 +6864,30 @@ function HeroRoomViewKR1:refresh_hero_entries()
 end
 
 function HeroRoomViewKR1:show()
+	local heroes = screen_map.user_data.heroes
+	self.teams = table.deepclone(heroes.presets or {})
+	local active = heroes.active_preset
+	if not active or not table.deepequal(self.teams[active].members, heroes.selected) then
+		active = table.find(self.teams, function(_, team)
+			return table.deepequal(team.members, heroes.selected)
+		end)
+	end
+	if not active then
+		active = self:add_preset(table.clone(heroes.selected))
+	end
+	self.preset_index = active
+	self.selected = self.teams[active].members
 	self:refresh_hero_entries()
+	if self.presets._bottom_y > self.presets.size.y then
+		self.presets:scroll_to_show_y((active - 0.5) * self.presets.scroll_amount)
+	end
 	HeroRoomViewKR1.super.show(self)
 end
 
 function HeroRoomViewKR1:initialize(size)
 	-- perf.tmp_start("HeroRoomViewKR1:initialize")
 	HeroRoomViewKR1.super.initialize(self, size)
+	self.colors.background = {29, 22, 18, 255}
 
 	screen_map.hero_data = screen_map:build_hero_data()
 	screen_map:normalize_selected_heroes()
@@ -6984,58 +6964,42 @@ function HeroRoomViewKR1:initialize(size)
 	local bs = self:get_child_by_id("hero_room_sel_select")
 	local bd = self:get_child_by_id("hero_room_sel_deselect")
 
-	function bs.on_click(this)
+	function bs.on_click_start()
 		S:queue("GUIBuyUpgrade")
+	end
+	function bs.on_click(this)
 		self:select_hero(self.hero_shown)
 	end
 
+	bd.on_click_start = bs.on_click_start
 	function bd.on_click(this)
-		S:queue("GUIBuyUpgrade")
 		self:deselect_hero(self.hero_shown)
 	end
 
-	self:get_child_by_id("close_button").on_click = function()
-		S:queue("GUIButtonCommon")
+	local done = self:get_child_by_id("done_button")
+	done.on_click_start = GU.queue_button_click
+	done.on_click = function()
 		self:hide()
 	end
 
-	local special_description_toggle_button = self:get_child_by_id("special_description_toggle_button")
-
-	self.showing_special_description = false
-
-	function special_description_toggle_button.on_click()
-		S:queue("GUIButtonCommon")
-		self:toggle_special_description()
-	end
-
 	self.back = self:get_child_by_id("back")
-	self:get_child_by_id("done_button").on_click = self:get_child_by_id("close_button").on_click
-
-	screen_map:normalize_selected_heroes()
-	local selected_names = screen_map.user_data.heroes.selected
-	local shown_name = selected_names[1]
-
-	if not shown_name or not get_hero_index(shown_name) then
-		shown_name = screen_map.hero_data[1] and screen_map.hero_data[1].name
-	end
-
-	for _, selected_name in ipairs(selected_names) do
-		self:select_hero(selected_name, true)
-	end
-
-	if shown_name then
-		self:show_hero(shown_name)
-	end
-
-	self:update_portrait_display()
--- perf.tmp_stop("HeroRoomViewKR1:initialize")
+	self:init_details()
+	self:init_presets()
 end
 
 function HeroRoomViewKR1:update_portrait_display()
-	screen_map:refresh_hero_button_state()
+	local thumbs = self:get_child_by_id("hero_thumbs")
+	for slot, check in ipairs({self.check_image_1, self.check_image_2}) do
+		local name = self.selected[slot]
+		local thumb = name and thumbs:get_child_by_id(name)
+		check.hidden = not thumb
+		if thumb then
+			check.pos = thumb.pos
+		end
+	end
 end
 
-function HeroRoomViewKR1:update_hero_display(name)
+function HeroRoomViewKR1:show_hero(name)
 	self.hero_shown = name
 
 	local hd = screen_map.hero_data[get_hero_index(name)]
@@ -7084,7 +7048,7 @@ function HeroRoomViewKR1:update_hero_display(name)
 		bs.hidden = false
 		bd.hidden = true
 
-		for _, hero in ipairs(screen_map.user_data.heroes.selected) do
+		for _, hero in ipairs(self.selected) do
 			if hero == name then
 				bs.hidden = true
 				bd.hidden = false
@@ -7094,126 +7058,27 @@ function HeroRoomViewKR1:update_hero_display(name)
 		end
 	end
 
-	self:get_child_by_id("skills_bio_desc").text = _(string.upper(ht.template_name) .. "_DESCRIPTION")
-	self:get_child_by_id("skills_spec_desc").text = get_hero_special_summary(ht.template_name)
-
-	for i, c in pairs(self:get_child_by_id("hero_room_stats").children) do
-		c:set(hd.stats[i], true)
-	end
-
-end
-
-function HeroRoomViewKR1:show_hero(name)
-	self:update_hero_display(name)
-
-	self.showing_special_description = not self.showing_special_description
-
-	self:toggle_special_description()
+	self:show_details(self.detail_tab)
+	self:show_stats(hd)
 end
 
 function HeroRoomViewKR1:deselect_hero(name)
-	local bs = self:get_child_by_id("hero_room_sel_select")
-	local bd = self:get_child_by_id("hero_room_sel_deselect")
-
-	bs.hidden = false
-	bd.hidden = true
-
-	local last_hero_num = #screen_map.user_data.heroes.selected
-
-	for i, hero in ipairs(screen_map.user_data.heroes.selected) do
-		if hero == name then
-			table.remove(screen_map.user_data.heroes.selected, i)
-
-			if last_hero_num == 2 then
-				if i == 1 then
-					self.check_image_1.pos = self.check_image_2.pos
-					self.check_image_2.hidden = true
-				else
-					self.check_image_2.hidden = true
-				end
-			end
-
-			if last_hero_num == 1 then
-				self.check_image_1.hidden = true
-			end
-
-			break
-		end
-	end
-
+	table.removeobject(self.selected, name)
+	self:get_child_by_id("hero_room_sel_select").hidden = false
+	self:get_child_by_id("hero_room_sel_deselect").hidden = true
 	self:update_portrait_display()
-	storage:save_slot(screen_map.user_data)
+	self:refresh_presets()
 end
 
-function HeroRoomViewKR1:select_hero(name, silent)
-	local hd = screen_map.hero_data[get_hero_index(name)]
-
-	if not hd then
-		return
-	end
-
-	local thumbs = self:get_child_by_id("hero_thumbs")
-	local th = thumbs:get_child_by_id(name)
-	local bs = self:get_child_by_id("hero_room_sel_select")
-	local bd = self:get_child_by_id("hero_room_sel_deselect")
-
-	bs.hidden = true
-	bd.hidden = false
-
-	local ht = E:get_template(hd.name)
-
-	if not silent then
-		S:queue(ht.sound_events.hero_room_select)
-	end
-
-	if not screen_map.user_data.heroes.selected then
-		screen_map.user_data.heroes.selected = {}
-	end
-
-	if #screen_map.user_data.heroes.selected < 2 then
-		if not table.contains(screen_map.user_data.heroes.selected, name) then
-			if #screen_map.user_data.heroes.selected == 0 then
-				self.check_image_1.hidden = false
-				self.check_image_1.pos = th.pos
-			else
-				self.check_image_2.hidden = false
-				self.check_image_2.pos = th.pos
-			end
-
-			table.insert(screen_map.user_data.heroes.selected, name)
-		elseif silent then
-			if self.check_image_1.hidden then
-				self.check_image_1.hidden = false
-				self.check_image_1.pos = th.pos
-			end
-
-			return
-		end
-	else
-		for i, hero in ipairs(screen_map.user_data.heroes.selected) do
-			if hero == name then
-				if silent then
-					if i == 1 then
-						self.check_image_1.hidden = false
-						self.check_image_1.pos = th.pos
-					else
-						self.check_image_2.hidden = false
-						self.check_image_2.pos = th.pos
-					end
-				end
-
-				return
-			end
-		end
-
-		self.check_image_2.pos = th.pos
-
-		table.remove(screen_map.user_data.heroes.selected, 2)
-		table.insert(screen_map.user_data.heroes.selected, name)
-	end
-
+function HeroRoomViewKR1:select_hero(name)
+	local selected = self.selected
+	local first = selected[1] and HEROES:get(selected[1])
+	selected[first and first.room and 2 or 1] = name
+	S:queue(E:get_template(name).sound_events.hero_room_select)
+	self:get_child_by_id("hero_room_sel_select").hidden = true
+	self:get_child_by_id("hero_room_sel_deselect").hidden = false
 	self:update_portrait_display()
-	storage:save_slot(screen_map.user_data)
+	self:refresh_presets()
 end
 
 function HeroRoomViewKR1:scroll_to_hero_animated(name)
@@ -7223,26 +7088,17 @@ function HeroRoomViewKR1:scroll_to_hero_animated(name)
 		return
 	end
 
-	local per_row = 7
-	local spacing_y = 50
+	local _, per_row, _, spacing_y = self:get_hero_thumb_layout()
 	local row = math.floor((index - 1) / per_row)
 	local target_y = row * spacing_y
 	local ht = self:get_child_by_id("hero_thumbs")
-	local target_scroll = -1 * (target_y - ht.size.y * 0.5)
-
-	target_scroll = km.clamp(-(ht._bottom_y - ht.size.y), 0, target_scroll)
-
-	local timer = self:get_window().timer
-
-	timer:tween(0.3, ht, {
-		scroll_origin_y = target_scroll
-	}, "out-quad")
+	ht._target_y = km.clamp(math.min(0, ht.size.y - ht._bottom_y), 0, ht.size.y * 0.5 - target_y)
 end
 
 function HeroRoomViewKR1:tab_focus()
-	local selected = screen_map.user_data.heroes.selected
+	local selected = HEROES:available_names(self.selected)
 
-	if not selected or #selected == 0 then
+	if #selected == 0 then
 		return
 	end
 
@@ -7272,108 +7128,563 @@ function HeroRoomViewKR1:tab_focus()
 	end
 end
 
-function HeroRoomViewKR1:toggle_special_description()
-	if self.special_list then
-		self.back:remove_child(self.special_list)
+function HeroRoomViewKR1:init_details()
+	local box = self:get_child_by_id("hero_room_description_box")
+	local w, h = box.size.x, box.size.y
+	local image = "heroroom_descriptionBox"
+	local divider = w - self:get_child_by_id("hero_room_stats").size.x
+	local edge = h * 0.1
+	room_slice(box, image, 0, 0, 434, 110, 0, 0, divider - edge, h * 0.48)
+	room_slice(box, image, 0, 51, 434, 110, 0, h * 0.48, divider - edge, h * 0.35)
+	room_slice(box, image, 0, 186, 434, 222, 0, h * 0.83, divider - edge, h * 0.17)
+	room_slice(box, image, 434, 0, 464, 222, divider - edge, 0, edge, h)
+	room_slice(box, image, 681, 0, 722, 222, divider, 0, w - divider - edge, h)
+	room_slice(box, image, 722, 0, 744, 222, w - edge, 0, edge, h)
 
-		self.special_list = nil
+	self.tabs = {}
+	for i, key in ipairs({"BIO", "SKILLS"}) do
+		self.tabs[i] = room_button(box, _("MAP_HERO_ROOM_" .. key), divider * 0.5 + (i - 1.5) * h * 0.57, 0, h * 0.54, function()
+			self:show_details(i)
+		end)
+	end
+	self.detail_tab = 2
+	self.details = room_list(box, edge, h * 0.132, divider - edge * 2, h * 0.79, h * 0.18)
+end
+
+function HeroRoomViewKR1:show_details(tab)
+	self.detail_tab = tab
+	for i, button in ipairs(self.tabs) do
+		button.colors.tint = i ~= tab and {0.64, 0.57, 0.52, 1} or nil
+		button.label_colors.default = i == tab and room_gold or room_cream
+		button.label.colors.text = button.label_colors.default
+		button.label.canvases_drawn = nil
 	end
 
-	if self.showing_special_description then
-		self:get_child_by_id("hero_room_stats").hidden = false
-		self:get_child_by_id("hero_room_description_box").hidden = false
-	else
-		self:get_child_by_id("hero_room_stats").hidden = true
-		self:get_child_by_id("hero_room_description_box").hidden = true
+	local list = self.details
+	list:clear_rows()
+	list._target_y = nil
+	local width = list.size.x - list.scroller_rect.size.x
+	local line = list.size.y / 9
+	local min_scale = tab == 1 and IS_ANDROID and 1.25 or 1
+	local max_scale = tab == 1 and min_scale + 0.5 or 1
+	local items = tab == 2 and get_hero_room_special(self.hero_shown) or {{
+		desc = _(self.hero_shown:upper() .. "_DESCRIPTION")
+	}}
 
-		local special_list = KView:new(V.v(600, 400))
-
-		special_list.propagate_on_click = true
-		special_list.pos = v(-50, 420)
-		self.special_list = special_list
-
-		self.back:add_child(special_list)
-
-		local special_list_items = get_hero_room_special(self.hero_shown)
-		-- 添加一个用于显示描述的区域
-		local desc_area = GGLabel:new(V.v(700, 180))
-
-		desc_area.pos = v(500, 170)
-		desc_area.anchor = v(desc_area.size.x / 2, desc_area.size.y / 2)
-		desc_area.font_name = "body"
-		desc_area.font_size = 17
-		desc_area.line_height = CJK(1, 1, 1.5, 1)
-		desc_area.colors.text = {231, 225, 181, 255}
-		desc_area.colors.background = {255, 255, 255, 0}
-		desc_area.text_align = "left"
-		desc_area.fit_size = true
-
-		special_list:add_child(desc_area)
-
-		self.special_description_area = desc_area
-
-		-- 对于每一项竖向显示，做成按钮
-		local y_end = 260
-		local y_offset = 80
-		local count = #special_list_items
-
-		special_list.buttons = {}
-
-		for i, item in ipairs(special_list_items) do
-			local spec_button = GGOptionsButton:new(item.name)
-
-			spec_button.pos = v(-20, y_end - (i - 1) * y_offset)
-			spec_button.anchor.x = spec_button.size.x / 2
-			spec_button.fit_size = true
-
-			function spec_button.on_click()
-				S:queue("GUIButtonCommon")
-				self:show_special_description(item.desc)
-
-				spec_button.selected = true
-
-				spec_button:set_image(spec_button.click_image_name)
-
-				for _, b in pairs(special_list.buttons) do
-					if b ~= spec_button and b.selected then
-						b.selected = false
-
-						b:set_image(b.default_image_name)
-					end
-				end
+	for _, item in ipairs(items) do
+		if item.name then
+			room_label(list, item.name, 0, list._bottom_y, width, line, "left", true)
+			list._bottom_y = list._bottom_y + line
+		end
+		local body = room_label(list, item.desc, 0, list._bottom_y, width, line, "left", false)
+		body.fit_lines = nil
+		body.vertical_align = "top"
+		body.line_height = 1.1
+		local base_size = body.font_size
+		for scale = max_scale, min_scale, -0.125 do
+			body.font_size = base_size * scale
+			local _, lines = body:get_wrap_lines()
+			body.size.y = (lines * body.line_height + 0.45) * body:get_font_height()
+			if body.size.y <= list.size.y then
+				break
 			end
+		end
+		list._bottom_y = list._bottom_y + body.size.y
+	end
+end
 
-			function spec_button.on_enter()
-				if not spec_button.selected then
-					spec_button:set_image(spec_button.hover_image_name)
-				end
+function HeroRoomViewKR1:show_stats(hd)
+	local panel = self:get_child_by_id("hero_room_stats")
+	panel:remove_children()
+	if not hd.preview then
+		local templates = E.entities
+		E.entities = setmetatable({}, {
+			__index = function(t, name)
+				local copy = table.deepclone(templates[name])
+				t[name] = copy
+				return copy
 			end
+		})
 
-			function spec_button.on_exit()
-				if not spec_button.selected then
-					spec_button:set_image(spec_button.default_image_name)
-				end
+		local hero = table.deepclone(templates[hd.name])
+		local store = {
+			tick_ts = 0,
+			entities = {},
+			auras = {},
+			level_difficulty = DIFFICULTY_NORMAL
+		}
+		hero.sound_events.level_up = nil
+		if hero.hero.fn_level_up then
+			for level = 1, 10 do
+				hero.hero.level = level
+				hero.hero.fn_level_up(hero, store, true)
 			end
+		else
+			hero.hero.level = 10
+		end
+		hd.preview = hero.info.fn(hero)
+		hd.preview.magic_armor = hd.preview.magic_armor or hero.health.magic_armor
+		E.entities = templates
+	end
 
-			special_list:add_child(spec_button)
+	local info = hd.preview
+	local w, line = panel.size.x, panel.size.y / 5
+	local y = 0
+	local function stat(image, value)
+		local icon = KImageView:new(image)
+		icon.anchor = v(icon.size.x * 0.5, icon.size.y * 0.5)
+		icon.pos = v(w * 0.13, y + line * 0.5)
+		panel:add_child(icon)
+		room_label(panel, value, w * 0.22, y + line * 0.08, w * 0.71, line * 0.84, "left", true)
+		y = y + line
+	end
 
-			special_list.buttons[#special_list.buttons + 1] = spec_button
+	stat("base_info_icons_hp", tostring(info.hp_max))
+	if info.damage_min and info.damage_max > 0 then
+		stat(damage_icons[info.damage_icon] or damage_icon_name(info.damage_type), GU.damage_value_and_cooldown_desc(info.damage_min, info.damage_max, info.cooldown))
+	end
+	if info.ranged_damage_min and info.ranged_damage_max > 0 and not info.no_ranged then
+		local icon = bit.band(info.ranged_damage_type or 0, DAMAGE_PHYSICAL) ~= 0 and damage_icons.arrow or damage_icons[info.ranged_damage_icon]
+		stat(icon or damage_icon_name(info.ranged_damage_type), GU.damage_value_and_cooldown_desc(info.ranged_damage_min, info.ranged_damage_max, info.ranged_cooldown))
+	end
+	stat("base_info_icons_armor", string.format("%.0f", info.armor * 100))
+	stat("base_info_icons_magic_armor", string.format("%.0f", info.magic_armor * 100))
+end
 
-			if i == count then
-				self:show_special_description(item.desc)
+function HeroRoomViewKR1:init_presets()
+	local panel = self:get_child_by_id("hero_presets")
+	local w, h = panel.size.x, panel.size.y
+	local bg = "heroroom_bg"
+	local back = self.back
+	local board = KView:new(back.size)
+	back:add_child(board, 1)
+	local width, height = board.size.x, board.size.y
+	local top = panel.pos.y
+	local portraits = self:get_child_by_id("hero_portraits")
+	local bottom = portraits.pos.y
+	local center = portraits.pos.x
+	local portrait_width = portraits.scale.x * 208
+	local left = panel.pos.x + w
+	local right = width - left
+	local rim = panel.pos.x
+	local title = height * 0.25
+	local corner = rim * 88 / 43
+	local inset = corner * 2 / 88
 
-				spec_button.selected = true
+	for _, direction in ipairs({1, -1}) do
+		local start = direction == 1 and 0 or width
+		room_slice(board, bg, 2, 0, 88, 96, start + direction * inset, 0, direction * (corner - inset), top)
+		room_slice(board, bg, 88, 0, 255, 96, start + direction * corner, 0, direction * (width * 0.5 - title - corner), top)
+		room_slice(board, bg, 255, 0, 449, 96, width * 0.5 - direction * title, 0, direction * title, top)
+	end
 
-				spec_button:set_image(spec_button.click_image_name)
+	local function strip(x1, x2, start, finish)
+		room_slice(board, bg, x1, 96, x2, 405, start, top, finish - start, bottom - top)
+	end
+	strip(0, 43, 0, rim)
+	strip(43, 73, rim, left)
+	local plaque = w * 0.37
+	strip(73, 100, left, left + rim)
+	strip(100, 166, left + rim, width * 0.5 - plaque)
+	strip(166, 401, width * 0.5 - plaque, width * 0.5 + plaque)
+	strip(401, 480, width * 0.5 + plaque, right - rim)
+	strip(480, 502, right - rim, right)
+	strip(502, 572, right, center - portrait_width * 0.5)
+	strip(572, 780, center - portrait_width * 0.5, center + portrait_width * 0.5)
+	strip(780, 855, center + portrait_width * 0.5, width - rim)
+	strip(855, 903, width - rim, width)
+
+	local function base(x1, x2, start, finish)
+		room_slice(board, bg, x1, 405, x2, 723, start, bottom, finish - start, height - bottom)
+	end
+	local bracket = self:get_child_by_id("done_button").size.x * 0.75
+	base(0, 43, 0, rim)
+	base(43, 610, rim, center - bracket)
+	base(610, 830, center - bracket, center + bracket)
+	base(830, 855, center + bracket, width - rim)
+	base(855, 903, width - rim, width)
+
+	local trim = w / (501 - 78)
+	local function header_slice(x1, x2, start, finish)
+		room_slice(panel, bg, x1, 98, x2, 146, start, 0, finish - start, h * 0.08)
+	end
+	header_slice(78, 100, 0, 22 * trim)
+	header_slice(100, 166, 22 * trim, w * 0.5 - plaque)
+	header_slice(166, 401, w * 0.5 - plaque, w * 0.5 + plaque)
+	header_slice(401, 480, w * 0.5 + plaque, w - 21 * trim)
+	header_slice(480, 501, w - 21 * trim, w)
+	room_slice(panel, bg, 78, 146, 501, 378, 0, h * 0.08, w, h * 0.88)
+	room_slice(panel, bg, 78, 378, 501, 399, 0, h * 0.96, w, h * 0.04)
+
+	local header = GGPanelHeader:new(_("MAP_HERO_ROOM_PRESETS"), w * 0.65)
+	header.scale = V.vv(0.58)
+	header.anchor = v(header.size.x * 0.5, header.size.y * 0.5)
+	header.pos = v(w * 0.5, h * 0.03)
+	panel:add_child(header)
+	self.presets = room_list(panel, w * 0.05, h * 0.083, w * 0.9, h * 0.88, h * 0.176)
+
+	local room = self
+	local list = self.presets
+	function list:_draw_children()
+		local top = -self.scroll_origin_y
+		local bottom = top + self.size.y
+		local previous = 0
+		for _, row in ipairs(self.children) do
+			local y = row.pos.y
+			if y < bottom and y + row.size.y > top then
+				G.translate(0, y - previous)
+				row:draw()
+				previous = y
 			end
+		end
+		G.translate(0, -previous)
+	end
+
+	function list:on_down(button, x, y)
+		if self.press or button ~= 1 then
+			return
+		end
+		local index = math.floor((y - self.scroll_origin_y) / self.scroll_amount) + 1
+		local row = self.children[index]
+		if row and row.grip and V.is_inside(v(x, y - self.scroll_origin_y - row.pos.y), row.grip) then
+			self._target_y = nil
+			self.press = {
+				index = index,
+				y = y,
+				offset = self.scroll_origin_y
+			}
+			row.grip.colors.background = {255, 205, 98, 55}
+		else
+			KScrollList.on_down(self, button, x, y)
 		end
 	end
 
-	self.showing_special_description = not self.showing_special_description
+	function list:on_touch_down(id, x, y)
+		self:on_down(1, x, y)
+		if self._down_y and not self._drag_in_scroller then
+			self.swipe = {
+				id = id,
+				y = y,
+				offset = self.scroll_origin_y
+			}
+		end
+	end
+
+	function list:on_touch_move(id, x, y)
+		local swipe = self.swipe
+		if swipe and swipe.id == id then
+			self._target_y = nil
+			self.scroll_origin_y = km.clamp(self.size.y - self._bottom_y, 0, swipe.offset + y - swipe.y)
+		end
+	end
+
+	function list:on_up()
+		self.swipe = nil
+		local press = self.press
+		self.press = nil
+		KScrollList.on_up(self)
+		if press and not press.rows then
+			self.children[press.index].grip.colors.background = nil
+		elseif press then
+			local active = room.teams[room.preset_index]
+			table.insert(room.teams, press.target, table.remove(room.teams, press.index))
+			room.preset_index = table.keyforobject(room.teams, active)
+			room:refresh_presets()
+		end
+	end
+	list.on_touch_up = list.on_up
+
+	function list:update(dt)
+		local press = self.press
+		if not press then
+			return KScrollList.update(self, dt)
+		end
+		KView.update(self, dt)
+		local window = self:get_window()
+		local mx, my = love.touch.getFirstPosition()
+		if mx then
+			mx, my = mx - window.origin.x, my - window.origin.y
+		else
+			local down
+			mx, my, down = window:get_mouse_position()
+			if not down then
+				self:on_up()
+				return
+			end
+		end
+		local _, y = self:screen_to_view(mx, my)
+		local step = self.scroll_amount
+		local bottom = math.min(0, self.size.y - self._bottom_y)
+		if not press.rows then
+			if y == press.y then
+				return
+			end
+			press.rows = table.clone(self.children)
+			local row = press.rows[press.index]
+			row:order_to_front()
+			local face = row.face
+			face.on_enter, face.on_exit = nil, nil
+			face.colors.background = {175, 114, 40, 255}
+			S:queue("GUIQuickMenuOpen")
+		end
+
+		if math.abs(y - press.y) > step * 0.08 then
+			local edge = step * 0.55
+			local speed = km.clamp(-1, 1, (km.clamp(edge, self.size.y - edge, y) - y) / edge)
+			self.scroll_origin_y = km.clamp(bottom, 0, self.scroll_origin_y + speed * step * 6 * dt)
+		end
+		local top = (press.index - 1) * step + y - press.y + press.offset - self.scroll_origin_y
+		top = km.clamp(0, (#room.teams - 1) * step, top)
+		press.target = math.floor(top / step + 0.5) + 1
+		for i = 1, #room.teams do
+			local slot = i
+			if i > press.index and i <= press.target then
+				slot = i - 1
+			elseif i < press.index and i >= press.target then
+				slot = i + 1
+			end
+			press.rows[i].pos.y = i == press.index and top or (slot - 1) * step
+		end
+	end
 end
 
-function HeroRoomViewKR1:show_special_description(special_text)
-	self.special_description_area.text = special_text
+function HeroRoomViewKR1:finish_naming(cancel)
+	local input = self.name_input
+	if input then
+		local title = input.value:match("^%s*(.-)%s*$")
+		if not cancel and title ~= "" then
+			input.team.name = title
+		end
+		input.text = input.team.name
+		input.colors.background = input.hovered and input.parent.colors.hover or nil
+		input.value = nil
+		self.name_input = nil
+		self:get_window():set_responder()
+	end
+end
+
+local preset_hover = {124, 85, 35, 170}
+
+local function set_preset_active(face, active)
+	face.colors.background = active and {153, 99, 34, 175} or {15, 9, 5, 145}
+	face.colors.hover = active and {173, 115, 41, 220} or preset_hover
+	room_hover(face, "background", face.colors.hover)
+end
+
+function HeroRoomViewKR1:activate_preset(index, rebuild)
+	local previous = self.preset_index
+	self.preset_index = index
+	self.selected = self.teams[index].members
+	local name = HEROES:available_names(self.selected)[1] or self.hero_shown
+	self:show_hero(name)
+	self:scroll_to_hero_animated(name)
+	self:update_portrait_display()
+	if rebuild then
+		self:refresh_presets()
+	elseif previous ~= index then
+		local rows = self.presets.children
+		set_preset_active(rows[previous].face, false)
+		set_preset_active(rows[index].face, true)
+	end
+end
+
+function HeroRoomViewKR1:refresh_presets()
+	local list = self.presets
+	local offset = list.scroll_origin_y
+	list:clear_rows()
+	list._target_y = nil
+
+	local width = list.size.x - list.scroller_rect.size.x
+	local height = list.scroll_amount
+	local function card()
+		local row = KView:new(v(width, height))
+		row.propagate_on_up = true
+		row.propagate_on_down = true
+		list:add_row(row)
+		local face = KView:new(v(width * 0.96, height * 0.92))
+		face.pos = v(width * 0.02, height * 0.04)
+		face.propagate_on_up = true
+		face.propagate_on_down = true
+		face.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, face.size.x, face.size.y, height * 0.1}
+		}
+		row.face = face
+		row:add_child(face)
+		return face
+	end
+
+	local selectable = {}
+	for i, team in ipairs(self.teams) do
+		local face = card()
+		local w, h = face.size.x, face.size.y
+		local available = true
+		for slot = 1, 2 do
+			local name = team.members[slot]
+			local hero = name and HEROES:get(name)
+			local room = hero and hero.room
+			local unlocked = room and (not room.available or hero_is_unlocked(room.available, self.finished_levels))
+			if room and not unlocked then
+				available = false
+			end
+			for _, image in ipairs({room and room.thumb_image or "hero_room_thumbs_0000", room and "hero_room_thumbs_0000"}) do
+				local thumb = KImageView:new(image)
+				thumb.scale = V.vv(h * 0.62 / thumb.size.x)
+				thumb.pos = v(w * 0.5 - h * 0.31 + (slot - 1.5) * h * 0.63, 0)
+				thumb.alpha = unlocked and 1 or 0.45
+				thumb.propagate_on_click = true
+				thumb.propagate_on_up = true
+				thumb.propagate_on_down = true
+				face:add_child(thumb)
+			end
+		end
+		selectable[team] = available
+		if available then
+			set_preset_active(face, i == self.preset_index)
+			face.on_click_start = GU.queue_button_click
+			function face.on_click(_, button, x, y, touch, moved)
+				if not moved and button == 1 then
+					self:activate_preset(i)
+				end
+			end
+		else
+			face.colors.background = {15, 9, 5, 145}
+			face.colors.hover = preset_hover
+			room_label(face, _("MAP_HERO_ROOM_UNAVAILABLE"), 0, h * 0.2, w, h * 0.28, "center", true)
+		end
+		if #self.teams > 1 then
+			local row = face.parent
+			local grip = KView:new(v(w * 0.2, h))
+			grip.pos = v(face.pos.x, face.pos.y)
+			grip.propagate_on_down = true
+			grip.propagate_on_up = true
+			grip.shape = {
+				name = "rectangle",
+				args = {"fill", 0, 0, grip.size.x, h, h * 0.1}
+			}
+			room_hover(grip, "background", {255, 205, 98, 35})
+			row.grip = grip
+			row:add_child(grip)
+			local bar_width = math.min(grip.size.x * 0.58, h * 0.3)
+			for j = -1, 1 do
+				local bar = KView:new(v(bar_width, bar_width * 0.13))
+				bar.pos = v((grip.size.x - bar_width) * 0.5, (h - bar.size.y) * 0.5 + j * bar_width * 0.32)
+				bar.colors.background = room_cream
+				bar.shape = {
+					name = "rectangle",
+					args = {"fill", 0, 0, bar.size.x, bar.size.y, bar.size.y * 0.5}
+				}
+				bar.propagate_on_down = true
+				bar.propagate_on_up = true
+				grip:add_child(bar)
+			end
+			local remove = room_label(face, "×", w - h * 0.38, 0, h * 0.38, h * 0.38, "center", false)
+			room_hover(remove, "text", {255, 133, 89, 255})
+			remove.on_click_start = GU.queue_button_click
+			function remove.on_click(_, button, x, y, touch, moved)
+				if not moved and button == 1 then
+					table.remove(self.teams, i)
+					local active = self.preset_index
+					if i == active then
+						active = math.min(i, #self.teams)
+						if not selectable[self.teams[active]] then
+							active = table.find(self.teams, function(_, other)
+								return selectable[other]
+							end) or self:add_preset({})
+						end
+					elseif i < active then
+						active = active - 1
+					end
+					self:activate_preset(active, true)
+				end
+			end
+		end
+
+		local label = room_label(face, team.name, w * 0.2, h * 0.6, w * 0.6, h * 0.34, "center", true)
+		label.team = team
+		label.shape = {
+			name = "rectangle",
+			args = {"fill", 0, 0, label.size.x, label.size.y, h * 0.07}
+		}
+		function label:on_enter()
+			self.hovered = true
+			self.colors.background = self.parent.colors.hover
+		end
+		function label.on_exit(input)
+			input.hovered = false
+			if self.name_input ~= input then
+				input.colors.background = nil
+			end
+		end
+		function label.on_click(input, button, x, y, touch, moved)
+			if not moved and button == 1 and self.name_input ~= input then
+				self.name_input = input
+				input.value = input.team.name
+				input.replace = true
+				input.text = input.value .. "|"
+				input.colors.background = face.colors.hover
+				self:get_window():set_responder(input)
+			end
+		end
+		function label:on_textinput(text)
+			local value = (self.replace and "" or self.value) .. text
+			self.replace = false
+			self.value = value:sub(1, (utf8.offset(value, 17) or #value + 1) - 1)
+			self.text = self.value .. "|"
+		end
+		function label.on_keypressed(input, key)
+			if key == "backspace" then
+				input.value = input.replace and "" or input.value:sub(1, (utf8.offset(input.value, -1) or 1) - 1)
+				input:on_textinput("")
+			elseif key == "escape" or key == "return" or key == "kpenter" then
+				self:finish_naming(key == "escape")
+			end
+			return true
+		end
+		function label.on_click_outside()
+			self:finish_naming()
+		end
+	end
+	local add = card()
+	room_label(add, "+", 0, 0, add.size.x, add.size.y * 0.9, "center", true)
+	set_preset_active(add, false)
+	add.on_click_start = GU.queue_button_click
+	function add.on_click(_, button, x, y, touch, moved)
+		if not moved and button == 1 then
+			self:activate_preset(self:add_preset({}), true)
+			if list._bottom_y > list.size.y then
+				list:scroll_to_bottom()
+			end
+		end
+	end
+	list.scroll_origin_y = km.clamp(math.min(0, list.size.y - list._bottom_y), 0, offset)
+end
+
+function HeroRoomViewKR1:add_preset(members)
+	local index = #self.teams + 1
+	self.teams[index] = {
+		name = string.format(_("MAP_HERO_ROOM_TEAM"), index),
+		members = members
+	}
+	return index
+end
+
+function HeroRoomViewKR1:hide()
+	self.presets:on_up()
+	self:finish_naming()
+	local heroes = screen_map.user_data.heroes
+	local presets = heroes.presets or {{
+		name = string.format(_("MAP_HERO_ROOM_TEAM"), 1),
+		members = heroes.selected
+	}}
+	if (heroes.active_preset or 1) ~= self.preset_index or not table.deepequal(self.teams, presets) then
+		heroes.presets = self.teams
+		heroes.active_preset = self.preset_index
+		heroes.selected = table.clone(self.selected)
+		screen_map:refresh_hero_button_state()
+		storage:save_slot(screen_map.user_data)
+	end
+	HeroRoomViewKR1.super.hide(self)
 end
 
 SpellMapButton = class("SpellMapButton", GGButton)
@@ -7463,17 +7774,20 @@ function SpellSelectView:initialize(size)
 	self.thumbs.colors.scroller_foreground = {140, 110, 60, 220}
 
 	-- 关闭 / 完成
+	self.close_button.on_click_start = GU.queue_button_click
 	self.close_button.on_click = function()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
+	self.done_button.on_click_start = GU.queue_button_click
 	self.done_button.on_click = self.close_button.on_click
 
+	self.select_button.on_click_start = GU.queue_button_click
 	self.select_button.on_click = function()
 		self:select_shown()
 	end
 
+	self.deselect_button.on_click_start = GU.queue_button_click
 	self.deselect_button.on_click = function()
 		self:clear_selection()
 	end
@@ -7556,12 +7870,12 @@ function SpellSelectView:build_list()
 			tile:add_child(q)
 		end
 
+		tile.on_click_start = GU.queue_button_click
 		function tile.on_click(this, button, x, y, istouch, moved)
 			if moved then
 				return
 			end
 
-			S:queue("GUIButtonCommon")
 			self:show_spell(def)
 		end
 
@@ -7685,7 +7999,6 @@ function SpellSelectView:select_shown()
 	screen_map.user_data.spell_power_id = self.shown_id
 
 	storage:save_slot(screen_map.user_data)
-	S:queue("GUIButtonCommon")
 	self:refresh_selection()
 	screen_map:refresh_spell_button_state()
 end
@@ -7695,7 +8008,6 @@ function SpellSelectView:clear_selection()
 	screen_map.user_data.spell_power_id = nil
 
 	storage:save_slot(screen_map.user_data)
-	S:queue("GUIButtonCommon")
 	self:refresh_selection()
 	screen_map:refresh_spell_button_state()
 end
@@ -7823,8 +8135,8 @@ function OptionsView:initialize(sw, sh)
 		local editor_button = GGOptionsButton:new(_("MAP_UI_MAP_EDITOR"))
 		editor_button:set_anchor_to_center()
 		editor_button.pos = v(launcher_button.pos.x, launcher_button.pos.y)
+		editor_button.on_click_start = GU.queue_button_click
 		function editor_button.on_click()
-			S:queue("GUIButtonCommon")
 			screen_map.done_callback({
 				next_item_name = "game_editor"
 			})
@@ -7834,8 +8146,8 @@ function OptionsView:initialize(sw, sh)
 		launcher_button.pos.y = editor_button.pos.y + editor_button.size.y
 	end
 
+	launcher_button.on_click_start = GU.queue_button_click
 	function launcher_button.on_click()
-		S:queue("GUIButtonCommon")
 		screen_map:open_launcher("plugins")
 	end
 
@@ -7894,8 +8206,8 @@ function OptionsView:initialize(sw, sh)
 	b.anchor.x = 0
 	b.pos = V.v(mx, y)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 		screen_map.done_callback({
 			quit = true
@@ -7910,8 +8222,8 @@ function OptionsView:initialize(sw, sh)
 	b.anchor.x = b.size.x
 	b.pos = V.v(self.back.size.x - mx, y)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -8137,8 +8449,8 @@ function DifficultyView:initialize(sw, sh)
 		b.pos = V.v(x, b_y)
 		b.scale = V.v(0.75, 0.75)
 
+		b.on_click_start = GU.queue_button_click
 		function b.on_click(this, b, x, y)
-			S:queue("GUIButtonCommon")
 
 			screen_map.user_data.difficulty = i
 

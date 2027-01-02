@@ -1,7 +1,7 @@
 local class = require("middleclass")
 local V = require("lib.klua.vector")
 local F = require("lib.klove.font_db")
-local S = require("sound_db")
+local GU = require("gui_utils")
 local components = require("dove_modules.gui.plugin_manager_components")
 
 require("klove.kui")
@@ -212,9 +212,13 @@ function ChangelogView:initialize(sw, sh, theme)
 		row.on_exit = function()
 			row.colors.background = self.selected == version and colors.selected or colors.card
 		end
+		row.on_click_start = function(_, button)
+			if button == 1 and self.selected ~= version then
+				GU.queue_button_click()
+			end
+		end
 		row.on_click = function(_row, button, _x, _y, _is_touch, moved)
 			if button == 1 and not moved and self.selected ~= version then
-				S:queue("GUIButtonCommon")
 				self.selected.row.colors.background = colors.card
 				self.selected.title.colors.text = colors.text
 				self:_render_version(version)

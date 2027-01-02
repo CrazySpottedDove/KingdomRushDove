@@ -5,7 +5,6 @@ local class = require("middleclass")
 local F = require("lib.klove.font_db")
 local V = require("lib.klua.vector")
 local FS = love.filesystem
-local S = require("sound_db")
 local storage = require("all.storage")
 local json = require("lib.json")
 local persistence = require("lib.klua.persistence")
@@ -6696,7 +6695,6 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 			bind_chip(b)
 
 			b.on_press = function()
-				S:queue("GUIButtonCommon")
 				self:_blur_group_inputs()
 
 				self._group_editor_tag = b._gcat_value
@@ -6787,7 +6785,6 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 			bind_chip(b)
 
 			b.on_press = function()
-				S:queue("GUIButtonCommon")
 				self:_blur_group_inputs()
 
 				self._group_editor_cat = b._cat_value
@@ -6865,7 +6862,6 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 
 	cancel_btn.pos = V.v(pad, bottom_y)
 	cancel_btn.on_press = function()
-		S:queue("GUIButtonCommon")
 		self:_hide_group_editor()
 	end
 
@@ -6879,7 +6875,6 @@ function PluginManagerView:_open_group_editor(pack_cfg)
 	save_btn.foreground = theme and theme.title or {255, 255, 255, 255}
 	save_btn:_refresh()
 	save_btn.on_press = function()
-		S:queue("GUIButtonCommon")
 		self:_group_editor_save()
 	end
 

@@ -12,7 +12,7 @@
 --   -- callback 收到数字（确认）或 nil（取消）
 local class = require("middleclass")
 local V = require("lib.klua.vector")
-local S = require("sound_db")
+local GU = require("gui_utils")
 
 require("gg_views_custom") -- PopUpView, GGLabel, KView, KButton …
 
@@ -287,8 +287,8 @@ function NumericKeyboardView:initialize(sw, sh)
 
 			local cap = label
 
+			btn.on_click_start = GU.queue_button_click
 			function btn.on_click()
-				S:queue("GUIButtonCommon")
 				this:_on_key(cap)
 			end
 
@@ -318,8 +318,8 @@ function NumericKeyboardView:initialize(sw, sh)
 
 		btn.pos = V.v(rx, nav_y)
 
+		btn.on_click_start = GU.queue_button_click
 		function btn.on_click()
-			S:queue("GUIButtonCommon")
 			action()
 		end
 
@@ -336,8 +336,8 @@ function NumericKeyboardView:initialize(sw, sh)
 
 	btn_cancel.pos = V.v(PAD, act_y)
 
+	btn_cancel.on_click_start = GU.queue_button_click
 	function btn_cancel.on_click()
-		S:queue("GUIButtonCommon")
 		this:_cancel()
 	end
 
@@ -347,8 +347,8 @@ function NumericKeyboardView:initialize(sw, sh)
 
 	btn_ok.pos = V.v(PAD + BTN_W2 + GAP, act_y)
 
+	btn_ok.on_click_start = GU.queue_button_click
 	function btn_ok.on_click()
-		S:queue("GUIButtonCommon")
 		this:_confirm()
 	end
 
@@ -439,10 +439,10 @@ end
 
 function NumericKeyboardView:on_keypressed(key, isrepeat)
 	if key == "escape" then
-		S:queue("GUIButtonCommon")
+		GU.queue_button_click()
 		self:_cancel()
 	elseif key == "return" or key == "kpenter" then
-		S:queue("GUIButtonCommon")
+		GU.queue_button_click()
 		self:_confirm()
 	elseif key == "backspace" then
 		self:_backspace()

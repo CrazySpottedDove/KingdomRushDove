@@ -1,7 +1,7 @@
 -- 插件管理器的 UI 组件（PluginActionButton / PluginToggleButton / PluginCard / PluginSearchBox）
 local class = require("middleclass")
 local V = require("lib.klua.vector")
-local S = require("sound_db")
+local GU = require("gui_utils")
 local storage = require("all.storage")
 local plugin_paths = require("plugin_paths")
 local km = require("lib.klua.macros")
@@ -310,11 +310,16 @@ function PluginActionButton:on_exit()
 	self:_refresh()
 end
 
+function PluginActionButton:on_click_start()
+	if self.enabled then
+		GU.queue_button_click()
+	end
+end
+
 function PluginActionButton:on_click(button, x, y, istouch, moved)
 	if not self.enabled or moved then
 		return
 	end
-	S:queue("GUIButtonCommon")
 	if self.on_press then
 		self:on_press()
 	end
@@ -322,6 +327,7 @@ end
 
 function PluginActionButton:on_keypressed(key, isrepeat)
 	if not isrepeat and (key == "return" or key == "kpenter" or key == "space") then
+		self:on_click_start(1)
 		self:on_click()
 		return true
 	end
@@ -546,11 +552,11 @@ function BooleanSwitch:initialize(height, value, on_change, theme)
 	self.propagate_on_up = true
 	if on_change then
 		self.colors.focused_outline = theme and theme.focus or {116, 192, 252, 255}
+		self.on_click_start = GU.queue_button_click
 		self.on_click = function(view, button, x, y, istouch, moved)
 			if moved then
 				return
 			end
-			S:queue("GUIButtonCommon")
 			view.value = not view.value
 			on_change(view.value)
 		end
@@ -807,11 +813,12 @@ function PluginToggleButton:on_exit()
 	self:_refresh()
 end
 
+PluginToggleButton.on_click_start = GU.queue_button_click
+
 function PluginToggleButton:on_click(button, x, y, istouch, moved)
 	if moved then
 		return
 	end
-	S:queue("GUIButtonCommon")
 	self:set_value(not self.value)
 end
 
@@ -988,11 +995,11 @@ function PluginCard:initialize(opts, w)
 		args = {"fill", 0, 0, w, h, 10 * rs, 10 * rs}
 	}
 	if opts.on_open then
+		self.on_click_start = GU.queue_button_click
 		self.on_click = function(_, _, _, _, _, moved)
 			if moved then
 				return
 			end
-			S:queue("GUIButtonCommon")
 			opts.on_open()
 		end
 	end
@@ -1313,8 +1320,9 @@ function PluginSearchBox:_draw_self()
 	G.rectangle("line", 0.5, 0.5, self.size.x - 1, self.size.y - 1, 6, 6)
 end
 
+PluginSearchBox.on_click_start = GU.queue_button_click
+
 function PluginSearchBox:on_click()
-	S:queue("GUIButtonCommon")
 	self:set_focused(true)
 end
 
@@ -1345,11 +1353,11 @@ function PluginSearchBox:on_keypressed(key)
 		end
 		return true
 	elseif key == "return" or key == "kpenter" then
+		GU.queue_button_click()
 		if not self._focused then
 			self:on_click()
 			return true
 		end
-		S:queue("GUIButtonCommon")
 		self:set_focused(false)
 		if self.on_submit then
 			self.on_submit(self._text)

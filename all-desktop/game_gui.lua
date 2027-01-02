@@ -3588,8 +3588,8 @@ function HudPauseButton:initialize()
 	button.pos = v(self.size.x * 0.5, 25 + self.size.y * 0.5)
 	button.draw = KF.draw_without_children_and_clip
 
+	button.on_click_start = GU.queue_button_click
 	function button.on_click()
-		S:queue("GUIButtonCommon")
 		game_gui.pauseview:show()
 	end
 
@@ -3691,8 +3691,8 @@ function PauseView:initialize()
 		btn_slow:set_anchor_to_center()
 		btn_slow.pos.x = left_x
 		btn_slow.pos.y = button_height
+		btn_slow.on_click_start = GU.queue_button_click
 		function btn_slow.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui:change_speed_factor(game_gui.game.simulation.store.speed_factor * 0.5)
 		end
 		self:add_child(btn_slow)
@@ -3702,8 +3702,8 @@ function PauseView:initialize()
 		btn_normal:set_anchor_to_center()
 		btn_normal.pos.x = left_x
 		btn_normal.pos.y = button_height
+		btn_normal.on_click_start = GU.queue_button_click
 		function btn_normal.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui:change_speed_factor(1)
 		end
 		self:add_child(btn_normal)
@@ -3713,8 +3713,8 @@ function PauseView:initialize()
 		btn_quick:set_anchor_to_center()
 		btn_quick.pos.x = left_x
 		btn_quick.pos.y = button_height
+		btn_quick.on_click_start = GU.queue_button_click
 		function btn_quick.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui:change_speed_factor(game_gui.game.simulation.store.speed_factor * 2)
 		end
 		self:add_child(btn_quick)
@@ -3724,8 +3724,8 @@ function PauseView:initialize()
 		btn_wealthy:set_anchor_to_center()
 		btn_wealthy.pos.x = left_x
 		btn_wealthy.pos.y = button_height
+		btn_wealthy.on_click_start = GU.queue_button_click
 		function btn_wealthy.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui.game.store.player_gold = game_gui.game.store.player_gold + 99999
 			time_rewind:record_decision(RK.cheat_gold, game_gui.game.store.tick_ts, 99999)
 		end
@@ -3736,8 +3736,8 @@ function PauseView:initialize()
 		btn_healthy:set_anchor_to_center()
 		btn_healthy.pos.x = left_x
 		btn_healthy.pos.y = button_height
+		btn_healthy.on_click_start = GU.queue_button_click
 		function btn_healthy.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui.game.store.lives = game_gui.game.store.lives + 100
 			time_rewind:record_decision(RK.cheat_lives, game_gui.game.store.tick_ts, 100)
 		end
@@ -3750,8 +3750,8 @@ function PauseView:initialize()
 		btn_random:set_anchor_to_center()
 		btn_random.pos.x = right_x
 		btn_random.pos.y = button_height
+		btn_random.on_click_start = GU.queue_button_click
 		function btn_random.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui:build_random_towers()
 			game_gui.game.store.step = true
 			game_gui.game.store.step_render = true
@@ -3763,8 +3763,8 @@ function PauseView:initialize()
 		btn_force_wave:set_anchor_to_center()
 		btn_force_wave.pos.x = right_x
 		btn_force_wave.pos.y = button_height
+		btn_force_wave.on_click_start = GU.queue_button_click
 		function btn_force_wave.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui.game.store.force_next_wave = true
 			time_rewind:record_decision(RK.force_next_wave, game_gui.game.store.tick_ts)
 			-- 强制刷新一帧
@@ -3778,8 +3778,8 @@ function PauseView:initialize()
 			btn_damage_trace:set_anchor_to_center()
 			btn_damage_trace.pos.x = right_x
 			btn_damage_trace.pos.y = button_height
+			btn_damage_trace.on_click_start = GU.queue_button_click
 			function btn_damage_trace.on_click()
-				S:queue("GUIButtonCommon")
 				game_gui.damage_trace_panel:show()
 			end
 			self:add_child(btn_damage_trace)
@@ -3791,8 +3791,8 @@ function PauseView:initialize()
 			btn_time_rewind:set_anchor_to_center()
 			btn_time_rewind.pos.x = right_x
 			btn_time_rewind.pos.y = button_height
+			btn_time_rewind.on_click_start = GU.queue_button_click
 			function btn_time_rewind.on_click()
-				S:queue("GUIButtonCommon")
 				time_rewind:toggle(game_gui)
 			end
 			self:add_child(btn_time_rewind)
@@ -3804,8 +3804,8 @@ function PauseView:initialize()
 			btn_criket:set_anchor_to_center()
 			btn_criket.pos.x = right_x
 			btn_criket.pos.y = button_height
+			btn_criket.on_click_start = GU.queue_button_click
 			function btn_criket.on_click()
-				S:queue("GUIButtonCommon")
 				self:hide()
 				if game_gui.criketmenu.hidden then
 					game_gui.criketmenu:show()
@@ -3822,8 +3822,8 @@ function PauseView:initialize()
 			btn_hero_menu:set_anchor_to_center()
 			btn_hero_menu.pos.x = right_x
 			btn_hero_menu.pos.y = button_height
+			btn_hero_menu.on_click_start = GU.queue_button_click
 			function btn_hero_menu.on_click()
-				S:queue("GUIButtonCommon")
 
 				self:hide()
 				if game_gui.heromenu.hidden then
@@ -3841,8 +3841,8 @@ function PauseView:initialize()
 			btn_perf:set_anchor_to_center()
 			btn_perf.pos.x = right_x
 			btn_perf.pos.y = button_height
+			btn_perf.on_click_start = GU.queue_button_click
 			function btn_perf.on_click()
-				S:queue("GUIButtonCommon")
 				require("dove_modules.perf.perf_ui").toggle()
 			end
 			self:add_child(btn_perf)
@@ -3859,8 +3859,8 @@ function PauseView:initialize()
 
 	self:add_child(b)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		game_gui:go_to_map()
 	end
 
@@ -3869,8 +3869,8 @@ function PauseView:initialize()
 
 	self:add_child(b)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		game_gui:restart_game()
 	end
 
@@ -3879,8 +3879,8 @@ function PauseView:initialize()
 
 	self:add_child(b)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click(this, button, x, y)
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -4032,8 +4032,8 @@ function DefeatView:initialize()
 
 		b_rewind.pos.x, b_rewind.pos.y = V.csnap(damage_on and (self.size.x * 0.5 + b_step) or (self.size.x * 0.5), y + b_rewind.size.y + 35)
 
+		b_rewind.on_click_start = GU.queue_button_click
 		function b_rewind.on_click()
-			S:queue("GUIButtonCommon")
 			time_rewind:toggle(game_gui)
 		end
 
@@ -4044,8 +4044,8 @@ function DefeatView:initialize()
 		b = GGOptionsButton:new(_("INGAME_UI_DAMAGE_TRACE"))
 		b.pos.x, b.pos.y = V.csnap(self.size.x * 0.5 - b_step, y + b.size.y + 35)
 
+		b.on_click_start = GU.queue_button_click
 		function b.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui.damage_trace_panel:show()
 		end
 
@@ -4259,8 +4259,8 @@ function VictoryView:initialize(level_mode)
 		b_rewind.hidden = true
 		b_rewind.alpha = 0
 
+		b_rewind.on_click_start = GU.queue_button_click
 		function b_rewind.on_click()
-			S:queue("GUIButtonCommon")
 			time_rewind:toggle(game_gui)
 		end
 
@@ -4278,8 +4278,8 @@ function VictoryView:initialize(level_mode)
 		b_damage.hidden = true
 		b_damage.alpha = 0
 
+		b_damage.on_click_start = GU.queue_button_click
 		function b_damage.on_click()
-			S:queue("GUIButtonCommon")
 			game_gui.damage_trace_panel:show()
 		end
 
@@ -4595,8 +4595,9 @@ function DamageTraceTabButton:on_exit()
 	self:_refresh()
 end
 
+DamageTraceTabButton.on_click_start = GU.queue_button_click
+
 function DamageTraceTabButton:on_click()
-	S:queue("GUIButtonCommon")
 
 	if self.on_press then
 		self:on_press()
@@ -5576,8 +5577,8 @@ function DamageTraceView:initialize(sw, sh)
 	b_close.anchor = V.v(b_close.size.x * 0.5, b_close.size.y * 0.5)
 	b_close.pos = V.v(pw * 0.5, ph - 40)
 
+	b_close.on_click_start = GU.queue_button_click
 	function b_close.on_click()
-		S:queue("GUIButtonCommon")
 		self:hide()
 	end
 
@@ -9918,8 +9919,9 @@ function SelectItem:on_exit()
 	self:update_display()
 end
 
+SelectItem.on_click_start = GU.queue_button_click
+
 function SelectItem:on_click()
-	S:queue("GUIButtonCommon")
 	self:toggle()
 end
 
@@ -10070,8 +10072,8 @@ function SelectPanelView:initialize(sw, sh, title)
 	b.anchor.x = b.size.x * 0.5
 	b.pos = V.v(self.back.size.x * 0.5, y)
 
+	b.on_click_start = GU.queue_button_click
 	function b.on_click()
-		S:queue("GUIButtonCommon")
 		self:save()
 		self:hide()
 	end

@@ -6,6 +6,7 @@ local v = V.v
 local km = require("lib.klua.macros")
 local timer = require("lib.hump.timer").new()
 local S = require("sound_db")
+local GU = require("gui_utils")
 local SU = require("screen_utils")
 local i18n = require("i18n")
 local version = require("version")
@@ -345,13 +346,14 @@ function screen:init(w, h, done_callback, ending_version)
 
 		window:add_child(back)
 
+		back.on_click_start = GU.queue_button_click
 		function back.on_click(this)
-			S:queue("GUIButtonCommon")
 			self:on_end_credits()
 		end
 
 		function back.on_keypressed(this, key, isrepeat)
 			if key == "return" then
+				this:on_click_start(1)
 				this:on_click()
 
 				return true
