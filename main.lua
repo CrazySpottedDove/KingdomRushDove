@@ -2,7 +2,7 @@
 local version = require("version")
 require("all.constants")
 
-local windows = jit.os == "Windows"
+local windows = love.system.getOS() == "Windows"
 local shift_down = false
 if windows then
 	local ffi = require("ffi")
@@ -310,10 +310,10 @@ function loader:prepare()
 				w, h = tonumber(tw), tonumber(th)
 			end
 		end
-		local android = love.system.getOS() == "Android"
+		local fullscreen = w == 0 or love.system.getOS() == "Android"
 		assert(love.window.setMode(w, h, {
-			centered = not android,
-			fullscreen = android,
+			centered = not fullscreen,
+			fullscreen = fullscreen,
 			usedpiscale = not windows,
 			vsync = false
 		}))
