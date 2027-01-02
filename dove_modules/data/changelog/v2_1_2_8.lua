@@ -89,5 +89,10 @@ return {
 		date = "2027-01-02",
 		author = "CrazySpottedDove",
 		message = "fix: 使手机端启动器恢复占满全屏"
+	},
+	{
+		date = "2027-01-02",
+		author = "CrazySpottedDove",
+		message = "fix: 修复部分四代关卡的网格问题"
 	}
 }
