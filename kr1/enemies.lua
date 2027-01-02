@@ -17697,9 +17697,8 @@ tt.unit.blood_color = BLOOD_NONE
 tt.sound_events.death = "kr4_puff_death_sound"
 tt.unit.show_blood_pool = false
 tt.health.armor = 1
-tt.health.immune_to = DAMAGE_PHYSICAL_GROUP
 tt.main_script.update = scripts.enemy_passive.update
-tt.vis.bans = bor(F_BLOCK, F_MOD, F_BLOOD, F_STUN, F_POISON, F_POLYMORPH)
+tt.vis.bans = bor(F_BLOCK, F_BLOOD, F_STUN, F_POISON, F_POLYMORPH)
 
 tt = RT("enemy_haunted_skeleton", "enemy")
 AC(tt, "melee")
