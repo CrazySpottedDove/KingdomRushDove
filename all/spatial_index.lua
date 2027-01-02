@@ -110,14 +110,16 @@ function spatial_index.insert_entity(entity)
 	id_array.size = id_array.size + 1
 end
 
---- 调用方须保证实体仍在 entities 中，且记录的格子和槽位仍指向该实体。每次插入只能移除一次。
---- 重复移除可能误删同格的其他实体，或使空格子的无符号计数下溢。
+--- 仅在槽位仍属于该实体时移除，避免重复移除导致误删或计数下溢。
 function spatial_index.remove_entity(entity)
 	local id_array_index = entity._id_array_index
 	local subindex = entity._id_array_subindex
 	local id_array = id_arrays[id_array_index]
 
-	-- 更新 size
+	if subindex >= id_array.size or id_array.array[subindex] ~= entity.id then
+		return
+	end
+
 	id_array.size = id_array.size - 1
 
 	-- 移动原来最后一个 id 到被删除位置，代替被删除的 id
@@ -150,15 +152,8 @@ function spatial_index.on_update(dt)
 		local old_id_array_index = e._id_array_index
 
 		if new_id_array_index ~= old_id_array_index then
-			local old_id_array = id_arrays[old_id_array_index]
+			spatial_index.remove_entity(e)
 			local new_id_array = id_arrays[new_id_array_index]
-			-- 从旧的 id_array 中移除
-			local subindex = e._id_array_subindex
-			local last_id = old_id_array.array[old_id_array.size - 1]
-
-			old_id_array.array[subindex] = last_id
-			entities[last_id]._id_array_subindex = subindex
-			old_id_array.size = old_id_array.size - 1
 			-- 插入到新的 id_array 中
 			e._id_array_index = new_id_array_index
 			e._id_array_subindex = new_id_array.size

@@ -19,4 +19,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "feat: 重置英雄殿堂界面，支持创建英雄编队"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "fix: 修正海盗支线遇见策反时的闪退问题，并加强空间索引稳定性"
 }}
