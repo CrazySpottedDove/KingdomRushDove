@@ -4183,7 +4183,18 @@ function PluginManagerView:_handle_upload_plugin(plugin_data)
 				end
 			end
 
-			return self:_upload_plugin(plugin_data, cover_name)
+			local ok, err = self:_upload_plugin(plugin_data, cover_name)
+			if type(err) == "table" then
+				local reason = _(err[1])
+				self:_show_pack_confirm({
+					title = _("PLUGIN_MGR_ZIP_FAILED"),
+					lines = {reason, err[2], err[3]},
+					buttons = {},
+					close_text = _("BUTTON_CONFIRM")
+				})
+				return false, reason
+			end
+			return ok, err
 		end)
 	end
 
@@ -4529,6 +4540,7 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 
 	self:_set_transfer("", transfer_phase, total, total, 0, 65, false)
 
+	auth_headers["X-Plugin-Zip-Validated"] = "1"
 	local resp, err = self:_request(base .. "/upload/chunked/" .. upload_id .. "/complete", {
 		method = "POST",
 		headers = auth_headers
@@ -4539,29 +4551,36 @@ function PluginManagerView:_upload_chunked(base, data, opts)
 	return resp, err
 end
 
-function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, deleted, changed_bytes)
-	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PATCH_PREPARING"), entry, #changed, (changed_bytes or 0) / 1048576), 25)
-
-	local patch_data, patch_err = FW.zip(plugin_paths.plugin_dir(entry), changed, {
-		extra = {
-			["_patch_manifest.json"] = json.encode({
-				deleted = deleted
-			})
-		},
+function PluginManagerView:_pack_upload(entry, files, extra, start)
+	local middle = (start + 40) / 2
+	local data, err = FW.run("dove_modules.plugin_file", "pack_upload", {entry, files}, {
+		extra = extra,
 		cancelled = function()
 			return self._cancel_requested
 		end,
-		on_progress = function(done, total)
-			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 30 + 10 * done / total)
+		on_progress = function(done, total, phase)
+			local validating = phase == "validate"
+			local status = validating and "PLUGIN_MGR_STATUS_VALIDATING_ZIP" or "PLUGIN_MGR_STATUS_COMPRESSING"
+			self:_set_status(string.format(_(status), entry), (validating and middle or start) + (middle - start) * done / total)
 		end
 	})
+	if self._cancel_requested then
+		return false, "cancelled"
+	end
+	return data, err
+end
+
+function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, deleted, changed_bytes)
+	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_PATCH_PREPARING"), entry, #changed, (changed_bytes or 0) / 1048576), 25)
+
+	local patch_data, patch_err = self:_pack_upload(entry, changed, {
+		["_patch_manifest.json"] = json.encode({
+			deleted = deleted
+		})
+	}, 30)
 
 	if not patch_data then
-		if patch_err == "cancelled" then
-			return false, "cancelled"
-		end
-
-		return false, _("PLUGIN_MGR_ERR_PACK_DELTA")
+		return false, patch_err
 	end
 
 	local base = self:_select_store_base_url()
@@ -4603,6 +4622,7 @@ function PluginManagerView:_upload_patch(plugin_data, entry, version, changed, d
 			headers = {
 				["Authorization"] = "Bearer " .. self._developer_token,
 				["Content-Type"] = "application/octet-stream",
+				["X-Plugin-Zip-Validated"] = "1",
 				["X-Upload-Mode"] = "patch",
 				["X-Plugin-Entry"] = entry,
 				["X-Plugin-Version"] = version,
@@ -4690,7 +4710,7 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 		self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPUTING_HASH_PROGRESS"), entry, count, bytes / 1048576), 5)
 	end
 
-	local dir_info, hash_err = FW.compute_hashes(plugin_paths.plugin_dir(entry), opts)
+	local dir_info, hash_err = FW.run("dove_modules.plugin_file", "upload_hashes", {entry}, opts)
 
 	if not dir_info then
 		return false, hash_err
@@ -4775,8 +4795,8 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 				return finish_upload(accepted and "PLUGIN_MGR_STATUS_UPLOAD_ACCEPTED" or "PLUGIN_MGR_STATUS_DELTA_UPLOAD_SUCCESS")
 			end
 
-			if err_patch == "cancelled" then
-				return false, "cancelled"
+			if type(err_patch) == "table" or err_patch == "cancelled" then
+				return false, err_patch
 			end
 
 			-- 超时/网络中断时服务端可能已经应用成功。先核对远端哈希：
@@ -4824,21 +4844,10 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 	-- 全量上传（增量不可用或变更量过大时回落）
 	self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 20)
 
-	local zip_data, zip_err = FW.zip(plugin_paths.plugin_dir(entry), table.keys(dir_info.hashes), {
-		cancelled = function()
-			return self._cancel_requested
-		end,
-		on_progress = function(done, total)
-			self:_set_status(string.format(_("PLUGIN_MGR_STATUS_COMPRESSING"), entry), 20 + 20 * done / total)
-		end
-	})
+	local zip_data, zip_err = self:_pack_upload(entry, table.keys(dir_info.hashes), nil, 20)
 
 	if not zip_data then
-		if zip_err == "cancelled" then
-			return false, "cancelled"
-		end
-
-		return false, _("PLUGIN_MGR_ERR_PACK_EMPTY_DIR")
+		return false, zip_err
 	end
 
 	local base = self:_select_store_base_url()
@@ -4852,6 +4861,7 @@ function PluginManagerView:_upload_plugin(plugin_data, cover_name)
 	local upload_headers = {
 		["Authorization"] = "Bearer " .. self._developer_token,
 		["Content-Type"] = "application/octet-stream",
+		["X-Plugin-Zip-Validated"] = "1",
 		["X-Plugin-Branch"] = target_branch
 	}
 

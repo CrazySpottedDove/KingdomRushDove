@@ -316,12 +316,91 @@ local checks = coroutine.create(function()
 	assert(fs.write("store/data/large", payload))
 	do
 		local compressed = assert(FW.zip("store", {"data/large"}))
+		local ok_data, cancelled = fs.validateZipData(compressed, "data/large", function(done, total)
+			assert(total == 1)
+			return done == 0
+		end)
+		assert(not ok_data and cancelled == "cancelled")
+		local progress = 0
+		local entries, content = fs.validateZipData(compressed, "data/large", function(done, total)
+			assert(done >= progress and done <= total)
+			progress = done
+		end)
+		assert(progress == 1 and entries["data/large"] == #payload and content == payload)
+		local damaged = compressed:sub(1, 40) .. string.char((compressed:byte(41) + 1) % 256) .. compressed:sub(42)
+		local valid, reason, file = fs.validateZipData(damaged, "data/large", function()
+		end)
+		assert(not valid and reason and file == "data/large")
 		assert(fs.write("large.zip", compressed))
 		local ok, err = fs.extractZip(fs.getSaveDirectory() .. "/large.zip", "cancelled", function(done)
 			return done == 0
 		end)
 		assert(not ok and err == "cancelled" and not fs.getInfo("cancelled/data/large"))
 		assert(FW.unzip("large.zip", "roundtrip") and fs.read("roundtrip/data/large") == payload)
+	end
+	do
+		local module = "dove_modules.plugin_file"
+		local files = {"config.lua", "upload_test.lua"}
+		assert(FW.write("plugins/upload_test/config.lua", 'return {entry="upload_test"}'))
+		assert(FW.write("plugins/upload_test/upload_test.lua", "return {}"))
+		assert(FW.run(module, "pack_upload", {"upload_test", files}, {}))
+		local request, base, token = view._request, view._select_store_base_url, view._developer_token
+		view._developer_token = "test"
+		view._select_store_base_url = function()
+			return "test"
+		end
+		view._request = function(self, url, opts)
+			if url == "test/upload/chunked/start" then
+				return {
+					code = 200,
+					body = '{"upload_id":"test"}'
+				}
+			end
+			if opts.method == "PUT" then
+				return {
+					code = 200
+				}
+			end
+			assert(opts.headers["X-Plugin-Zip-Validated"] == "1")
+			return {
+				code = 202
+			}
+		end
+		assert(view:_upload_patch({
+			config = {}
+		}, "upload_test", "1", files, {}, 0))
+		assert(view:_upload_chunked("test", "data", {
+			phase = "test"
+		}).code == 202)
+		view._request, view._select_store_base_url, view._developer_token = request, base, token
+		assert(not FW.run(module, "pack_upload", {"upload_test", {"config.lua"}}, {}))
+		assert(FW.write("plugins/upload_test/upload_test.lua", "return {"))
+		assert(not FW.run(module, "pack_upload", {"upload_test", files}, {}))
+		local hash_check = view._hash_check
+		view._developer_token = "test"
+		view._hash_check = function()
+			return false, nil, 404
+		end
+		view._request = function()
+			error("invalid ZIP sent to store")
+		end
+		view:_handle_upload_plugin(assert(paths.load_plugin("upload_test")))
+		view._pack_confirm_layer._buttons[1].on_press()
+		while view:task_running() do
+			coroutine.yield()
+		end
+		assert(not view._task_result.ok and view._pack_confirm_layer._message.text:find("upload_test.lua:", 1, true))
+		view:_hide_pack_confirm()
+		view._developer_token, view._hash_check, view._request = token, hash_check, request
+		local delta = {
+			extra = {
+				["_patch_manifest.json"] = "{}"
+			}
+		}
+		assert(FW.run(module, "pack_upload", {"upload_test", {}}, delta))
+		assert(not FW.run(module, "pack_upload", {"upload_test", {"upload_test.lua"}}, delta))
+		assert(not fs.getInfo("tmp/plugin_upload.zip"))
+		assert(FW.remove_dir("plugins/upload_test"))
 	end
 	local packed = os.execute(('cd %q && zip -0qr ../store.zip .'):format(fs.getSaveDirectory() .. "/store"))
 	assert(packed == 0 or packed == true)

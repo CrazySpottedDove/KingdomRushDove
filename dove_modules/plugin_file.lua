@@ -225,6 +225,84 @@ function plugin_file.sync.inspect(stage, expected)
 	}
 end
 
+function plugin_file.sync.upload_hashes(entry, opts)
+	local info, err = FW.sync.compute_hashes(paths.plugin_dir(entry), opts)
+	if not info then
+		return false, err
+	end
+
+	local seen = {}
+	for name in pairs(info.hashes) do
+		if name:find('[<>:"\\|?*%c]') or name:find("[. ]/") or name:find("[. ]$") then
+			return false, {"PLUGIN_MGR_ZIP_PATH", name}
+		end
+		local key = name:lower()
+		if seen[key] then
+			return false, {"PLUGIN_MGR_ZIP_DUPLICATE", seen[key], name}
+		end
+		seen[key] = name
+	end
+
+	for _, required in ipairs({"config.lua", entry .. ".lua"}) do
+		if not info.hashes[required] then
+			return false, {"PLUGIN_MGR_ZIP_MISSING", required}
+		end
+	end
+	return info
+end
+
+function plugin_file.sync.pack_upload(entry, files, opts)
+	local data, err = FW.sync.zip(paths.plugin_dir(entry), files, opts)
+	if not data then
+		if err == "cancelled" then
+			return false, err
+		end
+		return false, {"PLUGIN_MGR_ZIP_PACK_FAILED", err}
+	end
+
+	local main = entry .. ".lua"
+	local entries, source, file
+	if FS.validateZipData then
+		entries, source, file = FS.validateZipData(data, main, function(done, total)
+			return opts.on_progress(done, total, "validate")
+		end)
+	else
+		local path = "tmp/plugin_upload.zip"
+		local archive = FS.getSaveDirectory() .. "/" .. path
+		local stage = "tmp/plugin_inspect"
+		if FW.sync.write(path, data) then
+			entries, source = FS.validateZip(archive)
+			if entries and entries[main] then
+				if FS.mountZip(archive, stage) then
+					source = FS.read(stage .. "/" .. main)
+					FS.unmount(archive)
+				end
+				if not source then
+					entries = nil
+				end
+			end
+		end
+		FS.remove(path)
+	end
+
+	if not entries then
+		if source == "cancelled" then
+			return false, source
+		end
+		return false, {"PLUGIN_MGR_ERR_INVALID_ZIP", source, file}
+	end
+	if not opts.extra and (not entries["config.lua"] or not entries[main]) then
+		return false, {"PLUGIN_MGR_ZIP_MISSING", not entries["config.lua"] and "config.lua" or main}
+	end
+	if entries[main] then
+		local chunk, reason = load(source, "@" .. main, "t")
+		if not chunk then
+			return false, {"PLUGIN_MGR_ZIP_SCRIPT", main, reason}
+		end
+	end
+	return data
+end
+
 function plugin_file.sync.inspect_zip(path, expected)
 	local root = FS.getSaveDirectory() .. "/"
 	local files = FS.validateZip(root .. path)
