@@ -2591,7 +2591,7 @@ end
 --                      （只用于同名字段成对；共享 inc 的 damage_inc 用语句块 + local）
 --        math / FPS / floor / ceil / min / max ...
 -- 表达式只在首次出现时编译一次，之后走缓存（描述每帧都在画）。
--- 代入的数字统一走 U.format_text_number（整数原样、至多两位小数）。
+-- 代入的数字统一走 U.format_text_number。
 -- 注意 1：这里不做"entity_db 是否已加载"的守卫 —— 调用方必须保证在所有使用
 -- 模板的文案被展开之前 E:Load() 已经跑过（目前只有游戏内升级菜单与图鉴
 -- 技能页两处调用：前者必然有对局，后者 EncyclopediaView:show() 自己先 E:Load()）。
@@ -2791,9 +2791,7 @@ local function refresh_text_env(ctx)
 	end
 end
 
---- 文案里的数值显示格式：整数原样，否则最多两位小数并去掉末尾多余的 0。
---- 与 _assets/kr1-desktop/strings/hero_room_special.lua 的 str() 规则保持一致，
---- 避免文案里出现 0.675、46.596 这类玩家看不懂的数字。非数字原样返回。
+--- 用相对误差不超过 1% 的最少小数位显示文案数值。
 function U.format_text_number(v)
 	if type(v) ~= "number" then
 		return v
@@ -2803,9 +2801,28 @@ function U.format_text_number(v)
 		return tostring(v)
 	end
 
-	local s = string.format("%.2f", v)
+	local scaled = math.abs(v)
+	local rounded = math.floor(scaled + 0.5)
+	local places = 0
 
-	return (s:gsub("%.0+$", ""):gsub("(%.%d-)0+$", "%1"))
+	while rounded < scaled * 0.99 or rounded > scaled * 1.01 do
+		scaled = scaled * 10
+		rounded = math.floor(scaled + 0.5)
+		places = places + 1
+	end
+
+	local sign = v < 0 and "-" or ""
+	local digits = tostring(rounded)
+
+	if places == 0 then
+		return sign .. digits
+	end
+
+	if places >= #digits then
+		return sign .. "0." .. string.rep("0", places - #digits) .. digits
+	end
+
+	return sign .. digits:sub(1, -places - 1) .. "." .. digits:sub(-places)
 end
 
 --- 求值一个内嵌表达式（或语句块）；失败时返回 nil 并记日志

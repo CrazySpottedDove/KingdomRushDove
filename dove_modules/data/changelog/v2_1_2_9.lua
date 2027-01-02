@@ -7,4 +7,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "balance: 使哨兵的流血对同一目标最多叠加2层"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "feat: 优化动态数值显示，清理小数点后相对误差小于1%的项"
 }}
