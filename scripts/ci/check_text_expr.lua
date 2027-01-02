@@ -19,7 +19,7 @@
 --      求值时用「文案里第一个带 tower 组件的模板」充当 this
 --   5. 在 level = 1/2/3 下求值都不为 nil
 --   6. 展开结果非空，且没有残留的 %$
---   7. 代入的数字按 U.format_text_number 规则显示（整数原样 / 至多两位小数）
+--   7. 代入的数字按 U.format_text_number 规则显示（相对误差不超过 1% 的最少小数位）
 
 package.path = './?.lua;./?/init.lua;./kr1/?.lua;./kr1/?/init.lua;./all/?.lua;./all/?/init.lua;./lib/?.lua;' .. './kr1-desktop/?.lua;./all-desktop/?.lua;' .. package.path
 
@@ -201,18 +201,22 @@ local function free_identifiers(body)
 	return out, declared, s
 end
 
---- 检查展开出来的单个数是否按 format_text_number 的规则显示
-local function check_number_format(key, body, expanded)
-	for num in expanded:gmatch('%d+%.%d+') do
-		local decimals = num:match('%.(%d+)')
+for expr, expected in pairs({
+	["%$0%$"] = "0",
+	["%$46.596%$"] = "47",
+	["%$12.375%$"] = "12.4",
+	["%$-0.675%$"] = "-0.68",
+	["%$0.01667%$"] = "0.0167",
+	["%$1/3%$"] = "0.33",
+	["%$100/99%$"] = "1",
+	["%$100/101%$"] = "1",
+	["%$0.33334%$"] = "0.333",
+	["%$0.16667%$%"] = "16.7%"
+}) do
+	local out = U.format_text_expr(expr)
 
-		if #decimals > 2 then
-			err('%s: [%s] 展开出 %s，小数超过 2 位', key, body, num)
-		end
-	end
-
-	if expanded:match('%-?%d+%.0+$') then
-		err('%s: [%s] 展开出 %s，整数不该带小数点', key, body, expanded)
+	if out ~= expected then
+		err('%s 展开为 %s，预期 %s', expr, out, expected)
 	end
 end
 
@@ -384,8 +388,8 @@ local function check_string(locale, key, s)
 				err('%s/%s: [%s] level=%d 展开后仍残留 %%$', locale, key, span.body, level)
 			elseif out == '' then
 				err('%s/%s: [%s] level=%d 展开为空（求值失败或值为 nil）', locale, key, span.body, level)
-			else
-				check_number_format(string.format('%s/%s', locale, key), span.body, out)
+			elseif out:match('^%-?%d+%.%d*0%%?$') then
+				err('%s/%s: [%s] 展开出 %s，小数末尾有多余的零', locale, key, span.body, out)
 			end
 		end
 	end
