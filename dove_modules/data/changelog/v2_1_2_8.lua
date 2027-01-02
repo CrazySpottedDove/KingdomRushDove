@@ -94,5 +94,10 @@ return {
 		date = "2027-01-02",
 		author = "CrazySpottedDove",
 		message = "fix: 修复部分四代关卡的网格问题"
+	},
+	{
+		date = "2027-01-02",
+		author = "CrazySpottedDove",
+		message = "fix: 修改图集缺失时的行为为报错而不是抛错"
 	}
 }

@@ -258,11 +258,16 @@ local function preload_atlas_lua(self, ref_scale, path, name)
 		return
 	end
 
+	local group_file = path .. "/" .. name .. ".lua"
+	local chunk, err = FS.load(group_file)
+	if not chunk then
+		log.error("Failed to load atlas data: %s (%s)", group_file, err)
+		return
+	end
+
+	local frames = chunk()
 	self.atlas_uses[group_id] = 1
 	self.progress = 0
-
-	local group_file = path .. "/" .. name .. ".lua"
-	local frames = FS.load(group_file)()
 	local image_names = {}
 	local pages = {}
 
@@ -306,7 +311,7 @@ end
 ---@param name string 图集名称
 ---@param prefetched string|nil 异步预读的图集内容，缺失时同步读取
 ---@return table|nil 待加载图片名集合；已加载或其他错误时返回 nil
----@return string|nil 读取或解析失败的原因
+---@return string|nil 解析失败的原因
 local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 	ref_scale = ref_scale or 1
 	local name_scale = string.format("%s-%.6f", name, ref_scale)
@@ -327,7 +332,8 @@ local function preload_atlas_binary(self, ref_scale, path, name, prefetched)
 		local err
 		data, err = FS.read(group_file)
 		if not data then
-			return nil, string.format("Failed to load atlas data: %s (%s)", group_file, err)
+			log.error("Failed to load atlas data: %s (%s)", group_file, err)
+			return
 		end
 	end
 	local image_names = {}

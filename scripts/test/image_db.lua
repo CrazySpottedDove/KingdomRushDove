@@ -47,6 +47,9 @@ love = {
 			}
 		end,
 		load = function(path)
+			if not groups[path] then
+				return nil, "file not found"
+			end
 			return function()
 				return groups[path]
 			end
@@ -139,8 +142,23 @@ for i = 1, 2 do
 end
 
 prefetched = nil
+db:queue_load_atlas(1, "atlas", "first", true)
 db:queue_load_atlas(1, "atlas", "gui_portraits")
-local ok, err = pcall(db.queue_load_done, db)
-assert(not ok and err:find(path, 1, true) and err:find("disk error", 1, true))
-assert(not db.db_atlas.info_portraits_0000 and #db.load_queue == 1)
+assert(db:queue_load_done() and reads == 2)
+local logs = require("lib.klua.log").last_log_msgs
+assert(logs[1]:find(path, 1, true) and logs[1]:find("disk error", 1, true))
+assert(not db.db_atlas.info_portraits_0000 and #db.load_queue == 0)
+assert(db.db_atlas.original and db:i("page") == image)
+db:unload_atlas("first", 1)
+
+db:queue_load_atlas(1, "atlas", "missing", true)
+assert(db:queue_load_done() and #db.load_queue == 0)
+assert(logs[1]:find("atlas/missing.lua", 1, true) and logs[1]:find("file not found", 1, true))
+
+prefetched = bytes
+db:queue_load_atlas(1, "atlas", "gui_portraits")
+assert(db:queue_load_done() and reads == 2)
+assert(db.db_atlas.info_portraits_0000 and db:i("page") == image)
+db:unload_atlas("gui_portraits", 1)
+assert(db:get_frame_stats().used == 0)
 print("image_db OK")
