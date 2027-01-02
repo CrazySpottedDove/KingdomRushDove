@@ -218,19 +218,25 @@ function mu.apply_params(params, game_name, game_target, game_platform)
 
 	-- 测试模式不重置窗口：conf.lua 已经把窗口建成不可见。
 	if not IS_ANDROID and not params.test then
+		local windows = love.system.getOS() == "Windows"
 		local open = love.window.isOpen()
 		local set_mode = open and love.window.updateMode or love.window.setMode
 		local w, h = params.width, params.height
 		if not open and params.fullscreen then
 			w, h = 0, 0
 		end
-		assert(set_mode(w, h, {
+		local flags = {
 			centered = not open,
 			fullscreen = params.fullscreen,
-			usedpiscale = jit.os ~= "Windows",
+			usedpiscale = not windows,
 			vsync = params.vsync,
 			msaa = params.msaa
-		}))
+		}
+		if windows and not params.fullscreen then
+			flags.centered = true
+			flags.borderless = false
+		end
+		assert(set_mode(w, h, flags))
 	elseif IS_ANDROID and not params.test then
 		local w, h = love.window.getDesktopDimensions()
 		love.window.setMode(w, h, {

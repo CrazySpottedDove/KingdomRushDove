@@ -11,4 +11,8 @@ return {{
 	date = "2027-01-02",
 	author = "CrazySpottedDove",
 	message = "feat: 优化动态数值显示，清理小数点后相对误差小于1%的项"
+}, {
+	date = "2027-01-02",
+	author = "CrazySpottedDove",
+	message = "fix: 保证windows端正常窗口化"
 }}

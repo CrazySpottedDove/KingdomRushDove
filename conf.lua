@@ -13,7 +13,8 @@ function love.conf(t)
 	love.filesystem.setIdentity(t.identity, true)
 	local ok, settings = require("all.storage_io_generic"):load_file("settings.lua")
 	t.highdpi = ok and settings.highdpi or false
-	t.window.usedpiscale = jit.os ~= "Windows"
+	local platform = love.system.getOS()
+	t.window.usedpiscale = platform ~= "Windows"
 
 	-- 命令行测试（love . -test ...）：窗口不可见，避免打断正在全屏游玩的本体
 	local test = false
@@ -31,7 +32,7 @@ function love.conf(t)
 		end
 	end
 
-	local android = love.system.getOS() == "Android"
+	local android = platform == "Android"
 	if android then
 		love.arg.options.renderers.set = false
 		love.arg.options.excluderenderers.set = false
@@ -44,7 +45,7 @@ function love.conf(t)
 		t.graphics.vulkanfallback = not test
 	end
 
-	if jit.os == "Windows" and not test then
+	if platform == "Windows" and not test then
 		t.window = false
 	end
 end
